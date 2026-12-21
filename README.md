@@ -4,7 +4,7 @@
 
 [Read the research](https://math.hopperlabs.ai/) · [Explore the figures](#explore-the-figures) · [Reproduce the results](REPRODUCE.md) · [Browse the catalog](catalog.json) · [Suggest a correction](CORRECTIONS.md)
 
-**How much can two tables differ if every pair of answers agrees in aggregate?** For one example with ten yes-or-no questions, the answer is every single row. Try changing the rows yourself, inspect the 96 counts, or follow the argument into the proof.
+**How much can two tables differ if all 96 reported counts agree?** In one survey, every row can change. The report compares each of four questions with each of six others. A pair from the same side can tell a different story. Try changing the rows, inspect the counts or follow the proof.
 
 ## Start with 24 switches
 
@@ -30,7 +30,7 @@ A move replaces rows while preserving a report of pair counts. How many rows do 
 
 | Result | What the authors report | Follow the evidence |
 | --- | --- | --- |
-| [K(4,6)](https://math.hopperlabs.ai/results/k46/) | Two tables have identical counts and no rows in common. The required move gives a **lower bound of 24**. The exact width remains open in this paper. | [Lean statement](proofs/2026-12-19/v1/k46/SurveyCubeFibre.lean#L84) · [Counts](releases/2026-12-19/v1/k46/counts.csv) · [Enumeration](releases/2026-12-19/v1/k46/k46.py) |
+| [K(4,6)](https://math.hopperlabs.ai/results/k46/) | Two tables have identical cross-pair counts and no rows in common. The required move gives a **lower bound of 24**. The exact width remains open in this paper. | [Lean statement](proofs/2026-12-19/v1/k46/SurveyCubeFibre.lean#L84) · [Counts](releases/2026-12-19/v1/k46/counts.csv) · [Enumeration](releases/2026-12-19/v1/k46/k46.py) |
 | [K(3,q)](https://math.hopperlabs.ai/results/k3q/) | **Six rows suffice** for every q ≥ 3. The matching lower bound follows from work by Develin and Sullivant. | [Lean statement](proofs/2026-12-19/v1/k3q/SurveyThreeExact.lean#L49) · [Finite examples](releases/2026-12-19/v1/k3q/checks.py) |
 
 ### 02 &nbsp; [How large can a forced move be?](releases/2026-12-19/v1/complete-graph/paper.pdf)

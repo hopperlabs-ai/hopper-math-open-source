@@ -2,7 +2,6 @@ import {inspect, size} from './model.mjs';
 
 const el = id => document.getElementById(id);
 const scene = el('orbit');
-const layer = el('lights');
 const ctx = scene.getContext('2d');
 const TAU = Math.PI * 2;
 const params = new URLSearchParams(location.search);
@@ -25,79 +24,52 @@ function project(angle, height, radius = 1) {
   return {x: 360 + 242 * x * s, y: 252 + 220 * y * s, s, depth};
 }
 
-// One point sprite per survey. Compute the surface normal on a unit sphere
-// in the fragment shader. The same scene has a Canvas 2D fallback.
-function sphereProgram(gl) {
-  function shader(type, text) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, text);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
-    return s;
+// A small reusable Canvas sheet makes the first frame independent of WebGL.
+const cell = 64;
+const palette = [[145,161,216], [128,239,244], [255,193,87]];
+const fallback = document.createElement('canvas');
+fallback.width = palette.length * cell;
+fallback.height = cell;
+const brush = fallback.getContext('2d');
+palette.forEach((rgb, i) => {
+  const r = cell/2, x = i*cell + r;
+  const shine = brush.createRadialGradient(x-r*.36,r*.6,0,x,r,r);
+  shine.addColorStop(0,'white');
+  shine.addColorStop(.34,'rgb('+rgb.join(',')+')');
+  shine.addColorStop(1,'#274267');
+  brush.beginPath();
+  brush.arc(x, r, r, 0, TAU);
+  brush.fillStyle = shine;
+  brush.fill();
+});
+
+let sheet = fallback;
+function lightBeads() {
+  if (typeof OffscreenCanvas !== 'function' || typeof Worker !== 'function') return;
+  let worker;
+  try {
+    worker = new Worker(new URL('./beads.mjs', import.meta.url), {type:'module'});
+    worker.onmessage = ({data}) => {
+      worker.terminate();
+      if (data) {
+        sheet = data;
+        redraw();
+      }
+    };
+    worker.onerror = e => { e.preventDefault(); worker.terminate(); };
+    worker.onmessageerror = () => worker.terminate();
+    worker.postMessage({cell, palette});
+  } catch {
+    worker?.terminate();
   }
-  const program = gl.createProgram();
-  gl.attachShader(program, shader(gl.VERTEX_SHADER, `#version 300 es
-    layout(location=0) in vec3 center;
-    layout(location=1) in vec3 tint;
-    out vec3 color;
-    void main(){
-      gl_Position=vec4(center.xy,0.,1.);
-      gl_PointSize=center.z;
-      color=tint;
-    }`));
-  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `#version 300 es
-    precision highp float;
-    in vec3 color;
-    out vec4 pixel;
-    void main(){
-      vec2 xy=2.*gl_PointCoord-1.;
-      float d=dot(xy,xy);
-      float edge=max(.01, fwidth(d));
-      vec3 normal=vec3(xy,sqrt(max(0.,1.-d)));
-      vec3 light=normalize(vec3(-.4,-.6,.8));
-      float diffuse=max(0.,dot(light,normal));
-      float shine=pow(max(0.,dot(normal,normalize(light+vec3(0.,0.,1.)))),18.);
-      float alpha=1.-smoothstep(1.-edge,1.,d);
-      vec3 base=color*(.29+.75*diffuse)+.55*shine+.3*pow(1.-normal.z,3.);
-      pixel=vec4(base*alpha,alpha);
-    }`));
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-  gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  for (let i = 0; i < 2; i++) {
-    gl.enableVertexAttribArray(i);
-    gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12);
-  }
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  return beads => {
-    const data = beads.flatMap(p => [p.x / 360 - 1, 1 - p.y / 270, p.r * layer.width / 360,
-      ...p.tint.map(v => v / 255)]);
-    gl.viewport(0, 0, layer.width, layer.height);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.DYNAMIC_DRAW);
-    gl.drawArrays(gl.POINTS, 0, beads.length);
-  };
 }
 
-let drawGPU;
-function initGPU() {
-  const gl = layer.getContext('webgl2', {alpha: true});
-  if (gl) {
-    try { drawGPU = sphereProgram(gl); }
-    catch { drawGPU = null; }
-  }
-  layer.hidden = !drawGPU;
+let pending = false;
+function redraw() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(draw);
 }
-initGPU();
-layer.addEventListener('webglcontextlost', e => {
-  e.preventDefault();
-  drawGPU = null;
-  layer.hidden = true;
-  draw();
-});
-layer.addEventListener('webglcontextrestored', () => { initGPU(); draw(); });
 
 function line(points, color, width) {
   ctx.beginPath();
@@ -108,12 +80,11 @@ function line(points, color, width) {
 }
 
 function draw() {
+  pending = false;
   const width = Math.max(360, Math.round(scene.clientWidth * Math.min(devicePixelRatio || 1, 2)));
-  for (const canvas of [scene, layer]) {
-    if (canvas.width !== width) {
-      canvas.width = width;
-      canvas.height = Math.round(width * .75);
-    }
+  if (scene.width !== width) {
+    scene.width = width;
+    scene.height = Math.round(width * .75);
   }
   ctx.setTransform(width / 720, 0, 0, scene.height / 540, 0, 0);
   ctx.clearRect(0, 0, 720, 540);
@@ -130,7 +101,7 @@ function draw() {
     const track = [project(a, -.48), project(a, .48)];
     const p = track[t];
     const hollow = track[1-t];
-    const tint = state.both[i] ? [255,193,87] : t ? [128,239,244] : [145,161,216];
+    const tint = state.both[i] ? 2 : t;
     return {...p, track, hollow, marked, tint, r: (marked ? 13 : 10) * p.s};
   }).sort((a,b) => a.depth - b.depth);
   for (const p of beads) {
@@ -148,17 +119,11 @@ function draw() {
       ctx.stroke();
     }
   }
-  if (drawGPU) return drawGPU(beads);
+  // Rings, outlines and depth-sorted beads share this frame's projection.
   for (const {x,y,r,tint} of beads) {
-    const shine = ctx.createRadialGradient(x-r*.36,y-r*.4,0,x,y,r);
-    shine.addColorStop(0,'white');
-    shine.addColorStop(.34,'rgb('+tint.join(',')+')');
-    shine.addColorStop(1,'#274267');
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, TAU);
-    ctx.fillStyle = shine;
-    ctx.fill();
+    ctx.drawImage(sheet, tint * cell, 0, cell, cell, x-r, y-r, 2*r, 2*r);
   }
+  scene.dataset.renderer = sheet === fallback ? 'canvas' : 'atlas';
 }
 
 function update() {
@@ -178,14 +143,14 @@ function update() {
     cell.textContent = state.pair[i];
     cell.toggleAttribute('data-changed', state.pair[i] !== state.target[i]);
   });
-  draw();
+  redraw();
 }
 
 let drag;
 function rotate(x,y) {
   yaw += x;
   pitch = Math.min(.72, Math.max(.13, pitch + y));
-  draw();
+  redraw();
 }
 scene.addEventListener('pointerdown', e => {
   scene.setPointerCapture(e.pointerId);
@@ -197,7 +162,7 @@ scene.addEventListener('pointermove', e => {
   drag = e;
 });
 scene.addEventListener('lostpointercapture', () => { drag = null; });
-function reset() { yaw = .12; pitch = .47; draw(); }
+function reset() { yaw = .12; pitch = .47; redraw(); }
 scene.addEventListener('keydown', e => {
   if (e.key === 'Home') reset();
   else if (e.key.startsWith('Arrow')) rotate(.12 * ((e.key === 'ArrowLeft') - (e.key === 'ArrowRight')),
@@ -214,4 +179,6 @@ document.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', (
 }));
 document.querySelector('.board').hidden = false;
 update();
-new ResizeObserver(draw).observe(scene);
+new ResizeObserver(redraw).observe(scene);
+scene.addEventListener('contextrestored', redraw);
+lightBeads();

@@ -27,6 +27,13 @@ test('all 25 stops agree with the archived figure and the CSV endpoints', () => 
   assert.throws(() => inspect(1,7), RangeError);
 });
 
+test('the report fixes only left-right pairs, while same-side answers may change', () => {
+  const a = rows(0), b = rows(size);
+  assert.deepEqual(report(a), report(b));
+  const yesWithT = (table, column) => table.filter(row => row[column] === '1' && row[3] === '1').length;
+  assert.deepEqual([0,1,2].map(i => [yesWithT(a,i),yesWithT(b,i)]), [[9,5],[3,5],[7,8]]);
+});
+
 test('both split searches agree with the exhaustive scan and the pinned record', () => {
   const result = benchmark();
   assert.deepEqual(result, JSON.parse(readFileSync(new URL('./baseline.json', import.meta.url))));
