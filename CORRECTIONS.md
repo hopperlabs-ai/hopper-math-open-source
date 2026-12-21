@@ -17,6 +17,4 @@ We record substantive changes here, with links to the affected versions. A corre
 
 The [catalog](catalog.json) maps results to papers by PDF digest. Its paths for releases and proofs are relative to the repository root. The PDF paths and file checksums within a release are relative to that release. The public snapshot preserves its original MathGraph branding, links and filenames.
 
-## Reuse
-
-The published snapshot does not specify a reuse license. This edition adds no license grant. Please contact the authors about permission to redistribute or adapt the material.
+See [licensing and attribution](LICENSE.md) for permission to reuse HopperLabs code, proofs, papers and media.

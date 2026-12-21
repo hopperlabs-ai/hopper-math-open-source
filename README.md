@@ -1,4 +1,6 @@
-# Hopper Math
+# Hopper Math Open Source
+
+[MIT code and proofs](LICENSES/MIT.txt) · [CC BY 4.0 papers and media](LICENSES/CC-BY-4.0.txt) · [Scope and exclusions](LICENSE.md)
 
 [Read the research](https://math.hopperlabs.ai/) · [Explore the figures](#explore-the-figures) · [Reproduce the results](REPRODUCE.md) · [Browse the catalog](catalog.json) · [Suggest a correction](CORRECTIONS.md)
 
