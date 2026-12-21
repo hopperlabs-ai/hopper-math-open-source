@@ -12,6 +12,14 @@
 
 Try [eight switches](https://math.hopperlabs.ai/observatory/k46/?n=8&h=1). Exactly 76 of the 96 counts still agree. After 24 switches all 96 agree again. The [benchmark](benchmarks/k46/) checks the fixed eight groups exhaustively and by matching two halves. Both methods recover the same two tables. The [proof](proofs/2026-12-19/v1/k46/SurveyCubeFibre.lean#L84) also rules out tables outside those groups.
 
+## Research companion
+
+[Can exactly five people belong to a club?](research/2026-12-21/) · 21 December 2026
+
+Two rosters agree on all four club sizes and every pair overlap. Four people belong to a club in one roster and six in the other. Why is five impossible? Follow the [classification for four sets](research/2026-12-21/#four-sets), [six-row bound for graphs with a small vertex cover](research/2026-12-21/#when-six-rows-suffice) and [two K(4,6) comparisons](research/2026-12-21/#two-comparisons-for-k46).
+
+[Run the finite check](research/2026-12-21/check.py) · [Browse the declaration catalog](research/2026-12-21/catalog.json) · [Compare proof versions](benchmarks/k46/candidate.mjs)
+
 ## Papers
 
 **19 December 2026** &nbsp; · &nbsp; Binary graph models &nbsp; · &nbsp; 2 papers, 3 results &nbsp; · &nbsp; Awaiting peer review

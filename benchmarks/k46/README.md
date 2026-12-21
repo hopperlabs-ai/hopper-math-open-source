@@ -27,6 +27,16 @@ Each count is one evaluation of the seven-integer signature, including partial a
 
 The two solutions in published group order are `[0,4,1,0,0,5,2,0]` and `[1,0,0,3,6,0,0,2]`. They agree on every count and share no row. The test also checks intermediate targets and a deliberately damaged report.
 
+## Compare two proofs of the same threshold
+
+The [proof comparison](candidate.mjs) prints the [original Lean proof](../../proofs/2026-12-19/v1/k46/SurveyCubeFibre.lean#L88-L98) and an alternative that invokes the obstruction lemma directly. Run it from the repository root.
+
+```sh
+node benchmarks/k46/candidate.mjs
+```
+
+The body shrinks from 10 to 7 nonblank lines, excluding the declaration. This measures source length only. The script checks both source digests and includes instructions for compiling both files with Lean 4.35.0. The [research companion](../../research/2026-12-21/#two-comparisons-for-k46) places this comparison alongside the search benchmark.
+
 ## Scope
 
 The benchmark fixes nine bits per group and the group sizes before enumeration. The [group model](../../visualizations/k46/model.mjs) comes from the published example. Showing that every possible table falls within this model takes additional reasoning. See the [proof of the full result](../../proofs/2026-12-19/v1/k46/SurveyCubeFibre.lean#L84) or the [independent enumeration](../../releases/2026-12-19/v1/k46/k46.py).
