@@ -13,6 +13,16 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-21 · Four preprints, version 1.** [Research record](releases/2026-12-21/v1/results.json). All dates here use UTC. The proof records, literature comparison and first public edition are dated 21 December. A record of the work on a date does not establish first discovery. Each study has a UTC chronology with the recorded verification times.
+
+Dated drafts from 20 December include the surface inequality, the signed coefficient region and the exact interval optimization for the entropy game. The stronger entropy counterexample is supported by the 21 December proof. The annulus study distinguishes its original five modules from the later Cartesian supplement.
+
+- [Width](releases/2026-12-21/v1/width/) resolves the degree-four lower-bound question. The proposed constant and limiting examples were known.
+- [Annulus](releases/2026-12-21/v1/annulus/) improves an earlier announced coefficient and gives a sharp restricted surplus and a change of minimizer. The first two angular pairs were already known. The announcement of the earlier coefficient was available as metadata. We could not inspect its deposited proof.
+- [Surface](releases/2026-12-21/v1/surface/) treats sharpness and the full coefficient region for locally sparse maps. Earlier rows and results for actual thrackle drawings are credited separately.
+- [Entropy](releases/2026-12-21/v1/entropy/) gives an exact restricted game value and a strict gap at feasible tilted moments in a specified example. Related two-component constructions are earlier work.
+
+
 **2026-12-21 · K(4,6) figure and scope.** The [figure](visualizations/k46/) now prepares its WebGL lighting in a worker. The opening description in the [earlier edition](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/0c2ae1fe01718f9903b6a07c2239c9660f1a902e/README.md) could be read as covering all pairs of columns. The 96 counts cover only the 24 pairs with one question on each side. The [check](benchmarks/k46/test.mjs) includes a same-side counterexample. This clarification leaves the proof, computation and original result unchanged.
 
 **2026-12-19 · Repository edition v1** — [Two papers and three result records](releases/2026-12-19/v1/results.json) as available in the [original public collection](https://math.hopperlabs.ai/results/). The edition number identifies this archived snapshot. Earlier edits to the original pages may predate this archive.

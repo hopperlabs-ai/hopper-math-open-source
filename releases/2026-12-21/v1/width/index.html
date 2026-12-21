@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>The sharp balance gap at incomparability degree four · Hopper Math</title>
+  <meta name="description" content="With at most four uncertain neighbors per job, every eligible workshop has a pair whose less likely order occurs in more than 34.88434595% of all schedules. No finite example reaches the exact floor.">
+  <link rel="canonical" href="https://math.hopperlabs.ai/results/width/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://math.hopperlabs.ai/results/width/">
+  <meta property="og:title" content="Which job comes first? · Hopper Math">
+  <meta property="og:description" content="With at most four uncertain neighbors per job, every eligible workshop has a pair whose less likely order occurs in more than 34.88434595% of all schedules. No finite example reaches the exact floor.">
+  <meta property="og:image" content="https://math.hopperlabs.ai/results/width/poster.jpg">
+  <meta property="og:image:alt" content="Which job comes first? — a still from the explanatory film">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_author" content="HopperLabs">
+  <meta name="citation_title" content="The sharp balance gap at incomparability degree four">
+  <meta name="citation_publication_date" content="2026/12/21">
+  <meta name="citation_pdf_url" content="https://math.hopperlabs.ai/results/width/paper.pdf">
+  <link rel="alternate" type="application/json" href="record.json" title="Research record">
+<link rel="stylesheet" href="style.css">
+<script defer src="scene.js"></script>
+  <link rel="stylesheet" href="edition.css">
+</head>
+<body>
+<div class="hm"><a class="hm-skip" href="#guide">Skip to the paper and reading guide</a></div>
+<header class="bar"><div class="hm hm-bar">
+ <div class="hm-bound">
+  <a class="hm-mark" href="/"><span>Hopper <b>Math</b></span></a>
+  <nav class="hm-links" aria-label="Research">
+   <a href="/breakthroughs">Breakthroughs</a><a href="/publications">Papers</a>
+   <a href="/leaderboard">Leaderboard</a><a href="/open-source">Open source</a>
+  </nav>
+  <a class="hm-pill" href="#guide">Study guide <span aria-hidden="true">↓</span></a>
+ </div>
+</div></header>
+<div id="try">
+<div class="hm"><nav class="hm-bound hm-reading" aria-label="This study">
+ <span>Preprint · <time datetime="2026-12-21">21 December 2026</time> · v1</span>
+ <a href="paper.pdf">Paper ↗</a><a href="#guide">Guide</a><a href="#film">Film</a><a href="#credit">Credit</a><a href="#downloads">Files</a>
+</nav>
+<noscript><p class="hm-bound">The interactive model needs JavaScript. You can still <a href="#film">watch the film or read its transcript</a> and <a href="#worked-example">follow the worked example</a>.</p></noscript>
+</div>
+<main id="balance-lab">
+ <header class="bw-head">
+  <div><p class="bw-label">Order theory &nbsp; / &nbsp; Interactive model</p>
+  <h1>Which job comes first?</h1>
+  <p>Two crews share a workshop. Each has a fixed list of jobs. Find the pair whose order is hardest to predict across all legal schedules.</p></div>
+  <button type="button" data-tour aria-pressed="false">Play tour · 42 s</button>
+ </header>
+ <div class="bw-grid">
+ <section class="bw-view" aria-label="Two work crews">
+   <div class="bw-read"><div><span id="bw-legend">Two crews</span><strong id="bw-schedule">Schedule 1 of 106</strong></div><button id="bw-reset" type="button">Reset view</button></div>
+   <div class="bw-scene">
+    <canvas id="bw-gl" aria-hidden="true"></canvas>
+    <canvas id="bw-text" aria-label="Workstations of crews X and Y. Drag or use arrow keys to rotate. Press Home to reset. Select a station to change the comparison." aria-describedby="bw-joblist" tabindex="0"></canvas>
+   </div>
+   <div class="bw-cut"><span class="bw-x">● Crew X</span><span class="bw-y">● Crew Y</span><span>Drag to turn · Tap a job</span></div>
+   <div class="bw-track">
+    <button type="button" id="bw-prev" aria-label="Previous schedule">‹</button>
+    <div id="bw-joblist" aria-live="off"></div>
+    <button type="button" id="bw-next" aria-label="Next schedule">›</button>
+   </div>
+ </section>
+ <section class="bw-panel" aria-label="Choose a comparison">
+   <label for="bw-example">Workshop size</label>
+   <select id="bw-example">
+    <option value="5">5 jobs · start small</option><option value="10" selected>10 jobs · two crews of five</option>
+    <option value="34">34 jobs · first reflected strip</option><option value="50">50 jobs · one repeat</option><option value="66">66 jobs · two repeats</option>
+   </select>
+   <div class="bw-between"><span>Compare two jobs</span><button id="bw-best" type="button">Best pair</button></div>
+   <div class="bw-pick"><select id="bw-a" aria-label="Job on crew X"></select><span>vs.</span><select id="bw-b" aria-label="Job on crew Y"></select></div>
+   <div class="bw-bars">
+    <div class="bw-between"><span class="bw-x" id="bw-xname"></span><span class="bw-y" id="bw-yname"></span></div>
+    <canvas height="24" width="680" id="bw-meter" aria-hidden="true"></canvas>
+    <div class="bw-between"><span id="bw-countx" class="bw-x"></span><span id="bw-county" class="bw-y"></span></div>
+   </div>
+   <div id="bw-verdict" aria-live="polite">
+    <span class="bw-label">Minority share</span><strong id="bw-minority"></strong>
+    <p id="bw-message"></p>
+   </div>
+   <button id="bw-alternate" type="button">Show the reverse order</button>
+ </section>
+ <section class="bw-story" aria-live="polite" aria-atomic="true">
+   <div><strong id="bw-cue"></strong><p id="bw-caption"></p></div>
+   <progress aria-label="Tour progress" id="bw-progress" value="0" max="42" hidden></progress>
+ </section>
+ </div>
+ <details class="bw-more"><summary>How the schedules are counted</summary>
+  <p>The bright path follows one schedule through the workstations. The selectors use one-based labels. Jobs of the same color must stay in order. Cross-crew prerequisites are listed below, including those implied by earlier dependencies. An arrow on the path indicates timing in this schedule, which can change for a different schedule.</p>
+  <p id="bw-rules"></p>
+  <p>Each state records two counts of completed jobs. At each step we can take the next eligible X or Y job. Add the continuation counts to find the exact number of complete schedules. Count the paths across each two-job split to get its two probabilities. Every complete schedule counts once. Flipping a coin at each available fork would give different weights.</p>
+  <p>For long lists, the left and right arrows step through complete schedules in lexicographic order, with X first. The path follows the schedule shown. Only selected station labels and a window of the job list are displayed. The point in each tower is a job, its position along the rail is its rank in that crew, and the height separates the two work surfaces. No duration is implied.</p>
+ </details>
+</main>
+</div>
+<div class="hm">
+ <div class="hm-film" id="film">
+  <div class="hm-bound">
+   <video controls playsinline preload="none" poster="poster.jpg" width="1440" height="810" aria-label="Which job comes first? · Silent film with on-screen text">
+    <source src="film.mp4" type="video/mp4">
+    <track kind="captions" srclang="en" label="English" src="captions.vtt">
+    <a href="film.mp4">Open the film</a>
+   </video>
+   <div><p class="hm-kicker">Short film &nbsp; / &nbsp; 42 seconds</p>
+    <h2>Which job comes first?</h2>
+    <p>Watch the model change one step at a time. This silent film includes the explanation on screen.</p>
+    <div class="hm-actions"><a href="film.mp4" download>Save MP4 ↓</a><a href="captions.vtt" download>Captions ↓</a></div>
+    <details><summary>Read the transcript</summary><ol tabindex="0"><li><strong><time datetime="PT0S">0:00</time> &nbsp;Draw a schedule</strong> Each crew works in order. Some jobs must wait for the other crew. There are eight ways to finish these five jobs.</li><li><strong><time datetime="PT7S">0:07</time> &nbsp;A certain bet</strong> Job X3 must wait for Y1. We can predict this pair perfectly, no matter which schedule we draw.</li><li><strong><time datetime="PT14S">0:14</time> &nbsp;A harder question</strong> X1 comes first in five schedules. Y1 wins the other three. No pair comes closer to an even split.</li><li><strong><time datetime="PT21S">0:21</time> &nbsp;Ten jobs, 106 slips</strong> Even the hardest question is predictable on 69 of the slips. The minority share is 37 out of 106.</li><li><strong><time datetime="PT28S">0:28</time> &nbsp;Add more jobs</strong> Keep at most four uncertain neighbors for each job. In these examples the best split inches toward a limit.</li><li><strong><time datetime="PT35S">0:35</time> &nbsp;A limit never reached</strong> Outside the one-third family, the sharp floor lies just above 34.88434595%. No finite workshop in this class reaches it.</li></ol></details>
+   </div>
+  </div>
+ </div>
+ <article class="hm-print" id="guide" tabindex="-1" aria-labelledby="paper-title">
+  <div class="hm-bound">
+   <div class="hm-lead">
+    <p class="hm-kicker">Order theory &nbsp; / &nbsp; Resolution of a stated case</p>
+    <h2 class="hm-paper-title" id="paper-title">The sharp balance gap at incomparability degree four</h2>
+    <p class="hm-standfirst">With at most four uncertain neighbors per job, every eligible workshop has a pair whose less likely order occurs in more than 34.88434595% of all schedules. No finite example reaches the exact floor.</p>
+    <div class="hm-act"><a href="paper.pdf" class="hm-pill">Read the paper · 8 pages ↗</a><a href="#proof">Check the proof</a><a href="#downloads">Get the files</a></div>
+   </div>
+   <div class="hm-row" id="worked-example">
+ <div><p class="hm-kicker">01 &nbsp; / &nbsp; A working example</p><h2>Eight slips of paper</h2></div>
+ <div class="hm-prose"><p>Crew X has three jobs and crew Y has two. Each crew follows its own list. X3 must wait for Y1, and Y2 must wait for X1. Write each possible schedule on a separate slip and shuffle the eight slips.</p><p>Before you unfold one, a friend names two jobs. You predict which comes first. They could choose X3 and Y1, but the rule gives the answer away. X1 against Y1 is harder. Five slips start with X and three with Y. Even the best guess loses three times out of eight.</p><p>Your friend wants the most even split. In bigger workshops, can every question become predictable? The theorem finds the precise limit when each job has at most four others whose order can change.</p><div class="hm-observe"><p><b>Try it.</b> Choose 5 jobs. Compare X3 with Y1, then select Best pair. See how the route can change while the split stays fixed. <a href="#try">Return to the model ↑</a></p></div></div>
+</div>
+   <div class="hm-row" id="statement">
+ <div><p class="hm-kicker">02 &nbsp; / &nbsp; The mathematics</p><h2>Why it works</h2></div>
+ <div class="hm-prose">
+<p class="hm-formula">D₄ = (68257 − 27√433) / 194056</p>
+<p>Each legal schedule has equal weight. For each pair take the smaller of the two possible ordering probabilities, then maximize over pairs. The result always exceeds D₄, about 0.348843459593. We exclude workshops built entirely by placing blocks in sequence, with every job in one block preceding every job in the next. Each block is either one job or three jobs with just one required comparison.</p>
+<ol class="hm-steps"><li><h3>Turn schedules into paths</h3><p>After each step, the possible numbers of finished X jobs form an interval. Its two endpoints each stay or advance. Four possible moves describe the entire strip.</p></li><li><h3>Constrain both ends</h3><p>A putative exception would have one central state separating small tails at every step. Integer certificates rule out 1,517 branches in three short searches.</p></li><li><h3>Force a contradiction</h3><p>One surviving block gives a job five uncertain neighbors. The other forces the workshop to keep growing forever. Reflected strips approach the bound and show it cannot be raised.</p></li></ol>
+<h3>Where this helps</h3><p>Use the eight slips as a test for a program that samples legal schedules. Tossing a fair coin whenever either crew can work biases the sample. Timetables with deadlines or unequal job durations need a separate model.</p>
+<details><summary>Exact statement and limits</summary><p>For every finite poset of width two with incomparability degree at most four, excluding ordinal sums of singletons and the three-element order with exactly one comparison, the balance constant is strictly greater than (68257 − 27√433)/194056. This number is the infimum over that class.</p>
+<h3>Outside this claim</h3><ul><li>Priority for the number or the examples approaching it.</li><li>A new value for the unrestricted width-two problem.</li><li>A proof of the general one-third–two-thirds conjecture.</li></ul></details></div>
+</div>
+   <div class="hm-row" id="credit">
+ <div><p class="hm-kicker">03 &nbsp; / &nbsp; Attribution</p><h2>What this adds</h2></div>
+ <div class="hm-prose">
+<p>The candidate first is the universal lower bound in the degree-four clause of Boren’s Conjecture 6.1. The proposed constant and the limiting examples were already known. The numerical gap to the earlier lower estimate is under 10⁻¹⁰. Closing it settles the exact question.</p>
+<ol class="hm-cite"><li><a href="https://github.com/benboren/width2-balance-bounds/blob/d42b121bf44d3adba363d80532eb97d1c2f673f1/paper/main.tex#L515-L526">Boren · Conjecture 6.1 ↗</a><span>States the target. The same manuscript gives the earlier 0.3488434595 lower estimate and approaching examples.</span></li><li><a href="https://arxiv.org/pdf/2612.29035v2#page=12">Dolores-Cuenca and Mendoza-Cortes · Theorems 3.14–3.15 ↗</a><span>Give a sequence with the same limiting value.</span></li><li><a href="https://github.com/Qalaisa/random-linear-extensions/blob/382781867d8bce2eae2dc37c2a7b8887954b864d/balance-gaps/balance-gaps.tex#L64-L80">Chen · Theorem 1.1 ↗</a><span>Treats the unrestricted infimum, which is smaller.</span></li><li><a href="https://doi.org/10.5281/zenodo.25435625">Ye · Theorems 1.1–1.2 ↗</a><span>Gives the unrestricted result and finite-size uniqueness on a progression.</span></li><li><a href="https://arxiv.org/pdf/1706.04985v2#page=16">Olson and Sagan · Figure 13 ↗</a><span>Already exhibit the ten-point value 37/106.</span></li></ol>
+<p>To the best of our knowledge, the scoped contributions described here are original as of our search through 21 December 2026 UTC. We may have missed earlier or concurrent work. Priority remains unconfirmed.</p>
+<details id="dates"><summary>Dated evidence · UTC</summary><p>Drafts identify what our records show by a given date. Replay times identify when a successful check was recorded. Neither establishes priority.</p><ol><li><strong><time datetime="2026-12-21">2026-12-21</time> · Draft</strong><br>A dated draft states the universal degree-four inequality and the matching infimum. An earlier result for a special family did not cover the whole class.</li><li><strong><time datetime="2026-12-21T04:22:49Z">2026-12-21 04:22:49</time> · Kernel replay</strong><br>The five modules in this edition were recorded as replayed, including the universal lower bound and the limiting construction.</li><li><strong><time datetime="2026-12-21">2026-12-21</time> · Literature review</strong><br>Comparison with the cited work. This is the date of our search. Earlier or concurrent work may exist.</li><li><strong><time datetime="2026-12-21">2026-12-21</time> · Publication</strong><br>First public edition of this preprint, version 1.</li></ol></details>
+<p class="hm-small">The proof sources and verification record are dated 21 December 2026 UTC. This is an AI-assisted preprint without external peer review. <a href="https://github.com/hopperlabs-ai/hopper-math-open-source/issues/new?template=improvement.yml">Send an earlier reference or correction ↗</a></p></div>
+</div>
+   <div class="hm-row" id="proof">
+ <div><p class="hm-kicker">04 &nbsp; / &nbsp; Verification</p><h2>Check the argument</h2></div>
+ <div class="hm-prose">
+<p>Extract the complete study, open the folder named <code>width</code> and run the following command with Python 3.9 or later. No third-party Python packages are required.</p>
+<pre class="hm-proof"><code>python3 -IB check.py lean/Width.lean</code></pre>
+<p>Verifies three finite searches from the certificate tables, checks the endpoint inequalities and evaluates seven reflected examples. The Python proof checks early terminations directly. Lean uses a separate small-order classification.</p>
+<h3>Formal proof</h3>
+<p>Lean 4.35.0 checks 1,129 named declarations including supporting lemmas in this bundle. Compilation and kernel replay concern the formal statements. They cannot establish priority or validate every sentence in the paper.</p>
+<div class="hm-actions"><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/proofs/2026-12-21/v1/width">Read the Lean source ↗</a><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/REPRODUCE.md">Replay instructions ↗</a></div>
+<details><summary>Principal declarations and dependencies</summary><ul><li><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/proofs/2026-12-21/v1/width/FourWidth.lean#L313"><code>WidthTwo.Four.sharp_degree_four</code></a></li><li><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/proofs/2026-12-21/v1/width/FourWidth.lean#L169"><code>WidthTwo.Four.strict_four</code></a></li><li><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/proofs/2026-12-21/v1/width/FourWidth.lean#L58"><code>WidthTwo.Four.spike_five</code></a></li></ul>
+<p class="hm-small">Mathlib revision <code>56a005855ea17e0b0958f73ec801ae140b0a1679</code>. The reported axioms are propositional extensionality, classical choice and quotient soundness. <a href="record.json">Evidence and source hashes</a></p></details></div>
+</div>
+   <div class="hm-row" id="downloads">
+ <div><p class="hm-kicker">05 &nbsp; / &nbsp; Open source</p><h2>Keep a copy</h2></div>
+ <div class="hm-prose">
+<p>The full download includes the article, guide, code, formal sources, film and an offline version of the interactive model. Open <code>exhibit/index.html</code> inside the extracted folder.</p>
+<div class="hm-act"><a class="hm-pill" href="study.zip" download>All files · 8.7 MB ↓</a><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/releases/2026-12-21/v1/width">Browse source ↗</a></div>
+<div class="hm-files"><a href="paper.pdf" download><strong>Research paper ↓</strong><span>paper.pdf · 82 KB</span></a><a href="paper.tex" download><strong>Typesetting source ↓</strong><span>paper.tex · 23 KB</span></a><a href="lean.zip" download><strong>Formal proof ↓</strong><span>lean.zip · 215 KB</span></a><a href="check.py" download><strong>Arithmetic checker ↓</strong><span>check.py · 6 KB</span></a><a href="exhibit.zip" download><strong>Offline 3D model ↓</strong><span>exhibit.zip · 18 KB</span></a><a href="film.mp4" download><strong>Captioned film ↓</strong><span>film.mp4 · 8.1 MB</span></a><a href="captions.vtt" download><strong>English captions ↓</strong><span>captions.vtt · 931 B</span></a><a href="render.mjs" download><strong>Film renderer ↓</strong><span>render.mjs · 10 KB</span></a><a href="README.md" download><strong>Study guide ↓</strong><span>README.md · 9 KB</span></a><a href="CITATION.cff" download><strong>Citation ↓</strong><span>CITATION.cff · 671 B</span></a><a href="record.json" download><strong>Research record ↓</strong><span>record.json · 10 KB</span></a><a href="SHA256SUMS" download><strong>File checksums ↓</strong><span>SHA256SUMS · 1 KB</span></a></div>
+<p class="hm-small">Film settings and captions are in <a href="film.json">film.json</a>. The figure uses <a href="scene.js">scene.js</a> and <a href="style.css">style.css</a>. See the <a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/LICENSE.md">MIT and CC BY 4.0 terms</a> for reuse.</p>
+<h3>Cite this edition</h3>
+<p>HopperLabs. <i>The sharp balance gap at incomparability degree four.</i> Version 1, 21 December 2026. <a href="https://math.hopperlabs.ai/results/width/">Hopper Math</a>.</p>
+<span class="hm-small">PDF fingerprint · SHA-256</span><code class="hm-hash">2a7ad79d8bd05bb3549e1dc2dd9e035d435dd33543bdf99cc52d53dd9cb1bfb1</code>
+<p class="hm-small">HopperLabs used AI assistance for mathematical investigation, proof development, code, illustrations and writing. Read the <a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/CORRECTIONS.md">revision history</a> or <a href="/about#contact">contact the editors</a>.</p></div>
+</div>
+  </div>
+ </article>
+ <div class="hm-foot">
+  <div class="hm-bound">
+   <p class="hm-kicker">Continue exploring</p>
+   <nav class="hm-related" aria-label="More studies from this edition"><a href="/results/annulus/"><span>Spectral geometry</span>When does the second tone win? →</a><a href="/results/surface/"><span>Combinatorics</span>Where two loops meet →</a><a href="/results/entropy/"><span>Probability</span>One lamp, two hidden settings →</a></nav>
+   <p>© 2026 HopperLabs &nbsp; · &nbsp; <a href="/results/">All results</a> &nbsp; · &nbsp; <a href="/about">How we publish</a> &nbsp; · &nbsp; <a href="#try">Back to the model ↑</a></p>
+  </div>
+ </div>
+</div>
+</body>
+</html>

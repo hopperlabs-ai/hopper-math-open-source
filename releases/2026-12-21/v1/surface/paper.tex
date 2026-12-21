@@ -1,0 +1,424 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{102B40}
+\definecolor{teal}{HTML}{006962}
+\definecolor{rust}{HTML}{A44B1C}
+\definecolor{wash}{HTML}{EFF7F6}
+\definecolor{slate}{HTML}{4A6275}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdftitle={Sharp density bounds for locally sparse surface maps},
+  pdfauthor={HopperLabs}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{teal}\textbf{HOPPER MATH}\quad RESEARCH}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Combinatorics \quad / \quad Surface maps}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}HopperLabs \quad / \quad 21 December 2026 UTC}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\start}[2]{\clearpage\noindent{\sffamily\bfseries\large\color{teal}#1\quad}{\sffamily\bfseries\large\color{ink}#2}\par\medskip}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\note}[1]{\par\smallskip\noindent{\small\color{slate}#1\par}}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\rank}{\mathop{\rm rank}}
+\newcommand{\Hh}{\mathrm{H}}
+\newcommand{\Oo}{\mathrm{O}}
+\newcommand{\Dd}{\mathrm{D}}
+\newcommand{\Ll}{\mathrm{L}}
+\newcommand{\Aa}{\mathrm{A}}
+\newcommand{\Mm}{\mathrm{M}}
+\newcommand{\gap}{\mathrm{gap}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\begin{document}\color{ink}
+
+{\fontsize{26}{30}\selectfont\bfseries Sharp density bounds for locally\\[-1pt]sparse surface maps\par}
+\medskip
+{\sffamily\color{teal}\textbf{HopperLabs}\quad / \quad 21 December 2026 UTC \quad / \quad Research preprint\par}
+\bigskip
+\textbf{Abstract.}
+How densely can a graph cover a closed surface if two cycles cannot fit inside a small connected neighborhood? For maps with even face lengths at least six, we determine the full region of real coefficients in a five-parameter density inequality. Four types of three-path subgraphs enter the question. Only three are needed at the sharp endpoint. When every connected subgraph on at most seventeen vertices contains at most one cycle, the optimal slope is $37/30$ already on sphere maps. A spherical example attains the Euler term exactly, and a family of growing bipartite maps forces the slope. We give a discharging proof, finite checks and a Lean formalization.
+
+\topic{The setting.}
+Take a finite connected simple graph of minimum degree at least two, other than a cycle, cellularly embedded on a closed surface. Each face has even length at least six, with repeated sides counted. Write $n,m,f$ for the numbers of vertices, edges and faces, and $\chi=n-m+f$. Let $H_k$ mean that every connected subgraph on at most $k$ vertices has at most one cycle.
+
+Write $\Theta(a,b,c)$ for three internally disjoint paths of edge lengths $a,b,c$ joining the same two distinct vertices. Count copies by edge set, allowing chords. In order, $s,t,r,q$ count
+\[
+ \Theta(2,8,8),\qquad \Theta(2,6,10),\qquad \Theta(4,6,8),\qquad \Theta(4,4,10).
+\]
+\panel{\textbf{Theorem 1 \enspace Exact region.}
+For real $\alpha,A,B,C,J$, the inequality
+\[
+ (8\alpha-2)m+10\alpha\chi\le (10\alpha-3)n+A s+B t+C r+J q
+\]
+holds for every such $H_{16}$ map if and only if
+\[
+ \begin{gathered}
+ \alpha\ge4,\qquad A\ge1,\qquad J\ge0,\\
+ B\ge\max\{0,3/2-\alpha/6\},\qquad
+ C\ge\max\{0,3-2\alpha/3\}.
+ \end{gathered}
+\]
+The same conditions are necessary even on bipartite sphere maps.}
+\textbf{Theorem 2 \enspace Sharp density.}
+Under $H_{17}$ one has $30m+40\chi\le37n$. Even on bipartite sphere maps one cannot increase $40$ with the other constants fixed, or replace $37/30$ in $m\le (37/30)n+O(1)$ by any smaller number.
+
+\note{The theorems concern combinatorial maps. They give no new bound for actual thrackle drawings. The formal statements have passed Lean verification. This preprint has not been peer reviewed.}
+
+\start{1}{Why one more vertex changes the bound}
+The four thetas each have $18$ edges on $17$ vertices. They can occur under $H_{16}$, but $H_{17}$ excludes all of them. To see what this costs, compare two decagonal faces meeting exactly along a path of one or two edges. The union drops from $18$ to $17$ vertices exactly when the shared path acquires a middle vertex.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(375,83)
+\linethickness{1.25pt}
+\color{teal}
+\qbezier(16,39)(84,97)(152,39)
+\qbezier(220,39)(288,97)(356,39)
+\color{rust}
+\qbezier(16,39)(84,-19)(152,39)
+\qbezier(220,39)(288,-19)(356,39)
+\color{ink}
+\put(16,39){\rule{136pt}{1.25pt}}\put(220,39){\rule{136pt}{1.25pt}}
+\put(16,39){\makebox(0,0){\large$\bullet$}}\put(152,39){\makebox(0,0){\large$\bullet$}}
+\put(220,39){\makebox(0,0){\large$\bullet$}}\put(356,39){\makebox(0,0){\large$\bullet$}}\put(288,39){\makebox(0,0){\large$\bullet$}}
+\put(84,77){\makebox(0,0){\footnotesize 9}}\put(84,48){\makebox(0,0){\footnotesize 1}}
+\put(84,1){\makebox(0,0){\footnotesize 9}}
+\put(288,77){\makebox(0,0){\footnotesize 8}}\put(288,48){\makebox(0,0){\footnotesize 2}}
+\put(288,1){\makebox(0,0){\footnotesize 8}}
+\end{picture}\par
+\smallskip
+\makebox[200pt]{$10+10-2=18$ vertices}\makebox[200pt]{$10+10-3=17$ vertices}
+\end{center}
+\note{\textbf{Figure 1.} Labels give path lengths. Interior vertices on the outer paths are suppressed. The common path is drawn horizontally. Chords outside these edge sets do not affect the counts.}
+The case $\alpha=4$ of Theorem 1 is
+\begin{equation}
+ 30m+40\chi\le37n+s+\tfrac56 t+\tfrac13 r. \tag{1}
+\end{equation}
+Thus $s=t=r=0$ already suffices. In particular, $\Theta(4,4,10)$ may be present. The coefficient of $q$ can vanish, yet making it negative fails for some maps no matter how large the other coefficients are.
+
+\topic{Relation to earlier work.}
+Filkovi\'c~\cite[Prop.~4.4]{fil} gives $4m\le5(n-\chi)$, the limiting direction here. Song's corner count~\cite{song} gives the $\alpha=9$ row on the sphere and projective plane, $70m+90\chi\le87n+s$. Iansen~\cite{ian} studies the same structural assumptions on the sphere and projective plane, obtaining $46m+60\chi\le57n+s+d$, where $d$ counts two disjoint octagons joined by a path of length two. At $\alpha=6$ our term in place of $d$ is $t/2$. These are different statistics. Lee~\cite{lee} gives a related bound with the additional assumption $t=0$, retaining a high-degree term.
+
+A plane thrackle has the further requirement that every two edges meet exactly once, either at an endpoint or at a proper crossing. The face structure in this paper belongs to the cellular map, not to the regions cut out by that drawing. Daley~\cite{dal} lists all four theta exclusions for thrackles. Houlberg~\cite{hou} reports stronger drawing bounds using further hypotheses. None of these geometric or computational exclusions enters our proof. Our question is what follows from the map hypotheses alone.
+
+\topic{Strategy.}
+We obtain the three endpoint inequalities at $\alpha=4,9/2,9$ by counting degree-two corners. Two exceptional face patterns require transfers at $\alpha=4$. The remaining values follow by interpolation. Finite maps and families of parallel paths then force every restriction on the coefficients.
+
+\start{2}{Incidences and degree-two corners}
+A map can be specified by flags, one for each end of every facial side. Moving along a side exchanges its two flags. Moving around a corner exchanges the two flags there. Each vertex--edge incidence has two flags, each face has one closed walk, and the cyclic link at each vertex is connected. This allows twists and repeated facial visits. All the arguments below count incidences with multiplicity.
+
+\topic{Short walks.}
+A facial walk cannot immediately reverse an edge. Such a turn would isolate that incidence in a vertex link of degree at least two. A boundary walk of length at most $16$ therefore has connected support of minimum degree two. By $H_{16}$ the support is a single cycle. Two traversals or a second face on the same cycle would exhaust the two sectors between its edges at every vertex. That would make the graph a cycle. Hence all faces through length $16$ are distinct simple cycles.
+
+Two distinct intersecting cycles of lengths $a,b$ have at most $a+b-17$ common vertices, since their union contains two cycles. A shared path of $a+b-18>0$ edges uses the entire intersection and produces a theta. Disjoint cycles have distance at least $18-a-b$ by adjoining a shortest path. These observations also apply to nonfacial cycles.
+
+\topic{Runs.}
+Call faces of lengths $6,8,10$ short and denote them by $\Hh,\Oo,\Dd$. All others are long. Every side of an $\Hh$ or $\Oo$ faces a long face. Read the sides of a long face of length $d$ in cyclic order, recording the face across each edge. A run is a maximal interval facing the same short face. A run facing length $a$ has at most $\min(a,d+a-18)$ edges, by intersection for $d\le16$ and by simplicity of the short face otherwise.
+
+Between successive runs restricted to $\Hh,\Oo$, the gaps have length at least $6,4,2$ for $\Hh\Hh,\Hh\Oo,\Oo\Oo$ respectively. Two sides separate $\Hh$ from $\Dd$. For a return to the same short cycle, the intervening walk of length $g$ avoids its edges. Their union has minimum degree two, some vertex of larger degree, and at most $a+g-1$ vertices. Thus $g\ge18-a$. In particular, two octagon runs on a $12$- or $14$-face use distinct octagons.
+
+\topic{The local quantities.}
+For each long face $F$ let $h,o$ count the sides opposite $\Hh,\Oo$. Set
+\[
+ u=d-10-\tfrac23 h-\tfrac14 o,\qquad \sum_F u=2m-10f.
+\]
+Indeed the subtractions restore the missing terms $6-10$ and $8-10$ of the short faces. Give each degree-two vertex one unit divided equally among its long corners, if any. Let $Q$ be the amount received by $F$. An internal corner of a short run contributes at most one. A corner touching a long-facing side contributes at most a half. A change of opposite face contributes zero, since a degree-two vertex cannot make such a change.
+
+A degree-two vertex with no long corner must be between two decagons sharing two edges. Intersection forces exactly a $\Theta(2,8,8)$ with this vertex the unique midpoint of the shared path, so at most $s$ vertices are missed.
+
+\start{3}{Transfers at the sharp endpoint}
+For each long face subtract $1/2$ from $Q$ at every switch between $\Oo$ and $\Dd$. Call the result $W$. Such a switch needs degree at least four, since its two short faces cannot share an edge. We will pay for these credits from the total vertex excess $E=\sum_v\max(0,\deg(v)-3)$.
+
+On $12$-faces only, let $x$ count $\Oo$ runs of length two, and $y$ count $\Dd$ runs of length four. Elsewhere set $x=y=0$. Each gives a theta by the intersection rule. The two cycle lengths identify the two cycles uniquely in their union, so $\sum x\le t$ and $\sum y\le r$.
+
+\panel{At $\alpha=4$ the available balance on $F$, in twelfths, is
+\[
+ S=48u+10x+4y-12W.
+\]
+We show that the total deficit is covered by the other balances and the remaining excess. A full block has all its internal corners at degree two. We write $\Ll_j$ for $j$ long-facing sides, and $\Oo_j$ etc.\ for runs of the indicated lengths.}
+The checks in Sections 4--7 leave exactly two patterns that may need help, up to rotation and reversal. Both are full $14$-faces.
+\begin{center}
+\begin{tabular}{clccc}
+\toprule
+Type & Cyclic word & $u$ & $W$ & $S$\\
+\midrule
+$\Mm$ & $\Hh_2\,\Ll_4\,\Oo_4\,\Ll_4$ & $5/3$ & $7$ & $-4$\\
+$\Aa$ & $\Oo_4\,\Ll_2\,\Oo_4\,\Dd_4$ & $2$ & $17/2$ & $-6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{Type $\Mm$.}
+At each $\Ll_4$ request two twelfths from an endpoint of degree at least four if possible. Otherwise both endpoints are cubic, and we ask the face opposite that block. Fullness keeps the opposite face constant along the path. At a cubic endpoint the same short sector continues across to that face, so the request arrives in a length-four gap between $\Hh$ and $\Oo$. Different requests use different gaps.
+
+Two $\Mm$ faces cannot be opposite across such a path with cubic ends. They would meet the same hexagon and octagon. Their complementary octagon arcs end at the same vertex. Their two hexagon arcs of length two end at distinct vertices of the hexagon. The two remaining four-edge paths have degree-two interiors, so they cannot merge. They would give an off-hexagon return of length eight, contradicting $g\ge12$.
+
+\topic{Type $\Aa$.}
+Request six twelfths at one $\Ll_2$ endpoint of degree at least four or one $\Dd_4$ endpoint of degree at least five if possible. Otherwise call the face active. Its $\Ll_2$ endpoints are cubic, and its $\Dd_4$ endpoints have degree four. Active faces receive the transfers described next.
+
+\start{4}{The two ends of an active interval}
+The face opposite an active $\Aa$ across $\Ll_2$ sees both its octagons, by the cubic ends. It cannot be a $14$-face using the complementary four edges on both. Otherwise its remaining four-edge path would join the endpoints of the original $\Dd_4$. If this path leaves the decagon, its union with the decagon violates $H_{16}$ on at most $13$ vertices. If it stays on the decagon it must be the original $\Dd_4$, whose two incidences are taken.
+
+In particular an octagon of an active $\Aa$ belongs to no other $\Aa$. A second such face would use the remaining four edges and, at the cubic end, would have to be the opposite face just excluded. At either $\Dd_4$ endpoint of an active face the cyclic sectors are $\Oo,\Aa,\Dd,F$ with $F$ long. Mark the $\Oo$--$\Dd$ switch on $F$. Each octagon contributes at most one mark since it meets at most one active face in this role, with only one endpoint on $\Dd$. If the marked octagon run on $F$ has length four, its far end at the cubic vertex forces $F$ to follow the whole $\Ll_2$ across to the other octagon. Thus a marked run of length four forces at least two octagon runs. On a $14$-face with two such runs of length four there are no marks. In particular neither $\Aa$ nor $\Mm$ receives a mark.
+
+\topic{Price of a mark.}
+Let $j$ be the length of the decagon run on $F$ at the marked switch. Discount a three-edge run when its far end on $F$ switches to another decagon. Transfer the following amounts in twelfths from $F$ to the active face.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Run length & $1,2$ & $3$ & $4$ & $\ge5$\\
+\midrule
+Transfer & $5$ & $3$ (discounted to $1$) & $1$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On a decagon the active four-edge intervals cannot touch. A common endpoint would have degree four with a single opposite octagon used by both active faces. If there are two intervals, the two gaps have one edge each. If there is only one interval, the two adjacent runs on the remaining six edges either coincide with length six or have lengths with sum at most six. In particular one run with two marked ends is either a single edge or has length six. To see the latter assertion directly, endpoints belonging to the same interval force its entire complement, while different intervals leave only the two one-edge gaps.
+
+The two payments for an active interval total at least six unless the runs both have length three and one or both are discounted. In that case the runs meet. At a discounted end a cubic vertex would make the next edge of the original decagon face the other decagon at that switch. Instead it faces a long face in the other three-edge run. The vertex thus has degree at least four. Take two additional twelfths at this switch for each discount needed. A switch can serve both its runs, at most four twelfths in all. This finishes the description of the transfers. It remains to verify that each payer can afford them.
+
+\start{5}{The twelve-sided faces}
+There is no hexagon run on a $12$-face. A decagon run has at most four sides and an octagon run at most two. First suppose that there are no octagon runs. A decagon run of length $j$ uses at most $12(j-1)\le8j+4[j=4]$ twelfths in internal corners. Long-facing sides cost at most six each, even if the entire boundary faces long faces. Changes cost zero. As $u=2$, these estimates give $S\ge0$.
+
+Now suppose that there are $z$ single and $x$ double octagon runs. There are $z+x$ gaps. For a gap of length $g$ write $W_g$ for its internal corner weight after subtracting $1/2$ for each end facing a decagon, $y_g$ for the number of four-edge decagon runs, and $P_g$ for its outgoing payments at marked ends. Since $W\le x+\sum W_g$ and $\sum g=12-z-2x$,
+\[
+ S-\sum P_g\ \ge\ 6z+\sum \delta_g,\qquad
+ \delta_g=8g-10+4y_g-12W_g-P_g.
+\]
+Split the gap into decagon runs and long-facing blocks. Before the fixed subtraction of ten, credits and payments, their minimum contributions are
+\begin{center}
+\begin{tabular}{c|ccccc}
+Block & $\Dd_1$ & $\Dd_2$ & $\Dd_3$ & $\Dd_4$ & $\Ll_j$\\
+\hline
+Minimum & 8 & 4 & 0 & 0 & $2j+6$
+\end{tabular}
+\end{center}
+For a single block, $g\ge2$. A long block gives $\delta_g\ge2g-4$. A decagon block has at most one mark by Section 4. The two credits add twelve, and after payment the minima for lengths $2,3,4$ are $1,-1,1$. The negative value requires a mark.
+
+For several blocks, each end facing a decagon contributes at least three including its credit of six and its possible payment. If any block faces a long face, it contributes at least eight, so $\delta_g\ge1$. Otherwise both end blocks merit the discount whenever their length is three. Each then gives at least six if unmarked and at least five if marked. Thus $\delta_g\ge0$, with $\delta_g\ge1$ if at most one end is marked.
+
+There are at most four gaps since each consumes at least two sides and its preceding run at least one. Any $z>0$ therefore covers all losses. If $z=0$, the number of double runs is one, two or three. With one the gap has length ten, and with three all gaps have length two. With two, only the split $3+5$ can be troublesome. A deficit at the three-gap uses a mark, leaving at most one at the five-gap. The latter saves at least one by the preceding estimates. This pays every mark on every $12$-face.
+
+\topic{Two other endpoints.}
+For $\alpha=9/2$ or $9$ put $b=\alpha/6$. A decagon run of length $j\le4$ uses at most $j-1\le bj$ units. Long blocks also meet the per-side bound, so in the absence of octagons $W\le12b$. With octagons we need the following slightly sharper estimate.
+
+\start{6}{Longer faces and the two exceptional patterns}
+For each gap on the $12$-face, $W_g\le bg-(2b-1/2)$. At $b=3/4$, two decagon ends give the required full credit. One such end and one long-facing end save at least $1/2+b$. Two separate long blocks save at least $2b$. A single all-long block saves $bg-(g-1)/2\ge1$. At $b=3/2$ use
+\[
+ W_g\le\max\{(g-1)/2,g-2\}.
+\]
+Indeed a block of long-facing sides alone gives the first term. Otherwise at least one internal change or two half-credits give the second. With $o-x$ gaps and $o\ge2x$, this gives for both values of $b$
+\[
+ W\le x+b(12-o)-(2b-1/2)(o-x)
+ \le \alpha(2-o/4)+(3/2-b)x.
+\]
+In particular $u\ge0$, since $o\le6$ on a $12$-face.
+
+\topic{No hexagon on a face of length $d\ge14$.}
+Let $k$ count octagon runs. A mark costs at most five twelfths, already covered by a credit of six whenever $Q\le4u$. With $k=0$, $Q\le d\le4(d-10)$. With $k=1$, $o\le d-10$ and $Q\le d-2\le3(d-10)\le4u$. With $k\ge2$ we have $o,Q\le d-2k$ by gap lengths and changes, hence
+\[
+ 4u-Q\ge2d-40+4k.
+\]
+This suffices for $d\ge16$. There are no transfers from type $\Mm$ gaps in this case because such a gap needs a hexagon.
+
+At $d=14$ each gap has the bound $\max\{(g-1)/2,g-2\}$ above, which is at most $g-3/2$. Thus $W\le14-5k/2$. For $k\ge3$, $4u-W\ge9k/2-12\ge5k/12$. This covers all marks. With $k=2$ we have $W\le9$ and $o\le8$. If $o\le6$ at least one unit is spare, covering both marks.
+
+If $o=7$ the gaps are $2+5$ or $3+4$, and $W\le17/2$. For equality the shorter gap must be a full $\Ll_2$ and the longer a full $\Dd_5$. Indeed a mixed five-gap has a change and at least one half-credit or two changes. A five-gap entirely facing one decagon pays at most three per mark, so the six remaining twelfths suffice. A smaller $W$ is at most eight by half-integrality.
+
+If $o=8$ there are no marks by Section 4. The gaps are $2+4$ or $3+3$. Again $W\le17/2$. Exceeding eight forces a full $\Ll_2$ and a full $\Dd_4$, with both octagon runs also full. This is precisely $\Aa$ and its six twelfths were accounted for in Sections 3--4.
+
+\start{7}{Faces incident to a hexagon}
+Suppose now that $d\ge14$ and some sides face hexagons. Write $\ell$ for the number of hexagon runs and $k$ for the number of octagon runs. Then $h\le d-12$ by the run bound for one hexagon run or by the two gaps of length at least six between successive hexagon runs when $\ell\ge2$.
+
+If $k=0$, choose a gap between hexagon runs, including a return to the same run if necessary. Its first two and last two sides face long faces. The two endpoint corners vanish and four distinct internal corners weigh at most a half. Hence $Q\le d-4\le4(d-6)/3\le4u$. No requests apply.
+
+If $k\ge1$, take two changes between hexagon and octagon runs in cyclic order. The gap at each change saves at least $7/2$ against one unit per corner. Both endpoints contribute zero. The first two internal corners from the hexagon end weigh at most a half each, since the first two sides face long faces. The last internal corner is distinct, since the gap has length at least four. This last corner weighs at most a half if the last side faces a long face. Otherwise a half-credit applies at the octagon end. Thus $W\le d-7$.
+
+The gaps together use at least $2k+6\ell$ sides, as follows by summing the separation bounds. Since $o\ge k$, we have
+\[
+ 4u-W\ge d/3-33+7k+16\ell.
+\]
+For $k+\ell\ge3$ the right side is at least $5k/12+(k+\ell)/6$, enough for all marks and all possible two-twelfth transfers across gaps.
+
+\topic{One run of each kind.}
+When $k=\ell=1$, use $h\le d-12$ and $h+o\le d-8$ to obtain
+\[
+ 4u-W\ge (d-15)/3.
+\]
+This suffices for $d\ge18$. If either integer constraint is slack, the estimate improves by at least one. This is enough at $14$ and $16$ too, since a mark and two gap transfers cannot coexist. A mark uses a decagon-facing end and so excludes a full long block there. The maximum expense in that case is seven twelfths.
+
+It remains to treat $h=d-12$ and $o=4$. Both gaps have length four, with no mark possible by Section 4. At $d=16$ the four spare twelfths cover both gaps. At $d=14$ we have $u=5/3$. The interiors of the two short runs give at most four units in total. Each gap gives at most $3/2$ after credits, with equality only for a full $\Ll_4$. Indeed the first two sides face long faces, so a final decagon entails a change and a half-credit.
+
+Thus $W=7$ gives exactly $\Mm$. It receives no request from another $\Mm$ by Section 3. When $W=13/2$ there are two spare twelfths and at most one gap transfer, since two full $\Ll_4$ gaps would make $W$ integral. At $W\le6$ both transfers are affordable. This completes the local analysis at $\alpha=4$.
+
+\start{8}{Summing the local estimates}
+\topic{Vertex excess.}
+At a vertex of degree $p\ge4$, reserve one slot of six twelfths for each $\Oo$--$\Dd$ credit, and one for each long corner asked directly for funds. Each such request costs at most six. A $\Dd$--$\Dd$ switch may be asked twice, at most two per side. It is distinct from the $\Oo$--$\Dd$ credits and from the endpoints of a long block adjacent to a hexagon or octagon. At a $\Dd_4$ endpoint of an $\Aa$ an extra slot beside the credit can be needed only for $p\ge5$.
+
+At most $2(p-3)$ slots are used. Here are the small cases and the general estimate.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item For $p\ge6$ let $b$ count short sectors. Each credit uses two short incidences and each short sector supplies at most two, so there are at most $b$ credits. At most $p-b$ long sectors can request funds, and $p\le2(p-3)$.
+\item For $p=5$ with no credit, a direct request needs a short sector and hence at most four long sectors can request. With a credit and at least three short sectors, there are at most two long sectors with two slots each. With exactly two short sectors they are an octagon and a decagon. Every request or credit is then on one of the two long sectors adjacent to the octagon.
+\item At $p=4$ a credit forces cyclic sectors $\Oo,\Ll,\Dd,\Ll$, giving two credits and no extra requests. Without credits a $\Dd$--$\Dd$ switch excludes both hexagons and octagons, leaving at most two switches. Otherwise only a long-facing endpoint adjacent to $\Hh$ or $\Oo$ can request. One such short sector permits at most two requests. Two such sectors must alternate with long sectors, leaving no long-facing endpoint.
+\end{itemize}
+\topic{The three rows.}
+With $n_2$ the number of vertices of degree two, the degree sum gives $n_2=3n-2m+E$. Transfers between faces cancel. By the vertex bound and $\sum x\le t,\ \sum y\le r$, the endpoint $\alpha=4$ gives
+\[
+ 3n-2m+E\le s+\sum_F Q\le s+4(2m-10f)+5t/6+r/3+E.
+\]
+This is (1). At lengths $d\ge14$, $u\ge0$ by the run and separation bounds, and $W\le4u$ before outgoing payments except at $\Aa,\Mm$, where $W/u$ is $17/4,21/5$. These ratios are below $9/2$. Together with Sections 5--6 we may therefore sum at $9/2$ and $9$ without transfers, keeping just the vertex credits. Substitution of $f=m-n+\chi$ gives
+\[
+ 34m+45\chi\le42n+s+3t/4,\qquad 70m+90\chi\le87n+s.
+\]
+Interpolate linearly on $[4,9/2]$ and $[9/2,9]$. Above nine the derivative of the left side minus the count-free right side is $8m+10\chi-10n=-\sum u\le0$. This proves sufficiency.
+
+\start{9}{Witnesses for the four finite restrictions}
+For each row of the table we give a connected bipartite sphere map. The number $\sigma$ is the smallest number of vertices in a connected subgraph containing two distinct cycles.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Map & $n$ & $m$ & $\sigma$ & $s$ & $t$ & $r$ & $q$ & Faces by length\\
+\midrule
+Prism &24&27&17&0&0&6&0& $10^3\,12^2$\\
+Dodecahedron &50&60&17&30&0&0&0& $10^{12}$\\
+Truncated octahedron &60&72&17&0&24&0&0& $8^6\,12^8$\\
+Polar sphere &140&170&18&0&0&0&0& $10^{22}\,12^{10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{\textbf{Table 1.} Exponents give multiplicities. All four maps attain equality in (1).}
+In a triangular prism replace each edge of the two triangular rims by a path of length four and leave the three joining edges unchanged. In the ordinary dodecahedron and truncated octahedron subdivide every edge once. These operations give the first three rows with the inherited face boundaries.
+
+For the last row take the ten quadrilateral sides of a decagonal prism. In each put a centre joined to the four corners. Triangulate each cap by adding a pole joined to all ten rim vertices. Take the sphere dual, and replace each edge dual to a centre incidence by a three-edge path. There are $60$ triangles and $90$ primal edges, including $40$ centre incidences. This yields $60+80=140$ vertices and $90+80=170$ edges. Each centre gives a $12$-face. Each rim vertex has six incident primal edges, two stretched in the dual, giving a decagon. The two poles contribute the other two decagons.
+
+\topic{Reproducible finite check.}
+The accompanying \texttt{check.py} constructs the face walks and checks edge multiplicities, connected vertex links, Euler characteristic, connectivity and a two-coloring. For the remaining columns it enumerates every simple cycle of length at most $17$ by depth-first search, starting at the least vertex and taking one orientation. For each pair of cycles take the size of the union, adding the distance minus one if disjoint. A minimum of $17$ or $18$ is exact since every omitted cycle already has at least $18$ vertices.
+
+The intersection of distinct simple cycles is a linear forest. If they share $j>0$ edges and $j+1$ vertices, the intersection is one path and their union is a theta. For cycle lengths $a,b$ record the sorted triple $(j,a-j,b-j)$ and deduplicate by union edge set. Every counted theta has all three cycles of length at most $16$, so this search is exhaustive for Table 1.
+
+\topic{Substitution.}
+The first three rows force $C\ge3-2\alpha/3$, $A\ge1$ and $B\ge3/2-\alpha/6$ respectively. The polar row gives left minus right equal to $20(4-\alpha)$, forcing $\alpha\ge4$. Its equality under $H_{17}$ also shows the Euler coefficient $40$ cannot increase.
+
+\start{10}{Why no signed discount is possible}
+To force the signs of $B,C,J$, consider three families of planar graphs. Fix a row of Table 2 and $k\ge1$. Between terminals $X,Y$ place $k$ ordinary six-edge paths and $k$ split lanes. In a split lane, start with a path of length $h$ from $X$ to a port, continue along either of two disjoint arcs of lengths $a,b$ to a second port, and go by a path of length $h$ to $Y$. Interiors of all designated paths are distinct. The two arcs give the inner cycle of the lane.
+\begin{center}
+\begin{tabular}{cccccccr}
+\toprule
+Type & $a$ & $b$ & $h$ & $c=6+2h$ & $a+2h$ & $b+2h$ & Copies\\
+\midrule
+$q$ &4&4&2&10&8&8& $k^2$\\
+$t$ &2&6&2&10&6&10& $k(2k-1)$\\
+$r$ &4&6&1&8&6&8& $k(2k-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{\textbf{Table 2.} Each family has only the indicated type among the four counted thetas.}
+Lay the lanes in separate strips on the sphere. Every cycle is either an inner cycle or the union of two terminal paths from different lanes. Indeed each component off $X,Y$ has just one connection to each terminal. All cycles are even and of length at least eight, giving bipartiteness and the required face lengths. Direct counting gives $n=15k+2,\ m=18k$.
+
+\topic{Local sparsity.}
+Two inner cycles are disjoint at distance $2h$ and need at least $2(a+b)+2h-1\ge19$ vertices to connect them. An inner cycle and a terminal cycle either are disjoint with at least $20$ vertices in total, or the terminal cycle uses that lane. In the latter case the exterior path between its ports has length at least $6+2h=c$, giving at least $a+b+c-1=17$ vertices. Two terminal cycles using three or more lanes contain three internally disjoint terminal paths of lengths at least six, again needing at least $17$ vertices. If the same two lanes are used, a difference in the chosen arcs produces an inner cycle, already covered. This proves $H_{16}$.
+
+\topic{Counting copies.}
+Every target theta contains an eight- or ten-cycle, necessarily an inner cycle. Its two branch vertices must be the ports since all other vertices on that cycle have degree two. The two arc lengths thus select just the row indicated. The third path has to use a six-edge route through a different lane. There are $k$ such choices for type $q$ and $2k-1$ for types $t,r$, including the shorter route through each other split lane in the latter two cases. The inner cycle is uniquely determined by the completed theta. This proves Table 2.
+
+The count-free left minus right side equals $6+(9-6\alpha)k$. A negative coefficient on the sole nonzero count would bound this linear function above by a negative quadratic for all $k$, an impossibility. This proves necessity in Theorem 1.
+
+\start{11}{A periodic construction for the sharp slope}
+The polar sphere fixes the Euler term. To force a slope even when an arbitrary additive constant is allowed, we construct arbitrarily large sphere maps. The following planar construction gives an independent route to the slope assertion formalized with capped bands in Lean.
+
+\topic{A triangulated tile.}
+Use the points $T_i=(i,1), B_i=(i,0)$ for $0\le i\le8$, along with $H=(4,2)$ and $I=(4,-1)$. Include all sides of the eight unit squares between the rows. Join the centre of each square to its four corners. Join $H$ to all upper points and $I$ to all lower points. Translate this pattern by all integer combinations of $(9,0)$ and $(0,4)$. Denote neighboring tiles by superscripts $E,N,NE$. Fill the gaps with the eight triangles per tile shown here.
+\[
+\begin{array}{ll}
+ T_0\,H\,B_8^N,\quad H\,T_8\,B_8^N,&
+ T_0\,B_8^N\,I^N,\quad T_0\,I^N\,B_0^N,\\
+ T_8\,B_8\,B_0^E,\quad T_8\,B_0^E\,T_0^E,&
+ T_8\,T_0^E\,B_0^{NE},\quad T_8\,B_0^{NE}\,B_8^N .
+\end{array}
+\]
+The segment $T_0B_8^N$ passes between the two fan apices at their common abscissa. The other two pairs of triangles split rectangles along a diagonal. Thus the listed triangles tile the plane without crossings.
+
+\topic{The stretched dual.}
+Take the dual and stretch the edges crossing centre incidences to length three as in Section 9. There are $56$ triangles and $84$ primal edges per period, of which $32$ meet centres. Each of the fourteen row-interior vertices has degree six with two centre neighbors. Each of the four row ends has degree eight with one centre neighbor. The two apices have degree ten with none. This gives $20$ decagons and $8$ dodecagons per tile. All simple cycles are even by summing the perimeters of enclosed faces. The counts per tile are
+\[
+ n_0=56+64=120,\qquad m_0=84+64=148,\qquad m_0/n_0=37/30.
+\]
+
+\topic{Short cycles.}
+Give edges of the cubic dual weight one or three before subdivision. The finite search in \texttt{test\_period} takes each triangle in the reference tile as root. It extends each vertex-simple path of weight below twelve by every possible edge, testing closure up to total weight twelve. A vertex records its triangle and both tile offsets. No wrapping is permitted. Compare the two neighbors of the root lexicographically to keep just one orientation.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Cycle weight & 10 & 10 & 10 & 12\\
+Cubic vertices & 6 & 8 & 10 & 4\\
+Facial cycles per tile & 14 & 4 & 2 & 8\\
+Rooted cycles found & 84 & 32 & 20 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{\textbf{Table 3.} All other bins through weight twelve are empty. Each facial orbit supplies one root per cubic vertex since a finite cycle has no nontrivial translational symmetry. The counts exhaust the search.}
+
+\start{12}{From a plane tiling to finite sphere maps}
+\topic{Checking $H_{17}$.}
+The periodic graph has girth ten. Two cycles disjoint or meeting only at a vertex require at least nineteen vertices. If distinct cycles meet at two or more vertices, follow an excursion of one off the other between two distinct common vertices to obtain a theta. A theta on at most seventeen vertices would have total branch length at most eighteen. Its three even cycle lengths sum to at most $36$. Since each is at least $10$, the two shortest must have lengths $(10,10)$, $(10,12)$ or $(12,12)$.
+
+By Table 3 those two cycles are facial. If they have lengths $a,b$, their common branch must have length at least $a+b-18$. The three cases therefore require a shared path of length at least $2,4,6$ respectively. In the dual of the simple triangulation two faces can share at most one original edge. Two decagons can share only an unstretched edge, a decagon and a dodecagon can share at most one stretched edge of length three, and centres are nonadjacent. The possible maxima are thus $1,3,0$. This excludes all three cases.
+
+\topic{Finite patches.}
+Choose the $28k^2$ primal vertices in a $k$-by-$k$ square of tiles. Retain all the dual face boundaries corresponding to those vertices, including whole stretched edges. This union is connected because the selected primal vertices are connected, and shared primal edges give shared dual sides. Every retained vertex lies on a cycle. The unselected primal vertices are connected as well, since the complement of the tile square in the integer grid is connected. The unselected faces therefore merge into a single exterior face. There are exactly $28k^2$ bounded faces.
+
+The resulting finite planar graph inherits $H_{17}$, bipartiteness and girth at least ten. Its exterior boundary is an even closed walk with no immediate reversal and hence has length at least ten. Capping the outside gives a sphere map. It is not a single cycle.
+
+Each tile has $75$ internal primal edges and, counted once per translation orbit, $3$ eastward, $5$ northward and $1$ northeastward edge. The boundary cut has $2(3k+5k+2k-1)=20k-2$ edges. Summing degrees inside the square gives $168k^2$, so the number of primal edges with at least one endpoint selected is $(168k^2+20k-2)/2$. The $32k^2$ stretched edges all lie within tiles. Euler's relation now gives
+\[
+ m=148k^2+10k-1,\qquad n=m-28k^2+1=120k^2+10k.
+\]
+\panel{\textbf{Conclusion.}
+The quotient $m/n$ tends to $148/120=37/30$. For each $c<37/30$ the difference $m-cn$ tends to $+\infty$. No fixed additive constant can repair the smaller slope. Together with the polar sphere and (1), this proves Theorem 2.}
+\note{The computable part of this argument concerns only the finite cycle searches of Tables 1 and 3. The passage to all patch sizes uses the geometric construction and the preceding counting argument.}
+
+\start{13}{Verification, attribution and sources}
+\topic{Formal statement.}
+The supplied \texttt{lean/Surface.lean} uses finite graph and flag data, with Euler characteristic defined by counts. Its side and corner involutions encode the face walks and vertex links. The proof checks the inequalities for those data. It does not verify a geometric drawing model. The discharging details in the formal development use equivalent aggregate charges. Its witnesses for the asymptotic slope are bipartite bands with $120k+14$ vertices and $148k+14$ edges for $k\ge2$, distinct from the square patches above.
+
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Statement & Selected declaration in namespace \texttt{Surface}\\
+\midrule
+Exact region & \texttt{Strips.Net.Exact.concrete\_region}\\
+Bipartite necessity & \texttt{Graph.Flags.colored\_region}\\
+Density under $H_{17}$ & \texttt{Graph.Flags.count\_free}\\
+Optimal Euler coefficient & \texttt{Graph.Flags.colored\_euler}\\
+Unbounded sharp family & \texttt{Graph.Flags.colored\_slope}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Lean 4.35.0 source passed compilation and a separate kernel replay. The retained record covers 919 named declarations including supporting lemmas. For the independent finite checks, run \texttt{python3 -IB check.py}. It checks the examples in Table 1, twelve finite strip examples and the weighted periodic enumeration. These checks cover the formal statements and the indicated finite examples. They cannot establish priority or validate every step in the prose independently.
+
+\topic{Research record.}
+HopperLabs prepared this AI-assisted research preprint. The archived proof packet is dated 21 December 2026, 04:17 UTC. In the literature examined through 21 December 2026 we found no earlier proof of the full signed region for this normalization or of the sharp $H_{17}$ slope under just these hypotheses. These are provisional originality assessments. We may have missed earlier or concurrent work. We welcome corrections and will credit earlier results in a dated revision.
+\href{https://math.hopperlabs.ai/about#contact}{Report an earlier reference.}
+
+\begingroup
+\small
+\renewcommand{\refname}{Sources and related preprints}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{fil} I. Filkovi\'c. \emph{Conway's thrackle conjecture, an upper bound of $5n/4$}. 2026. \href{https://arxiv.org/abs/2612.01414}{arXiv:2612.01414}.
+\bibitem{song} X. Song. \emph{Decagon pairs and an improved upper bound for thrackleable graphs}. 2026. \href{https://arxiv.org/abs/2612.06932}{arXiv:2612.06932}, Theorem 1.
+\bibitem{ian} L. Iansen. \emph{Joint obstruction counts and density bounds for locally sparse graphs on surfaces}. 2026. \href{https://doi.org/10.5281/zenodo.25091089}{doi:10.5281/zenodo.25091089}, Theorems 1 and 3.
+\bibitem{lee} L. Lee. \emph{Excluding $\Theta(2,6,10)$ from topological thrackles}. 2026.
+\href{https://github.com/skoll43/theta2610/blob/92ac69eb944610c8fd43f3f7de6fd0b532b366f0/thrackle.tex\#L604-L738}{Manuscript, counting argument}.
+\bibitem{dal} B. Daley. \emph{A $50/41\,(n-1)$ edge bound for planar thrackles and non-thrackleability of $\mathrm{DB}(10,10,0)$}. 2026.
+\href{https://github.com/brian-egra/conway-thrackle-50-41/blob/07fa52c1f785e1fd7c8ef0927478accece24592b/paper/paper.tex\#L122}{Manuscript, section 2}.
+\bibitem{hou} A. Houlberg. \emph{A $29/24$ upper bound for the Conway thrackle constant and extremal discharging barriers}. 17 December 2026. \href{https://github.com/joangorting/ainders-conway-thrackle-78a/releases/tag/v1.0.0}{Version 1.0.0}.
+\end{thebibliography}
+\endgroup
+\note{\copyright\ 2026 HopperLabs. Paper and illustrations under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Code and formal source under MIT.}
+\end{document}

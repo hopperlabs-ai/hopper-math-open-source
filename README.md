@@ -4,6 +4,30 @@
 
 [Read the research](https://math.hopperlabs.ai/) · [Explore the figures](#explore-the-figures) · [Reproduce the results](REPRODUCE.md) · [Browse the catalog](catalog.json) · [Suggest a correction](CORRECTIONS.md)
 
+## Four new studies · 21 December 2026
+
+Can you predict which job comes first? Which tone makes a wave count fit its area estimate? When does one shared stop change the density of a network? How little uncertainty can a lamp retain?
+
+| Study | What the proof adds | Read and reproduce |
+| --- | --- | --- |
+| [Which job comes first?](https://math.hopperlabs.ai/results/width/) | Exact lower bound | [Paper](releases/2026-12-21/v1/width/paper.pdf) · [Guide](releases/2026-12-21/v1/width/) · [Proofs](proofs/2026-12-21/v1/width/) · [3D](https://math.hopperlabs.ai/results/width/#try) · [Film](releases/2026-12-21/v1/width/film.mp4) · [Study ZIP](releases/2026-12-21/v1/width/study.zip) |
+| [When does the second tone win?](https://math.hopperlabs.ai/results/annulus/) | Stronger bound and change of minimizer | [Paper](releases/2026-12-21/v1/annulus/paper.pdf) · [Guide](releases/2026-12-21/v1/annulus/) · [Proofs](proofs/2026-12-21/v1/annulus/) · [3D](https://math.hopperlabs.ai/results/annulus/#try) · [Film](releases/2026-12-21/v1/annulus/film.mp4) · [Study ZIP](releases/2026-12-21/v1/annulus/study.zip) |
+| [Where two loops meet](https://math.hopperlabs.ai/results/surface/) | Optimal density and correction terms | [Paper](releases/2026-12-21/v1/surface/paper.pdf) · [Guide](releases/2026-12-21/v1/surface/) · [Proofs](proofs/2026-12-21/v1/surface/) · [3D](https://math.hopperlabs.ai/results/surface/#try) · [Film](releases/2026-12-21/v1/surface/film.mp4) · [Study ZIP](releases/2026-12-21/v1/surface/study.zip) |
+| [One lamp, two hidden settings](https://math.hopperlabs.ai/results/entropy/) | Optimal value and a counterexample | [Paper](releases/2026-12-21/v1/entropy/paper.pdf) · [Guide](releases/2026-12-21/v1/entropy/) · [Proofs](proofs/2026-12-21/v1/entropy/) · [3D](https://math.hopperlabs.ai/results/entropy/#try) · [Film](releases/2026-12-21/v1/entropy/film.mp4) · [Study ZIP](releases/2026-12-21/v1/entropy/study.zip) |
+
+Each study includes the paper and its TeX source, a guided interactive model, an offline edition, the film and its rendering code, a Python check and the Lean source. Download one **Study ZIP**, extract it and open `START.md`. The models run offline in a browser. The examples use only the Python standard library.
+
+### What is new
+
+- **Width-two orders.** We establish the universal lower bound in the degree-four clause of [Boren’s Conjecture 6.1](https://github.com/benboren/width2-balance-bounds/blob/d42b121bf44d3adba363d80532eb97d1c2f673f1/paper/main.tex#L515-L526). The target and the examples approaching it are prior work.
+- **Vibrating rings.** The coefficient $17/20$ improves on the [announced $2/3$ bound](https://api.datacite.org/dois/10.5281/zenodo.24802491) from index two. We also give the sharp counting surplus above the first positive level and prove that the second level wins on a disconnected set of radii.
+- **Surface maps.** We determine a region of four real correction coefficients and the sharp $37/30$ slope under the local 17-vertex rule. [Song](https://arxiv.org/html/2612.06932v1#Thmtheorem1) already proved one row on the sphere and projective plane. The result concerns cellular maps and does not settle Conway’s conjecture.
+- **Three-cell entropy.** We give the exact game value for all positive mean mixes, allowed caps and integer arities from two. A three-input example rules out a shortcut even with feasible tilted moments. [Blue](https://github.com/EmbarkBlue/math/blob/e09e588447aff455bc6fac056b6b99d62d4bdefa/frankl-union-closed/paper.tex#L367-L443) already used two-component examples.
+
+To the best of our knowledge through 21 December 2026 UTC, the scoped contributions described in the [four study records](releases/2026-12-21/v1/results.json) are original. We have not established worldwide priority. These are AI-assisted preprints without external peer review. [Tell us about earlier work](CORRECTIONS.md).
+
+## Binary graph models · 19 December 2026
+
 **How much can two tables differ if all 96 reported counts agree?** In one survey, every row can change. The report compares each of four questions with each of six others. A pair from the same side can tell a different story. Try changing the rows, inspect the counts or follow the proof.
 
 ## Start with 24 switches
@@ -20,7 +44,7 @@ Two rosters agree on all four club sizes and every pair overlap. Four people bel
 
 [Download the offline four-club figure](visualizations/four-sets/) · [Run the finite check](research/2026-12-21/check.py) · [Browse the declaration catalog](research/2026-12-21/catalog.json) · [Compare proof versions](benchmarks/k46/candidate.mjs)
 
-## Papers
+## Papers on binary graph models
 
 **19 December 2026** &nbsp; · &nbsp; Binary graph models &nbsp; · &nbsp; 2 papers, 3 results &nbsp; · &nbsp; Awaiting peer review
 
@@ -56,7 +80,7 @@ python3 -m http.server --bind 127.0.0.1 --directory releases/2026-12-19/v1 8080
 
 ## Evidence and attribution
 
-HopperLabs reports machine checking with Lean 4.35.0 and separate exact computations. The [public record](releases/2026-12-19/v1/results.json) lists the individual statements, limitations, comparisons with previous work, theorem names and axioms. AI tools contributed to the examples, proofs, code, films and text. The papers had received no peer review at publication.
+HopperLabs reports machine checking with Lean 4.35.0 and separate exact computations. The [19 December record](releases/2026-12-19/v1/results.json) and [21 December record](releases/2026-12-21/v1/results.json) list the individual statements, limitations, comparisons with previous work, theorem names and axioms. AI tools contributed to the examples, proofs, code, films and text. The papers had received no peer review at publication.
 
 Independent rediscovery is possible. A missing citation carries no claim of priority. [Send earlier work or report a gap](CORRECTIONS.md) with a reference and the relevant statement.
 

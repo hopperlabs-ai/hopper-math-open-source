@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Higher Neumann modes on a circular annulus · Hopper Math</title>
+  <meta name="description" content="On a ring, the second positive tone comes closest to the area prediction for small holes and thin rings. A hole of half the outer radius changes the answer. The paper also strengthens a higher-mode bound from 2/3 to 17/20.">
+  <link rel="canonical" href="https://math.hopperlabs.ai/results/annulus/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://math.hopperlabs.ai/results/annulus/">
+  <meta property="og:title" content="When does the second tone win? · Hopper Math">
+  <meta property="og:description" content="On a ring, the second positive tone comes closest to the area prediction for small holes and thin rings. A hole of half the outer radius changes the answer. The paper also strengthens a higher-mode bound from 2/3 to 17/20.">
+  <meta property="og:image" content="https://math.hopperlabs.ai/results/annulus/poster.jpg">
+  <meta property="og:image:alt" content="When does the second tone win? — a still from the explanatory film">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_author" content="HopperLabs">
+  <meta name="citation_title" content="Higher Neumann modes on a circular annulus">
+  <meta name="citation_publication_date" content="2026/12/21">
+  <meta name="citation_pdf_url" content="https://math.hopperlabs.ai/results/annulus/paper.pdf">
+  <link rel="alternate" type="application/json" href="record.json" title="Research record">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scene.js"></script>
+  <link rel="stylesheet" href="edition.css">
+</head>
+<body>
+<div class="hm"><a class="hm-skip" href="#guide">Skip to the paper and reading guide</a></div>
+<header class="bar"><div class="hm hm-bar">
+ <div class="hm-bound">
+  <a class="hm-mark" href="/"><span>Hopper <b>Math</b></span></a>
+  <nav class="hm-links" aria-label="Research">
+   <a href="/breakthroughs">Breakthroughs</a><a href="/publications">Papers</a>
+   <a href="/leaderboard">Leaderboard</a><a href="/open-source">Open source</a>
+  </nav>
+  <a class="hm-pill" href="#guide">Study guide <span aria-hidden="true">↓</span></a>
+ </div>
+</div></header>
+<div id="try">
+<div class="hm"><nav class="hm-bound hm-reading" aria-label="This study">
+ <span>Preprint · <time datetime="2026-12-21">21 December 2026</time> · v1</span>
+ <a href="paper.pdf">Paper ↗</a><a href="#guide">Guide</a><a href="#film">Film</a><a href="#credit">Credit</a><a href="#downloads">Files</a>
+</nav>
+<noscript><p class="hm-bound">The interactive model needs JavaScript. You can still <a href="#film">watch the film or read its transcript</a> and <a href="#worked-example">follow the worked example</a>.</p></noscript>
+</div>
+<main>
+  <header>
+    <div>
+      <p class="eyebrow"><span aria-hidden="true">∿</span> Spectral geometry</p>
+      <h1>When does the second tone win?</h1>
+      <p>Change the hole in a vibrating ring. Above the first positive tone, where does the count of modes come closest to the area prediction?</p>
+    </div>
+    <button type="button" class="tour" data-tour aria-pressed="false">Play tour · 45 s</button>
+  </header>
+  <div class="theatre">
+    <section class="stage" aria-label="Standing wave experiment">
+      <div class="stage-label">
+        <div><span>Mode shape</span><strong id="shape">m = 2, j = 0</strong></div>
+        <div><span>Energy estimate</span><strong id="eigenvalue">—</strong></div>
+      </div>
+      <canvas tabindex="0" id="wave" aria-label="A three-dimensional vibrating annulus. Drag or use arrow keys to change the viewpoint. Use Home to reset." aria-describedby="shape-description"></canvas>
+      <p id="shape-description" class="sr"></p>
+      <div class="stage-actions">
+        <span class="hint">Drag to rotate</span>
+        <div><button type="button" id="home">Reset view</button><button type="button" id="motion">Pause wave</button></div>
+      </div>
+    </section>
+  <section class="guide" aria-live="polite" aria-atomic="true">
+    <div><strong id="cue">Half-radius example</strong><p id="caption">Half radius is the turning example. At energy 39.5 the count comes closer to the area line than at the second tone.</p></div>
+    <progress id="progress" value="0" max="45" hidden aria-label="Tour progress"></progress>
+  </section>
+    <section class="panel" aria-label="Change the annulus">
+      <div class="field">
+        <label for="radius">Inner radius <i>ρ</i><output for="radius" id="r-label">0.50</output></label>
+        <input type="range" min="4" max="98" step="1" value="50" id="radius" aria-describedby="scale">
+        <div class="presets" aria-label="Example holes" role="group">
+          <button type="button" data-r="8">Small</button>
+          <button type="button" data-r="50">Half</button>
+          <button type="button" data-r="97">Thin</button>
+        </div>
+        <p class="help" id="scale">Outer radius fixed at 1. Both rims have zero normal slope.</p>
+      </div>
+      <div class="field">
+        <label for="angular">Nodal diameters <i>m</i><output for="angular" id="m-label">2</output></label>
+        <input type="range" min="1" max="6" step="1" value="2" id="angular">
+        <label for="radial" class="select-wrap">Interior nodal circles <i>j</i>
+          <select id="radial"><option value="0">0</option><option value="1">1</option></select>
+        </label>
+        <p class="help">Along a node, the wave stays still. Height and playback speed are illustrative.</p>
+      </div>
+      <button type="button" id="second">Show the second tone <span aria-hidden="true">↗</span></button>
+    </section>
+  </div>
+  <section class="comparison" aria-labelledby="count">
+    <div>
+      <h2 id="count">Count the modes below an energy</h2>
+      <p class="legend"><span>Strict count</span> <span>Area prediction</span></p>
+      <canvas id="chart" aria-label="Staircase of the estimated number of modes below each energy, with a straight line for the area prediction. The vertical gap is the surplus." role="img"></canvas>
+      <p class="help">The zero mode counts once. Each nonzero angular order comes in two orientations. Filled dots mark the count <em>before</em> a jump.</p>
+    </div>
+    <div class="readings">
+      <h2>Compare the surplus</h2>
+      <div class="reading">
+        <span>At the second tone <i>ν</i><sub>3</sub></span><strong id="val-second">—</strong>
+        <p class="help" id="formula-second"></p>
+      </div>
+      <div class="reading">
+        <span>At <i>E</i> = 39.5</span><strong id="val-fixed">—</strong>
+        <p class="help" id="formula-fixed"></p>
+      </div>
+      <p class="help">Surplus = count − (1 − ρ²)<i>E</i>/4. The smaller gap wins this comparison. The proof considers every energy above the first tone.</p>
+    </div>
+  </section>
+  <details>
+    <summary>How the model works</summary>
+    <p>Imagine a shallow ring of water with reflecting walls. A crest can reach a wall, but its slope across the wall must vanish. The surface here shows one standing-wave shape with exaggerated height. The theorem concerns an ideal two-dimensional Neumann Laplacian. Real fluids can have additional effects.</p>
+    <p>Each mode has the form <i>f</i>(<i>r</i>) cos(<i>mθ</i>). The radial equation is −(<i>rf</i>′)′ + <i>m</i>²<i>f</i>/<i>r</i> = <i>Erf</i>. The model uses a symmetric finite-volume approximation, counts eigenvalues by tridiagonal elimination and estimates energies on two radial grids. Energy is proportional to frequency squared. Changing the displayed mode leaves the spectrum of a fixed ring unchanged.</p>
+    <p>The chart shows numerical estimates through <i>E</i> = 40. A count near a jump can be sensitive to rounding. The exact results at small, middle and thin radii come from the proof. The transition radii remain undetermined.</p>
+  </details>
+  <noscript>This experiment requires JavaScript. For small holes and thin rings the second positive level uniquely minimizes the surplus above the first tone. At half radius, energy 39.5 beats it.</noscript>
+</main>
+</div>
+<div class="hm">
+ <div class="hm-film" id="film">
+  <div class="hm-bound">
+   <video controls playsinline preload="none" poster="poster.jpg" width="1440" height="810" aria-label="When does the second tone win? · Silent film with on-screen text">
+    <source src="film.mp4" type="video/mp4">
+    <track kind="captions" srclang="en" label="English" src="captions.vtt">
+    <a href="film.mp4">Open the film</a>
+   </video>
+   <div><p class="hm-kicker">Short film &nbsp; / &nbsp; 45 seconds</p>
+    <h2>When does the second tone win?</h2>
+    <p>Watch the model change one step at a time. This silent film includes the explanation on screen.</p>
+    <div class="hm-actions"><a href="film.mp4" download>Save MP4 ↓</a><a href="captions.vtt" download>Captions ↓</a></div>
+    <details><summary>Read the transcript</summary><ol tabindex="0"><li><strong><time datetime="PT0S">0:00</time> &nbsp;A ring of water</strong> An island sits inside a circular pool. As the water rises on one side, it falls on the other. This first tone can face two directions.</li><li><strong><time datetime="PT7S">0:07</time> &nbsp;Count the waves</strong> The second tone has three modes below it, including the flat one. For this tiny island it beats every other cutoff above the first tone.</li><li><strong><time datetime="PT15S">0:15</time> &nbsp;A bigger island</strong> At half radius, the count at the second tone exceeds the area prediction by about 1.65. Can another cutoff get closer?</li><li><strong><time datetime="PT22S">0:22</time> &nbsp;A smaller surplus</strong> At energy 39.5 we count nine modes. The surplus drops to 1.594. At this radius the second tone loses.</li><li><strong><time datetime="PT30S">0:30</time> &nbsp;A radial wave</strong> The water stays level on one circle. No wave with this kind of radial excitation enters the count below 39.5 on this ring.</li><li><strong><time datetime="PT37S">0:37</time> &nbsp;The winner returns</strong> On a thin ring the second tone wins again. Its winning radii form a disconnected set. The exact transition points are still open.</li></ol></details>
+   </div>
+  </div>
+ </div>
+ <article class="hm-print" id="guide" tabindex="-1" aria-labelledby="paper-title">
+  <div class="hm-bound">
+   <div class="hm-lead">
+    <p class="hm-kicker">Spectral geometry &nbsp; / &nbsp; Improvement and new results</p>
+    <h2 class="hm-paper-title" id="paper-title">Higher Neumann modes on a circular annulus</h2>
+    <p class="hm-standfirst">On a ring, the second positive tone comes closest to the area prediction for small holes and thin rings. A hole of half the outer radius changes the answer. The paper also strengthens a higher-mode bound from 2/3 to 17/20.</p>
+    <div class="hm-act"><a href="paper.pdf" class="hm-pill">Read the paper · 17 pages ↗</a><a href="#proof">Check the proof</a><a href="#downloads">Get the files</a></div>
+   </div>
+   <div class="hm-row" id="worked-example">
+ <div><p class="hm-kicker">01 &nbsp; / &nbsp; A working example</p><h2>A pool with an island</h2></div>
+ <div class="hm-prose"><p>Imagine a circular pool with a round island in the middle. On both walls a wave can rise and fall but has zero slope straight into the wall. One pattern rises on one side as it falls on the other. Turn it a quarter turn and you get another independent pattern at the same energy.</p><p>Count all patterns with energy strictly below a moving cutoff. Include the flat one. The count climbs like a staircase. An estimate based on the area of the water gives a straight line. The extra height of the staircase is the surplus.</p><p>Above the first positive tone, where is the surplus smallest? The answer at both ends of the radius range is the second tone. In between, a different cutoff does better.</p><div class="hm-observe"><p><b>Try it.</b> Choose Half, then compare the two gaps below the wave. At energy 39.5 the count is nine and the surplus is 1.59375. Compare Small and Thin next. <a href="#try">Return to the model ↑</a></p></div></div>
+</div>
+   <div class="hm-row" id="statement">
+ <div><p class="hm-kicker">02 &nbsp; / &nbsp; The mathematics</p><h2>Why it works</h2></div>
+ <div class="hm-prose">
+<p class="hm-formula">(1 − ρ²) νₖ &lt; 4k − (17/20) √k,   k ≥ 2</p>
+<p>The outer radius is one and ρ is the radius of the hole. Count the flat mode as ν₀ and count repeated modes separately. For indices 2 through 8 the subtraction improves further to (21/20)√k. For all energies E above ν₁, the count strictly below E exceeds (1 − ρ²)E/4 by more than 3 − β²/4, about 0.667909. Here β is the first positive zero of the derivative of the Bessel function J₂. This last constant is sharp across rings. The best cutoff can depend on the radius.</p>
+<ol class="hm-steps"><li><h3>Separate radial and angular motion</h3><p>Give each wave an angular order and count its radial oscillations. Both orientations matter for nonzero angular orders.</p></li><li><h3>Control the entire spectrum</h3><p>Analytic phase estimates cover the high indices. Exact integer calculations check the intervening ranges. The moving picture uses numerical estimates and marks the value before each jump.</p></li><li><h3>Compare three radius ranges</h3><p>For radius ratios up to 1/10 and from 25/26 to less than 1, the second positive level wins uniquely. At 1/2, energy 39.5 beats it by more than 1/32 of a mode.</p></li></ol>
+<h3>Where this helps</h3><p>The inequalities can check a numerical solver for ideal resonances. The model uses a flat two-dimensional annulus with reflecting boundaries. Its animated height and timing are illustrative. Real water can have damping and variable depth.</p>
+<details><summary>Exact statement and limits</summary><p>For a circular annulus of outer radius 1 and inner radius 0 &lt; ρ &lt; 1, list variational Neumann eigenvalues with multiplicity starting at ν₀ = 0. Then (1 − ρ²)νₖ &lt; 4k − (17/20)√k for k ≥ 2, strengthened to 21/20 for 2 ≤ k ≤ 8. Above ν₁ the strict counting surplus has infimum 3 − β²/4 over radii and energies, where β is the first positive zero of the derivative of J₂. The radii for which ν₃ uniquely minimizes that surplus form a disconnected set.</p>
+<h3>Outside this claim</h3><ul><li>The best possible coefficient for indices from two onward.</li><li>The first proof of the annulus Pólya inequality or of the two lowest positive angular pairs.</li><li>The exact transition radii or a prediction for every physical fluid.</li></ul></details></div>
+</div>
+   <div class="hm-row" id="credit">
+ <div><p class="hm-kicker">03 &nbsp; / &nbsp; Attribution</p><h2>What this adds</h2></div>
+ <div class="hm-prose">
+<p>We improve the announced 2/3 coefficient uniformly from index two. A short calculation from Dai and Sun’s trials gives the low-index 21/20 estimate too. We claim no separate priority for it. The sharper restricted surplus, its approach criterion and the disconnected set of minimizing radii are separate candidate first results. Only the metadata for the earlier announcement was available for inspection.</p>
+<ol class="hm-cite"><li><a href="https://arxiv.org/pdf/2102.05932v2#page=8">Anoop, Bobkov and Drábek · Lemma 2.3 and Corollary 2.4 ↗</a><span>Identify the first two positive angular pairs in the plane.</span></li><li><a href="https://arxiv.org/html/2610.05146v2#S6.SS2">Dai and Sun · Proposition 6.7 and Appendix A ↗</a><span>Prove the annulus Pólya inequality and provide the trial functions for a second derivation at indices two to eight. See the study guide for the calculation.</span></li><li><a href="https://api.datacite.org/dois/10.5281/zenodo.24802491">Zixuan He · Announcement of 3 December 2026 ↗</a><span>Announces a 2/3 correction starting at index two, a sharp all-index coefficient and larger eventual corrections. We credit that earlier statement.</span></li><li><a href="https://arxiv.org/abs/2610.31464v1">Li · Section 5.5 and Appendix E ↗</a><span>Develops a related method for inverse-action estimates.</span></li><li><a href="https://arxiv.org/abs/2402.06956v3">Filonov, Levitin, Polterovich and Sher ↗</a><span>Supply background on the phase estimates.</span></li></ol>
+<p>To the best of our knowledge, the scoped contributions described here are original as of our search through 21 December 2026 UTC. We may have missed earlier or concurrent work. Priority remains unconfirmed.</p>
+<details id="dates"><summary>Dated evidence · UTC</summary><p>Drafts identify what our records show by a given date. Replay times identify when a successful check was recorded. Neither establishes priority.</p><ol><li><strong><time datetime="2026-12-21">2026-12-21</time> · Draft</strong><br>A dated draft states the improved coefficients 17/20 and 21/20. Subsequent arguments address the sharp counting surplus and the change of minimizer.</li><li><strong><time datetime="2026-12-21T04:27:36Z">2026-12-21 04:27:36</time> · Kernel replay</strong><br>The first five modules cover the higher-mode estimates, sharp surplus and disconnected set of minimizing radii.</li><li><strong><time datetime="2026-12-21T07:13:53Z">2026-12-21 07:13:53</time> · Kernel replay</strong><br>The Cartesian trial-function supplement was then verified alongside the same five modules. This is the six-module edition below.</li><li><strong><time datetime="2026-12-21">2026-12-21</time> · Literature review</strong><br>Comparison with the cited work. This is the date of our search. Earlier or concurrent work may exist.</li><li><strong><time datetime="2026-12-21">2026-12-21</time> · Publication</strong><br>First public edition of this preprint, version 1.</li></ol></details>
+<p class="hm-small">The proof sources and verification record are dated 21 December 2026 UTC. This is an AI-assisted preprint without external peer review. <a href="https://github.com/hopperlabs-ai/hopper-math-open-source/issues/new?template=improvement.yml">Send an earlier reference or correction ↗</a></p></div>
+</div>
+   <div class="hm-row" id="proof">
+ <div><p class="hm-kicker">04 &nbsp; / &nbsp; Verification</p><h2>Check the argument</h2></div>
+ <div class="hm-prose">
+<p>Extract the complete study, open the folder named <code>annulus</code> and run the following command with Python 3.9 or later. No third-party Python packages are required.</p>
+<pre class="hm-proof"><code>python3 -IB check.py</code></pre>
+<p>Checks Bessel and polynomial bounds, exercises damaged witnesses and verifies the tables for 1,029 ranks. The formalization includes Cartesian integral comparisons on regular test functions. It does not separately build the distributional Sobolev-space definition.</p>
+<h3>Formal proof</h3>
+<p>Lean 4.35.0 checks 1,467 named declarations including supporting lemmas in this bundle. Compilation and kernel replay concern the formal statements. They cannot establish priority or validate every sentence in the paper.</p>
+<div class="hm-actions"><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/proofs/2026-12-21/v1/annulus">Read the Lean source ↗</a><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/REPRODUCE.md">Replay instructions ↗</a></div>
+<details><summary>Principal declarations and dependencies</summary><ul><li><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/proofs/2026-12-21/v1/annulus/Annulus.lean#L12716"><code>PlanarAnnulus.Annulus.higher</code></a></li><li><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/proofs/2026-12-21/v1/annulus/Annulus.lean#L12723"><code>PlanarAnnulus.Annulus.first_eight</code></a></li><li><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/proofs/2026-12-21/v1/annulus/AfterAnnulus.lean#L940"><code>PlanarAnnulus.Annulus.sharp_after_first</code></a></li><li><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/proofs/2026-12-21/v1/annulus/AfterAnnulus.lean#L951"><code>PlanarAnnulus.Annulus.after_first_iff</code></a></li><li><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/proofs/2026-12-21/v1/annulus/Cartesian.lean#L1028"><code>PlanarAnnulus.Cartesian.cartesian_minmax</code></a></li><li><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/proofs/2026-12-21/v1/annulus/Cartesian.lean#L1163"><code>PlanarAnnulus.Cartesian.outer_ranges</code></a></li><li><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/proofs/2026-12-21/v1/annulus/Cartesian.lean#L1149"><code>PlanarAnnulus.Cartesian.half_competitor</code></a></li><li><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/proofs/2026-12-21/v1/annulus/Cartesian.lean#L1168"><code>PlanarAnnulus.Cartesian.disconnected</code></a></li><li><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/proofs/2026-12-21/v1/annulus/Cartesian.lean#L1505"><code>PlanarAnnulus.Cartesian.physical_excess</code></a></li></ul>
+<p class="hm-small">Mathlib revision <code>56a005855ea17e0b0958f73ec801ae140b0a1679</code>. The reported axioms are propositional extensionality, classical choice and quotient soundness. <a href="record.json">Evidence and source hashes</a></p></details></div>
+</div>
+   <div class="hm-row" id="downloads">
+ <div><p class="hm-kicker">05 &nbsp; / &nbsp; Open source</p><h2>Keep a copy</h2></div>
+ <div class="hm-prose">
+<p>The full download includes the article, guide, code, formal sources, film and an offline version of the interactive model. Open <code>exhibit/index.html</code> inside the extracted folder.</p>
+<div class="hm-act"><a class="hm-pill" href="study.zip" download>All files · 19.7 MB ↓</a><a href="https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/releases/2026-12-21/v1/annulus">Browse source ↗</a></div>
+<div class="hm-files"><a href="paper.pdf" download><strong>Research paper ↓</strong><span>paper.pdf · 156 KB</span></a><a href="paper.tex" download><strong>Typesetting source ↓</strong><span>paper.tex · 49 KB</span></a><a href="lean.zip" download><strong>Formal proof ↓</strong><span>lean.zip · 1.6 MB</span></a><a href="check.py" download><strong>Arithmetic checker ↓</strong><span>check.py · 12 KB</span></a><a href="exhibit.zip" download><strong>Offline 3D model ↓</strong><span>exhibit.zip · 20 KB</span></a><a href="film.mp4" download><strong>Captioned film ↓</strong><span>film.mp4 · 17.7 MB</span></a><a href="captions.vtt" download><strong>English captions ↓</strong><span>captions.vtt · 1 KB</span></a><a href="render.mjs" download><strong>Film renderer ↓</strong><span>render.mjs · 10 KB</span></a><a href="README.md" download><strong>Study guide ↓</strong><span>README.md · 13 KB</span></a><a href="CITATION.cff" download><strong>Citation ↓</strong><span>CITATION.cff · 655 B</span></a><a href="record.json" download><strong>Research record ↓</strong><span>record.json · 13 KB</span></a><a href="SHA256SUMS" download><strong>File checksums ↓</strong><span>SHA256SUMS · 1 KB</span></a></div>
+<p class="hm-small">Film settings and captions are in <a href="film.json">film.json</a>. The figure uses <a href="scene.js">scene.js</a> and <a href="style.css">style.css</a>. See the <a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/LICENSE.md">MIT and CC BY 4.0 terms</a> for reuse.</p>
+<h3>Cite this edition</h3>
+<p>HopperLabs. <i>Higher Neumann modes on a circular annulus.</i> Version 1, 21 December 2026. <a href="https://math.hopperlabs.ai/results/annulus/">Hopper Math</a>.</p>
+<span class="hm-small">PDF fingerprint · SHA-256</span><code class="hm-hash">e241051c368caa4f03c1e012e5f06b3f52b4d165d464d0b9768ca43b0fb8bab4</code>
+<p class="hm-small">HopperLabs used AI assistance for mathematical investigation, proof development, code, illustrations and writing. Read the <a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/CORRECTIONS.md">revision history</a> or <a href="/about#contact">contact the editors</a>.</p></div>
+</div>
+  </div>
+ </article>
+ <div class="hm-foot">
+  <div class="hm-bound">
+   <p class="hm-kicker">Continue exploring</p>
+   <nav class="hm-related" aria-label="More studies from this edition"><a href="/results/width/"><span>Order theory</span>Which job comes first? →</a><a href="/results/surface/"><span>Combinatorics</span>Where two loops meet →</a><a href="/results/entropy/"><span>Probability</span>One lamp, two hidden settings →</a></nav>
+   <p>© 2026 HopperLabs &nbsp; · &nbsp; <a href="/results/">All results</a> &nbsp; · &nbsp; <a href="/about">How we publish</a> &nbsp; · &nbsp; <a href="#try">Back to the model ↑</a></p>
+  </div>
+ </div>
+</div>
+</body>
+</html>
