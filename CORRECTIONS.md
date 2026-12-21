@@ -13,6 +13,8 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-21 · Scheduling model 1.0.1.** The [original interactive tour](releases/2026-12-21/v1/width/) could stop before the first chapter when a browser reported a frame timestamp just before the click. The [corrected model and downloads](visualizations/width/v1.0.1/) start at zero in that case. The paper, formal proof, calculations, examples, film, credits and dates are unchanged. The catalog keeps the original study and records the four updated files under `visualizationUpdates`.
+
 **2026-12-21 · Four preprints, version 1.** [Research record](releases/2026-12-21/v1/results.json). All dates here use UTC. The proof records, literature comparison and first public edition are dated 21 December. A record of the work on a date does not establish first discovery. Each study has a UTC chronology with the recorded verification times.
 
 Dated drafts from 20 December include the surface inequality, the signed coefficient region and the exact interval optimization for the entropy game. The stronger entropy counterexample is supported by the 21 December proof. The annulus study distinguishes its original five modules from the later Cartesian supplement.

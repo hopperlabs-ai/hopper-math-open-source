@@ -165,6 +165,43 @@ def verify_study(item):
     print(f"OK · {name} · {total} named declarations · {len(cues)} chapters", flush=True)
 
 
+def verify_tour():
+    """The web model and both downloads must carry exactly the same timing fix."""
+    [update] = json.loads((ROOT / "catalog.json").read_bytes())["visualizationUpdates"]
+    target = "visualizations/width/v1.0.1"
+    check((update["path"], update["id"], update["version"], update["date"], update["appliesTo"])
+          == (target, "width", "1.0.1", "2026-12-21", "releases/" + EDITION), "Unexpected update")
+    base, current = TOP / "width", ROOT / target
+    names = {"scene.js", "study.zip", "exhibit.zip", "SHA256SUMS"}
+    check(set(update["sha256"]) == names, "Update inventory")
+    for name in names:
+        path = current / name
+        check(not path.is_symlink() and digest(path.read_bytes()) == update["sha256"][name], name)
+
+    corrected = (current / "scene.js").read_bytes()
+    original = (base / "scene.js").read_bytes()
+    before = b"const s=(now-start)/1000;"
+    after = (b"// The first frame can carry a timestamp earlier than the click.\n"
+             b" const s=Math.max(0,(now-start)/1000);")
+    check(original.count(before) == 1 and original.replace(before, after) == corrected, "Unexpected model changes")
+
+    for file, prefix, script in [("exhibit.zip", "exhibit", "scene.js"),
+                                 ("study.zip", "width", "exhibit/scene.js")]:
+        expected = archive(base / file, prefix)
+        expected[script] = corrected
+        if file == "study.zip":
+            del expected["SHA256SUMS"]
+            expected["SHA256SUMS"] = "".join(
+                digest(b) + "  " + n + "\n" for n, b in sorted(expected.items())).encode()
+        check(archive(current / file, prefix) == expected, "Unexpected archive changes in " + file)
+
+    active = {p.name: (current / p.name if p.name in names else p) for p in base.iterdir()
+              if p.name not in {"SHA256SUMS", "index.html"}}
+    expected_sums = "".join(digest(p.read_bytes()) + "  " + n + "\n" for n, p in sorted(active.items()))
+    check((current / "SHA256SUMS").read_bytes() == expected_sums.encode(), "Width download checksums")
+    print("OK · width model 1.0.1 · checked script and both offline downloads")
+
+
 def examples():
     # Fixed commands only. No execution of metadata, downloaded dependencies or extracted programs.
     args = {"width": [str(PROOFS / "width/Width.lean")],
@@ -183,6 +220,7 @@ if __name__ == "__main__":
     check(len(records) == len(COUNTS) and {r["id"] for r in records} == COUNTS.keys(), "Study inventory")
     for record in records:
         verify_study(record)
+    verify_tour()
     if opts.examples:
         examples()
     print("Checks complete. To replay the Lean proofs, see REPRODUCE.md.")
