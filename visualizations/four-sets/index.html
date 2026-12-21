@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Four, six, never five · Hopper Math</title>
+<style>
+:root {
+  --paper:#faf9f5; --ink:#1d2829; --sub:#536362; --line:#d5d8cf;
+  --accent:#a73b15; --tint:#fbe6d8; --serif:Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --paper:#152021; --ink:#faf9f5; --sub:#bdc9c4; --line:#415051;
+    --accent:#ffac80; --tint:#402d24;
+  }
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.48 system-ui,sans-serif }
+main { max-width:64rem; padding:clamp(1rem,4vw,3rem); margin:auto }
+header, footer, details { border-top:1px solid var(--ink); padding-top:1rem }
+header, footer, .compare, .trace { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem }
+header, figcaption, th { font:600 .77rem/1.5 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase }
+header, a, em, .answer { color:var(--accent) }
+a { text-underline-offset:.2em; text-decoration-thickness:1px }
+h1, h2, p, figure { margin:0 }
+h1 { margin:1.8rem 0 .75rem; font:normal clamp(2.6rem,6.5vw,5.1rem)/1 var(--serif); letter-spacing:-.046em }
+h2, summary { font:normal 1.7rem/1.25 var(--serif) }
+.intro { max-width:43rem; font:normal 1.3rem/1.4 var(--serif) }
+.trace { align-items:center; margin-top:1.7rem; border-top:1px solid var(--line); padding-top:1rem }
+.choices { display:grid; grid-template-columns:repeat(6,1fr); gap:.3rem; width:min(100%,23rem) }
+label, summary { cursor:pointer }
+label { position:relative }
+label span { display:grid; place-items:center; min-height:2.8rem; border:1px solid var(--sub); font-weight:600 }
+input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:pointer }
+input:checked + span { color:var(--paper); background:var(--accent); border-color:var(--accent); text-decoration:underline; text-underline-offset:.3em }
+input:focus-visible + span, summary:focus-visible, a:focus-visible { outline:3px solid var(--ink); outline-offset:3px }
+label:hover span { border-color:var(--accent) }
+#explanation, figcaption, th, footer { color:var(--sub) }
+#explanation { margin:.85rem 0 1rem }
+.compare { gap:clamp(1rem,5vw,3.4rem) }
+figure { flex:1 1 20rem; min-width:0; border-top:2px solid var(--ink) }
+figcaption { display:flex; align-items:center; gap:.65rem; padding:.45rem 0 }
+strong { color:var(--ink); font:normal 3.75rem/1 var(--serif) }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums }
+th, td { border-bottom:1px solid var(--line); text-align:center; padding:.4rem 0 }
+thead th { border-top:1px solid var(--line) }
+tr th:first-child { text-align:left; padding-left:.5rem; width:25% }
+thead th:last-child, td:last-child { width:25%; text-align:right; padding-right:.5rem }
+tfoot { font-weight:600 }
+td { height:2.35rem; font-size:.9rem }
+td:last-child { font-weight:600; letter-spacing:.04em }
+.mark { width:12.5%; position:relative }
+.mark::after { content:""; display:block; margin:auto; background:var(--sub); border-radius:50%; width:.26rem; height:.26rem }
+.yes::after { background:var(--ink); width:.9rem; height:.9rem }
+.selected { color:var(--accent); text-decoration:underline; text-underline-offset:.2em }
+.match { background:var(--tint); color:var(--accent) }
+.match th { color:inherit; box-shadow:inset .2rem 0 var(--accent) }
+.end::after { background:var(--accent); outline:2px solid var(--accent); outline-offset:2px }
+.answer { margin:.75rem 0 .35rem; font-weight:600 }
+details { margin-top:1.7rem; border-top-color:var(--line) }
+summary { padding-bottom:.65rem; color:var(--accent) }
+details p { max-width:43rem; margin:.5rem 0 }
+footer { margin-top:2rem; font-size:.875rem }
+nav { display:flex; flex-wrap:wrap; gap:.5rem 1rem }
+.sr { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+@media (max-width:46rem) {
+  header { font-size:.67rem; gap:.2rem }
+  h1 { font-size:clamp(2.15rem,10.8vw,3.5rem); margin-top:1rem }
+  .intro { font-size:1.12rem }
+  .trace { gap:.5rem; margin-top:1rem; padding-top:.65rem }
+  #explanation { font-size:.9rem; margin:.6rem 0 }
+  .compare { gap:.75rem }
+  figure { flex:1 }
+  figcaption { font-size:.66rem; letter-spacing:.04em; gap:.35rem }
+  strong { font-size:2.5rem }
+  th { font-size:.66rem; letter-spacing:0 }
+  tr th:first-child { width:24%; padding-left:.3rem }
+  tr > :last-child { display:none }
+  td { height:1.92rem }
+  .mark { width:19% }
+  .yes::after { width:.72rem; height:.72rem }
+  .end::after { outline-offset:1px }
+  .answer { font-size:.88rem; margin-top:.5rem }
+  .answer span { display:block; font-weight:400; color:var(--sub) }
+  details { margin-top:1rem }
+}
+@media (forced-colors:active) {
+  input:checked + span { outline:2px solid Highlight }
+  .mark::after { background:CanvasText; forced-color-adjust:none }
+}
+@media print { details > * { display:block } .compare { break-inside:avoid } }
+</style>
+</head>
+<body>
+<main>
+<header><span>Hopper Math</span><span>Four sets &nbsp; / &nbsp; 21 Dec 2026</span></header>
+<h1>Four, six, <em>never five.</em></h1>
+<p class="intro">Six people can join four clubs. A has three members. B, C and D have two each. Every pair of clubs shares exactly one member. How many people joined at least one club?</p>
+<noscript><p>Two possible rosters, with a dash for no clubs, are <b>BCD, —, —, AB, AC, AD</b>
+and <b>ABCD, A, A, B, C, D</b>. Enable JavaScript to trace each pair.</p></noscript>
+<section id="figure" hidden aria-label="Compare two compatible rosters">
+  <div class="trace">
+    <h2 id="choose">Trace a pair of clubs</h2>
+    <div class="choices" role="radiogroup" aria-labelledby="choose"></div>
+  </div>
+  <p id="explanation">One card per person. Large dots show memberships. Rings show who belongs to both selected clubs.</p>
+  <div class="compare"></div>
+  <p id="reading" class="sr" role="status" aria-atomic="true"></p>
+</section>
+<details open>
+  <summary>Why is five impossible?</summary>
+  <p>There are nine memberships in total. If five people joined, giving each one membership would leave four more to distribute. One person can take at most three extras.</p>
+  <p>Give three extras to one person and one to another. That makes seven pair overlaps, one too many. Split the extras two and two, and two people each belong to three of the four clubs. They must share at least two clubs, so that pair has two members in common.</p>
+  <p>Splitting the extras 2 + 1 + 1 gives only five overlaps. Splitting them 1 + 1 + 1 + 1 gives four. We need six distinct pairs, each counted once.</p>
+</details>
+<footer>
+  <span>HopperLabs · AI-assisted figure</span>
+  <nav aria-label="Evidence and credits">
+    <a href="https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/research/2026-12-21/">Research note</a>
+    <a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/research/2026-12-21/check.py">Python check</a>
+    <a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/proofs/2026-12-19/v1/k3q/SurveyThreeLower.lean#L15-L25">Original rows</a>
+    <a href="https://github.com/hopperlabs-ai/hopper-math-open-source/blob/main/LICENSE.md">Licenses</a>
+  </nav>
+</footer>
+</main>
+<script>
+"use strict";
+// A B C D, in the same order as the public companion's finiteCheck.tables.
+const tables = [
+  ["1111", "1000", "1000", "0100", "0010", "0001"],
+  ["0111", "0000", "0000", "1100", "1010", "1001"]
+];
+const clubs = [..."ABCD"];
+const pairs = ["AB","AC","AD","BC","BD","CD"];
+const choices = document.querySelector(".choices");
+choices.innerHTML = pairs.map((pair, i) =>
+  `<label><input type="radio" name="pair" value="${pair}" ${i === 0 ? "checked" : ""}
+    aria-label="${pair[0]} and ${pair[1]}"><span>${pair}</span></label>`).join("");
+
+function roster(rows, pair) {
+  const people = rows.map(row => clubs.filter((_, i) => row[i] === "1").join(""));
+  const count = people.filter(Boolean).length;
+  const shared = people.map(person => pair.every(club => person.includes(club)));
+  const card = shared.indexOf(true) + 1;
+  const header = clubs.map(c =>
+    `<th scope="col" class="${pair.includes(c) ? "selected" : ""}">${c}</th>`).join("");
+  const body = people.map((person, i) => {
+    const cells = clubs.map(c => {
+      const yes = person.includes(c);
+      const ring = shared[i] && pair.includes(c);
+      return `<td class="mark${yes ? " yes" : ""}${ring ? " end" : ""}"><span class="sr">${yes ? "Yes" : "No"}</span></td>`;
+    }).join("");
+    return `<tr class="${shared[i] ? "match" : ""}"><th scope="row">${i+1}</th>${cells}<td>${person || "None"}</td></tr>`;
+  }).join("");
+  const sizes = clubs.map(c => `<td>${people.filter(person => person.includes(c)).length}</td>`).join("");
+  return `<figure>
+    <figcaption id="count-${count}"><strong>${count}</strong> people joined</figcaption>
+    <table aria-labelledby="count-${count}" aria-describedby="explanation">
+      <thead><tr><th scope="col">Card</th>${header}<th scope="col">Clubs</th></tr></thead>
+      <tbody>${body}</tbody>
+      <tfoot><tr><th scope="row">Size</th>${sizes}<td></td></tr></tfoot>
+    </table>
+    <p class="answer">${pair.join(" + ")} · Card ${card} <span>(${people[card-1]})</span></p>
+  </figure>`;
+}
+function draw() {
+  const pair = [...choices.querySelector(":checked").value];
+  document.querySelector(".compare").innerHTML = roster(tables[1], pair) + roster(tables[0], pair);
+  document.querySelector("#reading").textContent = Array.from(document.querySelectorAll("figure"),
+    fig => fig.querySelector("figcaption").textContent + ". " + fig.querySelector(".answer").textContent).join(". ");
+}
+choices.addEventListener("change", draw);
+draw();
+document.querySelector("#figure").hidden = false;
+</script>
+</body>
+</html>

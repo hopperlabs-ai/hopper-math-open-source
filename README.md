@@ -18,7 +18,7 @@ Try [eight switches](https://math.hopperlabs.ai/observatory/k46/?n=8&h=1). Exact
 
 Two rosters agree on all four club sizes and every pair overlap. Four people belong to a club in one roster and six in the other. Why is five impossible? Follow the [classification for four sets](research/2026-12-21/#four-sets), [six-row bound for graphs with a small vertex cover](research/2026-12-21/#when-six-rows-suffice) and [two K(4,6) comparisons](research/2026-12-21/#two-comparisons-for-k46).
 
-[Run the finite check](research/2026-12-21/check.py) · [Browse the declaration catalog](research/2026-12-21/catalog.json) · [Compare proof versions](benchmarks/k46/candidate.mjs)
+[Download the offline four-club figure](visualizations/four-sets/) · [Run the finite check](research/2026-12-21/check.py) · [Browse the declaration catalog](research/2026-12-21/catalog.json) · [Compare proof versions](benchmarks/k46/candidate.mjs)
 
 ## Papers
 

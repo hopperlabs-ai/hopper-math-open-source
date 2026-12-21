@@ -43,3 +43,13 @@ Install [Lean 4.35.0](https://lean-lang.org/install/) and ensure `shasum` is on 
 ```
 
 Confirm the compiler version, inspect the reported axioms and check for successful exit. Compare the exact theorem statements with the [release record](releases/2026-12-19/v1/results.json). The recorded axioms are `propext`, `Classical.choice` and `Quot.sound`. Additional lemmas in the archives can fall outside the announced results.
+
+## Trace a pair of clubs
+
+Download the [one-file viewer](visualizations/four-sets/index.html) and open it in a browser. Pick AB, then BC. Each pair should have a single common member in both tables, even though the tables have different numbers of participants.
+
+Run the [independent six-person check](research/2026-12-21/check.py) with Python 3.9 or later. It enumerates compatible membership patterns up to row order. The possible numbers of participants are four and six.
+
+```sh
+python3 research/2026-12-21/check.py
+```

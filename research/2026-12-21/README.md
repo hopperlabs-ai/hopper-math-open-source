@@ -1,6 +1,6 @@
 # Can exactly five people belong to a club?
 
-**HopperLabs · 21 December 2026** · [Try four sets](https://math.hopperlabs.ai/observatory/four-sets/) · [Run the example](check.py) · [Declaration catalog](catalog.json)
+**HopperLabs · 21 December 2026** · [Try four sets](https://math.hopperlabs.ai/observatory/four-sets) · [Offline figure and source](../../visualizations/four-sets/) · [Run the example](check.py) · [Declaration catalog](catalog.json)
 
 Six people can join any of four clubs. Club A reports three members. Clubs B, C and D each report two. Every pair of clubs has exactly one person in common. How many people belong to at least one club?
 
