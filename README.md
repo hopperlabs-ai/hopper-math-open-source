@@ -6,6 +6,12 @@
 
 **How much can two tables differ if every pair of answers agrees in aggregate?** For one example with ten yes-or-no questions, the answer is every single row. Try changing the rows yourself, inspect the 96 counts, or follow the argument into the proof.
 
+## Start with 24 switches
+
+[Rotate the model](https://math.hopperlabs.ai/observatory/k46/) · [Read the renderer](visualizations/k46/) · [Compare searches](benchmarks/k46/) · [Submit an improvement](CONTRIBUTING.md)
+
+Try [eight switches](https://math.hopperlabs.ai/observatory/k46/?n=8&h=1). Exactly 76 of the 96 counts still agree. After 24 switches all 96 agree again. The [benchmark](benchmarks/k46/) checks the fixed eight groups exhaustively and by matching two halves. Both methods recover the same two tables. The [proof](proofs/2026-12-19/v1/k46/SurveyCubeFibre.lean#L84) also rules out tables outside those groups.
+
 ## Papers
 
 **19 December 2026** &nbsp; · &nbsp; Binary graph models &nbsp; · &nbsp; 2 papers, 3 results &nbsp; · &nbsp; Awaiting peer review
@@ -16,22 +22,22 @@ A move replaces rows while preserving a report of pair counts. How many rows do 
 
 | Result | What the authors report | Follow the evidence |
 | --- | --- | --- |
-| [K(4,6)](https://mathgraph.hopperlabs.ai/results/k46/) | Two tables have identical counts and no rows in common. The required move gives a **lower bound of 24**. The exact width remains open in this paper. | [Lean statement](proofs/2026-12-19/v1/k46/SurveyCubeFibre.lean#L84) · [Counts](releases/2026-12-19/v1/k46/counts.csv) · [Enumeration](releases/2026-12-19/v1/k46/k46.py) |
-| [K(3,q)](https://mathgraph.hopperlabs.ai/results/k3q/) | **Six rows suffice** for every q ≥ 3. The matching lower bound follows from work by Develin and Sullivant. | [Lean statement](proofs/2026-12-19/v1/k3q/SurveyThreeExact.lean#L49) · [Finite examples](releases/2026-12-19/v1/k3q/checks.py) |
+| [K(4,6)](https://math.hopperlabs.ai/results/k46/) | Two tables have identical counts and no rows in common. The required move gives a **lower bound of 24**. The exact width remains open in this paper. | [Lean statement](proofs/2026-12-19/v1/k46/SurveyCubeFibre.lean#L84) · [Counts](releases/2026-12-19/v1/k46/counts.csv) · [Enumeration](releases/2026-12-19/v1/k46/k46.py) |
+| [K(3,q)](https://math.hopperlabs.ai/results/k3q/) | **Six rows suffice** for every q ≥ 3. The matching lower bound follows from work by Develin and Sullivant. | [Lean statement](proofs/2026-12-19/v1/k3q/SurveyThreeExact.lean#L49) · [Finite examples](releases/2026-12-19/v1/k3q/checks.py) |
 
 ### 02 &nbsp; [How large can a forced move be?](releases/2026-12-19/v1/complete-graph/paper.pdf)
 
 For complete graphs, the paper gives upper and lower bounds of the same order for the logarithm of the Markov width. The [Lean proof](proofs/2026-12-19/v1/complete-graph/SurveyAffineChecks.lean#L592) covers the **lower bound**. The upper bound is a paper argument. The [Python reconstruction](releases/2026-12-19/v1/complete-graph/growth.py) compares counts in six examples.
 
-[Read the statement and its limits](https://mathgraph.hopperlabs.ai/results/complete-graph/) · [Explore the construction](releases/2026-12-19/v1/complete-graph/walk.mjs)
+[Read the statement and its limits](https://math.hopperlabs.ai/results/complete-graph/) · [Explore the construction](releases/2026-12-19/v1/complete-graph/walk.mjs)
 
 ## Explore the figures
 
 | Interactive study | Source | Film |
 | --- | --- | --- |
-| [Switch rows on a cube](https://mathgraph.hopperlabs.ai/results/k46/#try) | [SVG and controls](releases/2026-12-19/v1/k46/demo.mjs) | [Watch](releases/2026-12-19/v1/k46/film.mp4) · [Captions](releases/2026-12-19/v1/k46/film.vtt) |
-| [Explore the six-row example](https://mathgraph.hopperlabs.ai/results/k3q/) | [Figure](releases/2026-12-19/v1/k3q/demo.mjs) | [Watch](releases/2026-12-19/v1/k3q/film.mp4) · [Captions](releases/2026-12-19/v1/k3q/film.vtt) |
-| [Follow the complete graph construction](https://mathgraph.hopperlabs.ai/results/complete-graph/) | [Model](releases/2026-12-19/v1/complete-graph/demo.mjs) · [Walkthrough](releases/2026-12-19/v1/complete-graph/walk.mjs) | Interactive only |
+| [Switch rows on a cube](https://math.hopperlabs.ai/results/k46/#try) | [SVG and controls](releases/2026-12-19/v1/k46/demo.mjs) | [Watch](releases/2026-12-19/v1/k46/film.mp4) · [Captions](releases/2026-12-19/v1/k46/film.vtt) |
+| [Explore the six-row example](https://math.hopperlabs.ai/results/k3q/) | [Figure](releases/2026-12-19/v1/k3q/demo.mjs) | [Watch](releases/2026-12-19/v1/k3q/film.mp4) · [Captions](releases/2026-12-19/v1/k3q/film.vtt) |
+| [Follow the complete graph construction](https://math.hopperlabs.ai/results/complete-graph/) | [Model](releases/2026-12-19/v1/complete-graph/demo.mjs) · [Walkthrough](releases/2026-12-19/v1/complete-graph/walk.mjs) | Interactive only |
 
 Run the following from the repository root with Python 3.9 or later. Open [the local collection](http://127.0.0.1:8080/) to use the figures without a research service. External links still point to the original websites.
 
