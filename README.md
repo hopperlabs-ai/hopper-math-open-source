@@ -4,6 +4,10 @@
 
 [Read the research](https://math.hopperlabs.ai/) · [Explore the figures](#explore-the-figures) · [Reproduce the results](REPRODUCE.md) · [Browse the catalog](catalog.json) · [Suggest a correction](CORRECTIONS.md)
 
+## New paper · 22 December 2026
+
+**[A question of Gowers on union-closed families](releases/2026-12-22/v1/gowers-cutoff/)** by Eric Garthoffner. In 2016 Gowers asked whether every union-closed family has, at each size cutoff, a point that passes a counting test. A family of 2,137 sets on 112 points, built from the Fano plane, has a cutoff where every point fails. [Paper](releases/2026-12-22/v1/gowers-cutoff/paper.pdf) · [Checker](releases/2026-12-22/v1/gowers-cutoff/check.py) · [Lean proof](proofs/2026-12-22/v1/gowers-cutoff/) · [Earlier work](releases/2026-12-22/v1/gowers-cutoff/#earlier-work)
+
 ## Working collection · 21 December 2026
 
 [Browse all 198 manuscripts by subject](releases/2026-12-21/v2/README.md) · [Survey](releases/2026-12-21/v2/survey/paper.pdf) · [Research method](releases/2026-12-21/v2/factory/paper.pdf) · [A 26-row example](releases/2026-12-21/v2/t26/paper.pdf)

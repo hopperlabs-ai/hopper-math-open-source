@@ -22,6 +22,10 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-22 · A question of Gowers, version 1.** [Paper, checker and Lean proof](releases/2026-12-22/v1/gowers-cutoff/). It restates one result of [D12](releases/2026-12-21/v2/d12/paper.pdf) and [D14](releases/2026-12-21/v2/d14/paper.pdf) as a short paper with a formal proof.
+
+**2026-12-22 · Credit for D10.** Section 1 of [D10](releases/2026-12-21/v2/d10/paper.pdf) gives a 23-point family that answers the strict-increase question of Kalai and Gowers. A [36-point counterexample with a Lean proof](https://github.com/richcfno1/formal-math-studies/tree/a3b2c78506/studies/kalai-size-increasing-injection) was published by `richcfno1` on 20 December 2026, before our collection. D10 makes no priority claim and does not cite it. The 23-point family and its counts are unchanged.
+
 **2026-12-21 · Scheduling model 1.0.1.** The [original interactive tour](releases/2026-12-21/v1/width/) could stop before the first chapter when a browser reported a frame timestamp just before the click. The [corrected model and downloads](visualizations/width/v1.0.1/) start at zero in that case. The paper, formal proof, calculations, examples, film, credits and dates are unchanged. The catalog keeps the original study and records the four updated files under `visualizationUpdates`.
 
 **2026-12-21 · Four preprints, version 1.** [Research record](releases/2026-12-21/v1/results.json). All dates here use UTC. The proof records, literature comparison and first public edition are dated 21 December. A record of the work on a date does not establish first discovery. Each study has a UTC chronology with the recorded verification times.
