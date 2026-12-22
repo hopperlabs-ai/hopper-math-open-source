@@ -1,0 +1,389 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-07.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={A direct parity law for four-bit tables}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D19}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}A direct parity law for four-bit tables}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{A direct parity law for four-bit tables}{paper}
+\eyebrow{LATTICE POINTS \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ttw}[1]{\texttt{#1}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\color{ink}
+\discoverytitle{A direct parity law for\\four-bit tables}{Finite counting and labelled reports}{For integral margins on the six pairs of four binary variables, the parity of the number of tables at dilation four is the sum of the feasibility indicator and a count of marked cells, modulo two. We prove this for signed inputs by three finite expansions. Grouped with their integer signs, the translations occupy thirteen symmetry classes and give an exact formula for the difference before reduction modulo two. The same representatives enumerate distinct feasible reports by population. They also give a complete census by the first dilation admitting a strictly positive table, including the one report whose positive dilations have a gap.}
+\statusbox{\textbf{Proof status.} Working preliminary edition. The direct parity argument uses a reproducible finite comparison, independent of the general Ehrhart wave formula and of reciprocity. An archived formal check covers the main parity theorem and selected counting results. The signed class table and complete population census have separate written and arithmetic proofs.}
+
+\section{A parity question with signed data}
+
+Write \(A\) for the map from sixteen multiplicities \(X_w\) to their population, four singleton sums and six pair sums. For example the pair sum for bits \(i,j\) counts observations having both bits one. Along with the lower sums this gives the entire two-bit histogram. For \(m\in\Z^{11}\) the count and feasibility indicator are
+\[
+ G(m)=\#\{X\in\Z^{16}_{\ge0}:AX=m\},\qquad
+ C(m)=\one_{\{\exists X\in\Q^{16}_{\ge0},\,AX=m\}} .
+\]
+A table is a multiplicity vector with labelled cells. Thus each fibre is finite on integer points. Using signed inputs allows subtraction of a fixed report with no boundary convention. When no witness exists, the corresponding function vanishes.
+
+A word is the hexadecimal digit representing its four bits in increasing order of place value. For \(i=0,\ldots,4\), let \(F_i\) add the corresponding mask from \(\ttw{1},\ttw{2},\ttw{4},\ttw{8},\ttw{f}\) by bitwise exclusive-or. Write \(T_{ij}=F_iF_j\), \(i<j\). The five single flips and ten double flips exhaust the words other than a chosen centre \(t\). For any signed table \(b\) with \(Ab=m\), define
+\begin{equation}\label{eq:coords}
+ P_t=3b_t+\sum_i b_{F_it},\qquad
+ Q_{tij}=b_t+b_{F_it}+b_{F_jt}+b_{T_{ij}t}.
+\end{equation}
+Section~\ref{sec:coord} verifies that these depend only on \(m\). For \(r=1,2\), let \(V_r(m)\) count the centres satisfying
+\begin{equation}\label{eq:pass}
+ P_t\equiv r\pmod3,\qquad 0<P_t<3\min_{i<j}Q_{tij}.
+\end{equation}
+
+\begin{theorem}[Direct parity]\label{thm:direct}
+For every signed integral \(m\),
+\begin{equation}\label{eq:main}
+ G(4m)\equiv C(m)+V_2(m)\pmod2 .
+\end{equation}
+If \(C(m)=1\), then for \(j\ge0\) the three parities are
+\[
+ G(12jm)\equiv1,\quad
+ G((12j+4)m)\equiv1+V_2(m),\quad
+ G((12j+8)m)\equiv1+V_1(m)\pmod2 .
+\]
+\end{theorem}
+
+One application is the integral span of the sequences \(G(nm)\) \cite{D16}. A proof by reciprocity and pole analysis is available in the work on exact periods \cite{D05}. Here we obtain an integer identity by coordinating the count, feasibility and marked-centre problems. We keep the signs in the finite comparison because its population specialization counts reports, a different problem from counting tables with given margins.
+
+\section{Coordinates and feasibility}\label{sec:coord}
+
+Write \(\delta_t=Ae_t\) for one occurrence of word \(t\). The uniform report \(U\) has each pair cell equal to one and population four. The all-ones table has report \(4U\). At any chosen centre \(t\) the signed table with \(-1\) at \(t\), one at each \(F_it\) and zeros elsewhere gives \(U\), by checking a pair at \(\ttw{0}\) and then flipping bits.
+
+The moment map has rank eleven and maps \(\Z^{16}\) onto \(\Z^{11}\), by Boolean inversion with all higher moments set to zero. With \(\epsilon_i=(-1)^{\text{bit }i}\) and \(\epsilon=\prod_{i=0}^3\epsilon_i\), its real kernel has row parametrization
+\[
+ X_w=b_w+g_w\cdot u,\qquad
+ g_w=\epsilon(\epsilon_0,\epsilon_1,\epsilon_2,\epsilon_3,1),\qquad u\in\R^5.
+\]
+The five columns are independent Walsh characters of order at least three, so have zero low moments. Single flips negate every sign but their indexed one. The row combinations in \eqref{eq:coords} vanish. In the chart at \(t\), abbreviate \(p=P_t,\ q_{ij}=Q_{tij}\) and \(z=X_t,\ x_i=X_{F_it},\ y_{ij}=X_{T_{ij}t}\). We obtain
+\begin{equation}\label{eq:chart}
+ p=3z+\sum_i x_i,\qquad q_{ij}=z+x_i+x_j+y_{ij}.
+\end{equation}
+These eleven equations are independent and describe the entire fibre. They also give integral coordinates on the signed report lattice. For arbitrary integral \(p,q\), choose \(z=0,x_0=p,x_i=0\) for \(i>0\) and solve for the doubles. This gives a signed integral table with the desired coordinates.
+
+\begin{lemma}[Feasibility]\label{lem:feasible}
+\(C(m)=1\) exactly when every \(P\) and \(Q\) is nonnegative. If a test vanishes on a feasible input, it has a nonnegative integral table. If all tests are positive we call the report \emph{interior}.
+\end{lemma}
+
+\begin{proof}
+By separation, feasibility is equivalent to \(\sum_w d_w b_w\ge0\) for every nonnegative relation \(\sum d_w g_w=0\). Indeed any real solution of these rational inequalities can be taken rational. An extreme relation has at most six positive coefficients, since a larger support would allow an independent perturbation of both signs in its nullspace.
+
+Take a maximal coefficient \(c>0\) at \(t\). Write \(a_i,d_{ij}\) for its single and double coefficients, \(B=\sum d_{ij}\), and \(D_i=\sum_{j\ne i}d_{ij}\) with symmetric subscripts. Multiply the five sign equations by the signs at \(t\). They give a common scalar \(v\) with
+\[
+ a_i=D_i+v,\qquad c=B+3v,\qquad \sum_i a_i=2c-v.
+\]
+If \(v<0\), every axis needs an incident positive double coefficient, hence at least three doubles. Since \(\sum a_i>2c\), at least three singles are positive. Together with \(t\) this contradicts the support bound. Thus \(v\ge0\) and the relation is \(v\) times the \(P_t\) combination plus the sum of the \(Q_{tij}\) combinations with weights \(d_{ij}\). This proves the test.
+
+For \(p=0\) the doubles \(q_{ij}\) give the required table. For \(q_{ab}=0\) we have \(z=x_a=x_b=y_{ab}=0\). On the remaining triple the singles sum to \(p\). Each \(x_i\) ranges between \(\max(0,p-q_{jk})\) and \(\min(q_{ia},q_{ib})\), where \(j,k\) are the other two in the triple. Integer lower and upper bounds admitting the prescribed integer sum over the reals also admit it integrally. All double entries then follow.
+\end{proof}
+
+\section{Two expansions into translates}\label{sec:two}
+
+Let \([u]\) denote a formal translation with \([u]G(m)=G(m-u)\). We shall give three finite integer combinations \(B,M,L\) of these translations, satisfying
+\begin{equation}\label{eq:operators}
+ BG(m)=G(4m),\qquad MG(m)=V_2(m),\qquad LG(m)=C(m).
+\end{equation}
+For any cell set \(S\) abbreviate \(\delta(S)=\sum_{w\in S}\delta_w\). Requiring zeros on \(Z\) contributes the alternating subset sum over \(D\subseteq Z\) with shift \(\delta(D)\) and sign \((-1)^{|D|}\). Requiring positive entries on a disjoint set \(Y\) simply adds \(\delta(Y)\) to the shift, by removing one occurrence at each cell. Both statements are ordinary inclusion and exclusion on the integer tables.
+
+\paragraph{Residues.}
+Decompose a table at \(4m\) uniquely as \(4X+b\), where \(0\le b_w\le3\). For \(Ab\) to be divisible by four, the five single residues \(b_i=b_{F_it}\) in \eqref{eq:chart} can be arbitrary. The rest are uniquely determined by
+\[
+ b_t\equiv\sum_i b_i,\qquad b_{T_{ij}t}\equiv-b_t-b_i-b_j\pmod4.
+\]
+The integral chart proves this condition in both directions. Thus
+\[
+ B=\sum_b[Ab/4]
+\]
+has \(4^5=1,024\) terms with multiplicities.
+
+\paragraph{Marked centres.}
+Let \(Z_t=\{F_it:0\le i\le4\}\). The following equivalences follow directly by setting the five singles zero in the residual report.
+\begin{center}
+\small
+\begin{tabular}{@{}clcc@{}}
+\toprule
+Pass residue & Residual & Centre entry & Double entries\\
+\midrule
+1 & \(m-2U+\delta_t\) & \((p-1)/3\)& \(q_{ij}-1-(p-1)/3\)\\
+2 & \(m-U\) & \((p-2)/3\)& \(q_{ij}-1-(p-2)/3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case passing \eqref{eq:pass} is equivalent to a nonnegative integral residual table vanishing on \(Z_t\), necessarily unique. The two offsets \(2U-\delta_t,U\) are interior by Lemma~\ref{lem:feasible}. In fact the first has \(P\)-values \(1,3,4\) at the centre, singles and doubles, and all its \(Q\)'s are one or two. A passing centre therefore forces interior feasibility even for signed input. In particular
+\[
+ M=\sum_t\sum_{D\subseteq Z_t}(-1)^{|D|}[U+\delta(D)]
+\]
+has \(16\cdot32=512\) terms.
+
+\section{A unique representative for feasibility}\label{sec:canonical}
+
+Fix \(t=\ttw{0}\) for this construction. A representative consists of an offset \(o\) and a nonnegative integer table of report \(m-o\). We partition all feasible reports by rules involving only zeros and positive cells of such tables.
+
+\subsection{The five singles vanish}
+
+When \(p\le3\min q\), take the offset from \(0,2U-\delta_t,U\) according as \(p\bmod3\) is \(0,1,2\). These offsets have chart coordinates \((0,0),(1,\one),(2,\one)\), respectively. Take
+\[
+ z=\lfloor p/3\rfloor,\qquad x_i=0,\qquad
+ y_{ij}=q_{ij}-\lceil p/3\rceil .
+\]
+These entries are nonnegative. Conversely a nonnegative table with all singles zero and one of the three offsets gives a feasible report satisfying the inequality. Its offset is forced by \(p\bmod3\) and the table is unique. The contribution to \(L\) is the sum, for the three offsets, of the zero-set expansion on \(Z_t\). It has 96 terms.
+
+\subsection{Maximizing the centre}
+
+Now \(p>3\min q\). Take the largest integer \(z\ge0\) for which \(m-z\delta_t\) is feasible. Such a \(z\) exists, and \(z\le\min q\). We have \(p-3z>0\). The residual must have a tight \(P\)-test at a neighbouring word or a tight \(Q\)-test containing \(t\). To see this, a further subtraction decreases the origin \(P\) by three, the five neighbouring \(P\)'s by one, and the incident \(Q\)'s by one. Every incident square is one of the ten \(q_{ij}\), since changing its base among its four words preserves the square. If \(p-3z<3\), a \(q_{ij}-z\) already vanishes by the strict inequality on \(p\). Otherwise maximality and Lemma~\ref{lem:feasible} imply one of the specified unit tests vanishes.
+
+By the boundary statement of the lemma, the residual has an integer table. Its centre entry must be zero by maximality. Restore \(z\) copies at \(t\). The resulting table has offset zero and a nonempty set \(S=\{i:x_i>0\}\). In these variables a neighbouring residual \(P\) equals \(3x_i+\sum_{j\ne i}y_{ij}\). An incident residual \(Q\) equals \(x_a+x_b+y_{ab}\).
+
+\subsection{A sole inactive index}
+
+If there is no tight incident square, a tight neighbouring test forces one \(x_i=0\) and all four \(y_{ij}=0\) at that index. Every other \(x_j\) is positive, for otherwise a square would be tight. These four \(x_j=q_{ij}-z\) determine the table. Conversely these zero and positivity requirements imply the branch. Indeed \(\min(q_{ij}-z)\) over all edges is at most the smallest of the four positive singles. Their sum exceeds three times this minimum, so \(p>3\min q\). The tight neighbour certifies maximality, and all squares are slack. Each of five choices of \(i\) contributes \(2^5\) shifts, giving 160 terms.
+
+\subsection{The first tight square}
+
+Order pairs lexicographically. Let \(ab\) be the first tight square, \(H\) the remaining three indices, and \(\varnothing\ne S\subseteq H\) the positive singles. Thus \(x_a=x_b=y_{ab}=0\). For each earlier pair \(ij\) with both endpoints outside \(S\), require \(y_{ij}>0\). This forces the first tight square, and its tightness proves maximality. Also \(p>3\min q\), since the sum of singles is positive and \(q_{ab}=z\).
+
+Among all tables at maximal \(z\), choose the lexicographically greatest vector of singles. Here the first tight square is fixed independently of the table, since it depends only on \(q\) and \(z\). The exact additional condition is to forbid simultaneous positivity on every block
+\begin{equation}\label{eq:block}
+ W_{ij}=\{T_{ik}t:k\ne i,j\},
+ \qquad i,j\in H,\quad i<j,\quad j\in S .
+\end{equation}
+Indeed, if all three indicated doubles are positive, increase \(x_i\) and decrease \(x_j\) by one. The chart decreases precisely these three doubles while the other changes are nonnegative. This contradicts maximality. Conversely let \(x'\) be lexicographically greater, first increasing at \(i\). There is a later \(j\) with \(x'_j<x_j\) since sums agree. Both \(y_{ia},y_{ib}\) must be positive. For the third index \(k\in H\setminus\{i,j\}\),
+\[
+ x_i+x_k=p-3z-x_j<p-3z-x'_j=x'_i+x'_k .
+\]
+Thus \(y_{ik}>0\), violating the block rule. This proves existence and uniqueness of the chosen table.
+
+Let \(Y\) consist of the required positive singles and earlier doubles, and \(Z\) of the zero singles and \(T_{ab}t\). For the list \(\mathcal W\) in \eqref{eq:block}, include the shifts
+\[
+ \sum_{\mathcal B\subseteq\mathcal W}\sum_{D\subseteq Z}
+ (-1)^{|\mathcal B|+|D|}
+ \left[\delta\left(Y\cup D\cup\bigcup_{W\in\mathcal B}W\right)\right].
+\]
+The union enforces simultaneous positivity only once per cell. These blocks are disjoint from \(Z\). Counting terms with repetitions, if the ranks in \(H\) are \(0,1,2\) and \(g(S)\) is their sum over \(S\), one square contributes
+\[
+ \sum_{\varnothing\ne S\subseteq H}2^{6-|S|+g(S)}
+ =64\big((1+1/2)(1+1)(1+2)-1\big)=512 .
+\]
+The ten squares give 5,120 terms. Together all branches of \(L\) give 5,376 terms. Every representative maps to a feasible report and the branch proof counts it once, establishing the last identity of \eqref{eq:operators} for all signed inputs.
+
+\section{The signed comparison}\label{sec:identity}
+
+Here we give the precise finite calculation. It also specifies the difference \(G(4m)-C(m)-V_2(m)\) over the integers.
+
+A shift \(s\) is encoded by its sixteen \(P\)-values in word order \(\ttw{0}\) through \(\ttw{f}\). This loses no information. If \(N\) is its population and \(D_{tij}=\{t,F_it,F_jt,T_{ij}t\}\), then
+\[
+ 8N=\sum_w P_w,\qquad
+ 4Q_{tij}+N=\sum_{w\in D_{tij}} P_w .
+\]
+For the second identity, two flips preserve the square and the other three carry it to the three complementary cosets. The chart then recovers the report.
+
+Group the encodings by translations of the words and permutations of the five flips. A permutation acts on the singles and on the pairs of indices, fixing the origin. It respects the word group because the only nonempty dependence of the five masks over \(\mathbb F_2\) is their full sum. Use the lexicographically least encoding in each orbit. In the table the columns \(b,m',l\) are coefficients at \emph{each} shift of that orbit in \(B,M,L\), with \(d=(b-m'-l)/2\). Multiplicities within an operator are already included. Orbits with all three coefficients zero are omitted.
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+\(N\)&Encoding&Size&\(b\)&\(m'\)&\(l\)&\(d\)\\
+\midrule
+0&\ttw{0000000000000000}&1&1&0&1&0\\
+4&\ttw{1111111133333333}&20&3&0&$-1$&2\\
+4&\ttw{2222222222222222}&1&51&16&1&17\\
+5&\ttw{2223233532222223}&16&10&$-5$&$-1$&8\\
+6&\ttw{1221344334433443}&80&3&0&1&1\\
+6&\ttw{2224333533352224}&80&3&2&1&0\\
+7&\ttw{1334344434444443}&16&10&0&$-4$&7\\
+7&\ttw{2225433543355334}&160&0&$-1$&$-1$&1\\
+8&\ttw{2334344534454556}&80&0&1&1&$-1$\\
+8&\ttw{3333333355555555}&20&3&0&1&1\\
+8&\ttw{4444444444444444}&1&51&0&15&18\\
+9&\ttw{4445455754444445}&16&0&$-1$&$-1$&1\\
+12&\ttw{6666666666666666}&1&1&0&$-1$&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For reproducibility, initialize a dictionary on sixteen-tuples with three zero coefficients per key. For each signed shift in \eqref{eq:operators}, increment the corresponding coefficient by its sign. The residue shifts are formed before division by four, checking integrality. There are 6,912 terms and 1,376 distinct shifts before cancellations. Delete all-zero coefficient triples. Repeatedly take the least remaining key and generate its orbit by the four bit translations and four adjacent transpositions of flip indices. Check equality of the coefficient triple at every generated key and remove the orbit. The resulting rows are the table above. This procedure checks symmetry after summation, without assuming symmetry of the lexicographic choices.
+
+\begin{proof}[Proof of Theorem~\ref{thm:direct}]
+For each row with orbit \(\mathcal O\), write \(d_{\mathcal O}\) for the last entry. The signed calculation yields the stronger identity
+\begin{equation}\label{eq:exact}
+ G(4m)-C(m)-V_2(m)
+ =2\sum_{\mathcal O}d_{\mathcal O}
+             \sum_{s\in\mathcal O}G(m-s).
+\end{equation}
+In particular the difference is even. Equivalently the odd supports of \(B,M\) have sizes 204 and 272, are disjoint, and form the entire odd support of \(L\) of size 476. This verification is finite in the shifts, with no population restriction on the argument \(m\).
+
+For \(a>0\), feasibility of \(am\) equals feasibility of \(m\), and the strict inequalities of \eqref{eq:pass} are invariant. The residue scales by \(a\bmod3\), so \(V_2(am)\) is \(0,V_2(m),V_1(m)\) according as the multiplier is \(0,1,2\) modulo three. Since \(G(0)=1\), this gives all the stated parities.
+\end{proof}
+
+\section{Strict positivity and the lost centre}\label{sec:positive}
+
+Let \(G_+(m)\) count integer tables with every entry positive. Removing one from each of the sixteen entries gives
+\begin{equation}\label{eq:strict}
+ G_+(dm)=G(dm-4U).
+\end{equation}
+We use the known single-hole theorem \cite[Lemma 2.6 and proof]{sul}, also proved by a cell test in D18 \cite[Section 4]{D18}. A signed integral report has an integer table if and only if it is feasible and different from \(U\). Thus for \(d\ge1\) the count in \eqref{eq:strict} is positive precisely when
+\begin{equation}\label{eq:strictbound}
+ dP_t\ge8,\qquad dQ_{tij}\ge4\quad\text{for all indices},\qquad dm\ne5U .
+\end{equation}
+The last exclusion removes exactly \(d=1,m=5U\) and \(d=5,m=U\), since a pair moment of \(U\) is one.
+
+Only interior reports can pass. For \(U\) the positive dilations are \(4\) and every \(d\ge6\). For every other interior report the positive dilations form a tail with first index \(1,2,3,4\) or \(8\). Indeed these are the possible maxima of the two sets of ceiling bounds in \eqref{eq:strictbound}, and the deletion at \(5U\) changes a start at one to a start at two.
+
+\begin{proposition}[Loss of a marked centre]\label{prop:lost}
+Write \(J(m)=1\) if the positive dilations are exactly \(d\ge8\), and zero otherwise. Then for all signed integral \(m\),
+\[
+ V_2(m-U)=V_1(m)-J(m).
+\]
+If \(J(m)=1\), there is a unique representation
+\begin{equation}\label{eq:jump}
+ m=2U-\delta_t+AY,\qquad
+ Y\in\Z_{\ge0}^{16},\qquad Y_t=Y_{F_it}=0\quad\text{for every }i.
+\end{equation}
+Conversely every such representation yields \(J(m)=1\).
+\end{proposition}
+
+\begin{proof}
+In the marked table of Section~\ref{sec:two}, a residue-one mark at \(m\) persists as a residue-two mark at \(m-U\) exactly when its residual centre entry is at least one. The second residual is the first minus one occurrence of the centre. Conversely every residue-two mark at \(m-U\) lifts by restoring that occurrence. Thus loss requires \(P_t=1\) and is exactly \eqref{eq:jump}. It forces all other \(P\)'s at least three. No different residue-one mark can occur, since its own offset would force \(P_t\ge3\). Both centre and residual table are therefore unique. Finally \eqref{eq:strictbound} gives start eight exactly on the interior with some \(P_t=1\). Such a test passes \eqref{eq:pass} because every \(Q\) is at least one.
+\end{proof}
+
+\begin{corollary}[Positive and extrapolated counts]\label{cor:strict}
+For every interior \(m\),
+\[
+ G_+(4m)\equiv G(8m)\equiv 1+V_1(m)\pmod2.
+\]
+Writing \(a_j=G(jm)\), the integer expression
+\[
+ 6a_2-15a_8+20a_{14}-15a_{20}+6a_{26}-a_{32}
+\]
+has this same parity.
+\end{corollary}
+
+\begin{proof}
+On the interior the tests for \(m-U\) fail exactly when a \(P\)-value equals one. Hence \(C(m-U)=1-J(m)\). Apply \eqref{eq:main} to \(m-U\), use \eqref{eq:strict} and Proposition~\ref{prop:lost}, and subtract \(2J(m)\) modulo two. In the extrapolation only \(a_8,a_{20},a_{32}\) have odd coefficients. These have identical parity by Theorem~\ref{thm:direct}.
+\end{proof}
+
+The expression is the degree-five interpolation at \(-4\) from \(2,8,\ldots,32\). The proof of the congruence uses only its displayed integer coefficients.
+
+\section{A population census}\label{sec:census}
+
+All reports in the following counts are labelled and integral, with real feasibility. Keep the exceptional \(U\) when it applies, and count marked pairs separately when a single report has several successful centres. Set all counts to zero at negative populations. Write \(C_N\) for the number of distinct feasible reports at population \(N\).
+
+\begin{theorem}[Counts by population]\label{thm:census}
+The ordinary generating function of \(C_N\) is
+\[
+ \sum_{N\ge0}C_N z^N
+ =\frac{1+5z+15z^2+35z^3+51z^4+15z^5+5z^6+z^7}{(1-z)^{11}} .
+\]
+Let \(J_N\) count reports with \(J=1\), and \(B_N\) count feasible reports outside the interior. Then
+\[
+ J_N=16\binom{N+2}{9},\qquad B_N=C_N-C_{N-4}-J_N ,
+\]
+where an insufficient upper argument gives zero. The numbers of pairs \((m,t)\) passing the two respective tests at population \(N\) are
+\[
+ 16\binom{N+3}{10},\qquad 16\binom{N+6}{10}.
+\]
+The complete classification of reports by their set of strictly positive dilations is as follows. Here \([N=j]\) is an indicator.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Strictly positive dilations & Number of reports\\
+\midrule
+None & \(B_N\)\\
+Every \(d\ge1\)&\(C_{N-16}-[N=20]\)\\
+Exactly \(d\ge2\)&\(C_{N-8}-C_{N-16}+[N=20]\)\\
+Exactly \(d\ge3\)&\(J_{N-4}\)\\
+Exactly \(d\ge4\)&\(B_{N-4}-[N=4]\)\\
+\(4\) and all \(d\ge6\)&\([N=4]\)\\
+Exactly \(d\ge8\)&\(J_N\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+Sum \(LG=C\) over reports by population. All integer tables together have series \((1-z)^{-16}\). By the signed \(l\) column, weighting each orbit by its size, the numerator is
+\[
+ 1-19z^4-16z^5+160z^6-224z^7+115z^8-16z^9-z^{12}.
+\]
+Cancelling \((1-z)^5\) gives the claimed series. In \eqref{eq:jump} the ten doubles are free with sum \(N-7\). There are sixteen choices of \(t\) and no duplication, giving \(J_N\). Keeping the centre entry free as well gives eleven cells in the residual mark descriptions, of sum \(N-7\) or \(N-4\). This proves both marked counts.
+
+The interior consists of the disjoint union of the reports in \eqref{eq:jump} and \(U+R\) for \(C(R)=1\), by the test for \(m-U\). This yields \(B_N\). If \(R\) is on the feasible boundary, the offset \(U\) makes a vanishing \(P\) equal two or a vanishing \(Q\) equal one. The positive dilations thus start at four except at \(R=0\), which gives \(U\) itself. If \(J(R)=1\) the minimum \(P\) becomes three and every \(Q\) is at least two, giving start three.
+
+The remaining reports are \(2U+S\) with \(C(S)=1\). All admit positive tables from dilation two, and a positive table at one exists precisely for \(4U+T\) with \(C(T)=1\) and \(T\ne U\). This subtracts the sole report \(5U\) at population twenty from the first class and restores it in the second. These cases exhaust the table.
+\end{proof}
+
+\paragraph{Examples and normalization.}
+The reports \(4U,2U,3U-\delta_t,U+\delta_t,2U-\delta_t\) have the five ordinary starts in increasing order. The first population of a report starting at eight is seven, with exactly sixteen such reports. For \(t=\ttw{0}\) the moment vector is \((7,4,4,4,4,2,2,2,2,2,2)\).
+
+For comparison with the cut model take a fifth bit fixed at zero. The four edge moments involving it are the singleton sums, and the other six disagreement sums are \(m_i+m_j-2m_{ij}\). This linear map identifies the generated report lattice with the lattice generated by the labelled cuts including population. The numerator sum \(128\) agrees with the known degree for the complete graph on five vertices \cite[Table 1]{ss}. Removing the single hole changes only one coefficient of the Hilbert function and leaves the degree unchanged.
+
+\section{Verification and scope}
+
+The supplemental program \ttw{check.py} implements the finite comparison over integers and independently records the odd supports in ordinary moments and in a fixed chart. Run \ttw{python3 -IB check.py} and compare with \ttw{Tests.json}. Its orbit traversal checks every signed coefficient. Independent small tests generate all tables through population five, deduplicate the reports, add \(U\), compare the population and marking formulas, and count at scale four by bounded compositions. The exceptional positive supports and each possible ordinary start are also tested directly through dilation nine.
+
+The archived direct parity packet \cite{formal} records 95 modules and 1,192 declarations. Its direct comparison pairs the shifts modulo two. The named conclusions include signed parity, the three residues, the positive congruence and the extrapolated congruence. Earlier modules in the same record establish the marked counts, the loss criterion and the start-eight census. Our signed orbit table, integer identity \eqref{eq:exact} and full threshold census use their own arguments above. The packet's transfer of sharp coefficient bounds still takes a general interior wave identity as a hypothesis. The present finite comparison does not prove that identity.
+
+\begin{thebibliography}{9}
+\bibitem{sul} S. Sullivant. \href{https://arxiv.org/pdf/0906.1784\#page=5}{\emph{Normal binary graph models}}, Lemma 2.6 and proof, 2009.
+\bibitem{ss} B. Sturmfels and S. Sullivant. \href{https://arxiv.org/pdf/math/0606683\#page=8}{\emph{Toric geometry of cuts and splits}}, Section 3.1, Table 1 and degree column, 2006.
+\bibitem{D05} HopperLabs. \emph{Exact periods for six binary pair margins}. Working companion D05, Sections 1 and 3, 21 December 2026.
+\bibitem{D16} HopperLabs. \emph{The integer span of four-bit table counts}. Working companion D16, Section 2, 21 December 2026.
+\bibitem{D18} HopperLabs. \emph{Realization and first differences of four-bit counts}. Working companion D18, Sections 3 and 4, 21 December 2026.
+\bibitem{formal} HopperLabs. \emph{Direct parity of labelled six-margin fibres}. Private verification archive, direct result and application modules, receipt p16, 21 December 2026.
+\end{thebibliography}
+\disclosure
+\end{document}

@@ -1,0 +1,379 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-15.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={A four-value grid for graph residues in every dimension},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont GRAPH RESIDUES\quad / \quad \textbf{G57}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\setlength{\hfuzz}{0.5pt}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{A four-value grid for graph residues in every dimension}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright A four-value grid for graph residues in every dimension\par}
+\separator
+\kicker{Abstract}
+We compute the cokernel of a rank-one edge problem on matrices over a four-value Eisenstein alphabet. Products of ordinary and conjugate cofactors give its entire dual, of dimension \(\binom{2m}{m-1}^2\). A positive integral weighting then singles out exactly the \(m^2\) off-diagonal symmetric directions. We realize this in every dimension at the fixed integer scale two, using random interlacing and the discrete arcsine weights.
+\kicker{Scope of the result}
+The same underlying grid also supports all \(m(2m+1)\) symmetric directions with a second positive weighting. Scale two is least among positive integer dilations of this alphabet with strictly positive weights and all target directions. The grid is large. No sufficiency is asserted on a subgraph obtained by pruning its vertices.
+\kicker{A point to check}
+The dual is defined by rank-one differences with a conjugate on just one side. In passing from a two-by-two slice to formal derivatives one needs unique interpolation in the ordinary and conjugate variables separately. This is precisely where the fourth value enters.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · The edge image and necessary conditions}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · A basis for the entire annihilator}\par}
+{\small\sffamily\hyperlink{entry3}{Part III · The determinant dichotomy}\par}
+{\small\sffamily\hyperlink{entry4}{Part IV · Strictly positive weights at scale two}\par}
+{\small\sffamily\hyperlink{entry5}{Part V · Examples, checks and context}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · The edge image and necessary conditions}
+\subsection{1. The edge map}
+
+For \(m\ge2\) let \(\mathcal V\) be a finite set of complex \(m\times m\) matrices. Join some or all pairs \(g,h\) with \(h-g=ab^T\) of rank one. The edge carries the line of \(R=ab^*\), where the star is conjugate transpose. Rescaling the two factors inversely leaves the line unchanged. The edge map places an arbitrary vector in this line at \(g\) and its negative at \(h\), then sums at all vertices. We use the bilinear entrywise pairing against matrices of coefficients. Denote the image by \(\mathcal D\).
+
+Given real weights \(w_g\), prescribe a vertex array
+\fitmath{X_g=w_g\big(P+\delta\bar g-g\alpha-gP^T\bar g\big),\qquad
+ \alpha=\alpha^T,\quad\delta=\delta^T .                              \qquad(A)}
+ All blocks are complex. A direction is solvable if \(X\in\mathcal D\). The target directions have \(\alpha=\delta=0\). These linear data arise from the normal projections of a symmetric tangent vector on the product of two powers of a complex elliptic curve, as in G56, Part I. In that setting \(g\) is a graph, and bars account for the conjugate tangent space. We solve the linear problem itself. Even a solution linear in \(P\) need not factor into compatible gluing classes.
+
+Fix a primitive cube root \(\omega\) and a real scale \(t>0\). Our grid is
+\fitmath{\mathcal V_t=(tS)^{m\times m},\qquad
+                    S=\{0,1,\omega,\omega^2\}.                        \qquad(B)}
+ Take every edge supported in a two-by-two slice, with arbitrary entries fixed outside those rows and columns except that \textbf{only the four entries in the selected block can change}. One can add any other rank-one edges.
+
+\textbf{Theorem A.} The dual of the cokernel on (B) has a basis of products of ordinary and conjugate cofactors given in Part II. The edge rank is
+\fitmath{m^2 4^{m^2}-\binom{2m}{m-1}^{\!2}.}
+ All target directions are solvable if and only if the weighted minor moments satisfy the rule in §2. In that case either all symmetric directions work, or precisely the targets work. The first case occurs exactly when the determinant sum \(c=\sum_g w_g\det g\) is zero.
+
+\textbf{Theorem B.} Both cases can be realized with strictly positive integer weights at \(t=2\) for every \(m\ge2\). This is the smallest positive integer \(t\) admitting all targets with strictly positive weights. At the level of real weights the construction works for every \(t\ge2\).
+
+We prove necessity for arbitrary finite supports first. Parts II and III give the dual basis and the dichotomy. Part IV constructs the weights at a scale independent of \(m\).
+
+\subsection{2. The moment rule}
+
+In this section sums may be taken over any one connected component or a union of components. Put \(W=\sum_g w_g\) and \(c=\sum_g w_g\det g\). The signed contributions of each edge cancel separately against the tests below. The statements about support size require \(W\ne0\).
+
+For ordered row and column lists \(A,B\) of the same length write \(p_{A,B}=\det g_{A,B}\), taking the empty minor to be one. We claim that if every \(P\) is solvable, the matrix of moments
+
+
+\fitmath{M_{A,B;C,D}=\sum_g w_g p_{A,B}\,\overline{p_{C,D}}}
+
+
+on increasingly ordered minors has diagonal \(W\) and zero off-diagonal entries except for the two pairings of the empty and full minors. These two entries are \(c\) and \(\bar c\).
+
+\textbf{Edge cancellation.} Choose row lists \(I,K\) and column lists \(J,H\) with \(|I|=|J|+1\) and \(|H|=|K|+1\). Take the cofactor column \(u_g\) for the first column of the square array \([a,g_{:,J}]_{I,:}\), extended by zero outside \(I\). Take the cofactor row \(v_g^T\) for the first row of the array formed by stacking \(b^*\) above \(\bar g_{K,:}\) and restricting to columns \(H\), extended by zero outside \(H\). Both cofactor vectors are independent of \(a,b\). The functional on a matrix \(Z\) is \(u_g^T Z v_g\). On \(R\) it is the product of those two determinants. Changing \(g\) to \(h\) adds multiples of the first column or first row. The product is unchanged and the signed edge cancels.
+
+\textbf{Moment recurrence.} Insert \(P=E_{ij}\) in the summed functional. Take \(I=(i,A)\), \(J=B\), \(K=C\) and \(H=(j,D)\) with \(i\notin A\) and \(j\notin D\). The term from \(P\) selects the two first cofactors. The term \(gP^T\bar g\) inserts column \(j\) and conjugate row \(i\). It follows that
+
+
+\fitmath{M_{A,B;C,D}=M_{(i,A),(j,B);(i,C),(j,D)} .}
+
+
+Parentheses mean prepending without sorting. A repeated index gives zero. Sorting a list changes the determinant by the sign of its permutation.
+
+\begin{itemize}
+\tightlist
+\item
+  For identical minors this extends the empty pairing to every diagonal entry. The signs cancel in pairs.
+\item
+  If both sizes are below \(m\) and the minors are different, either \(C\setminus A\) or \(B\setminus D\) is nonempty. Otherwise \(C\subseteq A\) and \(B\subseteq D\) force equal sizes and identical minors. Choose \(i\) or \(j\) in the nonempty difference and complete the other choice freely. A repeated index on the right forces zero.
+\item
+  If one minor is full and the other has size between 1 and \(m-1\), remove a row and a column common to both, then apply the recurrence in reverse. The lower pairing was just proved zero. Only the two extreme pairings remain free.
+\end{itemize}
+
+Conversely, these moments make all the displayed cofactor tests vanish on the target data. For \(P=E_{ij}\), a nonzero averaged first term requires \(I\) to be \(K\) with \(i\) added and \(H\) to be \(J\) with \(j\) added. The inserted-minor term has exactly the same requirement and sign. Thus the moment rules capture this family of tests. Other linear obstructions can still exist.
+
+\textbf{Support bound.} There are \(d=\sum_r\binom mr^2=\binom{2m}m\) minors. The moment matrix is a sum of one rank-one term per nonzero weight. If \(W\ne0\) its \(d-2\) interior diagonal entries have full rank and its two-by-two end block has rank at least one. This forces at least \(d-1\) nonzero weights, and \(d\) if \(W^2\ne |c|^2\). The first bound gives 5, 19 and 69 for \(m=2,3,4\). For \(m=4\), summing the diagonal rules of each size gives the weighted squared-minor totals \(16W,36W,16W\) in degrees one through three, separately on each component.
+
+The support bound follows for arbitrary signed real weights too. If \(m=4\), for example, neither omitting zero-weight transmitters nor identifying disconnected components is justified by counting nonzero weights. The linear map depends on the chosen edges. On the grid it is connected because one can change a single entry at a time.
+
+\subsection{3. Two adjugate identities}
+
+For any edge, replacing one column by \(a\) in the determinant of \(h\) removes the effect of the other column changes, which are all multiples of \(a\). Row replacement gives the corresponding statement for \(b^T\). Thus
+
+
+\fitmath{\operatorname{adj}(h)a=\operatorname{adj}(g)a,\qquad
+b^T\operatorname{adj}(h)=b^T\operatorname{adj}(g).}
+
+
+These identities hold even at singular matrices. Each signed edge therefore contributes zero to both sums
+
+
+\fitmath{L(X)=\sum_g\operatorname{adj}(g)X_g,\qquad
+Q(X)=\sum_g X_g\overline{\operatorname{adj}(g)}.}
+
+
+Assume for now the minor moments of §2. Expanding gives
+
+
+\fitmath{L(X)=-c\,\alpha,\qquad Q(X)=\bar c\,\delta.}
+
+
+Indeed in \(L\) the averaged adjugate and the average of \(\det(g)\bar g\) vanish. The remaining mixed term \(\sum_g w_g\operatorname{adj}(g)\delta\bar g\) pairs minors of sizes \(m-1\) and \(1\), so vanishes for \(m>2\). At \(m=2\), the moment rule \(\sum w_g g_{ij}\bar g_{kl}=W\,1_{i=k}1_{j=l}\) makes the off-diagonal entries proportional to \(\delta_{12}-\delta_{21}\) and the diagonal entries zero. The right sum follows by the same expansion with rows and columns interchanged and \(\alpha\) in the symmetric mixed term.
+
+Consequently \(c\ne0\) forces \(\alpha=\delta=0\) for \textbf{every} solution. If determinant classes \(+1,-1\) have the same size and weights \(2,1\), this obstruction still applies. Equal weights cancel it on the combined graph. Cancellation alone never establishes solvability. In particular, cancellation across disconnected components cannot remove the separate obstructions.
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · A basis for the entire annihilator}
+\subsection{1. Functions on the grid}
+
+An edge \(h-g=ab^T\) contributes a scalar times \(R=ab^*\) at \(g\) and the opposite at \(h\). A linear functional on the vertex outputs has a matrix of coefficients \(F(g)\) at each vertex, paired entrywise without conjugation. It vanishes on the edge columns exactly when
+
+
+\fitmath{a^T\big(F(h)-F(g)\big)\bar b=0 .
+\qquad(1)}
+
+
+Multiplying the entire grid by \(t\ne0\) leaves all residue lines unchanged. We first use the unscaled alphabet. The basis at any other scale follows by the homogeneous degrees of the minors.
+
+Write \(p_{A,B}(g)=\det(g_{A,B})\) with the empty minor equal to one. For row lists \(I,K\) and column lists \(J,H\) with \(|I|=|J|+1\) and \(|H|=|K|+1\), define a test supported on \(I\times H\) by
+
+
+\fitmath{F_{ij}(g)=(-1)^{\operatorname{pos}_I(i)+\operatorname{pos}_H(j)}
+p_{I\setminus i,J}(g)\,\overline{p_{K,H\setminus j}(g)} .
+\qquad(2)}
+
+
+Outside \(I\times H\) the coefficient is zero. The contraction with \(ab^*\) is a product of two determinants. The first inserts \(a\) as a first column and the second inserts \(b^*\) as a first row. Updating \(g\) to \(h\) adds multiples of those columns and rows. Thus (2) satisfies (1) on every edge.
+
+\textbf{Claim.} On the product grid, the tests (2) are a basis of the dual space defined by (1). It suffices to impose (1) for edges contained in two-by-two slices.
+
+\subsection{2. The two-by-two argument}
+
+First fix all entries outside a single row. On that row the constraint is the following elementary rigidity statement. If vectors \(f(x)\) on a set containing \(0\) and a basis satisfy
+
+
+\fitmath{(f(x)-f(y))^T(x-y)=0}
+
+
+for every pair, then \(f(x)=v+Ax\) with \(A\) skew-symmetric. Subtract \(f(0)\) and use \(y=0\), then polarize to obtain \(f(x)^Ty=-f(y)^Tx\). Evaluating on a basis proves the assertion. For a row variation the variable is the conjugate row, while a column variation uses the ordinary column.
+
+Now work in a two-by-two block. In coordinate \((i,j)\) denote the other row index by \(i'\) and the other column by \(j'\). Set \(r=g_{i,j'}\), \(s=g_{i',j}\), \(o=g_{i',j'}\). The coefficient is independent of \(g_{ij}\). Row and column rigidity give the unique expansion
+
+
+\fitmath{F_{ij}=A_{ij}(o)+B_{ij}(o)\bar r+C_{ij}(o)s+D_{ij}(o)s\bar r .
+\qquad(3)}
+
+
+For fixed other row the slope in \(\bar r\) is the negative of the slope in \(\bar g_{ij}\) of \(F_{i,j'}\). Hence
+\fitmath{B_{ij}(o)+D_{ij}(o)s=-B_{i,j'}(s)-D_{i,j'}(s)o.}
+ Putting \(s=0\) and \(s=1\) shows \(D_{ij}\) is affine in \(o\). Column rigidity gives
+\fitmath{C_{ij}(o)+D_{ij}(o)\bar r=-C_{i',j}(r)-D_{i',j}(r)\bar o.}
+ It follows that \(D_{ij}\) is also affine in \(\bar o\). The functions \(1,o,\bar o\) are independent on \(S\), so \(D_{ij}\) is constant.
+
+The four tests (2) with \(I=H=\{1,2\}\), \(J=\{j\}\) and \(K=\{i\}\) have, up to sign, just one nonzero \(D\) coefficient each, in position \((i,j)\). Subtract their multiples to remove all \(D\) terms. Both slope equations then show that \(B\) is constant with opposite signs across a row and \(C\) constant with opposite signs down a column. Remove these with the tests consisting of a single conjugate cofactor on the same row or a single ordinary cofactor on the same column. Only functions of the opposite entry remain.
+
+The four functions \(1,o,\bar o,o\bar o\) are independent on \(S\) by evaluation at zero and on the three cube roots of unity. Thus each remaining coefficient is
+
+
+\fitmath{f_{ij}(o)=a_{ij}+\beta_{ij}o+\gamma_{ij}\bar o+\eta_{ij}o\bar o .}
+
+
+For arbitrary sixth roots \(u_1,u_2,v_1,v_2\), prescribe the difference \(h_{ij}-g_{ij}=u_i v_j\). Each entry can be realized as a move from zero to a cube root or the reverse. Its change in squared norm is \((u_i v_j)^3\). Equation (1) becomes the character identity
+
+
+\fitmath{\sum_{i,j} u_i v_j^{-1}\big(
+\beta_{ij} u_{i'}v_{j'}+
+\gamma_{ij}u_{i'}^{-1}v_{j'}^{-1}+
+\eta_{ij} u_{i'}^3 v_{j'}^3
+\big)=0 .}
+
+
+The \(\beta\) characters have row exponents \((1,1)\) and distinguish the two columns. The \(\gamma\) characters have column exponents \((-1,-1)\) and distinguish the two rows. The four \(\eta\) characters are distinct from one another and from the others, with row exponents \(1,3\) and column exponents \(-1,3\) in the indicated orders. Orthogonality of characters gives
+
+
+\fitmath{\beta_{1j}+\beta_{2j}=0,\qquad
+\gamma_{i1}+\gamma_{i2}=0,\qquad
+\eta_{ij}=0 .}
+
+
+The remaining ordinary slopes are the single cofactors taken from the opposite column. The conjugate slopes are single cofactors from the opposite row. Constants are the empty tests. This proves the claim in dimension two, with \(4+4+4+4=16\) basis tests.
+
+\subsection{3. Passing from slices to arbitrary dimension}
+
+Use independent formal variables \(z_{ij},y_{ij}\) evaluated at \(g_{ij},\bar g_{ij}\). Every grid function has a \textbf{unique} representative of degree at most one in each of these variables separately, by the four-function basis above and tensor products. Each test (2) has this form. On any two rows and two columns, (1) involves only the four corresponding components. Keeping the outside entries fixed gives exactly the two-by-two problem.
+
+Write \(P_{ij}\) for the interpolated components. Differentiating the two-by-two cofactor formulas gives the formal identities
+
+
+\fitmath{\partial_{z_{pq}}P_{ij}=-\partial_{z_{iq}}P_{pj},
+\qquad
+\partial_{y_{pq}}P_{ij}=-\partial_{y_{pj}}P_{iq}.
+\qquad(4)}
+
+
+Within a slice this uses the equality of the interpolating polynomials. For coincident indices choose any additional row or column to complete a slice. Since the outside entries were arbitrary, uniqueness of interpolation gives (4) as global polynomial identities.
+
+For a coefficient of bidegree \((r,s)\), take \(r\) ordinary and \(s\) conjugate derivatives at the origin. The first identity makes the ordinary derivative row indices alternate with the output row \(i\). These transpositions generate every permutation of the \(r+1\) indices. Commutation of the ordinary derivatives then gives alternation in their column indices as well, since swapping two derivative pairs preserves the value. The second identity gives alternation in the conjugate derivative column indices together with \(j\), and separately in their row indices. Repeated indices in any alternating list force zero.
+
+Consequently there are at most
+\fitmath{\binom m{r+1}\binom mr\binom ms\binom m{s+1}}
+ independent coefficients in bidegree \((r,s)\). The tests (2) realize each choice of the four index sets. Indeed a nonzero derivative of a component specifies those sets uniquely, and an ordered diagonal product in each minor gives coefficient \(\pm1\). Thus the tests are independent and exhaust the dual. Its dimension is
+\fitmath{\left(\sum_{r=0}^{m-1}\binom m{r+1}\binom mr\right)^2
+=\binom{2m}{m-1}^{\!2}.}
+
+
+\clearpage
+\hypertarget{entry3}{}
+\section{Part III · The determinant dichotomy}
+\subsection{1. Sufficiency on the entire grid}
+
+The dual basis of Part II and the converse in Part I §2 imply the sufficiency of the moment rule for all target directions. Indeed in finite dimension the common kernel of the annihilator of \(\mathcal D\) is exactly \(\mathcal D\). Solving on the matrix-unit basis gives a linear choice of edge vectors in \(P\). At the integral scale two with rational weights all this linear algebra may be done over \(\mathbf Q(\omega)\).
+
+If \(c\ne0\), the adjugate identities in Part I §3 exclude every symmetric input having a nonzero diagonal block, including arbitrary mixtures with a target input. It remains to analyze \(c=0\).
+
+\subsection{2. The zero determinant sum}
+
+It remains to pair \(g\alpha\) and \(\delta\bar g\) with the complete cofactor basis.
+
+In the notation of Part II §1, expanding by the first column, the pairing with \(g\alpha\) is the weighted sum over \(g\) of
+\fitmath{\sum_{j\in H}\sum_q(-1)^{\operatorname{pos}_H(j)}\alpha_{qj}
+   p_{I,(q,J)}(g)\, \overline{p_{K,H\setminus j}(g)} ,}
+ where positions start at zero. A repeated column gives zero. The empty/full moments vanish because \(c=0\). The remaining moments can be nonzero only if \(I=K\) as sets and \(H\) is the disjoint union of \(J\) with \(\{q,j\}\). The contributions for \((q,j)\) and \((j,q)\) have opposite signs. Indeed swapping the first two inserted columns reverses the ordered list relative to \(H\). Symmetry of \(\alpha\) cancels the pair. The row expansion for \(\delta\bar g\) exchanges the roles of the two sides and cancels in the same way using symmetry of \(\delta\). Every dual test therefore vanishes.
+
+To see the sign in this cancellation explicitly, take positions of \(j\) and \(q\) in \(H\) to be \(u<v\), numbering from zero. In the first term the column list \((q,J)\) has to move \(q\) past \(v-1\) entries to give \(H\setminus j\). In the second the analogous move for \(j\) crosses \(u\) entries. After the two cofactor signs the exponents are \(u+v-1\) and \(v+u\). The row argument is identical. This proves Theorem A.
+
+\subsection{3. Why a support bound alone cannot give sufficiency}
+
+Consider just the signed equations on a set with moment rule and no edges. Such an example is obtained by retaining the weights constructed below and discarding the edge set. A less degenerate example keeps the entire connected grid but only edges changing one entry. For coordinate \((i,j)\), the direction of every such edge with a nonzero \((i,j)\) output is \(E_{ij}\). Thus the sum of this output over each line varying \(g_{ij}\) alone must vanish. Choose two distinct indices \(i,j\) and the target \(P=E_{ij}\). On the line with all other entries zero,
+\fitmath{(P-gP^T\bar g)_{ij}=1-|g_{ij}|^2.}
+ Here a cancellation could depend on the weights. Instead choose \(P=E_{k\ell}\) with \(k\ne i,\ell\ne j\), keep \(g_{i\ell}\) and \(g_{kj}\) nonzero, and vary \(g_{ij}\). The same entry becomes the nonzero constant \(-g_{i\ell}\bar g_{kj}\). With strictly positive weights cancellation is impossible. Hence even connectivity and the full moment matrix cannot replace the specified slice edges.
+
+\clearpage
+\hypertarget{entry4}{}
+\section{Part IV · Strictly positive weights at scale two}
+\subsection{1. Interlacing instead of large entries}
+
+Normalize the total mass to one. Whenever the distribution is invariant under independently multiplying each row and each column by a cube root, the pairing of two distinct minor positions has expectation zero. An index in their symmetric difference supplies a nontrivial character of exponent \(1\) or \(-1\). This also kills the determinant mean. It suffices at first to arrange that the squared modulus of every minor has mean one.
+
+At scale two define a law \(D_r\) on the grid, for each \(0\le r\le m\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Choose \(r\) active rows uniformly from the \(m\) rows.
+\item
+  Choose a uniformly random total order of all \(m\) row labels and \(m\) column labels together. Set a matrix entry to two precisely when its row is active and the column label precedes that row label. Set other entries to zero.
+\item
+  Multiply every row and every column independently by a uniform element of \(\mu=\{1,\omega,\omega^2\}\).
+\end{enumerate}
+
+Consider a fixed \(k\)-minor. The probability that all its rows are active is \(\binom rk/\binom mk\). Given this, sort its rows and columns separately by the random order. Up to phases and scale, the sorted rows are initial segments of ones of nondecreasing lengths. They are independent exactly when those lengths are \(1,2,\ldots,k\). The sorted matrix is then triangular with ones on the diagonal. Precisely one of the \(\binom{2k}{k}\) interlacings gives these lengths, namely column, row, column, row, and so on. Hence
+\fitmath{\mathbb E_{D_r}|p_{A,B}|^2
+           =\frac{\binom rk}{\binom mk}\,
+                         \frac{4^k}{\binom{2k}{k}}.                 \qquad(5)}
+ The formula includes the empty minor. A nonsingular matrix in \(D_m\) has determinant \(2^m\) times a sixth root of unity.
+
+\subsection{2. The discrete arcsine mixture}
+
+Put
+\fitmath{p_r=\frac{\binom{2r}{r}\binom{2m-2r}{m-r}}{4^m}
+                     \qquad(0\le r\le m).}
+ These strictly positive rational numbers satisfy
+\fitmath{\sum_{r=0}^m p_r\binom rk
+            =\binom mk\frac{\binom{2k}{k}}{4^k}.                   \qquad(6)}
+ For a proof, let \(q=\sin^2\theta\) with \(\theta\) uniform on \([0,\pi/2]\). Make the rows active independently with probability \(q\), conditional on \(\theta\). The chance of a given count \(r\) is
+\fitmath{\binom mr\frac{2}{\pi}
+       \int_0^{\pi/2}\sin^{2r}\theta\,\cos^{2m-2r}\theta\,d\theta
+       =p_r.}
+ The equality follows by the beta integral or by integration by parts. Counting active \(k\)-subsets gives (6) since \(\mathbb E q^k=\binom{2k}{k}/4^k\). In particular the weights sum to one. Equations (5)--(6) give the moment rule. This distribution has many missing vertices.
+
+\subsection{3. Making every weight positive}
+
+Let \(U\) be uniform on the whole grid. Its entries are independent, mean zero and of mean squared modulus three. Distinct permutations in a determinant expansion are orthogonal by independence and centering. Thus \(\mathbb E_U|p_{A,B}|^2=k!\,3^k\). Set
+\fitmath{b_k=\binom mk\frac{\binom{2k}{k}}{4^k} k!\,3^k,\qquad
+ q_r=\sum_{k=r}^m(-1)^{k-r}\binom kr b_k .}
+ Binomial inversion gives \(\sum_r \binom rk q_r=b_k\). Thus the signed combination \(\sum q_r D_r\) has precisely the diagonal moments of \(U\), including total mass one. Choose
+\fitmath{\epsilon=\min_r\frac{p_r}{2(1+|q_r|)},\qquad
+ \lambda_r=p_r-\epsilon q_r,\qquad
+                     D=\epsilon U+\sum_r\lambda_rD_r .              \qquad(7)}
+ Then \(D\) has strictly positive mass at every vertex, every \(\lambda_r>0\), and all required moments. Independent phase symmetry gives \(c=0\), hence solvability on all symmetric directions.
+
+\subsection{4. A positive tilt that changes exactly two moments}
+
+On the \(D_m\) summand only, multiply its mass at \(g\) by
+\fitmath{1+(d+\bar d)/4,\qquad d=\det(g)/2^m.}
+ This factor is between \(1/2\) and \(3/2\) and rational, since \(d\) is zero or a sixth root of unity. On the product of a minor with the conjugate of another, the row phase exponents are differences of two indicator vectors. Multiplication by \(d\) or by \(\bar d\) shifts every exponent by one or by minus one. For all shifted exponents to vanish modulo three, the two row sets must be empty and full in one order or the other. This gives exactly the exceptional pairings. In particular the tilt preserves the total mass and every required moment. Since the second moment \(\mathbb E d^2\) is zero by row phases, the new determinant mean is
+\fitmath{c=\frac{\lambda_m 2^m}{4\binom{2m}{m}}>0.          \qquad(8)}
+ Here \(1/\binom{2m}{m}\) is the probability of a nonsingular matrix under \(D_m\) by (5). Both measures have rational masses on a finite set. Clearing denominators gives positive integers in both cases.
+
+For \(t\ge2\) replace the scale by \(t\) and the activation probability by \(4\sin^2\theta/t^2\). The factor \(4^k\) in (5) becomes \(t^{2k}\), and the new inclusion probability for a fixed set is \(\binom{2k}{k}/t^{2k}\). Every count still has positive probability. In (7) use the corresponding new \(p_r\) and the diagonal moments of \(U\) with \(3\) replaced by \(3t^2/4\), dividing by \(t^{2k}\) in place of \(4^k\) in \(b_k\). The same tilt with \(d=\det(g)/t^m\) works. The weights are rational for integer \(t\). Conversely at \(t\le1\), a positive mass at zero and the upper bound one on squared entries give a strict deficit in every first minor moment. This proves Theorem B. We make no optimality claim for the real interval \(1<t<2\).
+
+\clearpage
+\hypertarget{entry5}{}
+\section{Part V · Examples, checks and context}
+\subsection{1. Numerical sizes and exact arithmetic}
+
+Here are the outcomes of (7) with unit total mass. The final column records the determinant mean after the tilt. In the untilted case that mean is zero.
+
+\fittable{\begin{tabular}{@{}lcccc@{}}\toprule
+\(m\) & vertices & edge rank & \(\epsilon\) & \(c\)\\\midrule
+2 & 256 & 1,008 & \(1/92\) & \(37/736\)\\
+3 & 262,144 & 2,359,071 & \(3/4244\) & \(1879/67904\)\\
+4 & 4,294,967,296 & 68,719,473,600 & \(9/335792\) & \(39787/2686336\)\\
+\bottomrule\end{tabular}}
+
+At \(m=2\), (7) gives
+\fitmath{(\lambda_0,\lambda_1,\lambda_2)
+                            =(119,134,111)/368.}
+ A common clearing multiplier is \(635904\), and the least vertex mass after clearing in either case is 27. The accompanying program arcs.py constructs both measures directly from all orders, all active sets and all row and column phases in this case. It adds the six-by-six moment matrix in the Eisenstein integers for each law. The same script checks (5)--(8) by rational arithmetic in dimensions 2 through 40 and the interlacing count by enumeration through order nine. Large grids are never enumerated.
+
+A separate calculation on the unscaled two-by-two grid attains rank 1,008 after reducing the Eisenstein coefficient ring at \(\omega\mapsto3\bmod 13\). The sixteen independent dual rows in characteristic zero give the matching upper bound. The other accompanying programs check the character collisions, adjugate identities and a second construction at scale \(m+1\) using phased partial permutations, including both determinant cases in dimension two. That earlier scale is unnecessary for Theorem B.
+
+\subsection{2. Context and limits}
+
+The alternating derivative method has a classical relative in the characterization of first-gradient null Lagrangians by minors. See J. M. Ball, J. C. Currie and P. J. Olver, \href{https://doi.org/10.1016/0022-1236(81)90085-9}{\emph{Null Lagrangians, weak continuity, and variational problems of arbitrary order}, §4}. Here one must recover two separate alternating systems from a finite grid with a conjugated edge direction and a matrix-valued dual. We use no continuum classification theorem.
+
+The mixture in Part IV uses the classical discrete arcsine distribution. See the random-walk discussion in \href{https://encyclopediaofmath.org/wiki/Arcsine_law}{\emph{Arcsine law}, Encyclopedia of Mathematics}. We proved the particular factorial moments needed here directly.
+
+The private graph residue notes give the componentwise moment test, the two-by-two slice computation and the two determinant cases. The fixed-scale construction in Part IV replaces their dimension-dependent partial permutations. G56 shows why a solved linear system cannot be read as a deformation theorem. G58 treats a different prescribed support in dimension three. The finite rank and distribution checks do not certify the sheaf theory, establish minimal support or decide the nonlinear lifting problem.
+\end{document}

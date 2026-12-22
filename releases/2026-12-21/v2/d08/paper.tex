@@ -1,0 +1,303 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-10.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Completion of short partial Hadamard matrices}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D08}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Completing partial Hadamards}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Completion of short partial Hadamard matrices}{paper}
+\eyebrow{COMBINATORIAL DESIGNS \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newsavebox{\discwide}
+\newenvironment{disctable}{%
+\begin{center}\small\setlength{\tabcolsep}{4.8pt}\renewcommand{\arraystretch}{1.16}\begin{lrbox}{\discwide}}{%
+\end{lrbox}\ifdim\wd\discwide>\linewidth\typeout{TABLE fitted \the\wd\discwide\space on line \the\inputlineno}\resizebox{\linewidth}{!}{\usebox{\discwide}}\else\usebox{\discwide}\fi\end{center}}
+\newcommand{\fitdisplay}[2]{%
+\begingroup\setbox0=\hbox{\small#2}\dimen0=\dimexpr\linewidth-2\wd0-6pt\relax
+\setbox2=\hbox{\ensuremath{\displaystyle #1}}%
+\par\addvspace{6pt}\noindent\makebox[\linewidth][c]{%
+\ifdim\wd2>\dimen0\typeout{FORMULA fitted \the\wd2\space on line \the\inputlineno}\resizebox{\dimen0}{!}{\box2}\else\box2\fi}%
+\ifdim\wd0>0pt\hspace*{-\wd0}\box0\fi\par\addvspace{6pt}\endgroup}
+\hypersetup{hypertexnames=false}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\color{ink}
+\discoverytitle{Completion of short partial\\ Hadamard matrices}{Constructive and probabilistic proofs}{Consider \(k\) prescribed orthogonal sign rows of length \(N\), with \(N\) a power of two. A measure of the deviations of their normalized column counts gives a sufficient condition for completing those rows to a full Hadamard matrix. The construction packs local switches into Walsh blocks. With \(M=N/2^{k-1}\), it implies a failure probability at most \(\exp(-cM)\) under uniform sampling of labelled orthogonal rows whenever \(M\ge Ck\) and \(N\) is sufficiently large. The probabilistic argument uses a tilted distribution to control a histogram conditioned on exact orthogonality.}
+
+\statusbox{The probability is over ordered sign matrices with all column positions distinguished. The criterion is sufficient and the constants are absolute. Universal completion in this regime is a different assertion. D09 addresses partially prescribed rows.}
+
+
+\section{A deterministic criterion from column counts}
+A Hadamard matrix of order \(N\) has entries \(+1,-1\) and pairwise orthogonal rows. This question starts with \(k\) such rows of length \(N\). Can we keep every entry in its place and append \(N-k\) further rows? Here is a constructive criterion. A second article (D08, §2) applies it to a typical labelled sample. A third (D09, §2) applies it when an entire rectangle has been prescribed.
+
+\subsection{Why the missing rows can be hard to see}
+
+\href{https://doi.org/10.1016/S0378-3758(98)00020-2}{Beder} conjectured universal completion at powers of two. \href{https://www.sciencedirect.com/science/article/abs/pii/S0378375809000317}{Bulutoglu and Kaziska} found 13 orthogonal rows of length 32 to which one cannot append even a single sign row. \href{https://www.ssca.org.in/media/final_Page141-156_Y8QFqU2.pdf\#page=10}{Sun, Li and Ye} had verified the positive answer at order 16 by enumerating projections. Completing a matrix with a few rows missing is a different regime. See \href{https://doi.org/10.1017/S1446788700016335}{Vijayan}.
+
+Instead of constructing the next row, group the columns according to what the given rows see. Construct a full square that realizes those counts. A column permutation and independent column signs then put every prescribed position back.
+
+\subsection{Setup}
+
+Let \(k=d+1\), \(Q=2^d\) and \(N=MQ\), where a Hadamard matrix of order \(M\) exists. This includes \(M=1\) and all powers of two. Multiply each column by its first entry. Call the first row the anchor. The other \(d\) entries in each column are \((-1)^{x_i}\) for a binary vector \(x\). Write \(n(x)\) for the multiplicity of that vector and \(\delta(x)=n(x)-M\). For \(U\subseteq[d]\) put \(\chi_U(x)=(-1)^{\sum_{i\in U}x_i}\).
+
+The table \(\delta\) is integral, and
+
+\fitdisplay{\sum_x\chi_U(x)\delta(x)=0\qquad (|U|\le2).}{}
+
+The empty set records the total, singletons the inner products with the anchor, pairs all remaining inner products. We call these the low moments. If \(d<3\) the characters listed above form a basis and \(\delta=0\).
+
+For each triple \(T=\{i,j,t\}\) with \(i<j<t\) and each fixed suffix \(v\in\{0,1\}^{d-t}\) define
+
+\fitdisplay{a_{T,v}(h)=2^{-t}\sum_{y\in\{0,1\}^t}\chi_T(y)h(y,v),
+\qquad B(h)=\sum_{|T|=3}\max_v |a_{T,v}(h)|.}{}
+
+The order of the rows after choosing the anchor is arbitrary. The criterion can be tested under several orders.
+
+\textbf{Completion theorem.} There is an absolute constant \(C\) such that a completion of the prescribed rows to order \(N\) exists if
+
+\fitdisplay{M\ \ge\ C\big(B(\delta)+d\big).}{}
+
+Two alternatives below can work much better on small instances. In particular \(M\ge \binom d3(\|\delta\|_\infty+3)\) suffices. The constants in the first criterion are deliberately conservative. Its purpose is to capture the growth with \(d\).
+
+\subsection{One switch per signed change of four patterns}
+
+On any three-coordinate face \(F\) with varying coordinates \(T\) and fixed complement, the function \(s\chi_T1_F\), \(s\in\{-1,1\}\), adds one unit to four patterns and removes one from the other four. Call this a move. Its low moments vanish. A complete Walsh matrix \(W_{R,x}=\chi_R(x)\) of order \(Q\) has, on the anchor \(R=\varnothing\) and the \(d\) singleton rows, one copy of every pattern.
+
+Inside \(F\) take the four columns on which \(s\chi_T=-1\). Choose \(i\in T\). In those four columns negate the entries in \textbf{all} rows \(R\) for which \(R\cap T\) equals \(\{i\}\) or \(T\setminus\{i\}\). On that affine plane these are exactly the rows proportional to \(\chi_{\{i\}}\). Between a flipped row and an unflipped one the sum of products on those four columns is zero, by character cancellation. The dot product of two rows on the same side is unchanged. Thus this is a full Hadamard matrix. Exactly one designated singleton row changed, flipping bit \(i\) and sending the four removed columns bijectively to the other four patterns.
+
+This is an application of established switching. Compare \href{https://arxiv.org/pdf/math/0507515\#page=5}{Orrick, Proposition 3.2}, transposed, and \href{https://arxiv.org/pdf/1502.02353\#page=6}{Ó Catháin and Wanless, Theorem 8}. A collection of moves with pairwise disjoint \textbf{source} column sets can be made at once. Each changed dot product is the sum of the independent changes on those disjoint sets. We will usually ensure the entire faces are disjoint.
+
+If the moves sum to \(\delta\) and fit in \(M\) such groups, use one group in each Walsh block \(W^{(j)}\), leaving unused blocks unchanged. With the first row of \(H_M\) positive form the square
+
+\fitdisplay{H_{(\alpha,R),(j,x)}=(H_M)_{\alpha j}W^{(j)}_{R,x}.}{}
+
+Two distinct \(R\) labels give inner product zero within each block. Equal labels reduce the inner product to \(Q\) times the corresponding one in \(H_M\). The designated rows in the first \(\alpha\) group have histogram \(M+\delta=n\). For each label match the constructed columns bijectively to the prescribed positions carrying that label. Apply the resulting column permutation, undo the original signs and put the designated rows first. This proves completion at the original order.
+
+\subsection{Two deterministic bounds}
+
+For a known decomposition into integral moves written
+
+\fitdisplay{\delta(x)=\sum_{|T|=3}\chi_T(x)g_T(x_{T^c}),}{}
+
+one can group all distinct assignments for the same triple within a block. Thus \(\sum_T\|g_T\|_\infty\) blocks suffice. There is no need for a sequence of intermediate nonnegative tables. Each move draws on a fresh uniform block or on unused source columns of a block.
+
+\textbf{A direct integer construction.} Label a pattern by its set \(S\) of ones and let \(X_S=\prod_{i\in S}X_i\) be a formal basis monomial. Write \(D_i=X_i-1\) and \(D_U=\prod_{i\in U}D_i\). Group the expansion of \(X_S\) by the first three indices occurring in a term. The identity is
+
+\fitdisplay{X_S=\sum_{\substack{U\subseteq S\\ |U|\le2}}D_U
+   +\sum_{\substack{T\subseteq S\\ |T|=3}}D_T X_{S\cap\{\max T+1,\ldots,d\}} .}{}
+
+In \(\sum_S\delta(S)X_S\) the low terms vanish since each containment test of size at most two is a linear combination of low characters. Each remaining term has coefficient array \(-\chi_T\) on a face and zero elsewhere. This gives integer \(g_T\) immediately. Its magnitude for a fixed suffix equals the absolute sum of \(\delta(S)\) over patterns having that suffix and containing \(T\), with every other prefix coordinate in the \textbf{output face} fixed to zero. In particular \(M\ge\binom d3\|\delta\|_1\) is sufficient. Averaging the number of moves over translations of the cube (complementing any chosen bits) improves this to \(\binom d3\|\delta\|_1/8\). Each triple is contained with probability \(1/8\).
+
+\textbf{Uniform error at most three.} There is also a bounded real solution, with \(g_T\) constant in the free prefix and equal to \(a_{T,v}(\delta)\). Indeed it assigns each Walsh frequency of \(\delta\) to its first three indices. It can be rounded while preserving the output exactly.
+
+To see this, consider a four-set \(U\), two triples \(T,T'\) in \(U\) and an assignment \(z\) outside \(U\). Add \(\chi_{U\setminus T}1_z\) to \(g_T\) and subtract \(\chi_{U\setminus T'}1_z\) from \(g_{T'}\). The two contributions to the table cancel. Each such exchange has four entries \(+1,-1,-1,+1\) in some order. These integer exchanges span the real kernel. At a frequency \(R\) the coefficients contributed by triples in \(R\) must sum to zero. One can transfer coefficients along any single-index swaps of triples inside \(R\), and this graph is connected. An individual transfer at frequency \(R\) is a linear combination of the displayed exchanges with \(U=T\cup T'\), with weights \(\chi_{R\setminus U}(z)\).
+
+Express the difference between the real solution and the direct integer solution in these exchanges. Round each scalar coefficient inside its interval between consecutive integers. While \(s>0\) coefficients remain fractional, preserve the current value of every output \textbf{entry of the family \(g\)} touched by at least four fractional coefficients. There are at most \(s\) constraints, since each exchange touches four entries. In the equality case each exchange is entirely within the constrained entries and its four signs sum to zero. This gives a row dependence, so in either case the constraint rank is less than \(s\). Move along a nonzero null vector until another scalar reaches an integer and freeze it. An entry ceases to be protected only when at most three fractional coefficients affect it. Its total subsequent displacement is at most three. The resulting integer solution satisfies
+
+\fitdisplay{\sum_T\|g_T\|_\infty\le B(\delta)+3\binom d3
+\le\binom d3(\|\delta\|_\infty+3).}{}
+
+This elementary rounding argument is useful independently of the probability calculation below. For \(d=3\) there is only one triple and its coefficient is already integral.
+
+\subsection{Packing many triples together}
+
+We now prove the stronger completion theorem. The aim is to pay for the number of moves touching the busiest pattern, even when many triples have coefficients strictly between zero and one.
+
+Call \(h\) the residual table, initially \(\delta\). Process \(t=d,d-1,\ldots,3\). At entry to level \(t\), in each slice of fixed suffix \(v\) the first \(t\) bits have zero low moments for \(h\). For every \(T=\{i,j,t\}\) in that slice compute
+
+\fitdisplay{\lambda_{T,v}=a_{T,v}(h),\qquad m_{T,v}=2^{t-3}\lambda_{T,v}.}{}
+
+The number \(m_{T,v}\) is integral. Expand \(\chi_T=\prod_{\ell\in T}(1-2x_\ell)\) in the slice. Only the cubic term survives summation, with coefficient \(-8\). For each of \(|m_{T,v}|\) copies choose the \(t-3\) remaining prefix bits uniformly and independently, keeping \(v\) fixed. Subtract the corresponding move with the sign of \(m_{T,v}\) from \(h\) and record it. Compute all the counts for a level before drawing that level\textquotesingle s choices.
+
+Each subtraction affects its own triple sum by eight times its sign and every other triple sum on the level by zero. All low moments are preserved. The next level\textquotesingle s low moments are zero because restricting to either value of \(x_t\) amounts to multiplying by \((1\pm\chi_{\{t\}})/2\). This needs only the old low moments and the triples just cleared. After level 3 two free bits remain, so the residual table is identically zero.
+
+\subsubsection{A probability estimate with a fixed budget}
+
+We give constants to make the quantifiers explicit. For a finite sequence of conditionally centered increments \(Z\) with \(|Z|\le b\) and total conditional variance at most \(V\) on every path, the chance that their sum exceeds
+
+\fitdisplay{2\sqrt{VL}+2bL}{}
+
+is at most \(e^{-L}\). Indeed for \(0<\theta\le1/b\) the conditional exponential moment is at most \(\exp(\theta^2\mathbb E[Z^2\mid\mathrm{past}])\), from \(e^u\le1+u+u^2\) for \(|u|\le1\). Multiply the compensated factors and take \(\theta=\min(\sqrt{L/V},1/b)\). The zero variance case is immediate. Apply also to the negative increments for a two-sided bound.
+
+Use \(L=4(d+1)\) and
+
+\fitdisplay{R=2B(\delta)+6500L.}{}
+
+Charge a level \(\sum_{T:\max T=t}\max_v|\lambda_{T,v}|\). \textbf{Stop before drawing} a level if paying for all of it would exceed total budget \(R\). The candidate values at the first rejected level still count in the analysis. In any realized prefix of this process the total number of draws is at most \(2^{d-3}R\), since each triple has \(2^{d-t}\) possible suffixes and uses at most \(2^{t-3}\max_v|\lambda_{T,v}|\) draws for each. Padding with zero increments therefore gives a fixed finite horizon.
+
+Fix a future coefficient with triple \(S\), largest index \(s\) and suffix \(w\). Consider the change to \(a_{S,w}\) from each earlier individual draw at level \(t>s\). Only the ancestor with suffix \(w_{>t}\) can contribute. The expected signed move there is a multiple of \(\chi_T\) on the whole ancestor slice. Its average against \(\chi_S\) on the future slice vanishes because \(T\) has at most two indices among the first \(s\). Thus these changes, stopped before level \(s\) or at budget rejection, are conditionally centered. Their magnitudes are at most \(8\cdot 2^{-s}\). Their expected absolute values are at most \(2^{3-t}\), the probability of touching any one prescribed cell in the ancestor slice. This follows by averaging the pointwise absolute changes over the future slice. The conditional variance sum is consequently at most
+
+\fitdisplay{8\cdot 2^{-s}R.}{}
+
+Here one uses just \textbf{one} ancestor suffix for each earlier triple. In particular there is no factor counting all suffixes at the ancestor level.
+
+There are at most \(2^d\) future coefficients, since \(\sum_{s\ge3}\binom{s-1}{2}2^{-s}=1\). Except on an event of probability at most \(2^{d+1}e^{-L}\), every reached candidate coefficient differs from its initial value by at most
+
+\fitdisplay{2\sqrt{8\cdot 2^{-s}RL}+16\cdot 2^{-s}L.}{}
+
+Sum the maxima over the triples. The identity \(\sum_{s\ge3}\binom{s-1}{2}z^s=(z/(1-z))^3\) gives an upper bound on the cumulative charge, \textbf{including} a proposed rejected level, of
+
+\fitdisplay{B(\delta)+2\sqrt8(1+\sqrt2)^3\sqrt{RL}+16L\le R.}{}
+
+For the final inequality use \(2ab\le a^2+b^2\) and \(32(1+\sqrt2)^6+32<6500\). Budget rejection is therefore impossible on this event.
+
+For each pattern the conditional expected total count of incident moves, summed along any stopped path, is at most \(R\) by the same single-ancestor calculation. The centered incidence indicators have magnitude at most one and conditional variance sum at most \(R\). Except with probability at most \(2^d e^{-L}\), all cell loads are at most \(R+2\sqrt{RL}+2L\le5R\). The two failure probabilities sum to less than one.
+
+Choose a successful outcome. A face meets at most \(8(\Delta-1)\) other faces when the largest load is \(\Delta\ge1\), counting repeated faces separately. Greedy coloring uses at most \(8\Delta\) colors. Each color consists of disjoint faces, hence needs only one Walsh block. The zero-move case uses no modified blocks. Thus \(M\ge40R\) suffices, proving the theorem. These numerical constants are proof bounds. They may be far from a practical transition.
+
+\subsection{Scope}
+
+The construction uses the availability of \(H_M\), retains all \(N\) column positions after relabelling and works for ordered, labelled rows. It places no restriction on the column signs of the input. Its successful random choices can be verified deterministically by summing integer moves and checking disjoint source sets in each group. The methods are elementary, but the two deterministic estimates and the packing proof are independent routes to sufficient conditions. No necessary condition for general completion, full classification or priority is asserted.
+
+
+\section{The probability of failure under labelled sampling}
+
+
+Choose uniformly from the \textbf{ordered \(k\times N\) sign matrices with pairwise orthogonal rows}, with all column positions and signs distinguished. Let \(d=k-1\) and \(M=N/2^d\). There are absolute constants \(C,c>0\) with the following property. For sufficiently large powers of two \(N\) and \(M\ge Ck\), the probability of failure to extend the sampled matrix to a full Hadamard of order \(N\) is at most
+
+\fitdisplay{\exp(-cM).}{}
+
+In particular this covers \(k\le\log_2 N-\log_2\log_2 N-O(1)\), with a sufficiently large absolute subtraction. At fixed \(k\) the exceptional proportion is exponentially small in \(N\). The proof also works when \(M\) is integral and admits a Hadamard matrix, with \(4\mid N\). For \(k\le3\) with integral \(M\) and an available \(H_M\), the conclusion follows directly from the uniform histogram and the block construction.
+
+The sample space matters. Uniformly choosing an equivalence class, taking rows from an already constructed square, or greedily choosing a feasible next row produces other measures. The theorem makes no claim for those measures. It also leaves open how large \(k\) may really be.
+
+\href{https://doi.org/10.1016/S0378-3758(98)00020-2}{Beder\textquotesingle s conjecture} is false in full generality by \href{https://www.sciencedirect.com/science/article/abs/pii/S0378375809000317}{Bulutoglu and Kaziska}. The point here is a probabilistic completion statement. The estimate of the number of \textbf{partial} arrays is established literature. See \href{https://arxiv.org/abs/1003.4003}{de Launey and Levin} and \href{https://arxiv.org/pdf/2603.30013\#page=2}{Davis, Theorem 1.1}. We supply a short proof in our narrow range because the comparison under a change of sampling law is important.
+
+\subsection{Reducing the count to a tilted probability}
+
+Start with \(N\) independent columns of \(k\) independent uniform signs \(z_1,\ldots,z_k\). Write \(Y(z)=(z_i z_j)_{i<j}\), \(D=\binom k2\), and let \(A\) be the event that the \(N\) copies of \(Y\) sum to zero. Conditioning on \(A\) is exactly the labelled sampling law. Relative to the first row, each sign column gives a uniform \(d\)-bit word \(x\) through \((-1)^{x_i}=z_1 z_{i+1}\). Use the histogram \(n\), deviation \(\delta\) and coefficients \(a_{T,v}\) from the completion construction (D08, §1).
+
+We first prove the following comparison for \(k\le1+\log_2N\). Let \(w\) be any density on sign columns relative to the uniform law, with \(\mathbb E w=1\) and \(e^{-2}\le w\le e^2\). Tilt the columns independently by this density. Then, uniformly in \(w\),
+
+\fitdisplay{\frac{\Pr_w(A)}{\Pr(A)}\le\exp(C_0 k)}{(1)}
+
+for some absolute \(C_0\) and sufficiently large \(N\) divisible by four. A bound exponential in \(D\) in this step would lose a logarithmic factor later.
+
+\subsubsection{Covariance under the change of law}
+
+Let \(\mu=\mathbb E_w Y\) and \(\Sigma=\operatorname{Cov}_w(Y)\). Under the original law the coordinates of \(Y\) are distinct nonconstant characters, so the covariance is the identity. Minimizing \(\mathbb E_w(a\cdot Y-b)^2\) over \(b\) gives \(e^{-2}I\preceq\Sigma\preceq e^2 I\). Write \(\widehat w(S)\) for the uniform character coefficients of \(w\). Parseval gives
+
+\fitdisplay{\|\mu\|^2=\sum_{|S|=2}\widehat w(S)^2=O(1),\qquad
+\operatorname{tr}(\Sigma-I)=-\|\mu\|^2 .}{}
+
+For distinct edges \(e,f\) of the complete graph, the second moment is \(\widehat w(e\triangle f)\). A two-set occurs in \(2(k-2)\) ordered pairs and a four-set in six. The diagonal entries of the uncentered second moment are all one. Thus \(\|\Sigma-I\|_F^2=O(k)\), including the rank-one correction for the mean. On the fixed eigenvalue interval above, \(\log x\ge x-1-C_1(x-1)^2\). In particular
+
+\fitdisplay{\log\det\Sigma\ \ge\ -O(k).}{(2)}
+
+\subsubsection{The Fourier integrals}
+
+Use normalized Haar measure on the \(D\)-torus with period \(2\pi\) and \(\phi_w(\theta)=\mathbb E_w e^{i\theta\cdot Y}\). The probability in question is the integral of \(\phi_w^N\). Let \(\phi\) denote the uniform case. We explain why the leading factors in the upper and lower estimates match.
+
+For one pair \(i,j\), fix the other signs and consider the four unit complex phases from the remaining two. Their diagonal product divided by their other diagonal product is \(e^{4i\theta_{ij}}\). For four unit phases \(u_a\),
+
+\fitdisplay{\left|\tfrac14\sum u_a\right|^2
+=1-\tfrac1{16}\sum_{a<b}|u_a-u_b|^2.}{}
+
+The absolute difference of the two diagonal products is at most the sum of two corresponding side lengths. Triangle and Cauchy inequalities now give \(1-|\phi(\theta)|\ge c_1\operatorname{dist}(\theta_{ij},(\pi/2)\mathbb Z)^2\). The tilted law contains at least \(e^{-2}\) times the uniform law as a component, so \(1-|\phi_w|\ge e^{-2}(1-|\phi|)\).
+
+Use coordinate boxes of radius \(\rho=N^{-2/5}\) about the \((\pi/2)\) grid. Outside the boxes the integrand in absolute value is at most \(\exp(-c_2 N^{1/5})\). A grid vector \((\pi/2)m\) has phase \(i^{\sum m_e}\prod_j z_j^{\sum_{e\ni j}m_e}\). If some vertex degree is odd, the uniform characteristic function vanishes there, and throughout that box \(|\phi|\le D\rho\). Its tilted contribution is exponentially small by the same comparison. The remaining grid points are exactly those with all vertex degrees even. Their number is
+
+\fitdisplay{P=4^D 2^{1-k}=2^{(k-1)^2},}{}
+
+because the binary edge-to-degree map of a connected graph has rank \(k-1\) (a spanning tree already gives this rank). On every such box the phase multiplier raised to \(N\) is one. These are translates of the origin integral for both laws.
+
+In the origin box, with centered variable \(Y-\mu\), Taylor expansion gives uniformly
+
+\fitdisplay{\phi_w(\theta)^N
+=\exp\left(iN\theta\cdot\mu-\tfrac N2\theta^\top\Sigma\theta+O(ND^3\rho^3)\right).}{}
+
+The complex remainder in the exponent is \(o(1)\) since \(D=O(\log^2 N)\). In the uniform case \(\mu=0,\ \Sigma=I\) and the real part is \((1+o(1))\) times the Gaussian. The Gaussian mass outside the box is an \(o(1)\) fraction by a union bound over the \(D\) coordinates. For the tilted upper bound take absolute values and integrate over the whole Euclidean space. Both exponentially small remainders above are negligible even relative to \((2\pi N)^{-D/2}\). Consequently
+
+\fitdisplay{\Pr(A)=(1+o(1))P(2\pi N)^{-D/2},\qquad
+\Pr_w(A)\le(1+o(1))P(2\pi N)^{-D/2}(\det\Sigma)^{-1/2}.}{}
+
+All constants are uniform under the density bounds. This proves (1) by (2).
+
+\subsection{Concentration of the completion cost}
+
+For a triple \(T\) of largest index \(t\) and suffix \(v\), \(a_{T,v}(\delta)\) is the sum of \(N\) independent variables before conditioning, each equal to
+
+\fitdisplay{f(z)=2^{-t}\chi_T(x)1_{\{x_{>t}=v\}}.}{}
+
+The subtracted uniform histogram contributes zero. Each variable has mean zero, absolute bound \(b=2^{-t}\), and the sum has variance \(V=M2^{-t}\). For \(|\theta|b\le1\) use \(w=e^{\theta f}/\mathbb E e^{\theta f}\) in (1). This yields the conditional moment bound
+
+\fitdisplay{\mathbb E\!\left[e^{\theta\sum f}\mid A\right]
+=(\mathbb E e^{\theta f})^N \frac{\Pr_w(A)}{\Pr(A)}
+\le \exp(\theta^2V+C_0 k).}{}
+
+For every \(L>0\) the chance, conditional on \(A\), of exceeding \(2\sqrt{VL}+2bL\) in absolute value is at most \(2\exp(C_0k-L)\). There are at most \(2^d\) coefficients. Summing just the largest value for each triple, using the generating series in the packing proof (D08, §1), gives
+
+\fitdisplay{B(\delta)\le2(1+\sqrt2)^3\sqrt{ML}+2L}{}
+
+except on a set of conditional probability at most \(2^{d+1}\exp(C_0 k-L)\).
+
+Let \(L=\eta M\) for a sufficiently small fixed \(\eta>0\). The resulting bound for \(B(\delta)/M\) tends to zero with \(\eta\). Now choose \(C\) in \(M\ge Ck\) sufficiently large. These choices make \(40(2B(\delta)+6500\cdot4(d+1))\le M\) on the good event and the exceptional probability at most \(e^{-\eta M/2}\). The completion theorem applies. This proves the stated claim.
+
+\subsection{An obstruction to pushing this proof further}
+
+In a single Walsh block changed by switches on pairwise disjoint \textbf{entire faces}, any prescribed pattern appears at most twice. This forces \(n(x)\le2M\) for every pattern. For positive integral \(M=o(d)\) that condition is atypical even among orthogonal samples.
+
+For detail, take \(2^d\) independent Poisson variables of mean \(M\) and condition their sum to be \(N\). This gives the unconditioned multinomial histogram. The conditioning costs a factor \(O(\sqrt N)\) by Stirling\textquotesingle s formula. One variable equals \(2M+1\) with probability at least \(e^{-C_2M}\) for integer \(M\ge1\), by the elementary factorial bound. Thus
+
+\fitdisplay{\Pr(\max n(x)\le2M\mid A)
+\le \frac{O(\sqrt N)}{\Pr(A)}
+       \exp\left(-2^d e^{-C_2 M}\right)=o(1)}{}
+
+when \(M=o(d)\). Here \(\log(1/\Pr(A))=O(d^2\log N)\) and \(\log N=O(d)\) in that regime. This is a limit of this specific packing proof. Many different switches may deliver mass to the same pattern if only their \textbf{sources} are disjoint. More general choices of square hosts are also possible. The true typical completion threshold remains undetermined.
+
+\subsection{What is checked}
+
+The low-moment reduction, period grid, covariance multiplicities, stopping rule and sampling law have undergone separate internal mathematical criticism. The finite checks (\texttt{check.mjs}) exercise the switch and assembly identities. The asymptotic argument above is a mathematical proof draft. It has no Lean verification and no external peer review or established priority.
+
+\subsection*{Reproduction and scope of the checks}
+Run \texttt{node check.mjs} in \texttt{evidence/hadamard} and compare with \texttt{checked.json}. The output matches the archived finite tests including the switches. The asymptotic probability estimate is a written proof. No enumeration of all partial matrices at growing orders is assumed.
+\begin{thebibliography}{99}
+\bibitem{bk} D. A. Bulutoglu and D. Kaziska. \href{https://www.sciencedirect.com/science/article/pii/S0378375809000317}{\emph{A counterexample to Beder's conjectures about Hadamard matrices}}.
+\bibitem{orr} W. P. Orrick. \href{https://arxiv.org/abs/math/0507515}{\emph{Switching operations for Hadamard matrices}}. arXiv:math/0507515.
+\bibitem{trades} P. Ó Catháin and I. M. Wanless. \href{https://arxiv.org/abs/1502.02353}{\emph{Trades in complex Hadamard matrices}}. arXiv:1502.02353.
+\bibitem{dl} W. de Launey and D. A. Levin. \href{https://arxiv.org/abs/1003.4003}{\emph{A Fourier-analytic approach to counting partial Hadamard matrices}}. arXiv:1003.4003.
+\bibitem{davis} D. Davis. \href{https://arxiv.org/abs/2603.30013}{\emph{Counting partial Hadamard matrices in the cubic regime}}. arXiv:2603.30013.
+\end{thebibliography}
+
+\disclosure
+\end{document}

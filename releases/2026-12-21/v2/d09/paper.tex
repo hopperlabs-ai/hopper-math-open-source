@@ -1,0 +1,268 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-10.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Row deletion does not certify Hadamard completion}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D09}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Row tests for Hadamard completion}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Row deletion does not certify Hadamard completion}{paper}
+\eyebrow{COMBINATORIAL DESIGNS \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newsavebox{\discwide}
+\newenvironment{disctable}{%
+\begin{center}\small\setlength{\tabcolsep}{4.8pt}\renewcommand{\arraystretch}{1.16}\begin{lrbox}{\discwide}}{%
+\end{lrbox}\ifdim\wd\discwide>\linewidth\typeout{TABLE fitted \the\wd\discwide\space on line \the\inputlineno}\resizebox{\linewidth}{!}{\usebox{\discwide}}\else\usebox{\discwide}\fi\end{center}}
+\newcommand{\fitdisplay}[2]{%
+\begingroup\setbox0=\hbox{\small#2}\dimen0=\dimexpr\linewidth-2\wd0-6pt\relax
+\setbox2=\hbox{\ensuremath{\displaystyle #1}}%
+\par\addvspace{6pt}\noindent\makebox[\linewidth][c]{%
+\ifdim\wd2>\dimen0\typeout{FORMULA fitted \the\wd2\space on line \the\inputlineno}\resizebox{\dimen0}{!}{\box2}\else\box2\fi}%
+\ifdim\wd0>0pt\hspace*{-\wd0}\box0\fi\par\addvspace{6pt}\endgroup}
+\hypersetup{hypertexnames=false}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\color{ink}
+\discoverytitle{Row deletion does not certify\\ Hadamard completion}{Explicit examples and an infinite construction}{Prescribe a rectangle in a real Hadamard matrix and leave a fixed set of columns blank in all the prescribed rows. A six-row example at order sixteen passes both the residual rank test and its fractional sign-column test. It admits no orthogonal filling, although every proper subset of its rows extends to a full square. We construct obstructions with arbitrarily many prescribed rows. In large orders the residual Gram matrix can be positive definite, the prescribed histograms nearly uniform, and every orthogonal filling of each proper subset extendible to a square.}
+
+\statusbox{The number of blank columns in the infinite construction can depend on the number of prescribed rows. A fixed row test is insufficient. The result does not resolve completion of an arbitrary collection of already orthogonal full rows.}
+
+
+\section{A six-row obstruction at order sixteen}
+\textbf{Problem.} Fix a \(k\times(N-b)\) rectangle \(C\) of signs inside an order-\(N\) real Hadamard matrix. The rightmost \(b\) columns of those rows are blank, as are all the other rows. Write \(D=NI_k-CC^\top\). An orthogonal filling of the prescribed rows requires
+
+\fitdisplay{D=\sum_{j=1}^b u_j u_j^\top,\qquad u_j\in\{-1,1\}^k.}{}
+
+Two useful filters are \(\operatorname{rank}D\le b\) and a fractional version of this equation with nonnegative real weights of total \(b\) on possible sign columns. The second implies positive semidefiniteness. We construct a rectangle which passes both filters, fails integral completion, and becomes completable to a \textbf{full square} on removing any row restriction.
+
+\subsection{A ten-column prescription}
+
+Take \(N=16,\ b=k=6\). A row is specified by the positions of its minus signs. The anchor \(A\) is entirely positive, \(G=\{1,\ldots,6\}\), and \(X_i=(G\setminus Y_i)\cup Z_i\) with
+
+\begin{disctable}\begin{tabular}{lll}\toprule
+{\sffamily\bfseries\color{deep}\(i\)} & {\sffamily\bfseries\color{deep}\(Y_i\)} & {\sffamily\bfseries\color{deep}\(Z_i\)}\\
+\midrule
+1 & 1, 2 & 7, 8\\
+2 & 4, 5 & 8, 9\\
+3 & 1, 3 & 9, 10\\
+4 & 4, 6 & 10, 7\\
+\bottomrule\end{tabular}\end{disctable}
+
+In the given ten columns each \(X_i\) has size six, meets \(G\) in four points and meets every other \(X_j\) in three. In any proposed filling flip the blank columns as necessary so that \(A\) remains positive. In all 16 columns the negative sets of the other rows must have size eight and intersect pairwise in four.
+
+Thus on the six blanks \(G\) must use two positions, each \(X_i\) must use two positions \textbf{outside} \(G\), and every two \(X_i\) must intersect in one. This asks for four edges of a four-point set, all pairwise intersecting and distinct. At most three exist. Equivalently the constant row and these four sign rows would be five nonzero mutually orthogonal vectors on only four positions.
+
+There is a fractional solution. Give weight two to the column with \(G\) alone negative. With \(A,G\) positive, give weight \(1/4\) to each of the 16 sign patterns on the four \(X\) rows. These columns span six dimensions. In fact \(D\) has eigenvalues \(4,4,4,8,8\pm4\sqrt3\) and determinant \(8192\). The determinant gives a second rejection here because the required missing block would be square and have integer determinant. The unbounded family (D09, §2) permits \(b>k\).
+
+\subsubsection{The small hole can be seen in a square}
+
+On the four outside positions name the four negative sets \(A',B',C',D'\). Keep their sizes two, and keep the four cross-intersections between the first pair and the second pair equal to one. The remaining two intersections \((|A'\cap B'|,|C'\cap D'|)\) would have to be \((1,1)\).
+
+If the first coordinate is one, the membership patterns of \(A',B'\) are all four possibilities once each. A size-two set meeting both in one point must take one of the two diagonals. Consequently the last coordinate is zero or two. If the first coordinate is zero or two, \(A',B'\) split the positions into two pairs, and the last two sets may each choose one point from each pair. All three last coordinates occur. The attainable integer grid is the perimeter of a \(3\times3\) grid of sites. The missing center is fractionally attainable. This calculation uses a fixed total of four columns.
+
+\subsection{Six is sharp for the two filters}
+
+Assume \(4\mid N\). With at least one prescribed row, normalize it to be positive by column signs and record the missing binary negatives on the other \(k-1\) rows. The total \(b\), the individual negative counts \(N/2\) minus the known counts, and the pair intersections \(N/4\) minus the known intersections are all integers. They determine the four entries of every two-way marginal. For a single nonanchor row just use its count. These lattice coordinates come from signed integer tables, since one can assign the pair intersections to the two-element cells, then fix the individual counts on singleton cells and the total on the empty cell.
+
+\href{https://arxiv.org/pdf/0906.1784\#page=5}{Sullivant, Lemma 2.6 and its proof} gives normality for up to three binary variables with all pair margins and exactly one hole for four. Here a hole means integer margins feasible with nonnegative real cell counts and infeasible with nonnegative integer counts. The unique hole is already identified by our four-position example. Every pair margin has four ones, with total four. It would require \(D=4I_5\) and violates the rank filter for \(b=4\). See also \href{https://arxiv.org/pdf/math/0603108\#page=14}{Takemura and Yoshida} and the equivalent cut example in \href{https://arxiv.org/pdf/2009.02234\#page=8}{Koley and Römer, Theorem 4.3}.
+
+Consequently no rectangle with at most five prescribed rows passes both filters and fails to admit an \textbf{orthogonal filling of those rows}. This is a sharp row count at multiples of four, using order 16 for attainment. Converting a row filling to a full square requires a separate argument. At order 16 we can do this explicitly.
+
+\subsection{Count all one-row deletions}
+
+Count labelled fillings of the surviving five rows, normalizing a surviving reference row to be positive on the blanks. This removes \(2^6\) independent column signs.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Remove any \(X_i\).} There are \(\binom62=15\) ways to place \(G\). Three remaining edges on four vertices form a star or a triangle, four choices of each shape. Assign them in \(3!\) orders. This gives 720.
+\item
+  \textbf{Remove \(G\).} Four pairwise intersecting distinct edges on six vertices form a star. Once two edges share a vertex, a third avoiding that vertex closes a triangle and permits no fourth edge. There are \(6\cdot5\cdot4\cdot3\cdot2=720\) ordered stars.
+\item
+  \textbf{Remove the anchor.} Use \(G\) as reference and flip the given columns too, keeping track of those signs. Each \(X_i\) must occupy four of the six blanks, with pair distances two. The complements are exactly the four-edge stars just counted. There are 720.
+\end{itemize}
+
+Undoing blank-column normalization gives \(720\cdot64\) fillings in each case. These counts refer only to the five rows. Any restriction of fewer rows is contained in one of the five-row prescriptions.
+
+\subsection{One full host for all five-row fillings}
+
+The stronger order-16 projection result is known by enumeration from \href{https://www.ssca.org.in/media/final_Page141-156_Y8QFqU2.pdf\#page=10}{Sun, Li and Ye, Table 6 and discussion}. Here is a separate proof with a single host for any five orthogonal rows.
+
+For each five-entry sign column \(z\) define \(s_i=\prod_{j\ne i}z_j\). Then \(\prod_i s_i=1\) and \(s_i s_j=z_i z_j\). The 16 possible even-product vectors \(s\) encode columns up to an overall sign. On this group the constant, five singleton and ten pair characters are a full orthogonal basis. With \(c_i\) the sum of \(s_i\) over the 16 columns, Fourier inversion and orthogonality of the original rows give the histogram
+
+\fitdisplay{n(s)=1+\tfrac1{16}\sum_i c_i s_i.}{}
+
+Every \(c_i\) is a multiple of eight. Normalize one of its four factors to be positive. Among the three other rows every triple pattern has multiplicity \(2\pm c_i/8\), by the same inversion using their zero single and pair sums. If \(|c_i|=16\), then \(s_i\) is constant and \(\sum s_i s_j=0\) forces all other \(c_j=0\). Otherwise the number of nonzero entries, all of magnitude eight, must be even by integrality. Four are impossible, since taking their four opposite signs and choosing the fifth for parity gives a negative count. Up to row permutations and signs the only types are thus
+
+\fitdisplay{(0,0,0,0,0),\qquad(16,0,0,0,0),\qquad(8,8,0,0,0).}{}
+
+Any desired signs at the nonzero locations can be reached by an even number of row sign changes, using a spare zero coordinate for parity. The histogram then fixes the columns up to permutations and signs.
+
+Index the rows and columns of a Sylvester matrix by four-bit vectors and write its entries as \((-1)^{r\cdot x}\). With \(e_1,e_2,e_3,e_4\) the coordinate vectors, put \(U=\langle e_1,e_2\rangle\). Negate the block \(U\times U^\perp\). Cross inner products are unchanged since any character indexed outside \(U\) sums to zero on \(U^\perp\). This gives a single order-16 host. It contains the three types above, respectively on the following row sets.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(e_3,e_3+e_1,e_3+e_2,e_4,e_3+e_4\).
+\item
+  The four vectors of \(e_3+U\), together with \(e_4\).
+\item
+  \(0,e_3,e_4,e_3+e_4,e_3+e_1\).
+\end{enumerate}
+
+These signatures follow by summing a character on all 16 columns and, when an odd number of switched rows occurs in the product, subtracting twice its sum on \(U^\perp\). This completes every one-row deletion to the full square while respecting the original positions.
+
+The switch matters. After removing an \(X_i\) some two surviving \(Y\) sets intersect. The corresponding pair of \(X\) rows and \(G\) have triple negative intersection three, all in the known columns. Hence the product sum with the anchor is \(16-8\cdot3=-8\). Every quartet of rows in an unswitched Sylvester matrix has product sum of absolute value 0 or 16. No signed permutation of that matrix works for these deletions.
+
+\subsection{A nonsquare version at order 32}
+
+Start with the 16-column problem above. Append a fresh order-16 Hadamard matrix on a second block, retaining its first six rows. Choose those row signs so that in its first column only \(G\) is negative, with the anchor positive throughout. Leave this column blank and prescribe the other 15. Reorder so that all seven blanks are at the right. The resulting \(6\times25\) prescription has missing sizes \(3,2,2,2,2\), with \(G\) still disjoint from all the \(X_i\). It has exactly the same impossible four-position demand. Its residual matrix is the positive definite \(D\) plus one sign outer product and the fractional solution gains that column with weight one. The missing block now has more columns than rows.
+
+After a row deletion complete the first block to a square \(H\) as above. Permute the second square \(J\) to put the desired surviving rows first, restoring the omitted column. The square with block rows \((H,J)\) and \((H,-J)\) is Hadamard and realizes all the surviving entries, after reordering the columns. The script checks all six deletions at both orders.
+
+The integer check (\texttt{check.mjs}) enumerates all normalized five-row fillings, verifies the host signatures, and constructs a full labelled witness for each deletion. Its output (\texttt{checked.json}) includes those six examples. The small hole, general switching operation and order-16 projection result have prior sources. The explicit rectangle and its combination of properties are offered without a priority claim.
+
+
+\section{Obstructions with arbitrarily many rows}
+\subsection{The distinction that matters}
+
+A \textbf{row filling} appends \(b\) columns to a prescribed rectangle to make the given rows orthogonal. A \textbf{square completion} also supplies every missing row of an order-\(N\) Hadamard matrix. The following statement separates local feasibility from both global demands.
+
+\textbf{Theorem.} Let \(r\ge4\) be a multiple of four admitting a Hadamard matrix of order \(r\). For a fixed sufficiently large integer \(b>r+2\) and every sufficiently large power of two \(N\), there is a prescribed \((r+2)\times(N-b)\) rectangle satisfying all of the following.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The residual Gram matrix is positive definite, of rank \(r+2<b\). It is a nonnegative real combination of Gram matrices of sign columns with total weight \(b\).
+\item
+  The prescribed rows have no orthogonal row filling.
+\item
+  Every proper subset of the prescribed rows has a row filling. \textbf{Every such orthogonal filling extends to a full order-\(N\) Hadamard matrix}, preserving every fixed entry of the retained rows.
+\item
+  For fixed \(r,b\) the given column counts, normalized by the first row, differ from their uniform values by bounded amounts independent of \(N\). In particular their relative frequencies converge to uniform.
+\end{enumerate}
+
+One may take \(b\ge\max\{r+3,r(r+1)/4\}\). For an infinite sequence of \(r\) a width below \(16r/7\) suffices, and a linear bound works for all powers of two as shown below. Thus even testing square completion on every set of at most a fixed number of rows, in addition to the rank and fractional filters on the whole rectangle, cannot decide this problem in general. There is no assertion here that every proposed filling on overlapping subsets can be chosen compatibly.
+
+\subsection{First design the missing moments}
+
+Write \(q=r/4\). Use an anchor \(A\), a row \(G\) and \(r\) rows \(X_i\). Let the desired missing negative sets, measured relative to \(A\), have the following sizes and intersections.
+
+\fitdisplay{|G|=b-r,\qquad |X_i|=r/2,\qquad
+|G\cap X_i|=0,\qquad |X_i\cap X_j|=r/4\quad(i\ne j).}{}
+
+Equivalently these prescriptions fix all pairwise Hamming distances among the \(r+2\) rows. There is a real solution with weight \(b-r\) on the pattern in which \(G\) alone is negative and weight \(r/2^r\) on each pattern with \(G\) positive and arbitrary \(X\). These vectors span the entire row-coordinate space. Differences across the \(X\) patterns give each \(X_i\) axis, and the two all-positive-on-\(X\) patterns separate \(A\) from \(G\). The residual Gram matrix is therefore positive definite.
+
+An integral solution would leave only \(r\) positions outside \(G\). There the \(r\) rows \(X_i\) together with the constant sign row would be \(r+1\) mutually orthogonal nonzero vectors. This is impossible.
+
+\subsection{Make every one-row deletion feasible}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Omit \(X_i\).} Outside \(G\) place a normalized \(H_r\) with its positive first row representing \(A\). Give all surviving \(X\) rows positive signs on \(G\).
+\item
+  \textbf{Omit \(G\).} For each \(X_i\) take a common core of \(q\) positions and a private petal of \(q\) positions. The petals are disjoint and outside the core. The union has \(q(r+1)\) positions. Unused positions cause no problem.
+\item
+  \textbf{Omit \(A\).} Normalize \(G\) to be positive and complement each of the preceding \(X_i\) sets in the whole \(b\)-point space. Each has distance \(b-r/2\) from \(G\) and every pair has distance \(r/2\), exactly the prescribed distances.
+\end{itemize}
+
+Any smaller surviving set is a restriction of one of these. To use the last two cases it suffices to have any \(r\) sets of size \(r/2\) meeting in pairs of size \(r/4\). The core and petals give a simple choice.
+
+\subsection{Convert the formal obstruction into an actual prescription}
+
+Use a signed integer table \(w\) on the \(r+1\) bits \(G,X_1,\ldots,X_r\) with total \(b\) and the same low moments as the missing prescription. One explicit table has only the following possibly nonzero entries, indexed by their sets of negative bits.
+
+\fitdisplay{w_{\{G\}}=b-r,\quad
+w_{\{X_i,X_j\}}=q\ (i<j),\quad
+w_{\{X_i\}}=q(3-r),\quad
+w_{\varnothing}=r(r^2-5r+8)/8.}{}
+
+The negative singleton values are essential to this construction. Summation gives \(q(3-r)+(r-1)q=2q\) for any \(X_i\), and the total is \(b\).
+
+Let \(M=N/2^{r+1}\), an integer for large powers of two. In the \textbf{known} rectangle place \(M-w_S\) copies of each pattern \(S\), all with \(A\) positive. These counts are nonnegative once \(M\ge\max_S w_S\). They sum to \(N-b\). Adding \(w\) formally restores the uniform table, with Gram matrix \(NI_{r+2}\). The map from a table to the Gram matrix is linear in its counts. Therefore the missing Gram matrix and all its normalized moments are precisely the ones just analyzed. This step shows the feasibility and obstruction concern genuine sign entries, even though \(w\) itself has negative entries.
+
+\subsection{Why the local fillings all reach full squares}
+
+Retain any nonempty proper subset of \(d'+1\) rows, so \(d'\le r\). Choose a surviving anchor. The normalized projection \(\pi\) from the old pattern space to the new one has fibers of size \(2^{r+1-d'}\). If the old anchor is removed, choose the bit of the new anchor freely and recover the retained bits by XOR with it. The unused bits are free. If the old anchor survives one can keep it, giving ordinary coordinate projection.
+
+Write \(u\) for the normalized table of \textbf{any} orthogonal row filling of that subset. It is nonnegative and has total \(b\). The resulting full-length row histogram is
+
+\fitdisplay{n'=M'-\pi_*w+u,\qquad M'=N/2^{d'}\ge2M.}{}
+
+The deviation has zero low moments and \(\|n'-M'\|_1\le\|w\|_1+b\). By the direct construction in the completion theorem (D08, §1), the rows extend to a square of the same order as soon as
+
+\fitdisplay{2M\ge \tfrac18\binom r3(\|w\|_1+b).}{}
+
+The factor order \(M'\) is itself a power of two. This bound is uniform over all subsets and all their fillings, and column signs can be restored. The empty restriction is filled by the Sylvester matrix. This proves the theorem. With the stated quadratic width, \(N=2^{r+1}\) times a sufficiently large polynomial in \(r\) already suffices, rounded up to a power of two. Thus along a sequence of widths the number of essential rows can grow as \(\log_2 N-O(\log\log N)\).
+
+\subsection{A linear number of blanks}
+
+Here is a smaller construction for the two deletions which used petals. Suppose \(r=2^s\) and \(s+1\ge3\). Put \(V=\mathbb F_2^{s+1}\), of size \(2r\). Partition the nonzero elements of its dual space into the nonzero parts of three-dimensional subspaces and a final \(c\)-dimensional subspace, where \(c\in\{3,4,5\}\) and \(c\equiv s+1\pmod3\). When the remaining dimension is \(c=3\) the last piece is just another three-space.
+
+For a proof of the partition, in dimension \(n\ge6\) write the space as \(W\oplus U\) with \(W\) the additive space of the field of size \(2^{n-3}\) and \(U\) a three-dimensional binary subspace of that field, used as a separate summand. The graphs \(\{(au,u):u\in U\}\) indexed by field elements \(a\) partition the vectors outside \(W\oplus0\) after deleting zero. Indeed \(u\ne0\) determines the unique multiplier for any first coordinate. Recurse on \(W\).
+
+For each piece \(L\) of size \(h\) including zero, the evaluation map of a vector \(v\in V\) restricted to \(L\) is one of \(h\) linear functionals on \(L\). Encode that symbol as a binary unit vector of length \(h\), repeated \(h/8\) times. For two distinct \(v,v'\) the difference evaluates to one at exactly \(r\) elements of the dual. A piece with unequal symbols accounts for \(h/2\) such evaluations and \(h/4\) binary disagreements. Equal symbols contribute zero. Hence all the resulting binary words have mutual distance \(r/2\).
+
+Choose \(r+1\) of the words and XOR the first into each. The remaining \(r\) words have weight \(r/2\) and pair intersections \(r/4\), as required. The length is
+
+\fitdisplay{b_*=\frac{8(2r-2^c)}7+2^{2c-3}.}{}
+
+For \(c=3\) this is \(8(2r-1)/7\). In general \(b_*\le16r/7+92\). Take \(b\ge\max\{r+3,b_*\}\) and pad with zeros if needed. For \(r=32\) this gives 72 positions in place of the 264 occupied by petals. The obstruction and the proof of square completion after restriction are unchanged.
+
+\subsection{Boundaries}
+
+The six-row example (D09, §1) at order 16 is a smaller, separate witness. The construction here concerns incomplete \textbf{rectangles}, in contrast to the fully specified rows in the typical completion question (D08, §2). It gives an infinite family of minimal obstructions with respect to deleting row prescriptions. It does not determine the least order, least width, or all minimal obstructions. This is an original proof draft assembled in this investigation. Literature overlap and priority remain open.
+
+\subsection*{Reproduction and scope of the checks}
+In \texttt{evidence/hadamard} run \texttt{node check.mjs} and compare the JSON output with \texttt{checked.json}. The replay checks the order-sixteen example and several finite members of the construction. The all-orders result also uses the completion argument of D08.
+\begin{thebibliography}{99}
+\bibitem{sul} S. Sullivant. \href{https://arxiv.org/abs/0906.1784}{\emph{Normal binary graph models}}. arXiv:0906.1784.
+\bibitem{kr} M. Koley and T. Römer. \href{https://arxiv.org/abs/2009.02234}{\emph{Seminormality, canonical modules, and regularity of cut polytopes}}. arXiv:2009.02234.
+\bibitem{tk} A. Takemura and R. Yoshida. \href{https://arxiv.org/abs/math/0603108}{\emph{A generalization of the integer linear infeasibility problem}}. arXiv:math/0603108.
+\bibitem{orr} W. P. Orrick. \href{https://arxiv.org/abs/math/0507515}{\emph{Switching operations for Hadamard matrices}}. arXiv:math/0507515.
+\end{thebibliography}
+
+\disclosure
+\end{document}

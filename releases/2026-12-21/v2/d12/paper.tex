@@ -1,0 +1,1253 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-11.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={A common failing rank in union-closed families}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D12}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}A common failing rank}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{A common failing rank in union-closed families}{paper}
+\eyebrow{EXTREMAL SET THEORY \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\color{ink}
+\discoverytitle{A common failing rank in\\ union-closed families}{Explicit constructions and an integer certificate}{Does every finite union-closed family admit, at each rank \(r\), some point that occurs in at least as many members of size \(>r\) as it misses of size \(\ge r\)? We answer the question from Gowers's FUNC3 discussion in the negative. Five cyclic blocks yield examples on \(110\) and \(160\) points, with a strict majority at every point but a common failure at ranks \(85\) and \(126\) respectively. Other constructions cover every integer rank \(r\ge286\). For all sufficiently large ranks we obtain families of size \(\Theta(r^{3/2})\) in which every point has frequency \(1-O(r^{-1/2})\). Allowing larger families improves the minimum frequency to \(1-(\mathrm e+o(1))(\log n)/n\), where \(n\) is the ground-set size. We prove the leading constant is optimal within a specified class of downward closed layers.}
+
+\statusbox{\textbf{Scope.} The strict one-step difference between the two rank cutoffs is essential. At rank zero the question reduces to Frankl's union-closed sets conjecture, which these examples leave open. The lower bounds on \(n-r\) assume a layer decomposition. No unrestricted minimality or priority assertion is made.}
+
+\section{The quantifiers}
+Let \(\mathcal F\subseteq 2^X\) be a finite family with nonempty union \(X\), closed under binary unions. For \(x\in X\), integer \(r\ge0\) and any subfamily \(\mathcal G\), set
+\[
+ s_r(x,\mathcal G)=
+ \#\{A\in\mathcal G:x\in A,\ |A|> r\}
+ -
+ \#\{A\in\mathcal G:x\notin A,\ |A|\ge r\}.
+\]
+A point is \emph{abundant} when \(s_0(x,\mathcal F)\ge0\). A family is separating if some member distinguishes each pair of points. Our constructions give the following results.
+\begin{enumerate}
+\item Two finite families have strict majorities everywhere. On \(110\) points the common rank is \(85\) and each deficit is \(18\). On \(160\) points the common rank is \(126\) and each deficit is \(16\).
+\item A separating family on \(573\) points has \(s_{286}(x,\mathcal F)<0\) for every \(x\).
+\item A separating family on \(2{,}541\) points has
+\(s_{1535}(x,\mathcal F)<0<s_0(x,\mathcal F)\) for every \(x\).
+\item For each \(r\ge286\) there is a separating family with \(s_r(x,\mathcal F)<0\) for every \(x\).
+\item For any fixed \(c<2/3\) and every sufficiently large rank, this failure can occur with every point in more than a fraction \(c\) of the family.
+\item By restricting the allowed tags the frequency can even tend to one with \(r\), while the family has polynomial size. A construction with \(O(r^{3/2})\) sets and omission probability \(O(r^{-1/2})\) follows in Section~\ref{tail:block}.
+\item A transitive sequence has \(n-r=(3/\log 3+o(1))\log n\). A separate construction for every large \(r\) gives \(n-r=\mathrm e\log n+O(\log\log n)\). Section~\ref{sec:layerconstant} proves the matching lower bound for the latter constant in the layer model.
+\end{enumerate}
+
+For a \emph{fixed} point \(x\), an injection from omitting members to strictly larger containing members exists precisely when all the scores are nonnegative. Indeed, order both lists by decreasing cardinality. If the \(i\)-th omitting member has size \(r\), the inequality at \(r\) guarantees an \(i\)-th containing member of larger size. The converse follows by counting the images. Gowers asked whether one can instead choose \(x\) separately at each \(r\) \cite{Gowers}. To refute that weakening all the scores must be negative at the \emph{same} \(r\). The small example in the companion paper D10 fails the fixed-point test while passing this weaker one.
+
+The first examples exploit intersections of omitted sets. The next group of constructions uses different reasons for failure on different groups of points. Large subsets of a core give every outside point a large debit. At the selected rank the same subsets give the core points exactly zero, by deleting the selected point. We can then impose a smaller debit on each core point using sets with all or all but one of the outside points. This use of markers is related to constructions in the study of Frankl-complete families \cite{MVZ}. The count must include the extra unions between the two parts.
+
+\section{Five blocks and two small witnesses}\label{sec:tournament}
+
+Complementation gives a shorter route to small examples. Put \(n=|U|\), \(d=n-r\), and let
+\(\mathcal G=\{U\setminus A:A\in\mathcal F\}\). The family \(\mathcal G\) is closed under intersection. Write
+\(\Delta_r(x)=s_r(x,\mathcal F)\).
+An omission \(Y\in\mathcal G\) of size at most \(d\) contributes \(-1\) at every \(x\in Y\). It contributes \(+1\) at every \(x\notin Y\) when \(|Y|<d\) and zero there when \(|Y|=d\). A larger omission contributes zero everywhere.
+
+\begin{theorem}\label{thm:tournament}
+There are separating union-closed families containing the empty set and all co-singletons with the following counts at \emph{each} point. Here \(N=|\mathcal F|\), \(f\) counts all members containing that point, \(A\) counts those containing it of size \(>r\), and \(B\) counts those omitting it of size \(\ge r\).
+\[
+\begin{array}{rrrrrrr}
+\toprule n&r&N&f&A&B&B-A\\\midrule
+110&85&7\,982&6\,319&1\,644&1\,662&18\\
+160&126&1\,607&1\,299&291&307&16\\\bottomrule
+\end{array}
+\]
+Every nonempty member has size at least \(r\), and both examples have strict majorities at every point.
+\end{theorem}
+\begin{proof}
+Use five disjoint blocks \(C_i=X_i\sqcup Y_i\), indexed modulo five, with each of the ten parts of size \(\ell\). Put \(d=2\ell+h\), \(n=10\ell\). Use either \((h,k)=(3,2)\) or \((2,1)\), and take \(\ell\ge3\). The omissions are
+\begin{enumerate}
+\item \(U,\varnothing\), and every nonempty subset of one of the ten parts of size at most \(k\),
+\item every \(C_i\cup S\), where \(S\subseteq X_{i+1}\cup Y_{i+2}\), \(|S|\le h\), and \(S\) has at most \(k\) points in either part.
+\end{enumerate}
+The optional pools are disjoint. For each pair of different blocks, exactly one index is one or two steps forward from the other. Thus a cross-intersection lies entirely in one part and has size at most \(k\). Within a layer the optional choices are downward closed, and intersections involving a small omission stay small. Complementing gives the required family.
+
+To count it, set
+\[
+ z_u=\sum_{\substack{i+j=u\\0\le i,j\le k}}\binom{\ell}{i}\binom{\ell}{j},
+ \quad M=\sum_{u=0}^h z_u,\quad M_-=\sum_{u<h}z_u,\quad
+ L=1+10\sum_{v=1}^k\binom{\ell}{v}.
+\]
+Here and below sums indexed by \(u<h\) start at zero. A point belongs to one mandatory block, one optional pool, and precisely \(P=\sum_{v=1}^k\binom{\ell-1}{v-1}\) small omissions. In its optional pool symmetry gives \(Q=\sum_{u=0}^h u z_u/(2\ell)\) occurrences, of which \(Q_-=\sum_{u<h}u z_u/(2\ell)\) are strictly below the cap. It follows that
+\[
+\begin{aligned}
+N&=1+L+5M,& f&=N-1-M-Q-P,\\
+A&=L-P+4M_--Q_-,& B&=M+Q+P.
+\end{aligned}
+\]
+Substitution gives the table for \(\ell=11,16\) respectively. More generally the deficits are
+\[
+ B-A=\begin{cases}
+ (2\ell^3-21\ell^2-7\ell-8)/2 & (h,k)=(3,2),\\
+ \ell(\ell-15)& (h,k)=(2,1).
+ \end{cases}
+\]
+Thus both templates yield infinite sequences. Their cutoffs are \(8\ell-h\), so these two formulas alone do not cover every sufficiently large rank.
+\end{proof}
+
+The larger cyclic and three-block constructions below serve different purposes. They give a finite table covering all ranks from \(286\) onward and an independently certified example with explicit margins.
+
+\section{A construction with three disjoint main parts}
+Write \(C\) for a core partitioned into a tag set \(T\) of size \(k\) and disjoint, nonempty blocks. Let \(P_1,\ldots,P_a\) be distinct nonempty unions of blocks. Write \(\mathcal Q\) for all nonempty unions of the \(P_i\). Use a disjoint marker set \(M\). Assign each marker \(z\) a pattern \(P(z)\) from the list and a forbidden tag \(f(z)\in T\). We use at least two markers and at least two blocks, and each pattern omits a whole block. Take \(r=|C|-d\), with \(1\le d<|C|\). Define
+\begin{align*}
+ \mathcal B &= \{A\subseteq C: |A|\ge r\},\\
+ \mathcal S_z &= \{(M\setminus\{z\})\cup P(z)\cup U:
+                         U\subseteq T\setminus\{f(z)\}\},\\
+ \mathcal W &=\{M\cup P\cup U:P\in\mathcal Q,\ U\subseteq T\}.
+\end{align*}
+Let \(\mathcal U=\mathcal W\cup\bigcup_z\mathcal S_z\) and set
+\[
+  \mathcal F=\mathcal B\cup\mathcal U\cup
+   \{A\cup B:A\in\mathcal B,\ B\in\mathcal U\}.
+\]
+The extra members \(\mathcal E=\mathcal F\setminus(\mathcal B\cup\mathcal U)\) are counted only once. The listed pieces of \(\mathcal U\) are disjoint by their marker parts and, in \(\mathcal W\), by the distinct patterns.
+
+\paragraph{Closure and separation.} Two members of one \(\mathcal S_z\) have union there. Two different omissions restore all markers and put the union in \(\mathcal W\), as does any union in \(\mathcal U\) with a member of \(\mathcal W\). Since \(\mathcal B\) is closed too, every iterated union belongs to one of the displayed parts of \(\mathcal F\). The sets \(C\setminus\{x\}\) separate the core points. The core separates core points from markers, and each \(\mathcal S_z\) separates \(z\) from every other marker.
+
+Put \(H(n,d)=\sum_{j=0}^{d}\binom{n}{j}\), with terms outside the support interpreted as zero. Write \(N=H(|C|,d)=|\mathcal B|\), \(u=2^{k-1}=|\mathcal S_z|\), and
+\[
+ h=\max_i H(|C|-|P_i|,d),\qquad E=(|M|+a)h .
+\]
+Then
+\begin{equation}\label{eq:extra}
+ |\mathcal E|\le E .
+\end{equation}
+Indeed an extra member misses at most \(d\) core points. If marker \(z\) is absent, the missing points lie outside \(P(z)\). If all markers occur, the core part contains at least one \(P_i\), so the union bound over \(i\) suffices. This argument allows overlaps in the cover and never counts them as distinct members.
+
+\paragraph{Cancellation.} Each extra member changes any score by at most one in absolute value. In \(\mathcal B\), inserting \(x\in C\) into an omitting set of size at least \(r\) and deleting it from a containing set of size \(>r\) are inverse. Thus \(s_r(x,\mathcal B)=0\) there, while \(s_r(z,\mathcal B)=-N\) for a marker. The same toggle gives score zero at \emph{every} rank in any box in which \(x\) is freely optional. In particular, tags contribute only through their own forbidden boxes, the base and the extras.
+
+\section{Seven cyclic triples}
+Take seven blocks \(B_i\), indexed modulo seven, each of size \(b\), and
+\(P_i=B_i\cup B_{i+1}\cup B_{i+2}\). Give each \(P_i\) exactly \(m\) markers. Number all \(7m\) markers consecutively from zero and let \(f(z)\) be the residue of that number modulo \(k\), with tags numbered from zero. Assume \(k\le7m\) and \(m\ge19\).
+
+The possible unions of triples occupy exactly the consecutive intervals of lengths \(3,4,5,6\) and the full cycle. For a proper union, cut at a missing block. Two disjoint runs separated by gaps would require at least \(3+3+2=8\) places on the circle. Conversely, consecutive triples generate each listed interval. Hence there are \(29\) patterns. Every block lies in \(3+4+5+6+1=19\) of them. There are \(10\) that omit it.
+
+\paragraph{A sufficient test.} Suppose \(r=7b+k-d\) and
+\begin{equation}\label{eq:cyclic}
+\begin{aligned}
+ 7m-1+3b&> r,\\
+ H(7b+k,d)&>(7m+57)u,\\
+ (7m+7)H(4b+k,d)&<u .
+\end{aligned}
+\end{equation}
+Then all members in \(\mathcal U\) are above \(r\), and \eqref{eq:extra} gives \(E<u\). A block point belongs to \(3m\) of the single-omission boxes and misses \(4m\). In \(\mathcal W\) each pattern contributes \(2u\) sets. The score before extras is therefore
+\[
+ (3m-4m)u+(19-10)2u=(18-m)u\le-u .
+\]
+Every tag is forbidden at least once and has score at most \(-u\) before extras. A marker misses one box, giving at most
+\[
+ -N+(7m-2)u+58u=-N+(7m+56)u<-u .
+\]
+Adding the extras preserves strict negativity in all three cases.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrrcc}
+\toprule
+\(|X|\)&\(r\)&\(b\)&\(m\)&\(k\)&\(d\)&\(\lfloor N/u\rfloor\)&upper bound on \(E/u\)\\
+\midrule
+573&286&19&33&209&56&289&\(969/1000\)\\
+583&288&19&34&212&57&313&\(976/1000\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The entries follow using \(a_0=1\), \(a_{j+1}=a_j(n-j)/(j+1)\) and summing \(a_0,\ldots,a_d\). For the first row the three integer tests are \(287>286\), \(H(342,56)>288\cdot2^{208}\) and \(238H(285,56)<2^{208}\). The small margin in the last comparison is why we give rational upper bounds. This proves the first assertion.
+
+\section{Strict majorities at every point}
+Use three disjoint blocks of size \(423\), each itself a pattern. There are \(318\) tags and \(954\) markers, one for each ordered pair of a block and a tag. A marker uses its block and forbids its tag. Thus \(|C|=1587\), \(d=52\), \(r=1535\) and \(u=2^{317}\). There are seven patterns in \(\mathcal Q\), so the full-marker part has size \(14u\). The same integer recurrence gives
+\begin{align*}
+ 555u&<N=H(1587,52)<556u,\\
+ H(1586,51)&<19u,\qquad 24000H(1164,52)<u.
+\end{align*}
+Consequently \(E=957H(1164,52)<u\). A single-omission box has \(953+423=1376\) fixed points and \(317\) optional tags. To reach rank \(1535\) it must choose at least \(159\) tags. Complementation on \(317\) elements gives exactly \(u/2\) choices. A fixed present point contributes at most \(u/2\), while a fixed absent point contributes exactly \(-u/2\).
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Point & Upper bound on \(s_{1535}\) & Lower bound on \(s_0\)\\
+ & \multicolumn{2}{c}{before the extra unions}\\
+\midrule
+Marker & \(-N+(477+14)u\)&\(952u-N\)\\
+Block point & \((159-318+14)u\)&\(N-2H(1586,51)-332u\)\\
+Tag & \(-3u/2\)&\(N-2H(1586,51)-3u\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the marker's upper bound we even allow positive contributions from its own omission box. A block point belongs to \(318\) boxes and misses \(636\). At rank zero these contribute \(-318u\) in all, and charging all \(14u\) full-marker members against it gives the stated lower bound. Exactly \(H(1586,51)\) base members miss any chosen core point. Each tag is forbidden in three boxes and toggles freely in all others and throughout \(\mathcal W\). Adjoin the empty set to this example. Its effect on the global score is \(-1\), and it has no effect at the positive cutoff. The bound \(E<957u/24000<0.04u\) gives
+\[
+ |\mathcal F|<1525u,\qquad s_0(x,\mathcal F)>184u,\qquad
+ s_{1535}(x,\mathcal F)<-1.46u .
+\]
+For the first inequality use \(556+954+14+0.04+1/u<1525\). For the second the weakest displayed lower bound exceeds \((555-38-332)u\) before the additions. The last inequality uses the tag row. Since \(s_0=2\#\{A:x\in A\}-|\mathcal F|\), every point occurs in more than \(5/9\) of the members, and the deficit at the cutoff exceeds \(|\mathcal F|/1250\) at every point. Moreover every co-singleton is present. For a missing marker take the union of its box member with the full core. For a missing core point \(x\), join \(C\setminus\{x\}\) to a full-marker member whose core part avoids \(x\). This proves the second assertion in strengthened form.
+
+\section{Examples at every rank from 286 onward}
+We first give a proof without a parameter search for \(r\ge2080\). Write
+\(r=65t+s\), \(0\le s\le64\), \(t\ge32\). Use three disjoint blocks of size \(k=17t\), then distribute \(s\) further points as evenly as possible among them. Use \(k\) tags and \(3k\) markers, again one for each block and tag. Set \(d=3t\). Thus \(|C|=68t+s\). The smallest single-omission member has at least \(68t-1>r\) points. Every pattern leaves at most \(51t+43\) core points outside it. It suffices that
+\begin{equation}\label{eq:uniform}
+ H(68t,3t)>(3k+15)u,\qquad
+ (k+1)H(51t+43,3t)<u .
+\end{equation}
+Indeed \(E<3u\), a tag has score \(-3u\) before extras, and a block point has score \((-k+2)u\) because four of the seven unions contain its block. A marker's score is \(-N+(3k+12)u\). These bounds prove strict negativity.
+
+By the binomial theorem at \(1/16\),
+\begin{align*}
+ H(51t+43,3t)
+ &\le16^{3t}(17/16)^{51t+43}\\
+ &<14\cdot 2^k(7/10)^t.
+\end{align*}
+Here \((17/16)^{51}/32<7/10\) and \((17/16)^{43}<14\). The bound \(28(17t+1)(7/10)^t<1\) holds at \(32\) and decreases thereafter. For the other inequality the term at \(3t\) is a mode of a \(\mathrm{Bin}(68t,3/68)\) random variable, by the ratio of successive masses. Its probability is at least \(1/(68t+1)\), giving
+\[
+ H(68t,3t)\ge\binom{68t}{3t}
+ \ge \frac{\big((68/3)^3(68/65)^{65}\big)^t}{68t+1}
+ > \frac{2^k(8/5)^t}{68t+1}.
+\]
+The fixed-base comparison follows by clearing integer powers. At \(t=32\), \(2(8/5)^t>(68t+1)(51t+15)\), and both linear factors together grow by a ratio smaller than \(8/5\) thereafter. This proves \eqref{eq:uniform}.
+
+\paragraph{The finite range.} Direct summation verifies \eqref{eq:uniform} for \(18\le t\le31\), down to \(r=1170\). For every \(286\le r<1170\) the accompanying table gives \(b,m,k,d\) satisfying \eqref{eq:cyclic}. The following bounded prescription reproduces a witness for each row. Try \(b=\lfloor r/15\rfloor\pm i\) for \(0\le i\le11\), and set
+\[
+ m=\max\{19,\lceil(r+2-3b)/7\rceil\}.
+\]
+Try \(d=\lfloor r/5\rfloor\pm j\) for \(0\le j\le6\), putting \(k=r+d-7b\). Accept the first row with \(b>0\), \(1\le d<r\), \(1\le k\le7m\) and all three inequalities in \eqref{eq:cyclic}. In both loops try the plus sign first. The two bounds on \(i,j\) are finite search limits, with sufficiency certified by the returned row at each rank. No extrapolation of finite values is used.
+
+\section{Uniformly high frequencies at every large rank}
+\begin{theorem}\label{tail:twothirds}
+For every real \(c<2/3\) and all sufficiently large integers \(r\),
+there exists a finite separating union-closed family containing the
+empty set in which every point belongs to more than a fraction \(c\)
+of the sets, yet \(s_r(x,\mathcal F)<0\) for every point \(x\).
+\end{theorem}
+
+\begin{proof}
+We extend the preceding construction by allowing a second forbidden tag in a box. The total mass of the boxes can then be tuned independently of the rank threshold. We use \(\Delta_r(x)=s_r(x,\mathcal F)\). Here \(b\) counts the blocks and \(K\) denotes the size of the core. In this section write \(H(p)=-p\log_2 p-(1-p)\log_2(1-p)\) for binary entropy, with its continuous values at zero and one.
+\paragraph{Parameters.}
+Choose a positive integer \(j\), put \(b=2j+1\) and let
+\(\rho=j/b\). Put \(D=bq\) for an integer \(q\ge1\).
+Both parameters are fixed while \(r\) tends to infinity.
+For binary entropy \(H\), set
+\[
+ f(a)=(1+a)H\left(\frac a{1+a}\right),\qquad
+ g(a)=1-\rho-\rho a-(D+1/2-\rho)f(a).
+\]
+Here \(f(0)=0\), and \(f'(a)=\log_2(1+1/a)>0\).
+Thus \(g\) has a unique positive zero \(\alpha\) and
+\(g'(\alpha)<0\). For fixed \(j\), this zero tends to zero as \(q\)
+increases. Choose \(j\), then \(q\), large enough that
+\(p=\alpha/(1+\alpha)<1/10\) and
+\[
+                 \frac{1-p+2\rho}{3}>c.
+\]
+Put
+\[
+ \gamma=\frac{\sqrt{f(\alpha)}}{-2g'(\alpha)},\quad
+ d=\lfloor\alpha r-\gamma\sqrt r\rfloor,\qquad K=r+d,\qquad
+ N=\sum_{i=0}^d\binom Ki .
+\]
+Let \(k\) be the largest positive integer with
+\((D/4)k2^{k-1}\le N\). Write \(P=2^{k-1}\). Consequently
+\[
+        DkP/2\le 2N<D(k+1)P,\qquad
+        k=rf(d/r)+O(\log r).
+\]
+Indeed the largest term of the sum for \(N\) is the last one.
+Stirling's formula gives \(\log_2 N=KH(d/K)+O(\log K)\).
+In particular \(k\) has order \(r\) and \(k/K\) tends to \(H(p)<1\).
+
+\paragraph{Sets.}
+The core consists of \(k\) points \(T\), called tags, and \(b\)
+blocks of sizes differing by at most one partitioning the remaining
+\(K-k\) points. Arrange the blocks cyclically. Let \(C_i\) denote
+the union of the \(j\) successive blocks starting at \(i\). Thus
+each block belongs to \(j\) windows, and
+\(|C_i|=\rho(K-k)+O(1)\).
+
+Take \(Dk\) further points \(W\), called markers. For each \(i\)
+assign \(qk\) distinct markers to \(C_i\). To each such marker \(w\)
+assign a tag set \(E_w\) of size one or two. Cycle the first omitted
+tag through all tags \(q\) times in each window. If a second omission
+is specified, use the next tag cyclically.
+
+For each window use the same number \(v\) of double omissions.
+Its single-marker cubes then have total size
+\(M=(qk-v/2)P\). Choose \(v\) between zero and \(qk\) so that
+\[
+                       bM=2N+O(P).
+\]
+This is possible since the extreme totals are \(DkP/2,DkP\),
+the step is \(bP/2\) and the distance of \(2N\) from this interval
+is at most \(DP\). Each tag is omitted from at least \(D\) and at
+most \(2D\) of the cubes.
+
+Use the following family, together with the empty set.
+\begin{enumerate}
+\item With no markers, include every core set of size at least \(r\).
+\item With markers \(W\setminus\{w\}\) for \(w\) assigned to \(i\),
+include every core trace \(C_i\cup S\) with \(S\subseteq T\setminus E_w\).
+Also include every core trace of size at least \(r\) containing \(C_i\).
+\item With all markers, take as traces arbitrary nonempty unions of
+windows together with arbitrary tags. Also take every core trace of
+size at least \(r\) containing some window.
+\end{enumerate}
+The family is union-closed. Equal missing markers preserve the
+same omissions whenever both traces belong to the cube. Distinct
+missing markers give all markers, and unions of the window parts
+are permitted. Any union involving a large core trace still has a
+large trace, and retains a window if markers occur. For separation,
+the bottom contains every core set with just one missing point.
+Single omissions distinguish markers. A core point can be avoided
+in a marked row by selecting a window missing its block, or by
+taking no optional tags. There are at least two markers assigned
+to each window for all large \(r\), so one may retain any prescribed
+marker as well.
+
+\paragraph{Small additions.}
+All the additional traces of size at least \(r\) on marked rows,
+even before removing repetitions, number \(o(P)\).
+In fact, fixing one window of size \(m\) gives at most
+\[
+ (d+1)\binom{K-m}{d}
+ \le (d+1)(1-m/K)^d N
+\]
+possibilities. Here \(m/K\) tends to \(\rho(1-H(p))>0\), and
+\(K-m\ge2d\) for large \(r\). The exponential saving dominates
+the polynomial factors from the number of markers and from
+\(N/P=O(k)\). All full-marker cubes together have size \(O_b(P)\).
+The total number of sets is therefore \(3N+o(N)\).
+
+\paragraph{Global frequencies.}
+The bottom, meaning the \(N\) large unmarked members, contains each core point in at least
+\((1-d/K)N\) sets by symmetry. Every block point occurs in the cubes
+of exactly \(j\) windows. Each tag occurs in half of each cube in
+which it is optional. Only a bounded number of cubes forbid it. Each marker belongs to all but one of the single-marker
+cubes. The respective lower bounds on global frequencies are
+\[
+ \frac{1-p+2\rho}{3}-o(1),\qquad
+ \frac{2-p}{3}-o(1),\qquad
+ \frac23-o(1).
+\]
+All exceed \(c\) for sufficiently large \(r\).
+
+\paragraph{One cutoff for every point.}
+For a cube assigned to \(i\) the cutoff for its number of optional
+tags is
+\[
+ \begin{aligned}
+ t_i&=r-Dk+1-|C_i|,\\
+ t_i-k/2
+   &=(1-\rho)r-\rho d-(D+1/2-\rho)k+O(1)\\
+   &=r g(d/r)+O(\log r)
+     =\tfrac12\sqrt{k}+O(\log r).
+ \end{aligned}
+\]
+In the last equality Taylor's theorem gives \(rg(d/r)=-\gamma g'(\alpha)\sqrt r+O(1)\). Since \(k=rf(\alpha)+O(\sqrt r)\), this is \(\sqrt{k}/2+O(1)\). The optional tag count in a uniformly sampled box has distribution \(\mathrm{Bin}(k-e,1/2)\), where \(e\in\{1,2\}\). Subtracting its mean and dividing by its standard deviation sends either cutoff to \(1+O((\log r)/\sqrt k)\).
+The binomial central limit theorem therefore gives the same limiting fraction
+\(\tau=\Pr(Z\ge1)\) of the cube satisfying the size test, whether the test is
+\(\ge r\) or \(>r\). Here \(Z\) is standard normal.
+The statement is uniform in the markers because the numbers of fixed and optional tags take finitely many values at each rank. We only need \(0<\tau<1/2\).
+
+The bottom contributes zero to each core point by the bijection
+adding that point, and \(-N\) to each marker. For a block point the
+signed contribution of all single-marker cubes is
+\((2j-b)\tau M+o(N)=-\tau M+o(N)\).
+For a marker it is at most \(2\tau N+o(N)\). The full-marker and
+additional rows contribute \(o(N)\), so both differences are negative.
+
+For a tag a finer estimate is essential. On every cube where the tag
+is optional, adding it pairs the two counted sides exactly, including
+on the union of the full-marker cubes. Every cube omitting the tag
+contributes at most \(-(\tau+o(1))P/2\). At least \(D\) such cubes
+occur. Only the additional high traces remain, numbering \(o(P)\).
+This proves strict negativity also for tags.
+\end{proof}
+
+This establishes the fourth assertion. The threshold on \(r\) may depend on \(c\).
+At cutoff zero the constructed families have positive differences at
+every point for any fixed \(c>1/2\). The construction therefore gives
+no counterexample to the ordinary union-closed sets conjecture.
+No optimality is asserted for \(2/3\).
+
+\section{Polynomial families with frequencies tending to one}
+The next construction restricts the optional tag sets in a box so that almost every tag is present. The smallest marked sets are placed exactly at the selected cutoff. The discarded layer of containing sets is then large enough to make every score negative. We continue to use \(\Delta_r(x)=s_r(x,\mathcal F)\).
+\begin{theorem}\label{tail:all-c-thm}
+For every sufficiently large integer \(r\) there is a finite
+union-closed family \(\mathcal F_r\) on a set \(U_r\) with
+\[
+     |U_r|=r+O(r^{2/3}),\qquad |\mathcal F_r|=\Theta(r^{10/3})
+\]
+containing the empty set and every co-singleton.  All its nonempty
+sets have size at least \(r\).  Uniformly for \(x\in U_r\),
+\[
+ \frac{|\{A\in\mathcal F_r:x\in A\}|}{|\mathcal F_r|}
+          =1-O(r^{-1/3}),\qquad
+ \Delta_r(x)\le -\Omega(r^3).
+\]
+In particular, for each fixed real \(c<1\) and all sufficiently
+large integers \(r\), there is a separating example in which every
+point has global frequency greater than \(c\), and the same cutoff
+\(r\) fails for every point.
+\end{theorem}
+
+\begin{proof}
+We give two parameter choices in parallel.  The first gives the
+theorem.  The second is a simpler variant with global frequency
+\(1-O(r^{-1/4})\), ground set size \(r+O(r^{3/4})\), family size
+\(\Theta(r^{17/4})\) and deficits \(\Omega(r^4)\).
+
+\paragraph{Parameters.}
+Choose \(a=3\) or \(4\).  Put
+\[
+  X=r^{1/a},\quad h=a^2-a+2,\quad K=r+a,\quad
+  b=\lfloor X/32\rfloor .
+\]
+Thus \(h=8\) or \(14\), respectively.  Let \(k\) be the unique
+integer in \([X,X+b)\) congruent to \(K\) modulo \(b\).
+Then put
+\[
+ q=(K-k)/b,\qquad L=q+h+2-a,\qquad t=k-h-1 .
+\]
+For large \(r\) these are positive integers, \(b\ge2\), and
+\[
+   X\le k\le(33/32)X,\qquad q\sim L\sim32X^{a-1},\qquad
+   (L-1)+(b-1)q+t=r.
+\]
+The congruence makes all block sizes equal without passing to a
+subsequence of cutoffs.
+
+\paragraph{Sets.}
+The core \(V\) consists of \(k\) tags \(T\) and \(b\) disjoint
+blocks \(B_i\) of \(q\) points each.  Let \(C_i\) be the union of
+the blocks other than \(B_i\).  Thus \(C_i\cup C_j=V\setminus T\)
+for \(i\ne j\).  Split \(T\) into \(b\) groups \(T_i\) whose sizes
+differ by at most one.  On a disjoint set \(W\) of \(L\) markers,
+assign \(L_i\) markers to each \(i\), with \(|L_i-L/b|\le1\) and
+\(\sum_i L_i=L\).  For markers assigned to \(i\), cycle through
+\(T_i\) to specify one forbidden tag \(e(w)\) per marker.
+In particular, for all large \(r\),
+\[
+ |T_i|\le34,\qquad
+ |\{w:e(w)=x\}|\ \ge\ L/(34b)-2
+       \ \ge\ (16/17-o(1))L/k\quad (x\in T).
+\]
+Indeed \(32\le k/b<34\) eventually and \(L/k\to\infty\).
+
+On \(U=V\cup W\), take the empty set and the following sets.  We
+refer to the intersection of a set with \(V\) as its trace.
+\begin{enumerate}
+\item With no markers, take all traces of size at least \(r\).
+\item With markers \(W\setminus\{w\}\), for \(w\) assigned to \(i\),
+take
+\[
+       C_i\cup S,\qquad S\subseteq T\setminus\{e(w)\},\quad |S|\ge t .
+\]
+Also take all traces of size at least \(r\) containing \(C_i\).
+\item With all markers, take the traces
+\[
+  C_i\cup S\quad(1\le i\le b),\qquad
+  (V\setminus T)\cup S,\qquad S\subseteq T,\quad |S|\ge t .
+\]
+For the first type, when \(a=3\) and \(|S|=t\) require
+\(T_i\not\subseteq S\).  There is no such requirement when \(a=4\).
+Also take every trace of size at least \(r\) containing some \(C_i\).
+\end{enumerate}
+The extra traces of size at least \(r\) on marked rows are called
+completions.  They allow arbitrary unions with an unmarked nonempty
+row and with a completion.  In either union a marked output has
+a trace of size at least \(r\) still containing a required \(C_i\).
+Unions of sets with the same missing marker preserve the forbidden
+tag whenever both inputs use the displayed tag rule.  Two different
+missing markers give all markers.  Whenever the output has all
+markers, two different windows give all blocks.  Within the same
+window a union of tag sets has size exactly \(t\) only if the two
+inputs both have size \(t\) and agree.  Such an input already misses
+a tag of \(T_i\) when required.  These facts also check unions
+involving an all-marker input.  This proves union-closure.
+The equation defining \(t\) shows that all nonempty sets have
+size at least \(r\).  Each co-singleton missing a marker is a
+completion with the whole core, and one missing a core point is
+an all-marker completion containing a suitable \(C_i\).  In
+particular the family separates points in both directions.
+
+\paragraph{Counting.}
+The unmarked nonempty layer has size
+\[
+     N=\sum_{j=0}^{a}\binom Kj\sim r^a/a!.
+\]
+For each missing marker, the displayed tag rule gives
+\(M=\sum_{j=0}^{h}\binom{k-1}j\sim k^h/h!\) sets.  Of these,
+\[
+    M_+=\sum_{j=0}^{h-1}\binom{k-1}j
+             =(h+o(1))M/k
+\]
+have size strictly above \(r\).  Write \(E=LM/k\).  We have
+\[
+   E=\left(\frac{32(k/X)^{h-1}}{h!}+o(1)\right)r^a,\qquad
+   \limsup_{r\to\infty}\frac E N
+       \le \frac{32(33/32)^{h-1}a!}{h!}<\frac1{100}
+\]
+for both choices of \(a\).  In particular \(N=\Theta(E)\).
+There are at most
+\[
+            (L+b)\sum_{j=0}^{a}\binom{q+k}j
+              =O(X^{a^2-1})=o(E)
+\]
+completions, counting any repetitions.  Indeed a trace of size
+at least \(r\) omits at most \(a\) core points, all outside a
+prescribed window.
+
+Let \(F\) be the number of all-marker rows from the tag rule.
+For \(a=4\) it is at most
+\((b+1)\sum_{j=0}^{h+1}\binom kj\).  Consequently
+\[
+ \limsup F/E \ \le\ (33/32)^2/(32^2\cdot15)<1/1000.
+\]
+For \(a=3\), a single-window trace using more than \(t\) tags
+has at most \(h\) missing tags.  At exactly \(t\) there are
+\(h+1\) missing tags, of which at least one is in \(T_i\).
+First choosing this tag and then the other \(h\) gives the bound
+\[
+  F\le b\sum_{j=0}^{h}\binom kj
+        +k\binom{k-1}h+\sum_{j=0}^{h+1}\binom kj .
+\]
+The last term permits arbitrary tag sets for the all-block trace.
+Hence
+\[
+  \limsup F/E
+      \le (1+1/32+1/9)(33/32)^2/32<1/20.
+\]
+Both bounds leave a constant margin.  In particular
+\(|\mathcal F_r|=LM+O(E)=\Theta(X^{a^2+1})\).  Counts of
+completions or full-marker rows may overlap other counts.
+Their union outside the principal layers adds at most \(F+o(E)\)
+to any signed difference.
+
+\paragraph{One strict cutoff for all points.}
+The unmarked layer contributes zero to every core point by the
+bijection adding that point, and contributes \(-N\) to each marker.
+The empty set never counts.  On the displayed missing-marker layers,
+a block point in \(B_i\) is absent on all \(L_iM\) rows of window
+\(i\).  Its contribution is therefore at most
+\[
+       LM_+-L_iM\le(h-32+o(1))E .
+\]
+For a marker the contribution is at most \(LM_+=(h+o(1))E\).
+The preceding error estimates and \(N>100E\) give strict negative
+differences of order at least \(E\) for both kinds of point.
+
+For a tag \(x\ne e(w)\), adding \(x\) bijects the rows in its
+missing-marker layer that omit \(x\) and have size at least \(r\)
+with those containing \(x\) of size strictly above \(r\).
+In particular the lower cut on the number of tags causes no loss
+at the boundary.  If \(x=e(w)\), all \(M\) rows contribute
+negatively.  The total contribution on these layers is at most
+\(-(16/17-o(1))E\).  This exceeds the possible positive error
+in absolute value, proving the required deficits.
+
+\paragraph{Global frequencies.}
+A block point is absent from \(L_iM=O(E)\) of the principal
+missing-marker rows.  A marker is absent from \(M=O(E)\).
+Each tag is forbidden on \(O(L/k)\) layers by the balanced groups.
+On every other layer the proportion missing that tag is at most
+\(h/(k-1)\), by symmetry of the at most \(h\) missing optional tags.
+Thus each tag is absent from \(O(E)\) principal rows.  All other
+rows together number \(O(E)\).  The total frequency loss for
+each point is therefore \(O(E/(LM))=O(X^{-1})\).
+Finally \(|U|=K+L=r+O(X^{a-1})\), as claimed.
+\end{proof}
+
+Since frequencies never exceed one, this gives the supremum for
+the constant in the uniform-frequency question.  It makes no
+optimality claim for the rate, family size or deficit.
+
+\subsection*{A second proof by intersections}
+
+There is also a construction of order \(r^{10/3}\) in the complementary family. Here its key estimates come from intersections of neighboring blocks. To avoid identifying cardinalities of omission sets with those of members, write \(n=|U|\), \(d=n-r\), and \(\mathcal L=\{U\setminus A:A\in\mathcal F\}\). The deficit at \(x\) is
+\[
+ -s_r(x,\mathcal F)
+ =\#\{I\in\mathcal L:x\in I,\ |I|\le d\}
+ -\#\{I\in\mathcal L:x\notin I,\ |I|< d\}.
+\]
+All notation in this proof is local. Put
+\[
+ K=r+3,\quad b=\lfloor(K/8)^{1/3}\rfloor,\quad
+ a=\lceil K/b\rceil,\quad t=\lfloor a/2\rfloor,\quad M=a+2.
+\]
+The ground set consists of \(K\) core points and \(M\) markers \(W\), hence \(d=a+5\). Cover the core by \(b\) cyclically indexed blocks \(C_i\) of size \(a\). Start with disjoint blocks and identify one pair of points across each of \(ba-K<b\) consecutive edges of the cycle, using distinct points at the different edges. Thus adjacent blocks share at most one point, the other pairs none. Choose \(T_i\subseteq C_i\) of size \(t\) using only unshared points. Assign the markers as evenly as possible to the blocks. Write \(P=\sum_{h=0}^4\binom th\).
+
+Use as generators of \(\mathcal L\) the sets \(W\cup D\) for \(|D|\le3\) in the core, together with
+\[
+ \{w\}\cup C_i\cup S,\qquad
+ w\ \text{assigned to } i,\quad S\subseteq T_{i+1},\quad |S|\le4 .
+\]
+Include \(U\) and take all intersections. The generators have size at most \(d\), except for \(U\), whose complement is the empty set. Every marker singleton is obtained by intersection with \(W\). Intersecting two differently marked generators with the same block and \(S=\varnothing\) gives that block. Intersect it with \(W\cup\{x\}\) to obtain any singleton of the block. In particular the resulting union-closed family contains all co-singletons.
+
+Intersections of the second type outside the generators themselves have at most \(3bP\) possibilities. Within one block remove the marker, at a cost of \(bP\) possibilities. An intersection across neighboring blocks lies in the later private set, with at most four of its points, together with the possible shared point of the two blocks. This costs at most \(2bP\) choices and includes the empty set. Non-neighbors have empty intersection when \(b\ge4\). Further intersections only restrict these subsets or erase a shared point. Intersections also involving a first-type generator have at most one marker and at most three points from a union \(C_i\cup T_{i+1}\), so they add \(O(Ma^3)\) choices. Indeed one may specify the initial marked generator's marker and indicate whether it survived. This permits overcounting but captures every mixed intersection.
+
+Since \(K\sim8b^3,\ a\sim8b^2,\ t\sim4b^2\), the first type has \(N=\sum_{h=0}^3\binom Kh\sim8bP\) members. Its deficit contribution is \(N\) on each marker and zero on the core by deletion of a core point. Each core point belongs to a whole block, so the second type gives at least \(\lfloor M/b\rfloor P=(8+o(1))bP\) positive contributions there. At any point the number of negative contributions from this type is bounded by \(M\sum_{h=0}^3\binom th=O(b^8)=o(bP)\). Even deducting all \(3bP+O(Ma^3)\) further possibilities leaves deficit at least \((5-o(1))bP\) at every point.
+
+There are \(MP+O(bP)=\Theta(r^{10/3})\) members. Each marker belongs to \(P\) of the second-type generators. A core point occurs in at most two blocks and possibly one private set, hence belongs to \(O(bP)\) of those generators. The other sets of \(\mathcal L\) together number \(O(bP)\). Complementation therefore gives the same \(1-O(r^{-1/3})\) frequency bound, with ground set \(r+O(r^{2/3})\).
+
+\section{A construction using complements of small sets}
+\label{tail:block}
+
+Return to the omission convention of Section~\ref{sec:tournament}. The square-root construction gives a smaller polynomial exponent and better frequency than the preceding examples. A second, deterministic construction brings the loss down to logarithmic order divided by \(n\).
+
+\begin{theorem}
+For all sufficiently large integers \(r\) there are finite
+union-closed families containing the empty set and all co-singletons
+with \(\Delta_r(x)<0\) for every \(x\), and all nonempty sets of
+size at least \(r\).  The following two sets of estimates can be
+achieved, uniformly over all points of the ground set.
+\[
+\begin{array}{c|ccc}
+ & n-r & |\mathcal F| &
+       \max_x |\{A\in\mathcal F:x\notin A\}|/|\mathcal F|\\\hline
+ \text{square-root}& O(\sqrt r)&\Theta(r^{3/2})&O(r^{-1/2})\\
+ \text{logarithmic}& O(\log r)&\exp(\Theta((\log r)^2))&
+           O((\log r)/r).
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Choose integers \(a,h\) as specified below, set \(d=a+h\),
+\(n=r+d\), and \(b=\lceil n/a\rceil\).
+Take \(b\) blocks \(B_i\) of size \(a\) covering \(U\).
+They can be made disjoint except for single overlaps on consecutive
+pairs.  Indeed \(0\le ba-n<a\), and the parameters below always satisfy \(ba-n<b\).  Start with disjoint blocks and identify one pair of
+points across each of the first \(ba-n\) consecutive block pairs,
+using different points for the two identifications at an internal
+block.  Call a point private if it is in just one block.
+
+For each \(i\) let \(T_i\) be a set of \(k\) private points
+from other blocks, chosen below. Take the principal layers
+\[
+ \mathcal G_i=\{B_i\cup S:S\subseteq T_i,\ |S|\le h\},\quad
+ M=\sum_{u=0}^h\binom ku,\quad M_-=\sum_{u=0}^{h-1}\binom ku .
+\]
+In the square-root example we impose one further downward closed
+condition on the allowed \(S\) and adjust \(M,M_-\) accordingly.
+The layers are disjoint since \(a>h+1\).  Each is intersection-closed.
+For each pair \(i<j\) also take the downward closure of the
+intersections of one member of \(\mathcal G_i\) with one member of
+\(\mathcal G_j\).  Finally include all singleton omissions,
+\(\varnothing\) and \(U\).  The result is intersection-closed
+because every additional family apart from \(\{U\}\) is downward
+closed, and all omissions apart from \(U\) have size at most \(d\).
+
+Write \(E\) for the number of additional omissions other than
+\(U\), excluding any already counted.  For a point \(x\in B_i\)
+the whole \(i\)-th layer contributes \(-M\), and every other
+layer contributes at most \(M_-\).  Thus
+\[
+          \Delta_r(x)\le -M+(b-1)M_-+E .
+\]
+In both examples \(E=O(M)\), \(h/k=O(1/b)\), and in the layers
+where a point is optional its omission probability is at most
+\(h/k\) by symmetry.  Since a point belongs to at most two blocks,
+it then belongs to \(O(M)\) omissions in total, a fraction
+\(O(1/b)\) since \(|\mathcal F|\sim bM\).
+
+\paragraph{Explicit square-root example.}
+Take \(h=2\), let \(b\) be the largest odd integer at most
+\(\sqrt r/4\) and put \(a=\lceil(r+2)/(b-1)\rceil\).
+Then \(a\sim16b\), \(n\sim16b^2\), and \(0\le ba-n<b-1\).
+In particular \(b=\lceil n/a\rceil\) as required.
+Orient the complete graph on the \(b\) indices cyclically, from
+each index to the next \((b-1)/2\) indices.  For each arc
+\(i\to j\), put sixteen private points of \(B_j\) into \(T_i\).
+Use no point twice.  Each block has at least \(a-2\) available
+points and only \(8(b-1)\) are needed.
+
+Here \(k=8(b-1)\).  Require an optional set \(S\) to use at most
+one point of each block.  This condition is downward closed and
+all optional points in a given layer still play symmetric roles.
+Consequently
+\[
+      M=1+k+16^2\binom{(b-1)/2}{2}\sim32b^2,\qquad M_-=1+k .
+\]
+For two different layers, the direction \(i\to j\) of the arc
+ensures that their intersection is contained in the fixed overlap
+\(B_i\cap B_j\) and at most one point of \(T_i\cap B_j\).
+This uses disjointness of \(T_i,T_j\) and the absence of points
+of \(B_i\) from \(T_j\).  Only consecutive overlapping blocks can
+require more than singleton omissions.  There are at most sixteen
+additional pairs per such overlap.  Hence
+\[
+        E\le n+1+16b,\qquad
+        \Delta_r(x)\le(-32+8+16+o(1))b^2 .
+\]
+This proves the first row.
+
+\paragraph{Logarithmic example.}
+Take \(h=\lceil20\log_2 r\rceil\), \(s=2h\), \(a=512h+2\)
+with \(b=\lceil n/a\rceil\) as above.  Set \(k=s(b-1)\).
+Each block has at least \(a-2=256s\) private points.  In each
+block select 256 disjoint packets of \(s\) private points and
+index the packets by \(\mathbf F_2^8\).
+
+Let \(2^m\) be the least power of two at least \(b\), so that
+\(2^m\le2(b-1)\) and \(m\ge8\) for large \(r\).  Give the indices
+distinct labels \(z_i\in\mathbf F_{2^m}\) and fix a surjective
+\(\mathbf F_2\)-linear map
+\(\pi:\mathbf F_{2^m}\to\mathbf F_2^8\).
+For \(j\ne i\) let \(T_i\) take packet \(\pi(z_i z_j)\) in
+block \(B_j\).  For distinct \(i,\ell\), agreement of the two
+packet labels in any common block requires
+\((z_i-z_\ell)z_j\in\ker\pi\).  These field products are distinct
+as \(j\) varies, so
+\[
+      |T_i\cap T_\ell|\le s\,2^m/256\le k/128 .
+\]
+
+In addition to at most \(2s+1\) possible local
+points from \(B_i\cap B_j\), \(T_i\cap B_j\) and \(T_j\cap B_i\), an
+intersection from two different layers uses at most \(h\) points in \(T_i\cap T_j\).
+Its downward closure is contained in the same description.  Thus
+\[
+ E\le 1+n+\binom b2\,2^{4h+1}
+       \sum_{u=0}^h\binom{\lfloor k/128\rfloor}{u}.
+\]
+The sum divided by \(M\) is at most
+\((1+o(1))128^{-h}\) by successive binomial ratios and the product
+formula for the ratio of the two final terms.  Hence the pair
+contribution is \(O(b^2 2^{-3h})M=o(M)\).  Since \(k=\Theta(r)\)
+and \(h=\Theta(\log r)\), the elementary binomial bounds give
+\(M=\exp(\Theta((\log r)^2))\). This also absorbs \(1+n\).  Finally, successive binomial ratios give
+\(M_-/M=(1+o(1))h/k\), hence \((b-1)M_-/M\to1/2\).
+This proves the second row.
+\end{proof}
+
+
+\section{Smaller logarithmic constants}\label{sec:smallconstants}
+
+We give two refinements with disjoint blocks. Throughout the remaining sections \(\log\) denotes the natural logarithm unless a base is given. Write
+\[
+ \eta=\max_{x\in U}\frac{|\{A\in\mathcal F:x\notin A\}|}{|\mathcal F|}.
+\]
+The two refinements exploit the same deletion rule. The first preserves transitivity. The second works at every sufficiently large rank.
+
+\subsection{A bound for intersections after deletion}
+
+Partition \(U\) into \(b\) blocks of size \(a\) or \(a-1\), with \(a=\Theta(h)\), \(d=a+h\), \(h=\Theta(\log n)\) and \(a\ge h+3\). Write \(h_i=d-|B_i|\). A pool \(T_i\subseteq U\setminus B_i\) gives omissions
+\[
+       B_i\cup S,\qquad S\subseteq T_i,\quad |S|\le h_i .
+\]
+Delete an omission with \(|S|=h_i\) if \(S\) is contained in any other pool. Keep all smaller choices. A layer is still closed under intersection. Complete the system by all subsets of cross-intersections, all singleton omissions, \(\varnothing\) and \(U\). The added downward closed collections ensure intersection closure. Every cross-intersection has size less than \(d\), since the union of two mandatory blocks alone has size greater than \(d\). The extra omissions below size \(d\) are counted by \(E\), with repetitions removed.
+
+Suppose that for some \(0<\rho<1\), uniformly in \(i\ne j\),
+\[
+ k_i=|T_i|=\Theta(n),\quad \binom{k_i}{h_i}=\Theta(M),\qquad
+ |T_i\cap T_j|\le(\rho+O(h^{-4}))k_i .
+\]
+A layer loses at most \(O(b\rho^h M)\) top sets by the product formula for binomial ratios. If a given point is optional in that layer, at most
+\(O(b\rho^h M h/n)\) of the deleted sets contain it. Indeed fix the point and count the remaining \(h_i-1\) elements in the overlap, using the overlap upper bound even if the actual overlap is small. Consequently the total change of a single score due to deletions is at most \(O(b\rho^h M)\), since each point is mandatory once and \(bh/n=O(1)\).
+
+For a pair with \(h_i\le h_j\) write \(p=|T_i\cap T_j|\). In an intersection the number of points outside the two blocks is at most \(h_i-1\). Otherwise the first optional set would have size \(h_i\) and be contained in \(T_j\). For \(h_i-v\) such points, \(1\le v\le h_i\), there are at most \(v\) points in \(B_j\) and at most \(v+h_j-h_i\) in \(B_i\). The same condition holds for all subsets of the intersection. Put \(H(t,w)=\sum_{u=0}^w\binom tu\). The contribution for the pair is at most
+\[
+ \sum_{v=1}^{h_i}\binom{p}{h_i-v} H(a,v)H(a,v+h_j-h_i).
+\]
+To bound this expression, increase \(p\) to the indicated overlap bound, with an integer rounding upwards. From the top ratio and \(v\) successive downward binomial ratios,
+\[
+ \binom{p}{h_i-v}\le C M \rho^h (C h/n)^v
+\]
+with a uniform constant \(C\). Also \(H(a,u)\le(a+1)^u\) by encoding a subset as an ordered list padded with zeros. Since \(h/n=O(1/b)\), the resulting geometric sum has ratio \(O(h^2/b)=o(1)\). Hence
+\begin{equation}\label{eq:pairbound}
+ E\le 1+n+O(b\rho^h h^3M).
+\end{equation}
+When all caps are equal, \(h^3\) can be replaced by \(h^2\). These estimates count every forced subset, including those created by simultaneous choices from the two different blocks.
+
+\subsection{A transitive sequence}
+
+\begin{theorem}
+Along an infinite sequence of ground-set sizes there are point-transitive, separating examples with all \(\Delta_r(x)<0\) and
+\[
+ d=(3+o(1))\log_3 n,\qquad
+ \eta=(3+o(1))\frac{\log_3 n}{n}.
+\]
+\end{theorem}
+\begin{proof}
+Take \(b=7^m\), \(h=\lceil\log_3 b+6\log_3\log b\rceil\),
+\(s=\lceil2h/3\rceil+1\), \(a=3s\). Label the \(b\) blocks by \(\mathbf F_b\) and divide each into three packets of size \(s\), indexed by the cosets of cubes in \(\mathbf F_b^\times\). For \(j\ne i\) include in \(T_i\) the packet labelled by the coset of \(i-j\) in \(B_j\). Then \(k=s(b-1)\). An affine map \(i\mapsto ui+v\), \(u\ne0\), multiplies every packet label by the coset of \(u\). These maps and permutations within packets preserve the rules, including deletion, and act transitively on points.
+
+For distinct \(i,\ell\), overlap in \(B_j\) requires \((i-j)/(\ell-j)\) to be a cube. This ratio is injective in \(j\) away from \(i,\ell\). Hence \(|T_i\cap T_\ell|\le k/3\). Use the deletion construction with \(\rho=1/3\), \(M=\binom kh\). Then \(b3^{-h}=O(h^{-6})\) and \(E=o(M/h)\) by~\eqref{eq:pairbound}, since \(M\) grows faster than any fixed power of \(n\).
+
+Before deletion, a block point incurs \(-M-M_-\), with \(M_-=H(k,h-1)\). An optional point gives zero by pairing choices with and without it, and all other points give \(M_-\). The total score of the principal layers is constant on points. Averaging over one block index gives that common value
+\[
+  -M-M_-+\frac{n-a-k}{a}M_-
+  =M\left(-1+\frac{2h}{3s}+O(1/b)\right),
+\]
+where \(M_-/M=(h/k)(1+O(h/k))\) by the binomial ratios. Since \(s-2h/3\ge1\), the negative margin is of order at least \(M/h\). Both deletions and extras cost \(o(M/h)\). Finally the size-\(d\) omissions make up a proportion \(1-o(1)\), and the sole larger omission contributes a negligible \(n/|\mathcal F|\) to the mean size. By transitivity the common absence probability is \((1+o(1))d/n\). The formulas for \(s,h\) give the claimed constants.
+\end{proof}
+
+\subsection{A construction at every sufficiently large rank}
+
+\begin{theorem}\label{thm:eupper}
+For every sufficiently large integer \(r\) there is a separating union-closed family with \(\Delta_r(x)<0\) for every point and
+\[
+\begin{aligned}
+ d&=\mathrm e\log n+O(\log\log n), &
+ \log|\mathcal F|&=(1+o(1))(\log n)^2,\\
+ \frac{|\{A\in\mathcal F:x\notin A\}|}{|\mathcal F|}
+     &=(\mathrm e+o(1))\,\frac{\log n}{n}
+        &&\text{uniformly in }x .
+\end{aligned}
+\]
+Here \(\mathrm e=\exp(1)\). The family includes \(\varnothing\) and every co-singleton. All nonempty members have size at least \(r\).
+\end{theorem}
+\begin{proof}
+Put
+\[
+ h=\lceil\log r+6\log\log r\rceil,\quad
+ a=\lceil(\mathrm e-1)h\rceil+1,\quad d=a+h,\quad
+ n=r+d,\quad b=\lceil n/a\rceil .
+\]
+Use \(ba-n<a\) short blocks of size \(a-1\) and all remaining blocks of size \(a\). Write \(k=\lfloor n/\mathrm e\rfloor\), \(M=\binom kh\), and take \(k'\) least with \(\binom{k'}{h+1}\ge M\). Then \(k'/k\to\mathrm e^{-1}\). To see this, for each fixed \(t>0\) the ratio
+\[
+ \frac{\binom{\lfloor tk\rfloor}{h+1}}{\binom kh}
+  =(1+O_t(h^2/k))\frac{k}{h+1}\,t^{h+1}
+\]
+tends to zero or infinity according as \(t<\mathrm e^{-1}\) or \(t>\mathrm e^{-1}\), since \(\log k/h\to1\). Now one step of the binomial coefficient changes it by a factor \(1+O(h/n)\) there. Thus \(\binom{k'}{h+1}=M(1+O(h/n))\).
+
+Use independent choices for each admissible ordered pair of a block \(i\) and a point \(x\notin B_i\). Include \(x\) in \(T_i\) with probability \(\kappa_i/(n-|B_i|)\), where \(\kappa_i=k\) for ordinary blocks and \(k'\) for short blocks. We claim that there is a choice satisfying the simultaneous bounds
+\[
+\begin{aligned}
+ |T_i|&=\kappa_i+O(n/h^4),\\
+ |T_i\cap T_j|&\le (\mathrm e^{-1}+O(h^{-4}))|T_i|
+                  &&(i\ne j),\\
+ |\{i:x\in T_i\}|&=b/\mathrm e+O(b/h^3)
+                  &&(x\in U).
+\end{aligned}
+\]
+Indeed the first two variables are sums of independent indicators over points. The second has expectation at most \((\mathrm e^{-1}+O(h/n))\kappa_i\), since no inclusion probability exceeds this bound. For the third, at most \(O(h)\) short or excluded blocks change its expectation from \(b/\mathrm e+O(bh/n)\). Hoeffding's bound~\cite{Hoeffding} with errors \(n/h^4\) and \(b/h^3\) gives a failure probability at most
+\(O(n^2\exp(-2n/h^8)+n\exp(-2b/h^6))=o(1)\).
+Fix such pools.
+
+In complete layers, uniformly over \(i\), the top size is
+\(M(1+O(h^{-3}))\) by multiplying \(h_i\) binomial factors. The lower sizes together give
+\[
+ H(|T_i|,h_i-1)=M\frac{h_i}{\kappa_i}(1+O(h^{-3})).
+\]
+At a point \(x\), its mandatory layer contributes at most
+\(-M(1-O(h^{-3}))\), and its optional layers give zero. The other layers contribute at most
+\[
+ M\left(\left((1-\mathrm e^{-1})b+O(b/h^3)\right)\frac{h}{k}
+      (1+O(h^{-3}))+O(h^2/n)\right)
+   =M\left(\frac{(\mathrm e-1)h}{a}+O(h^{-3})\right).
+\]
+Here the short layers contribute only \(O(h^2 M/n)\) altogether. Since \(a-(\mathrm e-1)h\ge1\), this leaves a strict negative margin of order at least \(M/h\). The preceding deletion and intersection estimates apply with \(\rho=\mathrm e^{-1}\). We have \(b\mathrm e^{-h}=O(h^{-7})\), so their total cost is \(o(M/h)\).
+
+The number of omissions containing \(x\) in an optional layer before deletion is \(H(|T_i|-1,h_i-1)\). Using the same estimates and summing over its \(b/\mathrm e+O(b/h^3)\) optional layers gives \((h/a+o(1))M\). The mandatory layer contributes \((1+o(1))M\), and all changes and extra omissions together cost \(o(M)\). The family has size \((1+o(1))bM\), so the desired probability is \((1+o(1))d/n\) uniformly. Finally
+\(\log M=h\log(k/h)+O(h)=(1+o(1))(\log n)^2\)
+and \(n=r+O(\log r)\).
+\end{proof}
+
+
+\section{A lower bound for the complete tag layers}
+\label{tail:layers-lower}
+
+For complete layers we can bound the number of blocks directly in terms of \(a/h\). The next two sections treat more general layers and determine the leading logarithmic constant.
+
+\begin{theorem}\label{tail:layer-tradeoff}
+Write \(n=|U|\), \(d=a+h\), \(r=n-d\) and suppose
+\(1\le h\le a-2\) and \(b=\lceil n/a\rceil\).
+Take \(b\) blocks \(B_i\) of size \(a\) covering \(U\), any two
+meeting in at most one point, with at least \(\lfloor b/2\rfloor\)
+pairwise disjoint blocks.  Let \(T_i\subseteq U\setminus B_i\)
+be arbitrary sets of a common size \(k\ge h\).
+Suppose an intersection-closed family of omissions contains all
+\[
+              \mathcal G_i=\{B_i\cup S:S\subseteq T_i,\ |S|\le h\}
+\]
+and has no other omissions of size \(d\).  Additional omissions
+of sizes below and above \(d\) are allowed.  If
+\(\Delta_r(x)<0\) for every \(x\), then with an absolute constant
+\(C\),
+\[
+                         b\le(Ca/h)^h .
+\]
+In particular \(d=\Omega(\log n)\).  If \(d=O(\log n)\),
+then \(h=\Theta(\log n)\), \(k=\Theta(n)\) and the family has
+at least \(\exp(\Omega((\log n)^2))\) members.
+\end{theorem}
+\begin{proof}
+We may assume \(b\) larger than a fixed absolute constant.  Put
+\[
+ M=\sum_{j=0}^h\binom kj,\qquad
+ M_-=\sum_{j=0}^{h-1}\binom kj,\qquad u=M_-/M.
+\]
+The layers are disjoint.  Write \(E\) for the number of extra
+omissions of size less than \(d\).  A layer contributes \(-M\)
+to each of its block points, zero to each of its optional points
+by pairing sets with and without that point, and \(M_-\) to each
+remaining point.  An extra omission of size \(v<d\) contributes
+\(n-2v\ge n-2d\) to the sum of differences.  Summing strict
+negativity over the ground set gives
+\begin{equation}\label{tail:budget}
+ \frac EM < \frac{ba}{n-2d}
+           \left(1-\frac{n-a-k}{a}u\right)
+ \le 1+O(1/b)-\frac{n-a-k}{a}u .
+\end{equation}
+Here \(n>(b-1)a\), \(d\le2a\).
+Also \(u\ge h/(k+1)\), by comparing \(\binom kh\) with
+\(\binom{k}{h-1}\).
+
+Choose \(\ell=\lfloor b/2\rfloor\) pairwise disjoint blocks.
+Suppose first \(k\le9n/10\).  For large \(b\) we have
+\(n-a-k\ge n/20\).  Positivity of the parenthesis
+in~\eqref{tail:budget} gives \(k+1>nh/(20a)\).
+In particular \(k\ge2h\) and \(n/k=O(a/h)\).
+
+Count the \(h\)-subsets of the chosen \(\ell\) optional sets with
+multiplicity.  Whenever \(Z\) occurs twice, the intersection of
+the two principal omissions formed by adjoining \(Z\) to the
+corresponding blocks is \(Z\) itself.  This is an extra omission.
+Every \(h\)-set occurs at most \(\ell\) times, so
+\[
+ \ell\binom kh\le\binom nh+(\ell-1)E,\qquad
+ \frac EM\ge1-u-O\left(\frac{(2n/k)^h}{b}\right).
+\]
+The second bound uses \(M\ge\binom kh\) and \(k\ge2h\).
+Combined with~\eqref{tail:budget} this implies
+\[
+   \frac{nh}{ak}\ll
+      \left(\frac{n-a-k}{a}-1\right)u
+        \ll \frac{(2n/k)^h}{b}.
+\]
+Consequently \(b\ll 2^h(a/h)(n/k)^{h-1}\le(Ca/h)^h\).
+
+Now suppose \(k>9n/10\).  For each of the chosen indices \(i\),
+at most \(n/(10a)\) of the chosen blocks miss \(T_i\).
+Thus \(\Omega(b^2)\) unordered pairs of these indices have
+both \(B_i\cap T_j\) and \(B_j\cap T_i\) nonempty.  For each
+such pair fix \(x\in B_i\cap T_j\), \(y\in B_j\cap T_i\).
+For any \((h-1)\)-set \(Z\subseteq T_i\cap T_j\) we obtain
+the extra omission
+\[
+ (B_i\cup\{y\}\cup Z)\cap(B_j\cup\{x\}\cup Z)
+                       =\{x,y\}\cup Z.
+\]
+It has size \(h+1<a\).  Since the chosen blocks are disjoint,
+any two distinguished points \(x,y\) determine the pair of
+blocks, so each resulting omission has multiplicity at most
+\(\binom{h+1}{2}\).  Also \(|T_i\cap T_j|\ge4n/5\).
+Hence
+\[
+  \frac EM \gg
+     \frac{b^2}{h^2}
+     \frac{\binom{\lfloor4n/5\rfloor}{h-1}}{M}
+    \gg \frac{b^2}{nh}\,2^{-h}.
+\]
+For the last step use \(h/n\le 1/(b-1)\),
+\(M\le2\binom kh\le 2\binom nh\) and the product formula for
+the ratio of binomial coefficients.  The budget now gives
+\(b\ll ah\,2^h\), also at most \((Ca/h)^h\) after enlarging
+\(C\), since \(a/h\ge1\) and \(h^2\le4^h\).
+
+Finally \(\log b\le h\log(Ca/h)=O(a)\), so
+\(\log n\le\log b+\log a=O(a)\).  If \(a=O(\log n)\),
+then \(\log b\sim\log n\) and \(h=o(\log n)\) along any
+subsequence would imply \(h\log(Ca/h)=o(\log n)\).
+Thus \(h=\Theta(\log n)\).  The bound on \(k\) in the first
+case and the assumption on \(k\) in the second give
+\(k=\Theta(n)\).  The claimed size follows from
+\(M\ge(k/h)^h\).
+\end{proof}
+
+The bound also controls frequencies within this model.  The
+principal layers miss at least \(a\) points per row, while
+\eqref{tail:budget} gives \(E=O(M)\).  Adding omissions larger
+than \(d\) can only raise the mean number of missing points
+above the lower bound \(a\,bM/(bM+E)\).  Hence some point has
+global frequency at most \(1-\Omega(a/n)\). For bounded \(b\) the same conclusion follows from the universal estimate \(\eta>d/(n+2d)\) below. In particular
+the logarithmic construction attains the best possible order
+of this loss under the stated hypotheses.  When that order is
+attained, the order of the logarithm of the family size is also
+best possible.
+
+
+\section{A limitation for arbitrary downward closed layers}
+\label{tail:downward-lower}
+
+The lower bound persists without a common tag pool size, balance
+or a complete collection of the allowed optional sets.  The
+argument still assumes a decomposition into the stated layers.
+In particular it is not a lower bound for all union-closed families.
+
+\begin{theorem}\label{tail:downward-tradeoff}
+Let \(d=a+h\), \(1\le h\le a-2\), \(b=\lceil n/a\rceil\).
+Take \(b\) blocks \(B_i\) of size \(a\) covering an \(n\)-point set
+\(U\), with pairwise intersections of size at most one.  For each
+\(i\) let \(\mathcal D_i\) be a nonempty downward closed family
+on \(U\setminus B_i\), of sets of size at most \(h\).  Suppose
+the intersection-closed family of omissions contains
+\[
+                    \mathcal G_i=\{B_i\cup S:S\in\mathcal D_i\}
+\]
+and all its members of size \(d\) lie in these layers.
+If \(\Delta_{n-d}(x)<0\) for all \(x\in U\), then
+\[
+                     b=O\bigl(a^2(8a/h)^h\bigr).
+\]
+In particular \(d=\Omega(\log n)\), and some point is absent
+from a fraction \(\Omega(a/n)\) of the original family.
+At loss \(O((\log n)/n)\) one necessarily has \(h=\Theta(\log n)\)
+and family size at least \(\exp(\Omega((\log n)^2))\).
+\end{theorem}
+\begin{proof}
+Suppose to the contrary that along a sequence
+\(b/(a^2(8a/h)^h)\to\infty\).  In particular \(a/b\to0\)
+and \(n\sim ab\).  Since the excess of block incidences over \(n\)
+is less than \(a\), fewer than \(2a\) blocks meet another block.
+Indeed a point in \(m\ge2\) blocks accounts for \(m\le2(m-1)\)
+incidences on such points.
+
+Write \(f_i,p_i\) for the counts of optional sets of size \(h\)
+and of size less than \(h\), respectively.  Put
+\[
+        m_i=f_i+p_i,\quad F=\sum_i f_i,\quad P=\sum_i p_i,\quad
+        Z=\binom nh .
+\]
+The layers are disjoint because \(h<a-1\).  Let \(E\) count the
+extra omissions of size below \(d\).  Larger omissions are irrelevant
+to the signed differences.  Those of size \(d\) contribute \(-d\)
+to the sum over points, while each smaller omission contributes
+at least \(n-2d\).  Thus
+\begin{equation}\label{tail:d-budget}
+               (n-2d)(P+E)<dF .
+\end{equation}
+In particular \(P+E=O(F/b)\).  We will use downward closure
+twice.  First, on any point outside \(B_i\), the contribution of
+layer \(i\) is nonnegative.  For each negative contribution,
+deleting the optional point pairs it with a distinct positive
+one.  Second, for \(f_i>0\) the projection inequality gives
+\begin{equation}\label{tail:d-shadow}
+                p_i\ \ge\ \frac{h f_i}{(h! f_i)^{1/h}}.
+\end{equation}
+Indeed the \(h! f_i\) ordered tuples have at most
+\((h-1)!p_i\) projections upon deleting one slot.  The Loomis--Whitney inequality~\cite{LW} gives
+\((h! f_i)^{h-1}\le ((h-1)!p_i)^h\).
+Equivalently, the sum of the entropies of the \(h\) projections
+of a uniform tuple is at least \(h-1\) times its entropy, by
+the chain rule in the original order and monotonicity under
+conditioning.  For \(h=1\) one simply uses the empty optional set.
+
+\paragraph{A lower bound on the median layer.}
+Select the \(\lfloor b/2\rfloor\) smallest layers by \(m_i\);
+denote this index set by \(J\), and put \(m_*=\max_{i\in J}m_i\).
+Let \(U_0\) be the points lying in just one block, of index
+in \(J\).  Then \(|U_0|\ge n/3\) eventually.
+Sum the strict inequalities on \(U_0\).  Each unselected layer
+has nonnegative contribution there, as do the extra omissions in
+aggregate since \(|U_0|>2d\).  Consequently
+\[
+        (|U_0|-2d)\sum_{i\in J}p_i < d\sum_{i\in J} f_i .
+\]
+In particular \(\sum_{i\in J}f_i>0\).
+Using~\eqref{tail:d-shadow} and
+\(d/(|U_0|-2d)\le 8a/n\), we obtain
+\[
+       m_*\ge \frac{(nh/(8a))^h}{h!}\ge (h/(8a))^h Z .
+\]
+Since at least half the layers are no smaller, and \(P=O(F/b)\),
+we have \(F\gg b(h/(8a))^h Z\).
+
+\paragraph{Repeated optional sets.}
+If an \(h\)-set occurs in two optional families with disjoint
+blocks, that set itself is a forced extra omission by intersection.
+Otherwise it occurs at most \(2a+1\) times, by the bound on blocks
+meeting another block.  Hence
+\[
+       F\le (2a+1)Z+bE,\qquad E\ge (1-\epsilon)F/b,\qquad
+       \epsilon=(2a+1)Z/F=o(1/a).
+\]
+The last estimate is exactly where the contrary assumption on
+\(b\) is used.  Substitute in~\eqref{tail:d-budget}.  Since
+\(n/b=a+O(a/b)\) and \(d=O(a)\), it gives
+\[
+                nP\le(h+O(a/b)+O(a\epsilon))F=(h+o(1))F .
+\]
+For natural logarithms,~\eqref{tail:d-shadow} and
+\(\exp(u)\ge1+u\) yield
+\[
+ nP\ge\sum_{i:f_i>0} h f_i(Z/f_i)^{1/h}
+       \ge hF+\sum_{i:f_i>0} f_i\log(Z/f_i).
+\]
+Thus the layers with \(f_i<0.99 Z\) carry only \(o(F)\) of the
+total \(f_i\).
+
+In fact their number is \(o(b)\).  To see this, let \(e_x\)
+count the extra small omissions containing \(x\).
+As \(\sum_x e_x\le dE\), at most \(4d\) points have \(e_x>E/4\).
+Except for \(O(a)\) blocks, each block is disjoint from the
+others and contains a point \(x\) with \(e_x\le E/4\).
+At that point, all other layers are nonnegative and the extra
+omissions contribute \(E-2e_x\ge E/2\).  Hence \(m_i>E/2\).
+A positive fraction of layers with \(f_i<0.99Z\) would now carry
+\(\Omega(bE)=\Omega(F)\) of the total \(m_i\), impossible because
+\(P=o(F)\).
+
+\paragraph{Crossing two dense layers.}
+There are \((1-o(1))b\) mutually disjoint blocks whose indices
+satisfy \(f_i\ge0.99 Z\).  For distinct ordered indices \(i,j\)
+among these, choose
+\[
+ x\in B_i,\quad y\in B_j,\quad
+ W\subseteq U\setminus(B_i\cup B_j),\quad |W|=h-1 .
+\]
+There are \((1-o(1))n^2\binom{n}{h-1}\) choices since
+\(ha/n=o(1)\).  At most \(0.01 bZha\) choices have
+\(\{y\}\cup W\notin\mathcal D_i\).  Indeed, choose the index
+\(i\), a missing \(h\)-set, its distinguished point \(y\),
+and \(x\).  The point \(y\) determines \(j\) by disjointness.
+The same bound applies for \(\{x\}\cup W\notin\mathcal D_j\).
+Each bound is at most a fraction \(0.01+o(1)\) of the choices
+by \(hZ=(n-h+1)\binom{n}{h-1}\).
+
+Each surviving choice forces the extra omission
+\[
+  (B_i\cup\{y\}\cup W)\cap(B_j\cup\{x\}\cup W)
+                   =\{x,y\}\cup W.
+\]
+It has size \(h+1<a\) and determines its ordered indices once
+the two distinguished points are specified.  Dividing by
+\(h(h+1)\) gives \(E\gg(n/h)Z\).  This contradicts
+\(E=O(F/b)=O(Z)\), proving the claimed bound on \(b\).
+
+Finally \(\log n\le\log a+\log b=O(a)\).  For any example,
+if the largest absence probability is \(\eta\), the
+proportion of omissions of size at least \(d\) is at most
+\(n\eta/d\).  Each smaller omission contributes \(n-2|Y|\) to
+the sum of differences.  Omissions of size \(d\) contribute
+\(-d\), and larger omissions zero.  The sum divided by the
+family size is therefore at least \(n(1-n\eta/d)-2n\eta\).
+Negativity implies \(\eta>d/(n+2d)\), without a layer assumption.
+Consequently loss \(O((\log n)/n)\) forces \(a=O(\log n)\).
+The bound on \(b\) then gives \(h=\Theta(\log n)\), since
+\(h=o(\log n)\) along any subsequence would contradict
+\(\log b\sim\log n\).  The median-layer argument applies in
+this regime whenever \(a/b\to0\), independently of the contrary
+assumption.  It gives \(m_*\ge(nh/(8a))^h/h!\), and hence the
+size lower bound.
+\end{proof}
+
+
+\section{The leading constant within the layer model}\label{sec:layerconstant}
+
+The previous lower bound uses a median. A quantile close to one retains enough large layers to identify the leading constant. We allow two possible choices of blocks.
+\begin{enumerate}
+\item Use the equal blocks of Theorem~\ref{tail:downward-tradeoff}, with the same intersection and covering hypotheses.
+\item Take a partition into \(b=\lceil n/a\rceil\) blocks of size \(a\) or \(a-1\), with \(1\le h\le a-3\). For block \(i\) use a nonempty downward closed family of optional sets of size at most \(d-|B_i|\), where \(d=a+h\).
+\end{enumerate}
+In both cases require intersection closure, inclusion of all the specified layers and the absence of any other omissions of size \(d\). Extras at sizes different from \(d\) are allowed.
+
+\begin{theorem}\label{thm:elower}
+In either model, strict negativity at every point implies
+\[
+ d\ge\mathrm e\log n-O(\log\log n),\qquad
+ \eta\ge \frac{\mathrm e\log n-O(\log\log n)}{n}.
+\]
+If \(d=(\mathrm e+o(1))\log n\), then \(h=(1+o(1))\log n\) and
+\(\log|\mathcal F|\ge(1-o(1))(\log n)^2\).
+Theorem~\ref{thm:eupper} therefore attains the optimal leading constants for this class of families.
+\end{theorem}
+\begin{proof}
+It suffices to treat \(d\le 4\log n\). Call blocks of size \(a\) ordinary, and write \(b_0\) for their number. There are fewer than \(a\) short blocks in the second model, so \(b_0=b-O(a)\). Let \(U'\) be the union of the ordinary blocks, \(n'=|U'|=n-O(a^2)\). Use \(f_i,p_i,m_i,F,P,Z\) as in the preceding proof, counting only ordinary layers. The extra count \(E\) excludes both ordinary and short layers. The layers are disjoint because two mandatory blocks have union of size greater than \(d\). On \(U'\) every short layer has nonnegative contribution at each point by downward closure. The sum of the strict inequalities therefore gives
+\begin{equation}\label{eq:ordinarybudget}
+       (n'-2d)(P+E)<dF .
+\end{equation}
+In particular \(P+E=O(F/b_0)\) and \(n'/b_0=a+O(a/b_0)\).
+
+We first record
+\begin{equation}\label{eq:topbudget}
+                    F=O(a^2 Z).
+\end{equation}
+Otherwise take a subsequence with \(F/(a^2 Z)\to\infty\). If the same optional \(h\)-set occurs on two disjoint ordinary blocks, its forced intersection has size \(h\), less than every block size. It is therefore counted in \(E\). There are at most \(2a\) ordinary blocks meeting another block. Consequently \(F\le(2a+1)Z+b_0E\), so
+\(E\ge(1-o(1/a))F/b_0\). In~\eqref{eq:ordinarybudget} this gives \(nP\le(h+o(1))F\), since changing \(n'\) to \(n\) costs \(O(a^2/b_0)F=o(F)\). The shadow inequality~\eqref{tail:d-shadow} again implies
+\(\sum_{f_i>0} f_i\log(Z/f_i)=o(F)\).
+The argument with extra omissions at individual points applies on \(U'\) unchanged. There are at most \(4d\) points in more than \(E/4\) extras. Outside \(O(a)\) exceptional ordinary blocks we have \(m_i>E/2\). Thus all but \(o(b_0)\) ordinary blocks have \(f_i\ge0.99Z\). Their disjoint pairs force \(E\gg(n/h)Z\) by the crossing count above, which uses \(b_0a\sim n\), \(ha/n=o(1)\) and \(h+1<a-1\) in the short-block case. This contradicts \(E=O(Z)\) and proves~\eqref{eq:topbudget}.
+
+Now select the \(\lceil(1-1/d)b_0\rceil\) smallest ordinary layers by \(m_i\), and let \(m_*\) be the largest selected size. At least \(b_0/d\) layers are no smaller. The selected blocks contain a set \(U_0\) of private points with
+\[
+ |U_0|\ge(1-1/d)n-O(a^2).
+\]
+This follows by removing the short blocks, the unselected ordinary blocks and the shared incidences. Summing on \(U_0\) as in the median argument and applying~\eqref{tail:d-shadow} gives
+\[
+ m_*\ge \frac{1}{h!}\left(\frac{h(|U_0|-2d)}{d}\right)^h
+        \gg (h/d)^h Z.
+\]
+Indeed \((1-1/d-O(a^2/n))^h\) stays bounded away from zero because \(h\le d\) and \(d=O(\log n)\). Since \(P=O(F/b_0)\),
+\[
+       F\gg (b_0/d)(h/d)^h Z,\qquad
+       b_0\ll a^2d(d/h)^h.
+\]
+Taking logarithms and using \(n\sim ab_0\) gives
+\[
+       \log n\le h\log(d/h)+O(\log d)
+                \le d/\mathrm e+O(\log d).
+\]
+The final inequality uses the unique maximum of \(t\log(1/t)\) for \(0<t\le1\). The bound for \(\eta\) follows from the universal estimate \(\eta>d/(n+2d)\), increasing in \(d\). This also handles \(d>4\log n\).
+
+At leading equality, \(h/d\to1/\mathrm e\) by uniqueness of that maximum. Hence \(h\sim\log n\). The bound on \(m_*\) yields
+\(\log m_*\ge h\log(n/h)-O(h)=(1-o(1))(\log n)^2\).
+\end{proof}
+
+This conclusion concerns specified decompositions of the size-\(d\) omissions. Whether the same constant, or even a logarithmic lower bound on \(d\), holds without those hypotheses remains a separate question.
+
+
+\section{Verification and limits}
+\paragraph{Five blocks and omitted sets.}
+The independent arithmetic in \texttt{verify\_layers.py} checks the two deficits against the archived counts in \texttt{evidence/tournament-all.json}, verifies both deficit polynomials on \(3\le\ell\le101\), and tests sample parameters for the larger examples. The companion \texttt{evidence/tournament.mjs} builds each small family directly, computes the counts at each point and checks representative intersections. Its \texttt{--all} option produced the archived exhaustive run over \(31{,}860{,}153+1{,}292{,}028=33{,}152{,}181\) pairs, diagonals included. The logarithmic bounds are written proofs. The simultaneous random choice in Theorem~\ref{thm:eupper} proves existence, without exhibiting optimal pools at a prescribed small rank.
+\paragraph{Cyclic and three-block families.}
+The file \texttt{parameters.csv} supplies all \(884\) witnesses. The companion program \texttt{verify.py} regenerates them, compares the recurrence with a direct sum of binomial coefficients, checks the two fixed examples and the majority bounds, enumerates the \(29\) patterns, and verifies the rational comparisons used in the infinite tail. Run \texttt{python3 verify.py} with assertions enabled in the paper directory. The result is recorded in \texttt{checked.json}. Only the finite extension of the range depends on the table. The earlier tag constructions use asymptotic arguments. For the entropy argument, the \(o(P)\) estimate is needed for tags, for which a bound of order \(o(N)\) would be too weak. The proofs of closure, cancellation and the cover by missing-point sets are written arguments. The separately archived theorem \texttt{SingleCut.counterexample} in \texttt{evidence/Cut.lean} covers the \(2{,}541\)-point example, including the empty set, all co-singletons, the \(5/9\) frequency and the \(1/1250\) margin. The Lean 4.34.1 run reports only the standard axioms of propositional extensionality, classical choice and quotient soundness. Its logged source digest matches this copy. The five-block counts, smaller cyclic examples, infinite constructions and lower bounds lie outside that formal result.
+
+The examples answer the rank question in the negative while allowing abundant points. Replacing \(>r\) on the containing side by \(\ge r\) would test abundance in the truncated union-closed family itself. Our cancellation and the strict-majority counterexample address the one-step comparison only.
+
+\disclosure
+\begin{thebibliography}{9}
+\bibitem{Gowers} W. T. Gowers, \href{https://gowers.wordpress.com/2016/02/13/func3-further-strengthenings-and-variants/}{\emph{FUNC3: Further strengthenings and variants}}, 13 February 2016, reply of 15 February 2016 at 9:43 am. See also \href{https://gowers.wordpress.com/2016/02/22/func4-further-variants/}{\emph{FUNC4}}, 22 February 2016.
+\bibitem{MVZ} F. Marić, B. Vučković and M. Živković, \href{https://arxiv.org/abs/1902.08765}{\emph{Fully automatic, verified classification of all Frankl-complete (FC(6)) set families}}, 2019, in particular the non-FC constructions.
+\bibitem{LW} L. H. Loomis and H. Whitney, \href{https://doi.org/10.1090/S0002-9904-1949-09320-5}{\emph{An inequality related to the isoperimetric inequality}}, Bulletin of the American Mathematical Society \textbf{55} (1949), 961--962.
+\bibitem{Hoeffding} W. Hoeffding, \href{https://doi.org/10.1080/01621459.1963.10500830}{\emph{Probability inequalities for sums of bounded random variables}}, Journal of the American Statistical Association \textbf{58} (1963), 13--30.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,421 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-06.md for review status.
+\newcommand{\ArticleTitle}{Exact moves under cell bounds in four-bit tables}
+\newcommand{\RunningTitle}{Four-bit tables with cell bounds}
+\newcommand{\SeriesLabel}{ALGEBRAIC STATISTICS  /  INTEGER FIBRES}
+\newcommand{\ArticleAbstract}{Fix a lower and an upper bound on each of the sixteen words of a binary table with all six pair margins prescribed. We determine the unique minimal set of moves connecting every fibre inside that box. Keep every fitting quartic and sextic circuit. A fitting degree-nine circuit is needed exactly when its support equals the positive-width set. Restoring even one omitted word, at width just one, permits a two-step replacement. The resulting paths strictly decrease every finite \(\ell^p\) distance simultaneously and take at most \(\lfloor N/4\rfloor\) moves at population \(N\), a sharp bound. We classify all \(65{,}536\) word restrictions and count the \(4^{16}\) labelled width patterns by minimum degree.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M042 \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Qm}{Q}
+\newcommand{\Sm}{S}
+\newcommand{\Dm}{D}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\gp}{\operatorname{gp}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Gr}{\mathcal G}
+\newcommand{\setdiff}{\setminus}
+
+\section{Which moves must survive a bound?}
+On each four-bit word \(x\in\{0,1\}^4\) take the column
+\[
+                A_x=(1,x_1,\dots,x_4,(x_i x_j)_{1\le i<j\le4}).
+\]
+A table \(z\) consists of sixteen nonnegative integer multiplicities. Its report \(Az\) fixes the population \(N\), every singleton count and each pair intersection, equivalently all six two-way margins. There are no triple constraints. Each word has its own integer bounds \(0\le l_x\le z_x\le u_x\), with \(u_x=\infty\) allowed. Subtract \(l\) and shift the report by \(Al\). It suffices to use widths \(U_x=u_x-l_x\) and the box \(0\le z\le U\). Write \(E=\{x:U_x>0\}\).
+
+A move is an integer vector \(f\ne0\) with \(Af=0\), taken up to overall sign. Its degree is \(\sum_x\max(0,f_x)=\|f\|_1/2\). It \emph{fits} if \(|f_x|\le U_x\) at every word. A set connects the box if every two tables with the same report in it can be joined by its signed moves without leaving the box. The set is chosen before the report and after the bounds. Its degree is the largest degree of its moves, or zero for the empty set. All optimality statements below use this convention.
+
+\subsection{A rule on five signs}
+Let \(\X=\{s\in\{-1,1\}^5:\prod_i s_i=1\}\). Identify a four-bit word with its unique sign vector by
+\[
+ s_5=(-1)^{|x|},\qquad s_i=s_5(-1)^{x_i}\ (i\le4),
+ \qquad x_i=(1-s_i s_5)/2 .
+\]
+For any \(v\in\Z^5\) with even sum put \(f_v(s)=s\cdot v/2\). Form every signed permutation of the three rows in the following table and identify \(v\) with \(-v\).
+
+\begin{theorem}[The minimum list for each box]\label{th:box}
+For the fixed box retain the following moves. They form the unique inclusion-minimal connecting set.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+ & Parameter \(v\) & Degree & Number & Retain when\\
+\midrule
+\(\Qm\)&\((0,0,0,1,1)\)&4&20&\(f_v\) fits\\
+\(\Sm\)&\((0,1,1,1,1)\)&6&40&\(f_v\) fits\\
+\(\Dm\)&\((1,1,1,1,2)\)&9&80&\(f_v\) fits and \(\supp f_v=E\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every connecting set contains the entire retained list. Consequently the degree of this list is the minimum possible.
+\end{theorem}
+
+\begin{theorem}[Short paths]\label{th:short}
+The moves of Theorem~\ref{th:box} connect any two feasible tables \(x,y\) with the same report in at most
+\[
+                     \left\lfloor\frac{\|x-y\|_1}{8}\right\rfloor
+                     \le\lfloor N/4\rfloor
+\]
+steps. At each step every distance to \(y\) in \(\ell^p\), \(1\le p<\infty\), strictly decreases and the \(\ell^\infty\) distance does not increase. At most one chosen coordinate ever leaves the interval between the original endpoints, by at most one unit. The population bound is sharp over boxes at every \(N\).
+\end{theorem}
+
+We use \(x\) for a single word when indexing a column and for a whole table in path statements, where the coordinates are indexed by sign vectors.
+
+\plate{With all sixteen widths one, quartics suffice. With all widths two or more, the minimum degree is six. With four particular widths changed to zero and the other twelve at least three, the minimum degree can rise to nine. Raising just one of those four zeros to one removes the need for degree nine.}
+
+\section{Prior computations and the role of the box}
+Develin and Sullivant \cite[Section 2.1 and Proposition 2.7]{DS} give the ordinary unrestricted counts of twenty quartics and forty sextics and an indispensable complete-graph move. The correspondence with cuts on five labels is due to Sturmfels and Sullivant \cite[Theorem 4.1 and Example 4.3]{SS}. Fontana, Rapallo and Rogantin \cite[Example 4.1 and p.~12]{FRR} computed the \(140\) circuits and discuss computing the Graver set in the same design. The counts in Theorem~\ref{th:box} are prior. Below we give a direct conformal reduction to prove that these circuits are precisely the Graver moves.
+
+The classical Lawrence lifting asks for one list to serve every capacity vector, allowing zeros \cite[Theorem 2.2]{robust}. Fitting Graver moves suffice under upper bounds by conformal decomposition, as in Almendra-Hernández, De Loera and Petrović \cite[Proposition 3.3 and Appendix A.1]{ADP}. Hara and Takemura \cite[Proposition 1]{HT} give the squarefree Graver result for zero-one tables. For the separate two-way problem with fixed row and column sums, Rapallo and Yoshida \cite[Theorem 3]{RY} give a simplification when every bound is positive.
+
+The question here is minimality \emph{after} specifying every width. A degree-nine circuit can fit the given box and be dispensable there. We identify the precise reason that each fitting circuit survives or disappears, and give a path attaining the distance guarantees with the reduced list. The general distance-reduction test on Graver elements is discussed by Clarke and Kosta \cite[Theorem 7.4]{CK}. The proof here verifies each intermediate table against both bounds, including a restored coordinate at its upper endpoint.
+
+\section{The kernel and its conformal generators}\label{sec:kernel}
+A move \(g\) is conformal to \(f\), written \(g\sqsubseteq f\), when each coordinate has the same weak sign and \(|g_i|\le |f_i|\) everywhere. The Graver basis consists of the nonzero moves minimal in this order, up to sign. A circuit is a primitive integer relation of inclusion-minimal support. Every circuit is a Graver move, since the relation space on its support is one-dimensional and its coordinates have gcd one.
+
+\begin{lemma}\label{lem:kernel}
+The entire real kernel is \(f_v(s)=s\cdot v/2\), \(v\in\R^5\), uniquely. The relation is integral exactly for \(v\in\Z^5\) with even sum. Permutations of the five positions and multiplication by any fixed even sign vector preserve the kernel by relabelling the sixteen words.
+\end{lemma}
+\begin{proof}
+Equality of reports is equivalent to equality of the sums of \(1\) and of the ten products \(s_i s_j\). Indeed \((1-s_i s_j)/2\) measures an edge disagreement, which is either one bit or the sum of two bits minus twice their product. The constant, the five singleton signs and the ten sign products are mutually orthogonal functions on \(\X\). A product over any nonempty proper subset of the five positions sums to zero by reversing one sign inside it and one outside. Orthogonality and the dimension sixteen prove the kernel description.
+
+Write \(q\) for the all-positive word, \(a_i\) for the word with just the \(i\)th sign positive, and \(b_{ij}\) for the word with minus signs at \(i,j\) only. Put \(H=\tfrac12\sum_i v_i\). Then
+\[
+ f_v(q)=H,\qquad f_v(a_i)=v_i-H,\qquad f_v(b_{ij})=H-v_i-v_j.
+ \tag{1}
+\]
+Thus integer values require integer \(H,v_i\), which also suffice. The coordinate symmetries preserve all ten measured products up to sign and permutation, as claimed.
+\end{proof}
+
+Since five is odd, overall reversal together with the even sign switches permits any choice of parameter signs. When using these symmetries with a box, we carry its widths along by the same word permutation. We never require the original bounds to be symmetric.
+
+\begin{proposition}[Circuits and Graver moves]\label{prop:circuits}
+The circuits and the Graver basis both consist of the \(140\) signed permutations in Theorem~\ref{th:box}, up to reversal. Restricting the columns to any \(E\subseteq\X\) keeps exactly those members supported in \(E\), for either list.
+\end{proposition}
+\begin{proof}
+Normalize a nonzero parameter to \((a,b,c,d,e)\) with \(0\le a\le b\le c\le d\le e\). On an arbitrary sign vector the value of \(f_v\) is \(H\) minus the total of the entries at negative positions. For comparison we may use both sign parities, because reversing the whole sign vector negates every evaluation.
+
+If \(d+e>H\), use \(Q=(0,0,0,1,1)\). When its last two signs are positive the original value is at least \(d+e-H\ge1\). When both are negative use reversal, and otherwise \(f_Q=0\). Thus \(f_Q\sqsubseteq f_v\).
+
+If \(d+e\le H\) and \(a+e<H\), use \(S=(0,1,1,1,1)\). With all last four signs positive the original value is at least \(H-a\ge e+1\ge2\). With exactly one of the four negative it is at least \(H-a-e\ge1\). Reversal handles the negative values, proving \(f_S\sqsubseteq f_v\).
+
+The remaining case gives \(a+e\ge H\ge d+e\). Hence \(a=b=c=d\) and \(H=a+e\). The total gives \(e=2a\), so \(v=aD\) for \(D=(1,1,1,1,2)\) and \(a\ge1\). In each case subtracting the conformal summand strictly decreases the \(\ell^1\) norm. Descent and relabelling give a conformal decomposition of every move.
+
+For minimality of support use (1) on an arbitrary parameter vanishing wherever a given representative vanishes.
+\begin{itemize}
+\item For \(Q\), vanishing at \(a_4,a_5\) gives \(v_4=v_5=H\). The mixed pairs \(b_{i4}\), \(i\le3\), force \(v_i=0\).
+\item For \(S\), vanishing on the six pairs within positions \(2,3,4,5\) gives four equal parameters \(t\), \(H=2t\) and \(v_1=0\).
+\item For \(D\), vanishing on the four pairs \(b_{i5}\) gives \(v_i=t\) for \(i\le4\) and \(H=t+v_5\). Thus \(v_5=2t\).
+\end{itemize}
+All three relation spaces have dimension one, and all three moves have a coordinate of magnitude one. Thus every listed move is a circuit. The decomposition proves that no other Graver move, hence no other circuit, is possible.
+
+Equation (1) gives degrees \(4,6,9\), support sizes \(8,10,12\) and maximum coefficients \(1,2,3\), respectively. The parameter counts up to sign are \(2\binom52\), \(5\cdot2^3\) and \(5\cdot2^4\). Finally zero extension embeds the restricted kernel in the full one, and conformity prevents any summand from using an omitted word. Minimal supports remain minimal upon restriction.
+\end{proof}
+
+\subsection{Why the fifth label matters}
+Permuting just the four factors and switching their binary levels preserves the distinguished fifth sign position. Under this smaller group the three classes split into \(8+12\), \(8+32\) and \(16+64\). For a quartic ask whether the fifth index is among the two selected positions. For a sextic ask whether it is the omitted position. For degree nine ask whether it is the doubled position. The four-factor permutations are transitive on each type of position set, and the level switches act by all even sign switches. This gives precisely the stated splits.
+
+\section{Forcing a move or replacing it}
+Write \(f=f^+-f^-\) for the two disjoint nonnegative parts of a move. If \(f\) fits then \(f^+\) and \(f^-\) are in the translated box with the same report. If the fibre consists only of them, every connecting set must use \(f\). Translating the two endpoints back by the original lower bounds shows that this test applies without any hypothesis on the shifted report.
+
+\begin{lemma}[Forced circuits]\label{lem:force}
+Every fitting quartic and sextic is forced. The same is true of a fitting degree-nine circuit if \(E\) is its support.
+\end{lemma}
+\begin{proof}
+For \(Q\), its support is the eight positions with \(s_4=s_5\), so the fourth bit is always zero. The fourth singleton count of each endpoint is zero, forcing the entire fibre onto this support. The integer relations there are just the multiples of \(f_Q\) by Proposition~\ref{prop:circuits}. Nonnegativity between the two disjoint primitive endpoints allows exactly those two integer tables.
+
+For \(S\) take sign position \(1\) as the root, relabelling first if needed. The positive part has two blank rows and all four triples, and the negative part has two all-one rows and the four singletons. Each bit occupies a three-subset of six labelled row indices, and each two of the four three-subsets meet in two points. Fix two of them, \(P\cup\{i\}\) and \(P\cup\{j\}\) with \(|P|=2\). A third distinct set with the required intersections either contains \(P\) and a new point, or consists of \(i,j\) and one point of \(P\). A set of the former kind and one of the latter meet in just one point. The two remaining sets must have the same kind. They therefore complete either a common core with four distinct additional points or all four triples of \(P\cup\{i,j\}\). These are exactly the two endpoint tables after forgetting row order.
+
+Both arguments hold even before imposing the bounds. For the degree-nine case the assumption on \(E\) forces the support directly. As for \(Q\), the primitive rank-one relation gives exactly two endpoints.
+\end{proof}
+
+\subsection{A single restored word}
+For \(D=(1,1,1,1,2)\), the four missing words are \(b_{15},b_{25},b_{35},b_{45}\). Restore one, say \(b_{45}\). The parameter identity
+\[
+          D=(0,0,0,1,1)+(1,1,1,0,1)=Q+S'\tag{2}
+\]
+gives a quartic and a sextic. The signs agree weakly everywhere except \(b_{45}\), as is seen in the following evaluation table. Here \(i,j\le3\) in the last four rows.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Word & \(f_D\)&\(f_Q\)&\(f_{S'}\)\\
+\midrule
+\(q\)&3&1&2\\
+\(b_{45}\)&0&\(-1\)&1\\
+\(a_4\)&\(-2\)&0&\(-2\)\\
+\(a_5\)&\(-1\)&0&\(-1\)\\
+\(a_i\)&\(-2\)&\(-1\)&\(-1\)\\
+\(b_{ij}\), \(i<j\)&1&1&0\\
+\(b_{i4}\)&1&0&1\\
+\(b_{i5}\)&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Suppose a feasible step would apply \(f_D\) or its negative. On the restored word the two summands have values \(1,-1\) in some order. If the current entry has at least one unit of room above, raise it first. Otherwise it is at a positive finite upper bound and can be lowered first. The second step restores it. At every other entry the intermediate value lies between the two endpoints of the original step. The same argument applies to any one of the four missing words by permuting the first four positions.
+
+\begin{proof}[Proof of Theorem~\ref{th:box}]
+Conformally decompose the difference of any two tables by Proposition~\ref{prop:circuits}. Every step is feasible because each coordinate stays between its endpoints. Whenever a degree-nine summand has a proper subset of \(E\) as its support, some restored word exists and (2) replaces that step by two feasible steps. Both replacement moves fit the box since they are actual differences of tables in it. This proves sufficiency. Lemma~\ref{lem:force} proves necessity of each retained move even among arbitrary connecting sets.
+\end{proof}
+
+\begin{corollary}[Three choices of bounds]\label{cor:uniform}
+Fix an allowed set \(E_0\) of words.
+\begin{enumerate}
+\item For unrestricted multiplicities on \(E_0\) the minimum list contains all supported quartics and sextics, and a degree-nine move exactly when \(E_0\) is its support.
+\item This same list is the unique minimum list required to work simultaneously for every choice of strictly positive widths on \(E_0\).
+\item If the widths within \(E_0\) may also be zero and one list must work for every such choice, the unique minimum list is the full Graver basis restricted to \(E_0\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For positive widths every fixed-box list is a subset of the unrestricted one. Width three throughout \(E_0\) forces that whole list. When zeros are also allowed, take \(U=|f|\) for each supported circuit \(f\). Its primitive support then forces it. Conformal decomposition proves sufficiency.
+\end{proof}
+
+\section{A decreasing path with one possible excursion}
+The preceding replacement proof permits using different extra words on successive degree-nine steps. We now choose one path achieving all claims of Theorem~\ref{th:short}.
+
+\begin{proof}[Proof of Theorem~\ref{th:short}]
+At each stage let \(r\) be the target minus the current table. While some quartic or sextic is conformal to \(r\), apply it. Every such step is feasible and decreases the coordinatewise absolute errors weakly, with strict decrease at some coordinate. If any nonzero \(r\) remains, a degree-nine circuit \(g\) is conformal to it.
+
+Suppose \(r\) is nonzero at a word where \(g\) vanishes. This word has positive width. Use it as the restored word in (2), after transporting by the symmetries and orienting \(g\). One of the two summands agrees in sign with \(r\) there and has magnitude one. It is conformal to \(g\) everywhere else. This would give a conformal quartic or sextic for \(r\), a contradiction. Hence \(r\) is supported exactly on \(\supp g\) and is a positive integer multiple of \(g\).
+
+When \(E=\supp g\), use \(g\) repeatedly. Otherwise choose one available extra word and replace each copy of \(g\) by (2) in the feasible order. At that word the current absolute error equals zero before a split, rises to one and returns to zero. All other errors progress monotonically. The extra word is the only coordinate which could leave the interval between the original endpoints.
+
+At either half of a split of degree \(d\in\{4,6\}\) the absolute errors on the other coordinates fall by a total of \(2d-1\). For \(p\ge1\) and integers \(a\ge k\ge0\), the decrease \(a^p-(a-k)^p\) is at least \(k\), by summing unit decreases. The possible rise on the extra word adds only one to the sum of \(p\)th powers. The net decrease is at least \(2d-2>0\). The maximum cannot rise because a nonzero integral error vector already has maximum at least one. These estimates hold simultaneously for all indicated \(p\).
+
+A direct step removes at least eight units of \(\ell^1\) error. A split pair removes eighteen units in two steps. Hence the length is at most \(\lfloor\|x-y\|_1/8\rfloor\), and \(\|x-y\|_1\le2N\) for two nonnegative tables of equal mass. For sharpness use only the eight-word support of a quartic. At population \(4m+t\) with \(0\le t\le3\), take opposite \(m\)-fold copies of its two sides and add \(t\) common rows on that support. The only retained move is the primitive quartic. The distance is exactly \(m\).
+\end{proof}
+
+\begin{proposition}[One extra word can cost exactly two moves per copy]\label{prop:two}
+Allow precisely the support of \(f_D\) and \(b_{45}\). Let the latter have width one, and let every other allowed width accommodate \(m|f_D|\). The two endpoints \(m f_D^-\) and \(m f_D^+\) have distance \(2m\) with the minimum list.
+\end{proposition}
+\begin{proof}
+Formula (2) gives the upper bound. Every retained move vanishes at \(b_{15},b_{25},b_{35}\). Equation (1) forces equality of its three entries at \(a_1,a_2,a_3\). Their common magnitude is at most one. A quartic has no larger entries, and a sextic has only one magnitude-two entry of either sign. At each of these three words the required net change has magnitude \(2m\), proving the lower bound.
+\end{proof}
+
+These endpoints also show the need for an excursion. A path staying inside their coordinatewise interval cannot use the restored word, and there is no supported quartic or sextic on the remaining twelve words. An excursion of one unit suffices, whether the restored value starts at zero or at its upper bound.
+
+\section{Structural zeros and relative normality}
+Suppose now that the positive widths are infinite. Write \(T_E\) for the semigroup generated by the columns retained in \(E\). It is \emph{normal} if \(\cone(T_E)\cap\gp(T_E)=T_E\), with the group formed by integral combinations of the retained columns. This qualification matters when the retained columns span a proper sublattice. The ambient-lattice question of prescribed cell counts is treated separately in \cite{four}.
+
+\begin{theorem}[Degree for unbounded retained words]\label{th:normal}
+The minimum degree for the restriction \(E\) is
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Degree & Condition\\
+\midrule
+0 & The retained columns are independent.\\
+4 & They are dependent and \(T_E\) is normal.\\
+9 & \(E\) equals one of the eighty degree-nine supports.\\
+6 & Every other nonnormal \(E\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+The minimal nonnormal restrictions are precisely the forty sextic and eighty degree-nine supports.
+\end{theorem}
+
+\begin{proof}
+If all retained circuits are squarefree, choose a real nonnegative representation of a given \(b\in\cone(T_E)\cap\gp(T_E)\) with smallest support. Its active columns are independent, since a relation would allow a perturbation to the first vanishing coordinate, using the mass row to ensure both signs. Extend the support to a basis of the real span using retained columns. Every other retained column has integral coordinates in this basis. Indeed its unique dependence with the basis, after zero coefficients are dropped, is a circuit with every nonzero entry of magnitude one. Thus \(b\) has integral basis coordinates by its group membership. These coordinates coincide with the original nonnegative representation on its support and vanish on the rest of the basis. This proves normality.
+
+For the converse it suffices to give a common obstruction for each of the two nonsquarefree representatives. Let \(h\) have mass four, four singleton counts two and all six intersections one. No integer table on even the full set realizes it. The four bits would be four distinct two-subsets of four row positions which intersect pairwise. At most three are possible, by the three complementary pairs of two-subsets. This balanced hole is classical \cite[proof of Lemma 2.6]{normal}. In cut coordinates all ten disagreement counts equal two. Permutations preserve them, and each switched edge replaces two by \(4-2=2\). The mass remains four.
+
+For \(S\), with root \(1\), the support consists of the blank, the full word and all singleton and triple words. Half of each singleton and triple represents \(h\) in the cone. Subtracting one blank and one full word from the positive sextic table gives \(h\) as an integer combination. For \(D\), with root \(5\), the support consists of the blank, the full word, the four singletons and the six pairs. Half of the blank, the full word and each pair gives \(h\). An integer combination is one copy of the full word and each singleton minus one blank. These certificates survive the symmetries and every enlargement. Thus each restriction containing one of these supports is nonnormal, and these supports are pairwise incomparable by circuit minimality.
+
+Finally a strict enlargement of a degree-nine support contains a sextic support by (2), using any restored word. A dependent restriction contains a circuit. The minimum-list rule now gives all four cases.
+\end{proof}
+
+Normality here depends only on the retained set. For finite positive widths it need not predict the connecting degree. For example, the ten words of a sextic form a nonnormal restriction, but if every width on them is one, the sole primitive relation cannot fit and every feasible fibre is a singleton.
+
+\subsection{When the ordinary list already equals the Graver set}
+Call the ordinary restriction strongly robust if its indispensable moves equal its Graver basis, following \cite[Definition 2.1]{robust}. The two lists differ precisely when \(E\) strictly contains a degree-nine support. For \(z\in\X\), define
+\[
+                 \mathcal N(z)=\{s\in\X:\operatorname{dist}_{\rm Ham}(s,z)=4\}.
+\]
+This is a five-element set. In the representative \(D\), its four omitted positions are \(\mathcal N(a_5)\setdiff\{q\}\). The signed permutations carry this to all choices of \(z\) and one retained neighbour. Indeed the switches are transitive on the centres, and after moving a centre to \(q\) all five neighbours are permuted by the five label permutations.
+
+The failure of strong robustness is therefore equivalent to the missing positions forming a subset of some \(\mathcal N(z)\) of size at most three. For zero and one omission there are \(1,16\) choices. A pair in one neighbourhood has Hamming distance two. Conversely a distance-two pair can be switched to \(q,b_{ij}\), both neighbours of \(a_i\). There are \(16\binom52/2=80\) such pairs. A triple belongs to at most one neighbourhood, since \(\mathcal N(z)\) is the set of ordinary cube neighbours of \(-z\), and two distinct cube vertices have at most two common neighbours. Thus there are \(16\binom53=160\) triples. Exactly \(257\) of the \(65{,}536\) restrictions fail strong robustness.
+
+\section{Counting the width patterns}\label{sec:census}
+Every decision in Theorem~\ref{th:box} depends only on which of
+\[
+                 0,\quad1,\quad2,\quad\text{at least }3
+\]
+contains each width. Infinity belongs to the last class. There are \(4^{16}\) labelled patterns, each counted once regardless of its lower bounds. The following census includes width vectors supported on the empty set.
+
+\begin{proposition}\label{prop:census}
+The numbers of patterns of each minimum degree are as follows. In the first three rows the positive set varies and its common width is specified. In the last row the widths vary independently.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Positive widths & 0 & 4 & 6 & 9\\
+\midrule
+All one&61,719&3,817&0&0\\
+All two&60,959&3,220&1,357&0\\
+All at least three, same class&60,879&3,220&1,357&80\\
+\midrule
+Independent&1,515,073,783&1,428,157,833&1,348,936,320&2,799,360\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+We give a small exact enumeration with a graph recurrence, implemented in \texttt{check.py}. For each of the \(2^{16}\) subsets \(E\) flag whether it contains a quartic support. Put \(d_0=4\) if so and \(d_0=0\) otherwise. Make a graph \(P_E\) on \(E\) as follows. For each sextic whose entire support lies in \(E\), join its two words of absolute coefficient two. These are the only words of that sextic requiring width above one.
+
+Let \(H\subseteq E\) be the words given width at least two. There is no fitting sextic precisely when \(H\) is independent in \(P_E\). For each such \(H\) there are \(2^{|H|}\) width patterns, since every member can have width two or at least three and all other words in \(E\) have width one. Thus the number avoiding all sextics is the independence polynomial at two,
+\[
+              c(E)=\sum_{H\text{ independent in }P_E} 2^{|H|}.
+\]
+Compute it by \(I(\varnothing)=1\) and
+\[
+      I(P)=I(P-v)+2 I(P-N_P[v]),
+\]
+where \(N_P[v]\) includes the vertex and its neighbours. An edgeless graph on \(t\) vertices contributes \(3^t\). Each step separates independent sets omitting and containing \(v\).
+
+For \(E\) exactly a degree-nine support, the word of magnitude three has one permitted class, the four words of magnitude two have two each, and the remaining seven have three each. Thus let \(a(E)=2^4 3^7\) for these eighty sets and zero otherwise. There is no quartic or sextic on such an exact support. The contributions for the given \(E\) are
+\[
+ \begin{array}{cl}
+ \text{degree }9 & a(E),\\
+ \text{degree }6 & 3^{|E|}-c(E),\\
+ \text{degree }d_0 & c(E)-a(E).
+ \end{array}
+\]
+For common class one only \(d_0\) applies. For common class two use degree six when \(P_E\) has an edge and \(d_0\) otherwise. In common class three the eighty exact supports pass from zero to nine. Summing gives the table. The integer replay constructs the circuits separately by maximal minors, and repeats the weighted independent-set count by exposing one vertex at a time.
+\end{proof}
+
+\subsection{A direct check when all sixteen words are present}
+For \(E=\X\), the graph \(P_E\) consists of the pairs at Hamming distance four, since \(q,a_1\) form the doubled pair of a sextic and symmetry gives every such pair. It is vertex transitive. An independent set containing \(q\) uses only further vertices \(b_{ij}\), and their index pairs must intersect pairwise. Such a family of two-subsets of five labels is a star or a subfamily of the edges of a triangle. Indeed two intersecting pairs have a common label, and a third missing that label must use their two other ends, precluding a fourth distinct pair.
+
+The numbers of choices of zero through four additional pairs are \(1,10,30,30,5\). For three pairs count \(5\binom43\) three-edge stars and \(\binom53\) triangles. Distinguishing one member of a nonempty independent set and dividing by its size gives the independence polynomial
+\[
+            1+16t+80t^2+160t^3+120t^4+16t^5 .
+\]
+Its value at two is \(4{,}065\). These are precisely the all-positive patterns requiring only quartics. The remaining \(3^{16}-4{,}065=43{,}042{,}656\) require degree six.
+
+\section{Verification and scope}
+The classification and path estimates are proved without finite search. The numerical census uses the explicit finite summation of Section~\ref{sec:census}. In \texttt{check.py}, selecting four independent zero evaluations in the five-dimensional kernel and taking their signed maximal minors reconstructs the circuit directions independently of the three shapes. The script checks every positive-width set and both counts of the independent sets. It also enumerates the unrestricted endpoint fibres of all twenty quartics and forty sextics.
+
+For each degree-nine direction it checks both orientations, all four choices of a restored word, and both feasible starting values on that word at width one. These \(1{,}280\) trials verify every intermediate table against the margins and bounds. At the all-ones box, grouping all \(65{,}536\) tables by report gives \(61{,}419\) reports and \(5{,}125\) unordered pairs of distinct tables in a common fibre. Every pair admits a conformal quartic. These checks concern finite instances. The bounds for arbitrary multiplicities and all real \(p\ge1\) rely on the proof.
+
+The length bound does not assert that the decreasing walk is shortest for each pair. Nor does it give a mixing-time guarantee. Prescribing a single report in advance can remove the witness fibres forcing particular moves. The minimum list here serves every feasible report for the chosen box.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{DS} M. Develin and S. Sullivant.
+\href{https://arxiv.org/pdf/math/0308280\#page=6}{Markov bases of binary graph models}. Section 2.1 and Proposition 2.7.
+
+\bibitem{SS} B. Sturmfels and S. Sullivant.
+\href{https://arxiv.org/pdf/math/0606683\#page=11}{Toric geometry of cuts and splits}. Theorem 4.1 and Example 4.3.
+
+\bibitem{FRR} R. Fontana, F. Rapallo and M. P. Rogantin.
+\href{https://arxiv.org/pdf/1304.7914\#page=8}{A characterization of saturated designs for factorial experiments}. Example 4.1, equations (3)--(5), and p.~12.
+
+\bibitem{robust} S. Sullivant.
+\href{https://arxiv.org/pdf/1610.07476\#page=3}{Strongly robust toric ideals in codimension 2}. Definition 2.1 and Theorem 2.2.
+
+\bibitem{ADP} F. Almendra-Hernández, J. A. De Loera and S. Petrović.
+\href{https://arxiv.org/pdf/2306.06270v3\#page=8}{Markov bases, a 25 year update}. Proposition 3.3 and Appendix A.1.
+
+\bibitem{HT} H. Hara and A. Takemura.
+\href{https://www.keisu.t.u-tokyo.ac.jp/data/2009/METR09-35.pdf\#page=5}{Connecting tables with zero-one entries by a subset of a Markov basis}. METR 2009--35, Proposition 1.
+
+\bibitem{RY} F. Rapallo and R. Yoshida.
+\href{https://arxiv.org/pdf/0905.4841\#page=15}{Markov bases and subbases for bounded contingency tables}. Theorems 1 and 3.
+
+\bibitem{CK} O. Clarke and D. Kosta.
+\href{https://arxiv.org/pdf/2406.17730\#page=30}{Distance reducing Markov bases}. Theorem 7.4 and Section 9.1.
+
+\bibitem{normal} S. Sullivant.
+\href{https://arxiv.org/pdf/0906.1784\#page=5}{Normal binary graph models}. Proof of Lemma 2.6.
+
+\bibitem{four} HopperLabs Mathematics.
+\emph{Missing cell counts in binary four-way tables}. Working companion manuscript M027, 21 December 2026.
+\end{thebibliography}
+
+\end{document}

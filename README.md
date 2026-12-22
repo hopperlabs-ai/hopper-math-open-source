@@ -4,6 +4,12 @@
 
 [Read the research](https://math.hopperlabs.ai/) · [Explore the figures](#explore-the-figures) · [Reproduce the results](REPRODUCE.md) · [Browse the catalog](catalog.json) · [Suggest a correction](CORRECTIONS.md)
 
+## Working collection · 21 December 2026
+
+[Browse all 198 manuscripts by subject](releases/2026-12-21/v2/README.md) · [Survey](releases/2026-12-21/v2/survey/paper.pdf) · [Research method](releases/2026-12-21/v2/factory/paper.pdf) · [A 26-row example](releases/2026-12-21/v2/t26/paper.pdf)
+
+Each entry includes a PDF, editable text, a scope note and questions for review. Fourteen open questions carry explicit gaps. Related versions and companion studies can discuss the same result. The collection is AI-assisted and has no recorded external peer review. The earlier releases and proof archives remain available at their original paths.
+
 ## Four new studies · 21 December 2026
 
 Can you predict which job comes first? Which tone makes a wave count fit its area estimate? When does one shared stop change the density of a network? How little uncertainty can a lamp retain?

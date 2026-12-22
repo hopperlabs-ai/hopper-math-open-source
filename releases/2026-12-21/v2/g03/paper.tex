@@ -1,0 +1,509 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-12.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={The first two integral ranges for powers of covering Jacobians},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont INTEGRAL CYCLES\quad / \quad \textbf{G03}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{The first two integral ranges for powers of covering Jacobians}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright The first two integral ranges for powers of covering Jacobians\par}
+\separator
+\kicker{Abstract}
+We give an integral range for products of Jacobians of intermediate étale abelian covers. The range depends on how many handles support the displacement and is uniform in the number of factors. For cyclic covers of a base of genus \(m+1\) we then treat homological degree \(2m+2\). In genus two the conclusion holds for every degree of the cover. In higher genus the answer given here is complete when \(4\nmid d\). For \(4\mid d\), two classes suffice to test the residual question, which reduces to the maximal power-of-two quotient.
+\kicker{Scope of the result}
+All statements about the full Hodge lattice use very general covers. At every member the corresponding generic invariants are addressed. In higher genus with \(4\mid d\), the two unresolved classes are killed modulo algebraic cycles by multiplication by two. They supply an upper bound on a quotient, with no proof that either class survives.
+\kicker{A point to check}
+The boundary depends on the genus. In degree \(2m+2\), the inequality \(2m+2<4m\) used in Part II fails exactly for \(m=1\). Part III treats the resulting terms with two determinants directly. For a degree-twelve cover of a genus-four curve the reduction instead maps the degree-eight question to the quartic quotient. The comparison there involves the \textbf{pushforwards} of two classes from the full quartic Prym. A lift to a cycle on the Prym would require a separate argument. For rational Prym comparisons see \href{https://rstation.ai/problems/hodge_conjecture/papers/33}{rStation 33}. The integral invariant argument used here is in G02, Part I.
+\separator
+{\small\sffamily\hyperlink{entry45}{Part I · Integral Hodge classes on products of covering Jacobians at the deck primes}\par}
+{\small\sffamily\hyperlink{entry73}{Part II · One degree beyond the stable range for cyclic covering Jacobians}\par}
+{\small\sffamily\hyperlink{entry102}{Part III · Genus two and the order-four obstruction for cyclic covering Jacobians}\par}
+
+\clearpage
+\hypertarget{entry45}{}
+\section{Part I · Integral Hodge classes on products of covering Jacobians at the deck primes}
+\subsection{1. Statement}
+
+Let \(C\to B\) be a connected étale abelian cover of complex curves, with deck group \(\Gamma\) written additively, \(g(B)=m+1\ge2\) and \(n=2m\). For subgroups \(H_u\le\Gamma\) take any finite product
+\fitmath{A=\prod_{u=1}^r J_u,\qquad J_u=J(C/H_u).}
+ Repetitions and \(H_u=\Gamma\) are allowed. Put \(h_u=\dim J_u\). The \textbf{support in handles} of the displacement is at most \(a\) if a symplectic basis of the base surface can be chosen so all displacements outside \(a\) handles vanish. Allow \(1\le a\le m+1\). In particular \(a=1\) works for every cyclic cover, and also for an abelian cover whose two generators are the displacements of the two loops of a single handle, all others trivial.
+
+\textbf{Theorem 1.} At a very general point of the deformation space with the given topological data, every integral Hodge class on \(A\) in multidegree \((j_1,\ldots,j_r)\) is algebraic with integral coefficients provided
+\fitmath{\sum_u\min(j_u,2h_u-j_u)\ \le\ 2(m+1-a).               \qquad(1)}
+ This holds in singular cohomology or homology. In particular, for every cyclic cover, the bound on total cohomological degree or total homological degree is \(2m\), regardless of the number of factors. \textbf{No prime is inverted.} For every member the same assertion holds for the lattice in the generic invariant space described in the powers article (G02, Part I), §§2 and 9.
+
+\textbf{Corollary 2.} On a very general cyclic cover the full integral Hodge conjecture holds on every product \(\prod_u\operatorname{Sym}^{s_u}(C/H_u)\) with \(\sum_u s_u\le2m+1\), including powers of the curve up to this exponent. One can also include arbitrary factors \(J_u\) in multidegrees satisfying (1) after substituting the Jacobian degrees of the symmetric-product decomposition. In general replace \(2m+1\) by \(2(m+1-a)+1\).
+
+The bound is a sufficient range. The proof is separate from the all-degree argument after inverting \(|\Gamma|\). Its main point is that, up through the first possible determinant degree, integral coordinates detect individual coefficients or the precise denominators realized by the sheet cycles.
+
+\subsection{2. Integral multidegrees and the rational spanning set}
+
+We may work in homology and assume \(\sum j_u=2k\le2(m+1-a)\). Indeed on any Jacobian \(J\) of dimension \(h\), integral Fourier duality between complementary degrees is realized by algebraic correspondences. The mixed Poincaré class is the pullback of the principal polarization by addition minus the two separate polarization classes. Its divided powers are integral algebraic by the Poincaré formula for the classes of symmetric products and the divided multinomial identity. In dual exterior bases the \(i\)-th divided power has bidegree \((i,i)\), with all size-\(i\) complementary dual minors and unit signs. It gives the degree exchange on one degree and vanishes on every other input degree. Composition with the reverse exchange therefore gives an integral algebraic projector onto that degree, up to an overall sign. These operations preserve the indicated spaces with their Tate shifts. Apply them separately to each factor. This also justifies extracting a single multidegree of any integral algebraic cycle below.
+
+Use the monodromy calculation of §§7--9 (G02, Part I) only over characteristic zero. Each real character gives a symplectic standard representation, of dimension \(n+2\) for the identity and \(n\) for any other real character. Each nonreal inverse pair gives the standard and dual representations of a single \(\mathrm{SL}_n\). The factors act independently. On \(J_u\) keep precisely the characters trivial on \(H_u\). The representation on a product has these same groups, repeated diagonally. Its invariant tensors are Hodge classes on every fiber and account for all rational Hodge classes at a very general point.
+
+Through degree \(n\) there are only two kinds of exterior invariants.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Products of pair contractions between inverse characters, including the real ones.
+\item
+  Exactly in degree \(n\), a volume tensor on one nonreal character, spread among those factors in which it occurs, in any assigned multidegree.
+\end{enumerate}
+
+This follows from the characteristic-zero tensor invariant theorem for the symplectic and special linear groups, or the standard exterior decompositions used in §§4--5 (G02, Part I). More explicitly, scalar matrices in the center of \(\mathrm{SL}_n\) force the excess of standard over dual entries to be a multiple of \(n\). For zero excess the invariants are the general linear contractions. For excess \(\pm n\) here only \(n\) entries of one kind occur. Their volume tensor is unique up to scalar and its exterior image is nonzero for every distribution among copies. The real-character volumes in dimension \(n\) already belong to the pair span. These descriptions also apply to \(n=2\).
+
+\subsection{3. The pair classes and their coefficient tests}
+
+Each of the \(m+1-a\) trivialized handles lifts to disjoint handles indexed by \(\Gamma_u=\Gamma/H_u\) on the \(u\)-th curve. Write \(a_{u,i}\) and \(b_{u,i}\) for the first and second loop of lift \(i\) at a chosen handle. These are actual integral symplectic coordinates, as is seen by cutting off the trivialized handles. We use the Abel bivector \(T_X\) on a Jacobian \(J(X)\), the class of its curve. All \(T_X^{[j]}=T_X^j/j!\) are integral algebraic under the exterior product in homology. They are the images of symmetric products under addition. Exterior product here is Pontryagin product, hence respects integral algebraicity.
+
+For \(u<v\) set \(\Delta_{uv}=\Gamma/(H_u+H_v)\) and \(X=C/(H_u+H_v)\). Let \(p_u^*:J(X)\to J_u\) and \(p_v^*:J(X)\to J_v\) be the pullbacks, which act by transfer in homology. For \(s\in\Delta_{uv}\), push \(T_X\) by the pair \((p_u^*,p_v^* t_s)\), where \(t_s\) is the deck action on \(J(X)\), and subtract the two pure terms. Call the result \(T_{uv,s}\). Its coefficient on \(a_{u,i}\wedge b_{v,j}\) is one if the images of \(j-i\) in \(\Delta_{uv}\) equal \(s\), and zero otherwise. Here and below differences across two factors mean differences after projection to their common quotient. Writing the first loop in \(v\) instead gives the opposite displacement. The classes have no terms connecting different trivialized handles. All their divided powers are integral algebraic by taking divided powers of the three terms in the difference.
+
+Within one factor \(u\) use \(T_{uu,0}=T_{C/H_u}\). For a nonzero displacement \(s\in\Gamma_u\) use one generator per pair \(\{s,-s\}\). Its matrix entry on \(a_{u,i}\wedge b_{u,j}\) is one when \(j-i\in\{s,-s\}\) and zero otherwise. If \(s\ne-s\), take the image of \(T_{uu,0}\) by \(1+t_s\) and subtract \(2T_{uu,0}\). If \(s=-s\), use the pullback homomorphism from the Jacobian of the quotient by the involution \(s\). The transferred bivector is exactly the original plus the shifted one, since transfer is the sum of the two deck elements after composing with pushforward. Subtract the original once. This avoids a factor two. The divided powers are again algebraic by the same argument.
+
+Over the complex numbers the pair classes span all contractions. On each common quotient the mixed classes give the full Fourier matrix on its characters, since transfer is nonzero on each of them and each deck shift multiplies by the corresponding character. For one factor, symmetry restricts the Fourier matrix to functions invariant under inversion. This is an isomorphism on the respective spaces, with one generator for each self-inverse displacement. Thus the divided monomials in the displayed integral classes span the rational pair space, by scalar extension.
+
+\textbf{Integral separation.} If \(k\le m+1-a\), every divided monomial of pair degree \(k\) has a test coordinate taking value one up to sign and killing every other divided monomial. Choose \(k\) distinct trivialized handles and place one assigned edge on each. An edge records the two factors and a displacement in their common quotient, up to sign in the single-factor case. Choose lift labels realizing that displacement. Take the coefficient on those \(k\) pairs of loops, writing the first loop before the second in each handle and ordering by handle. Since there are no terms connecting distinct handles, each pair in the test must come from the specified generator. The factorial for repeated copies cancels exactly in the divided monomial. Thus the entire \textbf{pure pair space} in this range is saturated by integral algebraic classes.
+
+This proves the theorem for \(k<m\). In particular it suffices for every \(a\ge2\).
+
+\subsection{4. The determinant at the boundary of the range}
+
+Suppose \(a=1\) and \(k=m\). We first record the sheet statement for any quotient group \(\Delta\) supported on the first handle. Set \(d=|\Delta|\), and omit a trivial quotient when considering nonidentity determinants. The cover of the capped first torus is a torus and the other handles lift trivially. Thus
+\fitmath{H_1(C',\mathbb Z)=\mathbb Z^2\oplus
+                           \mathbb Z[\Delta]^{\,n},
+               \qquad C'=C/H,\quad \Delta=\Gamma/H .}
+ For \(s\in\Delta\), let \(E_s\) be the sum of the exterior monomials using one label in each of the \(n\) regular loops with label sum \(s\), in the order of the handles and first loop before second. The sheet cycles \(Y_s\) in the integral article (G01, Part I), §§1--4, have after a common translation of the indices the projections
+\fitmath{\epsilon\left(E_s-\frac1d\sum_{z\in\Delta}E_z\right)
+                                                                  \qquad(2)}
+ onto the sum of all nonidentity determinant lines, with \(\epsilon=\pm1\). Here projection means the component obtained by subtracting the average sheet, with the order-two lines included. The average belongs to the pair space.
+
+For clarity, the cyclic proof extends exactly as follows. Total displacement in the wreath product still gives the étale cover of the symmetric product pulled back from the isogeny of base Jacobians. The canonical linear system has \(d\) disjoint lifts with self-intersection \((-1)^m\). For every nonidentity character the handle Fourier basis has opposite-character cup determinant \(d^n\). The ordered degree \(n!d^{n-1}\) then gives a period of absolute value one on a fixed sheet as in §2 of that article. Full averaging gives the pair term by its §4. The difference map on the sum-zero label lattice is an integral isometry by the disjoint supports of \(E_s\) and Parseval. It commutes with every translation. Any isometry of this lattice is a signed permutation. Indeed the images of \(e_s-e_0\) for \(s\ne0\) are differences of distinct coordinate vectors, with pairwise scalar product one. They must share one positive endpoint or one negative endpoint, which gives that permutation and a common sign. For \(d=2\) this holds directly. A permutation commuting with all translations acts by translation. This proves (2), without a cyclicity assumption.
+
+Now fix multidegree \(\alpha=(j_u)\), \(\sum j_u=n\), and take
+\fitmath{H=\sum_{u:j_u>0}H_u,\qquad \Delta=\Gamma/H.}
+ These are exactly the common characters, via the dual of \(\Delta\). Push \(Y_s\) from \(J(C/H)\) into the product of active factors by the tuple of their transfers, and take the multidegree \(\alpha\). Inactive factors receive the origin. Write \(E_{s,\alpha}\) for the identical operation on the exterior vector \(E_s\). Its coefficient on any assignment of the \(n\) regular loops to the factors with counts \(\alpha\) and chosen lift labels is one when their images in \(\Delta\) sum to \(s\), and zero otherwise. There is no multinomial factor. Each loop chooses its assigned factor and lift once.
+
+The nonreal determinant space in this multidegree consists precisely of
+\fitmath{\sum_{s\in\Delta} c_s E_{s,\alpha},
+       \qquad \sum_{s\in D} c_s=0
+          \quad\text{on each coset }D\text{ of }2\Delta .          \qquad(3)}
+ Indeed removing all the real characters removes exactly the functions constant on each such coset. The effective sheets of (2) therefore project to the coefficient vectors
+\fitmath{\epsilon\left(e_s-|2\Delta|^{-1}
+                              \sum_{z\in s+2\Delta}e_z\right).
+                                                                  \qquad(4)}
+ All remaining terms are pair terms, including the order-two character volumes. Their possible denominators do not affect the next argument.
+
+Write an integral invariant as a rational pair term and (3). Choose a test assignment as above. Shift both labels on one handle by the same element of \(\Gamma\), leaving the rest fixed. Every pair term is unchanged, since its coefficient only sees the differences on the individual handles. The sum of the labels changes by twice the image of the shift in \(\Delta\). Since the initial sum and the shift can be chosen arbitrarily, the coefficient differences \(c_s-c_z\) are integral within each coset of \(2\Delta\). Combined with the coset sums in (3), this says exactly that the coefficient vector lies in the integral span of (4). In each coset subtract a chosen coordinate from all coordinates and then apply the mean-zero projection.
+
+Subtract the corresponding \textbf{actual sheet classes} with integral multiplicities. The remainder is integral and belongs to the pure pair space. Section 3 now proves Theorem 1. This last subtraction is important at a deck prime, since separating the rational character subspaces first could have required denominators.
+
+\subsection{5. Symmetric products and limits}
+
+Use the integral symmetric-power decomposition (12) of the powers article (G02, Part I). The contributing unshifted Jacobian degrees are bounded above by the corresponding \(s_u\). Their sum is even for Hodge classes, so the bound in Corollary 2 forces it to be at most \(2(m+1-a)\). Pull back the cycles supplied by Theorem 1 and multiply by the point-divisor powers. This proves the corollary.
+
+The argument does not identify the integral projections to arbitrary Prym factors. It uses divided powers realized on Jacobians and a precise supply of independent trivialized handles. In particular a large abelian deck group on a fixed base need not have the stated one-handle description. The conclusion for a single triple covering Jacobian (G01, Part II) in all degrees comes from a separate integral coefficient calculation.
+
+\clearpage
+\hypertarget{entry73}{}
+\section{Part II · One degree beyond the stable range for cyclic covering Jacobians}
+Let \(C\to B\) be a connected étale cyclic cover of smooth projective complex curves of degree \(d\ge2\), with generator \(t\). Put \(m=g(B)-1\), \(n=2m\), \(J=J(C)\), \(h=dm+1\). We study integral singular homology on \(J^r\), with algebraicity meaning representation by integral linear combinations of complex algebraic cycles. The product of homology classes is the exterior product in the lattice of the torus, realized by the Pontryagin product. We write \(X^{[j]}=X^j/j!\) for a bivector.
+
+\textbf{Theorem.} Suppose \(m\ge2\) and \(r\ge1\). On a very general such cover the following hold in \(H_{2m+2}(J^r,\mathbb Z)\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(4\nmid d\), every integral Hodge class is algebraic.
+\item
+  If \(4\mid d\), twice every integral Hodge class is algebraic. Two explicit integral classes on \(J\) suffice to settle the problem in this degree on all powers. Their projections from the diagonal generate the quotient by the cycles specified in §1. This quotient is \((\mathbb Z/2)^2\) in each multidegree. The quotient by \textbf{all} algebraic classes could be smaller.
+\end{enumerate}
+
+For \(m\ge1\) and every \(d\), the intersection of the rational space of products of pair contractions in this degree with integral homology is algebraic. This settles the entire degree also for \(m=1,d=2\). For \(m=1\) two determinants may occur together, and our argument for mixed terms requires \(m\ge2\).
+
+All assertions about the indicated invariant lattices hold on every smooth member. Very general monodromy identifies them with the Hodge lattices. Integral Fourier duality yields the complementary degrees, and it can be applied on any selection of the factors separately. Together with the lower degrees (Part I) the first assertion covers every multidegree \(\alpha\) satisfying
+\fitmath{\sum_{i=1}^r\min(\alpha_i,2h-\alpha_i)\le 2m+2}
+ in even total degree when \(m\ge2\) and \(4\nmid d\).
+
+\subsection{1. Coordinates and the cycles used}
+
+Write \(G=\mathbb Z/d\), \(e=\gcd(2,d)\), \(N=d/e\). We use the handle basis and sheet classes of the integral determinant article (G01, Part I), §§1--4. Homology in degree one consists of a distinguished torus with basis \(a_*,b_*\) and \(m\) regular handles. In any regular handle write \(a_{u,i},b_{u,i}\) for the two loops on sheet \(i\in G\) in factor \(u\). Use signed exterior coordinates in handle order, listing first loops before second loops within each handle. Reordering these basis vectors only changes the sign of a coordinate.
+
+An edge is a triple \((u,v,s)\) with \(s\in G\), modulo
+\fitmath{(u,v,s)\sim(v,u,-s).}
+ The corresponding bivector \(T_{uv,s}\) has coefficient one at \(a_{p,i}\wedge b_{q,j}\) if \((p,q,j-i)\) represents this edge, zero otherwise. Its distinguished-torus coefficient at \(a_{p,*}\wedge b_{q,*}\) is the sum of the regular coefficients over all differences for these factors. In particular a same-factor edge with \(2s=0\) contributes just once at each allowed regular position. Each edge contributes one occurrence of each of its two endpoints to its multidegree, including two occurrences at a loop.
+
+All divided powers of these bivectors are algebraic. For the Abel curve bivector \(T\) this follows by pushing its symmetric products. For \(u\ne v\) use the image of \(T\) by \(x\mapsto (x,t^s x)\) and subtract the two single-factor classes. On one factor for \(2s\ne0\) use \((1+t^s)_*T-2T\). For \(s=d/2\) use transfer of the Abel curve bivector of the quotient by the involution \(t^{d/2}\) and subtract \(T\). In each case the divided binomial identity proves the claim in every degree.
+
+Let \(R\) be transfer of the Abel bivector of \(B\) on \(J\). Its regular block has all entries one and its distinguished coefficient is \(d\). The class \(R^{[m+1]}/d\) is the fundamental class of the image of \(J(B)\) in \(J\). Indeed transfer on the distinguished torus has determinant \(d\), and the regular slots map to their primitive sheet sums. Thus the index of transfer in its saturation is \(d\).
+
+Let \(\delta:J\to J^r\) denote the diagonal. Write \(E_z\) on \(J\) for the sum of the exterior monomials choosing one copy of each of the \(2m\) regular loops, in handle order, with total sheet label \(z\). Denote the multidegree-\(\beta\) part of \(\delta_*E_z\) by \(E_{z,\beta}\). For each assignment of factors to the loops with counts \(\beta\) the coefficient is one. We use the actual diagonal projection throughout. The classes \(Y_{z,\beta}\) are the same projections of the sheet cycles \(Y_z\) pushed from the Prym.
+
+Multidegree projections preserve integral algebraicity. On a Jacobian each divided power of the Poincaré class on the square is algebraic integrally by the divided binomial identity and the symmetric-product formula for powers of the theta class. Its \(j\)-th divided power has Künneth bidegree \((j,j)\) and acts on cohomology only from degree \(2h-j\) to degree \(j\). In dual bases this map takes a monomial to its signed complementary dual. Composing with the reverse transform and correcting the sign gives the projector onto the input degree. By Poincaré duality and external products this supplies all the homology projections in use here.
+
+Fix a multidegree \(\alpha\) with \(|\alpha|=2m+2\). Write \(L_\alpha\) for the lattice generated by
+
+\begin{itemize}
+\tightlist
+\item
+  products of divided powers of the edge bivectors, of multidegree \(\alpha\),
+\item
+  the \(\alpha\)-part of \(\delta_*(R^{[m+1]}/d)\),
+\item
+  \(T_{uv,s}Y_{z,\beta}\) with \(\beta=\alpha-\mathbf e_u-\mathbf e_v\ge0\), where \(\mathbf e_u\) denotes a standard basis vector.
+\end{itemize}
+
+These are all integral algebraic classes. Write \(L_\alpha^{\rm pair}\) for the span of the first two kinds.
+
+\subsection{2. Rational presentations}
+
+We recall the rational input from the article on powers (G02, Part I), §§2--8, and the lower degrees (Part I). The invariant space here uses the symplectic group on the trivial character, the symplectic group on the order-two character when present, and independent special linear groups on nonreal inverse pairs, with mutually dual actions. The nontrivial character spaces have dimension \(2m\). At a very general point the rational Hodge classes equal the invariants. All the rational generators below are algebraic on each member.
+
+The contractions are spanned rationally by the edges, by Fourier inversion of the displacement variable. The first possible nonreal determinants have degree \(2m\). When \(m\ge2\), the inequality \(2m+2<4m\) leaves just two kinds of terms in degree \(2m+2\), pure pair products and one determinant times one edge.
+
+Here are details of this spanning assertion. Work first over \(\mathbb C\). For symplectic factors use Lemma 5 of the article on powers (G02, Part I). For one special linear factor take a tensor with \(a\) standard and \(b\) dual slots. Its central scalars force \(2m\mid a-b\) for an invariant. If \(a=b\), the invariant is fixed by the general linear group and is a sum of contractions by Schur--Weyl duality. If \(a-b=2m\), tensor it with a dual volume to obtain a general linear invariant. Expand in contractions and evaluate the extra slots on a volume normalized to pair to one with the dual volume. Each term gives one determinant and the remaining pairings. Exchange the spaces for the opposite imbalance. Passing to exterior powers by alternation in characteristic zero gives the diagonal determinant projections and products with the pairings. The real order-two determinant is a power of its symplectic bivector up to scale. Fourier inversion in the labels of the regular loops gives the \(E_{z,\beta}\) combinations in (1) below. Since the resulting tables and their linear conditions are defined over \(\mathbb Q\), this complex spanning assertion gives rational presentations for rational vectors by linear algebra.
+
+Thus we may present a rational invariant in multidegree \(\alpha\) by two tables.
+
+\begin{itemize}
+\tightlist
+\item
+  For a multiset \(M\) of \(m+1\) edges with endpoint counts \(\alpha\), write \(f(M)\) for the coefficient of the product \(\prod_E T_E^{[m_E]}\), where \(m_E\) is the multiplicity in \(M\).
+\item
+  For an allowable edge \((u,v,s)\), use the term
+\fitmath{T_{uv,s}\sum_{z\in G}g_{uv}(s,z)E_{z,\beta},
+   \qquad \beta=\alpha-\mathbf e_u-\mathbf e_v .}
+ Sum once per edge. Extend the table to oriented representatives by \(g_{vu}(-s,z)=g_{uv}(s,z)\). The normalization for every \(s\) is
+\fitmath{\sum_{z\equiv c\bmod e}g_{uv}(s,z)=0
+                   \qquad(c\in\mathbb Z/e).                    \qquad(1)}
+
+\end{itemize}
+
+Condition (1) removes exactly the real characters from the determinant. The nonreal projection of a single sheet, up to a common sign and relabeling, has coefficient vector
+\fitmath{p_z=\mathbf e_z-\frac1N\sum_{w\equiv z\bmod e}\mathbf e_w .
+                                                                  \qquad(2)}
+ Indeed the sheet differences give a signed cyclic shift on the sum-zero lattice, and their average is a pair class by the integral determinant article (G01, Part I), Theorem A and (4). The order-two line, when present, is also a pair class, including after diagonal projection. Thus if a vector satisfying (1) has integer differences within each coset, it is an integral combination of the vectors (2). To see this, subtract the value at a fixed member of each coset to obtain integers, then project by subtracting the coset means. One can therefore remove such a mixed table by the third kind of generator of \(L_\alpha\), leaving a rational pure pair class.
+
+A presentation may be nonunique. All coefficient tests below evaluate the resulting exterior vector. We may distinguish the \(2m+2\) occurrences in \(\alpha\) as separate symbols, each with its specified factor label. Functions of endpoints always use their factor labels. This convention allows two different occurrences to have the same label.
+
+\subsection{3. The pure pair calculation}
+
+Suppose the class presented by \(f\) alone is integral. We work modulo \(\mathbb Z\) in \(\mathbb Q/\mathbb Z\). Choose \(m-1\) regular handles with a single pair each, specifying any list \(M_0\) of \(m-1\) edges. In the last regular handle choose two first loops with endpoints \(a,b\) and labels \(i,j\), and two second loops with endpoints \(c,d'\) and labels \(k,l\). We use \(d'\) for an occurrence to distinguish it from the covering degree. In a common choice of sign the coordinate of the pure pair class is
+\fitmath{\begin{aligned}
+ &f(M_0,(a,c,k-i),(b,d',l-j))\\
+ &\hspace{12mm}-f(M_0,(a,d',l-i),(b,c,k-j)).
+ \end{aligned}                                                     \qquad(3)}
+ This is the two-term determinant expansion in the double handle. The other handles force their unique edges. The divided powers remove all ordering multiplicities, including when the two chosen edges coincide. When the two first variables or the two second variables coincide the expressions are equal anyway. Hence (3) is zero modulo \(\mathbb Z\) for every choice of the labels.
+
+The four differences in (3) range over all quadruples with equal sums on the two sides. For instance choose \(i=0\), then prescribe \(k,l\) and determine \(j\) from either remaining difference. Thus one may change the matching of any four occurrences and redistribute the two directed labels with fixed sum. Applying the switch twice also permits arbitrary redistribution for a fixed matching. Any two matchings of the occurrences are connected by these switches, since each desired pair can be installed in one switch while preserving pairs already installed. With at least two edges we may move a chosen label to any one of them, then reverse that edge, changing the total by twice that label. More explicitly, concentrate the total on two edges with values \(x,S-x\), reverse the first, and redistribute. This changes \(S\) to \(S-2x\). It follows that \(f\) modulo \(\mathbb Z\) depends only on the total modulo \(e\).
+
+When \(e=2\) there is a rational relation with coefficient \((-1)^{\sum s}\) on each multiset. On one copy use the bivector whose regular entries are \((-1)^{j-i}\) and whose distinguished entry is zero. It has rank \(2m\), so its \((m+1)\)-st divided power vanishes. Its diagonal expansion in multidegree \(\alpha\) is precisely this relation. By adding a rational multiple of it one can equalize the two residues of \(f\) modulo \(\mathbb Z\).
+
+Now \(f\) has a single residue \(c_0\). Choose one pair on the distinguished torus and \(m\) singleton regular pairs. Its coordinate sums \(f\) over all \(d\) displacements of the distinguished pair, with repetitions as prescribed in §1. Thus \(dc_0=0\) in \(\mathbb Q/\mathbb Z\). The \(\alpha\)-part of \(\delta_*(R^{[m+1]}/d)\) has constant coefficient \(1/d\) on all multisets, by the divided multinomial identity. Subtracting a multiple leaves integral coefficients. We have proved
+\fitmath{L_\alpha^{\rm pair}
+     =H_{2m+2}(J^r,\mathbb Z)_\alpha
+                        \cap \{\text{rational pure pair classes}\}.     \qquad(4)}
+ This calculation holds also for \(m=1\).
+
+\subsection{4. The mixed terms and a four-point identity}
+
+Assume \(m\ge2\). Let \(f,g\) present an integral invariant. At the coordinate of (3), let \(L\) be the sum of \textbf{all} sheet labels, including both loops of each singleton. Put
+\fitmath{H^L_{ac}(i,k)=g_{ac}(k-i,L-i-k).}
+ With the same sign as in (3), the mixed contribution is
+\fitmath{H^L_{ac}(i,k)+H^L_{bd'}(j,l)
+              -H^L_{ad'}(i,l)-H^L_{bc}(j,k).                    \qquad(5)}
+ Indeed the edge must be in the double handle. Choosing its first and second loop leaves one copy of each regular loop for the determinant. The four choices have the two determinant signs of (3). Coincident variables again give an identity by cancellation. The only other possible support of a mixed term has the edge on the distinguished torus, with one pair in each regular handle.
+
+We may prescribe \(L\) freely because there is at least one singleton. Shift both labels of one singleton by one. Expression (3) stays fixed, and \(L\) increases by two. Consequently, setting
+\fitmath{h_{ac}(s,z)=g_{ac}(s,z+2)-g_{ac}(s,z)\pmod{\mathbb Z},}
+ we get a zero four-point expression (5) in \(\mathbb Q/\mathbb Z\) with \(g\) replaced by \(h\). For each coset of \(2G\) fix the representative \(\epsilon=0\) or, when \(e=2\), \(\epsilon=0,1\). Put
+\fitmath{K_{ac}(i,k)=h_{ac}(k-i,\epsilon-i-k).}
+ For this fixed \(\epsilon\) the functions are symmetric under exchange of their two labeled arguments. They satisfy
+\fitmath{K_{ac}(i,k)+K_{bd'}(j,l)
+                     = K_{ad'}(i,l)+K_{bc}(j,k)                 \qquad(6)}
+ for any four distinct occurrences and all labels in \(G\).
+
+We record the elementary decomposition of (6). There are functions \(A_a^\epsilon:G\to\mathbb Q/\mathbb Z\) such that
+\fitmath{K_{ac}(i,k)=A_a^\epsilon(i)+A_c^\epsilon(k).
+                                                                    \qquad(7)}
+ Indeed \(K_{ac}(i,k)-K_{ac}(0,k)\) depends only on \(a,i\). Compare two choices of the other endpoint in (6) using a fourth occurrence, or an intermediate endpoint when the two choices have the same occurrence. By symmetry we can subtract these one-variable differences and are left with constants \(c_{ac}=K_{ac}(0,0)\). Number three occurrences \(1,2,3\). Choose \(w_1\) with \(2w_1=c_{12}+c_{13}-c_{23}\), possible in \(\mathbb Q/\mathbb Z\), and put \(w_j=c_{1j}-w_1\) for \(j\ne1\). Equation (6) gives \(c_{ij}=w_i+w_j\), first for pairs involving \(2\) and then for all pairs. This proves (7). Equal factor labels force equal functions by comparing the two occurrences against a third. Any two decompositions differ by a common constant killed by two, by comparing all pairs in (7).
+
+For all \(i,k\), sum (7) over the replacements \((i,k)\mapsto(i-j,k-j)\) for \(0\le j<N\). The left side telescopes to zero since \(2N=0\) in \(G\). Thus the sums
+\fitmath{\sum_{j=0}^{N-1} A_a^\epsilon(i-j)}
+ are independent of \(i\), and two such sums for distinct occurrences add to zero. Comparing three occurrences shows that every sum equals the same \(\sigma_\epsilon\) with \(2\sigma_\epsilon=0\). Subtracting consecutive sums gives
+\fitmath{A_a^\epsilon(i+N)=A_a^\epsilon(i).}
+ For odd \(N\) subtract \(\sigma_\epsilon\) from all the functions. This preserves (7) and makes their period sums zero. For even \(N\) the sums are independent of the choice in (7), and we retain the two values \(\sigma_0,\sigma_1\).
+
+\subsection{5. Removal of the mixed coefficients}
+
+Suppose all period sums are zero after the allowed adjustment. This holds whenever \(4\nmid d\). For each factor and each \(\epsilon\), choose a rational-valued function of the label satisfying
+\fitmath{B_a^\epsilon:\mathbb Z/N\longrightarrow\mathbb Q,\qquad
+ B_a^\epsilon(i-1)-B_a^\epsilon(i)\equiv A_a^\epsilon(i)\pmod{\mathbb Z},
+ \qquad \sum_i B_a^\epsilon(i)=0 .}
+ One first integrates around the period in \(\mathbb Q/\mathbb Z\), then chooses rational representatives and subtracts their rational mean. Equal factor labels use identical choices.
+
+Given \(s,z\), let \(\epsilon\) represent \(s+z\) modulo \(2G\) and solve
+\fitmath{2x=\epsilon-s-z\quad\text{in }G.}
+ The solution is unique modulo \(N\). Define the rational table
+\fitmath{b_{ac}(s,z)=B_a^\epsilon(x)+B_c^\epsilon(x+s).       \qquad(8)}
+ It has the required symmetry and zero sums (1), since varying \(z\) over a coset makes \(x\) run once over \(\mathbb Z/N\). Its difference in \(z\) by two agrees with \(h\) modulo \(\mathbb Z\), by (7).
+
+The mixed vector of (8) is exactly zero over \(\mathbb Q\). For a double handle write \(L=\epsilon+2w\). The term at the corner \((i,k)\) in (5) becomes
+\fitmath{B_a^\epsilon(i-w)+B_c^\epsilon(k-w),}
+ so all terms cancel. When the distinguished torus carries the edge, the coordinate is \(\sum_{s\in G} b_{ac}(s,z)\) for a fixed total \(z\) on the regular handles. For each fixed \(\epsilon\), varying \(s\) in its allowed coset runs \(x\) through a full period and also runs \(x+s=\epsilon-z-x\) through a full period. Both sums vanish. These are all possible supports of a mixed vector.
+
+Replace \(g\) by \(g-b\). Within every coset the coefficients for each edge now have integral differences. Condition (1) remains valid. By (2) subtracting integral sheet products leaves an integral pure pair class, handled by (4). This proves the theorem for \(4\nmid d\). In every case the same proof applies to twice the class because the period sums are killed by two.
+
+For \(4\mid d\) the two period sums are functions of the invariant vector itself. To check this, consider a presentation of zero. The argument from (5) through (7) now applies over \(\mathbb Q\) itself, using the exact differences of the rational coefficients. All period sums in \(\mathbb Q\) are killed by two and hence zero. Reducing the decomposition modulo \(\mathbb Z\) proves independence of presentation. Additivity follows by adding the decompositions. The sums vanish on \(L_\alpha\), since pure pair classes have a presentation with \(g=0\), and (2) has integral differences in each coset. With \(I_\alpha\) denoting the invariant lattice, we have proved an injection
+\fitmath{I_\alpha/L_\alpha\hookrightarrow
+                    (\tfrac12\mathbb Z/\mathbb Z)^2,\qquad
+        [v]\longmapsto (\sigma_0,\sigma_1).                    \qquad(9)}
+
+
+\subsection{\texorpdfstring{6. Representatives for the two period sums when \(4\mid d\)}{6. Representatives for the two period sums when 4\textbackslash mid d}}
+
+Here \(d=2N\) with \(N\) even. We construct \(Z_\epsilon\) on a single \(J\), for \(\epsilon=0,1\). In the formulas below let \(\bar s\in\{0,1\}\) be the parity of \(s\), and set
+\fitmath{C(s)=\frac{\bar s}{d},\qquad
+  B(x)=
+  \begin{cases}
+     0 & 0\le x<N,\\
+     1/2 & N\le x<2N .
+  \end{cases}}
+ Use representatives in the indicated range for \(x\). Thus \(B(x+N)\equiv B(x)+1/2\pmod{\mathbb Z}\).
+
+For the mixed table take \(g(s,z)=0\) unless \(s+z\equiv\epsilon\pmod2\). In the latter case specify its residue by
+\fitmath{g(s,z)\equiv B(x)+B(x+s)+C(s)\pmod{\mathbb Z},
+             \qquad 2x=\epsilon-s-z\text{ in }G.               \qquad(10)}
+ Changing the solution by \(N\) preserves the residue. Reversing \(s\) exchanges the two arguments of \(B\). Rational lifts satisfying (1) exist. Indeed for fixed \(s\) take \(x=0,\ldots,N-1\) as \(z\) runs over its allowed coset. Then
+\fitmath{\sum_{x=0}^{N-1} B(x+s)\equiv s/2\pmod{\mathbb Z},
+                 \qquad NC(s)=\bar s/2.}
+ The first equality follows by shifting the interval one step at a time. Hence the total residue is zero. Adjust a lift by an integer to make the rational sum zero and take identical lifts for \(s,-s\).
+
+For a multiset of \(m+1\) edges on this single factor, with displacements \(s_j\) specified up to sign, use the pure pair coefficients
+\fitmath{f(M)=-\frac{N-1-\epsilon}{2d}
+       -\mathbf 1_{\sum_j s_j\equiv\epsilon\bmod 2}
+                                      \sum_j C(s_j).             \qquad(11)}
+ Let \(Z_\epsilon\) be the rational vector presented by (10)--(11). The same tables independent of endpoint labels present each multidegree projection of \(\delta_*Z_\epsilon\). This follows by expanding the diagonal of every edge, with coefficient one on each edge over it, and then applying the divided multinomial identity and the definition of \(E_{z,\beta}\).
+
+We check integrality. It suffices to check the single factor. An edge on a regular handle always uses one first and one second loop. Thus a coordinate of a product of divided powers is a signed sum over all bijections between the two lists in each handle. Each bijection contributes its multiset coefficient once. On a regular handle, switching two partners reverses the sign, preserves the parity of the total displacement and may change the sum of the \(C\)-values. These observations will also handle coordinates outside (3) and (5).
+
+If all \(m\) regular handles are used and the distinguished torus is absent, exactly one regular handle is double. For \(L\equiv\epsilon\pmod2\), write \(L=\epsilon+2w\). In (5) the two \(B\)-terms at each corner are \(B(i-w)+B(k-w)\) with the appropriate pair of labels. They cancel modulo \(\mathbb Z\). The remaining four \(C\)-terms cancel (3) by (11), since the total displacement has the parity of \(L\). For the other parity the mixed contribution and the difference (3) already vanish modulo \(\mathbb Z\).
+
+If the distinguished torus and every regular handle are used, let \(z\) be the sum of the regular labels and \(P\) the sum of the regular displacements. They have the same parity. The coordinate adds (10) over all distinguished displacements \(s\) and adds (11) over the same choices. The \(C(s)\) terms cancel. In (10) use \(0\le x<N\), so \(x+s=\epsilon-z-x\). The sum of the two \(B\)-terms is
+\fitmath{\sum_{x=0}^{N-1} B(\epsilon-z-x)
+                 \equiv (N-1-\epsilon+z)/2\pmod{\mathbb Z}.}
+ This again follows by shifting an interval of length \(N\). The constant in (11) contributes \(-(N-1-\epsilon)/2\). The regular \(C\)-terms contribute \(-N\sum_j C(s_j)\equiv-P/2\pmod{\mathbb Z}\), where the sum is over the regular pairs. The result is integral.
+
+It remains to check coordinates missing at least one regular handle. Here there is no mixed term. Suppose first the distinguished torus is absent. For a nonzero coordinate there must be at least two regular handles with two or more pairs, or one with at least three pairs. In the first case, the signed sum of any single \(C\)-term vanishes by switching two partners in another multiple handle. In the second case hold the chosen pair fixed and switch two other partners. The constant also cancels. The parity indicator is unchanged throughout. If the distinguished torus is present, first sum over the \(d\) choices of its displacement. The resulting coefficient is constant modulo \(\mathbb Z\) under all switches of regular partners. Indeed the total regular parity is fixed and \(N\sum_j C(s_j)\) modulo \(\mathbb Z\) depends only on this parity. At least one regular handle has two pairs, so the signed sum vanishes modulo \(\mathbb Z\). All possible coordinates are now covered.
+
+Finally the difference in \(z\) by two in (10) gives the endpoint function
+\fitmath{A(i)=B(i-1)-B(i)\pmod{\mathbb Z}}
+ at parity \(\epsilon\), and zero at the other parity. Its sum over \(N\) consecutive values is \(1/2\) modulo \(\mathbb Z\). Thus the two classes and their indicated projections map to the two standard generators in (9). This proves surjectivity and the theorem.
+
+\textbf{Scope.} The exact index here is relative to the stated list of algebraic generators. For \(4\mid d\) it remains to decide whether the two displayed classes themselves have integral algebraic representatives. Part III reduces this question to the maximal power-of-two quotient of the cover. A solution on the single Jacobian would carry to every power in this degree by diagonal projection. All calculations concern cycle classes on complex fibers.
+
+\clearpage
+\hypertarget{entry102}{}
+\section{Part III · Genus two and the order-four obstruction for cyclic covering Jacobians}
+Let \(C\to B\) be a connected étale cyclic cover of smooth projective complex curves, of degree \(d\ge2\) with deck generator \(t\). Set \(m=g(B)-1\ge1\), \(J=J(C)\) and \(h=dm+1\). All integral cycle assertions concern singular homology classes of integral linear combinations of complex algebraic cycles. Homological multiplication on a Jacobian is the Pontryagin product, identified with exterior multiplication. Write \(T^{[j]}=T^j/j!\) for a bivector.
+
+\textbf{Theorem 1.} If \(g(B)=2\), then every integral Hodge class in \(H_4(J^r,\mathbf Z)\) is algebraic on a very general cover, simultaneously for all \(r\ge1\) and for each degree \(d\). This includes even \(d\). On each smooth member the conclusion holds for the integral lattice in the generic invariant space.
+
+The proof treats the two determinants that can occur together in this genus. Both determinants are bivectors. We use a lattice of functions of four sheet labels to control relations between their products. The lattice has an integral basis permuted by the occurrences, so the lifting argument also works when several occurrences have the same factor label.
+
+\textbf{Theorem 2.} Suppose \(m\ge2\) and \(d=2^a q\) with \(a\ge2\) and \(q\) odd. Algebraicity of either of the two classes of One degree beyond the stable range (Part II), §6, is equivalent to algebraicity of the corresponding class for the degree \(2^a\) quotient cover of the same base. For \(2^a=4\) the classes can be replaced by the pushforwards of the two extra generators in degree \(2m+2\) on the full quartic Prym from the Gaussian addendum (G06, Part II), §5. The precise matching of indices is in §6 below.
+
+Theorem 2 is a reduction. The exact quotient by the specified generators in the preceding article (Part II) gives an upper bound on the quotient by all algebraic classes.
+
+\subsection{1. The pairings when the base has genus two}
+
+Assume \(m=1\) through §4. As in the determinant article (G01, Part I), §1, there is one distinguished torus and one regular handle. Use \(a_*,b_*\) for the distinguished torus and \(a_i,b_i\) for the regular handle, with \(i\in G=\mathbf Z/d\). Use another subscript for a factor of \(J^r\) as needed. For a pair of factor labels \(u,v\) a regular block \(M\) gives the coefficient \(M(i,j)\) at \(a_{u,i}\wedge b_{v,j}\). When \(u\ne v\) the block in reverse order is \(M^{\mathsf t}\). When \(u=v\) require \(M=M^{\mathsf t}\). The distinguished coefficient is the common row sum, which below also equals every column sum. There are no other entries.
+
+Consider the integer matrices
+\fitmath{D_s(i,j)=\mathbf1_{j-i=s},\qquad
+ U_s(i,j)=\mathbf1_{i+j=s},\qquad s\in G.}
+ For \(u\ne v\) use all these blocks. For \(u=v\) use each \(U_s\), and use \(D_s+D_{-s}\) when \(s\ne-s\) and \(D_s\) alone when \(s=-s\). In particular a shift fixed by reversal has distinguished coefficient one. Let \(\mathcal W\) be the integral span of the full list for distinct factors, and let \(\mathcal W^+\) be its sublattice fixed by transposition.
+
+The shifts and their divided powers are algebraic by the low-degree article (Part I), §3. For the reflections let \(T\) be the Abel curve and \(Y_z\) the canonical sheets of the degree-\(d\) cover, translated into the Prym and then pushed into \(J\). For \(d>2\) the signed shift and average formulas of the determinant article (G01, Part I), §§3--4, give after a cyclic relabeling
+\fitmath{Y_z=T-U_z.}
+ Here and below a block in an equality of bivectors includes its prescribed distinguished coefficient. Indeed the projected bivector in the sheet average has regular block \(D_0-\mathbf1/d\), with \(\mathbf1\) the all-ones matrix, and zero distinguished coefficient. The other term is \(\pm(U_z-\mathbf1/d)\) on the regular block. The positive sign would give a nonintegral entry \(1-2/d\) wherever \(i=j\) and \(2i\ne z\). Such an entry exists for \(d>2\). For \(d=2\) the reflections already equal the shifts. This proves algebraicity on one factor. The mixed reflection on two factors is obtained by pushing along the diagonal and subtracting the two single-factor terms. Any signed sum of curve classes on an abelian variety has integral algebraic divided powers. For a single mapped curve use the addition map from the symmetric powers of its normalization and the ordering degree, then expand by the divided binomial identity.
+
+We recall why these pairings suffice rationally. By the powers article (G02, Part I), §§7--8, the connected monodromy bound gives \(\mathrm{Sp}_4\) on the trivial character and an independent \(\mathrm{Sp}_2\) on the order-two character when present. On a nonreal inverse pair there is one \(\mathrm{SL}_2\) acting on a standard space and its dual, equivalent via the alternating form. Thus in each case the invariant tensors are spanned by pairings, by the symplectic invariant theorem used in §5 there. Over \(\mathbf C\), Fourier transformation in \(s\) of \(D_s\) pairs opposite characters, and that of \(U_s\) pairs equal characters. For instance their respective weighted sums with weights \(\lambda^s\) have entries \(\lambda^{j-i}\) and \(\lambda^{i+j}\). The common trivial component has distinguished coefficient \(d\). For the real characters the two descriptions agree. Within a single factor one takes the symmetric block, as prescribed above, by exterior multiplication. Alternating the tensor invariants on each factor in characteristic zero gives all invariants in the exterior powers. Scalar extension now shows that rational products of the listed bivectors span the rational invariant space in degree four. These invariants give the Hodge space at a very general point, and all listed products are algebraic on every member.
+
+\subsection{2. A permutation basis for simultaneous pair relations}
+
+Put \(e=\gcd(2,d)\), \(b=(d-e)/2\) and \(\Lambda=\mathbf Z[t]/(t^d-1)\). Use the polynomial \(p\) defined by
+\fitmath{t^b p(t+t^{-1})=\sum_{j=0}^{d/e-1} t^{ej}.
+                                                               \qquad(1)}
+ It is monic of degree \(b\). Indeed after division by \(t^b\) the displayed Laurent polynomial is invariant under inversion, and \(t^k+t^{-k}\) is a monic polynomial of degree \(k\) in \(t+t^{-1}\) for \(k>0\), by the two-term recurrence. For \(d=2\) we use \(p=1\).
+
+For \(k\ge2\) take the group ring of \(G^k\), with Laurent variables \(t_i\) and \(t_i^d=1\). Let \(Q_k\) be its quotient by the relations
+\fitmath{X_i=X_j,\qquad p(X_i)(t_i-t_j)=0,\qquad
+       X_i=t_i+t_i^{-1}                                      \qquad(2)}
+ for every pair. Denote the common \(X_i\) by \(X\). A function of \(k\) labels with values in an abelian group is regarded as an additive map from the group ring, by evaluation on its monomial basis.
+
+\textbf{Lemma 3.} The group \(Q_k\) has a free integral basis permuted by \(\mathfrak S_k\). In particular every \(\mathfrak S_\alpha\)-invariant map \(Q_k\to\mathbf Q/\mathbf Z\), for the subgroup permuting occurrences within each factor label, has an invariant rational lift.
+
+\emph{Proof.} In the ideal \(p(X)Q_k\) all variables can be replaced by \(t_1\), by (2). The map from \(p(t+t^{-1})\Lambda\) to this ideal using \(t_1\) is therefore onto, and diagonal evaluation \(t_i\mapsto t\) is its inverse. In particular this ideal is fixed pointwise by permutations. It is free of rank \(e\), with a basis given by the \(e\) translates on the different cosets of \(eG\) of the sum on the right of (1).
+
+If \(b>0\), modulo the ideal the presentation becomes
+\fitmath{\left(\mathbf Z[X]/(p(X))\right)[t_1,\ldots,t_k]\,
+          \big/\big(t_i^2-Xt_i+1\ \text{for }1\le i\le k\big).}
+ Indeed each variable here is a unit with inverse \(X-t_i\). Equation (1) then gives \(t_i^d-1=(t_i^e-1)t_i^b p(X)=0\), so all original relations hold. The other direction follows from (2). Monic division successively in the variables gives the integral basis
+\fitmath{X^c\prod_{i\in I}t_i,\qquad
+              0\le c<b,\quad I\subseteq\{1,\ldots,k\}.           \qquad(3)}
+ The same expressions lift to \(Q_k\) and are permuted there, since \(X\) is common to all slots. Adding the basis of the ideal gives the required basis. For \(b=0\) the ideal already is the entire ring. A lift of an invariant residue can now be chosen on one basis element per orbit and extended by constancy on the orbit. This works at every prime, including those dividing the subgroup order. \(\square\)
+
+\textbf{Lemma 4.} Inside functions of two labels,
+\fitmath{\operatorname{Hom}_{\mathbf Z}(Q_2,\mathbf Z)
+                             =\mathcal W.}
+ The same-factor list in §1 spans \(\mathcal W^+\) integrally.
+
+\emph{Proof.} Over \(\mathbf C\) the basis characters on the two variables have values \(\lambda^i\mu^j\), with \(\lambda^d=\mu^d=1\). They annihilate the ideal of relations exactly when \(\lambda+\lambda^{-1}=\mu+\mu^{-1}\), or equivalently \(\mu=\lambda^{\pm1}\). For nonreal roots (1) gives \(p(\lambda+\lambda^{-1})=0\). For real roots the equality forces \(\lambda=\mu\), so the second relation holds as well. This is precisely the complex span of the shifts and reflections, hence the rational dual consists of
+\fitmath{A(j-i)+B(i+j)}
+ with \(A,B\) rational-valued. If this expression is integral, \(A(s)+B(z)\) is integral whenever \(s\equiv z\bmod e\). Indeed \(2i=z-s\) is then soluble in \(G\), and \(j=i+s\). Within each coset subtract \(A(s_0)\) from \(A\) and add it to \(B\), using a fixed \(s_0\) in that coset. The resulting functions are integral and give the same matrix. Symmetry of the matrix forces \(A(s)=A(-s)\), retained under this adjustment. Grouping inverse shifts gives exactly the same-factor list. \(\square\)
+
+A further consequence of the Fourier calculation will be useful. Every rational function arising from an additive map \(Q_k\to\mathbf Q\) has complex Fourier support on tuples of roots all in a common inverse pair. In particular summing over any one slot kills every Fourier term except the constant term. For the tuple with root \(-1\) in every slot the sum is also zero.
+
+\subsection{3. Four occurrences and the exterior coordinates}
+
+Fix \(\alpha=(\alpha_1,\ldots,\alpha_r)\) with \(|\alpha|=4\). Give four distinct occurrences their factor labels according to \(\alpha\). Let \(\mathfrak S_\alpha=\prod_u\mathfrak S_{\alpha_u}\) act by permuting occurrences with the same label. A perfect matching \(M\) of the four occurrences determines a copy of \(Q_2\otimes Q_2\) by grouping slots along the two edges. A rational coefficient system consists of functions
+\fitmath{F_M\in \operatorname{Hom}_{\mathbf Z}(Q_2\otimes Q_2,\mathbf Q)}
+ for the three matchings, equivariant under \(\mathfrak S_\alpha\) acting on matchings and slots together. In particular \(F_{\sigma M}(\sigma\mathbf i)=F_M(\mathbf i)\) for every \(\sigma\in\mathfrak S_\alpha\), where \(\mathbf i\) denotes the four labels in \(G\).
+
+Here are the precise rules connecting these functions to classes. For a product of two pairings with different unordered factor pairs, on each matching of those types put the product of their two blocks evaluated on the indicated slots. Put zero on the other matchings. Orient a pair with unequal endpoints by increasing factor name, using the transposed block for reverse order. If the two factor pairs agree, on each matching of that type take both assignments of the two blocks to the two edges and add their products. For a divided square take the product once. These prescriptions give equivariant systems. By §1 every rational invariant in our degree admits a rational presentation of this kind.
+
+Conversely, every integral equivariant system comes from integral combinations of products and divided squares of algebraic bivectors. To see this choose a representative matching in each \(\mathfrak S_\alpha\)-orbit. By Lemmas 3 and 4 the integral dual on that matching is the tensor product of two copies of \(\mathcal W\). A loop, meaning a pair with equal factor labels, permits its two slots to be swapped independently in the stabilizer. Its block must lie in \(\mathcal W^+\). This conclusion for tensor products follows by expanding in a free integral basis of the other factor, then applying the same argument for any second loop. After the independent swaps, the only possible further action of the stabilizer is an exchange of the edges if their unordered factor pairs agree. In that case orient the edges in the same way. The fixed tensors for the exchange have basis
+\fitmath{v_i\otimes v_i,\qquad v_i\otimes v_j+v_j\otimes v_i
+                               \quad(i<j)}
+ for any integral basis \((v_i)\) of the applicable block lattice. They give exactly the divided squares and products just described. If the two pairs have different types the full tensor product gives the products. Finally all matchings with a given multiset of factor pairs form one orbit, by identifying corresponding occurrences with equal factor labels. Thus these products and divided squares realize the entire equivariant system integrally. In particular no step halves an exchange-invariant tensor. The same reasoning over \(\mathbf Q\) gives the rational correspondence.
+
+For the regular coordinate put first loops at occurrences \(a,b\), second loops at \(c,d'\), and give them arbitrary sheet labels \(\mathbf i\). Its coefficient in a common choice of sign is
+\fitmath{F_{ac\,|\,bd'}(\mathbf i)-F_{ad'\,|\,bc}(\mathbf i).
+                                                               \qquad(4)}
+ Here \(ac\,|\,bd'\) denotes the indicated matching. Indeed the two bijections between first and second loops have opposite exterior signs. For a product each admissible assignment of its two bivectors occurs once per bijection. With two identical bivectors the two assignments are canceled by the factorial of the divided square. If two first loops or two second loops coincide, the two functions in (4) agree at the chosen labels by equivariance under swapping those occurrences.
+
+In a coordinate with one distinguished pair and one regular pair there is just the matching joining the two distinguished occurrences and joining the two regular occurrences. Evaluate its function with the regular labels fixed and take the row sum on the distinguished pair, holding one label there at zero and summing the other over \(G\). This gives the coefficient up to sign, because each block has that distinguished coefficient. With two distinguished pairs use (4) with a row sum on each edge of each matching, again by the block rule. All remaining coordinates vanish, since every contributing edge must use a first and a second loop on the same handle. These formulas show directly that each system determines its exterior vector, even when different systems give the same vector.
+
+\subsection{4. Integral lifting and the distinguished torus}
+
+Let a rational system present an integral invariant. Any two of the three matchings appear as the two terms of (4) for a suitable choice of first and second occurrences. Thus all three functions have a common residue modulo \(\mathbf Z\) at every tuple of labels. This includes the coincidence cases by the last assertion about (4). Write \(\rho\) for the resulting additive map from the four-slot group ring to \(\mathbf Q/\mathbf Z\). It is invariant under \(\mathfrak S_\alpha\).
+
+For any pair of occurrences choose the matching that contains it. That matching\textquotesingle s function kills all multiples of (2) for the chosen pair, so its residue does also. Since the relations for all pairs generate the ideal defining \(Q_4\), \(\rho\) descends to \(Q_4\). Apply Lemma 3 to obtain an invariant lift \(\Psi\colon Q_4\to\mathbf Q\). Its underlying function belongs to the rational dual for each matching because \(Q_4\) is a quotient of the respective \(Q_2\otimes Q_2\). Hence the three functions \(F_M-\Psi\) form an integral equivariant system. Indeed the monomial images generate each tensor product additively and the differences take integral values on them. Section 3 realizes this system by algebraic cycles.
+
+It remains to treat the system equal to \(\Psi\) on every matching. Its regular coordinates vanish by (4). Write \(b_0\) for its constant Fourier coefficient, equivalently the average value of the function. Every distinguished row sum is \(db_0\), by the consequence of Lemma 4. A double row sum is \(d^2 b_0\) and cancels in the two-term determinant. The vector is therefore the same as for the constant function \(b_0\) on all matchings. It is integral, since we subtracted integral classes. One can choose a distinguished pair and a regular pair for any \(\alpha\), even with all four occurrences on one factor, so \(db_0\in\mathbf Z\).
+
+Let \(R\) be the transfer of the Abel bivector of \(B\) on \(J\) and let \(\delta\colon J\to J^r\) be the diagonal. The regular block of \(R\) is all ones, and its distinguished coefficient is \(d\). The constant system with value one represents the multidegree-\(\alpha\) part of \(\delta_*R^{[2]}\) by the divided square rule. As \(g(B)=2\), \(R^{[2]}/d\) is the fundamental class of the image of \(J(B)\) in \(J\). Indeed transfer has index \(d\) in its saturation on the distinguished torus and maps the regular slots to primitive sheet sums. Thus the remaining vector is \(db_0\) times the multidegree-\(\alpha\) part of \(\delta_*(R^{[2]}/d)\). Multidegree projections preserve integral algebraicity by the divided Poincaré correspondences of the low-degree article (Part I), §2. This proves Theorem 1.
+
+\textbf{Corollary 5.} Suppose \(m=1\) with arbitrary \(d\), or \(m\ge2\) with \(4\nmid d\). For a very general cover every integral Hodge class on \(J^r\) in a multidegree \(\alpha\) of even total degree satisfying
+\fitmath{\sum_i\min(\alpha_i,2h-\alpha_i)\le2m+2}
+ is algebraic. In particular for \(m=1\) and \(d\le4\) the conclusion holds in every degree on the single Jacobian. For the same ranges of \(m,d\) the full integral Hodge conjecture holds on every product \(\prod_i\operatorname{Sym}^{s_i}C\) of total dimension at most \(2m+3\). For \(m\ge2\) and \(4\mid d\), twice every such integral Hodge class is algebraic on these powers and products.
+
+Indeed use integral Fourier duality on individual factors together with the low degrees (Part I), Theorem 1, Theorem 1 above and the preceding article (Part II). For symmetric powers, the integral decomposition (G02, Part I), §10, (12), uses unshifted Jacobian degrees \(a_i\) and point-divisor powers \(b_i\) with \(a_i+b_i\le s_i\). For a Hodge class \(\sum_i a_i\) is even, so \(\sum_i s_i\le2m+3\) gives \(\sum_i a_i\le2m+2\). Pullback by the Abel maps and multiplication by the point-divisor powers give the claimed cycles. All symmetric powers here are of the same covering curve.
+
+\subsection{5. Transfer and the odd part of the covering degree}
+
+Take \(m\ge2\) and \(4\mid D\mid d\), put \(q=d/D\), and let \(p\colon C\to C_D\) be the map to the intermediate curve of degree \(D\) over \(B\). Use the induced generator and compatible handle labels on \(C_D\). Write \(J_D=J(C_D)\). On \(J_d=J\) or \(J_D\) let \(I\) denote the generic invariant lattice in \(H_{2m+2}\) and \(L\) the lattice generated by the specified cycles of the preceding article (Part II), §1. Its §§4--6 identify \(I/L\) with two copies of \(\tfrac12\mathbf Z/\mathbf Z\) by period sums \(\sigma_0,\sigma_1\). Write \(Z_\epsilon(d)\), \(\epsilon=0,1\), for the representatives there.
+
+\textbf{Proposition 6.} The transfer homomorphism \(p^*\colon J_D\to J_d\) induces multiplication by \(q\) on both period sums, with the respective label conventions just specified.
+
+\emph{Proof.} On regular slots the map on homology sends each loop to the sum of all lifts of its label, and on the distinguished torus its determinant is \(q\). Thus \(T_{s'}\) on \(J_D\) maps to the sum of all distinct edges \(T_s\) above \(s'\), taken modulo reversal. In the regular block each allowed entry occurs once. In the distinguished block the weights of a self-inverse displacement and a two-element orbit are one and two respectively, so the total weight is multiplied by \(q\). The vector \(E_{z'}\) maps to
+\fitmath{\sum_{z\equiv z'\bmod D} E_z}
+ because each regular loop is lifted independently.
+
+Consequently pure pair terms stay pure pair terms and the mixed table \(g_D\) pulls back to \(g_d(s,z)=g_D(s\bmod D,z\bmod D)\). This respects the zero sums on the two cosets of twice the label group. The difference in the second variable by two pulls back in the same way. In the four-point decomposition of the preceding article (Part II), (6)--(7), one can therefore use the pulled-back endpoint functions for both parities. A period of length \(d/2\) contains \(q\) periods of length \(D/2\). This gives the claimed multiplication and in particular shows that the map respects \(L\), the kernel of the two sums. \(\square\)
+
+If \(q\) is odd, the transfer of \(Z_\epsilon(D)\) differs from \(Z_\epsilon(d)\) by a class in \(L_d\). Hence algebraicity of \(Z_\epsilon(D)\) on \(J_D\) implies algebraicity of \(Z_\epsilon(d)\) on \(J_d\). Conversely, if \(Z_\epsilon(d)\) is algebraic, the transferred class is algebraic on \(J_d\). Push forward by the norm. Since \(\operatorname{Nm}_p p^*=[q]\), this realizes \(q^{2m+2}Z_\epsilon(D)\) integrally. Twice \(Z_\epsilon(D)\) is already algebraic. Bézout\textquotesingle s identity now gives algebraicity of \(Z_\epsilon(D)\). The argument applies to either representative or to any integral combination of the two. Taking \(D=2^a\) proves the first assertion of Theorem 2, fiber by fiber for these classes.
+
+\subsection{6. The two classes on the quartic Prym}
+
+Now \(d=4\), \(m\ge2\). Let \(P=\ker(\operatorname{Nm}_{C/B})^0\) and \(\iota\colon P\hookrightarrow J\). In each regular slot \(j\) set
+\fitmath{a_j=e_{j,0}-e_{j,2},\quad b_j=e_{j,1}-e_{j,3},\quad
+      w_j=e_{j,0}-e_{j,1}+e_{j,2}-e_{j,3}.}
+ Here \(e_{j,k}\) are the individual loops in handle order. As in the Gaussian addendum (G06, Part II) use
+\fitmath{\begin{aligned}
+ X&=\sum_{u=1}^m(a_{2u-1}\wedge a_{2u}+b_{2u-1}\wedge b_{2u}),&
+ V&=\sum_{u=1}^m w_{2u-1}\wedge w_{2u},\\
+ G_4&=\bigwedge_{j=1}^{2m}(a_j-i b_j),&
+ W_c&=\Re(i^cG_4)=E_c-E_{c+2}\qquad(c=0,1).
+ \end{aligned}}
+ Use the same letters for their pushes into \(J\). Define on \(P\)
+\fitmath{D_c=\frac{W_c V+X V^{[m]}
+                    +2X^{[3]}V^{[m-2]}
+                    +2(m+c)X^{[2]}V^{[m-1]}}{4}.
+                                                               \qquad(5)}
+ These are integral. In §5 of the Gaussian addendum take \(l=1\). There \(H_1=-iG_4 V/2\), \(S_1=X^{[2]}V^{[m-1]}\) and
+\fitmath{T_1^{\rm aux}
+              =X^{[3]}V^{[m-2]}+XV^{[m]}/2+mS_1.}
+ The two integral generators following (10) there are exactly \(-D_1,-D_0\), in that order. Their integrality follows from an exterior congruence independent of the period point.
+
+\textbf{Proposition 7.} In the quotient \(I_4/L_4\) of §5 we have
+\fitmath{[Z_\epsilon(4)]=[\iota_*D_{1-\epsilon}].
+                                                               \qquad(6)}
+ In particular the two extra generators on the full quartic Prym account for the entire quotient on the covering Jacobian. Their diagonal projections account for it on every power in this degree.
+
+\emph{Proof.} We compare mixed terms modulo the rational pure pair space. Both \(X\) and \(V\) are pure pair bivectors. With \(F=R/4\), direct block expansion gives
+\fitmath{T_0=F+V/4+X/2,\qquad T_2=F+V/4-X/2,\qquad
+       T_1=2(F-V/4).}
+ Here \(T_s\) denotes the edge bivector of the preceding article. Since \(X\) pairs opposite order-four eigenspaces and each determinant exhausts one of them, \(W_cX=0\). Thus
+\fitmath{W_c V/4=W_cT_0/2-W_cT_1/4.                 \qquad(7)}
+ The mixed projections \(W_cT_s/2\) are realized by integral sheet products in \(L_4\), by (2) of the preceding article (Part II), up to signs and sheet labels.
+
+For \(d=4\) the table (10) of that article can be lifted with zero row for \(s=0\). For \(s=2\) use coefficients \(1/2,-1/2\) at \(z=\epsilon,\epsilon+2\) respectively. For \(s=1\) use \((2\epsilon-1)/4,-(2\epsilon-1)/4\) at \(z=1-\epsilon,3-\epsilon\). Set the other entries to zero and use the same row for \(s=-1\). Indeed the two allowed values of \(x\bmod2\) in (10) give these residues, and each row sums to zero on both cosets. Thus the mixed term of \(Z_\epsilon(4)\) is
+\fitmath{W_\epsilon T_2/2+(2\epsilon-1)W_{1-\epsilon}T_1/4.}
+ Other allowed lifts change the mixed projection by integral combinations of the sheet-product projections. Equations (5) and (7) now match the mixed terms up to sign and such products. After subtracting the actual integral sheet products the remaining difference is an integral pure pair class, hence belongs to \(L_4\) by (4) of the preceding article. Signs agree in the quotient because it is killed by two. This proves (6). The diagonal operation respects the given lattices by the divided multinomial rule and the definition of the projected sheets. The two diagonal projections generate in each multidegree by §6 of that article. \(\square\)
+
+This proves Theorem 2. Integral algebraicity of the two classes \(D_c\) on \(P\) would suffice for the conclusion on all powers of \(J\) in degree \(2m+2\) and, by §5, for every covering degree four times an odd number. The comparison proves equivalence with algebraicity of their \textbf{pushforwards}. It leaves open whether the classes themselves on \(P\), or their pushforwards on \(J\), are integral algebraic.
+\end{document}

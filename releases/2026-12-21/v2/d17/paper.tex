@@ -1,0 +1,311 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-07.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Modular periods of four-bit table counts}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D17}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Modular periods of four-bit table counts}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Modular periods of four-bit table counts}{paper}
+\eyebrow{LATTICE POINTS \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ttw}[1]{\texttt{#1}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\color{ink}
+\discoverytitle{Modular periods of four-bit table counts}{Exact periods, common recurrences and minimal witnesses}{%
+For the six pair histograms of four binary variables we study counts of integer tables under dilation, reduced modulo \(m\). We give an exact formula for an individual period at every prime power. After the numerator is known, at most four tests per prime suffice for all exponents. A single report attains the universal periods for every modulus if and only if it does so at every prime, and four finite arithmetic tests decide this condition. The least possible population is ten. A pair of reports at population six already detects every common linear recurrence over each residue ring. No one report does so over all residue rings. The period of the reciprocal denominator is a specialization of Kwong's theorem for restricted partitions. The additional issues here are which numerators arise, which factors cancel and how small actual witnesses can be.}
+
+\statusbox{\textbf{Status and scope.} This is a written argument with finite, independently reproducible arithmetic checks. For the application to every report we use the counting formula of D05. The polynomial calculations apply unconditionally to any integral numerator over the stated denominator. Period refers throughout to a sequence of residues.}
+
+\section{Statements and examples}
+
+A report \(R\) consists of the six two-bit histograms of four labelled bits. Entries are integers and shared margins agree. We require that there be a nonnegative real table with these histograms. The population \(N\) is the common histogram total. At scale \(n\) count the nonnegative integer multiplicity vectors on the sixteen words having histograms \(nR\), once each. Write \(a_n\) for this count, starting with \(a_0=1\). We use the input of D05 and D16 \cite{D05,D16} that
+\begin{equation}\label{eq:D}
+ \sum_{n\ge0}a_n z^n=\frac{h(z)}{D(z)},\qquad
+ D(z)=(1-z)^6(1+z)^2(1+z+z^2),\quad h\in\Z[z],\ \deg h<10 .
+\end{equation}
+The numerator is determined by multiplying the first ten terms by \(D\) and discarding terms of degree ten and above. In the arithmetic statements we allow any such \(h\), including the zero numerator.
+
+Let \(\pi_m(h)\) denote the least positive shift preserving every term modulo \(m\) from the start. Let \(T(m)\) be the least simultaneous period over all reports. The forward shift is \(Sa_n=a_{n+1}\). A polynomial \(Q\) annihilates a sequence modulo \(m\) if \(Q(S)a_n=0\pmod m\) for every \(n\ge0\).
+
+\begin{theorem}[Common periods and recurrences]\label{thm:common}
+For \(m>1\),
+\begin{equation}\label{eq:T}
+ T(m)=\lcm\left(6,\ m\prod_{p\mid m}p^{v_p(60)}\right).
+\end{equation}
+The common annihilators in \((\Z/m)[z]\) form the ideal \((D)\). Both conclusions hold even if one restricts to the same two realized reports of population six, or extends those two to any fixed larger population. No collection confined to populations at most five suffices for all moduli.
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrrrrrr@{}}
+\toprule
+\(m\)&2&3&4&5&6&7&8&9&10&12\\
+\(T(m)\)&24&18&48&150&72&42&96&54&600&144\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(m=1\) we take all periods to be one. The root-of-unity corrections in the rational count formula have periods dividing six. The period of the values modulo a positive integer can be arbitrarily large.
+
+\begin{theorem}[Individual reports]\label{thm:individual}
+For a fixed numerator \(h\), equality \(\pi_m(h)=T(m)\) for every \(m>1\) is equivalent to equality at every prime modulus. Section~\ref{sec:prime} gives finite tests. Among individual reports the smallest population attaining these periods is ten. A single sequence does so at every population from ten onward. No individual report has annihilator ideal \((D)\) at every modulus.
+\end{theorem}
+
+These statements distinguish two kinds of information. A cancellation can lower the order of a recurrence without removing the multiplicity needed to force the same period. The least periods of all other reports, including those with cancellations, are given in Theorem~\ref{thm:local}.
+
+\section{The denominator and a pair of actual reports}\label{sec:pair}
+
+Put \(A=\Z[z]/(D)\) and \(A_m=A/mA\). Each class has a unique representative of degree below ten by monicity. The constant term is one, so \(z\) is a unit. For a shift \(t>0\),
+\begin{equation}\label{eq:test}
+ a_{n+t}\equiv a_n\ \ (n\ge0)\pmod m
+ \quad\Longleftrightarrow\quad (z^t-1)h=0\text{ in }A_m .
+\end{equation}
+In fact \((1-z^t)h/D\) is then a polynomial of degree less than \(t\), and the converse follows by subtracting the series shifted by \(t\). The division and degree argument works with composite moduli because \(D\) is monic. This proves pure periodicity since \(A_m\) is finite. Any eventual period or recurrence is valid from the start by invertibility of the ten-state transition.
+
+For a polynomial \(Q\) of degree \(r\) the corresponding criterion is
+\begin{equation}\label{eq:ann}
+ Q(S)a=0\quad\Longleftrightarrow\quad Q(z^{-1})h(z)=0\text{ in } A_m.
+\end{equation}
+Indeed the coefficients from degree \(r\) on of \(z^r Q(z^{-1})h/D\) give the shifted linear combination. The same monic degree argument applies. Inversion of \(z\) is an automorphism because \(D\) is reciprocal.
+
+\paragraph{Two generators of the unit ideal.}
+Use hexadecimal codes for the words \(A+2B+4C+8D\). Each digit represents a single observation. Start with seeds \(\ttw{1248f}\) and \(\ttw{1248f3}\). To reach population six, pad the first with a zero. The following are their counts and their numerator coefficients in increasing degree, before or after the padding.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ &0&1&2&3&4&5&6&7&8&9\\\hline
+ a^{(1)}&1&1&11&22&62&122&243&423&723&1144\\
+ a^{(2)}&1&2&13&30&79&160&314&552&937&1490\\
+ h^{(1)}&1&-2&9&-6&9&-2&1&0&0&0\\
+ h^{(2)}&1&-1&8&-3&8&-1&1&0&0&0
+\end{array}
+\]
+The arithmetic is reproducible directly by the bounded composition in D16, Section 3. The certificates there are \(\ttw{0337bc}\) and \(\ttw{0557ad}\). In each the last five labels are double flips of the first label. They use each of the five masks \(1,2,4,8,15\) twice. Their Gale rows therefore add to the first row, and their seed counts sum to at most its count. The coordinate inequality at the first label is redundant. Hence arbitrarily many additional zeros preserve the respective sequences.
+
+At \(1\) the two numerators have values \(10,13\). At \(-1\) they have values \(30,23\). Their remainders modulo \(1+z+z^2\) are \(-11,-8\). All three pairs are coprime. Thus over any prime field the numerators have no common zero among the roots of \(D\), even over an algebraic closure. They generate the unit ideal in \(A_p\). This persists modulo \(p^k\) since a combination congruent to one modulo \(p\) is a unit there. The Chinese remainder theorem proves the assertion for all \(A_m\). By \eqref{eq:ann} the two annihilator ideals intersect in \((D)\). By \eqref{eq:test} the common period is the order of \(z\) in \(A_m^\times\). The recurrence in \eqref{eq:D} makes this sufficient for all reports. This proves the upper witness claims of Theorem~\ref{thm:common} without a search over all reports.
+
+\section{The common period and restricted partitions}
+
+The reciprocal of \(D\) is the generating series for restricted partitions with multiset of parts \(\{1,1,1,2,2,3\}\), using separate colours for equal parts. For a prime \(p\), put
+\[
+ g=\frac{6}{\gcd(6,p)},\qquad
+ d=1+v_p(60)=
+ \begin{cases}3&p=2,\\2&p=3,5,\\1&p>5.\end{cases}
+\]
+Kwong's theorem \cite{kwong}, as stated in \cite[Theorem 2.3]{mss}, gives the minimum period of this reciprocal series modulo \(p^k\) as
+\[
+ g\,p^{k+d-1}.
+\]
+In that theorem \(g\) is the prime-to-\(p\) part of the lcm of the parts, and \(d\) is the least integer such that \(p^d\) dominates the sum of their \(p\)-parts. That sum is 8 at \(2,3\) and 6 otherwise. This gives \eqref{eq:T} by taking the lcm of prime-power periods. The reduction of actual report families to this denominator, and the analysis of individual numerators below, require further arguments.
+
+Here is a direct check to fix the multiplicity conventions. Over \(\mathbb F_p\), the roots of \(1-z^t\) have multiplicity \(p^{v_p(t)}\) by Frobenius and separability of the prime-to-\(p\) factor. The multiplicities in \(D\) are
+\[
+\begin{array}{c|ccc}
+ &1&-1&\text{each primitive third root}\\\hline
+ p=2&8&\text{merged with }1&1\\
+ p=3&8&2&\text{merged with }1\\
+ p>3&6&2&1
+\end{array}
+\]
+Consequently \(g p^d\) is the first return of \(z\) modulo \(p\). If \(z^t=1\) in \(A_{p^k}\), the first five positive-order Taylor coefficients of \(z^t\) at one vanish modulo \(p^k\). At \(j=p^{d-1}\le5\),
+\[
+ v_p\binom{t}{j}=v_p(t)-(d-1)
+\]
+since each \(t-i\) has the same valuation as \(i\) for \(0<i<j\), using \(p^d\mid t\). Thus the exponent of \(p\) must reach \(k+d-1\). Conversely, the \(p\)-th power of \(1+p^j x\) is congruent to one modulo \(p^{j+1}\) for \(j\ge1\). Starting with \(z^{gp^d}\) and iterating proves sufficiency.
+
+\section{An exact formula for each numerator}\label{sec:local}
+
+Write
+\[
+ H=h(-1),\quad J=h'(-1),\quad
+ h(z)\equiv V_1z-V_2\pmod{1+z+z^2},\quad
+ c_i=[u^i]h(1+u).
+\]
+For a report \(2E=J+5H\), and the \(V_i\) are the two counts of third-denominator centres in D05. The arithmetic below only needs their definition by reduction of the numerator. For \(x\in A\) let \(\nu_p(x)\) be the greatest \(e\) with \(x\in p^e A\), with \(\nu_p(0)=\infty\). It is the minimum of the coefficient valuations in the degree-below-ten representative.
+
+\begin{theorem}[Individual periods]\label{thm:local}
+For a prime \(p\), retain \(g,d\) from the preceding section. Form at most four numbers
+\begin{equation}\label{eq:vals}
+ b_s=\nu_p\big((z^{gp^s}-1)h\big),\qquad 0\le s\le d.
+\end{equation}
+For \(k\ge1\) let \(s_k\) be the least of these indices with \(b_s\ge k\). If none works, set \(s_k=d+k-b_d\). Then
+\begin{equation}\label{eq:individual}
+ \boxed{\displaystyle
+ \pi_{p^k}(h)=
+ 2^{[p\ne2,\ p^k\nmid\gcd(H,J)]}
+ 3^{[p\ne3,\ p^k\nmid\gcd(V_1,V_2)]}\,p^{s_k}.}
+\end{equation}
+Brackets denote the indicator of both conditions. For \(p>5\) one can omit \eqref{eq:vals} and take
+\[
+ s_k=\max\{0,k-v_p(\gcd(H,c_0,c_1,c_2,c_3,c_4))\}.
+\]
+Use \(v_p(0)=\infty\) here as well. For any composite modulus the answer is the lcm over its exact prime powers.
+\end{theorem}
+
+\begin{proof}
+The individual period divides \(g p^{k+d-1}\). To decide its \(p\)-part it suffices to test shifts \(gp^s\), since \(g\) includes every permitted prime-to-\(p\) factor. These tests are exactly \eqref{eq:vals} until \(s=d\). We first show why all further valuations are forced.
+
+In \(A\), \(z^{gp^d}=1+pB\) by the prime period bound. For all \(s\ge d\) we have \(z^{gp^s}=1+p^j C\) with \(j=s-d+1\). Taking \(p\)-th powers gives
+\begin{equation}\label{eq:lift}
+ (1+p^j C)^p-1=p^{j+1}C\,U,\qquad
+ U\equiv1\pmod p
+\end{equation}
+except at \(p=2,j=1\), where \(U=1+C=1+B\). In that case take the integral remainder representative of \(2B=z^{24}-1\bmod D\). It is divisible over \(\Z\) by \(z-1\) and \(1+z+z^2\), since the unreduced polynomial and \(D\) are. The same holds for the representative of \(B\), by monic division. Their product contains every distinct root factor of \(D\) modulo two. Hence \(B\) is nilpotent modulo two and \(1+B\) is a unit there.
+
+Multiplying by any element that is a unit modulo \(p\) preserves \(\nu_p\), by dividing out the largest common power of \(p\) and reducing modulo \(p\). Multiplication by \(p\) increases the valuation by one since \(A\) is free over \(\Z\). It follows from \eqref{eq:lift}, after multiplication by \(h\), that the valuation increases by exactly one at each step from \(s=d\), with infinity unchanged. This proves the formula for \(s_k\).
+
+For the prime-to-\(p\) part first suppose \(p\ne2\). The factor \((1+z)^2\) is comaximal with the rest of \(D\) over \(\Z/p^k\), since this holds modulo \(p\) and Bézout identities lift by inverting \(1+pX\). At an odd shift \(t\), \(z^t-1\) is a unit at this component. Thus the factor two is needed exactly when \(h\) survives on this component, meaning that \(H,J\) are not both divisible by \(p^k\). If \(h\) is zero there, the complementary component admits a shift with no factor two. Indeed its roots modulo \(p\) have odd order, so an odd common shift works modulo \(p\) after a sufficiently large \(p\)-power, and further \(p\)-powers lift it. For \(p\ne3\) the same argument at \(1+z+z^2\) gives the criterion in terms of \(V_1,V_2\). In that component \(z^t-1\) is a unit when \(3\nmid t\). This proves \eqref{eq:individual} including the two merged-root characteristics.
+
+Finally, if \(p>5\) all three factors in \eqref{eq:D} are comaximal. At \(z=1+u\), modulo \(u^6\) the polynomial \((1+u)^{6p^s}-1\) is \(p^s u\) times a unit. Indeed after factoring out \(6p^s u\) the coefficient at degree \(j-1\) equals \(\binom{6p^s-1}{j-1}/j\) for \(1\le j\le5\). All denominators are invertible modulo \(p^k\) and the constant is one. At \(-1\) the corresponding factor is \(p^s(z+1)\) times a unit modulo \((z+1)^2\). The third-root factor already divides \(z^{6p^s}-1\). Thus the only conditions are that \(p^s\) times the five \(c_i\) and \(H\) vanish modulo \(p^k\). This proves the simpler formula.
+\end{proof}
+
+\paragraph{Example.}
+For the seed \(\ttw{1248f124}\), one finds
+\[
+ h=1+z+6z^2+4z^3+6z^4+z^5+z^6.
+\]
+It has \(h(1)=20\), \(H=8\), \(V_1=0\) and \(V_2=1\). At \(p=5\), \(g=6,d=2\) and the three valuations in \eqref{eq:vals} are \(0,1,2\). The period is \(6\cdot5^k\) at \(5^k\), a factor five below the common period. The next section shows it reaches the common period at every power of every other prime.
+
+\section{When prime tests suffice}\label{sec:prime}
+
+Let \(e_p\) be the order of vanishing of \(h\) at one modulo \(p\), allowing infinity for the zero polynomial. The following four tests characterize equality of all the individual and common periods.
+\begin{enumerate}
+\item \(\gcd(H,J)\) is a power of two, including one.
+\item \(\gcd(V_1,V_2)\) is a power of three, including one.
+\item \(e_2\le3,\ e_3\le4,\ e_5=0\).
+\item The positive integer \(\gcd(H,c_0,c_1,c_2,c_3,c_4)\) has no prime factor greater than five. A zero gcd fails this test.
+\end{enumerate}
+For report sequences the first test is equivalent to the same test on \(\gcd(E,H)\) since \(J=2E-5H\).
+
+\begin{proof}[Proof of the prime criterion]
+Over \(\mathbb F_p\) the remaining denominator is \(D/\gcd(D,h)\). The first two tests are precisely the survival of the prime-to-\(p\) factors at every prime, by \eqref{eq:individual}. The needed multiplicity at one for \(2,3,5\) is strictly greater than \(4,3,5\), respectively, to force the full power of \(p\). No other root has enough multiplicity there. By the multiplicity table this is test 3. At \(p>5\) a multiple root must survive at one or minus one, which is test 4. Hence the four tests are equivalent to equality at all primes.
+
+It remains to exclude a slow lift for a numerator with full prime period. Fix such a prime. The case \(p>5\) follows at once from the last formula in Theorem~\ref{thm:local}. Otherwise put \(j=p^{d-1}\), respectively \(4,3,5\). In \(A\) write \(z^{gp^d}-1=pB\). In its expansion about \(1\), the representative of \(B\) has first nonzero coefficient modulo \(p\) at degree \(j\). Indeed the coefficients through degree five of the dividend are unchanged by reduction modulo \(D\), and
+\[
+ v_p\binom{gp^d}{i}\ge2\quad(1\le i<j),\qquad
+ v_p\binom{gp^d}{j}=1.
+\]
+This follows by expanding \(\binom{gp^d}{i}=(gp^d/i)\binom{gp^d-1}{i-1}\) as in Section 3. Thus \(Bh\) has order at one at most \(4+3,\ 3+4,\ 5+0\), respectively. Each is below the corresponding multiplicity \(8,8,6\). Consequently \(b_d=1\) in \eqref{eq:vals}, and \(s_k=d+k-1\) for every \(k\). The prime-to-\(p\) factors already present at \(p\) persist at every power. Taking lcm proves the equivalence in Theorem~\ref{thm:individual}.
+\end{proof}
+
+\section{Optimal populations}
+
+\paragraph{One report attaining all periods.}
+The ten-word seed \(\ttw{1248f1249b}\) gives counts
+\[
+ (1,6,25,73,180,384,745,1335,2255,3621)
+\]
+through scale nine, by the same three-loop count as in Section~\ref{sec:pair}. Its numerator is
+\[
+ h(z)=1+3z+8z^2+8z^3+8z^4+3z^5+z^6 .
+\]
+Here \(h(1)=32\), \(E=H=4\), and \((V_1,V_2)=(0,1)\). Modulo two the numerator is \((1+z)(1+z^5)\), with a double zero at one. All four tests hold. The padding certificate \(\ttw{035677}\) lets us add any number of zeros. This proves the upper bound ten.
+
+\paragraph{Checking every smaller size.}
+The coverage argument of D16, Section 4, yields the thirty sequences at nine and the full list at smaller sizes by including boundary rows, the unit-centre case, and \(U\) plus one representative of each residual orbit at populations zero through five. Include \(2U\) for the residual hole. There are exactly three extra sequences beyond the thirty. Their normalized profiles in the notation of D16, Eq. (7), are displayed for reproducibility.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ &a_0&a_1&a_2&a_3&(a_4-a_0-V_2)/2&a_5&E&(H-E)/2&V_1&V_2\\\hline
+ U&1&0&10&16&17&96&40&0&0&16\\
+ 2U&1&10&51&196&290&1422&0&0&16&0\\
+ \ttw{1234568f}&1&4&30&92&123&568&28&2&0&8
+\end{array}
+\]
+All three fail a gcd test. Among the thirty catalogue rows only ID 12 passes the first two tests together. This is \(\ttw{1248f124}\), already shown to fail at five. The exhaustion compares distinct sequences, so it applies even if nonisomorphic reports yield the same counts. This proves the individual population bound.
+
+\paragraph{Why two reports first suffice at six.}
+At population at most five the same reduction leaves the boundary point and unit segment, \(U\) and \(U+\delta_0\) up to relabelling. Indeed a boundary of dimension two requires at least six observations, and an interior unit centre requires at least seven. In the latter case the vertex with ten double-flip entries at least \(2/3\) and centre \(1/3\) certifies this directly. Boundary sequences have \(E=H=0\). The last two profiles have \(E=H=40\) and \(E=H=30\), respectively. Thus every numerator at these sizes is divisible by \((z+1)^2\) modulo five. All their periods modulo five are odd by \eqref{eq:individual}, whereas \(T(5)=150\). They also have a common proper annihilator modulo five obtained by cancelling this factor and reversing the quotient as in \eqref{eq:ann}. This completes Theorem~\ref{thm:common}.
+
+\paragraph{Why even a large individual report misses some recurrence.}
+A boundary sequence has polynomial degree at most two by D16, so \(h(1)=0\). For an interior report with some \(P_t=1\), the free choices satisfy \(3z+\sum_{i=1}^5 y_i=n\) with nonnegative integer entries. There are no other active inequalities. The series is
+\[
+ \frac{1}{(1-z)^5(1-z^3)},\qquad h(z)=(1+z)^2 .
+\]
+In all remaining interior cases \(R-U\) is real-feasible. Choose a rational table there and take a positive integer \(b\) clearing its denominators. At every scale divisible by \(b\), translation by the corresponding table injects the integer fibre of \(U\) into that of \(R\). By \eqref{eq:D}, the limit of \(a_n/n^5\) is \(h(1)/(12\cdot 5!)\), since the other poles have order at most two. The uniform report has \(h_U(1)=8\) by its ten counts, so \(h_R(1)\ge8\).
+
+In all cases some prime \(p\) divides \(h(1)\). At that prime a factor \(1-z\) cancels and the reversed quotient of \(D\) by this factor is an annihilator of degree nine. Thus no one report detects all common annihilators for every modulus. In particular the ten-word example has a smaller recurrence modulo two despite its period 24 there. This completes Theorem~\ref{thm:individual}.
+
+\paragraph{How the two short seeds complement one another.}
+The full period is their lcm even when both contribute something essential. The following returns show the cancellations at small prime powers.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Seed or family & 2 & 4 & 8 & 16 & 3 & 9 & 5 & 25\\
+\midrule
+\ttw{1248f}     &6&24&48&96&9&54&15&150\\
+\ttw{1248f3}    &8&16&32&192&18&54&150&750\\
+Common period   &24&48&96&192&18&54&150&750\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(\ttw{1248f3}\) the second third-root coordinate is \(8\) and the first is zero. The factor three therefore disappears modulo two, four and eight and reappears modulo sixteen. The two-adic valuations \(b_0,b_1,b_2,b_3\) are \(0,0,0,1\), so the power of two itself is always maximal. For \(\ttw{1248f}\) the valuations are \(0,1,1,2\), and the factor three persists because the second third-root coordinate is \(11\). These two examples illustrate why lifting the individual period by a fixed multiplier from the very first modulus would give wrong answers.
+
+\clearpage
+\section{Finite reproduction and boundaries of the argument}
+
+For any input, the arithmetic procedure requires its ten counts or a numerator. One can compute the costs in \eqref{eq:vals} by binary powering in the free rank-ten ring \(A\). Only primes \(2,3,5\) require those costs if the simpler formula for larger primes is used. The four tests in Section~\ref{sec:prime} require only gcds, repeated removal of specified prime factors and the first Taylor coefficients. No search over moduli is required.
+
+The independent program \ttw{check.py} regenerates the counts from the supplied representatives and verifies all thirty-three small profiles. It also checks the two short seeds, the ten-word seed, the eight-word near miss, and the earlier eleven-word witness \(\ttw{1248f9e6927}\). For these five it compares every predicted period modulo 1 through 256 with the first return of the state \((a_n,\ldots,a_{n+9})\). That return is computed by the integer recurrence alone. The lcm for the two short seeds and the individual periods for the ten- and eleven-word witnesses reproduce \eqref{eq:T}. Additional checks include numerators with signs, common prime factors and complete cancellation. Run \ttw{python3 -IB check.py} and compare with \ttw{Tests.json}.
+
+The finite checks address arithmetic and witnesses. The general period assertions follow from the arguments in the preceding sections. The reduction to the given denominator in the entire interior of the margin cone remains a written input from D05.
+
+\paragraph{An independent way to check the valuation step.}
+For a given numerator take its ten initial values \(a_0,\ldots,a_9\). The minimum of the valuations of the ten differences \(a_{n+gp^s}-a_n\) over \(0\le n\le9\) equals \(b_s\). Indeed, for each modulus \(p^j\) vanishing of those ten differences implies vanishing of all subsequent differences by the monic recurrence. By \eqref{eq:test} this is equivalent to divisibility by \(p^j\) of the remainder in \eqref{eq:vals}. The equivalence for every \(j\) gives the stated equality, including infinity. Thus a reader can check a small-prime valuation table directly in count coordinates.
+
+\begin{thebibliography}{9}
+\bibitem{kwong} Y. H. Harris Kwong. \emph{Minimum periods of partition functions modulo \(M\)}. Utilitas Mathematica 35 (1989), 3--8. See also the precise statement in \cite{mss}.
+\bibitem{mss} M. S. Mizuhara, J. A. Sellers and H. Swisher. \href{https://arxiv.org/pdf/1507.02260\#page=3}{\emph{A periodic approach to plane partition congruences}}, Definitions 2.1--2.2 and Theorem 2.3.
+\bibitem{D05} HopperLabs. \emph{Exact periods for six binary pair margins}. Working companion D05, Section 1, formula (1), 21 December 2026.
+\bibitem{D16} HopperLabs. \emph{The integer span of four-bit table counts}. Working companion D16, Sections 2--5, 21 December 2026.
+\end{thebibliography}
+\disclosure
+\end{document}

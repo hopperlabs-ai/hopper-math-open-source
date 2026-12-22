@@ -1,0 +1,329 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-14.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Integral Hodge classes on products of singular Kummer surfaces},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont K3 CORRESPONDENCES\quad / \quad \textbf{G41}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Integral Hodge classes on products of singular Kummer surfaces}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Integral Hodge classes on products of singular Kummer surfaces\par}
+\separator
+\kicker{Abstract}
+For K3 surfaces of Picard number twenty we study how much of the integral cycle problem can be transferred to products of elliptic curves. A rational embedding test and odd-degree torsors extend the common-quotient construction. For Kummer surfaces, where the odd transfer has a local obstruction, we give a corrected pushforward that keeps track of divisibility on entire tensors.
+\kicker{Scope of the result}
+The results include every pair of singular Kummer surfaces, all cubes, and all powers when the primitive discriminant is odd. In the last setting the general product problem reduces to four-factor classes. We determine their exact order modulo products of smaller Hodge tensors. The corresponding order modulo all cycles divides two.
+\kicker{A point to check}
+An auxiliary integral Hodge map is used only to form an input on an abelian variety. Its algebraicity is never required. The integral cycle argument uses a separate correspondence with a visible denominator. Part II, §§3--4 isolates the two sources of cancellation. The comparison with earlier work on CM products is in G32.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · Odd-degree transfers and their local obstruction}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · Integral pushforwards and matching on elliptic factors}\par}
+{\small\sffamily\hyperlink{entry3}{Part III · A four-factor criterion at odd primitive discriminant}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · Odd-degree transfers and their local obstruction}
+\subsection{1. Transfer when an odd-degree change of surface is allowed}
+
+We work over \(\mathbb C\) with smooth projective varieties. Integral Hodge classes are taken in Betti cohomology. Algebraic means in the image of the cycle map with integer coefficients. All factors may be repeated. A singular K3 is a K3 surface of Picard number twenty. For a K3 or abelian surface \(S\) of maximal Picard number, write
+\fitmath{H_S=H^2(S,\mathbb Z),\qquad N_S=\operatorname{NS}(S),\qquad T_S=N_S^\perp .}
+ The rank-two lattice \(T_S\) is positive and even. Orient it by the real and imaginary parts of a holomorphic two-form. Write \(Q\) for half its self-pairing, \(g\) for the gcd of the coefficients of \(Q\), and \(\Delta=\det T_S\).
+
+The required inputs from G32 are the mixed-order theorem of \href{https://github.com/tavisrudd/elliptic-integral-hodge/blob/v0.1.0/sections/05-all-degrees.tex\#L47-L118}{Rudd, Lemma 5.2} and \href{https://zenodo.org/records/25227105}{Geiger, Theorem A} proved there in Part I, the order-three embedding criterion of Part II, and the common quotient, integral lift and descent lemmas in Part III. We refer to a part of G32 explicitly whenever we invoke its geometric construction.
+
+Call a singular K3 surface \(X\) eligible here if \(g\) is odd and at least one of the two forms
+\fitmath{Q,\quad 5Q                                           \qquad(1)}
+ embeds \textbf{rationally} into \(xy+z^2+zw+w^2\). Here the target is the quadratic form of the even lattice \(U\oplus A_2\), where \(U\) is the hyperbolic plane and \(A_2\) the positive root lattice.
+
+\textbf{Theorem 1.} Integral Hodge classes are algebraic on every product of eligible surfaces and CM elliptic curves. In the presence of other singular K3 factors, the latter alone need be counted in the power-of-two bound (2) of G32, Part III, Proposition B. Thus on each integral Künneth component a sufficient multiplier is \(2^j\), with \(j\) the number of ineligible K3 factors active in degree two.
+
+The criterion has a finite local test. Write \(Q(s,t)=A s^2+Bst+Ct^2\), \(K=\mathbb Q(\sqrt{-\Delta})\), \(K_3'=\mathbb Q(\sqrt{-3})\). For each single choice \(m=1,5\), impose the following conditions at odd primes.
+
+\begin{itemize}
+\tightlist
+\item
+  At each \(p\equiv2\bmod3\) for which \(K\otimes\mathbb Q_p\) is the unramified quadratic field, \(v_p(mA)\) must be even. It suffices to check such primes dividing \(mA\).
+\item
+  At 3, only when \(\Delta/3\) is a square in \(\mathbb Q_3^\times\), require \((mA)3^{-v_3(mA)}\equiv1\bmod3\).
+\end{itemize}
+
+With odd content these conditions are equivalent to the rational embedding of \(mQ\). For instance \(Q=2s^2+9t^2\) fails the integral cubic test at 3 but passes here with \(m=1\). Its rational plane is that of \(2s^2+t^2\). Another example is \(Q=5(s^2+st+2t^2)\), with \(\Delta=175\). At 5, the field \(\mathbb Q(\sqrt{-7})\) is unramified quadratic, so \(m=1\) fails even rationally. For \(m=5\) the plane is that of \(s^2+st+2t^2\), which passes the original test.
+
+\textbf{Proof of the test.} A binary plane embeds in \(U_{\mathbb Q}\oplus (A_2)_{\mathbb Q}\) exactly when it represents a common nonzero rational value with \(A_2\). Necessity follows by killing the first hyperbolic coordinate and using positivity. For sufficiency, if the common value is \(c\) with corresponding \(A_2\)-vector \(v\), write the binary form as \(a x^2+bxy+cy^2\) after a rational basis change. The images \(e+a f,b f+v\) work for \((e,f)=1\) isotropic. Equivalently the difference of the binary form and \(A_2\) is rationally isotropic.
+
+Locally the nonzero values of \(mQ\) form \(mA\) times the norm group of \(K\), by completing a square. Those of \(A_2\) are the norm group of \(K_3'\). Distinct nonsplit quadratic extensions of a local field have distinct index-two norm groups, by the quadratic Hilbert pairing, and a split algebra has full norm group. Thus the only condition is that \(mA\) be a norm where both fields coincide locally and are nonsplit. At an inert odd prime for \(K_3'\) the norm condition is even valuation. At 3, \(3\) is the norm of \(\sqrt{-3}\), and the unit norms are exactly the units congruent to 1 modulo 3 by reduction and square-root lifting. At 2, odd content provides a unit value of \(mQ\) and the unramified norm form \(A_2\) represents every unit. The real condition holds by positivity. Hasse--Minkowski for the difference form proves sufficiency globally, since neither of the two rational forms represents zero nontrivially. For the local symbols and the local-to-global theorem see the Hilbert symbol formula and the Hasse principle in \href{https://doi.org/10.1007/978-1-4684-9884-4}{Serre, \emph{A Course in Arithmetic}, Chapters III--IV}.
+
+\subsection{2. Odd indices are realized by actual correspondences}
+
+\textbf{Lemma 2.} Let two positive oriented even binary lattices lie in the same oriented rational plane and agree over \(\mathbb Z_2\). Their singular K3 surfaces are joined by a chain of dominant rational maps of odd degree with either direction permitted at each step.
+
+\textbf{Proof.} Their intersection has odd index in each. Break each inclusion into prime-index inclusions by a composition series. Each intermediate lattice is integral and even, with the orientation and period induced from the same rational plane. Consider a step \(T'\subset T\) of odd prime index \(p\). The surface \(S\) with lattice \(T\) has a Jacobian elliptic fibration. For example it has an Inose model by \href{https://arxiv.org/pdf/1609.05312\#page=9}{Kuwata--Utsumi, Theorem 7.1}. Choose \(\alpha:T\to\mathbb Z/p\subset\mathbb Q/\mathbb Z\) with kernel \(T'\). By the Brauer and Tate--Shafarevich identifications this gives an elliptic K3 torsor \(S'\) over that fibration. The multisection index is \(p\), and \(T_{S'}\simeq\ker\alpha\) as integral Hodge lattices. The surface here is the smooth relatively minimal model of the torsor. See \href{https://arxiv.org/pdf/2303.16638\#page=12}{Meinsma--Shinder, (4.1) and Lemma 4.4, especially (iii)--(iv)}. The classification of singular K3 surfaces identifies the torsor with the surface for the oriented lattice \(T'\). On the generic fibre choose a degree-\(p\) divisor \(D\) over the base field using the index. The map \(z\mapsto[pz-D]\) to the Jacobian has degree \(p^2\) since over the algebraic closure it is a translate of multiplication by \(p\). It defines the required rational map \(S'\dashrightarrow S\). This proves the lemma without asserting that any prescribed marking is induced by the graph.
+
+\textbf{Lemma 3.} Suppose \(T\) has odd content and embeds rationally in \(L=U\oplus A_2\). There is a positive even lattice \(T'\) in its rational plane, equal to \(T\) over \(\mathbb Z_2\), which embeds primitively in \(L\).
+
+\textbf{Proof.} Fix the rational embedding. At 2 the explicit unit argument in G32, Part II, §3 gives a primitive local embedding of \(T_2\) in \(L_2\). An isometry over \(\mathbb Q_2\) carries the prescribed rational embedding to this one by Witt extension. Pull \(L_2\) back by this isometry and keep \(L_p\) unchanged elsewhere. The resulting genus lattice \(L'\) is defined over \(\mathbb Z\) by intersecting the local specifications. As in G32, Part II, §4, it has determinant \(-3\), signature \((3,1)\), and a rational isotropic line. For a primitive isotropic vector \(v\) of divisibility \(e\), use a basis starting with \(v\). Expanding the Gram determinant down its first column and along the remaining first row shows \(e^2\mid3\), hence \(e=1\). A vector pairing to one with \(v\) may be made isotropic by subtracting an integral multiple of \(v\). Splitting off a hyperbolic plane leaves the unique positive even binary lattice of determinant three. In a reduced basis the half-pairing has coefficients \(|B|\le A\le C\), so \(3=4AC-B^2\ge3A^2\), forcing \(A=C=1,\ |B|=1\). Thus \(L'\simeq L\). The intersection of \(L'\) with the image of the rational plane gives \(T'\), primitive by construction, equal to \(T_2\) locally by primitivity of the chosen 2-adic embedding. This proves the lemma.
+
+\textbf{Proof of Theorem 1.} When \(m=5\), first pass from the Inose elliptic K3 \(F^{(1)}\simeq X\) to \(F^{(5)}\) by the degree-five base change. The equation and \href{https://doi.org/10.1017/nmj.2016.56}{Kumar--Kuwata, Theorem 2.5, citing Shioda} give the scaled transcendental lattice. In fact only the rational scaling and odd content are needed. Both follow from degree five and the two graph maps on the transcendental parts. Pullback injects and is onto rationally since its image contains the holomorphic line and the transcendental structure is minimal. Its form is multiplied by five, and pushforward composed with pullback is five on this part. In particular the embedding by pullback is an isomorphism over \(\mathbb Z_2\).
+
+Apply Lemmas 3 and 2 to the resulting surface, or to \(X\) directly when \(m=1\). This reaches a surface with the primitive cubic embedding. For any step \(f:V\dashrightarrow W\) of odd degree \(d\), the graph and its transpose compose to \(d\) times the identity on the rational transcendental parts in either direction. Resolve the map by point blowups, whose added classes are algebraic, and apply the degree formula. Transcendental parts are preserved by adjunction with divisors. The same conclusion holds for the composite correspondence, with multiplier the product of the degrees. By G32, Part III, Proposition A the K3 surface obtained at the end has a common degree-three quotient with a CM abelian surface. Thus each eligible surface admits integral algebraic correspondences to and from a CM abelian surface with composite an odd multiple of the identity on \(T\).
+
+The difference from the same multiple of the identity on all of \(H\) is a sum of integral divisor correspondences. Indeed it kills \(T\) and preserves the rational divisor space, hence belongs to \(\operatorname{Hom}(H/T,N)=N\otimes N\) by unimodularity and saturation. Expand these identities slot by slot as in G32, Part II, §2. This gives an odd multiplier on products of eligible surfaces and CM elliptic curves by mixed CM divisor generation. The classical transfer supplies a power of two so the two multipliers are coprime. In a product with other singular K3 surfaces apply the one-sided maps of G32, Part III, §6 on the latter slots first, using the eligible product theorem on the result. This proves both assertions. \(\square\)
+
+\subsection{3. An obstruction even to sums of factorizations}
+
+We now ask when sums of composites on single surfaces can act by an odd scalar. The restriction on that method leaves the existence of other algebraic cycles open.
+
+For each maximal Picard surface \(S\), put \(a=v_2(g)\), and write
+\fitmath{-\Delta/g^2=f^2 D_K,\qquad c=v_2(f),}
+ where \(D_K\) is the fundamental discriminant of \(K\). Over \(\mathbb Z_2\), put \(\mathcal O=\mathcal O_K\otimes\mathbb Z_2\) and \(R_c=\mathbb Z_2+2^c\mathcal O\).
+
+\textbf{Proposition 4.} Suppose \(X,Y\) have data \((a,c)\), \((b,d)\) respectively and the same imaginary quadratic field. Let \(F:H_X\to H_Y\), \(G:H_Y\to H_X\) be integral Hodge maps. The action of \(GF\) on \(T_X\) is multiplication by a scalar in
+\fitmath{2^{\,|d-c|+|a+c-b-d|}\mathcal O
+                         \ \subseteq\ 2^{\,|a-b|}\mathcal O .                     \qquad(2)}
+ Different fields give zero. In particular, for even content \(g_X\) no finite sum of such factorizations through surfaces of odd content can act by an odd integer on \(T_X\). The exclusion also holds for maps integral only at 2.
+
+\textbf{Proof.} Hodge maps preserve the two transcendental and divisor summands rationally. The image of \(H_S\) in the rational transcendental plane by orthogonal projection is \(T_S^\vee\) since \(T_S\) is primitive and \(H_S\) unimodular. Thus \(F\) and \(G\) on those planes preserve both the respective lattices and the respective duals.
+
+Choose an oriented integral basis in which the primitive form \(Q/g\) has odd first coefficient \(u\), using one of \((1,0),(0,1),(1,1)\) as first vector. If the middle coefficient is \(v\), put \(\tau=(-v+\sqrt{-\Delta/g^2})/(2u)\). Identifying \((x,y)\) with \(x-\tau y\) realizes \(Q\) as \(gu\) times the norm. This norm-coordinate identification reverses the given orientation in both planes, so both Hodge lines receive the same convention. It is separate from the elliptic period choice in Part II. The module \(\mathbb Z_2+\mathbb Z_2\tau\) is an order since trace and norm of \(\tau\) are 2-integral. Its discriminant is \(f^2D_K/u^2\), so it equals \(R_c\) by index in the quadratic integer algebra. Its dual under the binary bilinear form is \((2^{a+c}\sqrt{D_K})^{-1}R_c\), up to a 2-adic unit. This follows either from the basis \(1,\tau\) and the trace pairing or from the generator \(\tau-\bar\tau\) of the different. The two isotropic complex lines are the two Hodge lines, with the same labeling by the chosen orientation in both surfaces. Consequently rational Hodge maps of the planes are scalar multiplications by \(K\), as is seen by diagonalizing over \(K\) and conjugating. For different fields a rational map would have to be zero, since one can exchange the two lines on one side alone by Galois action.
+
+If \(\lambda\) is the scalar of \(F\), preservation of both lattices gives
+\fitmath{\lambda R_c\subset R_d,\qquad
+       \lambda R_c\subset 2^{a+c-b-d} R_d .}
+ The first condition forces \(\lambda\in2^{\max(d-c,0)}\mathcal O\). Indeed \(\lambda\in R_d\) by testing 1. Writing \(\mathcal O=\mathbb Z_2+\mathbb Z_2\omega\), testing \(2^c\omega\) forces the scalar coefficient of \(\lambda\) to be divisible by \(2^{d-c}\) if \(d>c\). The second condition imposes the same test after rescaling. The lower exponent on \(\lambda\) is therefore
+\fitmath{\max(d-c,0)+\max(a+c-b-d,0).}
+ Adding the reverse bound yields (2) even for the split quadratic algebra. The triangle inequality and closure under addition give the final conclusions. \(\square\)
+
+\textbf{Sharpness for Hodge maps.} The scalar bound in (2) is attained at the level of integral Hodge maps localized at 2. Take the pure power of two at each indicated lower exponent. This satisfies both inclusions. Any rational Hodge map between the two planes satisfying both inclusions extends to the full local Hodge modules by lifting the resulting homomorphism of discriminant groups along the unimodular gluings as in G32, Part III, §6. No algebraicity of these lifts is asserted.
+
+Proposition 4 shows why even content calls for a different method. Part II uses divisibility of entire tensors and descent on products in place of an odd single-slot factorization.
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · Integral pushforwards and matching on elliptic factors}
+\subsection{1. What changes on a Kummer surface}
+
+Use the notation of Part I, including the exponents \(a=v_2(g)\) and \(c=v_2(f)\). Thus
+\fitmath{Q_X(s,t)=A s^2+Bst+C t^2,\qquad
+ \Delta_X=4AC-B^2,\qquad
+ -\Delta_X/g_X^2=f_X^2D_K.}
+ The condition \(a_X>0\) characterizes the Kummer surfaces among singular K3s. We verify this in §2. The obstruction in Part I applies to all of them. To overcome it we retain each of the two elliptic factors supplied by the Kummer description and count powers of two across a whole Hodge tensor.
+
+\textbf{Theorem A.} The integral Hodge conjecture holds in every degree on the following products.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every pair of singular Kummer surfaces.
+\item
+  Every triple of singular Kummer surfaces with a common \(c_X\) within each imaginary quadratic field. In particular every singular Kummer cube is included, even for ramified fields and nonmaximal CM orders.
+\item
+  Every finite product of singular Kummer surfaces with \(\Delta_X/g_X^2\) odd for each and \(a_X\) constant within each field. In particular this includes all powers of every singular Kummer surface with odd primitive discriminant. More generally within each field one may allow a single factor above and a single factor below a common value of \(a_X\).
+\end{enumerate}
+
+For example all powers with \(Q_X=2^a(s^2+st+t^2)\), \(a\ge1\), are included. The cubic test of G32, Part II excludes every one of these. A cube with \(Q_X=2(s^2+t^2)\) is covered by part 2 even though its primitive discriminant is even.
+
+\textbf{Theorem B.} For \(r\ge1\) singular Kummer factors in one field, in the component with all slots of degree two the cycle cokernel is annihilated by
+\fitmath{\begin{cases}
+  2^{\max(0,\lfloor r/2\rfloor-1)}
+          &\text{if } \min_i(c_i+a_i)>\max_i c_i,\\
+  2^{\max(0,r-2)} &\text{always}.
+ \end{cases}                                                              \qquad(1)}
+ If all primitive discriminants are odd, a sufficient multiplier is \(2^{\lfloor r/4\rfloor}\), refined in Part III, §7. In this last case the only generators left to decide in arbitrary products are specific four-slot tensors with a strict separation of two pairs of exponents. Each has twice its class algebraic. Theorem D in Part III gives its exact order modulo products of smaller Hodge tensors. The comparison with all algebraic cycles is treated separately.
+
+Use these bounds on the active Künneth slots, dropping units and point classes. If more than one CM field occurs, the separate bounds multiply, by G32, Part III, §8. Section 4 also gives bounds with extra CM elliptic curves or non-Kummer singular K3 factors.
+
+\subsection{2. A corrected integral transfer out of a product of elliptic curves}
+
+Choose an oriented basis giving \(A/g_X\) odd, possible by evaluating the primitive form on \((1,0),(0,1),(1,1)\). Put \(D=-\Delta_X\), take the positive imaginary square root, and define
+\fitmath{\tau=\frac{B+\sqrt{D}}{2A},\qquad
+        \eta=\frac{-B+\sqrt D}{2},\qquad
+        E=E_\tau,\qquad F'=E_\eta ,}
+ where \(E_z=\mathbb C/(\mathbb Z+\mathbb Z z)\). Use the Shioda--Mitani construction, comparing \href{https://arxiv.org/pdf/math/0612396\#page=3}{Schütt, (4) and Theorem 6} with the middle coefficient replaced by \(-B\). The sign implements our orientation \((\Re\omega,\Im\omega)\).
+
+\textbf{Check of the marking.} On \(A'=E\times F'\), take degree-one classes \(e,f,e',f'\) dual to the ordered periods in the two factors. Write juxtaposition for cup product and take \(efe'f'\) as the positive volume. Since \(\eta=A\tau-B\) and \(\tau\eta=-C\),
+\fitmath{\begin{aligned}
+ \omega&=(e+\tau f)(e'+\eta f')=U+\tau V,\\
+ U&=ee'-Bef'-Cff',\qquad V=fe'+Aef'.
+\end{aligned}}
+ The two coefficients of \(ee'\) and \(fe'\) give a unit minor, so \(U,V\) span the full integral lattice of their rational plane. Its orthogonal complement is exactly the rational divisor space by the theorem on \((1,1)\)-classes. We get \(U^2=2C\), \(V^2=2A\) and \(U\cdot V=-B\). Since \(\Im\tau>0\), the ordered basis \((V,-U)\) has the prescribed orientation and half-pairing \(As^2+Bst+Ct^2\). This proves the oriented identification \(T_{A'}\simeq T_X\). Reversing the signs of \(B\) in both periods without changing the orientation would realize the inverse form class in general. For instance \(2(3s^2+st+2t^2)\) distinguishes the choices. Its shortest vectors are precisely \(\pm(0,1)\), by completing the square. An orientation-reversing integral automorphism would send \((s,t)\) to \((-\epsilon s,bs+\epsilon t)\) with \(\epsilon=\pm1\). Preserving the middle coefficient requires \(-1+4b\epsilon=1\), which has no integral solution.
+
+Assume \(a_X>0\). Applying the same formulas to \(Q_X/2\) gives \(A_0=E\times F\) with \(F=E_{\eta/2}\), and \(T_{A_0}(2)\simeq T_X\). The identity on the universal covers gives a degree-two isogeny
+\fitmath{u:A'\longrightarrow A_0 .}
+ For the Kummer map \(q:A_0\dashrightarrow \mathrm{Km}(A_0)\), the graph pushforward identifies \(T_{A_0}(2)\) with the transcendental lattice of the Kummer and embeds \(H_{A_0}(2)\) primitively in the middle lattice. See \href{https://doi.org/10.1216/RMJ-2016-46-4-1141}{Garbagnati--Sarti, Lemma 2.5 and Proposition 2.6}. The oriented classification of singular K3s, for instance \href{https://arxiv.org/pdf/1609.05312\#page=9}{Kuwata--Utsumi, Theorem 7.1}, identifies this Kummer with \(X\). Conversely the same scaling formula for any singular Kummer implies even content.
+
+Here is a check of the primitivity input. The complement of the sixteen exceptional curves has fundamental group \(\mathbb Z^4\rtimes C_2\), since the universal cover is real four-space with the lifts of the two-torsion removed. Its abelianization has order \(2^5\). As in G32, Part III, §4, the saturation of the sixteen exceptional classes has that index over \(A_1(-1)^{16}\), hence discriminant \(2^6\). Its orthogonal complement has rank six and the same discriminant. The image \(q_*H_{A_0}\) lies in this complement and has determinant of absolute value \(2^6\) by the transfer identity \(q^*q_*=2\) on middle cohomology. Thus it is the whole complement.
+
+The pullback \(u^*:T_{A_0}\to T_{A'}\) multiplies the form by two and is bijective by comparing the determinants above. The map
+\fitmath{v=q_*(u^*)^{-1}:T_{A'}\longrightarrow T_X}
+ is an integral Hodge isometry. The algebraic correspondence \(b=q_*u_*\) restricts to \(2v\) on this plane.
+
+\textbf{Lemma C.} There is an integral algebraic correspondence \(P\) on \(X\) acting identically on \(T_X\) such that
+\fitmath{\psi=\tfrac12 P b:H_{A'}\longrightarrow H_X             \qquad(2)}
+ is an integral Hodge map. The proof needs no division of the correspondence \(Pb\) in a Chow group.
+
+\textbf{Proof.} Work first modulo two. Put \(W=\mathrm{im}(b\bmod 2)\subset H_X/2H_X\). The image is in \(N_X/2N_X\). Indeed \(b^t\) restricts to \(2v^{-1}\) on \(T_X\), by adjunction and the isometry. Thus \(W\) is orthogonal to \(T_X\bmod 2\), whose orthogonal complement is the reduction of \(N_X\) by unimodularity and primitivity.
+
+In addition \(W\cap(T_X\bmod 2)=0\). If \(q_*u_*z\equiv q_*t\bmod 2H_X\) for \(t\in T_{A_0}\), primitivity of \(q_*H_{A_0}\) gives \(u_*z\equiv t\bmod 2H_{A_0}\). Applying \(u^*\) gives \(u^*t\equiv0\), since \(u^*u_*=2\) on the abelian middle cohomology by translation invariance. The restriction of \(u^*\) identifies the two primitive transcendental lattices, so \(t\in 2T_{A_0}\), proving the claim.
+
+Hence the pairings of \(N_X\bmod 2\) with \(W\) span \(W^*\). Choose divisor lifts \(z_i\) of a basis of \(W\) and divisor lifts \(w_i\) of a dual family of functionals. Set
+\fitmath{P(h)=h-\sum_i (h,w_i)z_i .}
+ This acts through the middle diagonal minus integral divisor correspondences, fixes \(T_X\), and kills \(W\) modulo two. It gives (2). \(\square\)
+
+Use the integral extension lemma of G32, Part III, §6 to lift \(v^{-1}\) to an integral Hodge map \(C:H_X\to H_{A'}\). Postcompose with the integral Künneth projection to \(H^1(E)\otimes H^1(F')\), which still contains \(T_{A'}\), so no other elliptic degrees occur in this step. Then
+\fitmath{\operatorname{id}_{H_X}=\psi C+D_X,
+                         \qquad D_X\in N_X\otimes N_X .                          \qquad(3)}
+ Indeed the difference is integral, kills \(T_X\), and has image in \(N_X\). Use \((H_X/T_X)^*=N_X\) by unimodularity. Equation (3) is an identity on integral Hodge structures. In applying it, \(C\) is used only to produce input Hodge classes on the auxiliary product. The proof of algebraicity below uses the displayed algebraic numerator of \(\psi\) on entire tensors.
+
+\subsection{3. How many factors of two the isogenies supply}
+
+Fix one CM field \(K\) and a local ring \(R\) of its integer ring over 2. Extension from \(\mathbb Z_{(2)}\) to \(R\) is faithfully flat. This extension preserves intersections of integral lattices with rational Hodge subspaces, by saturation. Use the mixed CM basis in G32, Part I, §3, whose two eigenvectors \(x,y\) in a slot can be normalized as \(x=e,\ y=e+\lambda f\). Here the parameter \(\lambda\) is the difference of the conjugate periods in the basis \(1,z\) of the elliptic lattice. Both periods are integral over \(R\) in the chosen models. In fact \(\tau\) solves the primitive equation with odd leading coefficient, and \(\eta,\eta/2\) solve the equations for the second Shioda--Mitani periods. More explicitly the two eigenvectors in the dual basis are \((1,z),(1,\bar z)\), with \(f=(0,1)\).
+
+Set \(v(\lambda)=v(\sqrt{D_K})+h\,v(2)\), with \(v\) the local valuation. We call the nonnegative integer \(h\) the height of this elliptic slot. The heights of \(E_i,F_i',F_i\) are respectively
+\fitmath{c_i,\qquad c_i+a_i,\qquad c_i+a_i-1                      \qquad(4)}
+ by the explicit formulas for the periods. This counts conductor powers even when 2 ramifies. For an additional CM elliptic curve one can use its usual quadratic period with primitive leading coefficient odd, and the height is the 2-adic valuation of its conductor.
+
+The pushforward by \(u_i\) is the identity on the \(E_i\) leg. On the \(F_i'\) leg it multiplies the first coordinate by 2 and leaves the second unchanged, since the pullback matrix in the dual bases is \(\mathrm{diag}(1,2)\). It sends both eigenvectors to twice the corresponding eigenvectors on \(F_i\). Mark the \(F_i'\) legs. All marked heights decrease by one in the target and all other heights stay fixed.
+
+The Hodge lattice is spanned by products on disjoint pairs of the two types
+\fitmath{x_i y_j,\qquad
+        \frac{y_i x_j-x_i y_j}{\lambda_{\rm low}} ,                             \qquad(5)}
+ where \(\lambda_{\rm low}\) comes from the endpoint of smaller height, either one in case of equality. Here juxtaposition denotes a tensor product on distinct labelled slots, written in the order of the slots. The pairs lie in the scalar extension of the rational Hodge subspace. The same assertion on the target, and the saturation statement on both sides, follow from G32, Part I, §3. For a pair with \(s\) marked legs, the first type contributes \(2^s\) under the product of pushforwards. The second contributes \(2^s\) up to a unit unless the smaller height in the pair has decreased, in which case it contributes \(2^{s-1}\) up to a unit. This follows by taking the ratio of the new and old denominators in (5).
+
+Define a graph on the elliptic legs. Join any two marked legs. Join a marked leg to an unmarked leg if the marked height is at most the unmarked height. No other edges are present. Let \(L\) be its maximum number of disjoint edges. A loss of one factor in (5) needs an edge of this graph. Thus, if there are \(k\) marked legs, the product of the isogeny pushforwards carries the entire integral Hodge lattice into
+\fitmath{2^{k-L}\operatorname{Hdg}(\text{target}) .           \qquad(6)}
+ This follows also over \(\mathbb Z_{(2)}\) by faithful flatness. In the integer version the only denominator requested is a power of two. The divided class is still Hodge by saturation. For any subset of surface slots obtained by contracting with divisors, the same argument uses the induced graph, so its matching number is at most the original \(L\).
+
+\textbf{Computing the matching number.} Let \(m_v\) count marked legs below height \(v\), and let \(n_v\) count unmarked legs of height at least \(v\). Write \(\mu\) for the largest possible number of disjoint pairs each joining a marked leg to an unmarked leg along an edge. For \(k\) marked legs one has
+\fitmath{\mu=\min_v(m_v+n_v),\qquad L=\left\lfloor\frac{k+\mu}{2}\right\rfloor .}
+ It suffices to take the marked heights and one number larger than every height as thresholds, also when \(k=0\). To see the first formula, temporarily discard marked-marked edges. Every remaining matching uses at most \(m_v+n_v\) edges, since the indicated vertices cover them. Visit marked legs in decreasing height, matching one whenever an eligible unmarked leg is free. All previously used legs were eligible at every subsequent step. Thus after processing the group at height \(v\), the number of unmatched marked legs seen so far is the maximum of its previous value and \(k-m_v-n_v\). At the end exactly \(\mu\) cross pairs have been made. Pairing the remaining marked legs among themselves realizes the displayed \(L\). A matching with \(u\le\mu\) cross pairs has size at most \(u+\lfloor(k-u)/2\rfloor\), proving equality.
+
+\subsection{4. Descent and the bounds}
+
+First take \(r\) Kummer slots of degree two. Expand (3) in their tensor product acting on an integral Hodge class. Each \(D_X\) contracts with a divisor and reinserts a divisor. When \(k\) slots use \(\psi C\), their intermediate integral Hodge tensor on the \(A_i'\) has exactly the elliptic legs used in §3. In (2) the denominator is \(2^k\). Equation (6) supplies at least \(2^{k-L'}\) where \(L'\) is the matching number of the retained graph. The divided class on the product of the \(A_{0,i}\) is integral Hodge.
+
+When \(k>0\), the simultaneous-negation descent lemma of G32, Part III, §7, equation (8), gives one more factor of two modulo pure divisor tensors after \(\bigotimes q_{i*}\). The argument there represents the input by a polynomial in symmetric divisor classes, descends off the simultaneous fixed locus of inversion, and uses that the boundary in the target has dimension exactly the cycle dimension. This applies to the divided class, since the theorem on mixed CM divisors permits arbitrary endomorphism orders. The \(P_i\) are integral algebraic correspondences preserving divisors. Thus multiplication by
+\fitmath{2^{\max(0,L-1)}                                     \qquad(7)}
+ realizes every summand by integral cycles up to a rational pure divisor tensor. This includes the term with no retained slots. Summing, the residual pure divisor tensor is itself integral because the starting multiple and all constructed cycle classes are integral. The tensor product of the \(N_X\) is saturated since each is primitive. Hence this residual tensor is algebraic integrally as well.
+
+Under the first hypothesis of (1), only marked-marked edges occur and \(L=\lfloor r/2\rfloor\). For any nonempty set of Kummer slots, \(L\le r-1\). Indeed \(r\) disjoint edges would all need one marked and one unmarked endpoint. A marked leg of maximal height has strictly larger height than every unmarked one, by (4). This excludes such a matching. These facts prove (1), Theorem A(1) and Theorem A(2). The same arguments with all products reduced by field use the rational character-independence and saturated intersection proof of G32, Part III, §8.
+
+\textbf{Mixed version.} Allow \(m\) additional non-Kummer singular K3 slots of degree two and arbitrary external CM elliptic degree-one slots, all in the same field. Use the two unmarked elliptic legs of heights \(c_i,c_i\) on each non-Kummer slot via the classical order-two structure with \(T_{A'}\simeq T_{X_i}\). Its abelian surface can be chosen in the Shioda--Mitani model by the oriented classification of singular abelian surfaces. Apply \(2\operatorname{id}=f^*q_* C +D\) from G32, Part III, §6, again projecting \(C\) to the multilinear part. Mark only the original Kummer \(F_i'\) legs. Compute \(L\) on all the legs, including the external elliptic slots if present. A sufficient multiplier is
+\fitmath{2^{\max(0,m+L-1)} \quad\text{without external elliptic legs},\qquad
+   2^{m+L} \quad\text{with external elliptic legs}.                            \qquad(8)}
+ Indeed expansion adds a denominator \(2^m\). When there are no external legs, all remaining auxiliary surfaces have inversion quotients, so simultaneous descent applies to all of them together, followed by the additional \(f^*\) maps. The all-divisor remainder is handled as above. With external legs just use mixed CM algebraicity after (6), and no descent. One consequence is integral surjectivity for a singular Kummer and any number of CM elliptic curves whose 2-adic conductor exponents in its own field are all strictly less than \(c_X+a_X\).
+
+\clearpage
+\hypertarget{entry3}{}
+\section{Part III · A four-factor criterion at odd primitive discriminant}
+\subsection{5. When the primitive discriminants are odd}
+
+Assume all \(r\) slots are singular Kummers, all in one field, with \(\Delta_i/g_i^2\) odd. Thus \(c_i=0\), 2 is unramified in \(K\), and the \(a_i\) are positive. Work at the same local ring \(R\) as in Part II, §3.
+
+In \(T_i\otimes R\) the two isotropic eigenlines split integrally. To see this, write the primitive quadratic form as a unit times a quadratic norm over \(\mathbb Z_{(2)}\) using the period of Part II, §2. The conjugate roots differ by a unit since the primitive discriminant is odd. Hence the two factor coordinates give a basis, and the form is a unit times their product. The isotropic lines are precisely types \((2,0)\) and \((0,2)\). Denote primitive generators by \(t_i^+\), \(t_i^-\) and put \(d_i=2^{a_i}\). The dual of the original transcendental lattice over \(R\) is \(d_i^{-1}(T_i\otimes R)\).
+
+The middle lattice splits over \(R\) as eighteen divisor lines and two rank-two blocks. Each block has a basis \(n_i^\pm,h_i^\pm\) with \(n_i^\pm\) a divisor vector and
+\fitmath{t_i^\pm=n_i^\pm+d_i h_i^\pm .                           \qquad(9)}
+ Indeed orthogonal projection onto the transcendental space maps the middle lattice onto the full dual. Lift \(t_i^\pm/d_i\) to \(h_i^\pm\). The difference \(t_i^\pm-d_i h_i^\pm\) is integral and in the rational divisor space. These two divisor vectors are independent modulo the maximal ideal by primitivity of \(T_i\) and \(a_i>0\), so extend to a basis of \(N_i\otimes R\). Adding the two lifts then gives a basis of \(H_{X_i}\otimes R\). This uses no integral orthogonal decomposition along \(N_i\).
+
+Fix a choice of blocks, removing the eighteen ordinary divisor directions whenever selected. In each retained slot write \(n_i,t_i,h_i\) for the chosen sign. The rational Hodge tensors after scalar extension are exactly the span of the pure words with equally many \(t^+\) and \(t^-\) entries. This follows either by conjugation, which reverses all signs simultaneously, or by G32, Part III, §8. The block projections are integral and preserve this subspace. Thus the extended integral Hodge lattice is the direct sum of the saturated balanced intersections on the blocks.
+
+Set \((x_i,y_i)=(n_i,t_i)\) in a positive block and \((t_i,n_i)\) in a negative block. The required words have exactly \(b\) occurrences of \(y\), where \(b\) is the number of negative blocks. In either sign \(x_i,y_i\) have the form \(e_i,e_i+d_i f_i\) in a suitable integral basis. For a negative block use \(e_i=t_i,\ f_i=-h_i\). Order the blocks by decreasing \(a_i\). With \(s\) slots, an integral basis of the intersection is obtained by products of disjoint brackets
+\fitmath{[ij]=\frac{y_i x_j-x_i y_j}{2^{\min(a_i,a_j)}}                 \qquad(10)}
+ and individual \(x\) or \(y\) entries, with the indicated total count of \(y\).
+
+For precision, for each set \(J=\{j_1<\cdots<j_l\}\) with \(j_u\ge2u\) and \(l\le\min(b,s-b)\), pair each \(j_u\) with an unused earlier index outside \(J\) and use (10). Assign \(b-l\) of the remaining slots to \(y\) and all others to \(x\), choosing once for each \(J\). In order of increasing number of \(f\)\textquotesingle s and then lexicographic order on their indicator vectors with 0 first, the leading term has \(f\)-set \(J\) and coefficient \((-1)^l\). The ballot count is \(\sum_{l=0}^{\min(b,s-b)}(\binom sl-\binom s{l-1})=\binom sb\). The distinct unit pivots give a saturated lattice of the full rank, as in G32, Part I, §3.
+
+\subsection{6. A four-slot reduction}
+
+Give \(n\) weight zero and \(t^\pm\) weight \(\pm1\). An opposite-sign bracket has weight zero and is a two-slot Hodge vector. A same-sign bracket has weight equal to that sign. A basis element of §5 splits into the following pieces by pairing its positive and negative weight contributions arbitrarily.
+
+\begin{itemize}
+\tightlist
+\item
+  Individual \(n\)\textquotesingle s, opposite-sign brackets and pairs of opposite \(t\)\textquotesingle s.
+\item
+  One same-sign bracket times a single opposite \(t\).
+\item
+  Two same-sign brackets with opposite signs.
+\end{itemize}
+
+The first two types are integral combinations of cycle classes over \(R\) by Part II, §4 on at most three slots. The third involves four slots. Write \(i,j\) for the positive pair and \(k,l\) for the negative pair. Up to sign it is
+\fitmath{Z_{ij|kl}=
+      \frac{(t_i n_j-n_i t_j)(t_k n_l-n_k t_l)}
+           {2^{\min(a_i,a_j)+\min(a_k,a_l)}} .                               \qquad(11)}
+ If the intervals with endpoints \(a_i,a_j\) and \(a_k,a_l\) intersect, the ordinary two-row determinant identity expresses (11) as an integral combination of two products of opposite-sign brackets. Indeed in each cross matching the sum of the two minimum exponents is at least the original sum. To check it, order \(a_i\ge a_j,\ a_k\ge a_l\). Intersection gives \(a_i\ge a_l,\ a_k\ge a_j\), so the matching \(il,jk\) has sum \(a_l+a_j\) and \(ik,jl\) has at least that sum. The case of disjoint intervals is different.
+
+\textbf{Theorem D.} Suppose, after exchanging signs and relabeling if necessary, that
+\fitmath{a_i\ge a_j=H>K=a_k\ge a_l=L\ge1 .}
+ Modulo the \(R\)-span of external products of Hodge tensors on proper subcollections of these four slots, the tensor (11) has exact order
+\fitmath{2^{\min(H-K,L)} .                           \qquad(12)}
+ In the integral cycle cokernel tensored with \(R\), its order divides two.
+
+\textbf{Proof.} The same determinant identity expresses \(2^{H-K} Z_{ij|kl}\) as a difference of products of opposite brackets. Also \(2^L Z_{ij|kl}\) is a difference of triple Hodge tensors times divisor vectors, by expanding the second factor in (11). For the lower bound, in the rational basis of \(t\)\textquotesingle s and \(n\)\textquotesingle s take the coefficient of \(t_i n_j t_k n_l\). Its value in (11) is \(2^{-H-L}\). In every proper product it lies in \(2^{-\max(H,K+L)}R\). Indeed a pairing of two nontrivial pairs contributes denominators of exponent at most \(K+L\) by (10), since both must be opposite-sign pairs. A triple has at most one bracket in the basis of §5, so its exponent is at most \(H\), and a singleton must be a divisor. All other proper partitions satisfy the same bound. This argument also applies to projections of proper products from the entire middle lattices because the block projections preserve the saturated Hodge intersections. Since 2 is unramified, the difference \(H+L-\max(H,K+L)\) gives exactly the claimed order together with the two upper bounds. Finally Part II, (1) for four slots makes twice (11) algebraic, proving the last assertion. \(\square\)
+
+Thus the integral Hodge question for products with odd primitive discriminants reduces to (11) for strictly separated pairs, one field at a time. A positive answer on those four-slot tensors implies the result on all such products, by the displayed basis and exterior products. Conversely integral surjectivity on all the four-factor products would give these tensors after extension of coefficients. A sufficient multiplier on any particular product is \(2^q\), where \(q\) is the largest number of vertex-disjoint quartets whose exponents can be separated into two strictly disjoint intervals as in Theorem D. In particular \(q\le\lfloor r/4\rfloor\). With at most one outlier above and one below a common value no separated quartet exists. This proves Theorem A(3) and the remaining bound of Theorem B after faithful flat descent at 2 and the transfer of G32, Part II elsewhere.
+
+For a concrete remaining test take two surfaces with forms \(4(s^2+st+t^2)\) and two with \(2(s^2+st+t^2)\), choosing the two positive signs on the first pair. The proper-product index of this tensor is exactly two. The index calculation alone leaves the existence of a cycle supplying this tensor open. This particular CM field is inert at two.
+
+\subsection{7. Computing the number of separated quartets}
+
+Sort the exponents in the fixed field as \(\alpha_1\le\cdots\le\alpha_r\). The largest number \(q\) of disjoint quartets used above is the largest integer \(j\) with \(4j\le r\) for which
+\fitmath{\alpha_{2i}<\alpha_{r-2j+2i-1}
+                  \qquad(1\le i\le j).}
+ For sufficiency use the lowest \(2j\) and highest \(2j\) slots, paired consecutively in each list. The two pairs at position \(i\) then give the \(i\)-th quartet. Conversely take any \(j\) quartets and order them by the maximum of their lower pair. The \(i\)-th such maximum is at least \(\alpha_{2i}\). Every upper pair from positions \(i\) through \(j\) has both entries strictly above this maximum. Thus at least \(2(j-i+1)\) entries are strictly greater than \(\alpha_{2i}\), giving the displayed inequalities. The test detects equality of heights exactly. In particular, for \(r\ge4\) the case \(q=0\) is equivalent to \(\alpha_2=\alpha_{r-1}\).
+
+This value of \(q\) controls the multiplier from the indicated factorizations. It need not be the exponent of the full cycle cokernel. A test on a higher product may exhibit cycles invisible to any proper decomposition of a given tensor. A companion study of this question is G43.
+
+\subsection{8. Checks and dependencies}
+
+The file check-kummer.py in the checks folder compares the two sorted formulas with separate matching and packing searches. It also evaluates the lattice congruences of Part I and verifies the rational coefficient test for the separated four-slot tensor using a basis of proper products. These finite checks do not establish the existence of the K3 correspondences. The latter use the cited classification, elliptic torsors and the quotient and descent arguments of G32. Priority for the integral product statements has not been established by the comparisons here.
+\end{document}

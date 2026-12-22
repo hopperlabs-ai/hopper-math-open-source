@@ -1,0 +1,378 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-03.md for review status.
+\newcommand{\ArticleTitle}{A denominator bound for binary bipartite Markov width}
+\newcommand{\RunningTitle}{Uniform bounds for binary bipartite graphs}
+\newcommand{\SeriesLabel}{ALGEBRAIC STATISTICS  /  UNIFORM DEGREE BOUNDS}
+\newcommand{\ArticleStatus}{Working proof for independent review. The existence of a bound at fixed left size is known.}
+\newcommand{\ArticleAbstract}{For every \(q\ge1\), the binary graph model on \(K_{4,q}\) has Markov width at most \(75\,165\,762\,896\). More generally, writing \(F(p)=\sup_q\mu(K_{p,q})\), we show that \(\log_2\log_2 F(p)\le\tfrac12 p\log_2 p-p+\tfrac12\log_2 p+O(1)\). The proof selects one rational lift for each right vertex. A common denominator clears all these lifts at once, and a Euclidean estimate on their defining inequalities controls the integer rays shared by the vertices. A separate determinant argument gives a bound sensitive to \(q\).}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{AI-ASSISTED DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad Working referee edition, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip
+ \noindent{\sffamily\small\color{Dim}\textbf{Status.} \ArticleStatus\par}
+ \ruleline}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\NN}{\mathbf N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\T}{\mathcal T}
+\newcommand{\X}{\mathcal X}
+\newcommand{\w}{\mu}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\kk}{K_{p,q}}
+\newcommand{\cv}{\mathbf c}
+\newcommand{\ph}{\Phi}
+
+\section{The size of a uniform bound}
+
+A table on \(\kk\) is a multiset of binary words of length \(p+q\). Its report consists of the two-by-two tables at all \(pq\) edges. Two tables belong to the same \emph{fibre} when their reports coincide. A step of degree at most \(k\) removes at most \(k\) rows and inserts the same number of rows while preserving the report. Write \(\w(p,q)=\w(\kk)\) for the least \(k\) connecting every fibre by such steps. This is the row version of Markov width in Develin and Sullivant \cite[Theorem~1.2 and Definition~1.5]{ds}.
+
+Draisma and Oosterhof's stabilization theorem \cite[Theorem~1]{do} implies that \(F(p)=\sup_{q\ge1}\w(p,q)\) is finite for each \(p\), by gluing copies of \(K_{p,1}\) along their common independent part. Their Example~2 describes this graph operation at \(p=3\). Our question is quantitative. How large a bound is needed as \(p\) varies? In particular, can its main dependence be separated from the number of possible right vertices?
+
+\begin{theorem}\label{main}
+For every \(q\ge1\),
+\[
+                    \w(4,q)\le75\,165\,762\,896<2^{37}.
+\]
+With logarithms to base two, put \(\ph(p)=\tfrac12p\log p-p\). Then
+\[
+                   \log\log F(p)\le\ph(p)+\tfrac12\log p+O(1).
+\]
+\end{theorem}
+
+The numerical bound leaves a substantial gap from known examples. Our focus is the dependence on the size of the smaller part. The companion lower-bound manuscript treats the same extremum and distinguishes growth with \(p\) from growth in \(q\) at fixed \(p\).
+
+\subsection{The constants}
+
+Let \(p\ge2\) throughout unless otherwise stated. Define
+\[
+  \X=\{0,1\}^p,\qquad n=2^p,\qquad r=p+1,\qquad d=n-r.
+\]
+The \(r\times n\) matrix \(A\) has columns \(a_x=(1,x)^{\mathsf T}\) for \(x\in\X\), so has full row rank. For a basis \(B\) of \(r\) columns put \(e_B=\min\{k\ge1:kA_B^{-1}\ \text{is integral}\}\), and write
+\[
+                 E=\lcm_B e_B,\qquad
+                 M=\frac{r^{r/2}}{n},\qquad \delta=\lfloor M\rfloor .
+\]
+For each ordered list \(I\) of \(p\) distinct columns put \(c_I(x)=\det[A_I,a_x]\). Write \(c_I\) for the row of these values, and set
+\[
+  \rho=\max\left(1,\frac12\max_I\norm{c_I}_2\right),
+ \qquad H=n^{(p-1)/2}\rho^{\,d-1},\qquad U=d(d+1)EH .
+\]
+Only \(E\) can contribute the leading growth to the double logarithm. In particular, it is a common denominator for selected \emph{individual} lifts, independent of how many of them must be used.
+
+\begin{theorem}[Explicit estimates]\label{explicit}
+For \(p\ge2,q\ge1\),
+\begin{equation}\label{uniform}
+             \w(p,q)\le\max\{2,n(\rho U+d\delta)\}.
+\end{equation}
+For \(p\ge3\), put \(k_0=\min(n,r(q+1)+1)\). There is also a finite estimate
+\begin{equation}\label{finite}
+        \w(p,q)\le 2n(q+1)d\,M^{q+1}(1+q/4)^{k_0/2}.
+\end{equation}
+In particular \(\log\w(p,q)\le q\ph(p)+O(q\log p+2^p\log(q+1))\).
+\end{theorem}
+
+The proof uses the idea of passing from many local decompositions to a shared submove. Related common-submultiset arguments appear in Klein \cite[Lemma~2]{klein} and Cslovjecsek et al.\ \cite[Theorem~4.1]{cep}. We work with the local rational cones before decomposing their points into integer moves. This lets the denominators come from \(A\) itself. The centring in Section~\ref{sec:lift} and the common cone in Section~\ref{sec:common} are important for the explicit constant.
+
+\section{Projected moves and their cost}
+
+Temporarily label the rows with the same left word \(x\). Let \(h_x\) be their number, and \(b_{jx},f_{jx}\) the numbers with right bit \(j\) equal to one and zero, respectively. Thus \(b_j+f_j=h\). All nonnegative integer data satisfying these equations are realizable, since the labels for each right bit can be assigned independently on the \(h_x\) slots. The report is equivalent to \(Ah\) and all \(Ab_j\). The totals \(Af_j\) follow by subtraction.
+
+The difference between two such projected descriptions has the form
+\begin{equation}\label{eq:kernel}
+       G=(u,(w_j,t_j)_{j=1}^q),\qquad
+       Au=0,\qquad w_j+t_j=u,\qquad Aw_j=0 .
+\end{equation}
+Here \(At_j=0\) follows as well. Call one integer vector \emph{conformal} to another if each coordinate lies between zero and the corresponding coordinate of the latter, endpoints included. A nonzero integral solution of \eqref{eq:kernel} is \emph{primitive} if its only conformal integral solutions are zero and itself. Any solution splits into primitive conformal summands by induction on the sum of absolute values. The intermediate projected descriptions stay nonnegative because all coordinates move monotonically toward the target.
+
+\begin{lemma}[Lifting]\label{cost}
+If each coordinate of \(u,w_j,t_j\) is bounded in absolute value by \(B_0\) on primitive moves, then
+\[
+                 \w(p,q)\le\max(2,nB_0).
+\]
+\end{lemma}
+\begin{proof}
+Tables with identical projected descriptions are connected by swapping one right bit between two rows having the same left word. These degree-two steps give the required permutations of the labels separately in each column.
+
+Consider a feasible projected step and set \(a^-=\max(0,-a)\). At \(x\) choose
+\[
+              m_x=\max_j\{w_{jx}^-+t_{jx}^-\}
+                 =\max\{0,-u_x,\max_j(-w_{jx}),\max_j(-t_{jx})\}.
+\]
+The equality follows by considering the signs of the two addends of \(u_x\). Feasibility gives enough old rows of each bit type to meet the two required departures at each \(j\), so \(m_x\le h_x\). Use swaps to put the required departures of both types in the same \(m_x\) slots for every \(j\), filling any spare positions with available bits. Remove those slots. For each \(j\), add \(w_{jx}\) and \(t_{jx}\) to the removed one and zero counts. The resulting counts are nonnegative with sum \(m_x+u_x\), so are jointly realizable in that many new slots. The total number inserted equals the total removed, since \(\sum_x u_x=0\). This one step costs at most \(\sum_x m_x\le nB_0\), as claimed.
+\end{proof}
+
+\section{The matrix of the binary cube}\label{sec:lift}
+
+Replacing each nonconstant row \(x_i\) of \(A\) by \(1-2x_i\) gives a sign matrix \(D\) with \(DD^{\mathsf T}=nI_r\). On a square submatrix using all rows this multiplies the determinant in absolute value by \(2^p=n\). Hadamard's bound gives \(\abs{\det A_B}\le M\), whence
+\begin{equation}\label{E}
+       E\mid\lcm(1,2,\ldots,\delta),\qquad
+       \sqrt{\det(AA^{\mathsf T})}=n^{r/2-1}=n^{(p-1)/2}.
+\end{equation}
+There is an equivalent description of \(E\) using inverse denominators of nonsingular binary matrices of order \(p\). By complementing rows, translate one basis word to zero. Subtract its column from the others. These integral unimodular operations give a block diagonal matrix with blocks \(1\) and a nonsingular binary \(p\times p\) matrix. Every such binary matrix occurs, by appending the zero word.
+
+\begin{lemma}\label{moment}
+For every \(I\) as above,
+\[
+            \sum_{x\in\X}c_I(x)^2=
+                 \frac{1}{n}\det(D_I^{\mathsf T}D_I)
+                   \le\frac{r^p}{n}.
+\]
+When \(p=4\) this sum is at most \(32\).
+\end{lemma}
+\begin{proof}
+Let \(b\) be the signed vector of maximal minors of \(D_I\), so \(n c_I(x)=\pm b^{\mathsf T}D_x\) with a consistent sign. Squaring and summing uses \(DD^{\mathsf T}=nI_r\), and \(\norm b_2^2=\det(D_I^{\mathsf T}D_I)\) by Cauchy--Binet. Hadamard's inequality gives the displayed upper bound.
+
+For \(p=4\) the four sign columns have length squared five and pairwise inner products odd. The squared area of each of the first and last two-column parallelograms is at most \(25-1=24\). The squared four-volume is therefore at most \(24^2=576\), with equality requiring these two spans to be orthogonal, impossible because all cross inner products are odd. Every four-row minor of \(D_I\) is divisible by eight, as seen by subtracting one row from each of the other three. The Gram determinant is a multiple of \(64\), hence at most \(512\). Division by \(16\) proves the claim.
+\end{proof}
+
+The row \(c_I\) belongs to the row space of \(A\), by expansion in its final column. Consequently for any subset \(R\subseteq\X\) and \(v\in\ker A\),
+\begin{equation}\label{centre}
+      \sum_{x\in R} c_I(x)v_x
+     =\sum_x (\mathbf 1_R(x)-\tfrac12)c_I(x)v_x .
+\end{equation}
+The row on the right has norm \(\norm{c_I}_2/2\). This will bound the size of a lift and also the normals cutting out the cone where a lift has the desired signs.
+
+\section{Choosing a lift for each right vertex}
+
+We use two elementary facts about cones. A cone cut out by homogeneous linear equations and weak inequalities inside one closed orthant is pointed. Its nonzero rays may be normalized by setting the sum of the signed coordinates equal to one. This produces a bounded polytope. A point of the cone is a nonnegative combination of at most its dimension many extreme rays, by the vertex theorem and Carathéodory's theorem on the normalized slice. An extreme ray is determined up to scale by its active equalities. If their kernel had a second dimension, one could perturb the ray in both directions while preserving all the strict inequalities.
+
+Fix a primitive \(G\). For one right vertex suppress the subscript \(j\). Consider the cone
+\[
+  \C=\{(a,b,\tau): Aa=0,\quad a+b=\tau u,\quad \tau\ge0,
+       \quad a,b\text{ have the prescribed weak signs of }w,t\}.
+\]
+We impose equality to zero at any zero coordinate of \(w,t\). This cone has dimension at most \(d+1\), since \(a\in\ker A\) and \(b\) is determined by \(a,\tau\). Write \((w,t,1)\) as a nonnegative combination of at most \(d+1\) extreme rays.
+
+\subsection{Rays with zero last coordinate}
+
+Such a ray has form \((a,-a,0)\), with \(a\) a support-minimal dependence among columns of \(A\). Indeed any independent dependence on its support would allow the perturbation just described. Its primitive integer representative has \(\norm a_\infty\le\delta\). To see this, exclude one supported column and extend the remaining independent columns of the support to a basis of \(A\). Cramer's rule, multiplying by the determinant of that basis, gives a nonzero integer dependence with entries bounded by \(\delta\). Dividing by a common factor can only improve the bound.
+
+When \(u\ne0\), every coefficient of such a primitive ray in the local combination is less than one. Otherwise this ray in the chosen block, with zero in every other block and zero at the hub, is a proper nonzero conformal integral submove of \(G\). There are at most \(d\) zero-last-coordinate rays in the combination, since at least one positive-last-coordinate ray is needed.
+
+When \(u=0\), a primitive \(G\) has just one nonzero block. In that block decompose \(w=-t\) in its orthant inside \(\ker A\) into at most \(d\) primitive integer rays as above. If any coefficient is at least one, primitivity forces equality with that ray. Otherwise the triangle inequality gives the same bound \(\norm w_\infty\le d\delta\). This case already satisfies \eqref{uniform} after Lemma~\ref{cost}.
+
+\subsection{Normalized positive rays}
+
+Assume \(u\ne0\). Normalize every positive-last-coordinate ray to \(\tau=1\). Its point \((a,b)\) then has \(a+b=u\). Let \(T\) consist of positions where both entries are nonzero. The columns \(A_T\) are independent. A dependence would permit opposite perturbations of \(a,b\) on \(T\) with \(\tau\) unchanged, contradicting extremality.
+
+Extend \(T\) to a basis \(B\) of \(A\). At each position outside \(B\), one of the two entries is zero. Let \(R\) be the positions there with \(a_x=u_x\), assigning ties arbitrarily. Let \(S\) be the rest outside \(B\). For any \(v\in\ker A\) the following linear map \(\mathcal L\) reproduces the selected point at \(v=u\).
+\begin{equation}\label{liftmap}
+\begin{array}{c|cc}
+ &a(v)&b(v)\\\hline
+ R&v_R&0\\
+ S&0&v_S\\
+ B&-A_B^{-1}A_Rv_R&-A_B^{-1}A_Sv_S
+\end{array}
+\end{equation}
+Indeed \(a(v)+b(v)=v\) because \(Av=0\), and \(Aa(v)=Ab(v)=0\). On a basis coordinate \(x\in B\), Cramer's rule writes the two entries as sums on \(R,S\) of the form in \eqref{centre}, divided up to sign by \(\det A_B\). The cofactor row uses \(I=B\setminus\{x\}\). In particular
+\begin{equation}\label{mapbound}
+            \norm{\mathcal L(v)}_\infty\le\rho\norm v_2.
+\end{equation}
+For integer \(v\), the pair \(\mathcal L(Ev)\) is integral by the definition of \(E\).
+
+In our conic combination the coefficients of the normalized positive rays sum to one. Choose one of weight at least \(1/(d+1)\) in each block. Write \(\mathcal L_j\) for the chosen map. All coordinates of every term are in the same prescribed orthant, so
+\begin{equation}\label{domination}
+       \frac{1}{d+1}\mathcal L_j(u)
+                 \ \text{is conformal to }(w_j,t_j).
+\end{equation}
+Here conformality extends to real vectors by the same interval definition. Moreover, using \eqref{mapbound} for \emph{all} positive rays, and the bound on the zero rays, gives
+\begin{equation}\label{localbound}
+         \norm{(w_j,t_j)}_\infty\le \rho\norm u_2+d\delta .
+\end{equation}
+
+\section{A single integer step for all right vertices}\label{sec:common}
+
+Consider the cone \(\K\) of \(v\in\ker A\) in the closed orthant of \(u\) for which each \(\mathcal L_j(v)\) lies in the prescribed closed orthant of \((w_j,t_j)\). Keep zero coordinates fixed as before. The cone is pointed, contains \(u\), and has dimension at most \(d\). Its conditions other than \(Av=0\) have integer row vectors of Euclidean norm at most \(\rho\) \emph{after orthogonal projection onto \(\ker A\)}. Indeed clear the denominator of a basis coordinate in \eqref{liftmap} by the absolute determinant of that basis. Formula \eqref{centre} bounds the norm on \(\ker A\) of the resulting integer row. The remaining conditions are coordinate signs or zeros with norm at most one.
+
+\begin{lemma}\label{ray}
+Every extreme ray of \(\K\) has a primitive integral representative \(z\) with \(\norm z_2\le H\).
+\end{lemma}
+\begin{proof}
+Take the \(r\) rows of \(A\) and append \(d-1\) active integer rows to obtain a rank \(n-1\) matrix \(C\) annihilating the ray. This is possible by the perturbation criterion for extremality, also when \(\K\) has empty interior in \(\ker A\). Its signed maximal minors form an integral kernel vector of squared norm \(\det(CC^{\mathsf T})\). In the volume of the row parallelepiped, the first \(r\) rows give the factor \(\sqrt{\det(AA^{\mathsf T})}\). Orthogonalizing each additional row against these and its predecessors leaves length at most \(\rho\). By \eqref{E}, the product is at most \(H\). Orienting and dividing out the gcd gives \(z\).
+\end{proof}
+
+\begin{proof}[Proof of \eqref{uniform}]
+Write \(u=\sum_{i=1}^s\alpha_i z_i\) with \(s\le d\), \(\alpha_i>0\), and \(z_i\) as in Lemma~\ref{ray}. Suppose some \(\alpha_i\ge(d+1)E\). Put \(u'=Ez_i\). Then \(u-(d+1)u'\in\K\). Thus \(u'\) lies coordinatewise between zero and \(u/(d+1)\). By linearity and the prescribed signs, every \(\mathcal L_j(u')\) lies between zero and \(\mathcal L_j(u)/(d+1)\). All are integral because the \emph{same} multiplier \(E\) clears every selected map. Equations \eqref{liftmap} and \eqref{domination} show that
+\[
+                     (u',(\mathcal L_j(u'))_{j=1}^q)
+\]
+is a conformal integral submove of \(G\). It is nonzero and differs from \(G\) since \(d+1>1\) and \(u\ne0\), a contradiction. Every \(\alpha_i\) is therefore less than \((d+1)E\), so \(\norm u_2<U\). Apply \eqref{localbound} and Lemma~\ref{cost}.
+\end{proof}
+
+\section{The numerical bound and the double logarithm}
+
+For \(p=4\) we have \(n=16,\ r=5,\ d=11\). By \eqref{E} and Lemma~\ref{moment},
+\[
+    \delta=3,\qquad E\le6,\qquad
+    \rho\le\sqrt8,\qquad H\le 16^{3/2}(\sqrt8)^{10}=2^{21}.
+\]
+The bound \(U\le11\cdot12\cdot6\cdot2^{21}=1\,660\,944\,384\) follows. Since the removal count at each word is an integer, Lemma~\ref{cost} and \eqref{localbound} give
+\[
+     \w(4,q)\le16\left(\left\lfloor\sqrt8\cdot1\,660\,944\,384
+                              \right\rfloor+33\right)
+               =75\,165\,762\,896 .
+\]
+This estimate uses no exhaustive determinant computation. Table~\ref{checks} gives a small independent check on the constants. There are \(\binom{16}{5}\) five-column sets and \(\binom{16}{4}\) four-column sets. The first line counts absolute determinants for the former including dependent sets, and the second counts the squared cofactor norms for the latter.
+\begin{table}[htbp]\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\(\abs{\det A_B}\)&0&1&2&3\\
+Number of sets&1360&2672&320&16\\\midrule
+\(\norm{c_I}_2^2\)&0&8&16&32\\
+Number of sets&100&1120&480&120\\\bottomrule
+\end{tabular}
+\caption{Two distributions on the four-dimensional cube. For each nonsingular basis at this order the inverse denominator equals its absolute determinant.}\label{checks}
+\end{table}
+
+For the asymptotic assertion, write \(L(m)=\lcm(1,\ldots,m)\). We have \(\log L(m)\le3m\). Indeed
+\[
+                L(m)\mid L(\lceil m/2\rceil)
+                            \binom{m}{\lfloor m/2\rfloor}.
+\]
+For each prime, at most one new power is encountered above \(\lceil m/2\rceil\). Its factorial valuation contributes at least one to the binomial coefficient. Induction using the estimate \(2^m\) for the binomial coefficient proves the bound for \(m\ge3\) after the first two cases. It follows that \(\log E\le3\delta\). Also \(\log\rho=O(p\log p)\) by Lemma~\ref{moment}, so
+\[
+   \log F(p)\le 3M+O(2^p p\log p),\qquad
+   \log M=\tfrac12(p+1)\log(p+1)-p
+              =\ph(p)+\tfrac12\log p+O(1).
+\]
+Since \(2^p p\log p=o(M)\), taking another logarithm proves Theorem~\ref{main}.
+
+\section{A bound for a prescribed number of right vertices}
+
+We give a different argument for \eqref{finite}. It retains the number \(q\) in a determinant estimate before passing to the uniform regime. Fix a closed sign orthant of \eqref{eq:kernel}. Its solution cone is pointed and has dimension at most \((q+1)d\), by choosing \(u\) and the \(w_j\) in \(\ker A\). A primitive integral solution decomposes into at most that many primitive ray vectors with nonnegative coefficients. A coefficient at least one would force the solution to equal that ray vector. It suffices therefore to bound the coordinates of each primitive ray.
+
+Fix a ray and retain the \(k\) supported coordinates of \(u\), on an index set \(S\). In block \(j\), write \(P_j\) for positions with \(w_j\ne0,t_j=0\), and \(T_j\) for positions with both entries nonzero. At \(P_j\) the entry \(w_j\) is \(u\). Keep \(w_j\) at the positions \(T_j\) as new variables \(y_j\). This includes positions off \(S\) where the entries cancel. At other positions \(w_j=0\). The remaining equations are
+\begin{equation}\label{reduced}
+      A_S u_S=0,\qquad A_{P_j} u_{P_j}+A_{T_j} y_j=0
+                                   \quad(1\le j\le q).
+\end{equation}
+The kernel of this matrix is one-dimensional. Otherwise a small perturbation in each direction would preserve all the preceding zeros and strict signs, contradicting extremality. If \(m=k+\sum_j|T_j|-1\) then its rank is \(m\), so \(m\le r(q+1)\) and \(k\le k_0\).
+
+Choose \(m\) independent rows of \eqref{reduced} greedily, processing first the global group and then the local groups, and the constant row first in each group. Let \(b\le q+1\) be the number of retained constant rows. Consider any square maximal minor on these rows, before making transformations. We track the effect on it of two row operations.
+\begin{enumerate}
+\item For every retained nonconstant row, replace it by the constant row of that group minus twice itself. The constant row, if not retained, was in the span of earlier retained rows. This changes the absolute determinant by the factor \(2^{m-b}\). Each group now has signs on its supported columns.
+\item From each retained local row subtract half the corresponding transformed global row, using the signed version of the same trait or the constant row as appropriate. Every such global row is in the span of retained global rows, so the determinant is unchanged. On all \(u_S\) columns the local entries now have magnitude \(1/2\), regardless of membership in \(P_j\). The \(y_j\) columns are unchanged.
+\end{enumerate}
+These operations remain valid after deleting any column for the minor. Each remaining \(y\)-column has length at most \(\sqrt r\), and each \(u\)-column has length at most \(\sqrt{r(1+q/4)}\). Hadamard's bound on the transformed minor, followed by division by the tracked factor, gives an original absolute minor of at most
+\[
+    2^b(\sqrt r/2)^m(1+q/4)^{k/2}
+        \le M^{q+1}(1+q/4)^{k_0/2}=:D_*,
+\]
+where \(p\ge3\) ensures \(\sqrt r/2\ge1\). The signed maximal minors give a nonzero integer solution for the ray up to sign. Restoring \(t_j=u-w_j\) costs at most a factor two in maximum norm. Division by the common gcd can only decrease it. This proves a \(2D_*\) bound on the primitive ray coordinates. Multiplying by the dimension bound and applying Lemma~\ref{cost} proves \eqref{finite}.
+
+Finally \(\log M=\ph(p)+O(\log p)\), and \(k_0\le2^p\). In the logarithm of \eqref{finite} the extra \(\log M\) and the prefactor contribute \(O(2^p\log(q+1))\). This gives the last assertion of Theorem~\ref{explicit}.
+
+\section{What is checked}
+
+The arguments use integer tables with repetitions allowed. The constants apply to all numbers of observations. The bound controls connectivity and gives no efficient procedure to compute a minimal Markov basis. In particular, the numerical estimate does not suggest that its order of magnitude is attained at four left vertices.
+
+Run \texttt{python3 -IB check.py} to reproduce \texttt{check.json} using only the standard library. The checker enumerates the two small distributions in Table~\ref{checks}, uses the gcd of cofactors to compute each inverse denominator, and checks the integer square roots in the numerical result. It also checks that the sum of squared maximal determinants is \(n^{r-2}\) by \eqref{E}. The general estimates rest on the cone and lifting proofs.
+
+\begin{thebibliography}{9}
+\bibitem{cep}
+J.~Cslovjecsek, F.~Eisenbrand, M.~Pilipczuk, M.~Venzin and R.~Weismantel,
+\href{https://arxiv.org/abs/2012.11742}{Efficient sequential and parallel algorithms for multistage stochastic integer programming using proximity},
+arXiv:2012.11742, Theorem 4.1.
+\bibitem{ds}
+M.~Develin and S.~Sullivant,
+\href{https://arxiv.org/abs/math/0308280}{Markov bases of binary graph models},
+arXiv:math/0308280, Theorem 1.2, Definition 1.5 and Conjecture 3.8.
+\bibitem{do}
+J.~Draisma and F.~M.~Oosterhof,
+\href{https://arxiv.org/abs/1612.06737}{Markov random fields and iterated toric fibre products},
+arXiv:1612.06737, Theorem 1 and Example 2.
+\bibitem{klein}
+K.-M.~Klein,
+\href{https://arxiv.org/abs/1901.01135}{About the complexity of two-stage stochastic IPs},
+arXiv:1901.01135, Lemma 2.
+\end{thebibliography}
+
+\end{document}

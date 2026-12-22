@@ -1,0 +1,285 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-13.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Unitary cocycles and supports of symplectic Weil constituents},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont FINITE GROUPS\quad / \quad \textbf{G16}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Unitary cocycles and supports of symplectic Weil constituents}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Unitary cocycles and supports of symplectic Weil constituents\par}
+\separator
+\kicker{Abstract}
+We compute the first cohomology of the natural module of a finite special unitary group in dimension at least three, including the exceptional one-dimensional space over \(\mathbb F_4\) in dimension four over the binary field. We next obtain trace estimates for finite-order operators in normalizers of ordinary unitary Weil constituents and for symplectic Weil constituents in odd characteristic. The estimates bound the possible contribution of these representations to a cover with a prescribed branch budget.
+\kicker{Scope of the result}
+The unitary trace argument works independently of the cohomology vanishing. The dimension cutoffs and the choices of normalizer in the two parts are essential. We discuss ordinary Weil representations and their specified images. General projective constituents require their own analysis.
+\kicker{A point to check}
+For any finite-order complex matrix with largest eigenvalue multiplicity \(h\) in degree \(d\), the triangle inequality gives \(|\operatorname{tr}T|\ge 2h-d\). Thus an upper bound \(B\) on absolute trace forces relative support at least \((1-B/d)/2\). One must control operators outside the image as well as the group elements themselves before making this substitution.
+\separator
+{\small\sffamily\hyperlink{entry67}{Part I · Unitary multiplicity sources and natural-module cocycles}\par}
+{\small\sffamily\hyperlink{entry94}{Part II · Symplectic Weil constituents and the branch budget}\par}
+
+\clearpage
+\hypertarget{entry67}{}
+\section{Part I · Unitary multiplicity sources and natural-module cocycles}
+\subsection{Summary}
+
+A conditional case of \href{https://rstation.ai/problems/hodge_conjecture/papers/129}{rStation 129, Proposition 8.1(b) and open question 2} concerns ordinary Weil representations of finite unitary groups. Two issues enter there, a realization on a Heisenberg group and a first-cohomology vanishing for the natural module. We give an argument for each. In fact one can omit the cohomology input from the application.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(n\ge3\), \(H^1(SU_n(q),\mathbb F_{q^2}^n)=0\) except for \((n,q)=(4,2)\), where it has dimension \textbf{one over \(\mathbb F_4\)}. A cubic Fourier identity on an isotropic cone gives the exceptional class.
+\item
+  Every finite order operator in the normalizer of an ordinary unitary Weil constituent of dimension \(u\ge14\) has, unless scalar, trace of absolute value at most
+\fitmath{T=\max\left\{\frac{q^{n-1}+2q-1}{q+1},\,q^{n/2}\right\}.}
+ Here \(n\ge3\) and the normalizer is of the image of the full isometry group. This excludes a source of the indicated kind for every balanced rank \(2m\), \(m\ge3\), including the field-automorphism case in characteristic two. A more precise signed trace formula explains the exceptional parity in that case.
+\end{itemize}
+
+The application uses standard theorems on automorphisms of finite classical groups and the published Heisenberg--Weil construction. The first-cohomology proof is elementary and independent. These statements concern a \textbf{method for obtaining algebraic cycles}. No nonalgebraicity statement follows. No priority claim or assumption of acceptance of the rStation paper is needed.
+
+\subsection{1. Normalizing a cocycle and generating by small blocks}
+
+Let \(k=\mathbb F_{q^2}\), \(\bar a=a^q\), \(V=k^n\) with the standard Hermitian form \(h\), and \(S=SU_n(q)\). All actions are on columns. Write \(T_0\) for the diagonal determinant-one subgroup with entries of norm one. Its order \((q+1)^{n-1}\) is prime to the characteristic. If \(f(gh)=f(g)+gf(h)\), averaging \(f(t)\) on \(T_0\) gives \(v\) with \(f(t)=v-tv\). Subtract this coboundary. The normalized representative is unique since \(V^{T_0}=0\). For \(g\) centralizing a subgroup \(D\) of \(T_0\), comparison of \(f(tg)\) and \(f(gt)\) gives \(f(g)\in V^D\). The same argument gives \(f=0\) on the normalizer of \(T_0\).
+
+On every pair of coordinates the copy of \(SU_2(q)\) commutes with diagonal elements equal to \(a\) on that pair, \(a^{-2}\) on any chosen other coordinate and \(1\) elsewhere. Choose \(a\) of order \(q+1\ge3\). The common fixed subspace is zero. For \(n\ge5\) every triple \(SU_3(q)\) likewise commutes with a subtorus having no common fixed vector. Use \(a\) on the triple with a compensating \(a^{-3}\) elsewhere and use all determinant-one diagonal elements on the remaining \(n-3\ge2\) coordinates. The normalized cocycle vanishes on all these blocks.
+
+Here are generation details. A unit vector with two nonzero coordinates whose norms have nonzero sum can have those coordinates replaced by a single nonzero entry. A norm of the required value exists by surjectivity of the field norm. The two-plane isometry may have its determinant adjusted using the orthogonal line. If no pair can be so combined and there are at least three entries, the characteristic is two and all the nonzero norms coincide. A triple then has nonzero norm and can be collapsed by \(SU_3(q)\). When \(q>2\), one can instead multiply an isotropic pair by \(c\in\mathbb F_q^\times\setminus\{1\}\). Use a hyperbolic basis starting with that pair vector and the determinant-one diagonal operator with entries \(c,c^{-1}\). Now one of the two altered norms and a third have nonzero sum. These operations reduce the support, with a preliminary scaling when needed. A vector supported in two positions always has nonzero sum of norms if its total norm is one.
+
+Use this procedure on the first column, move the surviving entry to its correct coordinate and normalize it with a compensating factor. The determinant-one pair group allows this last operation. Induct on the other columns, leaving the final entry fixed by the determinant. Thus the available blocks generate \(S\) for \(n\ge5\) or \(q>2\). For \(q=2,n=3\) a nonidentity scalar in \(T_0\) is central with no fixed vector, so the same vanishing follows immediately.
+
+\subsubsection{The exceptional Fourier cocycle}
+
+Now \(n=4,q=2\), \(\omega^2+\omega+1=0\). Let \(M\) be the determinant-one monomial group and set \(B=\operatorname{diag}(F,1)\) where
+\fitmath{F=\begin{pmatrix}1&1&1\\1&\omega&\omega^2\\1&\omega^2&\omega\end{pmatrix}.}
+ The matrix \(F\) is unitary and \(F^2\) interchanges the last two coordinates. Thus \(\det F=1\) in characteristic two. The group generated by \(B,M\) is \(S\). Indeed a unit vector has support one or three. On any support triple a diagonal in \(M\) scales the entries to ones using the fourth coordinate to balance the determinant. The corresponding Fourier block collapses the triple. Perform the reduction successively on columns. The compensating entry can scale a previously treated column but preserves its singleton support. Orthogonality keeps all later columns off the treated coordinates. This reduces the matrix to a monomial one.
+
+The normalized cocycle vanishes on \(M\), and \(B\) commutes with \(\operatorname{diag}(\omega,\omega,\omega,1)\), hence \(f(B)\in k e_4\). This bounds the dimension by one. On the isotropic cone \(C=\{x:\sum x_i^3=0\}\), put \(P(x)=x_1x_2x_3x_4\). This function is invariant under \(M\). Multiplying the three Fourier coordinates gives
+\fitmath{P(Bx)-P(x)=(x_1^3+x_2^3+x_3^3)x_4=x_4^4=x_4
+ \quad(x\in C).}
+ The same holds for \(B^{-1}\) since its first three rows differ by a permutation. Consequently \(g\mapsto(x\mapsto P(g^{-1}x)-P(x))\) is a cocycle with values in restrictions of linear forms, by generation. Those restrictions are a copy of \(V^*\) since the cone spans \(V\), as seen from \(e_i+e_j,e_i+\omega e_j\). The cocycle is nonzero at \(B\) and vanishes on \(T_0\). It cannot be a coboundary, since the dual has no \(T_0\)-invariants. Hermitian duality gives the claim for \(V\), conjugating the scalar structure. In particular its dimension over \(\mathbb F_2\) is two. This settles the natural-module calculation, including all \(n\ge9\) requested in \href{https://rstation.ai/problems/hodge_conjecture/papers/129}{§8.5}.
+
+\subsection{2. The ordinary character and its field automorphisms}
+
+Use \(G=GU_n(q)\) for the full unitary \textbf{isometry} group. The conventions for this symbol differ in other literature. Let \(b=\xi h\) be skew-Hermitian with \(0\ne\xi\in k,\ \bar\xi=-\xi\). In characteristic two take \(\xi=1\). The Heisenberg group is
+\fitmath{E=\{(v,a):a-\bar a=b(v,v)\},\qquad
+ (v,a)(w,c)=(v+w,a+c+b(v,w)).}
+ Its center \(Z\) consists of \((0,a)\) for \(a\in\mathbb F_q\), and \(E/Z=V\). The group \(G\) acts on \(v\) and leaves \(a\) alone. Take the nontrivial additive character \(\psi\) of \(\mathbb F_q\) obtained by the absolute field trace and a primitive \(p\)-th root of unity, \(p=\operatorname{char} k\).
+
+The input is \href{https://arxiv.org/pdf/1812.10226\#page=3}{Imai--Tsushima, §2.1, Remark 2.1 and Lemma 2.2}, citing Gérardin, Theorems 3.3 and 4.9.2. It gives a representation \(W\) of \(E\rtimes G\), unique up to isomorphism with the following properties. Its restriction to \(E\) is irreducible with central character \(\psi\), and
+\fitmath{\operatorname{tr}_W(g)=(-1)^n(-q)^{\dim_k\ker(g-I)}\qquad(g\in G).}
+ One may use complex coefficients for these finite-group representations by identifying the algebraic character values. When \(q=2\), \(E\) has order \(2^{1+2n}\), squares \((0,h(v,v))\) and commutators given by the nondegenerate absolute trace of \(h\). Its center, derived group and Frattini group coincide and have order two. The representation on \(E\) is faithful since a nontrivial normal subgroup of a finite 2-group meets the center nontrivially. This is precisely realization (W). The multiplication is valid in characteristic two.
+
+Let \(Z_G=\mu_{q+1}\) denote the scalar center of \(G\). Its eigenspaces \(W_j\) have dimensions
+\fitmath{\frac{q^n+q(-1)^n}{q+1}\quad(j=0),\qquad
+ \frac{q^n-(-1)^n}{q+1}\quad(j\ne0).}
+ For \(n\ge3\) they are pairwise inequivalent irreducible modules even on \(S\). Indeed \(|\operatorname{tr}_W(g)|^2=\#\operatorname{Fix}_V(g)\). The average over \(S\) is the number \(q+1\) of orbits on \(V\) by Witt extension. They consist of zero, the nonzero isotropic orbit and the \(q-1\) nonzero norm levels. The determinant can be freely adjusted in each stabilizer using a nondegenerate complement of dimension at least \(n-2\). Since there are \(q+1\) nonzero constituents displayed, the character norm forces the assertion.
+
+Let \(\tau\ne1\) be a field automorphism of \(k\), and \(d\in G\). With scalar \(\gamma\) of norm \(\xi^\tau/\xi\in\mathbb F_q^\times\), set \(x=\gamma d\tau\), acting semilinearly. Then \(b(xv,xw)=b(v,w)^\tau\). Acting on \(E\) by \((v,a)\mapsto(xv,a^\tau)\) and on \(G\) by conjugating by \(x\) defines an automorphism of \(E\rtimes G\). It preserves \(\psi\) and the displayed character. Uniqueness gives a linear intertwiner \(Y\) on \(W\). We may scale \(Y\) to finite order since some power is scalar by Schur\textquotesingle s lemma. It permutes the \(W_j\) according to the field action.
+
+Choose one representative of each \(v\in E/Z\). The corresponding operators on \(W\) form a basis of \(\operatorname{End}(W)\). They are eigenvectors for conjugation by \(E\), with distinct characters by the nondegeneracy of the commutator pairing after applying \(\psi\), and their number is \(q^{2n}\). Conjugation by \(Y\) permutes these lines by \(x\), with coefficients of modulus one. Thus for every \(z\in Z_G\)
+\fitmath{|\operatorname{tr}_W(\rho(z)Y)|^2
+    \le \#\ker(zx-I)\le |k^\tau|^n\le q^n.}
+ For the middle inequality, a minimal linear dependence among fixed vectors, normalized to have one coefficient one, is fixed by \(\tau\) on the coefficients. Thus independence over the fixed field implies independence over \(k\). In the first inequality the trace on endomorphisms is the squared modulus since the intertwiner has finite order and normalizes the finite group. The scalar projection onto an invariant \(W_j\) now gives \(|\operatorname{tr}_{W_j}Y|\le q^{n/2}\).
+
+\subsection{3. From field operators to the entire normalizer}
+
+In the range \(u=\dim W_j\ge14\), \(S\) is perfect and \(S/Z(S)=PSU_n(q)\) is nonabelian simple. We use the usual automorphism theorem for that quotient, see \href{https://doi.org/10.4153/CJM-1960-054-6}{Steinberg, §§2--3} and \href{https://doi.org/10.1017/CBO9780511629235}{Kleidman--Liebeck, Chapter 2}. All its automorphisms are induced by \(d\tau\) as above, allowing \(\tau=1\). For clarity, the semilinear group gives the stated outer order \(2f\gcd(n,q+1)\), where \(q=p^f\). Inner-diagonal conjugations give the projective isometry group. No extra kernel comes from a field automorphism. Indeed, centralizing the simple quotient would imply centralizing \(S\) itself since the scalar discrepancy is a character of the perfect group \(S\). Commuting with every element of \(T_0\) forces the linear part to be diagonal by varying an entry while holding a different one fixed. It forces the field automorphism to fix \(\mu_{q+1}\) pointwise. The order of \(p\bmod(q+1)\) is \(2f\) because it divides \(2f\) and no exponent from 1 to \(f\) gives 1. Adjusted permutations then force the diagonal to be scalar.
+
+Let \(A\) be any finite order operator normalizing the image of \(G\) on \(W_j\). It normalizes the derived image of \(S\), and so acts on its simple central quotient. The kernel of the representation on \(S\) is central, since the representation is irreducible of degree greater than one and \(S\) is quasisimple. For the corresponding \(d\tau\), the two actions on \(S\) agree up to scalars, hence agree by perfectness. Thus the intertwiner of §2, or \(\rho(d)\) when \(\tau=1\), preserves \(W_j\) by inequivalence of the restricted constituents. On \(W_j\) it agrees with \(A\) up to a scalar of modulus one by Schur\textquotesingle s lemma and finite order. This argument concerns the normalizer of the specified image and makes no assumption about realizing other central extensions.
+
+For nonscalar \(d\), each of the \(q+1\) numbers \(N_z=\dim\ker(zd-I)\) is at most \(n-1\), with sum at most \(n\). Convexity gives
+\fitmath{|\operatorname{tr}_{W_j}(\rho(d))|\le\frac{\sum_z q^{N_z}}{q+1}
+ \le B:=\frac{q^{n-1}+2q-1}{q+1}.}
+ The worst allocation is \(n-1,1,0,\ldots,0\). Together with §2 this proves the claimed bound \(T\).
+
+Only three parameter ranges occur for \(u\ge14\). They are \(q=2,n\ge6\), \(q=3,4,n\ge4\), and \(q\ge5,n\ge3\). In each, \(7u>11T+12\). For the \(B\) term, using \(u\ge(q^n-q)/(q+1)\) reduces this to \(q^{n-1}(7q-11)>41q+1\), true at the three lower endpoints and increasing in margin thereafter. For the other term put \(X=q^{n/2}\ge8\). Then
+\fitmath{\frac{u}{X}\ge\frac{X-q/X}{q+1}\ge\frac4{\sqrt5}.}
+ The first range gives at least \(31/12\), the second gives at least two at \(n=4\), and at \(n=3,\ q\ge5\) the bound is \((q-1)/\sqrt q\). Thus \(7u>(25/2)X\ge11X+12\).
+
+\subsection{4. Consequence for branch budgets}
+
+Suppose a finite subgroup of that normalizer occurs on the primitive local system after induction, with \(b\) effective marks on a sphere. For a nonscalar inertia generator and any eigenvalue of multiplicity \(u-r\), the triangle inequality gives \(u-2r\le|\operatorname{tr}|\). Therefore each nonidentity inertia has rank at least \((u-T)/2\) for \(1-g\), including a nonidentity scalar, whose rank is \(u\). This is insensitive to twists. Parabolic cohomology of dimension \(2m\) and period dimension at least \(m^2-1\) require
+\fitmath{2u+2m=\sum_i \operatorname{rank}(1-g_i),\qquad b\ge m^2+2 .}
+ The rank identity follows by taking the kernel and quotient in the parabolic cocycle complex. There are no invariants for the primitive irreducible system or its dual. The number of moduli is at most \(b-3\) since the monodromy is finite of fixed type. Higher base genus \(h\) cannot help in this range. Indeed \(2m=(2h-2)u+\sum r_i\) gives \(3h-3+b\le2m\) for \(h\ge1\). The unmarked torus has no irreducible representation of this dimension. See also \href{https://rstation.ai/problems/hodge_conjecture/papers/75}{rStation 75, §2}.
+
+At \(m=3\), \(11(u-T)/2>2u+6\). The difference between \((m^2+2)(u-T)/2\) and \(2u+2m\) increases strictly thereafter. This is a contradiction for every \(m\ge3\). Neither the exceptional small tables nor the 1-cocycle argument are necessary for this unitary conclusion. The branch argument alone does not treat other representation families.
+
+\subsection{5. A sharp parity check for even q}
+
+Take \(\tau\) to be \(q\)-power conjugation, \(q\) even, \(x=d\tau\). All \(W_j\) with nontrivial scalar character are exchanged in pairs, since \(q+1\) is odd, so their contribution to the trace of \(Y\) on \(W\) vanishes. Put \(L=\operatorname{Fix}_V(x)\). On a fixed label \(v\) the scalar from conjugating the representative of \((v,a)\) is \(\psi(\bar a-a)=\psi(h(v,v))\). Thus
+\fitmath{|\operatorname{tr}_{W_0}Y|^2
+   =\sum_{v\in L}\psi(h(v,v))
+   =
+   \begin{cases}
+    q^{\dim_{\mathbb F_q}L},& h(v,v)=0\text{ on }L,\\
+    0,&\text{otherwise}.
+   \end{cases}}
+ Indeed \(h(L,L)\subseteq\mathbb F_q\), the restricted norm is additive, and a single nonzero value produces every value by scaling.
+
+The largest squared trace on this coset is \(q^n\) in even dimension and \(q^{n-2}\) in odd dimension \(n\ge3\). When the sum survives, the Gram matrix of a fixed-field basis of \(L\) is alternating. Its nullity is at most \(n-\dim L\) by independence over \(k\). For odd \(n\) this excludes dimension \(n\), and at \(n-1\) forces a nondegenerate span by parity. Its complementary invariant line has a nonzero fixed vector, since a semilinear action multiplying conjugation by a norm-one coefficient has such a vector by the finite-field norm identity. This also excludes \(n-1\).
+
+For attainment take coordinate conjugation on hyperbolic planes in a hyperbolic basis. In odd dimension add a three-space with Gram matrix having ones at \((1,3),(3,1),(2,2)\) only. On that space follow conjugation by
+\fitmath{\begin{pmatrix}1&\bar a&b\\0&1&a\\0&0&1\end{pmatrix},
+ \qquad a\in k\setminus\mathbb F_q,\quad b+\bar b=a\bar a .}
+ The displayed matrix is unitary. A fixed last coordinate is in \(\mathbb F_q\), and the second equation forces the last coordinate to vanish. The first equation then forces the second coordinate to vanish. Thus precisely \(\mathbb F_q e_1\) is fixed on this block. All these fixed spaces have zero norm. The changes to hyperbolic coordinates present no restriction, since the resulting semilinear isometries in an orthonormal basis are again \(d\tau\). At \(q=2,n=4,5,6\) the squared maxima are \(16,8,64\), matching the finite observations of \href{https://rstation.ai/problems/hodge_conjecture/papers/129}{rStation 129, §8.5}.
+
+\subsection{Evidence and scope}
+
+The construction in §2 is \href{https://doi.org/10.1016/0021-8693(77)90394-5}{Gérardin\textquotesingle s}. Imai--Tsushima also study \href{https://arxiv.org/abs/1906.03615}{Shintani lifts}, in a different extension setting. The estimates above use only the ordinary character and a label calculation on its endomorphism space. Among the finite tests, the exceptional Fourier identity and the odd-dimensional block can be checked without any character table. The argument in arbitrary dimension is a paper proof. It is independent of the neighboring Gaussian period calculation and uses no assertion about the status of the full Hodge conjecture.
+
+\clearpage
+\hypertarget{entry94}{}
+\section{Part II · Symplectic Weil constituents and the branch budget}
+\subsection{Result}
+
+Let \(q=p^f\) be odd, \(k\ge1\), \(S=Sp_{2k}(q)\), and \(U\) either irreducible constituent of an ordinary complex Weil representation, of dimension \(u=(q^k\pm1)/2\). Assume \(u\ge6\). Let \(A\) be a finite-order nonscalar element of the normalizer of the image of \(S\) on \(U\). Write \(N=q^k\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(A\) is a scalar multiple of a group operator, then
+\fitmath{|\operatorname{tr} A|\le B=\frac{N/\sqrt q+1}{2}.}
+
+\item
+  Otherwise it implements a nontrivial field automorphism up to inner conjugation and
+\fitmath{|\operatorname{tr} A|\le \sqrt N.}
+
+\end{itemize}
+
+For \(m\ge3\), a finite subgroup of this normalizer cannot supply the primitive local system of a cover source satisfying the balanced rank and period hypotheses of \href{https://rstation.ai/problems/hodge_conjecture/papers/129}{rStation 129, §2 and Proposition 8.1}. This covers the symplectic part there, including its small cases, by a uniform argument with one explicit transvection estimate. The degree cutoff in that proposition is 14. The assertion here makes no claim about degrees below six or other representations of the same groups.
+
+\subsection{1. The finite Heisenberg model}
+
+Take \(V=\mathbb F_q^k\oplus\mathbb F_q^k\), with the alternating form
+\fitmath{[ (x,y),(x',y') ]=x\cdot y'-y\cdot x'.}
+ The group \(H=V\times\mathbb F_q\) has product
+\fitmath{(v,z)(v',z')=(v+v',z+z'+[v,v']/2).}
+ Fix a nontrivial additive character \(\psi(z)=\exp(2\pi i\,\operatorname{Tr}_{q/p}(a z)/p)\) with \(a\in\mathbb F_q^\times\). On the space \(W\) of complex functions on \(\mathbb F_q^k\), use the operators
+\fitmath{(\pi(x,y,z)F)(t)=\psi(z+y\cdot t+x\cdot y/2)F(t+x).}
+ They satisfy the group law. The operators \(\pi(v,0)\) for \(v\in V\) are eigenvectors under conjugation by \(H\), with characters \(w\mapsto\psi([w,v])\). The characters are distinct by nondegeneracy and surjectivity of each nonzero linear functional on \(V\). Counting dimensions gives a basis of \(\operatorname{End} W\). Thus \(\pi\) is irreducible. It is the unique irreducible representation with that central character. Indeed the central idempotent for \(\psi\) in \(\mathbb C[H]\) cuts out a summand of dimension \(|V|=N^2\), already accounted for by \(\pi\).
+
+Every \(s\in S\) acts on \(H\) by \((v,z)\mapsto(sv,z)\), hence has an intertwiner on \(W\) unique up to scalar. The parity operator \(R F(t)=F(-t)\) implements \(-I\). Each intertwiner commutes with \(R\), since it conjugates \(R\) to a scalar multiple of itself and \(\operatorname{tr} R=1\). On the two eigenspaces \(W_+,W_-\) the dimensions are \((N+1)/2,(N-1)/2\). Impose
+\fitmath{\frac{\det(Y|_{W_+})}{\det(Y|_{W_-})}=1.}
+ Scaling \(Y\) scales this ratio by the same factor. Uniqueness and multiplicativity now give an honest representation \(\rho\) of \(S\). Since \(S\) is perfect here, any two such linearizations coincide. This is the ordinary Weil representation for \(\psi\), as in \href{https://doi.org/10.1016/0021-8693(77)90394-5}{Gérardin, Theorem 2.4}.
+
+The action of \(\rho(s)\) by conjugation on the basis above is the permutation \(v\mapsto sv\). In particular
+\fitmath{|\operatorname{tr}_W \rho(s)|^2=\#\ker(s-I).}
+ Averaging over \(S\) gives two, because \(S\) has two orbits on \(V\). The nonzero summands \(W_+,W_-\) are therefore irreducible and inequivalent. These arguments recover the needed conclusions of Gérardin\textquotesingle s Theorem 4.4 and Corollary 4.4.
+
+\subsection{2. From a normalizer element to a field operator}
+
+In this degree range \(S\) is perfect and \(S/Z(S)=PSp_{2k}(q)\) is simple. We use the classical automorphism theorem in \href{https://doi.org/10.4153/CJM-1960-054-6}{Steinberg, §§2--3, especially 3.2--3.6}. Every automorphism of this simple quotient is induced by \(d\sigma\), where \(d\) is a symplectic similitude of multiplier \(\lambda\) and \(\sigma\) is a field automorphism. For \(k=1\) the type is \(A_1\), for \(k=2\) it is \(B_2=C_2\), and in odd characteristic there is no extra graph automorphism.
+
+For an order check, the theorem gives outer order \(2f\). Similitudes modulo scalars and symplectic operators give the two square classes of multipliers. The field group contributes \(f\). Indeed a semilinear transformation acting trivially on the simple quotient would commute with every element of \(S\) by perfectness, since the discrepancy would be central. In particular it would preserve the image line of \(s-I\) for every transvection \(s\), hence every line. A semilinear map preserving all lines is scalar, as is seen on \(e_i,e_i+e_j,e_i+c e_j\) for a basis and all \(c\in\mathbb F_q\).
+
+Write \(\rho_U\) for the constituent action. Its kernel on \(S\) is central by quasisimplicity. Its image modulo its center is the simple quotient. Consequently the normalizer element \(A\) induces one of these automorphisms, and
+\fitmath{A\rho_U(s)A^{-1}=\rho_U(d\,s^\sigma d^{-1})
+ \qquad(s\in S).}
+ Indeed the two sides initially agree modulo the scalar center of the image. The scalar discrepancy is a character of \(S\), hence trivial.
+
+\subsubsection{Why the multiplier is a square}
+
+For \(b\ne0\) multiplication by \(\psi(b t_1^2)\) on \(W\) implements the transvection
+\fitmath{T_b(x,y)=(x,y-2b x_1 e_1).}
+ This follows by substituting in the formula for \(\pi\). Its determinant ratio in §1 equals one by pairing \(t\) and \(-t\), with the value one at zero. Thus the two constituent traces at \(T_b\) are
+\fitmath{\frac{q^{k-1} G(b)\ \pm 1}{2},
+ \qquad G(b)=\sum_{c\in\mathbb F_q}\psi(bc^2).}
+ Here \(|G(b)|^2=q\) by the invertible change \((c,d)\mapsto(c-d,c+d)\) in the double sum. Multiplication of \(b\) by a nonsquare negates \(G(b)\), by separating nonzero squares and nonsquares and summing \(\psi\) on the full field.
+
+Put \(v=(0,e_1)\). The map \(T_b\) takes \(w\) to \(w-2b[w,v]v\). Conjugation by \(d\sigma\) replaces \(v\) by \(dv\) and \(b\) by \(b^\sigma/\lambda\). Symplectic transitivity on nonzero vectors permits \(dv\) to be returned to \(v\) by inner conjugation. Since the field action preserves square classes, a nonsquare \(\lambda\) would change the character value of either constituent at \(T_b\). This contradicts the intertwining identity for \(A\).
+
+\subsubsection{A trace estimate on the field cosets}
+
+If \(\sigma=1\), scaling \(d\) puts it in \(S\). Schur\textquotesingle s lemma identifies \(A\) with the corresponding group operator up to a root of unity. Suppose \(\sigma\ne1\). Choose \(\alpha\in\mathbb F_q^\times\) such that
+\fitmath{\alpha^2\lambda=a^\sigma/a=:\eta .}
+ This is possible since \(a^\sigma/a\) and \(\lambda\) are squares. Set \(x=\alpha d\sigma\). The map
+\fitmath{(v,z)\longmapsto (xv,\eta z^\sigma)}
+ is an automorphism of \(H\) preserving \(\psi\). Let \(Y\) implement this automorphism on \(W\), scaled to finite order since a power acts as a scalar. As before \(Y\) commutes with \(R\). It implements \(s\mapsto d s^\sigma d^{-1}\) on \(\rho(S)\), by the uniqueness of the determinant normalization. The restriction \(Y|_U\) thus agrees with \(A\) up to a root of unity.
+
+For either \(Y\) or \(RY\), conjugation on the basis \(\pi(v,0)\) permutes the labels by \(x\) or \(-x\). Both operators have finite order. Consequently
+\fitmath{|\operatorname{tr}_W Y|^2=\#\operatorname{Fix}(x),\qquad
+ |\operatorname{tr}_W RY|^2=\#\operatorname{Fix}(-x).}
+ For a semilinear map with field part \(\sigma\), fixed vectors linearly independent over the fixed field are independent over \(\mathbb F_q\). Apply the map to a shortest dependence with last coefficient one, then subtract to see that all coefficients are fixed. As \(\sigma\ne1\), the fixed field has size at most \(\sqrt q\). Each count is at most \((\sqrt q)^{2k}=N\). The projections \((I\pm R)/2\) give \(|\operatorname{tr}_U A|\le\sqrt N\).
+
+\subsection{3. Inner operators and the small cases}
+
+Let \(s\in S\) be noncentral. Put \(a_+=\dim\ker(s-I)\) and \(a_-=\dim\ker(s+I)\). Since \(R\) is a scalar of modulus one times \(\rho(-I)\), the parity projections give
+\fitmath{|\operatorname{tr}_U \rho_U(s)|\le
+ \tfrac12(q^{a_+/2}+q^{a_-/2}).}
+ Both dimensions are at most \(2k-1\). If their sum is at most \(2k-1\), convexity gives \(B\). If the sum is \(2k\), the spaces are mutually orthogonal and nondegenerate, so both dimensions are positive and even. Then \(k\ge2\) and the numerator is at most \(q^{k-1}+q\le q^{k-1/2}+1\) since \(q^{k-1}\ge\sqrt q+1\). This proves the inner bound.
+
+In the field case, \(u\ge6\) and \(\sigma\ne1\) imply \(N\ge25\). Indeed \(q\) is an odd proper prime power, and \(q=9\) requires \(k\ge2\). Thus
+\fitmath{7u-11\sqrt N-12\ge(7N-22\sqrt N-31)/2>0 .}
+ For inner operators, \(7u>11B+12\) follows from \(N(7-11/\sqrt q)>42\). The latter holds for \(q=3,k\ge4\), \(q\ge5,k\ge2\), and \(k=1,q\ge13\) by monotonicity at their lower endpoints. At \(k=1,q=11\) only \(u=6\) occurs in range, and \(42>11(\sqrt{11}+1)/2+12\).
+
+The remaining possibility is \(Sp_6(3)\), with \(u=13\) or 14. There is no field case. If both dimensions are at most four, the trace has modulus at most \((3^2+3)/2=6\), using the bound on their sum. Thus every eigenspace has codimension at least four, since a multiplicity \(u-r\) forces \(|\operatorname{tr}|\ge u-2r\). Otherwise, after changing the sign of \(s\) if necessary, \(s-I\) has rank one. Writing \(s=I+v\ell\), the determinant identity \(1=\det s=1+\ell(v)\) gives \((s-I)^2=0\). This forces \(s^3=I\). A scalar twist normalized at any eigenvalue then has trace of real part \(u-3r/2\), as the other eigenvalues are nontrivial cube roots. For \(r\le3\) this is at least \(17/2\), strictly greater than \(B=(9\sqrt3+1)/2\). Again \(r\ge4\).
+
+\subsection{4. Application and scope}
+
+The branch argument uses the necessary conditions of \href{https://rstation.ai/problems/hodge_conjecture/papers/75}{rStation 75, §2}, as detailed in the unitary companion. There are at least \(m^2+2\) effective nonidentity local operators, and the sum of their ranks for \(I-g_i\) equals \(2u+2m\). In the ordinary estimates, each such rank is strictly greater than \((2u+6)/11\), by \(u-2r\le|\operatorname{tr}|\) and \(7u>11|\operatorname{tr}|+12\) for nonscalars. A nonidentity scalar has rank \(u\). For \(Sp_6(3)\), the direct bound four gives the same strict inequality. At \(m=3\) the rank sum already exceeds the budget. Each subsequent increase of \(m\) adds at least seven effective terms to the lower bound, and only two to the budget. This proves the exclusion.
+
+This calculation requires neither a minimal-index table nor character-table computations. It concerns one proposed route to algebraic classes and does not establish the Hodge conjecture or a counterexample.
+
+\subsection{5. Source and companion checks}
+
+\begin{itemize}
+\tightlist
+\item
+  In \href{https://doi.org/10.1016/0021-8693(77)90394-5}{Gérardin, Journal of Algebra 46 (1977), 54--101}, the symplectic extension is Theorem 2.4 on pp. 63--64. Formulas (2.6)--(2.9) describe its function model. Theorem 4.4 and Corollary 4.4 on pp. 84--85 give the fixed-point identity and the two summands. For the unitary case the relevant passages are Lemma 3.1(a,b) on p. 71, Theorem 3.3(a′) on p. 73 and Theorem 4.9.2 on p. 99. I checked the theorem locations against the \href{https://www.academia.edu/126991842/Weil_representations_associated_to_finite_fields}{public scan and OCR}. Some formula symbols in that transcription are garbled.
+\item
+  \href{https://link.springer.com/article/10.1007/s40879-023-00620-5}{Imai and Tsushima, European Journal of Mathematics (2023), §2.1} give a clean statement for the unitary model over any finite field. In \href{https://arxiv.org/pdf/1812.10226\#page=3}{the preprint, pp. 3--4}, Remark 2.1 relates the two form conventions and Lemma 2.2 cites Gérardin\textquotesingle s Theorems 3.3 and 4.9.2 explicitly. It simultaneously identifies the Heisenberg restriction and the normalized unitary trace. For \(q=2\), the center has order two and the square map on the quotient is the Hermitian norm, proving the requested realization (W).
+\item
+  \href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/16023F257E0F21D57873B1450E9F15E4/S0008414X00010245a.pdf/automorphisms-of-finite-linear-groups.pdf\#page=2}{Steinberg\textquotesingle s original paper, pp. 607--608} identifies the twisted unitary type and the automorphism factors. In particular, the field group in that case is on \(\mathbb F_{q^2}\), of order \(2f\). The diagonal quotient has size \(\gcd(n,q+1)\). In odd symplectic type the field group has order \(f\) and the diagonal quotient size two. The source supplies the automorphism input in both arguments.
+\item
+  In Part I the skew-Hermitian convention \(b=\xi h\) with \(a-\bar a=b(v,v)\) requires rescaling the vector by a scalar of norm \(\xi^\tau/\xi\), as written. The torus and column reductions, irreducibility on restriction, central-quotient argument, inequalities and extremal parity blocks check out. As separate small consistency tests over \(\mathbb F_4\), I evaluated the Fourier identity on all 136 isotropic vectors including zero, finding 108 nonzero differences. For the odd three-dimensional block with \(a=b=\omega\) I found exactly \(0,e_1\) fixed. These tests are supplemental. The proofs apply in arbitrary dimension.
+\end{itemize}
+\end{document}

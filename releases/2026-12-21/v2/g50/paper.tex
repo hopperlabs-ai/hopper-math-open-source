@@ -1,0 +1,765 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-15.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Six generators beyond products on ten elliptic curves},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont INTEGRAL HODGE CLASSES\quad / \quad \textbf{G50}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\setlength{\hfuzz}{0.5pt}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Six generators beyond products on ten elliptic curves}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Six generators beyond products on ten elliptic curves\par}
+\separator
+\kicker{Abstract}
+On a product of ten mutually isogenous complex elliptic curves without complex multiplication, the group of integral Hodge classes of codimension five modulo products of lower positive codimensions is finite. Six generators suffice. For each prime and each rational isogeny class we give examples with exactly six nonzero primary factors, all arbitrarily large. In these examples every integral Hodge class is algebraic. For an arbitrary such product, adjoining primitive determinant lines reduces the universal upper bound to five generators. The argument isolates the remaining lattice in a five-dimensional space of binary quartics.
+\kicker{Scope of the result}
+The upper bound for the product quotient is a lattice theorem. The corresponding bound for a possible cycle-class cokernel also uses earlier results on at most eight factors. The sharp examples establish no nonzero cycle-class cokernel. All statements are preliminary. The family uses finite integer certificates, without proof-assistant verification.
+\kicker{A point to check}
+A rational leading coefficient need not extend to a form integral in higher degrees. Part III gives the correction, and Part VI descends the last determinant by separating its row parameters. Part VII checks divisibility on arbitrary integral proper factors before computing the six invariant factors.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · The integral problem and the geometric input}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · Orders of vanishing and the binary quartic}\par}
+{\small\sffamily\hyperlink{entry3}{Part III · An integral lift through the last two degrees}\par}
+{\small\sffamily\hyperlink{entry4}{Part IV · Eight-label supports for the second order}\par}
+{\small\sffamily\hyperlink{entry5}{Part V · The cofactor basis and shortest paths}\par}
+{\small\sffamily\hyperlink{entry6}{Part VI · Proof of the universal bounds}\par}
+{\small\sffamily\hyperlink{entry7}{Part VII · A family attaining the bound at every prime}\par}
+{\small\sffamily\hyperlink{entry8}{Part VIII · References and verification}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · The integral problem and the geometric input}
+\subsection{1. The problem and the results}
+
+Write \(X=\prod_{i=0}^9 E_i\) for a product as in the abstract. Let \(R^a\) denote the integral cohomology of type \((a,a)\), graded by codimension. Write \(H\) for its multilinear summand in degree ten, with one \(H^1\) on each label. Define \(\Pi\subset H\) to be the span of external products of arbitrary integral Hodge classes on proper complementary sets of labels, projected to that summand. Only even subsets can occur. There is an isomorphism
+\fitmath{R^5\big/\sum_{a=1}^4 R^aR^{5-a}\ \simeq\ H/\Pi.}
+ Indeed, the integral Künneth decomposition is torsion-free and respects Hodge type. A component outside the multilinear one in degree ten must have a factor of degree two. Removing the point class on that factor gives an integral Hodge class of smaller degree. In a product that contributes to the multilinear component the two sets of degree-one labels must be complementary. This also proves the reverse inclusion.
+
+Use a common rational homology marking \(V\) of dimension two. In this marking the period lattices \(M_i\subset V\) can be arbitrary full rational lattices. They determine the respective isogenous elliptic curves by the common complex structure. A tensor on the degree-one factors is an integral multilinear form on \(\prod M_i\). Rational Hodge tensors are precisely the invariants for the simultaneous action of \(\mathrm{SL}(V)\). One way to see the group assertion is to take the connected rational closure of the Hodge circle. It lies in \(\mathrm{SL}_2\) and is reductive by polarizability. A proper positive-dimensional connected reductive subgroup would be a torus and its rational commutant on the plane would have dimension at least two. This contradicts the scalar Hodge endomorphisms of a non-CM elliptic curve. The rational isogenies identify the Hodge circles on all factors. See also Rudd\textquotesingle s reduction in the references.
+
+On \(2h\) labels and for rational rows \(v_i\) of length \(h\), put
+\fitmath{\alpha(v)(w_i:i\in I)=\det(v_i\otimes w_i)_{i\in I}.}
+ Keep fixed orders of the rows and columns. Let \(\mathcal A\) be the integral span of the primitive generators on these nonzero rational lines, on all ten labels unless indicated otherwise. An overall sign will never affect a line.
+
+\textbf{Theorem A.} The minimal number of generators of \(H/\Pi\) is at most six. The group \(H/(\Pi+\mathcal A)\) requires at most five generators. Both are finite.
+
+\textbf{Theorem B.} For every prime \(p\), integers \(m\ge1\) and \(L\ge0\), and every marked non-CM rational isogeny class, there is a product with \(H=\mathcal A\) and
+\fitmath{H/\Pi\simeq\bigoplus_{e\in\mathcal E}\mathbb Z/p^e\mathbb Z,\qquad
+ \mathcal E=(996m,1992m,1992m,\min(2072m,L+1025m),4064m,L+1025m).}
+ All integral Hodge classes on that product are algebraic.
+
+\textbf{Corollary.} Assuming the lower-slot inputs of Rudd stated below, the cokernel of the integral cycle-class map to \(R^5\) on any \(X\) as above is generated by at most five elements. We do not know from this argument whether a nonzero cokernel occurs. In particular the sharpness assertion concerns only the first quotient of Theorem A.
+
+\subsection{2. Brackets and determinants}
+
+In characteristic zero the dimension of the space on \(2h\) slots is \(\binom{2h}{h}-\binom{2h}{h-1}\). Indeed each nontrivial irreducible of even highest weight contributes equally to weights zero and two. For a perfect matching take the product of its alternating two-by-two brackets. Even the noncrossing matchings in a fixed linear order suffice. On standard basis words, the largest sum of positions of second basis vectors on a nonzero word is uniquely achieved at the right endpoints. The set of right endpoints determines a noncrossing matching by closing the most recent open pair, and the admissible sets are counted by the same binomial difference by reflection at the first excess of closings. Thus these products have a triangular unit minor. This proves their spanning assertion and the integral assertion on identical lattices. On commensurable lattices, scale the individual brackets by integers. The resulting full-rank family lies in \(\Pi\), proving finiteness.
+
+The following form of the geometric input is due to Tavis Rudd. We include the argument to make precise the normalization used by both theorems. Work with isogenies \(\varphi_i:E\to E_i\) and the common cohomology lattices \(L_i=\varphi_i^*H^1(E_i,\mathbb Z)\). One may scale each \(M_i\) to be a sublattice of a single period lattice \(M\). For \(n_i=[M:M_i]\), take \(z\mapsto n_i z\) and obtain
+\fitmath{L_i=n_i M_i^\vee=J(M_i),\qquad J(x)=\det(x,-).}
+ The equality follows from divisibility of determinants and equality of indices. Thus the alternating duality identifies the determinant test and its primitive generator with the homology convention above.
+
+After clearing denominators \(v\) induces a map \(E^h\to\prod E_i\) by the row combinations of the \(\varphi_i\). A nonzero determinant test forces rank \(h\). If \(Y\) is the image, its projected class is the multilinear form
+\fitmath{\pm\alpha(v)/\operatorname{covol}\left(\sum_i v_i\otimes L_i\right).}
+ In fact integrating the pulled-back one-forms on \(E^h\) gives the determinant. The restriction \(H^1(\prod E_i,\mathbb Z)\to H^1(Y,\mathbb Z)\) is onto because the connected quotient is an abelian variety and the homology sublattice is primitive. The pullback from \(Y\) to \(E^h\) has index the isogeny degree. That index is exactly the displayed covolume for integral map data. Scaling all rows to clear denominators changes numerator and denominator by the same factor. The projector on the \(H^1\) of one elliptic curve is the diagonal minus the two point projectors. The product of projectors is therefore an integral algebraic correspondence.
+
+\subsection{3. Why the primitive line is algebraic}
+
+Here is a valuation proof of Rudd\textquotesingle s balancing step. Fix a prime and represent the two basis choices at each slot by a pair of columns in dimension \(2h\). Select one column per pair with minimal determinant valuation among such transversals. It is nonsingular. Use the selected columns as basis. Call the remaining columns \(B\), in the same slot order. Each principal minor of \(B\) is integral, by exchanging just that subset of the chosen columns.
+
+Give the arc \(j\to i\) cost \(v_p(B_{ij})\) when the entry is nonzero. There is no negative cycle. Otherwise choose a cycle of minimum mean cost \(\mu<0\), of least length among ties. Subtract \(\mu\) on every arc. There are now no negative cycles, so shortest distances from an added source of zero-cost arcs give potentials making all reduced costs nonnegative. Every arc on the chosen cycle has zero reduced cost. Any other zero-cost arc between its vertices would create a shorter cycle of the same mean by following the original cycle back, including the possibility of a loop. In the corresponding principal determinant the cycle term is consequently the unique one of minimum valuation, which equals its length times \(\mu<0\). This contradicts integrality.
+
+Use integral shortest distances \(d_i\) in the original graph. Multiply each pair by \(p^{d_i}\), and normalize the selected basis again. The resulting entries have valuations \(v_p(B_{ij})+d_j-d_i\ge0\). Thus a transversal attains the least valuation of \textbf{all} maximal minors. Only finitely many primes require nonzero corrections, since one fixed rational nonsingular transversal is a basis of the total column lattice at almost every prime. Multiplying the row scalings across these primes yields a rational matrix on the same line for which the projected class is primitive at every prime, by the class formula. This proves the algebraicity assertion for each primitive line.
+
+For four and six singleton factors we use Rudd\textquotesingle s lower-degree results giving generation by primitive determinant lines. For eight we use his theorem giving generation by primitive determinant lines and proper products. A tensor product of primitive vectors is primitive by extending each to a basis. A product of determinants on disjoint even sets is a determinant by direct sum of the row spaces. Hence at ten slots \(\Pi\subset\mathcal A\) under these inputs. Every other Künneth component uses at most eight degree-one slots and is algebraic by the same inputs. This proves the corollary from Theorem A. Part VII gives an independent lower-slot computation for its own family.
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · Orders of vanishing and the binary quartic}
+We want to remove as many integral products as possible before dealing with the last two homogeneous degrees. First compute the rational ranks. Independent arguments in Parts III--V will justify every use of the integral intersections. In this part the centers are distinct and the coefficient field has characteristic zero.
+
+\subsection{1. The ranks by order of vanishing}
+
+Let \(H\) be the space of invariant multilinear forms in ten standard \({\rm SL}_2\) vectors. Write \(F(X)=F((1,t_i+X_i)_i)\) in the affine chart. Let \(H_{\ge d}\) denote the subspace with no terms below degree \(d\), and \(W_d=H_{\ge d}/H_{\ge d+1}\), identified with the homogeneous leading terms. Then
+\fitmath{\dim W_0,\ldots,\dim W_5=1,7,18,15,1,0 .}
+ We include the proof to specify the normalization in all residue characteristics.
+
+Put \(P(s)=\prod_{i=1}^{10}(s-t_i)\) and \(a_i=P'(t_i)\). Identify \(W_d\) for \(d\ge1\) with symmetric polynomials \(f\) of individual degrees at most six in \(d\) arguments, with
+\fitmath{f(t_i,t_i,z_3,\ldots,z_d)=0\qquad(1\le i\le10)          \qquad(1)}
+ when \(d\ge2\). For distinct indices the coefficient at the corresponding square-free monomial is
+\fitmath{x_S=f((t_i)_{i\in S})/\prod_{i\in S}a_i.        \qquad(2)}
+ We use the symmetric tensor with these entries on distinct ordered tuples and zero on repetitions. Equivalently these are mixed derivatives in distinct positions. This convention does not introduce any factorial into (2).
+
+To prove the injection, infinitesimal invariance gives the three identities of Part IV, §2 with weight five. At the first nonzero order the symmetric tensor kills the vectors \((1)_i,(t_i)_i,(t_i^2)_i\) by contraction. The quotient is identified with seven coordinates by sending a basis vector to \((1,t_i,\ldots,t_i^6)/a_i\). Indeed this is onto and kills the required three vectors by the leading coefficient in Lagrange interpolation through degree eight. Evaluating the symmetric tensor on these polynomial vectors without the \(a_i\) gives \(f\). Repeated-index coefficients vanish by multiaffinity, and the remaining vectors span, giving (1). For degree one this proves the bound seven. Constants have dimension at most one.
+
+In degree two, \(f(s,s)\) is a multiple of \(P(s)\) with quotient of degree at most two. The kernel of the diagonal restriction is \((s-t)^2\) times a symmetric polynomial of individual degrees at most four, of dimension 15. Thus \(\dim W_2\le18\).
+
+For \(d\ge3\) write
+\fitmath{f(s,s,u,\ldots)=P(s)Q(s,u,\ldots),\qquad\deg_s Q\le2 .}
+ On setting \(u=s\), the derivative with respect to the common first two entries is twice the derivative in the third entry, by symmetry. At \(s=t_i\) the latter derivative is zero by (1). Hence \(Q(t_i,t_i,\ldots)=0\) for all ten nodes, so \(Q(s,s,\ldots)=0\) by the degree bound eight. Write \(Q=(s-u)R\). Applying the same derivative identity now at a general \(s=u\) gives \(P(s)R(s,s,\ldots)=-2P(s)R(s,s,\ldots)\). It follows over characteristic zero that \((s-u)^2\mid Q\). This applies separately to each remaining entry.
+
+In degree three we obtain
+\fitmath{f(s,s,u)=2P(s)(s-u)^2 r(u),\qquad\deg r\le4 .        \qquad(3)}
+ Its kernel consists of \(\Delta(s,t,u)^2 h(s,t,u)\), where \(\Delta\) is the Vandermonde and \(h\) is symmetric of individual degrees at most two. Indeed symmetry gives double vanishing along each pair diagonal and the factors are relatively prime. Such \(h\) form a space of dimension ten, counting the exponent multisets of size three from \(0,1,2\). Thus \(\dim W_3\le15\). In every higher degree \(\deg_s Q\le2\) forces \(Q=0\) because there are two remaining entries. Divisibility by the full squared Vandermonde gives dimension at most one in degree four and zero thereafter.
+
+The ten-slot invariant space has dimension 42 by the weight-zero minus weight-two calculation. A nonzero invariant cannot vanish identically on the affine chart, by multilinearity and density. Our upper bounds sum to 42, so they are all equalities, and each of the indicated polynomial spaces is the entire associated graded piece. In particular (3) is onto all binary quartics in affine notation.
+
+\subsection{2. The kernel and four-plus-six products}
+
+For a DVR in characteristic zero and scales \(\rho_i\), norm (2) by multiplying coordinate \(S\) by \(\prod_{i\in S}\rho_i\) and taking the maximum absolute value. The kernel in degree three has the saturated basis in Part V. Indeed the ten quadratic monomials in the coefficients of the monic cubic \(\prod_{i\in S}(z-t_i)\) are independent by that proposition and give symmetric multiquadratics, hence all ten.
+
+For a partition \(A\sqcup B=\{1,\ldots,10\}\) into four and six labels, write \(P_A(z)=\prod_{i\in A}(z-t_i)\), and similarly for \(B\). The leading tensor of the Veronese product \(R_A R_B\) is, up to a scalar,
+\fitmath{f_A(x,y,z)=
+  \sum_{\rm cyclic}P_B(x)P_A(y)P_A(z)(y-z)^2.                            \qquad(4)}
+ Here all variables are the unscaled chart variables in §1. For clarity, each factor \(R_I\) is defined as in Part V with \(\rho_i=1\). Equation (4) follows by substituting (2). A nonzero coefficient must use one \(A\) position and two \(B\) positions. Dividing by the \(a_i\)\textquotesingle s cancels all cross products, giving precisely the two Vandermonde expressions for the degree-one and degree-two terms. Individual degrees are at most six, so interpolation proves the identity. Restricting to the diagonal gives \(r=P_A\).
+
+Fix any five labels \(U\). The five quartics \(P_{U\setminus i}\) for \(i\in U\) form a basis by evaluation on \(U\). Their corresponding five products have the following useful property.
+
+\textbf{One determinant for the entire linear space.} Every linear combination of the five full invariants \(R_{U\setminus i}R_{U^c\cup i}\) is a determinant invariant \(\alpha\), allowing zero. Use rows in the direct sum of spaces of dimensions two and three. Give each \(j\in U^c\) its Veronese row in the second summand alone. For \(i\in U\) give it \((\nu_1(t_i),c_i\nu_2(t_i))\), where \(\nu_b(t)=(1,t,\ldots,t^b)\). A surviving term in the row expansion sends exactly one \(i\) into the second summand, with coefficient \(c_i\) up to its fixed shuffle sign. This proves the claim. The same argument applies whenever an odd core has one fewer row than twice the dimension of its summand, including a fixed triple with the other seven labels free to join it one at a time.
+
+This gives a rational section of (3). It need not be a section of unit norm, even if one has a favorable ordering of the roots. We use this observation only over the field.
+
+\subsection{3. An integral functional without dividing by two}
+
+Although (3) was derived over characteristic zero, one can recover \(r\) from the raw coordinates without a factor of two. Fix \(k\). Interpolate the first two variables in (1) on the ten points. Terms with repetitions vanish, and the two equal terms in every remaining unordered pair cancel the factor two in (3). Thus
+\fitmath{\frac{(s-t_k)^2 r(t_k)}{a_k}
+    =\sum_{i<j,\ i,j\ne k} x_{ijk}
+                  \frac{P(s)}{(s-t_i)(s-t_j)} .}
+ In particular, for \(i\ne k\),
+\fitmath{\frac{(t_i-t_k)^2 r(t_k)}{a_i a_k}
+          =\sum_{j\ne i,k}\frac{x_{ijk}}{t_i-t_j}
+          =\sum_{j\notin D\cup\{i,k\}}
+                     \frac{x_{ijk} P_D(t_j)}{(t_i-t_j)P_D(t_i)}         \qquad(5)}
+ for any three-element \(D\) disjoint from \(i,k\). For the second equality use that \((P_D(t_i)-P_D(z))/(t_i-z)\) has degree two in \(z\) and use the three contractions.
+
+Consequently if all scaled coordinates are integral, and \(D_i=v(\rho_i)\), \(c_{ij}=v(t_i-t_j)\), then
+\fitmath{v(r(t_k))\ \ge\
+ v(a_i)+v(a_k)-2c_{ik}-D_i-D_k
+ +\min_{j\notin D\cup\{i,k\}}
+   \left(-D_j+\sum_{b\in D} c_{jb}-\sum_{b\in D} c_{ib}-c_{ij}\right).}
+ These inequalities are necessary. Their simultaneous sufficiency is not assumed. The passage from leading tensors to the full integral invariant lattice also requires controlling higher degrees and descent of coefficient choices. Neither follows from a rational dimension count.
+
+\clearpage
+\hypertarget{entry3}{}
+\section{Part III · An integral lift through the last two degrees}
+\subsection{Statement and normalization}
+
+Let \(K\) be a discretely valued field of characteristic zero with ring \(O\), valuation \(v\), and \(2m\) labelled copies of \(K^2\), \(m\ge2\). Use distinct centers \(t_i\in K\) and scales \(\rho_i\ne0\) such that
+\fitmath{D_j=v(\rho_j)\ \ge\ c_{ij}=v(t_i-t_j)\qquad(i\ne j).}
+ A word \(S\) tests an invariant multilinear form \(F\) of \({\rm SL}_2\) on the vectors \((0,\rho_i)\) for \(i\in S\), \((1,t_i)\) for \(i\notin S\). Write \(X_S\) for the value. Integral means integral on every word, equivalently on the tensor product of the indicated slot lattices. Use \(R\) for the determinant invariant of Part I with row vectors \(\nu_{m-1}(t_i)=(1,t_i,\ldots,t_i^{m-1})\), and \(R_S\) for its word values.
+
+\textbf{Claim.} Suppose \(X_T\in O\) for \(|T|\le m-2\). Choose an \((m-1)\)-set \(U_0\) minimizing \(v(R_U)\) among sets of that size. Then
+\fitmath{F-\frac{X_{U_0}}{R_{U_0}}R}
+ is integral. Equivalently for the integral intersection of this rational invariant space, the words through degree \(m-2\) and the one additional word \(U_0\) detect its full norm. This uses no genericity beyond the stated conditions, no division by the residue characteristic and no choice of signs for the individual words.
+
+\subsection{1. Residues of the equal-input identity}
+
+Write \(P_A(z)=\prod_{i\in A}(z-t_i)\). For every set \(S\) of size \(m\),
+\fitmath{\sum_{J\subseteq S} X_{S\setminus J}\prod_{j\in J}
+                     \frac{\rho_j}{z-t_j}
+          = X_S\frac{P_{S^c}(z)}{P_S(z)} .                              \qquad(1)}
+ Indeed put \((1,z)\) in the slots of \(S\), keeping the others at their centers. Each product of brackets is zero if any two slots of \(S\) are paired. Otherwise it is a scalar times \(P_{S^c}(z)\). Bracket products span by the first fundamental theorem for \({\rm SL}_2\). The coefficient of \(z^m\) is \(X_S/\prod_{i\in S}\rho_i\). Expand \((1,z)=(1,t_i)+(z-t_i)(0,\rho_i)/\rho_i\), then divide by \(P_S(z)/\prod_{i\in S}\rho_i\). This gives (1). The same bracket argument shows that words larger than \(m\) vanish.
+
+Take the residue at \(t_i\) for \(i\in S\) and divide by \(\rho_i\). Every summand with \(|J|\ge2\) is now integral by hypothesis because \(\rho_j/(t_i-t_j)\in O\) for \(j\ne i\). Thus
+\fitmath{X_{S-i}\equiv
+              \frac{P_{S^c}(t_i)}{\rho_i P_{S-i}(t_i)} X_S
+                        \pmod O.                                        \qquad(2)}
+ Use \(S-i=S\setminus\{i\}\). For \(R\), (2) is an equality, since the words up to degree \(m-2\) are zero. Both \(R_{S-i}\) and \(R_S\) are nonzero by the two Vandermonde formulas in Part V. Consequently
+\fitmath{X_U-\frac{X_S}{R_S}R_U\in O
+                  \qquad (U\subset S,\ |U|=m-1,\ |S|=m).                \qquad(3)}
+
+
+For example when there are eight slots, (1) has four input positions set equal. It controls every word of degrees three and four using all the words up to degree two and the one recorded minimum.
+
+\subsection{2. Connectivity without a residue-field assumption}
+
+On any set \(U\) of size \(m-1\) write \(q(U)=v(R_U)\). Up to a constant independent of \(U\),
+\fitmath{q(U)= \sum_{i\in U}\left(D_i-\sum_{j\ne i}c_{ij}\right)
+                       +2\sum_{i<j\in U}c_{ij}.                          \qquad(4)}
+ This follows by taking valuations of \(\prod_{i\in U}\rho_i\,\Delta_U\Delta_{U^c}\). In particular every nonempty sublevel set of \(q\) is connected by single exchanges.
+
+Here is a direct proof of the last assertion. Take two sets \(A,B\) in this layer and \(i\in A\setminus B\). The minor exchange identity for the rows \(\nu_{m-2}(t_j)\) expresses \(\Delta_A\Delta_B\) as a signed sum of \(\Delta_{A-i+j}\Delta_{B-j+i}\) for \(j\in B\setminus A\). One can obtain it by expanding row \(i\) in the basis \(B\) by Cramer\textquotesingle s rule. At least one term has valuation no greater than that of the left side. Doubling the valuation and adding the equal total of the linear terms in (4) gives
+\fitmath{q(A-i+j)+q(B-j+i)\le q(A)+q(B).}
+ Set \(B=U_0\). Minimality gives \(q(A-i+j)\le q(A)\). This step increases the intersection with \(U_0\), so iteration reaches \(U_0\) along a path of nonincreasing cost. Ties are allowed.
+
+\subsection{3. The integral correction}
+
+For two adjacent \((m-1)\)-sets \(U,V\) use \(S=U\cup V\) in (3). Subtracting the two congruences after division by the respective \(R\)-values yields
+\fitmath{v\left(\frac{X_U}{R_U}-\frac{X_V}{R_V}\right)\ge-\max(q(U),q(V)).}
+ Follow the preceding path from \(U\) to \(U_0\) and use the nonarchimedean triangle inequality. It follows that \(X_U-(X_{U_0}/R_{U_0})R_U\in O\) for every \(U\) of size \(m-1\).
+
+For any top set \(S\) of size \(m\) there exists \(i\in S\) with \(v(R_{S-i})\le v(R_S)\). For completeness the difference is
+\fitmath{D_i+\sum_{j\in S-i}c_{ij}-\sum_{j\notin S}c_{ij}.}
+ Translate and rescale all centers and scales together to make all distances and depths nonnegative. The displayed difference is unchanged. Partition the labels by common residue at increasing depth, stopping at the leaves of depths \(D_j\). Labels that stop at a branch are treated as singleton children with zero additional length. Starting with equal numbers inside and outside \(S\), descend each time to a child containing at least one selected label and at least as many selected as unselected. Such a child exists by summing counts. For the resulting label \(i\), each traversed edge contributes its length times the excess of selected labels below it, so the difference is nonnegative. This is the balanced deletion argument also used in Part V.
+
+Apply (3) to the corrected form and this \(i\). Its entry at \(S-i\) is integral, and \(R_S/R_{S-i}\) is integral, proving the top entry integral as well. This proves the claim. In particular the minimum valuation of all words of \(F\) is the minimum among the specified low words and \(U_0\), by homogeneity and minimality of \(R_{U_0}\) in both layers. The zero case follows directly. \(\square\)
+
+\subsection{Consequences and scope}
+
+\begin{itemize}
+\tightlist
+\item
+  The projection of the integral invariant lattice to the coefficients through degree \(m-2\) is the full integral intersection of the rational projection. Its kernel is exactly the primitive \(R\)-line. Indeed the proof with vanishing low words gives \(X_U/R_U=X_S/R_S\) exactly in (3), so this ratio is constant.
+\item
+  Every integral leading tensor of order \(m-2\) in the rational graded space lifts integrally without changing lower degrees. At eight slots this applies to order two. At ten it applies to order three, including the full fifteen-dimensional space in Part II.
+\item
+  If a rational linear family of determinant forms starts in order \(m-2\) and vanishes on \(U_0\) in order \(m-1\), its elements with integral leading tensors are already integral on the entire lattice. Adding an arbitrary multiple of \(R\) to a determinant can lose the single-determinant property. The vanishing hypothesis avoids this issue.
+\item
+  The proof applies to actual local centers and after extension to a larger discretely valued field with appropriate centers. Descent of the rank of products of integral invariants follows by flat base change of the source lattices and the product maps. Descent of arbitrary determinant parametrizations is a separate question. No general algebraicity conclusion on ten slots is implicit.
+\end{itemize}
+
+\clearpage
+\hypertarget{entry4}{}
+\section{Part IV · Eight-label supports for the second order}
+\subsection{1. Statement and scope}
+
+Let \(R\) be a discrete valuation ring of characteristic zero, \(K\) its fraction field, \(\pi\) a uniformizer and \(v\) its valuation with \(v(\pi)=1\), \(v(0)=+\infty\). There is no restriction on the residue characteristic. Take distinct \(t_i\in K\) and nonzero \(\rho_i\in K\) on ten labels \(I\). For \(J\subseteq I\) form the three-row matrix
+\fitmath{N_J=(n_i)_{i\in J},\qquad n_i=\rho_i^{-1}(1,t_i,t_i^2)^{\mathsf T}.}
+ Define \(\mathcal W(J)\) to be the module of symmetric matrices \(Y=(y_{ij})_{i,j\in J}\) over \(R\), with zero diagonal and \(N_J Y=0\). The coordinate \(y_{ij}\) occurs once on each unordered pair. A matrix on \(J\) extends to \(I\) by setting all other entries to zero.
+
+\textbf{Theorem.} Choose a triple \(D\subset I\) minimizing the valuation of the determinant of its three columns in \(N_I\). Write \(C=I\setminus D\). Then
+\fitmath{\mathcal W(I)=\sum_{\substack{S\subset C\\ |S|=5}}\mathcal W(D\cup S).
+ \qquad(1)}
+ In particular any ties in choosing \(D\) are allowed. The rank on ten labels is 18, and the rank on each octet is seven. One can select a basis of 18 elements of the indicated octet modules.
+
+For the elliptic-slot problem these are the \textbf{integral leading terms} of order two, meaning the intersection of the rational space of degree-two leading tensors with the word lattice. Equation (1) also gives generation of the three-dimensional diagonal quotient with its actual image lattice. Part III will supply the full integral lifts after we have found the supports.
+
+\subsection{2. Leading terms and the diagonal quotient}
+
+Here we justify the identification for \(n=|J|\in\{8,10\}\). Write \(P_B(z)=\prod_{i\in B}(z-t_i)\) for any label set \(B\), and \(P=P_J\). For a multilinear \(\mathrm{SL}_2\)-invariant on the affine chart \((1,t_i+X_i)\) with constant and linear terms zero, write \(x_{ij}\) for the coefficient of \(X_iX_j\), and \(x_{ii}=0\). The scaled word coefficients are \(y_{ij}=\rho_i\rho_j x_{ij}\). Infinitesimal invariance in the variables \(s_i=t_i+X_i\) gives
+\fitmath{\sum_i\partial_i F=0,\qquad
+ \sum_i s_i\partial_i F=(n/2) F,\qquad
+ \sum_i s_i^2\partial_i F=\left(\sum_i s_i\right)F .}
+ In degree one these give the three contractions \(\sum_i t_i^h x_{ij}=0\), \(h=0,1,2\). These are exactly \(N_JY=0\). There is no factorial in the definition of \(x_{ij}\).
+
+Conversely over \(K\) the contractions and zero diagonal identify the matrices with symmetric polynomials \(f(s,t)\) of individual degree at most \(n-4\) satisfying \(f(t_i,t_i)=0\) for all nodes, by
+\fitmath{x_{ij}=\frac{f(t_i,t_j)}{P'(t_i)P'(t_j)}.
+ \qquad(2)}
+ In fact the vectors \((g(t_i)/P'(t_i))_{i\in J}\) with \(\deg g\le n-4\) form the entire kernel of the three unscaled moment rows by interpolation. Applying this in both arguments proves the assertion. The diagonal kernel is \(f=(s-t)^2 h\) with \(h\) symmetric of individual degree at most \(n-6\). The diagonal itself is of the form
+\fitmath{f(s,s)=2P(s)r(s),\qquad \deg r\le n-8.
+ \qquad(3)}
+ The factor two here is a field convention only.
+
+For completeness, all these polynomials occur rationally as leading terms. On an even block \(B\) of size \(2r_0\), use the determinant with rows
+\fitmath{(1,t_i,\ldots,t_i^{r_0-1})\otimes(1,t_i+X_i).}
+ It starts in order \(r_0-1\). Up to one block scalar its coefficients there are \(\Delta_T^2/\prod_{i\in T}P_B'(t_i)\) for \(|T|=r_0-1\), where \(\Delta_T\) denotes a Vandermonde. Indeed subtract the columns of powers one through \(r_0-1\) of the first component from the corresponding powers zero through \(r_0-2\) of the second. Those \(r_0-1\) columns now have a variable in every entry. Expansion along them in the lowest degree gives the two Vandermondes on \(T\) and \(B\setminus T\) with the shuffle sign. Dividing by the full Vandermonde gives the stated expression up to a fixed sign.
+
+A six-block determinant with brackets on the omitted \(n-6\) labels therefore gives \(h(s,t)=P_{J\setminus B}(s)P_{J\setminus B}(t)\) up to a scalar. These span all the symmetric \(h\). To see this, put \(d=n-6\). A linear functional vanishing on the displayed products gives a polynomial of degree at most two in each of \(d\) chosen roots. Fix the other distinct nodes and vary one of the roots through the remaining \(n-d+1=7\) nodes. Interpolating successively in each variable proves vanishing for arbitrary roots. Over an algebraic closure the resulting squares include the tensor squares of all monic degree-\(d\) polynomials. By scaling, density and polarization over characteristic zero they span. Two disjoint quartet determinants with brackets on the remaining \(n-8\) labels give \(r\) proportional to the product of the omitted linear factors. This follows by symmetrizing the two linear leading terms in (2). These span the constants at eight labels and the quadratics at ten labels, the latter by omitting the three pairs from any given triple. Thus the ranks are \(6+1=7\) and \(15+3=18\).
+
+In particular every zero-extended element on an octet has the correct rational leading interpretation. The rest of the proof operates directly on \(Y\), so no field division by two is used to infer an assertion about integrality.
+
+\subsection{3. Eliminate three labels and normalize the remaining coordinates}
+
+All triples of columns of \(N_I\) are independent. Write \(N_D^{-1}N_I=[1_3\ Z]\) after ordering \(D\) first. The entries of \(Z\) are integral by the minimum determinant choice and Cramer\textquotesingle s rule. If \(Y_C\) is the block of \(Y\) on \(C\), the contractions and symmetry prescribe
+\fitmath{Y=\begin{pmatrix}
+       ZY_C Z^{\mathsf T} & -Z Y_C\\
+       -Y_C Z^{\mathsf T} & Y_C
+    \end{pmatrix}.
+ \qquad(4)}
+ Thus integrality is equivalent to that of \(Y_C\). For \(i\in C\) put
+\fitmath{z_i=\left(\rho_i^{-1}P_{D\setminus\{d\}}(t_i)\right)_{d\in D}.}
+ The column \(Z_i\) differs from \(z_i\) by a fixed invertible diagonal matrix, with entry \(\rho_d/P_D'(t_d)\) in position \(d\). The zero diagonal of the top block in (4) requires precisely
+\fitmath{\sum_{\{i,j\}\subset C} y_{ij}\,(z_i\circ z_j)=0 ,
+ \qquad(5)}
+ where \(\circ\) is componentwise multiplication. The diagonal calculation has a common factor two which can be cancelled in the equality to zero, including at residue characteristic two. Formula (4) also shows that any unused label of \(C\) stays unused in the full matrix.
+
+This is the three-row description of the divergence constraint. More explicitly, for distinct \(i,j\in C\), put \(u_{ij}=x_{ij}P_D(t_i)P_D(t_j)/(t_j-t_i)\). The array is skew. Writing \(f\) as in (2) for the ten labels gives
+\fitmath{\sum_{j\in C\setminus\{i\}}u_{ij}
+              =-\frac{P_D(t_i)r(t_i)}{P_C'(t_i)}.
+ \qquad(6)}
+ Indeed \(f(t_i,z)/(z-t_i)\) has degree at most five. Sum its values divided by \(P_C'(t_j)\) at the seven nodes and use symmetry and (3) for the omitted diagonal term. In particular the circulation kernel has rank 15. In what follows we prove (1) directly for all of (5).
+
+Among the seven columns \(z_i\) choose a triple \(A\) of minimum determinant valuation. This is the same minimization as for the columns of \(N_C\), since the change of polynomial basis defining \(z_i\) is fixed and invertible. We may, and henceforth do, arrange
+\fitmath{t_i\in R\quad(i\in I),\qquad v(t_a-t_b)=0\quad(a\ne b\in A).
+ \qquad(7)}
+ Here are the normalization and descent details. A projective change given by \(g=\left(\begin{smallmatrix}\alpha&\beta\\\gamma&\delta\end{smallmatrix}\right)\) sends \(t_i\) to \((\gamma+\delta t_i)/(\alpha+\beta t_i)\) provided all final nodes are finite. Simultaneously send \(\rho_i\) to \(\rho_i/(\alpha+\beta t_i)^2\). Every \(n_i\) changes by the same invertible symmetric-square matrix. Hence the matrices \(Y\), all their supports, and both determinant minimizations are unchanged. The new scales can have negative valuation.
+
+First send the three labels of \(A\) to \(0,1,\infty\) over \(K\). Reduce the projective image of each of the ten labels using a primitive coordinate pair. Over a large enough residue field, choose a direction outside this finite set and send it to infinity by an element of \({\rm GL}_2(R)\), lifting an invertible residue matrix. The composite has all nodes integral and preserves the distinct reductions on \(A\). Use its single composite matrix for the change of the scales above. This is the coordinate version of rooting at the median of \(A\).
+
+If necessary one can first extend \(R\) to \(R'=R[T]_{(\pi)}\), a DVR with uniformizer \(\pi\) and infinite residue field \((R/\pi)(T)\). This is faithfully flat since it is a flat local extension with nonzero residue field. For every fixed support the integral matrices in question are kernels of linear equations over \(R\) after clearing fixed denominators. These kernels commute with flat extension. Consequently surjectivity of the sum in (1) over \(R'\) descends by faithful flatness. This argument concerns support submodules of leading coefficients. It makes no assertion about descending a determinant with shared row parameters.
+
+\subsection{4. Compress the seven labels to six quadratic coefficients}
+
+Use letters \(a,b\) for the three labels of \(A\), and \(j\) for labels outside \(A\) in \(C\). Write \(z_i=\sum_{a\in A}\ell_{ia}z_a\). Each \(\ell_{ia}\) is integral by the minimality of \(A\). For \(i\notin A\) all three are nonzero by independence of every triple. Set
+\fitmath{s_a=\min_{j\in C\setminus A} v(\ell_{ja})\ge0}
+ and fix any attaining \(j_a\). They need not be distinct.
+
+Write \(E\) for the free \(R\)-module on the 21 edges \(e_{ij}=e_{ji}\) in \(C\), \(i\ne j\). In three indeterminates \(X_a\) let
+\fitmath{\Phi(e_{ij})=\left(\sum_a\ell_{ia}X_a\right)\left(\sum_b\ell_{jb}X_b\right),
+ \qquad
+ \Psi(X_aX_b)=z_a\circ z_b \quad(a=b\ \text{allowed}).}
+ Then (5) is the kernel of \(\Psi\Phi\), with \(\Psi\) linear on ordinary quadratic polynomials. There are no factors two in the mixed monomial convention.
+
+For distinct \(i,j\) outside \(A\), the relation
+\fitmath{e_{ij}-\sum_{a\in A}\ell_{ia}e_{aj}\in\ker\Phi}
+ uses at most five vertices. For \(a\in A,\ j\in C\setminus A\), put
+\fitmath{V_{aj}=e_{aj}-\sum_{b\in A\setminus\{a\}}\ell_{jb}e_{ab},
+ \qquad U_a=\frac{\pi^{s_a}}{\ell_{j_a a}}V_{a j_a}.}
+ Then \(\Phi(V_{aj})=\ell_{ja}X_a^2\), \(\Phi(U_a)=\pi^{s_a}X_a^2\), and
+\fitmath{V_{aj}-(\ell_{ja}/\pi^{s_a})U_a\in\ker\Phi}
+ is integral with support on at most five vertices. These relations reduce every element of \(E\) to a combination of the three edges internal to \(A\) and the three \(U_a\). Their images are independent. Thus \(\ker\Phi\) is already generated on at most five vertices and
+\fitmath{{\rm im}\,\Phi=
+ \left\{Q=\sum_a q_{aa}X_a^2+\sum_{a<b}q_{ab}X_aX_b:
+       q_{aa}\in\pi^{s_a}R,\quad q_{ab}\in R\right\}.                  \qquad(8)}
+ Any \(Q\) in (8) missing one diagonal monomial lifts using at most five vertices, since at most two of the \(U_a\) are needed. It remains to prove that \(\ker\Psi\cap{\rm im}\,\Phi\) is generated by such quadratics.
+
+\subsection{5. The simple and double poles}
+
+Continue in the chart (7), retaining the chosen triples \(D,A\). Write
+\fitmath{\begin{aligned}
+ D_a&=v(\rho_a),&\alpha_a&=v(P_D(t_a))=\sum_{d\in D}v(t_a-t_d),\\
+ \tau_a&=D_a-\alpha_a,&\sigma_a&=D_a-s_a,\qquad
+ w_a=P_D(t_a)/\rho_a .
+ \end{aligned}}
+ In particular \(v(w_a)=-\tau_a\), \(\alpha_a\ge0\), and \(\sigma_a\le D_a\). The symbols \(D_a\) are numbers, while \(D\) without a subscript is the deleted triple.
+
+Consider
+\fitmath{F_Q(z)=\sum_a \frac{q_{aa}w_a^2}{(z-t_a)^2}
+             +\sum_{a<b}\frac{q_{ab}w_aw_b}{(z-t_a)(z-t_b)}.}
+ Its values at the three \(t_d\) give precisely \(\Psi Q\), since the \(d\)-th coordinate of \(z_a\) is \(w_a/(t_a-t_d)\). Multiplication by \(P_A^2\) gives a polynomial of degree at most four. Thus \(\Psi Q=0\) is equivalent to
+\fitmath{F_Q(z)=\frac{P_D(z)L(z)}{P_A(z)^2}               \qquad(9)}
+ for an affine polynomial \(L\), including the zero polynomial. This symbol \(L\) is local to this proof.
+
+Put
+\fitmath{\kappa_a=\frac{P_D(t_a)}{P_A'(t_a)^2},\quad
+ d_a=\sum_{d\in D}\frac{1}{t_a-t_d}
+            -2\sum_{b\in A\setminus\{a\}}\frac{1}{t_a-t_b},
+ \qquad k_a=-v(d_a)}
+ with \(k_a=-\infty\) if \(d_a=0\). Because (7) gives integral nodes and all differences within \(A\) are units, \(v(\kappa_a)=\alpha_a\) and \(k_a\le\alpha_a\), even if there are cancellations or \(2\) is a nonunit.
+
+The double-pole coefficients in (9) prescribe
+\fitmath{q_{aa}w_a^2=\kappa_a L(t_a),\qquad
+       v(L(t_a))\ge\chi_a:=-\tau_a-\sigma_a.                         \qquad(10)}
+ The inequality is exactly \(v(q_{aa})\ge s_a\). The simple-pole coefficients required on the right of (9) are
+\fitmath{b_a=\kappa_a\bigl(L'+d_aL(t_a)\bigr).}
+ Their sum is zero by the decay at infinity. On the left, they are \(\sum_{b\ne a} q_{ab}w_aw_b/(t_a-t_b)\). Name the three labels \(1,2,3\) locally, in order \(\tau_1\ge\tau_2\ge\tau_3\), breaking ties arbitrarily. Integral mixed coefficients exist if and only if
+\fitmath{v(b_a)\ge-\tau_a-\tau_1,\qquad
+     v(L'+d_aL(t_a))\ge \eta_a:=-D_a-\tau_1,\qquad a=2,3 .             \qquad(11)}
+ The two inequalities displayed for each \(a\) are equivalent. Necessity follows from the sum for \(b_a\). For sufficiency take \(q_{23}=0\), \(q_{a1}=b_a(t_a-t_1)/(w_a w_1)\) for \(a=2,3\), with unordered subscripts. The first residue is then correct because the sum is zero. Equality of all principal parts proves (9), since both sides vanish at infinity. Thus no division by a nonunit has been assumed harmless.
+
+\subsection{6. Eliminate the potential derivative cancellation}
+
+We claim that (10) and (11) force
+\fitmath{v(L')\ge\max(\eta_2,\eta_3) .                 \qquad(12)}
+ The claim is automatic for constant \(L\). For each \(a=2,3\) the definitions give \(\chi_a-\eta_a=\tau_1-\tau_a+s_a\ge0\). Suppose instead that \(\ell=v(L')<\eta_a\) for one such \(a\). Then \(v(L(t_a))\ge\chi_a>\ell\). As each \(t_b-t_a\) is a unit for \(b\ne a\) in \(A\), we have
+\fitmath{v(L(t_b))=\ell,\qquad
+        \chi_b\le\ell<\eta_a,\qquad
+        \sigma_b>D_a+\tau_1-\tau_b\ge D_a .                          \qquad(13)}
+ At \(a\) cancellation is necessary in (11). In particular \(d_a\ne0\), \(k_a>0\), and
+\fitmath{\chi_a\le v(L(t_a))=\ell+k_a<\eta_a+k_a.}
+ Rearranging gives \(\sigma_a>\alpha_a+\tau_1-k_a\ge\tau_1\). Thus \(D_a\ge\sigma_a>\tau_1\). We now have \(\alpha_a\ge k_a>0\), while for both other labels (13) gives \(\alpha_b=D_b-\tau_b\ge\sigma_b-\tau_b>D_a-\tau_b>0\).
+
+At this point it is crucial that there are exactly three deleted nodes. Each of the three \(A\)-nodes has at least one deleted node in its residue class by positivity of \(\alpha_b\). The three classes are disjoint, so each contains exactly one deleted node. For the other label \(c\in\{2,3\}\setminus\{a\}\) the sum defining \(d_c\) now has a unique term of negative valuation, equal to \(-\alpha_c\). Therefore \(v(d_c)=-\alpha_c\). Since \(v(L(t_c))=\ell\), cancellation with \(L'\) is impossible at \(c\). Its inequality (11) forces
+\fitmath{\ell\ \ge\ \eta_c+\alpha_c=-\tau_c-\tau_1
+                           \ >\ -D_a-\tau_1=\eta_a ,}
+ a contradiction. This proves (12).
+
+Put
+\fitmath{\lambda_1=\max(\chi_1,\eta_2,\eta_3),\qquad
+ \lambda_a=\max(\chi_a,\eta_2,\eta_3,\eta_a+k_a)\quad(a=2,3).}
+ Then (10) and (11) are equivalent to
+\fitmath{v(L(t_a))\ge\lambda_a\quad(a=1,2,3).       \qquad(14)}
+ Indeed (12) and the value at \(t_a\) with \(\chi_a\ge\eta_a\) propagate the bound \(\eta_a\) to all three values by subtraction. Removing \(L'\) from (11) using (12) imposes exactly the additional bound \(\eta_a+k_a\) when \(d_a\ne0\). Conversely (14) bounds the slope using any two nodes with unit difference, and bounds both summands in (11) individually.
+
+Choose labels \(a,b\) with the two largest \(\lambda\)\textquotesingle s. The affine polynomials
+\fitmath{\pi^{\lambda_a}\frac{z-t_b}{t_a-t_b},\qquad
+     \pi^{\lambda_b}\frac{z-t_a}{t_b-t_a}}
+ are a basis of the lattice (14) by interpolation. The third bound holds for both basis elements by (7). Negative exponents are allowed, since this is a lattice inside the field-valued affine polynomials. Each basis element vanishes at a label of \(A\). Its integral quadratic lift by (10) and (11) therefore omits one diagonal. The kernel of the map to \(L\) has no diagonal coefficients at all, by (10). Thus all of \(\ker\Psi\cap{\rm im}\,\Phi\) is generated by quadratics each missing a diagonal. Section 4 gives integral lifts to (5) supported on at most five vertices, along with generators of \(\ker\Phi\) of the same support size. Formula (4) restores the three deleted labels. This proves (1), including the scalar descent of §3.
+
+Finally all modules in (1) are finite free over \(R\) as submodules of finite free modules. Select a basis of the reduction of \(\mathcal W(I)\) modulo \(\pi\) from the images of generating sets of the summands. Its 18 representatives form an \(R\)-basis by Nakayama and the rank computation.
+
+\subsection{7. What this proves for the Hodge problem}
+
+In the original chart suppose \(v(\rho_i),v(\rho_j)\ge v(t_i-t_j)\) for distinct labels, as for exact continuations of the lattice rays. For each octet the bracket on its two omitted labels, divided by its constant value, is integral with constant one. Thus a lift of an integral order-two leading tensor on that octet to a full integral invariant starting in order two gives a proper product with exactly the zero-extended leading tensor. Equation (1) then gives all order-two leading terms on ten labels by proper products. This implication uses the chart before the auxiliary projective change of §3.
+
+No choice of an integral splitting for the three-dimensional quotient (3) was needed. All lattice generation and scalar descent in (1) refer to the leading coefficients and their support conditions. The lift on eight labels follows by Part III with \(m=4\). This use of the lift is independent of algebraicity.
+
+\clearpage
+\hypertarget{entry5}{}
+\section{Part V · The cofactor basis and shortest paths}
+\subsection{1. A matrix lemma}
+
+Let \(R\) be a discrete valuation ring with fraction field \(K\) and valuation \(v\). Take \(N\ge r+1\) rows \(x_i\in K^r\), every \(r\) of them independent. For each \((r-1)\)-set \(S\) of rows write \(z_S\) for the column of signed maximal minors, so \(x_i z_S=\det(x_j,\ j\in S\,;\ x_i)\) with a fixed ordering of \(S\). Consider the evaluations
+\fitmath{E(Q)=(Q(z_S))_S,\qquad Q\text{ homogeneous quadratic in }r\text{ variables}.}
+ For a nonzero vector in the evaluation space its primitive normalization means multiplying by a scalar until its minimum coordinate valuation is zero.
+
+\textbf{Proposition.} Evaluation is injective. The integral intersection \({\rm im}(E)\cap R^{\binom N{r-1}}\) has a basis of primitive normalizations of
+\fitmath{E((x_i z)(x_j z)),\qquad i\ne j.                    \qquad(1)}
+ The basis can be chosen as all pairs of a single \(r\)-set \(B\), and one additional pair joining each \(a\in B\) to a row outside \(B\). The same construction works over value groups obtained by rescaling the valuation.
+
+\textbf{Proof.} Choose \(B\) with minimal determinant valuation. By right multiplication make its rows the standard basis rows. This changes the evaluation problem only by an invertible linear substitution and a common scalar, by the determinant identity. All other rows \(x_j\) are integral by Cramer\textquotesingle s rule and all their coordinates are nonzero. Use the names \(a,b\in B\) also as coordinate labels. For \(a\ne b\) put
+\fitmath{c_{ab}=\min_{j\notin B}\{v(x_{ja})+v(x_{jb})\}.}
+ Let \(\delta_{ab}\) be shortest-path distance with these nonnegative edge costs in the complete graph on \(B\). Use a secondary cost of one per edge to favor fewer edges at a tie. The number of edges matters for the proof only. We claim
+\fitmath{\min_S v(z_{S,a} z_{S,b})=\delta_{ab},                    \qquad(2)}
+ and that a set \(S\) attaining it can be chosen with support of \(z_S\) contained in the vertices of one shortest path of fewest edges. We use \(v(0)=+\infty\).
+
+To see the bound, expand the two minors. If their product is nonzero, no row \(a\) or \(b\) of \(B\) belongs to \(S\). Eliminate the standard rows in \(S\). The two determinant terms are matchings of the same outside rows to the remaining coordinate labels, omitting \(a\) in one and \(b\) in the other. Drawing the edge joining the labels chosen by each row gives a path from \(a\) to \(b\) and possibly cycles, including length-one loops. Each path edge pays at least \(c\) and remaining costs are nonnegative. This proves the lower bound even after cancellations.
+
+Take now a shortest path \(a=a_0,a_1,\ldots,a_l=b\) with the secondary convention. On its \(j\)-th edge take an outside row attaining \(c_{a_{j-1}a_j}\). The rows are distinct. If one row attained two edges, it would give a shortcut from the first edge\textquotesingle s start to the second edge\textquotesingle s end, of no greater cost by integrality. The same argument shows that among these rows only the chosen one can attain each indicated edge. Let \(S\) consist of those \(l\) outside rows and all basis rows off the path. The two oriented matchings along the path give a product term of cost \(\delta_{ab}\). Any other term of the same cost must use at least \(l\) edges on its path by the secondary convention. There are only \(l\) rows. Thus such a path would use all the vertices in the chosen path, in the same order. Indeed each prefix must realize its own lexicographically minimal pair (distance, number of edges), by replacement of a shorter prefix and deletion of any cycles. These pairs strictly increase along the path. The vertices therefore have a unique possible order. The uniqueness of each attaining row and the specified omitted endpoints force the same two matchings. There is a unique minimum term, proving (2) over every residue field.
+
+Write
+\fitmath{Q(z)=\sum_a q_{aa} z_a^2+\sum_{a<b}q_{ab}z_a z_b .}
+ For integral evaluations the sets \(B\setminus\{a\}\) force \(q_{aa}\in R\). Subtract the diagonal monomials. Induct on the number \(l\) of edges in a shortest path of fewest edges for a pair \(a,b\). Use \(S\) constructed above. All other possibly nonzero mixed terms use proper subpaths and are integral at \(z_S\) by induction and the lower bound. Consequently \(v(q_{ab})\ge-\delta_{ab}\). Conversely these inequalities and the diagonal conditions suffice by (2). The same tests for identically zero evaluations give injectivity.
+
+This proves the result with diagonal squares permitted. To remove them, for each \(a\in B\) choose \(j\notin B\) minimizing \(v(x_{ja})=s_a\). We have \(\delta_{ab}\ge s_a\) for every \(b\ne a\), by considering the first edge. Therefore
+\fitmath{z_a(x_j z)/x_{ja}}
+ has integral evaluations and diagonal coefficient one at \(a\), with no other diagonal term. It is primitive by evaluation at \(B\setminus\{a\}\). Together with the normalized mixed terms these are the required basis. \(\square\)
+
+This concerns ordinary quadratic polynomials. The mixed coefficients have no factor two. No square root or division by two is needed in the matrix proof.
+
+\subsection{2. Application to the Taylor terms}
+
+Let \(n=2m,\ d=m-2\ge1\). Work over a discretely valued field of characteristic zero, with pairwise distinct affine centers \(t_i\), and nonzero scales \(\rho_i\). Put
+\fitmath{P(t)=\prod_i(t-t_i),\qquad \beta_i=\rho_i/P'(t_i),\qquad
+ B_S=\prod_{i\in S}\beta_i\prod_{\substack{i<j\\i,j\in S}}(t_i-t_j)^2.}
+ For \(d\)-sets \(S\), write \(p_S(t)=\prod_{i\in S}(t-t_i)\). Use its \(d+1\) coefficients, including its leading one, as homogeneous coordinates. Consider the space with coordinates
+\fitmath{B_S Q(p_S),                                      \qquad(3)}
+ where \(Q\) runs over all homogeneous quadratics in these coefficients. It has dimension \(\binom{d+2}2\). Its integral intersection is generated by normalized vectors
+\fitmath{B_S p_S(t_a)p_S(t_b),\qquad a\ne b.                 \qquad(4)}
+ Indeed use rows \(x_i=\sqrt{\beta_i}(1,t_i,\ldots,t_i^d)\) after a finite extension, with \(r=d+1\). The cofactor column for \(S\) is \(p_S\) times the Vandermonde determinant of \(S\) times \(\prod_{i\in S}\sqrt{\beta_i}\), up to one sign. The preceding proposition proves the claim over that extension. Scalar factors depending on \(a,b\) are removed in primitive normalization. A pair vector (4) normalized over the original field remains primitive after extending the valuation ring. The normalized basis found upstairs is therefore a basis already downstairs, by extension of a saturated basis and faithful flatness. The selected basis labels are determined by the valuations, using any tie choices in the proposition.
+
+Use the affine input vectors \((1,t_i+\rho_i X_i)\). For each \(2s\)-subset \(I\), let \(R_I\) denote the invariant determinant with row \(i\) equal to
+\fitmath{(1,t_i,\ldots,t_i^{s-1})\otimes (1,t_i+\rho_i X_i).}
+ It starts in degree \(s-1\). Indeed the constant rows lie in a space of dimension \(s+1\). Subtract the columns with powers \(1,\ldots,s-1\) in the first block from the matching columns in the second. The coefficient at a set \(S\subset I\) of size \(s-1\) is, up to the shuffle sign and a global sign,
+\fitmath{\prod_{i\in S}\rho_i\ \Delta_S\Delta_{I\setminus S},
+ \qquad \Delta_J=\prod_{i<j,\ i,j\in J}(t_j-t_i).}
+ Up to a common nonzero scalar this equals \(\Delta_S^2\prod_{i\in S}\rho_i/P_I'(t_i)\), where \(P_I\) is the product over \(I\). Indeed the product of derivatives contributes the squared internal Vandermonde and the cross differences, with the shuffle sign accounting for their ordering. For \(I\) the complement of \(a,b\), multiplying by the bracket of those two slots yields exactly (4) in degree \(d\), up to a fixed scalar. This includes the zero coefficients when \(a\) or \(b\) belongs to \(S\). Thus a single proper product supplies each of the basis lines.
+
+For a rooted tree of slot lattices use centers with \(v(t_i-t_j)=c_{ij}\) the common depth, \(v(\rho_i)=D_i\) the leaf depth. A generic residue extension with independent continuation parameters is allowed, as in Part VI, §2. Then a vector normalized by its lowest-degree coefficients is integral in \textbf{every} degree of the bracket-times-determinant product. Here are the details. Beyond \(s-1\) only degree \(s\) is possible in \(R_I\), by the rank of the second block. The cost of a degree-\(s\) set \(T\) is
+\fitmath{\sum_{i\in T} D_i+\sum_{\{i,j\}\subseteq T}c_{ij}
+                         +\sum_{\{i,j\}\subseteq I\setminus T}c_{ij}.}
+ At each branching choose a child carrying at least as many \(T\) slots as complementary slots, with at least one \(T\) slot. Start with equal totals and continue to a chosen \(i\in T\), treating coincident terminal labels as separate children of length zero. At every edge along this path the count in \(T\) is at least the complementary count. Thus
+\fitmath{D_i+\sum_{j\in T\setminus\{i\}}c_{ij}
+                          -\sum_{j\in I\setminus T}c_{ij}\ge0 .}
+ This is precisely the cost drop when removing \(i\), so the minimum occurs already in degree \(s-1\). On a bracket the constant coefficient has minimum valuation for the same reason. Multiplying on disjoint sets preserves this property. The independence of the normalized leading vectors survives in the reductions of the full forms. For formal continuations one can descend the \textbf{rank} of this collection by flatness of the proper product maps, as in Part VI. This use of single products avoids the shared-parameter issue for differences of products.
+
+\subsection{3. Scope}
+
+For ten slots this supplies ten independent primitive leading terms in degree three. In Part II they are the entire kernel of a five-dimensional quotient. The argument does not split that quotient integrally. In particular (2) is a saturation statement inside the quadratic evaluation space, not a statement that every invariant on ten slots is algebraic. The determinant inputs and their geometric interpretation are as in \href{https://github.com/tavisrudd/elliptic-integral-hodge/blob/d0f03d65586e65c07f0572a86d873f6ed57561ff/sections/06a-eight-slots.tex}{Rudd, eight-slot argument at the reviewed revision}.
+
+\clearpage
+\hypertarget{entry6}{}
+\section{Part VI · Proof of the universal bounds}
+\subsection{1. The rank target}
+
+We prove Theorem A. The only ranks required are those of the reductions of \textbf{integral} proper products and of their enlargement by determinant lines. All filtrations in this part are at chosen lifts of the individual lattice directions. After adjoining generic residues, ranks can be tested there subject to the descent in §4. The sharpness statement will follow from Part VII.
+
+\subsection{2. Local coordinates and extension of scalars}
+
+Under the common rational homology marking the multilinear Hodge space is the space of multilinear \({\rm SL}_2\)-invariants on ten copies of the same plane. We use \href{https://github.com/tavisrudd/elliptic-integral-hodge/blob/d0f03d65586e65c07f0572a86d873f6ed57561ff/sections/02-kunneth-blocks-and-class-formula.tex}{the marking and projector discussion}. Its rank is 42. Bracket products span over the rationals and can be scaled integrally, so \(H/\Pi\) is finite. Work at an arbitrary prime \(p\). It suffices to exhibit ranks at least 36 and 37 for the images of \(\Pi\) and \(\Pi+\mathcal A\), respectively, in \(H/pH\). The minimal generator number of a finite abelian group is the maximum of the generator numbers of its primary parts, by the elementary divisor theorem.
+
+Write \(M\) for a marked rational root lattice at this prime. Scaling a slot lattice scales all the multilinear lattices and the product map compatibly, so use the elementary divisor theorem to make each
+\fitmath{L_i=\mathbb Z_p x_i+p^{D_i}M,\qquad x_i,z_i
+                        \text{ a basis of }M,\quad D_i\ge0.}
+ We can use rational vectors \(x_i,z_i\) by lifting a finite-precision primitive direction. Use a valuation ring \(O\) extending \(\mathbb Z_p\) with the same uniformizer and enough independent residue parameters, for instance the localization of a polynomial ring over \(\mathbb Z_p\) at \((p)\). This is a faithfully flat DVR. In each slot choose a generic continuation \(u_i=a_i x_i+b_i p^{D_i} z_i\) with independent parameter pairs having algebraically independent residues. Choose a common integral complement avoiding the finitely many reduced directions, and rescale each \(u_i\) by a unit to have first coordinate one. In this chart the lattice has basis
+\fitmath{(1,t_i),\qquad(0,\rho_i),\qquad \rho_i=p^{D_i}.}
+ The \(t_i\)\textquotesingle s are pairwise distinct and \(v(t_i-t_j)\le\min(D_i,D_j)\). Indeed the independently chosen continuations avoid coincidence beyond the shallower depth. More explicitly the determinant of the two generic directions has a coefficient of valuation at most \(D_i\), since either \([x_i,x_j]\) or \([z_i,x_j]\) is a unit, and similarly for \(j\). Algebraic independence prevents cancellation at the smallest valuation. This argument also covers depth zero and repeated slot lattices.
+
+Saturated invariant lattices are kernels of integral linear equations after denominators are cleared. They commute with this flat extension for the full set and every subset. Hence the span of \textbf{products of integral invariants} over \(O\) is the extension of \(\Pi_p\), by extending each domain lattice and the product maps. Residue ranks for that span can be computed upstairs. For single determinant lines we give another argument in §4. A change of common basis scales invariant values by a fixed power of the determinant and changes the Veronese rows by symmetric powers, all by units here.
+
+\subsection{3. Thirty-six product directions}
+
+Filter by the lowest total degree in the chart \((1,t_i+\rho_i X_i)\). The coefficient at a square-free word is evaluation on the indicated lattice basis. For each degree, by the \emph{integral leading space} we mean the intersection of the rational space of homogeneous leading tensors with the word lattice. It is saturated. Hence a basis reduces to independent vectors in that degree. A form used to supply a leading tensor must be integral in every degree and have zero lower words in characteristic zero. We verify both conditions below.
+
+\textbf{Degree zero, one direction.} Pair the ten labels and divide every bracket by its constant value. Each bracket is integral because \(v(\rho_i),v(\rho_j)\ge v(t_i-t_j)\), and its constant is one.
+
+\textbf{Degree one, seven directions.} A leading vector \(y\) satisfies
+\fitmath{\sum_i y_i\,\rho_i^{-1}(1,t_i,t_i^2)^{\mathsf T}=0}
+ by infinitesimal invariance. Choose three columns minimizing determinant valuation. For each of the seven remaining labels solve on those three columns with this one additional coordinate set to one and all other entries zero. Cramer\textquotesingle s rule gives integral coefficients. On those four labels this is precisely the suitably scaled leading vector of the quartet determinant, since its leading vector is nonzero and annihilated by the three rows. The normalized determinant is integral in the higher degree by balanced deletion, as proved in Part V. Multiply by normalized brackets on the six remaining labels. This yields all seven vectors by proper products.
+
+\textbf{Degree two, eighteen directions.} Apply Part IV. All symmetric zero-diagonal matrices on the ten labels killed by the same three moment rows are generated integrally by such matrices on octets, extended by zero. Their rank is 18. On each octet the matrix is the leading part of a rational invariant vanishing in degrees zero and one. Every such integral leading part actually lifts integrally. Apply Part III with \(m=4\) to the rational lift, retaining all coefficients through degree two. Multiply by the normalized bracket on the omitted pair. This is a proper product with exactly the desired leading matrix, and therefore the complete order-two saturation is available.
+
+\textbf{Degree three, ten directions.} There are fifteen leading directions described in Part II. The kernel of its quartic map has rank ten. By Part V, its integral intersection has a basis given by the leading tensors of normalized products of an octet Veronese determinant and the omitted pair bracket. These are again proper products integral in all degrees. Saturation of this ten-dimensional subspace inside the ambient word lattice suffices for independence.
+
+The resulting \(1+7+18+10=36\) forms are independent modulo \(p\). For any relation take the least degree with a nonzero coefficient in a relation among the chosen forms and use the independence of the corresponding leading vectors. Equivalently the reduction in the ambient tensor has a triangular minor with units on the diagonal. This proves the first bound by §2. Part VII proves the sharpness assertion, with prescribed prime and common isogeny class.
+
+\subsection{4. One additional determinant direction}
+
+The full ten-label Veronese determinant starts in degree four. Its minimum valuation is attained there by balanced deletion. Its primitive normalization therefore gives one more independent residue class. To use it in Theorem A we must show that its extended normalization belongs to the extension of the span of \textbf{rational} determinant lines.
+
+Return to the original marked basis and form the determinant with row vectors \(\nu_4(u_i)\), before rescaling or choosing the common complement. Here \(\nu_4(a,b)=(a^4,a^3 b,a^2 b^2,a b^3,b^4)\). Let \(\omega\) be the minimum valuation of this determinant on the product of the original slot lattices over \(O\). As a polynomial in the independent \(a_i,b_i\), its normalization by \(p^{-\omega}\) has integral coefficients on each original basis word. This follows directly from the Gauss valuation on the polynomial ring, since the valuation of a polynomial is the minimum of the valuations of its coefficients. In any one monomial the parameter groups are disjoint and the determinant is multilinear in its rows. Its coefficient is itself a rational scaled determinant, by using the corresponding coefficient row of \(\nu_4(u_i)\) separately in each slot. If nonzero, the resulting integral coefficient form is a \(\mathbb Z_p\)-multiple of the primitive rational generator of its line. Thus the normalized polynomial belongs to \(\mathcal A_p\otimes O\). Changing to the chart above and rescaling the directions by units recovers the desired normalized Veronese determinant up to a unit.
+
+This gives 37 independent classes for \(\Pi+\mathcal A\) and proves Theorem A. It is the coefficient argument of a row expansion applied over a generic valuation ring. In particular it does not descend arbitrary overlapping linear combinations normalized after cancellation. \(\square\)
+
+\subsection{5. The quotient with one cyclic term isolated}
+
+Over the extension ring in §2 set \(H_3\) equal to the sublattice with orders zero, one and two zero. Use \(\Pi_3=\Pi_O\cap H_3\), let \(R_0\) denote the primitive full determinant line and let \(Q\) be the image of the integral degree-three leading tensors under the quartic map \(r\) of Part II. There is an exact sequence
+\fitmath{0\longrightarrow R_0/(R_0\cap\Pi_O)
+  \longrightarrow H_O/\Pi_O
+  \longrightarrow Q/r(\Pi_3)\longrightarrow0 .}
+ Indeed the first three eliminations in §3 give \(H_O=\Pi_O+H_3\) exactly, by successive subtraction of integral lifts. By Part III, \(H_3\) maps onto \(Q\). If its quartic is zero the cofactor basis eliminates degree three by elements of \(\Pi_3\), leaving only \(R_0\). These observations give exactness. The sequence need not be assumed split. It is stated in a chart with the indicated continuations, while the numerical bounds of §1 hold over the original lattices.
+
+\subsection{6. What remains}
+
+Subtracting products successively in degrees zero, one and two matches any integral invariant through degree two. In degree three the remaining leading space maps onto a lattice of binary quartics of rank five. Its kernel is provided by products. Part III with \(m=5\) ensures every integral leading tensor in degree three really occurs. Once the five quartic directions have integral algebraic representatives in this filtration, only the full determinant line remains. This is a sufficient local test. Over a residue extension the representatives must lie in the extension of the original algebraic subgroup. The coefficient argument in §4 handles the last line. Merely obtaining determinant lines with extension-field parameters in the five other directions does not by itself verify the test.
+
+The support theorem also implies a uniform statement at the bottom of this filtration. On any even \(n\ge10\) the entire integral leading space in order two is supplied by octet invariants times normalized brackets on the other labels. Indeed the proof of the support theorem uses only two triples of columns and at least two labels outside them, allowing any number of additional columns. In its §4 the reduction of edges is unchanged for any such number. Sections 5 and 6 involve the same two triples. Thus the moment kernel on \(n\) labels is generated on octets. These lift by the \(m=4\) case and exhaust all possible leading terms by the three moment equations. Its rank is \(\binom{n-3}{2}-3=(n-1)(n-6)/2\), by eliminating three columns and imposing the remaining three diagonal equations. Those equations have rank three already on an octet by the seven-dimensional count. This argument concerns the filtration and its lattice, with no assertion that all its higher pieces have been generated.
+
+The independent norm check (check-top.py) starts with the noncrossing bracket basis, saturates by exact integer elimination, and tests the last-two-degrees criterion on that basis by reduction modulo four different primes. It also checks the lower bound 36 using only bracket times octet products on twenty configurations of ten labels. See recorded ranks (top-controls.jsonl). This finite test does not establish universality.
+
+\clearpage
+\hypertarget{entry7}{}
+\section{Part VII · A family attaining the bound at every prime}
+\subsection{1. The sharp family}
+
+Fix a marked complex elliptic curve without complex multiplication. Use its rational homology plane to mark all curves isogenous to it. On a product of ten such curves let \(H_{\mathbb Z}\) be the integral Hodge lattice in the Künneth component \(\bigotimes_{i=0}^9 H^1(E_i,\mathbb Z)\) of degree ten. Let \(\Pi\) be the additive span of external products of integral Hodge tensors on two nonempty complementary subsets of these ten labelled factors. Allow \textbf{all} integral Hodge tensors on the two subsets. Iterated products are included. Odd blocks give no classes.
+
+For vectors \(v_i\) with five rational coordinates define
+\fitmath{\alpha(v)(w_0,\ldots,w_9)=\det(v_i\otimes w_i)_{i=0}^9 .}
+ Take the primitive generators of the nonzero rational lines of these forms in \(H_{\mathbb Z}\) and let their span be \(\mathcal A\).
+
+\textbf{Theorem.} For each prime \(p\), each integer \(m\ge1\) and every integer \(L\ge0\), the lattices of §2 give
+\fitmath{\begin{gathered}
+     H_{\mathbb Z}=\mathcal A,\qquad
+     H_{\mathbb Z}/\Pi\simeq
+     \bigoplus_{e\in\mathcal E}\mathbb Z/p^e\mathbb Z,\\
+     \mathcal E=(996m,\ 1992m,\ 1992m,\ e_*,\ 4064m,\ L+1025m).
+ \end{gathered}                                                        \qquad(1)}
+ Here \(e_*=\min(2072m,L+1025m)\). The list records a multiset. Sort it to obtain the divisibility order. In particular the number of generators required beyond proper products is six. The index is \(p^{L+10069m+e_*}\). All these classes are algebraic using Rudd\textquotesingle s \href{https://github.com/tavisrudd/elliptic-integral-hodge/blob/d0f03d65586e65c07f0572a86d873f6ed57561ff/sections/02-kunneth-blocks-and-class-formula.tex}{determinant-class formula} and \href{https://github.com/tavisrudd/elliptic-integral-hodge/blob/d0f03d65586e65c07f0572a86d873f6ed57561ff/sections/03-balancing.tex}{balancing argument}. Those arguments realize the primitive lines by algebraic cycles after the integral Künneth projection. The projection to \(H^1\) on each curve is given by the diagonal minus the two point projectors. We use the identification of this multilinear Hodge space with \({\rm SL}_2\)-invariant forms for the marked non-CM isogeny class. The lattice calculation below is independent of the geometric realization of the lines.
+
+This proves sharpness in Theorem A once the lattice computation is established.
+
+\subsection{2. An explicit marked family}
+
+A digit string means the subset of labels it displays. Give each edge of a rooted binary tree the following length, specifying an edge by its descendant set.
+
+\fittable{\begin{tabular}{@{}lcccccccccc@{}}\toprule
+Set & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\\midrule
+Length & 1 & 23 & 13 & 22 & 54 & 12 & 2 & 31 & 36 & 39\\
+\bottomrule\end{tabular}}
+
+\fittable{\begin{tabular}{@{}lcccccccc@{}}\toprule
+Set & 06 & 13 & 0136 & 01236 & 012368 & 47 & 457 & 4579\\\midrule
+Length & 18 & 97 & 13 & 67 & 18 & 79 & 12 & 43\\
+\bottomrule\end{tabular}}
+
+First multiply the displayed lengths by 1024. Write \(c_{ij}\) for the resulting common depths of distinct leaves and \(h_i\) for the individual depths. Put \(d_i=h_i+2^i\), \(D_i=L+m d_i\), and \(x=p^m\). We have
+\fitmath{(d_i)_i=(119809,223234,100356,222216,192528,68640,120896,169088,55552,84480).}
+ At each internal vertex of depth \(c\), starting at the root of depth zero, add \(x^c\) to the initially zero centers \(t_i\) on its \textbf{second} child. The first child is the one containing the smallest label at that vertex. Comparing the digits at the first differing exponent, starting with the lowest, gives the order \(\prec\) on labels \(0,6,1,3,2,8,4,7,5,9\). This order records the sign of the initial unit of a difference. The order by real magnitude after substituting \(x=p^m\) can differ. For any two labels
+\fitmath{t_i-t_j=\pm x^{c_{ij}}\left(1+x^{12288}a_{ij}\right),\quad a_{ij}\in\mathbb Z .
+                                                                        \qquad(2)}
+ Indeed their first different digit is at their common depth and the minimum length of any internal edge is \(12\cdot1024\). All centers lie between zero and \(p^{250000m}-1\).
+
+Use the marked homology lattices
+\fitmath{M_i=\mathbb Z(1,t_i)+\mathbb Z(0,p^{D_i}) .}
+ They have finite index in the original period lattice, so define actual isogenous elliptic curves. No construction of the large integers is needed for the proof.
+
+To compare the homology tests here with the cohomology tests in the class formula, write \(M\) for the marked period lattice and \(n_i=[M:M_i]\). The isogeny \(E\to E_i\) given by \(z\mapsto n_i z\) pulls back \(H^1(E_i,\mathbb Z)\) to \(n_i M_i^\vee=J(M_i)\), where \(J(x)=\det(x,-)\) in the common oriented basis of \(M\). Indeed the inclusion follows from the determinant on \(M_i\) taking values in \(n_i\mathbb Z\), and the two lattices have the same index. Slotwise Poincaré duality thus takes the tests on \(M_i\) to these common cohomology tests, up to a sign convention. Composing every two-vector with \(J\) preserves the determinant lines and their primitive normalization.
+
+\subsection{3. Leading coordinates and six exchanges}
+
+A word on a block \(A\) is the subset \(S\subseteq A\) on which to evaluate at the second displayed basis vector of \(M_i\), using the first vector elsewhere. For \(|A|=2r\) let \(R_A\) be the invariant determinant with row vectors \(v_i=(1,t_i,\ldots,t_i^{r-1})\) and with two-dimensional input vectors varying. The word values vanish except in sizes \(r-1,r\), and in those sizes have valuation
+\fitmath{L|S|+m\,b_A(S),\qquad
+  b_A(S)=\sum_{i\in S}d_i+\sum_{\{i,j\}\subset S}c_{ij}
+                       +\sum_{\{i,j\}\subset A\setminus S}c_{ij}.          \qquad(3)}
+ Here and below the valuation is normalized by \(v_p(p)=1\). This follows by the two Vandermonde determinants in Part V, §2. For the leading size \(r-1\), write \(a_i^A=\prod_{j\in A\setminus i}(t_i-t_j)\). Up to a nonzero block constant the coefficient is \(\Delta_S^2\prod_{i\in S}p^{D_i}/a_i^A\). Hence its relative sign is given by
+\fitmath{\epsilon_A(S)=(-1)^{\sum_{i\in S}\#\{j\in A:i\prec j\}} .}
+ This formula includes the shuffle sign in the determinant. The common depth and the bit masks give distinct prices within a size because \(b_A(S)\equiv\sum_{i\in S}2^i\bmod1024\). By balanced deletion in Part III, each top-size word has at least \(L+1025m\) higher valuation than some word of size \(r-1\). This follows because the path of the deleted label contributes at least the final pendant length. For a bracket the assertion also follows by evaluating the two nonconstant words directly. Thus the unique minimum occurs at size \(r-1\).
+
+Divide each \(R_A\) by its actual value at this unique minimum word. The resulting integral form over \(\mathbb Z_p\) has a single nonzero coordinate modulo \(p\), equal to one. For products on disjoint blocks take the union of the minimum words. Such products are determinant lines by placing the row spaces in direct sum. There are \(1,7,17,10,1\) different minimum words at sizes \(0,1,2,3,4\) respectively across all partitions into even blocks, including the single ten-block. For replication, choose the block containing the least unused label, then recurse on the unused labels. The sole size-four word is \(0258\).
+
+Six more words arise as follows. Write \(P_A=R_A R_{U\setminus A}\) on \(U\), using the individual normalizations above. If \(A,B\) have the same size and exchange one label, every linear combination of \(P_A,P_B\) lies on a determinant line when nonzero. Give the two unchanged cores their own row summands. Give the exchanged labels two components, one in each summand, using their indicated Veronese rows there with arbitrary scales. Exactly one of the exchanged rows must enter each summand in a nonzero term by dimension. The two surviving coefficients can be prescribed, including compensation for the fixed permutation signs and the block scalars.
+
+In this table the two products have the same minimum word \(J\). The difference \(P_A-P_B\) has, among its words of the first possible degree, unique minimum at the new word \(T\), of valuation \(m b\). The final column lower bounds every other nonzero valuation in this degree divided by \(m\).
+
+\fittable{\begin{tabular}{@{}lcccccc@{}}\toprule
+\(U\) & \(A\) & \(B\) & \(J\) & \(T\) & \(b\) & Next at least\\\midrule
+01345789 & 1358 & 1359 & 37 & 57 & 2072 & 5248\\
+all & 0124 & 0247 & 256 & 235 & 1992 & 3010\\
+all & 0125 & 0258 & 267 & 237 & 1992 & 3010\\
+all & 1358 & 1359 & 037 & 057 & 2072 & 3159\\
+all & 1568 & 1569 & 267 & 257 & 4064 & 5248\\
+all & 0258 & 0259 & 267 & 268 & 5248 & 7240\\
+\bottomrule\end{tabular}}
+
+Here is the finite sign check used for each line. For a leading-size word subtract each block\textquotesingle s minimum price in (3), add across blocks to obtain \(q\), and take the product of the signs relative to the minima. Below \(12288\) the normalized value is that signed \(x^q\) modulo \(x^{12288}\mathbb Z_p\), by (2). Omit terms with \(q\ge12288\). Equal prices encountered on the two sides below the cutoff have identical signs and cancel to the needed precision. At unequal prices the smaller wins with a unit. The program \texttt{six-factors.py} checks these comparisons without specializing the prime.
+
+Part III reduces the remaining integrality test to one more word. For the octet it is \(058\), and for the full set it is \(0258\). By (3) the two normalized products in the six rows have, at this additional word, valuations \(L+m u,L+m v\) with
+\fitmath{\begin{array}{c|rrrrrr}
+\text{row}&1&2&3&4&5&6\\ \hline
+ u&215193&123073&\infty&195740&203873&\infty\\
+ v&145561&305345&\infty&126108&134241&\infty
+\end{array}}
+ where infinity denotes a zero entry. Thus the difference divided by its value at \(T\) is integral for every \(L\ge0\). Higher coordinates need not be eliminated. The first row is multiplied by the normalized bracket on 26, so is a proper product after dividing the octet difference by its minimum. The last five normalized differences are used only for \(H_{\mathbb Z_p}\) at this step. Their division need not be a division in \(\Pi_p\).
+
+The 42 normalized forms have distinct unit pivots, with zeros below their initial degrees and no other entries in those degrees modulo \(p\). The invariant space has dimension 42 by the Catalan formula or by Part II. Thus projection to these 42 word coordinates gives an isomorphism \(H_{\mathbb Z_p}\simeq\mathbb Z_p^{42}\). Indeed the integral intersection maps into this lattice and the normalized forms already map onto it. All 42 are primitive locally on rational determinant lines.
+
+\subsection{4. Bounding every proper product}
+
+We now need divisibility for arbitrary integral Hodge inputs on each factor of a proper product. The leading words of a finite list of generators alone would not establish it.
+
+For an even block \(A\) of size \(2r\) write \(\pi(W)=b_A(W)-\min_{|J|=r-1} b_A(J)\) for the two highest possible degrees. Let \(X\) be any integral invariant on the block. For \(U\subset S=U\cup\{i\}\), with \(|S|=r\), the residue identity in Part III before reduction gives
+\fitmath{v_p\left(X_U-X_S\,\frac{R_U}{R_S}\right)\ge L+m a(U,i),
+ \qquad a(U,i)=\min_{j\in U}(d_j-c_{ij}).                              \qquad(4)}
+ An empty minimum is infinity. Indeed each discarded term contains at least one such scale-to-distance ratio and all further factors are integral. The difference is zero for a bracket. Select \(i\) by balanced deletion. Since \(X_U\) is integral and \(v_p(R_S/R_U)\ge L+1025m\), we get \(v_p X_S\ge L+1025m\).
+
+The following short recurrence gives a simultaneous divisibility certificate. For \(|W|\le r\) start with \(f_A(W)=0\), recording the valid inequalities
+\fitmath{v_p X_W\ \ge\ [|W|=r]L + m f_A(W).}
+ For each pair \(U,S\) above take componentwise maxima with the two right sides
+\fitmath{\begin{aligned}
+ f_A(S)&\ \leftarrow\ \pi(S)-\pi(U)+\min(f_A(U),a(U,i)),\\
+ f_A(U)&\ \leftarrow\ \min\big(a(U,i),\, f_A(S)+\pi(U)-\pi(S)\big).
+\end{aligned}                                                          \qquad(5)}
+ Use the old values on the right, and sweep the pairs repeatedly. Both updates preserve valid bounds by (4), in the first case after subtracting \(L\) from the desired top valuation, in the second after the \(L\) terms have cancelled. We discard the remaining nonnegative \(L\) in the error. The updates are integral and cannot increase past \(\pi(W)\) on either layer since the normalized determinant is an integral test form with those exact values. They therefore stop. The lower layers stay at zero. This is only a lower-bound procedure, with no assertion that every resulting valuation can occur.
+
+For each target \(T\) in §5 take all 255 choices of \(A\) of size two or four and set \(B=A^c\). A product vanishes if either intersection exceeds half its block. Otherwise it has valuation at least \(m c + \ell L\), with
+\fitmath{c=f_A(T\cap A)+f_B(T\cap B),\qquad
+ \ell=\#\{C\in\{A,B\}:2|T\cap C|=|C|\}.}
+ For \(268,235,237,257\) the respective minima of \(c\) are \(996,1992,1992,4064\). For \(0258\) the minimum is \(1025\) and \(\ell\ge1\). For \(057\) all \(c\) are at least \(2072\) except on \(A=06\), where \((c,\ell)=(1025,1)\). These six finite minima are obtained by (5) on 510 subsets. The companion computation \texttt{all-shifts.py} records the minimizing partition for each attainable \(\ell\). Thus the bounds hold for arbitrary proper inputs without any largeness assumption on \(L\).
+
+\subsection{5. Exact index and elementary divisors}
+
+Take the 42 coordinates in §3. Of them 26 have size at most two. Of the remaining sixteen, ten are ordinary triple pivots. Assign scale exponents zero to all these 36 positions. Assign the six other exponents as follows.
+
+\fittable{\begin{tabular}{@{}lcccccc@{}}\toprule
+Word & 268 & 235 & 237 & 057 & 257 & 0258\\\midrule
+Exponent & \(996m\) & \(1992m\) & \(1992m\) & \(e_*\) & \(4064m\) & \(L+1025m\)\\
+\bottomrule\end{tabular}}
+
+For \(L\ge1047m\) each assigned exponent is the minimum valuation among the \(\binom{10}2+\binom{10}4=255\) ordinary normalized products on complementary blocks. This follows by taking the minimum of (3) minus the two block minima, ignoring invalid word sizes. The loop is given in six-factors.py. Note the distinction at 268. Its determinant-line construction in §3 uses the price 5248. The actual minimum among proper products at that coordinate is 996.
+
+There is a direct lower bound at \(0258\) as a check. A degree-four word on a complementary product uses the upper allowed weight on one of its blocks. In that block the balanced-child deletion argument of Part V drops at least the whole length of the removed leaf\textquotesingle s pendant edge. Indeed it sees the selected slot alone on that last edge. The smallest pendant length is \(L+(1024+1)m\) at label 0. Every degree-four word therefore costs at least \(L+1025m\), attained at the indicated word by the product with bracket 06.
+
+By §4 every element of \(\Pi_p\) is divisible by the indicated powers in these coordinates. Divide the 42 coordinate rows by those powers. To see that the resulting integral image is the \textbf{entire} lattice, use the 26 proper normalized forms from §3 with leading sizes at most two, including the octet exchange. They give a unit triangular matrix on the 26 unscaled lower positions modulo \(p\). They may have entries in the other scaled rows.
+
+For \(L\ge1047m\) the following ordinary complementary products have zero lower positions, and these exact supports on the sixteen remaining rows after scaling and reduction. The first column names the smaller block. A support entry is a unit, with sign irrelevant.
+
+\fittable{\begin{tabular}{@{}lccc@{}}\toprule
+Block & Support & Block & Support\\\midrule
+1467 & 256 & 16 & 258\\
+1568 & 267 & 1236 & 568\\
+12 & 058 & 14 & 025\\
+15 & 027 & 24 & 035\\
+25 & 037 & 45 & 028\\
+1346 & 256, 235 & 1356 & 267, 237\\
+1359 & 037, 057 & 1569 & 267, 257\\
+0245 & 568, 268 & 06 & 258, 0258\\
+\bottomrule\end{tabular}}
+
+The supports use only equality with the computed minima. In the triple positions both blocks must be in their initial degrees, and in the quadruple position exactly one block is in its top degree. The first ten columns have distinct singleton supports and the last six add one new row each. This is an invertible sixteen-by-sixteen block in every characteristic. Together with the lower block this completes the calculation when \(L\ge1047m\).
+
+Now suppose \(0\le L<1047m\). Then the scaled \(057\) entry of the product \(1359\) ceases to be a unit. Omit that column. The other fifteen have zero in the scaled \(057\) position modulo \(p\) and are independent after that row is removed. To replace the lost column use the following octets in the computation of §7.
+
+\fittable{\begin{tabular}{@{}lcccccc@{}}\toprule
+Omitted pair & \(A\) & \(B\) & Pivot & New word & Cost & Other costs at least\\\midrule
+06 & 1345 & 1357 & 58 & 57 & 87936 & 91112\\
+03 & 1456 & 1567 & 58 & 57 & 87936 & 89120\\
+\bottomrule\end{tabular}}
+
+The costs in this table concern words of degree two. In each case \(258\) is the additional word in Part III and both products there have valuation at least \(L+118788m\). Normalize the octet difference at \(57\) to be one, and multiply by the bracket on the omitted pair \(0j\), normalized at the empty word. Call this product \(Y_j\). The two resulting columns agree modulo \(p\) in all 26 lower positions. At \(057\) their entries are exactly
+\fitmath{-p^{D_0}/(t_j-t_0)}
+ with \(D_0\) here denoting the depth of label zero as in §2. Their valuations are \(L+1025m\) for \(j=6\) and \(L+19457m\) for \(j=3\). Hence \(Y_6-Y_3\) adds a unit in the scaled \(057\) row, with zero lower block modulo \(p\). All its other scaled entries are integral by §4. This supplies the missing column also in this range. Thus the proposed coordinate divisibilities describe \(\Pi_p\) exactly. This proves the local assertion of (1).
+
+Away from \(p\), all slot lattices are the same standard lattice. Noncrossing bracket products give an integral basis by their distinct right-endpoint pivots, as explained in Part I, §2. They are both proper products and determinant lines. Taking integral intersections and the spans of the indicated rational lines commutes with localization, by primitive basis extension and normalization at each prime. The local conclusions imply (1) globally. \(\square\)
+
+\subsection{6. Consequences for the ring}
+
+By the ring isomorphism of Part I the six cyclic factors give the entire codimension-five product quotient. The projected classes of abelian fivefolds are represented modulo products by the classes of the fivefolds themselves. The quotient of \(\mathrm{CH}^5(X)\) by products of positive codimensions surjects onto this finite group. This does not identify the Chow quotient or assert torsion in it. The other Künneth components have at most eight factors of degree one. We verify their determinant generation directly in the next paragraph.
+
+\subsection{7. Proper subproducts}
+
+The check of all proper subproducts is independent of the general eight-slot theorem. Here are details so its scope is explicit. Apply the same minimum recursion to each of the 510 nonempty even proper subsets. The 45 pairs, 210 quartets and 210 sextets have respectively 1, 2 and 5 distinct pivots. Of the 45 octets, 25 have all 14 and 20 have 13. On each of those twenty a single exchange of the kind in §3 supplies the missing pivot. The second certificate (subblocks.py) checks this, including the signs by a separate count of shuffle inversions, with the per-octet record (subblocks.jsonl). Each exchange record lists \(A,B,J,T\), the winner\textquotesingle s price and a lower bound for the next price.
+
+For clarity, a cutoff of \(12288\) in the initial search gave witnesses on 19 of the twenty octets and left the octet \(01234567\) undecided. The second certificate uses a polynomial comparison instead. Put \(y=x^{1024}\). Strip the first signed monomial from every difference of centers to get a polynomial in \(y\) with integer coefficients and constant one. For a word \(T\) the unsigned unit part of a two-block value is the product of those polynomials over all within-block pairs having the same selected status. Call it \(F_A(T)\) for partition \(A,U\setminus A\). For the pivot-normalized difference at equal price \(q\) compare the two terms
+\fitmath{x^q\big(s_A(T) F_A(T)F_B(J)-s_B(T) F_B(T)F_A(J)\big)}
+ after suppressing their common unit denominator. Here \(s_A(T)\) is the sign relative to \(J\). A first nonzero coefficient of absolute value one proves the exact valuation in every characteristic. Any nonzero first coefficient gives a lower bound. At unequal prices the smaller alone decides the valuation. The routine requires a unique winner with exact valuation among the initial-degree words. The next paragraph verifies the lift at all common shifts. In particular \(A=0125,B=0235\) at common pivot \(26\) on \(01234567\) give \(23\) at price \(101320\) with every other price at least \(102338\).
+
+To apply Part III on each of the twenty octets we must also check the single minimizing degree-three word. In sixteen cases (3) bounds the individual products there by more than the winning valuation. Four require cancellation. These octets are \(01345789,01456789,02456789,03456789\). In each the two blocks being exchanged are \(0k45,0k57\), with \(k=1,1,2,3\) respectively. The common initial pivot is \(58\) and the extra word is \(058\). Apply the exact form of (4) for the individual determinants, adding zero to the first block. The two values at \(058\) are
+\fitmath{\frac{p^{D_0}(t_0-t_5)}{(t_0-t_k)(t_0-t_4)},\qquad
+ \frac{p^{D_0}(t_0-t_5)}{(t_0-t_k)(t_0-t_7)} .}
+ Subtracting raises the valuation by \(m(c_{47}-c_{07})=137216m\), already more than either possible winning cost \(87936m,81892m\). This proves integrality after normalization in the four remaining cases.
+
+This supplies the full Catalan rank by determinant lines for each proper even subset at \(p\), and the same noncrossing basis as above works away from \(p\). Thus every integral Hodge class on the tenfold is algebraic by the class formula and balancing alone, once the standard identification with invariant tensors is made.
+
+\subsection{8. Checks and limits}
+
+The recorded output (six-factors.json) includes the ordinary lower blocks, the six coefficient comparisons and the full scaled support test. Only one explicit tree enters the proof. The search used to find it is unnecessary for verification. The rank argument after the first 42 pivots and the argument for the index after row division are different. In particular the six nontrivial factors in (1) are not obtained by counting a shortfall in a finite family. The geometric conclusion uses the stated determinant-line input. This is an exact paper argument with finite integer checks. It is not a proof-assistant formalization.
+
+\clearpage
+\hypertarget{entry8}{}
+\section{Part VIII · References and verification}
+\subsection{Earlier work and dependence}
+
+We use the version of Tavis Rudd's \emph{Integral Hodge classes on products of elliptic curves} pinned at \href{https://github.com/tavisrudd/elliptic-integral-hodge/tree/d0f03d65586e65c07f0572a86d873f6ed57561ff}{revision d0f03d6}. The following are precise source locators.
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://github.com/tavisrudd/elliptic-integral-hodge/blob/d0f03d65586e65c07f0572a86d873f6ed57561ff/sections/02-kunneth-blocks-and-class-formula.tex\#L75-L164}{Künneth blocks and the class formula}, especially the named class formula lemma at line 144.
+\item
+  \href{https://github.com/tavisrudd/elliptic-integral-hodge/blob/d0f03d65586e65c07f0572a86d873f6ed57561ff/sections/03-balancing.tex\#L11-L26}{Balancing lemma}, which permits independent rational row scalings to recover a primitive generator.
+\item
+  \href{https://github.com/tavisrudd/elliptic-integral-hodge/blob/d0f03d65586e65c07f0572a86d873f6ed57561ff/sections/06a-eight-slots.tex\#L14-L30}{Eight singleton slots}, including the lower-degree reductions. This is the external general algebraicity input on eight factors.
+\item
+  \href{https://github.com/tavisrudd/elliptic-integral-hodge/blob/d0f03d65586e65c07f0572a86d873f6ed57561ff/sections/11-open-problems.tex\#L1-L44}{Open problems}, especially the ten-singleton question. The homology and cohomology choices differ by an alternating identification and rational marking.
+\end{itemize}
+
+These are preprint inputs. The present manuscript makes no claim of publication priority. The numerical certificates are evidence for the stated finite operations. The geometric statements additionally require the indicated proofs.
+
+\subsection{Exact arithmetic}
+
+The companion files are in the folder \texttt{checks/G50}. The first three computations test the sharp example. The other two test proof components independently on small inputs.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{six-factors.py} constructs the word costs, checks the six sign comparisons and tests the final row-scaled matrix on every two-block partition.
+\item
+  \texttt{all-shifts.py} tests the residue recurrence on all 510 proper subsets, the omitted high words in the exchange tests and the replacement column below the transition at 1047. It uses the JSON outputs of the two original example calculations, both supplied.
+\item
+  \texttt{subblocks.py} reconstructs shuffle signs by permutation inversions. In the octet where the truncated first-digit test is inconclusive, the program compares integer polynomials after clearing unit denominators.
+\item
+  \texttt{check-top.py} tests the correction by the last determinant, including reductions with repeated local directions. Its input to the saturation computation is a noncrossing bracket basis.
+\item
+  \texttt{check-cofactors.py} tests the quadratic cofactor construction on generic rows and on Veronese evaluations.
+\end{itemize}
+
+Each computation uses Python\textquotesingle s standard library. Run it from the evidence folder with bytecode writing disabled. The companion manifests list source digests and recorded outputs. The first three programs work with integral exponents and unit leading coefficients. They do not raise a sample prime to the largest exponent in the theorem.
+\end{document}

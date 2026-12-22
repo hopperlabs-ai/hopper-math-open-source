@@ -49,6 +49,45 @@ def check_proofs(bundle, path, toolchain):
     require(sources and sources == checksums(path / 'sources.sha256'), path)
 
 
+def working_papers(base, release, record):
+    """Verify the separate working-paper format. It carries no Lean bundle."""
+    require(record['schema'] == 'hopper-math.working-collection.v1', 'Unknown collection')
+    require(release['peerReview'] == 'none' and record['status']['aiAssisted'] is True,
+            'Missing review disclosure')
+    require('proofs' not in release and release['source'] ==
+            'https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/' + release['path'] + '/',
+            'Invalid working collection location')
+    papers = {p['id']: p for p in release['papers']}
+    require(len(papers) == len(release['papers']) == len(record['results']) > 0, 'Paper count')
+    expected = {'README.md', 'results.json'}
+    seen = set()
+    for item in record['results']:
+        key = item['id']
+        require(re.fullmatch('[a-z0-9-]+', key) and key not in seen, key)
+        seen.add(key)
+        paper = papers[key]
+        require(item['code'].lower() == key and item['url'] == release['source'] + key + '/', key)
+        require(item['scope'] and item['review'] and item['status'] and item['pages'] > 1, key)
+        require(paper['title'] == item['code'] + ' · ' + item['status'] + ' · ' + item['title'], key)
+        require(paper['results'] == [key] and paper['file'] == key + '/paper.pdf' and
+                paper['sha256'] == release['sha256'][paper['file']], key)
+        names = set()
+        for f in item['files']:
+            name = f['name']
+            require(name not in names and Path(name).name == name, key)
+            names.add(name)
+            path = key + '/' + name
+            expected.add(path)
+            require(release['sha256'][path] == f['sha256'] and
+                    (base / path).stat().st_size == f['bytes'] > 0, path)
+        require(names in ({'paper.pdf', 'paper.tex'}, {'paper.pdf', 'paper.md'}), key)
+        note, anchor = item['notes'].split('#')
+        require(re.fullmatch(r'notes-\d\d\.md', note) and anchor == key, key)
+        require('## ' + item['code'] in (base / note).read_text(encoding='utf8').splitlines(), key)
+        expected.add(note)
+    require(expected == set(release['sha256']), 'Working collection file mismatch')
+
+
 def verify(root=ROOT):
     inventory = {}
     for folder in ['proofs', 'releases']:
@@ -63,7 +102,10 @@ def verify(root=ROOT):
         version = release['version']
         require(type(version) is int and version > 0, 'Invalid revision')
         suffix = f"{date.fromisoformat(release['date'])}/v{version}"
-        require(release['path'] == 'releases/' + suffix and release['proofs'] == 'proofs/' + suffix, suffix)
+        working = release.get('kind') == 'working-papers'
+        require(release['path'] == 'releases/' + suffix, suffix)
+        if not working:
+            require(release['proofs'] == 'proofs/' + suffix, suffix)
         base = root / release['path']
         require(release['manifest'] == 'results.json', 'Unexpected manifest path')
         for name, digest in release['sha256'].items():
@@ -74,6 +116,9 @@ def verify(root=ROOT):
         record = json.loads((base / release['manifest']).read_bytes())
         require(record['posted'] == release['date'] and record['section'] == release['source'], suffix)
         require(record['status']['peerReview'] == release['peerReview'], 'Review status mismatch')
+        if working:
+            working_papers(base, release, record)
+            continue
         published = {}
         for item in record['results']:
             key = item['id']

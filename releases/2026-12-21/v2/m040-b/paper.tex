@@ -1,0 +1,263 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-09.md for review status.
+\newcommand{\ArticleTitle}{Counting failures of shifted list requests}
+\newcommand{\RunningTitle}{Shifted list requests}
+\newcommand{\SeriesLabel}{FINITE COMBINATORICS  /  SELECTION RULES}
+\newcommand{\ArticleAbstract}{Two rules for applying a window to a filtered list can return the same number of rows with different identities. We characterize every failing singleton request and show that singletons decide agreement for all intervals. For four parameters in a grid of side \(N\) we count the failing configuration and label pairs exactly. A label need not lie on the grid. The fraction of failures beyond its last index tends to \(3/23\). This companion to the inventory calculation distinguishes the archived formal results from the additional counting argument.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M040-B \quad / \quad Methods note, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{Comparing two rules on original row identities}
+
+Write \([s,e)\) for an interval of surviving row indices in a
+longer list. If \(e\le s\) the interval is empty. A previous
+window \([b,b+m)\) is available. One way to apply a new request
+is to identify its labels within the previous window and use
+those relative ranks on the surviving rows. A different rule
+translates the new request to the right by \((s-b)_+\) and
+intersects with the surviving interval. We compare these two
+specific rules. A translation can itself differ from a request
+made in the original coordinate system.
+
+All parameters and indices are nonnegative integers, and
+\(x_+=\max(x,0)\). Let \(L=(e-s)_+\), \(q=\min(m,L)\).
+For a request interval \(J\) the two returned lists, in increasing
+order, are
+\begin{align*}
+ C(J)&=\{s+j:0\le j<q,\ b+j\in J\},\\
+ T(J)&=\{s+j:0\le j<L,\ \min(b,s)+j\in J\}.
+\end{align*}
+The second formula follows by subtracting \((s-b)_+\) from the
+row label \(s+j\). We seek equality as lists of original indices.
+Length alone is insufficient. For example let \(s=2,e=5,b=3,m=2\)
+and \(J=[3,5)\). Then \(C(J)=(2,3)\) and \(T(J)=(3,4)\).
+
+\begin{theorem}\label{off:one}
+For fixed \(s,e,b,m\), the labels \(c\) whose singleton request
+\([c,c+1)\) gives different answers form exactly
+\[
+\begin{cases}
+ [b+q,b+L),&b\le s,\\
+ [s,e)\ \cup\ [\max(b,e),b+q),&b>s.
+\end{cases}
+\]
+The two rules agree for every request if and only if \(e\le s\)
+or both \(b\le s\) and \(e\le s+m\).
+\end{theorem}
+\begin{proof}
+For \(b\le s\) each label used by the first rule has the same rank
+in the second. Only the suffix of length \(L-q\) is missed.
+For \(b>s\) the second rule uses \([s,e)\) and the first uses
+\([b,b+q)\). Every label in their intersection names different
+ranks. Their union has the disjoint description displayed above.
+If all singleton answers agree, taking the ordered union of
+singleton answers proves agreement for any interval. Conversely
+a failing singleton is itself a request.
+\end{proof}
+
+This proof also identifies the earliest failing singleton.
+A larger request can hide a discrepancy inside it. For
+\(s=0,e=1,b=m=1\), the request \([0,1)\) fails but \([0,2)\)
+returns row zero under both rules.
+
+\section{The complete count on a grid}
+
+Let each of \(s,e,b,m\) range independently over
+\(0,\ldots,N-1\). Count a configuration and a failing label
+together, so several labels of one configuration give several
+outcomes. The label \(c\) is unrestricted. Put \(B_i=\binom Ni\).
+
+\begin{theorem}\label{off:count}
+The number \(F(N)\) of failures is
+\[
+                  F(N)=4B_2+25B_3+44B_4+23B_5 .
+\]
+In particular \(F(8)=5\,880\). Of these, \(504\) occur at labels
+outside the original grid.
+\end{theorem}
+
+\begin{proof}
+Three disjoint cases of Theorem~\ref{off:one} exhaust the count.
+
+\paragraph{Previous window begins weakly earlier.}
+When \(b\le s\), failure means \(m\le c-b<e-s\).
+The five entries
+\[
+             b,\quad s,\quad s+m,\quad s+c-b,\quad e
+\]
+are weakly increasing, with the last inequality strict.
+Adding \(0,1,2,3,3\) in order gives a five-element subset of
+\(\{0,\ldots,N+2\}\). Subtracting the offsets and recovering
+\(m,c\) gives the inverse. There are
+\(\binom{N+3}5=B_2+3B_3+3B_4+B_5\) outcomes.
+
+\paragraph{Previous window begins later, with \(c<e\).}
+We have \(s<b\) and \(s\le c<e\). The parameter \(m\) is free.
+Split according to the position of \(b\).
+\[
+\begin{array}{lll}
+\text{case}&\text{strictly increasing coordinates}&
+ \text{exclusive upper bound}\\\hline
+ b\le c&s,b,c+1,e+1&N+1\\
+ c<b\le e&s,c+1,b+1,e+2&N+2\\
+ e<b&s,c+1,e+1,b+1&N+1
+\end{array}
+\]
+Each row is a bijection by subtraction of the displayed shifts.
+The contribution is
+\[
+            N\left(2\binom{N+1}4+\binom{N+2}4\right)
+                       =2B_2+15B_3+28B_4+15B_5 .
+\]
+
+\paragraph{Previous window begins later, with \(c\ge e\).}
+The remaining labels satisfy
+\(\max(b,e)\le c<b+q\). Set \(j=c-b\) and \(u=e-j\).
+Then \(0\le j<m\), \(s<u\le b\), and \(u+j<N\).
+Conversely these inequalities recover exactly the remaining case
+by \(e=u+j,c=b+j\). Fix \(j\) and put \(x=N-1-j\). There are \(x\)
+choices of \(m\). For each \(1\le u\le x\) there are \(u\) choices
+of \(s\) and \(N-u\) choices of \(b\). We get
+\begin{align*}
+ \sum_{x=1}^{N-1}x\sum_{u=1}^x u(N-u)
+ &=\sum_{x=1}^{N-1}
+       x\left((N-1)\binom{x+1}2-2\binom{x+1}3\right)\\
+ &=B_2+7B_3+13B_4+7B_5 .
+\end{align*}
+For the second equality use
+\(x\binom{x+1}k=(k-1)\binom{x+1}k+(k+1)\binom{x+1}{k+1}\),
+then sum by Pascal's identity and use
+\(N B_k=kB_k+(k+1)B_{k+1}\).
+Adding the three contributions proves the total. The exterior
+count follows below.
+\end{proof}
+
+\section{The cost of imposing an extra bound on the label}
+
+\begin{proposition}
+For \(t\ge0\) the number of failures at the single label \(N+t\)
+is \(\binom r3+3\binom r4\), where \(r=(N-t)_+\).
+Over all such labels it is \(\binom{N+1}4+3\binom{N+1}5\).
+\end{proposition}
+\begin{proof}
+Only the last case in the preceding proof applies. Fix
+\(c=N+t\). The parameter \(j=c-b\) now determines \(b\), and
+\(t+1\le j\le N-2\). With \(x=N-1-j\) we have \(b=x+1+t>x\).
+Thus all \(1\le u\le x\) are allowed. The number for this \(j\)
+is \(x\binom{x+1}2\), since \(s<u\) and \(m\) has \(x\) choices.
+Summing over \(1\le x\le r-2\) and using the same binomial
+identity gives the first formula, including the empty ranges.
+Summing over \(t\) proves the second.
+\end{proof}
+
+In particular asymptotically \(3/23\) of all failing requests
+would be missed by restricting the label to the grid. This is a
+fraction of the failures under the specified counting convention.
+It is not a probability for an unrestricted request distribution.
+
+\section{Checks and formal scope}
+
+The proof above uses direct counts. In the archived Lean work
+\texttt{OrderGrid} treats the classification and inverse maps,
+\texttt{Exterior} and \texttt{Total} the outside labels,
+and \texttt{Capacity} and \texttt{Late} the first two contributions.
+The polynomial for the full third case and the combined formula
+here rely on the written argument. The accompanying checks validate
+the five archived records. Earlier failed attempts remain separate
+from the accepted sources. No new Lean compilation is asserted.
+
+Run \texttt{python3 -I -B check\_offsets.py} in the evidence directory.
+The program computes both row lists directly for every configuration
+through side twelve. No failing label exceeds \(2N\), because the
+first rule's labels are below \(b+m\) and the second rule's are below
+\(e\) or shifted left from that bound. It tests the case split,
+the first-witness criterion, all exterior profiles and both total
+formulas. At side eight, \(1\,330\) configurations out of \(4\,096\)
+fail for at least one label. Their \(5\,880\) failures split into
+\(462,\ 3\,696,\ 1\,722\). The exterior \(504\) are included in the
+last count.
+
+\end{document}

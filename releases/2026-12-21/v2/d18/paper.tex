@@ -1,0 +1,419 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-07.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Realization and first differences of four-bit counts}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D18}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Realization and first differences}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Realization and first differences of four-bit counts}{paper}
+\eyebrow{LATTICE POINTS \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ttw}[1]{\texttt{#1}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\color{ink}
+\discoverytitle{Realization and first differences\\of four-bit counts}{Combinatorics of integral margins}{For the six pair margins of a four-bit table, we characterize the attainable values of any one cell. The real minimum is an integer. At most one integer in the real interval can be missing, and we determine exactly when it disappears under dilation. We also characterize all simultaneous additions of words that preserve every count. These results imply a population bound for realizing a prescribed count sequence and a finite decision procedure. Finally, at every population from 24 there are two reports whose first six positive counts agree and whose seventh counts differ by one. From population 40 the two least quasiperiods can differ as well.}
+\statusbox{\textbf{Proof status.} Working preliminary edition. The cell and extension theorems have direct proofs. The infinite count identities use a chamber calculation or 36 exact values and ordinary Ehrhart theory. All finite certificates have an accompanying arithmetic check. We claim neither priority nor minimal witness sizes.}
+
+\section{Which questions can counts decide?}
+
+Fix six pair histograms for four labelled bits. Even at fixed population, a short list of exact counts may leave both the next count and the least period undetermined. To study this ambiguity one needs a way to test whether an abstract sequence comes from a single report and a way to extend a counterexample to larger populations. Both questions turn out to involve the range of a single cell.
+
+A \emph{report} \(R\) has consistent integral histograms and a nonempty real polytope \(\mathcal P_R\) of nonnegative tables. Its population is \(N\). For \(n\ge0\) define
+\[
+ a_n(R)=|n\mathcal P_R\cap\Z^{16}| .
+\]
+Multiplicity vectors count once each, so \(a_0=1\). An integer witness at scale one is optional unless specified. A word \(t=A+2B+4C+8D\), with bits \(A,B,C,D\), labels a cell. Write \(\delta_t\) for the report of one such word. Hexadecimal strings list observations with repetition. In particular \(\ttw{1248f}\) is a five-observation table.
+
+\paragraph{Context.}
+Sharp bounds over real tables need not be sharp bounds over integer tables. Sullivant \cite{gap} exhibits large gaps for binary models with growing numbers of variables. In the specific four-bit model the unique integral report in the real cone without an integer witness is known \cite[Lemma 2.6 and proof]{sul}. Our question fixes an additional cell and ranges over its possible values. The argument below also recovers that single exception.
+
+\section{Coordinates for a fixed cell}\label{sec:chart}
+
+Identify the five indices \(0,\ldots,4\) with the masks \(\ttw{1},\ttw{2},\ttw{4},\ttw{8},\ttw{f}\) in order. Write \(F_it\) for the bitwise exclusive-or of \(t\) with the indicated mask, and \(T_{ij}t=F_iF_jt\). The latter ten words together with the five \(F_it\) and \(t\) exhaust the cells. Let \(\epsilon_i\) be \((-1)\) raised to bit \(i\) for the first four indices, and set \(\epsilon=\prod_{i=0}^3\epsilon_i\). The row at \(t\) is
+\[
+ g_t=\epsilon(\epsilon_0,\epsilon_1,\epsilon_2,\epsilon_3,1).
+\]
+These are precisely the signs of product one. The operation \(F_i\) reverses all signs except \(i\), and \(T_{ij}\) reverses just \(i,j\).
+
+The eleven moments of orders zero, one and two encode the report, by subtraction within each pair histogram. Boolean inversion with all higher moments set to zero gives an integral, possibly signed, reference \(b\). It also proves rank eleven. The five columns of the row matrix are distinct Walsh characters of degree at least three, so they are orthogonal and sum to zero on each pair cell. Every real table of the given margins therefore has the form \(X_s=b_s+g_s\cdot u\), \(u\in\R^5\).
+
+For the chosen cell \(t\) put
+\[
+ P=3b_t+\sum_i b_{F_it},\qquad
+ Q_{ij}=b_t+b_{F_it}+b_{F_jt}+b_{T_{ij}t}.
+\]
+The corresponding row sums vanish, so the expressions are invariant. At dilation \(n\), writing \(x=X_t\) and \(y_i=X_{F_it}\) gives
+\begin{equation}\label{chart}
+ 3x+\sum_i y_i=nP,\qquad X_{T_{ij}t}=nQ_{ij}-x-y_i-y_j .
+\end{equation}
+The eleven equations are independent, since each double flip occurs in only one. Consequently they describe the entire affine fibre. We often work at \(n=1\).
+
+\section{An exact test for missing values}\label{sec:projection}
+
+\begin{theorem}[One-cell projection]\label{thm:projection}
+Let \(k\ge0\) be an integer occurring at \(t\) in a real table. It is absent from all integer tables if and only if, for nonnegative integers \(u_i\),
+\begin{equation}\label{bad}
+ R=(k-1)\delta_t+\sum_{i=0}^4 (u_i+1)\delta_{F_it}.
+\end{equation}
+There is at most one such \(k\) for a given cell and report. When \(k>0\), it is the second smallest integer in the real interval. If \(\sum u_i>0\), the next value \(k+1\) does occur integrally. If \(\sum u_i=0\), no larger integer occurs even over the reals.
+\end{theorem}
+
+\begin{proof}
+Keep \(x=k\) fixed. The remaining task in \eqref{chart} is to choose \(y_i\ge0\) of sum \(s=P-3k\), subject to
+\[
+ y_i+y_j\le b_{ij}=Q_{ij}-k .
+\]
+All bounds are nonnegative integers. Maximize \(\sum y_i\) without fixing its value. The region is bounded. Any integral point of sum at least \(s\) can be decreased one unit at a time to attain \(s\).
+
+Take a maximizing vertex. It is half-integral. Indeed in the graph of tight pairs each component containing a zero has integral values by propagation. A remaining component must contain an odd cycle, since otherwise adding and subtracting a small common amount on opposite parts gives an allowable two-sided perturbation. An odd cycle fixes twice one value integrally and the rest follow.
+
+Let \(r\) be the number of nonintegral values and \(u_i=\lfloor y_i\rfloor\). We must gain at most \(\lfloor r/2\rfloor\) units over the floor. Rounding one half-entry up and all others down is possible, since each pair with an integral endpoint had slack at least \(1/2\). Two half-entries may be rounded up together whenever their pair was slack, since its slack was then at least one. Four half-entries are impossible at a maximizer. The remaining integral entry could be increased by \(1/2\).
+
+Thus an obstruction requires all five entries half-integral, every pair tight, and the demand equal to \(\sum u_i+2\). Equivalently,
+\[
+ b_{ij}=u_i+u_j+1,\qquad s=\sum_i u_i+2 .
+\]
+These are exactly the margins \eqref{bad}, by substitution in \eqref{chart}. Conversely, \(y_i=u_i+2/5\) gives a real solution at \(k\). An integral solution would give integers \(d_i=y_i-u_i\) of sum two with \(d_i+d_j\le1\). If the maximum is \(h\ge1\), the sum is at most \(h+4(1-h)\le1\), a contradiction.
+
+The representation on \(t,F_0t,\ldots,F_4t\) is unique even with signed coefficients. A difference of two such representations has centre value \(v\), singles all \(-v/2\) by the pair equations, and \(3v-5v/2=0\). This gives uniqueness of \(k\). For \(k>0\), \eqref{bad} supplies a table at \(k-1\). Summing the five pair bounds around a cycle gives \(x\ge2P-\sum_{\rm cycle}Q_{ij}=k-1\). At \(k+1\) the sum demand is \(\sum u_i-1\). If this is nonnegative, reduce one positive \(u_i\) by one. The pair bounds are then automatic. Otherwise the demand is negative.
+\end{proof}
+
+\begin{corollary}[Dilation]\label{cor:dilation}
+If a positive value \(k\) is missing as in Theorem~\ref{thm:projection}, the sole missing integer at every scale \(n\ge2\) is \(n(k-1)+1\), strictly inside the real interval. In every other case there is no missing integer at any scale \(n\ge2\).
+\end{corollary}
+
+\begin{proof}
+On the six-cell span write the coefficients as \(\beta,\gamma_i\) at \(t,F_it\). For an integral report these are automatically integers. Indeed \(\beta=2P-\sum_{\rm cycle}Q_{ij}\), each \(\gamma_i+\gamma_j\) is integral, and \(\sum\gamma_i\) is integral. Thus the five numbers cannot all be half-odd integers. If \(nR\) has a missing value, \(R\) lies in that span with \(n\beta\ge-1\), \(n\gamma_i\ge1\). For \(n\ge2\) this requires \(\beta\ge0\) and all \(\gamma_i\ge1\). The converse follows by scaling the coefficients, and \(n\gamma_i\ge2\) guarantees a larger integral value.
+\end{proof}
+
+For instance, at \(t=\ttw{0}\) the table \(\ttw{1248f}\) has centre zero and has no integer alternative with centre one. After doubling, the centre can be zero or two, yet never one. This example is also a warning about interpreting coordinate minima separately. They need not be attained simultaneously.
+
+\section{Minima and simultaneous extensions}\label{sec:min}
+
+A \emph{factor} \(M\) is a multiset of five edges of the complete graph on the five indices with every degree two. There are twelve five-cycles and ten triangles with the complementary edge doubled. Write \(M(t)\) for the multiset of cells \(T_{ij}t\) they specify. Define the integer
+\[
+ L_M(t)=b_t-\sum_{s\in M(t)}b_s=2P-\sum_{ij\in M}Q_{ij}.
+\]
+The right equality follows from \eqref{chart}. Equivalently \(g_t=\sum_{s\in M(t)}g_s\). The first expression can be evaluated on any one witness.
+
+\begin{lemma}[Small conic supports]\label{lem:cone}
+If \(g_t\) belongs to the nonnegative cone of some other rows, those rows contain the support of \(M(t)\) for at least one factor.
+\end{lemma}
+
+\begin{proof}
+Normalize \(g_t\) to all plus by multiplying coordinates by its signs. Choose a representation by at most five independent rows, eliminating dependencies one at a time until this holds. Write \(\mu_i\) for coefficients of singles, \(\lambda_{ij}\) for doubles and \(m=\sum\mu_i\). Summing the five sign equations and then reading each coordinate gives
+\[
+ \sum_{i<j}\lambda_{ij}=5+3m,\qquad
+ d_i=\sum_{j\ne i}\lambda_{ij}=2+m+\mu_i .
+\]
+In the graph of positive \(\lambda\)'s every vertex is covered. In a bipartite component the two sides have equal sums of weighted degrees. Their sizes must therefore coincide, since one extra vertex contributes \(2+m\) while the total correction from the \(\mu_i\)'s is at most \(m\).
+
+If \(m>0\), the graph has at most four edges. It has an odd component in vertex count, necessarily nonbipartite. Such a component on all five vertices would need at least five edges. Thus there is a triangle and a disjoint edge, as required. If \(m=0\), all weighted degrees are two. A leaf forces its component to be a single edge of weight two. The other three vertices then form a triangle. If there is no leaf, all ordinary degrees are at least two and there are at most five edges. This forces a five-cycle.
+\end{proof}
+
+\begin{theorem}[Cell minima and additions]\label{thm:min}
+For an integral report the real cell minimum is the integer
+\begin{equation}\label{minimum}
+ m_t=\max\bigl(\{0\}\cup\{L_M(t):M\text{ a factor}\}\bigr).
+\end{equation}
+Let \(h\) be any nonnegative integer table with support \(S\). Adding its report preserves the entire count sequence if and only if, for each \(t\in S\), there exists a factor \(M\) with \(M(t)\) disjoint from \(S\) and \(L_M(t)\ge0\). In this case arbitrary nonnegative additions supported on \(S\) work.
+\end{theorem}
+
+\begin{proof}
+At a minimizing table with \(X_t>0\), the row \(g_t\) lies in the cone of the active rows. Otherwise finite-dimensional separation gives a direction nondecreasing on every active entry and strictly decreasing at \(t\). A sufficiently small step stays feasible, which contradicts minimality. The active entries are zero. Lemma~\ref{lem:cone} gives a factor on these entries, so \(X_t=L_M(t)\). Every term in \eqref{minimum} is a lower bound even when the true minimum is zero. This proves the first assertion.
+
+Remove all nonnegativity conditions at cells of \(S\) simultaneously. If this leaves the polytope unchanged, minimize \(X_t\) for any \(t\in S\) using only the retained constraints. The same separation argument applies even if the minimum is zero. The resulting factor avoids \(S\) and attains the nonnegative minimum. Conversely such factors imply all the removed inequalities, by \(X_t=L_M(t)+\sum_{s\in M(t)}X_s\).
+
+If the relaxation is exact, adding \(h\) simply translates the fibre, including at every dilation. If it is larger, take a rational point outside the original polytope in the relaxation. By mixing with a rational feasible point, one may arrange \(X_s>-h_s\) for every \(s\in S\) while retaining at least one negative entry. Indeed move a little beyond the first exit along the segment. All data are rational. After translating by \(h\) this point lies in the enlarged fibre, outside the image of the original. Clearing denominators gives an additional integer point at that dilation. The old points still inject, so equality of every count is impossible.
+\end{proof}
+
+\paragraph{A consequence for existence.}
+Let \(U\) denote the report with each pair cell equal to one. The signed table with \(b_t=-1\), \(b_{F_it}=1\) and the other cells zero has this report, by a direct pair check at zero followed by bit flips. A constant table of entries \(1/4\) gives real feasibility. By \eqref{minimum}, every feasible report has an integral cell value in its real interval. If there is no integer table it must be the sole such value, missing by Theorem~\ref{thm:projection}. Hence \(k=0\), \(\sum u_i=0\), which gives exactly \(U\). Conversely \(U\) has \(P=2\), so the sole integer centre value zero is indeed missing. This recovers the known exception \cite{sul}.
+
+\section{A finite realization criterion}\label{sec:finite}
+
+\begin{lemma}[Vertex denominators and primitive steps]\label{lem:steps}
+All vertices have individual denominator at most three. Every primitive integer direction of an edge, measured in the sixteen cell coordinates, has positive mass \(4,6\) or \(9\).
+\end{lemma}
+
+\begin{proof}
+At a vertex five independent rows are tight, even in a lower-dimensional fibre, since otherwise a two-sided perturbation exists. Their determinant is divisible by \(16\) by subtracting the first row from the others. Its magnitude is at most \(5^{5/2}<64\) by Hadamard's inequality. The same divisibility holds for determinants after replacing a row by any other sign row. Expressing every row in the active basis therefore gives the claimed common denominator at that vertex.
+
+For an edge choose a tight row \(t\) in its relative interior. By \eqref{chart}, the primitive integer step has entries \(0,w_i,-w_i-w_j\) at \(t\), the singles and the doubles, with \(\sum w_i=0\) and \(\gcd(w_i)=1\). All zero entries impose equations whose common nullspace is one-dimensional, since they include the tight entries of the edge.
+
+Join nonzero indices if \(w_i=-w_j\). Before imposing the sum, each component contributes one free magnitude. The sum removes at most one freedom. Thus there is either one component with equally many signs of each kind, or two components with nonzero sign imbalances. The first option yields, up to sign and order,
+\[
+ (1,-1,0,0,0),\qquad (1,1,-1,-1,0).
+\]
+In the second case a nonsingleton component needs at least three indices. One component is a singleton. A second singleton or a three-index component would have the same magnitude and include an opposite sign, merging the components. The remaining case gives \((1,1,1,-1,-2)\). Summing positive entries among the singles and doubles gives the three stated masses.
+\end{proof}
+
+This concerns edges of real polytopes. For comparison the Markov basis for connecting integer witnesses in this model has twenty degree-four and forty degree-six moves \cite[Section 2.1]{ds}. Here the mass-nine directions are relevant as well.
+
+\begin{theorem}[Realization cutoff]\label{thm:cutoff}
+Every realizable sequence has a report of population at most
+\[
+ B=\left\lfloor\frac{3(a_6-1)}{2}\right\rfloor .
+\]
+Its realizing populations consist of a finite subset of \(0,\ldots,B\), possibly augmented by all integers starting at a threshold at most \(B\). These assertions hold with or without requiring a scale-one integer witness.
+\end{theorem}
+
+\begin{proof}
+The vector \(m=(m_t)_t\) of real minima is a nonnegative integer table by Theorem~\ref{thm:min}. Subtract its report. The reduced fibre is precisely \(\mathcal P_R-m\), since subtracting \(m\) works on every feasible table and adding it back preserves nonnegativity. Every dilation translates integrally. Each coordinate now attains zero, possibly at a different vertex.
+
+Write \(N'\) for the reduced population. At scale six all vertices are integral by Lemma~\ref{lem:steps}. Take a spanning tree of the vertex-edge graph, including the trivial one-vertex case. Subdivide its edges at all lattice points. Distinct edges meet only at shared endpoints, so there are at most \(a_6-1\) primitive steps. Orient them away from any root. For each cell the root entry is at most the sum of all downward changes in that cell, by following a path to a zero. Summing over cells charges each step its negative mass, equal to its positive mass by population conservation. Thus \(6N'\le9(a_6-1)\).
+
+If any positive amount was subtracted, adding \(m\) back preserves the sequence, so Theorem~\ref{thm:min} supplies arbitrary extensions at even one chosen cell of its support. Every realization above \(B\) therefore belongs to a tail beginning by \(B\).
+\end{proof}
+
+\paragraph{Decision procedure.}
+Rational Ehrhart theory \cite{ehr} and Lemma~\ref{lem:steps} show that the counts on each residue class modulo six are polynomial of degree at most five. Thus 36 consecutive values specify the sequence among these quasipolynomials. Given such a candidate, check \(a_0=1\), \(a_6\ge1\), enumerate tables through \(B\), and include \(U\) if allowed and within the bound. Compare counts directly by \eqref{chart} and record all matching populations. For each match test the 22 factors at each cell for an extension at that cell. Theorem~\ref{thm:cutoff} proves completeness. For a shorter prefix containing \(a_6\), the same enumeration yields all its possible continuations. This is a finite criterion, with no claim of efficiency at large \(B\). A sharper ten-value test follows from the general formula in D05 \cite{D05}. The arguments here work with 36.
+
+\section{A weighted graph formula}\label{sec:graph}
+
+We now turn to how far two different sequences can agree. A useful region of the reports admits an explicit formula on a five-vertex graph. Its terms will also justify a ten-value check for the larger example independently of D05.
+
+At a chosen centre put \(c_{ij}=\max(0,P-Q_{ij})\), using \(P,Q\) of Section~\ref{sec:chart}. Assume
+\begin{equation}\label{pair}
+ c_e+c_f\le P\qquad(e\ne f).
+\end{equation}
+A zero weight means the corresponding inequality is automatic, since \(x+y_i+y_j\le nP\). Conversely any such nonnegative integral weights and \(P\) give a feasible report by choosing \(Q_{ij}=P-c_{ij}\) and a signed integral reference in \eqref{chart}, for example \(x=0,y_0=P\) and the other singles zero. For real feasibility take \(x=P/3,y_i=0\) if \(\max c_e\le2P/3\). Otherwise put \(x=0\) and share \(P\) equally among the three vertices outside the unique heavier edge. All other weights are less than \(P/3\), and \eqref{chart} applies.
+
+Write \(C_w(s)=[z^s]\prod_{i}(1-z^{w_i})^{-1}\), zero for \(s<0\). We concatenate the one-digit weights, and put
+\[
+ T=C_{111113},\quad G=C_{11112},\quad H=C_{111122},\quad K=C_{111223}.
+\]
+For an edge of weight \(u\) and two incident weights \(u\le d\) set
+\begin{align}
+ A(u)&=(n(P-u)+2)G(nu-1)+H(nu-2)+K(n(3u-2P)-7),\label{A}\\
+ J(u,d)&=\binom{nu+4}{5}+n(d-u)G(nu-1).\label{J}
+\end{align}
+At a vertex sort the incident weights as \(a\le b\le c\le d\), with repetitions. Write \(I=(a,b,c)\), and sum over positions, including in the pair sum below. Define
+\[
+ B_v=\sum_{u\in I}J(u,d)
+     +\sum_{\{u,w\}\subset I}H(n(u+w-d)-2)
+     -K(n(a+b+c-2d)-3).
+\]
+
+\begin{theorem}[Graph formula]\label{thm:graph}
+Under \eqref{pair} the exact count is
+\begin{equation}\label{graph}
+ a_n=T(nP)-\sum_e A(c_e)+\sum_v B_v
+       -\sum_{\triangle}K\left(n\left(\sum_{e\in\triangle}c_e-P\right)-3\right).
+\end{equation}
+Its generating series has the form \(h(z)/D(z)\), where \(\deg h\le9\) and
+\[
+ D(z)=(1-z)^3(1-z^2)^2(1-z^3).
+\]
+\end{theorem}
+
+\begin{proof}
+The unrestricted first equation of \eqref{chart} contributes \(T(nP)\). Failure at edge \(e\) is
+\begin{equation}\label{fail}
+ 2x+\sum_{i\notin e}y_i\le nc_e-1 .
+\end{equation}
+Two disjoint failures would have left sides summing to \(nP+x+y_j\) for the one unused vertex \(j\), and right sides summing to at most \(nP-2\). Thus a multiple failure is either a star with unique centre or the three sides of a triangle. We count by inclusion and exclusion.
+
+\paragraph{A single edge.}
+Let \(S\) sum the three outside singles and introduce \(r\ge0\) by \(2x+S+r=nu-1\). The two remaining variables have
+\(\max(0,n(P-u)+2+r-x)\) nonnegative splits. Summing the linear expression gives the first two terms of \eqref{A}. In fact the multiplier for the sum of \(r-x\) on the series of \(G\) is
+\[
+ \frac z{1-z}-\frac{z^2}{1-z^2}=\frac z{1-z^2}.
+\]
+Where the expression is negative put \(q=x-n(P-u)-2-r\ge1\). The omitted correction is the sum of \(q\) over \(S+3r+2q=n(3u-2P)-5\). Using \(\sum_{q\ge1}qz^{2q}=z^2/(1-z^2)^2\) gives exactly the last term. Already \(P=1\) and one edge of weight one require this correction at \(n=7\). The true count there is 36.
+
+\paragraph{Stars.}
+Let \(Y\) sum the four singles outside the centre and write \(r=2x+Y\). For any selected set of at least two incident edges, with weights \(s_j\), the conditions are \(y_j\ge(r-ns_j+1)_+\) at the selected endpoints. The centre value is automatically nonnegative. Adding any two failures gives a left side at least \(3x+Y\) and a right side at most \(nP-2\). Thus at each \(r\) the count is
+\[
+ G\left(r-\sum_{\text{selected }j}(r-ns_j+1)_+\right).
+\]
+Write \(G_h(s)=\sum_{\ell\ge0}G(s-h\ell)\) for \(h\ge1\), so \(G_2=H\).
+For \(a\le b\), split the sum at \(na,nb\). The result is
+\[
+ G_1(na-1)+n(b-a)G(na-1)+G_1(na-2)=J(a,b),
+\]
+since multiplying the series of \(G_1\) by \(1+z\) gives \((1-z)^{-6}\). A third edge \(c\ge b\) changes only \(r\ge nc\). For \(h=n(a+b-c)\) the change is
+\[
+ -G_1(h-2)+G_2(h-3)=-H(h-2).
+\]
+The fourth edge changes only \(r\ge nd\). With \(h=n(a+b+c-2d)\) the change is
+\[
+ -G_2(h-3)+G_3(h-4)=-K(h-3).
+\]
+Both identities follow by multiplying the series of \(G\) by the corresponding geometric series and subtracting. In the sum of six pairs minus four triples plus one quadruple, the surviving pair terms are \(J(a,d),J(b,d),J(c,d)\). The triple corrections involving \(d\) and the last quadruple correction give the rest of \(B_v\). Ties cause empty ranges and require no changes.
+
+\paragraph{Triangles.}
+Name the three opposite edge weights \(c_i\), and the outside singles \(u,v\). Introduce three slacks \(r_i=nc_i-1-2x-u-v-y_i\). Substitution gives
+\[
+ 3x+2u+2v+\sum_i r_i=n\left(\sum_i c_i-P\right)-3 .
+\]
+Conversely the recovered \(y_i\)'s are nonnegative, since \(\sum c_i-P\le c_i\) by \eqref{pair} and \(2x+u+v+r_i\) is bounded by the left side. This proves \eqref{graph}.
+
+\paragraph{The denominator, including the initial terms.}
+By partial fractions each \(C_w(s)\) for \(s\ge0\) is a sum of polynomials times powers of roots of unity. For each root the degree bound is its pole order minus one. For the extension of this expression to all integers one has
+\[
+ C_w(s)=0\qquad\left(-\sum w_i<s<0\right).
+\]
+Indeed the homogeneous recurrence of order \(\sum w_i\) extends backwards with nonzero last coefficient. The product of the denominator with the nonnegative series is one, so substituting zero for the indicated negative indices satisfies the recurrence in descending order at \(s=\sum w_i-1,\ldots,1\).
+
+All shifted arguments in \eqref{graph} are \(qn-b\) with \(0\le b<\sum w_i\), including the shift seven in \eqref{A}. When \(q>0\), the full extension therefore gives the correct values from \(n=0\) on. A term with \(q\le0\) and \(b>0\) is identically zero. \(T(0)\) is constant if \(P=0\). The exponential factors become powers of the old roots and coinciding factors use the maximum degree bound. For \(G\) the pole orders at \(1,-1\) are \(5,1\), raised to at most \(6,2\) by the linear multipliers. For \(T,H,K\) the respective bounds are six at one, two at minus one and one at each primitive cube root. The binomials are polynomials of degree at most five. These are exactly the multiplicities allowed by \(D\), proving the claim.
+\end{proof}
+
+\section{A first difference at seven}\label{sec:pairs}
+
+\begin{theorem}[Same population, distinct counts]\label{thm:pairs}
+For every \(N\ge24\) there are two scale-one realized reports \(R,S\) of population \(N\) with
+\[
+ \sum_{n\ge0}(a_n(R)-a_n(S))z^n=\frac{z^7}{D(z)} .
+\]
+For every \(N\ge40\) such a pair can be chosen with least quasiperiods six and two.
+\end{theorem}
+
+\begin{proof}
+We give three explicit pairs, including a third check at size 27. In each line the common words are augmented by the indicated words in one column.
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+\(N\)& Common & \(R\) & \(S\)\\
+\midrule
+24 & \ttw{1248f3569acf} & \ttw{0001112256ac}&\ttw{0001112255bc}\\
+27 & \ttw{0123456789abcdef}&\ttw{000112334ad}&\ttw{0001122457b}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For population 40 use \eqref{chart} at \(t=\ttw{0}\) with \(P=9\) and \(Q_{ij}=9-c_{ij}\). Reading the edges in the order \(01,02,03,04,12,13,14,23,24,34\), take the weight lists
+\[
+ (1,1,4,5,4,2,3,0,1,2),\qquad(1,2,4,5,4,0,2,0,2,3).
+\]
+Both satisfy \eqref{pair}. Take \(x=3\), all \(y_i=0\), and \(X_{T_{ij}t}=6-c_{ij}\). These integer witnesses have the asserted size.
+
+\paragraph{The arithmetic.}
+The first seven counts are common within each pair.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+\(N\)&\(a_0\)&\(a_1\)&\(a_2\)&\(a_3\)&\(a_4\)&\(a_5\)&\(a_6\)\\
+\midrule
+24&1&82&975&5,048&17,399&46,862&107,129\\
+27&1&168&2,409&13,535&48,783&135,201&315,223\\
+40&1&343&4,958&27,947&100,719&279,101&650,491\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are the next three counts for \(S\), and the corresponding increments to get \(R\).
+\begin{center}
+\small
+\begin{tabular}{@{}crrrc@{}}
+\toprule
+\(N\)&\(a_7(S)\)&\(a_8(S)\)&\(a_9(S)\)&Increments\\
+\midrule
+24&217,732&405,189&703,958&\(1,3,8\)\\
+27&650,010&1,223,067&2,143,538&\(1,3,8\)\\
+40&1,340,957&2,522,401&4,419,647&\(1,3,8\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For 40, substitute in \eqref{graph}. Theorem~\ref{thm:graph} gives the denominator. For the smaller examples the graph hypothesis fails at every centre. We give a finite check avoiding any extrapolation assumption. At scale one, deleting one prescribed word from the report and counting the resulting tables gives a positive number in each of the sixteen tests. The smallest such counts for \(R,S\) are \(37,42\) at size 24 and \(103,94\) at size 27. Adding back the prescribed word and averaging gives a strictly positive real table in each case. Thus each fibre has dimension five, and its relative interior is characterized by strict positivity.
+
+Compute the 36 values from \(-18\) to \(17\), using Ehrhart--Macdonald reciprocity \cite[Section 1]{ehr} for the negative side. For \(j>0\), the value at \(-j\) is minus the number of strictly positive integral tables at \(j\). Subtracting one in every cell gives \eqref{chart} with right sides \(jP-8,jQ_{ij}-4\). At each of the 26 indices \(-8\le r\le17\), direct summation yields
+\begin{equation}\label{test}
+ \sum_{i=0}^{10}D_i a_{r-i}=0,\qquad
+ (D_i)=(1,-3,1,4,-2,-2,-2,4,1,-3,1).
+\end{equation}
+Section~\ref{sec:reproduce} describes the finite summation and the supplementary file records all 36 values for each report. The recurrence extends in both directions, since its outer coefficients are one. Its solutions have degree at most five in each residue modulo six by the factorization of \(D\). The true Ehrhart functions have the same bounds by Lemma~\ref{lem:steps}. Six values per residue prove equality everywhere.
+
+In each pair multiplying the first ten differences by \(D\) now gives numerator \(z^7\). For 40 the numerator of \(S\), in ascending powers, is
+\[
+ (1,340,3930,13420,23206,24035,15091,4969,550,3).
+\]
+Its value at minus one is \(11\), and its remainder modulo \(1+z+z^2\) is zero. For \(R\) these are \(10\) and \(z\), respectively. Thus both retain a pole at minus one and only \(R\) retains primitive third-root poles. The orders of the roots at the poles have least common multiple equal to the least quasiperiod, by partial fractions and the converse denominator bound for polynomials on residue classes.
+
+\paragraph{Keeping the population fixed within each pair.}
+At size 24, pad \(R\) at \(\ttw{1}\) with the factor multiset \(\ttw{ff7bd}\), and \(S\) at \(\ttw{0}\) with \(\ttw{669e7}\). Relative to each centre the multisets are double flips of degree two at every index. Their cell totals are four and three, equal to the centre entries. Theorem~\ref{thm:min} permits every larger size. At size 40 both lists have \(c_{23}=0\). The inequality at \(T_{23}t=\ttw{c}\) is automatic, so both tables may be extended there. This completes both assertions.
+\end{proof}
+
+\section{Reproduction and limits}\label{sec:reproduce}
+
+All numerical certificates use the standard-library program \ttw{check.py} in this directory. Run \ttw{python3 -IB check.py} and compare the output with \ttw{Tests.json}. The following counting rule specifies the independent direct path.
+
+Use right sides \(p,q_{ij}\) in \eqref{chart}. Loop over \(x=0,\ldots,\lfloor p/3\rfloor\) and \(y_0,y_1\ge0\) subject to the sum and all current pair bounds. Write \(s=p-3x-y_0-y_1\). For \(i=2,3,4\), with \(j,k\) the other two indices in that triple, put
+\[
+ \ell_i=\max(0,s+x-q_{jk}),\quad
+ u_i=\min(q_{0i}-y_0,q_{1i}-y_1)-x .
+\]
+The last three variables have sum \(s\) and precisely these lower and upper bounds. Skip empty intervals. For \(B(t)=\binom{t+2}{2}\) when \(t\ge0\), zero otherwise, add
+\[
+ \sum_{I\subseteq\{2,3,4\}}(-1)^{|I|}
+ B\left(s-\sum_i\ell_i-\sum_{i\in I}(u_i-\ell_i+1)\right).
+\]
+This is ordinary inclusion and exclusion for bounded compositions.
+
+\paragraph{Cross-checks.}
+The code also compares integer and half-integer maxima for all \(3^{10}\) choices of pair capacities \(0,1,2\) in Section~\ref{sec:projection}. Exactly six lose a unit relative to the floor of the real maximum. It examines all 2,068 independent row bases avoiding one centre and recovers exactly the 22 positive supports of Lemma~\ref{lem:cone}. The 1,820 four-row subsets give \(20,40,80\) primitive directions up to sign at masses \(4,6,9\). Finally the graph calculation is compared with direct counts at scales one through three for all 7,200 weight lists with \(0\le P\le3\) satisfying \eqref{pair}, and on the size-40 pair through scale nine.
+
+Theorem~\ref{thm:pairs} is a lower bound on the amount of data required. It leaves open how late a first difference between two single reports can occur and whether either exhibited population threshold is minimal. The distinction from arbitrary signed sums of reports is essential to those questions \cite{D16}.
+
+\begin{thebibliography}{9}
+\bibitem{gap} S. Sullivant. \href{https://arxiv.org/pdf/math/0405038}{\emph{Small contingency tables with large gaps}}, Theorem 1, 2004.
+\bibitem{sul} S. Sullivant. \href{https://arxiv.org/pdf/0906.1784\#page=5}{\emph{Normal binary graph models}}, Lemma 2.6 and proof, 2009.
+\bibitem{ds} M. Develin and S. Sullivant. \href{https://arxiv.org/pdf/math/0308280\#page=6}{\emph{Markov bases of binary graph models}}, Section 2.1, complete graph on four vertices, 2003.
+\bibitem{ehr} M. Beck and R. Ehrenborg. \href{https://arxiv.org/pdf/math/0504230\#page=2}{\emph{Ehrhart--Macdonald reciprocity extended}}, Section 1, 2005.
+\bibitem{D05} HopperLabs. \emph{Exact periods for six binary pair margins}. Working companion D05, Sections 1 and 3, 21 December 2026.
+\bibitem{D16} HopperLabs. \emph{The integer span of four-bit table counts}. Working companion D16, 21 December 2026.
+\end{thebibliography}
+\disclosure
+\end{document}

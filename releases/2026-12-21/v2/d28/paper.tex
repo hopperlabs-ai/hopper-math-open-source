@@ -1,0 +1,1055 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-11.md for review status.
+\newcommand{\ArticleTitle}{Unused preimages and the common cutoff in union-closed families}
+\newcommand{\RunningTitle}{The common cutoff}
+\newcommand{\SeriesLabel}{EXTREMAL COMBINATORICS / UNION-CLOSED FAMILIES}
+\newcommand{\ArticleAbstract}{How close to the largest set can a single size cutoff fail at every label? We develop two estimates for the associated intersection-closed system. Keeping the unused preimages in a counting inequality gives a power saving. Normalizing the projection cost at the current rank yields a proposed error of order \(\ln\ln n\), conditional on the earlier reductions.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{AI-ASSISTED DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad D28 \quad / \quad Working review, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\firstpage
+
+\section*{The threshold and the new estimate}
+For a union-closed family on \(n\) labels, choose one positive integer cutoff \(r\)
+for every label. At a label \(x\), compare the number of sets
+containing \(x\) of size strictly greater than \(r\) with the number
+omitting \(x\) of size at least \(r\). The strict inequality on the
+first size is essential. Suppose that the second count wins at
+every label. Write \(L=\ln n\) and \(d=n-r\).
+
+\plate{\textbf{Proposed bound.} Under the preliminary estimates from
+D22 and D27 specified in Part I, the argument gives
+\[
+                  d\ge e\ln n-O(\ln\ln n).
+\]
+The question concerns a common size cutoff. Frankl's usual
+union-closed sets conjecture remains open in this analysis.}
+
+Complementing the sets of size at least \(r\) produces an
+intersection-closed system with rows of size at most \(d\).
+In these coordinates, every label occurs in more rows than the
+number of smaller rows omitting it. We count how many ways a smaller
+row and one extra letter can generate a row of maximum size. When a
+sampled letter is absent from a possible preimage, a crude estimate
+can spend the same unit of capacity even though the lift cannot use
+it. Keeping track of these units gives the first improvement.
+
+\paragraph{How the two arguments fit.}
+Part I, called \emph{Preimage} in the cross-references, gives the
+finite counting inequalities and a power-error estimate. Part II keeps
+the counts from I.3--4 and changes the normalization at a rank drop.
+This cancels a projection cost before averaging. Its last two
+sections apply the resulting local bound. Equation numbers beginning
+with L refer to Part II. The two choices of sample size belong to
+different arguments.
+\clearpage
+\section*{Part I. Unused preimages and a power bound}
+\subsection*{1. Proposed conclusions and scope}
+
+Let $\mathcal F$ be a union-closed family on $n$ labels, $r$ a positive integer, $L=\ln n$, and $d=n-r$. Suppose at every label $x$ we have
+\[
+|\{F\in\mathcal F:x\in F,\ |F|>r\}|
+      <|\{F\in\mathcal F:x\notin F,\ |F|\ge r\}|.
+\]
+For every fixed $\alpha>2/5$, the proposed unrestricted conclusion is
+\[
+d\ge eL-O_\alpha(L^\alpha).                 \tag{A}
+\]
+An explicit choice throughout is $\alpha=3/7$. Under transitivity on labels and $d\sim eL$, let $H$ count complements of size $d$, $b$ the smaller complements, $R=nb/H$ and $p$ the least integer with $b\le d^{32}\binom np$. The corresponding statements are
+\[
+p\ln(d/p)\ge L-O_\alpha(L^\alpha),\qquad
+    d-R\le (d-eL)_++O_\alpha(L^\alpha).                            \tag{B}
+\]
+We prove a local lemma independently of any symmetry or cutoff hypothesis, then explain how (A) and (B) follow using the preliminary results of the preceding research. In particular the proof of the local lemma uses no assertion about the sharp coefficient in the general problem. The application to (A) uses the earlier leading term, the rank and size estimates, the two-replacement inequality, the stationary model recovery and the last comparison. The application to (B) uses the earlier qualitative rank and ratio estimates. Their roles are specified in sections 10 and 11.
+
+The proof has three main points.
+
+\par\smallskip\noindent\textbullet\quad When a preimage omits a sampled letter, a unit previously allowed in the lift is often unused. We keep these units and also use the complementary count for the low ranks.
+\par\smallskip\noindent\textbullet\quad For a fixed prefix we use the number of tops through it in the first projection inequality. Its logarithm changes predictably on drops and nondrops. A reinsertion argument bounds the cost of the single change of order.
+\par\smallskip\noindent\textbullet\quad Two counts of missing letters on preimages pay for the number of visible letters in excess of rank. The first has an explicit loss for isolated pairs. Independent choices in those pairs pay for that loss. The second count controls concentration of the missing letters.
+
+\subsection*{2. Local statement}
+
+Here and below we work along sequences with $n\to\infty$, $L=\ln n$, $d\sim eL$, $p\sim L$ and
+\[
+T_0=(\ln d)^3,\qquad \tau=e^{-T_0},\qquad
+ a=\frac{d}{n\tau},\qquad n(1-\tau)\le N\le n,\qquad
+                        .999d\le g\le d .
+\]
+There is an intersection-closed family of sets of size at most $g$ on $N$ labels. Its $H>0$ sets of size $g$ are its tops and its $b_\circ$ smaller sets are its lower rows. We use an external upper bound $b$ satisfying
+\[
+b_\circ\le b\le d^{32}\binom np,\qquad
+ \mathcal L=\ln\!\left(\frac{d^{32}\binom np}{b}\right)\ge0 .
+\]
+Write $b(P)$ for the number of these lower rows containing the set of entries of $P$. Assume
+\[
+b(x)\le ab\ \text{for every label},\qquad
+             \frac{Nb_\circ}{gH}\le\rho+d^{-10},\qquad
+             \rho\le1,\quad \rho\to1 .                          \tag{1}
+\]
+The case $b=0$ is excluded. Closure of a subset of a row is the intersection of all rows containing the subset. A generator of a row is a subset whose closure is the row. Let $t_Y$ be the least size of a generator of a top $Y$. The minimum size of an additional set needed to generate $Y$ after adjoining $P\subseteq Y$ is $r_P(Y)$, with the same notation for lower rows.
+
+A coatom is a maximal proper closed subrow of $Y$. A gap is its complement inside $Y$. Generating $Y$ is equivalent to hitting all its gaps. A label in $Y$ is visible if it belongs to a gap, and invisible otherwise. Write $v_Y$ for the number of visible labels and $r_2(Y)$ for the number of gaps of size two disjoint from every other gap. Assume that the proportion of tops satisfying either of the following conditions is $O(d^{-10})$.
+\[
+t_Y\le p,\qquad\text{or}\qquad
+ t_Y=p+1\ \text{ and }\ r_2(Y)\ln2>\mathcal L+T_0 .               \tag{2}
+\]
+
+\textbf{Local lemma.} Fix $2/5<\alpha<1/2$. Suppose
+\[
+D>0,\qquad D/d^\alpha\longrightarrow\infty,\qquad
+              p\ln(\rho g/p)\le L-D .                           \tag{3}
+\]
+Such a sequence is impossible in either of the two following situations.
+
+\par\smallskip\noindent(1) $\rho=1$ and $\sum_Y(g-v_Y)\ge c_* gH$ for a fixed $c_*>0$.
+\par\smallskip\noindent(2) $1-\rho\ge eD/d$.
+
+The assumptions imply $D=O(d)$. In the applications $D=o(d)$. We give bounds that also cover $D$ of order $d$ by increasing a fixed iteration constant. Let
+\[
+K=\lceil C_* d/D\rceil,\qquad K=o(d^{1-\alpha}),\qquad
+             1-2\alpha<\kappa<\beta<3\alpha-1.                   \tag{4}
+\]
+For $\alpha=3/7$ we use $\kappa=1/5,\ \beta=1/4$. All constants, including $C_*$, are fixed independently of $n$. We may take $D\le L$ for all large $n$, since $p\ln(\rho g/p)>0$. In the second situation this also follows from its hypothesis.
+
+\subsection*{3. Rank and incidence conventions}
+
+For $z\in Y$, a preimage at $(Y,z)$ is a lower row $B$ with $z\notin B$ and $\operatorname{cl}(B+z)=Y$. A pair $(B,z)$ has at most one such image. A preimage extends to a coatom missing $z$, and every coatom missing $z$ is a preimage. Indeed any proper enlargement in $Y$ still avoids $z$, and adjoining $z$ to a coatom missing it generates $Y$. Write $m_Y(z)$ for the number of preimages and
+\[
+e_Y=\sum_{z\in Y}(m_Y(z)-1)_+,\qquad
+ E=Nb_\circ-\sum_Yv_Y,\qquad J=\sum_Y(g-v_Y).
+\]
+Unused pairs include those with $z\in B$, those without a closure and those whose closure is lower. Thus $E$ is the number of unused pairs plus $\sum e_Y$. In particular
+\[
+E-J=Nb_\circ-gH,\qquad \frac1H\sum_Y e_Y=O(g).                  \tag{5}
+\]
+
+Adjoining a label decreases link rank by zero or one. If rank drops at $z$ after $P$, then the closure of $P$ together with a smallest completion after $Pz$ is a preimage through $P$ of link rank exactly $r_P(Y)-1$. It is proper by the drop, and a smaller rank would give a smaller generator of $Y$ through $P$. More generally if any coatom through $P$ misses $z$ there is a preimage through $P$. If there is none, adding $z$ is redundant in any generation after $P$, even with later letters present. This follows by enlarging a putative proper closure to a coatom containing $P$.
+
+For each fixed $P$ use canonical generators in its link, minimizing cardinality and breaking ties lexicographically in a fixed order. They are hereditary. A better generator for the closure of a subset would improve the whole generator, with any overlap only shortening the replacement. Deleting one entry from a minimum generator gives a proper lower closure. If $f_j$ tops have chosen link generators of size $j$ and there are $D_j$ distinct deletion sets, then
+\[
+jf_j\le D_j(j!f_j)^{1/j},\qquad
+ f_j\le\frac{D_j}{j}\big((j-1)!D_j\big)^{1/(j-1)}
+                         \quad(j\ge2).                          \tag{6}
+\]
+For the first inequality arrange each generator in all its orders, choose a uniform list and sum the entropies of the $j$ projections deleting one position each. The chain rule and monotonicity under conditioning give at least $(j-1)\ln(j!f_j)$, whereas each projection has entropy at most $\ln((j-1)!D_j)$. Rearrangement gives both forms. The first holds also at $j=1$. The lower rows represented by these deletions have link rank $j-1$ and are disjoint across ranks. The same proof works for subcollections of tops, with the original canonical choices. In particular if all considered ranks are at least $h>0$, then the number of considered tops is at most $N b(P)/h$ by the first inequality.
+
+\subsection*{4. Ordered tuples and the exact slack in the lift}
+
+Sample a uniform top and a uniform ordered tuple of distinct labels in it. Put
+\[
+M_i=g-i,\qquad N_i=(g)_i H,\qquad (g)_i=g(g-1)\cdots(g-i+1).
+\]
+All sums over prefixes of length $i$ are over ordered distinct tuples. At length zero all first steps are light. For a nonempty prefix $P$, a step $z$ is light if $b(Pz)\le a b(P)$ and is heavy otherwise. At most $n\tau$ labels are heavy, by summing degrees, including possible repeated labels in this degree calculation. If $b(P)>0$, all labels already present are heavy. The special first step uses the bound $b(x)\le ab$ in (1). All later tests use the local lower degrees.
+
+Let $s(P)$ be the maximum number of light steps in the displayed order or after moving one entry to the front and keeping all other entries in their original order. Put $q(P)=p+1-s(P)$. Then
+\[
+b(P)\le b\,a^{s(P)},\qquad
+ s(Pz)\ge s(P)+{\bf1}_{z\ \mathrm{light\ after}\ P}.              \tag{7}
+\]
+The first follows along a maximizing order. The second follows by appending to such an order. No invariance of $s$ under reordering is assumed.
+
+A uniform step after $i$ letters is heavy and has a preimage through its prefix with probability at most
+\[
+\frac{n\tau\sum_{|P|=i} b(P)}{N_i M_i}
+       \le\frac{n\tau(g-1)_i b_\circ}{N_i M_i}=O(\tau).           \tag{8}
+\]
+In particular this bounds heavy drops. We will use fixed rearrangements of positions and deletions followed by truncations. Each prescribed ordered subtuple is uniform. We may exclude failures of (8) in polynomially many prescribed tests at negligible cost, meaning a probability smaller than every fixed inverse power of $d$. All simultaneous tests below involve choosing at most a bounded number of positions and applying the described moves, so this rule never requires a union bound over arbitrary permutations.
+
+At a prefix $P$ call a top high when $r_P\ge q(P)+1$, and call it extra when $r_P\ge q(P)+2$. Call a lower row high when $r_P\ge q(P)$. Write $a_P,v_P^+,b^+(P)$ for these three counts, respectively. Define
+\[
+U_i=\frac{\sum a_P}{N_i},\qquad V_i=\frac{\sum v_P^+}{N_i},\qquad
+ B_i=\frac{1}{N_i}\sum_P\frac{N b^+(P)}{M_i},\qquad
+ W_i=\frac1{N_i}\sum_P\left(\frac{N b^+(P)}{M_i}-\rho a_P\right)_+ .
+\]
+We use $1\le i\le K$ unless otherwise indicated. A top is called good when $t_Y\ge p+1$. This definition still includes the second exceptional class of (2). Outside low initial ranks and the exceptional steps of (8), $r_P\ge q(P)$ by counting the drops in the displayed order. A high top persists on appending an entry except for a possible heavy drop. A light nondrop on a high top forces the next tuple to be extra.
+
+For each $P$ form the following nonnegative slack $S(P)$. Begin with one capacity per unused pair $(B,z)$ with $P\subseteq B$, allowing every $z$. At each visible $(Y,z)$ with $P\subseteq Y$ and $z\notin P$ include
+\[
+m_Y(z)-1+{\bf1}_{(Y,Pz)\ \mathrm{high}}+
+                         {\bf1}_{r_P(Y)<q(P)}
+\]
+units. Subtract one for every triple $(B,P,z)$ with $B$ high through $P$ and $z$ light after $P$. These triples each have a capacity. In fact the only possible shortage at a visible incidence would require every preimage to contribute when $r_P(Y)\ge q(P)$ and $(Y,Pz)$ is low. In that case a completion in the $Pz$-link of size at most $q(P)-1$ exists by (7). Its closure with $P$ is proper, is a preimage at $z$ and has rank below $q(P)$ in the $P$-link. This contradicts full contribution. At a high terminal tuple the capacity is at least $m_Y(z)$. In particular \textbf{each preimage missing some entry of $P$ gives one unit of slack there}.
+
+Put $S_i=\sum_P S(P)/(N_iM_i)$. We claim
+\[
+B_i+S_i\le U_{i+1}+\rho-1+O(d^{-10}+K\tau).                      \tag{9}
+\]
+Unused and excess capacities sum to at most $(g-1)_iE$. The visible high terminals number at most $N_{i+1}U_{i+1}-(g-1)_iJ+O(N_{i+1}(d^{-10}+K\tau))$. Indeed if the last letter is invisible then move it first. It is light with no drop, and the tuple is high by (7) outside low initial ranks and the exceptions from (8) in this order. The parent exception costs at most $O(N_{i+1}(d^{-10}+K\tau))$ by the displayed-order test. At least $(N-n\tau)\sum_P b^+(P)$ triples are subtracted. Now use $N_i M_i=g(g-1)_iH$, (1), (5) and $B_i\le Nb_\circ/(gH)=O(1)$.
+
+There is also a pointwise inequality for the low ranks. Write $F(P)$ for the count of all tops through $P$, and $f(P)$ for the good ones. Then
+\[
+(N-n\tau)(b(P)-b^+(P))\le M_i(F(P)-a_P)+S(P).                   \tag{10}
+\]
+Count triples through $P$ from low lower rows with a light next letter. A used triple reaches a parent of rank at most $q(P)$. Unused triples fit in the slack. At a visible incidence, all but at most one of the low triples fit in its slack, since the capacity is at least $m_Y(z)-1$. This proves (10) even when the parent is an exception in (9).
+
+Define the quantity
+\[
+\mathcal T=1+\sum_{i=1}^K
+     \left(W_i+S_i+V_i+(1-\rho)(1-U_i)\right).                    \tag{11}
+\]
+It is $O(K+1)$ before any refined estimate, by (9) and the definitions. We will bound it independently of $K$.
+
+\subsection*{5. Two logarithmic costs}
+
+For a prefix with $f(P)>0$ define
+\[
+w(P)=\ln^+\!\frac{N b(P)}{\rho M_i f(P)} .
+\]
+Use $w=0$ if $f(P)=0$. Write $c(P,z)$ for the number of good tops through $Pz$ that drop rank on this step. They use distinct preimages through $P$, so $c(P,z)\le b(P)$. Define
+\[
+u(P,z)=\ln\frac{f(Pz)}{c(P,z)}
+\]
+when $c(P,z)>0$, and zero otherwise. Each cost depends on the prefix as a set, with the next letter specified for $u$. We pay $w$ only on good tops and $u$ only on good light drops. Put
+\[
+X(P,Y,z)={\bf1}_{Y\ \mathrm{good}}(e^{w(P)}-1)
+          +{\bf1}_{Y\ \mathrm{good,\ light\ drop}}(e^{u(P,z)}-1).
+\]
+For a displayed random step,
+\[
+\sum_{i=1}^K \mathbb E X(P_i,Y,z_{i+1})
+                                \le C\mathcal T .                 \tag{12}
+\]
+Here $P_i$ is the prefix of length $i$ and $z_{i+1}$ the next letter. To see the first term, add $Nb^+(P)/M_i$ to (10) after rescaling. The positive part of $N b(P)/M_i-\rho f(P)$, summed and divided by $N_i$, is at most
+\[
+W_i+S_i+(1-\rho)(1-U_i)+O(d^{-10}+\tau).
+\]
+In this calculation the cost of replacing $N-n\tau$ by $N$ is $O(\tau)$ by the total lower degree bound, and $\sum_P(F(P)-f(P))/N_i=O(d^{-10})$. Divide by $\rho$. For the second term of (12) use $c(e^u-1)\le f(Pz)-c$ on light steps. The resulting expectation is at most the probability of a good light nondrop. By (7) and (8) this is at most $U_{i+1}-U_i+V_{i+1}+O(K\tau)$. Summing and using $V_{K+1}\le1$ proves (12).
+
+\subsubsection*{5.1. A potential for the first projection}
+
+For $f(P)>0$ and positive rank $j$ put
+\[
+Q(P,j)=\ln\!\left(\frac{j!\, f(P)}{N^j}\right)
+                 +j\ln\!\left(\frac{\rho M_i}{j}\right).
+\]
+At a rank $j$ among good high tops, the first inequality of (6) charges at least
+\[
+\rho\exp(-Q(P,j)/j)                         \tag{13}
+\]
+units of $N b^+(P)/M_i$ per top. Using $f(P)$ as an upper bound for the count at that rank weakens the bound in the required direction. At extra ranks the second inequality gives, for $m=j-1$, the factor
+\[
+F_m=\frac{\rho M_i}{m+1}
+                    \left(\frac{m!\,b(P)}{N^m}\right)^{1/m}.
+\]
+Their charge is at least $\rho/F_m$. From $m!/p!\le m^{m-p}$ and (7),
+\[
+m\ln F_m\le p\ln(\rho g/p)-L-(m-q(P))\ln(n/d)
+                           +O((K+1)(T_0+\ln d))+m\ln(n/N).       \tag{14}
+\]
+For clarity, before bounding the remainder the powers yield
+$p\ln(\rho g/m)+(m-p)\ln(\rho g)+s(P)(\ln d+T_0)
++(p-s(P)-m)L+32\ln d+m\ln(n/N)$.
+Use $p-s(P)-m=-1-(m-q(P))$, $m\ge p+1-K$, and $\rho g\le d$ with $\rho g\asymp d$. Thus (14) gives a fixed gain $\rho+\gamma$ for some $\gamma>0$ at all extra ranks, since $K(T_0+\ln d)=o(L)$. The two bounds can be summed on disjoint ranks. We only use (13) on the exact high rank $j=q(P)+1$.
+
+\subsubsection*{5.2. Change in the potential}
+
+Track $Q(P,r_P(Y))$ on a good top. Put $M=M_i$ and $j=r_P(Y)$ before the step. For $i\ge1$, a light drop changes $Q$ by at most
+\[
+1-\frac{j}{M}+\frac1M+w(P)+u(P,z).                              \tag{15}
+\]
+Indeed its exact change is
+\[
+\ln\!\frac{Nf(Pz)}{\rho M f(P)}
+ +(j-1)\ln\!\frac j{j-1}+(j-1)\ln(1-1/M).
+\]
+The first term is at most $w+u$ by $c\le b(P)$. A nondrop has change at most $-j/M$, since $f$ cannot increase. At a light nondrop we can use the stronger bound
+\[
+-j/M-L+O(T_0+\ln d)+w(P).                          \tag{16}
+\]
+Indeed $f(Pz)\le N b(Pz)/(p-K)\le Na b(P)/(p-K)$ by (6) and the first-step convention is not needed at $i\ge1$.
+
+For the very first letter we use an absolute bound. At $t=p+1$ or $p+2$ and rank $j$ after one letter,
+\[
+Q(x,j)\le p\ln(\rho g/p)+(p-j)L-\mathcal L+O(T_0+\ln d).          \tag{17}
+\]
+Use $f(x)\le N a b/(p-K)$, $b=d^{32}e^{-\mathcal L}\binom np$ and $|j-p|\le2$. This also handles the first letter when it is the special light nondrop. The estimate uses the global $b$ even in a cell with very small $H$.
+
+\subsection*{6. Paying for one change of order}
+
+Fix $1\le k\le K$ and an exact high endpoint on a good top, with $P=P_k$. Exclude heavy steps with preimages through their prefixes in the displayed order, every single move to the front of any prefix, and these same orders with one specified label deleted. Also exclude them for a direct insertion of a later entry after a displayed prefix. These are polynomially many fixed tests in (8). The exclusion can depend on the sampled top and tuple. Denote the resulting event by $\mathcal E_k$, additionally deleting the second exception in (2). Its complement \textbf{within exact high endpoints} has probability $O(d^{-10})$. The displayed number of drops is at most $s(P)$ and the final rank is $p+2-s(P)$. Hence $t=t_Y$ is either $p+1$ or $p+2$.
+
+When $t=p+2$ just use the displayed order. When $t=p+1$, let $h$ be the first high prefix of the displayed tuple. If the displayed order of that prefix contains a light nondrop we again use the displayed order. Otherwise the witness reaching the high threshold at $h$ must move $x=z_h$ first. Indeed moving any earlier entry only changes the order of the prefix of length $h-1$ and then appends $z_h$. Without a light nondrop at this last step, such an order could not give the first high prefix.
+
+In the order with $x$ first let $j_0$ be the first light nondrop. It exists since the total light count exceeds the drops. Through $j_0-1$ use the original displayed prefix of length $j_0-2$ followed by the insertion of $x$ when $j_0\ge2$. This reaches exactly the same set as the moved order at that time. If $j_0=1$, the special step is simply the first letter $x$. Use (16) or (17) for the special step. Now follow the moved order to $h$ and the displayed order thereafter. Every intermediate set of size $i$ so used differs from the displayed prefix $P_i$ by at most one exchange.
+
+The rank and $Q$ at a set are independent of the order that reached it. On the described path the first-step bound (17) and, if necessary, one use of (16) supply $-L$ in total beyond $p\ln(\rho g/p)$. Subsequent nondrops can always be estimated by the ordinary nondrop bound. Each drop is at a visible label of $Y$, so the total count of drops is at most $X_k=|P_k\cap\{\text{visible labels of }Y\}|$. Also $j/M_i=t/g+O(i/d)$ at the step after $i$ entries. Consequently, for some nonnegative sum of logarithmic costs $Z_k$ on the chosen path,
+\[
+Q(P_k,r_{P_k}(Y))\le
+   -D-\mathcal L+X_k-kt/g+
+              O(T_0+k^2/d)+ Z_k\qquad\text{on }\mathcal E_k.     \tag{18}
+\]
+The first step can change the drift sum by an absolute constant. Terms for a direct insertion and the special step can be estimated by the maximum of the corresponding costs over all specified positions. From (12), the positive exponential moments of these costs minus one are bounded for each fixed choice by $C\mathcal T$. Jensen's inequality for a maximum over a polynomial number of choices bounds its expectation by $O(\ln d)$ since $\mathcal T=O(K+1)$. Ordinary displayed costs have expected sum $O(\mathcal T)$.
+
+\subsubsection*{6.1. Reinserting the moved letter}
+
+The only other costs are on prefixes of length $j_0\le i<h$, with set and next label
+\[
+A_i=\{x\}\cup P_{i-1},\qquad z_i.
+\]
+The cost on this step is at most the sum of $w(A_i)$ and $u(A_i,z_i)$ when the latter is paid. Each depends on the set and next letter, including the test for a light drop. Put $r_*=\lceil\sqrt K\rceil$.
+
+First take $i-j_0\ge r_*$. Instead of leaving $x$ first, insert it into any of the last $r_*$ positions of the moved prefix, preserving the other relative order. Keep the remaining positions through $k$ as in the moved order. For fixed $i,h$ the resulting tuple and top have at most one possible moved letter in these slots. Deleting the true $x$ from the prefix gives the original low prefix of length $i-1$. If a different candidate $y$ in these slots is deleted, move $x$ first among the remaining entries. The first $j_0$ entries of the earlier witnessing order are still present in that order, including the light nondrop. There is no later heavy drop by the deletion tests in (8). Thus the prefix with $y$ deleted is high in its displayed order, since moving $x$ first is an allowed test. It cannot be the original low prefix. Given $x$ and $h$, the entire original tuple is recovered by putting $x$ back at $h$.
+
+The operation preserves the cost at this step. The uniform measure on top and ordered tuple gives each tuple on its top the same mass. Thus for fixed $i,h$ the sum of these costs is at most $1/r_*$ times the unrestricted sum of the corresponding costs for a displayed step at $i$. Summing over $h$ and $i$, (12) bounds this part in expectation by $O(K\mathcal T/r_*)$.
+
+For the remaining positions $0\le i-j_0<r_*$ at most $r_*$ terms occur on any selected path. For each cost separately bound the sum of its exponential minus one using all $K$ possible moves. Each fixed move has the ordinary distribution at every position. The expectation of that sum is $O(K\mathcal T)$. Jensen's inequality, padding with zero terms, bounds the expected cost by $r_*\ln(1+O(K\mathcal T/r_*))$. We have proved
+\[
+\mathbb E[{\bf1}_{\mathcal E_k} Z_k]
+                       \le C\sqrt K(\ln d+\mathcal T).           \tag{19}
+\]
+In particular the choice of the special position has not led to a second union factor on the long part of the path. The proof uses the same cost for each reinsertion, which is why $f(P)$ in (13) counts all good tops through the set.
+
+\subsection*{7. Two counts of missing labels}
+
+Here we work on a single top $Y$, writing $v=v_Y$, $t=t_Y$ and $r_2=r_2(Y)$. A witness is a triple $(z,B,y)$ with $B$ a preimage at $(Y,z)$ and $y\in Y\setminus(B+z)$. Once $y$ occurs in a prefix and $z$ does not, this preimage cannot serve that prefix. Several $y$ for the same $(z,B)$ still save at most one unit. We select collections of distinct witnesses with at most four per pair $(z,B)$, and use at most $4g$ witnesses in total. Arbitrary trimming is allowed down to the stated lower bound, rounded up if needed.
+
+\subsubsection*{7.1. The bound with an isolated pair term}
+
+There exists a selection with size $m_*$ satisfying
+\[
+m_*\ge 3(v-t)-r_2 .                      \tag{20}
+\]
+Also $Y$ has at least $2^{r_2}$ different minimum generators.
+
+Fix a minimum generator $G$ and write $C$ for the visible labels outside $G$. All members of $G$ are visible, so $|C|=v-t$. A gap $Q$ of size $s$ gives $s(s-1)$ witnesses from its coatom. For $s\le4$ use all these witnesses provisionally. For $s\ge5$ put the labels of $Q$ in a cycle and take the preceding four positions as possible $z$ for each $y$ in this cycle. This gives $4s$ witnesses and at most four per $(z,B)$.
+
+Each $y\in C$ incident to a gap of size at least three is assigned to one such gap. Pay three units for it from that gap. This works since a gap meets $G$, and $s(s-1)\ge3(s-1)$ for $s\ge3$. If a gap meets $G$ in $a'\ge2$ labels, it also has at least $a'$ spare units. For $2\le s\le4$ this follows from $s(s-1)-3(s-a')\ge a'$ when $a'\ge2$, and for $s\ge5$ from $4s-3(s-a')\ge a'$. Singleton gaps contain only a member of $G$.
+
+A remaining $y\in C$ is incident only to pairs, necessarily with the other endpoint in $G$. At two or more incident pairs their four or more units suffice. A label with a single pair $\{x,y\}$ still needs one unit. Call it a leaf at $x$. For each $x\in G$ with $h\ge2$ leaves, intersect the coatoms for every two leaf pairs. The resulting row is a preimage at $x$, since adding $x$ restores a set containing $G$. Each such intersection supplies two further witnesses, so $2\binom h2\ge h$ suffices.
+
+Suppose $x$ has just one leaf and there is another gap $Q$ at $x$. If this meets $G$ in at least two labels, spend one spare unit for $x$ from that gap. Each such $x$ requests at most one, so the spare bound suffices. If $Q$ meets $G$ only at $x$, intersect its coatom with the leaf coatom. Adding $x$ again gives a set containing $G$, and this preimage supplies the required unit. The intersections used at each $x$ are distinct, are strictly below the corresponding coatoms, and charges at different $x$ use different first coordinates. The only unpaid leaves are the isolated pairs in (20). Each such pair is independent of every other gap, so any minimum generator selects one of its endpoints and the choices can be flipped independently. This proves both claims.
+
+\subsubsection*{7.2. The bound with controlled concentration}
+
+Write $C_Y^*=d^\beta(1+e_Y/g)$. In counting potential incoming witnesses at a label $y$ count all $(z,B,y)$ with $|Y\setminus B|\le7$. Let $X$ consist of labels for which this count exceeds $C_Y^*$. The number of preimages on $Y$ is $v+e_Y$, so
+\[
+|X|\le 7(g+e_Y)/C_Y^*=7g/d^\beta.            \tag{21}
+\]
+Keep all gaps of size at most four disjoint from $X$. Suppose their union has $v_s$ labels. There is a selection on these labels of at least $4v_s-6t$ witnesses, all from the above count with omission size at most seven.
+
+To prove this, use the same $G$ and denote the number of members of a kept gap $Q$ in $G$ by $a'$. If $a'\ge2$, its $s(s-1)$ coatom witnesses pay at least four for each of its $s-a'$ outside labels. For gaps meeting $G$ only at $x$, take an irredundant subfamily covering all their outside labels for that $x$. Each retained gap pays at least $4(s-1)-2$ by itself. If there are $h\ge1$ such gaps, intersect the first coatom with each of the other $h-1$. These intersections are distinct by irredundancy, and each is a preimage at $x$, strictly below the coatoms, with omission size at most seven. Each supplies at least two further witnesses. Thus at most two units are lost per $x\in G$. In total there are at least $4(v_s-t)-2t$ units. We use only two witnesses per intersection when making up the loss.
+
+For each additional visible label belonging to a gap of size at least five choose one such gap and four cyclic predecessors as in section 7.1. The only remaining visible labels, denoted by $C_X$, have all incident gaps of size at most four touching $X$. We have a selection of size
+\[
+m_*\ge 4(v-|C_X|)-6t,\qquad
+ \#\{\text{selected witnesses at any fixed }y\}\le C_Y^*+4.       \tag{22}
+\]
+Indeed the first selection avoids $X$ and is counted in (21). The added witnesses give four per new label and involve larger gaps. The two selections have disjoint target labels $y$.
+
+\subsubsection*{7.3. Why few tops lose many labels in (22)}
+
+Except on a proportion
+\[
+O(d^{-\kappa}(T_0+\ln d))                         \tag{23}
+\]
+of tops, $|C_X|\le .001g$. This estimate does not presume the desired conclusion for $K$.
+
+Set $k_0=\lceil d^{1-\kappa}\rceil$ and temporarily consider $k_0\le i\le2k_0$. Here $i=o(d)$ and $iT_0=o(L)$. The finite proof of (9) still applies with $2k_0$ in its error term. In (14) also replace $K$ by $2k_0$. For rank $j=q+1$ the projection charge is at least $\rho(1-O(k_0(T_0+\ln d)/d))$, and for extra ranks at least $\rho+\gamma$. We may include all the tops at these ranks in the second projection. Subtract (9) and use
+\[
+U_{i+1}+\rho-1-\rho U_i
+            =U_{i+1}-U_i-(1-\rho)(1-U_i)
+            \le U_{i+1}-U_i .
+\]
+Summing gives an index $k'\in[k_0,2k_0]$ with
+\[
+V_{k'}=O(1/k_0+k_0(T_0+\ln d)/d+d^{-10})
+                     =O(d^{-\kappa}(T_0+\ln d)).
+\]
+Here $\kappa<1/2$ by (4).
+
+For a fixed top with $|C_X|>.001g$, the uniform sample of $k'$ labels contains at least $.0005k'$ of them with probability $1-o(1)$ by the hypergeometric variance bound. For each such label fix one incident gap of size at most four. The expected number of sampled labels whose fixed gap also has another sampled label is at most $3k'(k'-1)/(g-1)=o(k')$. Apart from $o(k')$ labels with probability tending to one, these letters therefore have a coatom preimage containing the preceding prefix when they are sampled. By (8), outside a negligible exceptional event in the joint top and sample, these steps are light. Also on this event every heavy step is redundant for generation after its preceding entries.
+
+If the endpoint is not extra, adjoin a minimum completion and remove all heavy entries in reverse order. Each removal preserves generation by the redundancy just noted. The resulting generator has size at most
+\[
+s(P)+r_P(Y)\le p+2\le t+1
+\]
+on a good top. It still contains at least $.0004k'$ labels of $C_X$. Removing those labels and adjoining $X$ preserves generation, since all their gaps meet $X$. By (21), $\beta>\kappa$ gives $|X|=o(k')$. This contradicts minimality of $t$. Each offending good top passes the two sampling tests with probability at least $1/2$ for all large $n$, uniformly in the top. Thus the proportion of offending tops is at most twice $V_{k'}$ plus the probabilities of the excluded events, with the same harmless factor. This proves (23).
+
+\subsection*{8. Comparing projection and unused capacities}
+
+Define a nonnegative number $h_Y$ for the good tops of ranks $p+1$ and $p+2$ by the following rule. For $g-v\ge .001g$ and $t=p+1$ set
+\[
+h_Y=v-t-r_2/3 .
+\]
+This is nonnegative since each isolated pair accounts for one visible label outside $G$. When $g-v\ge .001g$ and $t=p+2$ set $h_Y=0$. In all other cases put $h_Y=v-t$. Put $h_Y=0$ at all ranks outside these two, and define
+\[
+G_i=\mathbb E\!\left[{\bf1}_{\mathcal E_i}
+                                   \frac{i h_Y}{g p}\right].
+\]
+We prove, with fixed positive constants $c,\gamma',c'$, inequalities
+\[
+\begin{aligned}
+ B_i&\ge\rho(1+cD/d)U_i+\gamma' V_i-\rho G_i-\epsilon_i,\\
+ W_i&\le B_i-\rho U_i+\rho G_i+\epsilon_i,\\
+ S_i&\ge (1+c')\rho G_i-\epsilon_i,
+ \end{aligned}\tag{24}
+\]
+where the nonnegative errors can all be taken to satisfy
+\[
+\sum_{i=1}^K\epsilon_i
+ \le o(1)+\frac{C K}{d}\left[
+ T_0+\frac{K^2}{d}+\sqrt K(\ln d+\mathcal T)
+       +\sqrt{K d^\beta}+K d^{-\kappa}(T_0+\ln d)\right]
+                           =o(1)\mathcal T.                    \tag{25}
+\]
+All implicit factors are fixed, and (25) is proved before concluding that $\mathcal T$ is bounded.
+
+\subsubsection*{8.1. Projection}
+
+The random variable $X_i$ of (18) has conditional mean $iv/g$ and variance at most $i$. Its absolute deviation has expectation at most $\sqrt i$, even as an upper bound after multiplying by an event indicator. At rank $p+1$ with many invisible letters the replacement of $v-t$ by $h_Y$ in (18) gives an extra $i r_2/(3g)$. This is at most $\mathcal L+O(T_0)$ by (2) on $\mathcal E_i$. The term $-\mathcal L$ pays for it. At rank $p+2$ with many invisibles the event $\mathcal E_i$ has probability at most $e^{-.001i}$ conditional on the top. In fact any sampled invisible letter can be moved first, giving the extra rank outside the errors already excluded in $\mathcal E_i$. Thus using $h_Y=0$ there costs $O(i e^{-.001 i})$ in the mean upper bound in (18).
+
+Since $r_{P_i}=p+O(i+1)$ on this event and $p\asymp d$, replacing $1/r_{P_i}$ by $1/p$ on the positive term $i h_Y/g$ costs $O((i+1)^2/d^2)$ after division. For the favorable term we have $D/r_{P_i}\ge D/d$. Combining (13), $e^{-x}\ge1-x$, (18) and (19) shows the first inequality in (24) on the exact high rank, with the errors in (25). For extra ranks use (14). Since $D/d\le1$ for large $n$, the fixed gain there pays for both a sufficiently small $cD/d$ and some $\gamma'>0$. The $O(d^{-10})$ discarded fraction costs at most $O(d^{-10})$ on the right by simply asking for zero contribution from them. This argument also bounds the normalized sum of the negative parts of $N b^+(P)/M_i-\rho a_P$ by $\rho G_i+\epsilon_i$. Indeed the potentially negative terms used at each prefix are bounded by the nonnegative error terms, the visible excess, and a constant times the number of excluded high tops at that prefix. Taking positive parts after summing within a prefix only decreases this upper bound. This proves the second inequality.
+
+\subsubsection*{8.2. Slack}
+
+Fix a witness selection on $Y$. For an ordered prefix of size $i$ count all its witnesses whose target $y$ is sampled. The mean through the uniform sample on this top is $i m_*/g$. Remove those with $z$ also sampled, and retain at most one per $(z,B)$. The mean loss from these operations is $O(i^2/g)$, uniformly in $Y$. Indeed each witness has at most three companions at its pair, and two specified different labels are sampled with probability $i(i-1)/(g(g-1))$. Every surviving pair gives a unit of slack when the parent is high and the terminal at $z$ stays high. At a high parent a failure of persistence needs a heavy drop. The normalized loss from this is at most $O(g\tau)$ since a step is uniform in the $M_i$ remaining labels, at most $4g$ witnesses are selected on a top, and (8) bounds the joint probability of a heavy drop.
+
+When $g-v\ge .001g$ and $t=p+1$, use (20). The parent is high whenever an invisible letter is sampled and moving it first has no heavy drop. Failure costs at most $O(e^{-.001i}+i^2\tau)$ after normalization, since at most $4g$ units were selected. We thus get a lower bound using $3i h_Y/g$ before division by $M_i$, even with the nonnegative main term restricted to $\mathcal E_i$. The rank $p+2$ in this case requires no payment.
+
+When $v>.999g$, use (22) outside (23). Let $c_y$ be the number of witnesses with target $y$. The unpruned weight in a uniform sample has variance at most
+\[
+\frac i g\sum_y c_y^2
+      \le \frac i g (C_Y^*+4)m_*=O(i(C_Y^*+4)).
+\]
+The first bound follows from nonpositive covariances for sampling distinct labels. Average the absolute deviation over tops, using (5) and Cauchy–Schwarz, to obtain $O(\sqrt{i d^\beta})$. This bound remains valid with an indicator of $\mathcal E_i$ inserted. Thus on this event we can use the main term $i m_*/g$, at the stated cost, regardless of how high membership depends on the sample. The excluded proportion in (23) costs $O(i d^{-\kappa}(T_0+\ln d))$ in the expected main term before division, using $h_Y\le g$.
+
+It remains to check the constants. For $t\in\{p+1,p+2\}$ we have
+\[
+1/e-o(1)\le p/g\le1/(.999e)+o(1),\qquad t/g=p/g+o(1).
+\]
+In the first case $m_*\ge3h_Y$. In the second case
+\[
+m_*\ge4(v-.001g)-6t\ \ge\ 2.8(v-t)
+\]
+for all sufficiently large $n$. For example the last inequality reduces to $1.2v\ge3.2t+.004g$, which follows from $v>.999g$ and $t/g\le .369$ eventually. Since $2.8/e>1$, $M_i\le g$ and $\rho\le1$, these lower bounds pay $(1+c')\rho G_i$ for an absolute $c'>0$. This proves the third inequality of (24). The summable exponential loss $O(e^{-.001i})$ in the first case can and must be sharpened to $O(i e^{-.001i}/g)$ if (25) is to hold. Here is a direct justification avoiding any condition on the witness degrees. In a sample with no invisible letter every target is visible. For a fixed target $y$ the probability of sampling it and no invisible letter is at most
+\[
+\frac i g\left(1-\frac{g-v}{g-1}\right)^{i-1}
+       \le \frac i g e^{-.001(i-1)} .
+\]
+Sum over at most $4g$ selected witnesses, then divide by $M_i\asymp g$. The other loss from a failed move is negligible by (8).
+
+\subsubsection*{8.3. Summation}
+
+The terms in (25) list the errors from (18), (19), the variance of the selected incoming weights, and the exceptional proportion (23). To verify the stated little-oh bound, use $K=o(d^{1-\alpha})$. The term $K^3/d^2$ vanishes since $\alpha>1/3$. The term $K^{3/2}d^{\beta/2}/d$ vanishes since $\beta<3\alpha-1$. The term $K^2 d^{-1-\kappa}(T_0+\ln d)$ vanishes since $\kappa>1-2\alpha$. The factor on $\mathcal T$ is $O(K^{3/2}/d)=o(1)$. All remaining terms tend to zero.
+
+\subsection*{9. Closing the local argument}
+
+Combining the first and third inequalities of (24) with (9) gives
+\[
+\rho c(D/d)U_i+\gamma' V_i+c'\rho G_i+(1-\rho)(1-U_i)
+                 \le U_{i+1}-U_i+2\epsilon_i+O(d^{-10}+K\tau).
+\]
+The sum of the nonnegative left side is $O(1)+o(1)\mathcal T$. To bound $S_i$ itself, use (9) and the first inequality of (24) and sum, retaining the just obtained bound on $\sum G_i$. To bound $W_i$ use the second inequality of (24) and (9). Thus $\mathcal T\le O(1)+o(1)\mathcal T$, so $\mathcal T=O(1)$ and $\sum\epsilon_i=o(1)$. In particular for some errors with $\sum|\delta_i|=o(1)$,
+\[
+\rho(1+cD/d)U_i\le U_{i+1}+\rho-1+\delta_i.                \tag{26}
+\]
+
+In the first situation of the lemma, $U_1\ge c_*-O(d^{-10})$ since a first invisible label on a good top forces high rank. Iterating (26) gives $U_1\le(1+cD/d)^{-K}+o(1)\le\exp(-c C_*/2)+o(1)$, decreasing $c$ if necessary. Choose $C_*$ large enough for a contradiction.
+
+In the second situation let $X_i'=1-U_i$ and $\theta=(1+cD/d)^{-1}$. Then
+\[
+X_i'\ge1-\theta+(\theta/\rho)X_{i+1}'-O(|\delta_i|).
+\]
+Here $\theta/\rho\ge1$ since $1-\rho\ge eD/d$ and $c<1$. Lower this coefficient to one before iterating, since $X_{i+1}'\ge0$. As $1-\theta\ge cD/(2d)$, a sufficiently large $C_*$ gives $X_1'>1$. This proves the local lemma.
+
+\subsection*{10. Application to the transitive case}
+
+Here $N=n$, $g=d$, $b_\circ=b$. We use the qualitative inputs recorded at the beginning of \emph{Paths} for the least $p$ with $b\le d^{32}\binom np$. They are $p\sim L$, $R\sim d$, $R\le d+O(d^2/n)$ and $J/(dH)$ bounded away from zero. These are inputs to the application, not consequences assumed in the local lemma. Transitivity gives the first-letter bound $b(x)\le db/n$. By minimality of $p$ and the bound $H\asymp nb/d$, the proportion of tops of rank at most $p$ is at most
+\[
+\frac{2\binom np}{H}
+       =O\!\left(\frac{d}{p\,d^{32}}\right)
+\]
+using canonical codes and $b>d^{32}\binom n{p-1}$. A generator cannot generate two different tops. Thus the number of other exceptional tops in (2) is at most
+\[
+e^{-\mathcal L-T_0}\binom n{p+1}
+       \le \frac{e^{-T_0} n b}{(p+1)d^{32}}.                     \tag{27}
+\]
+Here we used the independent choices in (20). Both exceptional sets satisfy (2).
+
+Apply the first situation with $\rho=1$ and $D=L-p\ln(d/p)$ on any hypothetical sequence violating the first bound of (B) by an unbounded factor. To obtain the signed bound, take $\rho=R/d$ and $D=\min\{(d-R)/e,L-R/e\}$ on a sequence where this last quantity divided by $d^\alpha$ tends to infinity. In this case $\rho<1$, $1-\rho\ge eD/d$ and $p\ln(R/p)\le R/e\le L-D$. This is the second situation. The identity $eD=d-R-(d-eL)_+$ proves the second bound. The maximum of $x\ln(d/x)$ is $d/e$, so the first bound also implies the distance bound under transitivity.
+
+\subsection*{11. Application to the unrestricted case}
+
+This section specifies all changes to \emph{Cells}. We use its cited leading-order, stationary and residual results as earlier theorems. No new version of the stationary or residual theorems is required.
+
+Assume strict failure along a sequence with $(eL-d)/L^\alpha\to\infty$. Keep complements of size at most $d$ and remove their common intersection, reducing $n,d$ together. The logarithm changes by $O(d/n)$ in the original parameters. The earlier leading term then permits $d\sim eL$ with $\Delta=L-d/e$ satisfying $\Delta/d^\alpha\to\infty$ in the reduced parameters. The truncated omission family is intersection-closed with the empty row present. At every remaining label $x$ the top degree plus twice the lower degree is strictly larger than the total lower count $b$.
+
+Use the global rank parameter of Cells, which need not be the transitive one. Its earlier rank and size estimates give
+\[
+(p/d)^p\binom np\le b\le2d^2\binom np,\qquad
+   p\ge(1-o(1))L,\qquad H_-\le2\binom np\le 2e^{-\Delta}nb ,
+\]
+where $H_-$ is the number of global tops of rank at most $p$. Pass to a subsequence with $p/L$ converging. Let $Z=\{z:b_z>ab\}$ using \textbf{global} degrees. Then $|Z|\le n\tau$. Partition rows by the exact set $W$ of labels in $Z$ that they contain. In one cell remove $W$ and use $N=n-|Z|,\ g=d-|W|$. Write $H_W,b_W,J_W,L_W$ for top, lower, invisible-incidence and rank-at-most-$p$ top counts there, and $D_W=Nb_W-gH_W$.
+
+For a subset of a projected top, closure in this cell is the global closure after adjoining $W$, then removing $W$. Indeed that closure lies inside the original top and contains $W$. If every heavy label on a top is invisible there, a set of ordinary labels generates it in the cell exactly when it generates it globally, since adjoining $W$ cannot change generation. Thus the minimum size and the ordinary minimum generators agree. All other tops cost at most $|Z|b$ by visible preimages at heavy labels. In particular $\sum_W L_W\le H_-+|Z|b$. Summing the strict degree inequalities on ordinary labels gives $\sum_W D_W\le2db$.
+
+\subsubsection*{11.1. Large cells}
+
+If $p/L\to1$, call cells with $g\ge .999d$ large. Otherwise there are no large cells. Write $A_W$ for the number of tops in a large cell that have all their heavy labels globally invisible and satisfy the second exception in (2) for the cell. Put $A_W=0$ elsewhere, and let $A_*=\sum_W A_W$. Define $\widetilde L_W$ in large cells by adding $A_W$ and their number of heavy-visible tops to $L_W$. Elsewhere use $\widetilde L_W=L_W$. Thus
+\[
+\sum_W\widetilde L_W\le H_-+2|Z|b+A_*,
+     \qquad A_*\le e^{-\mathcal L-T_0}\binom n{p+1}
+                  \le \tau nb/((p+1)d^{32}).                   \tag{28}
+\]
+The middle estimate uses (20) and disjoint global minimum generators as in (27).
+
+For every large cell with $H_W>0$, at least one of
+\[
+\widetilde L_W>d^{-10}H_W,\qquad
+         D_W>d^{-10}gH_W                                        \tag{29}
+\]
+holds eventually, uniformly. Otherwise choose a violating cell along a subsequence. Section 3 of Cells supplies $J_W\ge c_*gH_W$ with fixed $c_*>0$. To recall the argument, the top ranks concentrate in $[p+1,p+\lceil\sqrt L\rceil]$ up to a vanishing proportion. The lower exception is bounded by $L_W/H_W$. For $m\ge p+\lceil\sqrt L\rceil$ the projection factor of (6) with numerator $g$ has logarithm times $m$ at most
+\[
+p\ln(g/p)+O(\ln d)-(m-p)\ln(n/g)+m\ln(n/N)
+            \le-\Omega(L^{3/2}).
+\]
+Sum over disjoint deletion rows using $Nb_W\le(1+d^{-10})gH_W$. If $J_W=o(gH_W)$ then $E_W=J_W+D_W=o(gH_W)$. Almost every top has $o(g)$ invisible and repeated labels and $o(g)$ excess preimages. Write $u$ for the number of labels in gaps of size at most two whose every label has a unique preimage, and $v'$ for labels with a unique preimage in a larger gap. Hitting all bad gaps by the repeated labels, and all other gaps individually, gives $u\ge(3p-g)/2-o(g)$. Conversely there are at most $t$ good gaps and at most twice the excess many bad gaps, so $v'\ge g-2p-o(g)$. Both bounds are positive fractions of $g$ here. The earlier finite two-replacement inequality
+$(N-g)\sum_Y u_Yv'_Y\le3Ng E_W$ is a contradiction. This subsequence argument gives the asserted uniform positive supply.
+
+Now use the local lemma with $H=H_W$, $b_\circ=b_W$, $\rho=1$, $D=\Delta$ and the original global $b$. The first-letter bound follows from ordinariness. The lower-rank and isolated-pair exceptions are bounded by $\widetilde L_W$. Condition (3) follows from $p\ln(g/p)\le d/e$. The contradiction proves (29). Only this argument uses local conditional degrees after the first letter. The other cells and the subsequent stationary analysis continue to use global degrees.
+
+\subsubsection*{11.2. The two uses of the global error estimate}
+
+For every other cell with $g>p$, $p\ln(g/p)\le (1-\epsilon)L$ for some fixed $\epsilon>0$. Indeed $g<.999d$ gives a fixed gap from $L$, or else $p/L$ has limit strictly larger than one and $v\ln(e/v)$ has its strict maximum at one. Thus section 4 of Cells works with a possibly smaller fixed $\epsilon$. For specificity put $k_0=\lceil(\ln d)^2\rceil$ and $P_{W,i}=(g-1)_i$ here. Define $U_W$ as the maximum over $0\le i\le k_0$ of the number of ordered triples consisting of a lower row in this cell, an $i$-tuple in it, and an ordinary label missing from that row which is heavy after that tuple by the global test, divided by $P_{W,i}$. Let $u_{W,i}$ be the high top tuple count for this global test divided by $P_{W,i-1}$. Write $U=\sum_W U_W$ and $T=\sum_W u_{W,k_0+1}$ over these other cells with $g>p$.
+
+The signed lift and the fixed projection contraction give the earlier recurrence
+\[
+u_{W,i}\le\theta(1-i/g)
+      \big(u_{W,i+1}+D_W+C(g L_W+(2i+1)U_W)\big)
+                  \quad (1\le i\le k_0)
+\]
+with fixed $0<\theta<1$, after an increase of the contraction constant if necessary. The parenthesis is nonnegative. Iteration gives a coefficient on $D_W$ bounded above and away from zero. Hence $J_W+(-D_W)_+$ is bounded by a constant times $(D_W)_++d L_W+U_W+\theta^{k_0}u_{W,k_0+1}$. If $g\le p$ every top has low rank. Negative defects in large cells are bounded using only the first alternative of (29). Summing negative defects first, positive defects via $\sum D_W\le2db$, and then invisible counts gives the modified form of (14) of Cells,
+\[
+E_{\rm all}+J_{\rm ord}+|Z|b\le d^{O(1)}
+       \left(b+H_-+|Z|b+A_*+U+\theta^{k_0}T\right).               \tag{30}
+\]
+Here $E_{\rm all}$ counts unused and excess global pairs, and $J_{\rm ord}$ the invisible ordinary global incidences. One uses $J_{\rm ord}\le\sum J_W$ and $E_{\rm all}\le J_{\rm ord}+|Z|b+2db$. The only new summand is $A_*$.
+
+Initially $U\le n\tau b$ and $T\le dnb$. With (28), the right side of (30) divided by $nb$ tends to zero after multiplication by every fixed power of $d$. Let $\lambda$ be the fraction of global lower-row/label pairs failing to be unique preimages at ordinary labels of clean tops of rank $p+1$, where clean means having an ordinary point, all ordinary incidences unique and every heavy point invisible. The earlier clean-row argument gives
+\[
+\lambda nb\le d^{O(1)}(E_{\rm all}+J_{\rm ord}+|Z|b+H_-).
+\]
+Its inverse projection gap costs at most a polynomial since $\Delta/\ln d\to\infty$. The stationary recovery of Cells now applies. Its model has a residual $S\subseteq Z$ and disjoint ordinary groups of size $l$, with $d=|S|+(p+1)l$. The model lower family of $S$ with any $p$ groups differs from the actual family in $M_*=d^{O(1)}\lambda b$ rows at most. With probability at least $1-d^{O(1)}\lambda$, a list of $p+1$ independent uniform labels is a transversal of a regular top with the prevalent residual and sizes.
+
+\textbf{The second bound on the additional summand is essential.} Every such successful top has ordinary size $(p+1)l$. This cannot be in $[.999d,d]$ since $p\sim L$, $d\sim eL$ and no integer lies in $[.999e,e]$. Therefore all orderings of all the global minimum generators counted in $A_*$ are failed lists. By counting those lists, using $(n)_{p+1}/n^{p+1}\to1$, we obtain
+\[
+A_*\le d^{O(1)}\lambda e^{-\mathcal L-T_0}\binom n{p+1}
+                          \le d^{O(1)}\lambda\tau nb .            \tag{31}
+\]
+
+Section 6 of Cells supplies the remaining estimates
+\[
+\begin{aligned}
+ |Z|b&\le db+6n\tau M_*,\qquad H_-\le d^{O(1)}\lambda\binom np,\\
+ U&\le7n\tau M_*(k_0+1)\left(\frac d{p-k_0-1}\right)^{k_0},
+       \qquad T\le d^{O(1)}\lambda nb .
+ \end{aligned}
+\]
+In particular the model still lies entirely in the one cell $S$. The terminal estimate uses the discrepancy in that cell and its own falling factorial. Every test involved in these last bounds is global. Insert these estimates and (31) into (30). The coefficient multiplying $\lambda$ in the resulting inequality for $\lambda$ tends to zero, since $e^{-\Delta},\theta^{k_0}$ and $\tau\exp(O(k_0))$ dominate every fixed polynomial loss. Thus $\lambda\le d^{O(1)}/n$.
+
+\subsubsection*{11.3. Last comparison}
+
+Use section 7 of Cells with $\sigma=e^{\Delta/2}/n$. All its assumptions hold since $\Delta/\ln d\to\infty$, $\Delta=o(L)$ and $j\ln(d/j)\le L-\Delta$ at every rank. The projection gap on partial and missing restrictions is $\Omega(\Delta/d)$, larger than $O(d/n)$. The comparison of the nearly full list of ordinary groups and the exceptional rows only needs $d^{O(1)}/(n\sigma)=o(1)$. The earlier residual result gives a nonpositive sum of strict scores on labels outside $S$, a contradiction. This proves (A). The conclusions for $\alpha\ge1/2$ follow from any smaller allowed exponent.
+
+The supplement improves the error estimates only. It makes no assertion about the optimum additive term or the original union-closed sets conjecture.
+
+
+\clearpage
+\section*{Part II. A logarithmic error by tracking rank}
+We retain the conventions of Part I. The improvement concerns
+the loss in the local estimate, so the two applications still require
+the earlier rank, recovery and residual comparison results.
+\subsection*{1. Claim and parameters}
+
+In the local lemma of Preimage §2, replace $D/d^\alpha\to\infty$ by $D/\ln d\to\infty$. Use
+\[
+\Lambda=\ln d,\qquad T_0=\min\{\Lambda^3,\sqrt{D\Lambda}\},
+ \qquad \tau=e^{-T_0},\qquad a=d/(n\tau),\qquad K=\lceil C_*d/D\rceil .
+\]
+The assumptions (1)–(3) of that lemma use these new values of $T_0,\tau,a$. In particular $p\sim L$, $L=\ln n$, $d\sim eL$, $.999d\le g\le d$, $N\in[n(1-\tau),n]$, $p\ln(\rho g/p)\le L-D$ and $\rho\to1$ from below or at one. We have
+\[
+T_0/\Lambda\longrightarrow\infty,\qquad T_0=o(D),\qquad
+                    K T_0=o(d),\qquad K=o(d).
+\]
+The claim is that the local lemma still holds. Under the same earlier inputs as in Preimage §§10–11 this gives
+\[
+\begin{aligned}
+ d&\ge e\ln n-O(\ln\ln n) &&\text{without symmetry},\\
+ p\ln(d/p)&\ge L-O(\ln L),\qquad d-R\le(d-eL)_++O(\ln L)
+                         &&\text{under transitivity at }d\sim eL .
+ \end{aligned}                                                     \tag{L1}
+\]
+The essential change is to use the first projection inequality \textbf{at the actual rank}. When the rank falls from $j$ to $j-1$, the same factor that measures its local projection cost exactly cancels the change from dividing the potential by $j$ to dividing it by $j-1$. This lets us average the final charge with its sign.
+
+We use Preimage §§3–4 including the signed lift (9), the complementary count (10), the definition of high and extra tuples, and the preimage test (8). All those finite inequalities hold through this $K$, with their stated errors. For reference $M_i=g-i$, $N_i=(g)_iH$, $U_i,V_i$ are probabilities of high and extra, $B_i=\sum_P N b^+(P)/(M_i N_i)$, and $S_i$ is the normalized slack. We retain
+\[
+B_i+S_i\le U_{i+1}+\rho-1+O(d^{-10}+K\tau).      \tag{L2}
+\]
+Use $F(P)$ for all top counts, $f(P)$ for good top counts, $a_P$ for high top counts, and $q=q(P)=p+1-s(P)$. A good top has initial rank $t\ge p+1$. At a step not excluded by (8), heaviness implies both a nondrop and redundancy after the preceding entries. We continue to use the one-move definition of $s$.
+
+\subsection*{2. Projection and the exact remainder}
+
+For each rank $j$ let $f_j(P)$ count good tops of link rank $j$ through $P$. Let $b_m(P)$ count local lower rows through $P$ of link rank $m$. On the main paths of length at most $K+1$, every good top has link rank at least $p-K$. Where $j\ge p-K$ and $f_j(P)>0$, put
+\[
+Q_j(P)=\ln\left(\frac{j!f_j(P)}{N^j}\right)+j\ln\frac{\rho M_i}{j},
+ \qquad \omega_j(P)=Q_j(P)/j .
+\]
+By the first inequality of Preimage (6),
+\[
+\frac{N b_{j-1}(P)}{M_i}\ge\rho f_j(P)e^{-\omega_j(P)},\qquad
+                 e^{\omega_j(P)}\le \rho M_i/j=O(1).              \tag{L3}
+\]
+The last bound follows from $j!f_j(P)\le N^j$. Define
+\[
+P_i^*=\frac1{N_i}\sum_P\sum_{j\ge q(P)+1}
+                    \rho f_j(P)e^{-\omega_j(P)},\qquad
+ R_i^*=B_i-P_i^*\ge0 .
+\]
+Terms with $f_j=0$ are omitted. All the lower ranks charged here are distinct. Our new sum of errors and residuals is
+\[
+\mathscr T=1+\sum_{i=1}^K
+       (R_i^*+S_i+V_i+(1-\rho)(1-U_i)).                           \tag{L4}
+\]
+Before refinement, $\mathscr T=O(K+1)$.
+
+We need a fixed extra gain **in $P_i^*$ itself**. This does not require spending the residual $R_i^*$. If $j=m+1$ with $m\ge q(P)+1$, the proof of Preimage (14) gives
+\[
+F_m=\frac{\rho M_i}{m+1}\left(\frac{m!\,b(P)}{N^m}\right)^{1/m}
+                        \le e^{-c_0}
+\]
+for some absolute $c_0>0$, since $KT_0=o(L)$. The second inequality of Preimage (6) gives
+$j! f_j\le (m! b(P))^{(m+1)/m}$. Consequently $e^{\omega_j}\le F_m$. Thus the summands in $P_i^*$ themselves give at least $\rho+\gamma$ per good extra top for some fixed $\gamma>0$.
+
+\subsubsection*{2.1. Four costs and their sums}
+
+At a high parent of rank $j$ set
+\[
+w_j^+(P)=\ln\!\left(\frac{N b_{j-1}(P)}{\rho M_i f_j(P)}\right)
+                               +\omega_j(P)\ \ge0 .
+\]
+Its expression is independent of the order of the prefix, although we will charge it only at high parents. By (L3),
+\[
+\sum_{i\le K}\mathbb E\left[
+ {\bf1}_{\mathrm{good,\ high}}(e^{w_j^+}-1)\right]
+                                 \le C\sum_i R_i^*.              \tag{L5}
+\]
+Indeed multiplying the exponential minus one by $f_j$ gives $e^{\omega_j}/\rho$ times the residual in (L3).
+
+At a low good parent of rank $j=q(P)$ set
+\[
+w_j^0(P)=\ln^+\frac{N b_{j-1}(P)}{\rho M_i f_j(P)} .
+\]
+Only these low parents need this bound. The count of lower rows at $j-1$ is at most $b(P)-b^+(P)$. By the complementary inequality Preimage (10),
+\[
+\sum_{i\le K}\mathbb E\left[
+ {\bf1}_{\mathrm{good},\,j=q(P)}(e^{w_j^0}-1)\right]
+                                      \le C\mathscr T.           \tag{L6}
+\]
+In detail, $F(P)-a_P-f_q(P)$ counts the low initial exceptions and good tops below $q$. The latter require a heavy drop in the displayed order. Their normalized counts are $O(d^{-10}+K\tau)$. Summing the positive difference between $N b_{q-1}/M_i$ and $\rho f_q$ costs at most $S_i+(1-\rho)(1-U_i)+O(d^{-10}+K\tau)$. The factor $N/(N-n\tau)$ costs $O(\tau)$ as in Preimage §5.
+
+For good tops through $Pz$ let $c_j(P,z)$ count those dropping from $j$ to $j-1$, and $a_j^0(P,z)$ those remaining at $j$. We have
+\[
+f_{j-1}(Pz)=c_j(P,z)+a_{j-1}^0(P,z),\qquad
+                  c_j(P,z)\le b_{j-1}(P).
+\]
+At a light drop use $u_j=\ln(f_{j-1}(Pz)/c_j(P,z))$ and at a heavy nondrop use $v_j=\ln^+(f_j(Pz)/f_j(P))$. Use zero for uncharged terms. At each fixed $P,z$, multiplying $e^{u_j}-1$ by $c_j$ costs at most $a_{j-1}^0$. Multiplying $e^{v_j}-1$ by $a_j^0$ costs at most $c_{j+1}$, since $a_j^0\le f_j(P)$. Therefore
+\[
+\sum_{i\le K}\mathbb E\left[
+ {\bf1}_{\mathrm{good,\ light\ drop}}(e^{u_j}-1)
+ +{\bf1}_{\mathrm{good,\ heavy\ nondrop}}(e^{v_j}-1)\right]
+                                      \le C\mathscr T .          \tag{L7}
+\]
+To see this sum over ranks. Heavy drops cost $O(K\tau)$ by (8). Good light nondrops cost at most $\sum_i(U_{i+1}-U_i+V_{i+1}+O(K\tau))$ by persistence and the extra-rank test. Each of $w_j^+,u_j,v_j$ is determined by the prefix set, the top's rank there and the specified next label if needed.
+
+\subsubsection*{2.2. Special steps}
+
+On an arbitrarily selected insertion or a light nondrop we can use the coarser costs
+\[
+b_j^*(P)=\ln^+\frac{N b(P)}{\rho M_i f_j(P)},\qquad
+ a_j^*(P)=\ln^+\frac{f(P)}{f_j(P)} .
+\]
+The expected exponential of each on a uniform good incidence, counting zero cost elsewhere, is $O(d)$ by summing over at most $d$ ranks and using $\sum_P b(P)\le(g-1)_i b_\circ$. By Jensen the expected maximum log cost of any of these or the four earlier costs over polynomially many prescribed position choices is $O(\Lambda)$. For all costs the bound applies only where the indicated term is charged. It is enough to set all other costs to zero.
+
+\subsection*{3. Evolution before and after the first light nondrop}
+
+At a positive prefix length $i$ write $M=M_i$ and $j=r_P(Y)$. Before the special step we track $Q_j$ without division. For a light drop the exact change is
+\[
+Q_{j-1}(Pz)-Q_j(P)=
+ \ln\frac{N f_{j-1}(Pz)}{\rho M f_j(P)}
+ +(j-1)\ln\frac j{j-1}+(j-1)\ln(1-1/M).
+\]
+At low parents of rank $q$, the first term is at most $w_j^0+u_j$. At a direct insertion it is at most $b_j^*+u_j$. The last two terms are at most $1-j/M+1/M$. A heavy nondrop has change at most $-j/M+v_j$. A light nondrop has change at most
+\[
+-L-j/M+O(T_0)+b_j^*(P)                            \tag{L8}
+\]
+by $f_j(Pz)\le N a b(P)/(p-K)$, or at most $-j/M+a_j^*(P)$ if it is an additional nondrop on the direct insertion. First letters obey Preimage (17) with the new rank-specific $Q_j$, by the same absolute bound.
+
+Apply the path choice of Preimage §6 at a good exact high endpoint of length $k$, deleting the same $O(d^{-10})$ exceptional fraction. Continue to denote this event by $\mathcal E_k$. With $t=p+1$, use the first displayed high time $h$. If necessary move its last letter $x$ first. Let $m$ be the position of the first light nondrop in this order. Through position $m-1$ use the original prefix and, if necessary, the direct insertion of $x$. As explained there, all the earlier displayed parents are low of rank $q$ outside the excluded tests. Through position $m$ we have now received one $-L$ by (L8) or the first-letter estimate. With $t=p+2$ take $m=1$, with the favorable $-L$ already in the first-letter bound. For the displayed case at $t=p+1$ there is no move, and $m=h$. Write $j_s$ for the link rank at time $s$ on this path.
+
+Every later light step drops. Indeed in the order chosen at $h$ and continued with the remaining displayed entries, another light nondrop would force the final rank to be extra by (7) of Preimage. The same applies to a light nondrop at $t=p+2$. The use of a direct insertion only changes the path before the special step and reaches the same set at $m-1$. Every prefix after the special step is high in its own displayed order. When no move is needed for $t=p+2$, this follows by the initial surplus of one rank.
+
+After time $m$ divide by the rank. For each light drop the exact identity above gives
+\[
+\begin{aligned}
+ \omega_{j-1}(Pz)-\omega_j(P)
+ &\le \ln\!\frac j{j-1}+\ln(1-1/M)
+                          +\frac{w_j^+(P)+u_j(P,z)}{j-1}.
+ \end{aligned}                                                   \tag{L9}
+\]
+The $+\omega_j(P)$ in $w_j^+$ cancels the change in the divisor exactly. For a heavy nondrop the bound is $\ln(1-1/M)+v_j/j$. Summing the logarithms over the suffix gives
+\[
+\omega_{j_k}(P_k)\le
+       \frac{Q_{j_m}(P_m')}{j_m}
+          +\ln\frac{j_m M_k}{j_k M_m}+\frac C d Z_k^+ .           \tag{L10}
+\]
+Here $P_m'$ is the actual prefix set at the special step, and $Z_k^+$ sums the indicated nonnegative costs on the suffix. We use $j_s\asymp d$ throughout.
+
+\subsection*{4. Weighted cost of reordering}
+
+Let $Z_k$ be the sum of the nonnegative costs used through time $m$ and on the suffix in (L10), with no constant terms included. Let
+\[
+\mathcal A_k=\mathcal E_k\cap\{g-v_Y\ge .001g\},\qquad
+ \mathcal B_k=\mathcal E_k\cap\{g-v_Y<.001g\},\qquad
+                 \pi_k=\Pr(\mathcal B_k).
+\]
+We will use, for every fixed $\eta>0$,
+\[
+\begin{aligned}
+ \mathbb E[{\bf1}_{\mathcal A_k}(m+Z_k)]&\le C(\Lambda+\mathscr T),\\
+ \mathbb E[{\bf1}_{\mathcal B_k}Z_k]&\le \eta k\pi_k+C_\eta(\Lambda+\mathscr T).
+ \end{aligned}                                                    \tag{L11}
+\]
+The costs on ordinary displayed portions have mean $O(\mathscr T)$ by (L5)–(L7). Costs at a single insertion and the special step have mean $O(\Lambda)$ by §2.2. Only the moved interval from $m$ to $h-1$ remains.
+
+For $\mathcal A_k$ at $t=p+1$, if $h>i$ then no invisible letter can have appeared in the first $i$ entries. Otherwise it could be moved first as an independent high witness. Thus this event has probability at most $e^{-.001i}$. At a fixed $i$ the maximum over all allowed moves of any charged log cost has exponential moment at most a fixed polynomial in $d$. By conditional Jensen its expected contribution on an event of probability $s$ is at most $s\ln(1+d^{O(1)}/s)$. The sum over $i$ with $s\le e^{-.001i}$ is $O(\Lambda)$, including the term $s\ln(1/s)$, which is bounded by a constant times $\sqrt s$. The same tail bounds the mean of $m\le h$. There is no moved interval at $t=p+2$.
+
+For $\mathcal B_k$ sort the positions $m\le i<h$ by $r\le i-m<2r$ with $r$ ranging over powers of two. In each range reinsert $x$ in any of the last $r$ slots of its moved prefix as in Preimage §6.1. The $r$ alternatives are distinct. For fixed $i,h$ each resulting ordered tuple and top has at most one originating choice, by deleting a possible moved letter and testing the low prefix. Moreover the reinserted parent is high, since moving $x$ first recovers the witnessing order. Thus (L5) applies even though the reinserted high threshold itself could differ. The charged costs $w_j^+,u_j,v_j$ remain unchanged. It follows that the expected sum of the exponentials minus one of any one type of cost across this range is at most $Ck\mathscr T/r$, by summing over $h$ and then positions in (L5) and (L7). On the chosen path the range has at most $r$ positions. By Jensen and zero padding, its expected cost with the event indicator is at most
+\[
+r\pi_k\ln\left(1+\frac{Ck\mathscr T}{r^2\pi_k}\right).
+\]
+The case $\pi_k=0$ contributes zero. The position $i=m$ alone has the same bound with $r=1$ by using all $k$ moves without reinsertion. For $A\ge1$,
+$\sum_{r=1,2,4,\ldots}r\ln(1+A/r^2)=O(\sqrt A)$, by summing geometrically above $\sqrt A$ and using $O(1+\ln(\sqrt A/r))$ for the logarithm below it. Thus the contribution is $O(\sqrt{k\pi_k\mathscr T})$, bounded by $\eta k\pi_k+C_\eta\mathscr T$. This proves (L11).
+
+\subsection*{5. Signed average of the projection charge}
+
+For $t\in\{p+1,p+2\}$ define $h_Y$ as follows. For $g-v\ge .001g$ use $h_Y=v-t-r_2/3$ when $t=p+1$ and zero when $t=p+2$. For $v>.999g$ use $h_Y=g-t$. Set $h_Y=0$ otherwise. The change to $g-t$ in the second case avoids any dependence on a sampling fluctuation there. Put
+\[
+G_i=\mathbb E\left[
+                      {\bf1}_{\mathcal E_i}\frac{i h_Y}{g p}\right].
+\]
+We claim that for every fixed sufficiently small $\eta>0$,
+\[
+P_i^*\ge \rho(1+cD/d)U_i+\gamma' V_i
+    -(1+\eta)\rho G_i-O_\eta((T_0+\mathscr T)/d)-O(d^{-10}).         \tag{L12}
+\]
+The positive constants $c,\gamma'$ can be fixed independently of $n$ and $i$. We can and do decrease $c$ to be below $1/4$. We detail the two cases, as the sign of a centered term is important.
+
+\subsubsection*{5.1. At least $.001g$ invisible labels}
+
+At $t=p+1$ on $\mathcal A_i$, the crude upper bound through time $m$ from §3 is
+\[
+Q_{j_m}\le-D-\mathcal L+C(T_0+m+Z_i).
+\]
+Using $j_m\le d$, $|j_m-t|\le m$, $M_m=g-m$ and (L10), we get
+\[
+\omega_{j_i}(P_i)\le
+ -\frac{D+\mathcal L}{d}+\ln\frac{t M_i}{j_i g}
+                                +\frac C d(T_0+m+Z_i).           \tag{L13}
+\]
+Exponentiate the negative of this inequality, using $e^x\ge1+x$ \textbf{after taking out the middle logarithm}. The multiplier $j_i g/(t M_i)$ is $1+O(i/d)$ uniformly since $t-i\le j_i\le t$. Thus
+\[
+e^{-\omega_{j_i}}\ge
+     \frac{j_i g}{t M_i}+\frac{D+\mathcal L}{2d}
+                                -\frac C d(T_0+m+Z_i).
+\]
+If $X_i$ counts visible sampled labels, $j_i\ge t-X_i$. Consequently the first term on the right is at least
+\[
+1-\frac{i(v-t)}{t M_i}
+        -\frac{g}{t M_i}(X_i-i v/g).                             \tag{L14}
+\]
+The loss from replacing $v-t$ by $h_Y$ is $i r_2/(3tM_i)$. On $\mathcal E_i$, $r_2\ln2\le\mathcal L+T_0$. As $K=o(d)$ this loss is at most $\mathcal L/(2d)+O(T_0/d)$. The coefficient $1/(tM_i)$ on the remaining excess is $(1+o(1))/(gp)$ uniformly.
+
+The last term of (L14) is centered over every fixed top. On the whole class with $t=p+1$ and $g-v\ge .001g$ its expectation is zero. Restricting to $\mathcal E_i$ can cost at most
+\[
+O(i/d)\left(V_i+e^{-.001i}+O(d^{-10})\right).
+\]
+Indeed the non-high event needs no sampled invisible label or a failed move. The additional excluded tops have the small probability from (2) and (8), and the remaining omitted event is the extra rank. The term $O(i/d)V_i$ is absorbed into a fraction of the fixed $\gamma V_i$ from §2. The exponential term is $O(1/d)$ uniformly in $i$. This centering avoids an $O(\sqrt i/d)$ error.
+
+For $t=p+2$ on $\mathcal A_i$, an invisible sample forces extra rank outside the excluded tests. Thus this part of the exact high event has probability at most $e^{-.001i}$. The first-step estimate and (L10) give (L13) here with $m=1$. The multiplier differs from one by $O(i/d)$, so one can omit its deviation at cost $O(1/d)$ in the mean. Together with the first inequality of (L11) this proves the required contribution on $\mathcal A_i$.
+
+\subsubsection*{5.2. Fewer than $.001g$ invisible labels}
+
+On $\mathcal B_i$ we can use the upper bound of one drop at each step through time $m$. Combining (L8) with the drop estimate in §3 gives
+\[
+Q_{j_m}\le-D-\mathcal L+m(1-t/g)+O(T_0+i^2/d)+C Z_i.
+\]
+In fact $j_s/M_s=t/g+O(s/d)$ at all steps, and $1/M_s=O(1/d)$. On the suffix
+\[
+\ln\frac{j_m M_i}{j_i M_m}
+ \le (i-m)(1/t-1/g)+O(i^2/d^2)
+\]
+by $j_m-j_i\le i-m$ and expansion of the two logarithms at $t$ and $g$. In (L10) replace $1/j_m$ by $1/t$ only in the drift, with error $O(i^2/d^2)$. Thus
+\[
+\omega_{j_i}(P_i)\le -D/d+
+          \frac{i(g-t)}{g t}+O(i^2/d^2)+\frac C d(T_0+Z_i).
+\]
+Since $g-t$ is a positive fraction of $g$, $i^2/d^2=o(i(g-t)/(gt))$ uniformly. Apply $e^{-x}\ge1-x$ and the second estimate of (L11) with its small constant chosen after $\eta$. The term involving $i\pi_i/d$ can be paid from $\eta$ times the contribution to $G_i$ of $\mathcal B_i$. The remaining cost is $O_\eta((T_0+\mathscr T)/d)$.
+
+This proves (L12) after adding the good extra charge from §2 and using the small exceptional fraction as in Preimage §8. A fixed positive extra gain remains since $D/d\le1$ and $i/d=o(1)$.
+
+\subsection*{6. A longer sample to test concentrated gaps}
+
+We next prove
+\[
+S_i\ge (1+c')\rho G_i-O((1+\Lambda)/d)              \tag{L15}
+\]
+with an absolute $c'>0$. Constants in the error can be large. A truncated family of witnesses handles bounded and moderately large gaps. For the largest gaps we assign sources only after seeing the sampled prefix.
+
+On a top with $g-v\ge .001g$ and $t=p+1$, use exactly $3(v-t)-r_2=3h_Y$ witnesses from Preimage (20), possible by trimming. For a sample of size $i$ the mean number with target in the sample is $3i h_Y/g$. Losses due to a source in the sample or a repeated target charge at the same pair $(z,B)$ have expectation $O(h_Y i^2/g^2)$ by the bounded number of selected targets per pair. This is a relative $O(i/g)$ loss. By the fixed-target calculation of Preimage §8.2, the mean cost when the sample misses all invisible labels is $O(i e^{-.001(i-1)})$ before division by $M_i$. The failed-move and terminal heavy-drop losses are negligible by (8). Thus this case pays $(3-o(1)) i h_Y/g$ before normalization, with additive $O(1)$ in the mean. We may restrict the positive main term to $\mathcal E_i$. The case $t=p+2$ here has $h_Y=0$.
+
+In the rest of this section write $v>.999g$, and put
+\[
+s_0=\lceil100\Lambda\rceil,\qquad
+ C_Y^*=C_0\Lambda(1+e_Y/g),
+\]
+with $C_0$ a sufficiently large absolute constant to be fixed below. Let $X$ contain all labels $y$ with either $m_Y(y)>C_Y^*$ or more than $C_Y^*$ possible incoming witnesses $(z,B,y)$ with $|Y\setminus B|\le7$. Then
+\[
+|X|\le 8g/(C_0\Lambda)                     \tag{L16}
+\]
+by the total number $v+e_Y$ of preimages on $Y$.
+
+Use all the small gaps, of size at most four and disjoint from $X$, as in Preimage §7.2. If their union has size $v_s$, choose witnesses from them and their indicated intersections giving at least $4v_s-6t$ units. Trim to at most $4v_s$ if needed. For additional labels incident to a gap of size between five and $s_0$ disjoint from $X$, assign each to one such gap. For each assigned target choose its four cyclic predecessors in the assigned gap, using the same cyclic order for all targets of that gap. Call all these the fixed witnesses. Their count at any target $y$ is at most $C_Y^*+4$, and their count at any source $z$ is at most $4C_Y^*$ because they avoid $X$ and use at most four targets per preimage. The intersections in the small-gap proof also avoid $X$ in their omitted sets.
+
+For each still uncovered visible label belonging to any gap of size $>s_0$, assign the target to one such gap. It will have weight four. The remaining uncovered visible labels form $C_X$. All their incident gaps have size at most $s_0$ and meet $X$.
+
+\subsubsection*{6.1. A linear excess of ranks on a longer sample}
+
+We claim the fraction of tops with $|C_X|>.001g$ is $O(d^{-10})$. The small probability here is needed for the longer iteration in this note.
+
+Choose one fixed $\epsilon_0>0$ sufficiently small, for example $10^{-9}$, and $k'=\lfloor\epsilon_0 g/\Lambda\rfloor$. Then take $C_0$ so large that (L16) is at most $.00005 k'$ eventually. On an offending top a uniform $k'$-sample contains at least $.0005 k'$ members of $C_X$ with probability tending to one. For each such label fix an incident gap in advance. The expected number whose fixed gap also contains another sampled letter is at most
+\[
+k'(s_0-1)(k'-1)/(g-1) < .000001 k'
+\]
+eventually. By Markov's inequality both the sample size test and at most $.0001 k'$ such collisions hold with probability above $1/2$ for all sufficiently large $n$. Thus at least $.0004 k'$ letters have a preimage containing their preceding prefix. Outside (8) they are light. All heavy steps can be removed from any generating completion in reverse order. The same replacement by $X$ as in Preimage §7.3 now gives, on a good top passing these tests,
+\[
+s(P)+r_P(Y)\ge t+.0004 k'-|X|\ge p+1+.00035 k'.
+\]
+In particular $m=r_P(Y)-1$ satisfies $m-q(P)\ge .0003 k'$ eventually.
+
+To bound the probability of this event, apply (14) of Preimage at $k'$ alone. The inequality before its final estimate is valid since $k'=o(d)$ and $m\ge p-k'$. Its negative term is at most $-.0003 k'\ln(n/d)$, whereas the error is $O((k'+1)(T_0+\ln d))=o(k'L)$. The leading $p\ln(\rho g/p)-L$ is nonpositive. Hence $F_m\le\exp(-c_1 k')$ at these ranks for an absolute $c_1>0$. Summing the disjoint projection costs and using
+\[
+B_{k'}\le Nb_\circ/(gH)=O(1)
+\]
+bounds the probability by $O(e^{-c_1 k'})$ since $\rho\to1$. This estimate does not require $k'T_0=o(L)$. The much larger negative rank term is retained. Including the exceptional probabilities in (2) and (8) proves the claim.
+
+\subsubsection*{6.2. Charging a large gap and controlling repeated charges}
+
+Let $m_*$ be the number of fixed witnesses plus four per target assigned to a gap of size $>s_0$. This satisfies
+\[
+4(v-|C_X|)-6t\le m_*\le4g .
+\]
+For each gap $Q$ of size $s>s_0$ let $D_Q$ consist of the targets assigned to it. When $|Q\cap P|\le s/5$, there are at least $4|D_Q\cap P|$ distinct choices in $Q\setminus P$. Use a different one for each unit at a sampled target of $D_Q$. The pairs $(z,Y\setminus Q)$ are distinct even if their selected targets differ. Different gaps give different coatom preimages. These do not collide with the smaller-gap charges or with proper intersections below coatoms. For $i\le K$, the probability of $|Q\cap P|>s/5$ is at most
+\[
+2^s(i/g)^{s/5}
+\]
+by a union bound over specified subsets of $Q$. This is smaller than every fixed inverse power of $d$ uniformly, since $s\ge100\ln d$ and $K/g\to0$. Only gaps with an assigned target are tested, at most $g$ per top. The expected loss is negligible.
+
+For the fixed witnesses remove a unit if its source $z$ lies in $P$ and its target $y$ also lies in $P$. Remove repetitions if two different targets of one $(z,B)$ are sampled. An upper bound on all removals is a sum $T(P)$ of indicators that both endpoints of an edge are in $P$, using an undirected multigraph on the labels. Insert the pair $\{z,y\}$ for each fixed witness and the pair $\{y,y'\}$ for each unordered pair of different targets at a common $(z,B)$. There are $O(g)$ edges and the maximum degree, with multiplicity, is $O(C_Y^*+1)$. This follows from the bounds on incoming and outgoing fixed witnesses, and at most four targets per pair. For a uniform sample on this top,
+\[
+\mathbb E_Y T(P)=O(i^2/g),\qquad
+ \operatorname{Var}_Y T(P)=O((C_Y^*+1)i^2/g).                    \tag{L17}
+\]
+Disjoint edges have nonpositive covariance under sampling without replacement. Each edge has at most $O(C_Y^*+1)$ overlapping edges, including repeated ones, and the probability its two endpoints are both present is $O(i^2/g^2)$.
+
+Let $W(P)$ be the unpruned total target weight in the sample, including the large-gap targets. Its mean is $i m_*/g$ and its variance is $O(i(C_Y^*+1))$ by the same individual-weight calculation as in Preimage §8.2. For this fixed top denote by $\pi_Y$ the probability of the event $\mathcal B_i$ also requiring $|C_X|\le .001g$. This event may depend on the order. Cauchy–Schwarz applied to the centered variables yields
+\[
+\begin{aligned}
+ \mathbb E_Y[{\bf1}_{\mathrm{event}}W(P)]
+     &\ge \pi_Y i m_*/g-C\sqrt{i(C_Y^*+1)\pi_Y},\\
+ \mathbb E_Y[{\bf1}_{\mathrm{event}}T(P)]
+     &\le C\pi_Y i^2/g+C\sqrt{(C_Y^*+1)i^2\pi_Y/g}.
+ \end{aligned}
+\]
+For any fixed $\delta>0$ the square roots together cost at most $\delta i\pi_Y+C_\delta(C_Y^*+1)$. Also $i^2/g=o(i)$ uniformly. By (5) of Preimage the mean of $C_Y^*+1$ over all tops is $O(\Lambda)$. The total normalized error from the excluded $O(d^{-10})$ fraction of tops is $O(d^{-10})$.
+
+Every surviving unit counts toward slack when the parent is high and the terminal is high. As in Preimage §8.2, (8) makes the lost units at terminal heavy drops negligible, since their total per top is bounded by $4g$. Finally
+\[
+4(v-.001g)-6t\ge2.8(g-t)
+\]
+for $v>.999g$ and $t\in\{p+1,p+2\}$, since $t/g\le .369$ eventually and $1.192>3.2(.369)$. Take $\delta$ sufficiently small. Since $p/g\ge1/e-o(1)$, $\rho\le1$ and $M_i\le g$, division by $M_i$ now proves (L15) with a fixed positive margin. The margin also holds for the many-invisible case, where the coefficient was $3-o(1)$.
+
+\subsection*{7. Summation and the unrestricted application}
+
+By definition $B_i=P_i^*+R_i^*$. Combine (L2), (L12) and (L15) with $0<\eta<c'/2$. We obtain
+\[
+\begin{aligned}
+ &R_i^*+\rho c(D/d)U_i+\gamma' V_i
+  +(c'-\eta)\rho G_i+(1-\rho)(1-U_i)\\
+ &\qquad\le U_{i+1}-U_i+O((T_0+\mathscr T)/d)+O(d^{-10}+K\tau).
+ \end{aligned}
+\]
+Thus the sum of all terms on the left is $O(1)+o(1)\mathscr T$, since $KT_0/d\to0$ and $K/d\to0$. Using (L2) and (L12) a second time, summing and retaining the bound on $\sum G_i$ also bounds $\sum S_i$ by $O(1)+o(1)\mathscr T$. By (L4) this proves $\mathscr T=O(1)$. The remaining cumulative errors in (L12) and (L15) are $o(1)$. The same two iterations as Preimage §9 now give a contradiction. Explicitly
+\[
+\rho(1+cD/d)U_i\le U_{i+1}+\rho-1+\delta_i,\qquad
+                              \sum|\delta_i|=o(1).
+\]
+At $\rho=1$ a fixed sufficiently large $C_*$ contradicts the positive lower bound for $U_1$. In the signed case the coefficient of $1-U_{i+1}$ after rearrangement is $1/(\rho(1+cD/d))\ge1$ and the additive gain is at least $cD/(2d)$, again impossible.
+
+For the transitive applications use Preimage §10 with the new $T_0$. Equation (27) there is still negligible after every fixed polynomial loss. The logarithmic bound in (L1) follows by contradiction on any sequence where the claimed error divided by $\ln d$ is unbounded.
+
+For the unrestricted application use the argument in Preimage §11, changing $D$ to the distance gap $\Delta=L-d/e$ in the parameters at the start of this note. On a hypothetical counterexample sequence $\Delta/\ln d\to\infty$. The large cells use the lemma just proved. In the other cells, and only in the count and recovery associated to those cells, replace the length $k_0$ in §11.2 by
+\[
+k_0=\left\lceil\sqrt{T_0\ln d}\right\rceil .
+\]
+Thus $k_0/\ln d\to\infty$, $k_0/T_0\to0$ and $(k_0+2)(T_0+\ln d)=o(L)$ because $T_0\le(\ln d)^3$. All global letters and the first-letter test in each large cell use the same $\tau=e^{-T_0}$. The fixed projection contraction in the other cells still holds, including at $k_0+1$. The quantities $\theta^{k_0}$, $\tau\exp(O(k_0))$ and $e^{-\Delta}$ tend to zero after multiplication by every fixed polynomial. The last-tuple estimate in the model cell uses $n^j a^{j+1}\le\exp(-L+(k_0+2)(T_0+\ln d))=o(1)$. The extra term in (31) of Preimage is still at most $d^{O(1)}\tau\lambda nb$. Thus both uses of the global recovery and the absorption remain valid. In the residual comparison $\sigma=e^{\Delta/2}/n$ has the required scale since $\Delta/\ln d\to\infty$. This finishes the proposed proof of (L1).
+
+\subsection*{8. A rank consequence for the size of the family}
+
+Suppose the original distance satisfies $d=eL+O(\ln L)$. The same proof gives
+\[
+\ln|\mathcal F|\ge L^2-O(L^{3/2}\sqrt{\ln L}).
+                                                                    \tag{L18}
+\]
+Here is the extra argument. After normalization $d\sim eL$ and $p\ge(1-o(1))L$ by the earlier leading estimates. Take a subsequence with $p<d/e$, since otherwise the desired rank bound follows directly from (L1). On this subsequence $p\sim L$. If $D=L-p\ln(d/p)$ were positive with $D/\ln d\to\infty$, use this $D$ throughout the unrestricted proof. The bound $\binom np/(nb)\le e^{-D}$ follows from the lower half of the earlier rank interval. For every large cell $p\ln(g/p)\le p\ln(d/p)=L-D$, as required. In the partial and missing restrictions the residual proof needs $j\ln(d/j)\le L-D$ for $j\le p$ and at $p$ for its bound on the higher ranks. These follow from monotonicity up to $p<d/e$. All the other hypotheses just checked still hold. Hence $p\ln(d/p)\ge L-O(\ln L)$ on this subsequence. Since the second derivative of $x\ln(d/x)$ is $-1/x$, the loss below the maximum is at least $(d/e-p)^2/(2d/e)$. With (L1) and the assumed upper bound on $d$ this gives $p\ge L-O(\sqrt{L\ln L})$. The lower half of the rank interval yields $\ln|\mathcal F|\ge p\ln(n/d)$ in the normalized parameters. Restoring the original parameters changes $L$ by $O(d/n)$ and proves (L18).
+
+The logarithmic error is an upper bound on what this calculation loses. It is not asserted to be optimal. The proof uses no statement about Frankl's original question.
+
+
+
+
+\section*{What the last reduction needs}
+The passage from the normalized rank estimate to (L18) can be
+separated from the sampling argument. Suppose
+\(d=eL+O(\ln L)\), \(p>0\) and
+\(p\ln(d/p)\ge L-C\ln L\). Put \(x_0=d/e\).
+For \(p\le x_0\), integration twice gives
+\[
+ x_0-p\ln(d/p)=\int_p^{x_0}\frac{u-p}{u}\,du
+ \ge \frac{(x_0-p)^2}{2x_0}.
+\]
+Thus \(p\ge L-O(\sqrt{L\ln L})\), a bound automatic if
+\(p>x_0\). The factor \(\ln(n/d)=L-O(\ln L)\) is positive for
+large \(n\). Multiplication gives (L18) from the rank lower bound.
+This implication is conditional on the rank estimate itself.
+
+The centering step has a separate elementary justification.
+Condition on a top with fixed \(g,v,t\), sample uniformly without
+replacement and write \(X_i\) for the count of visible labels.
+The inclusion probability of each label is \(i/g\).
+For any retained event \(E\),
+\[
+ \left|\mathbb E[(X_i-iv/g){\bf1}_E]\right|
+ =\left|\mathbb E[(X_i-iv/g){\bf1}_{E^c}]\right|
+ \le i\,\Pr(E^c).
+\]
+Here the expectations are conditional on the fixed top.
+For \(M_i=g-i\), \(i\le K=o(d)\), \(g\asymp t\asymp d\),
+multiplication by \(g/(tM_i)\) costs \(O(1/d)\).
+Averaging this bound over tops gives exactly the order used after
+(L14), provided the stated exclusion probabilities hold.
+There is no division by \(\Pr(E)\). A mean conditional on retention
+would require that extra denominator.
+
+\section*{Dependencies and review status}
+The earlier auxiliary results are recorded in the following private
+manuscripts in the same discovery series.
+\begin{itemize}
+\item D22 supplies the leading order and size estimates used to enter
+the critical range.
+\item D27, \emph{A square-root error and a symmetry obstruction for
+union-closed cutoffs}, supplies the earlier ordered-path and cell
+arguments. Its appendices give the stationary and residual comparisons.
+The source notes called \emph{Paths} and \emph{Cells} correspond to
+the transitive and unrestricted reductions, respectively.
+\end{itemize}
+This AI-assisted manuscript combines two working proofs from the
+D28 record. The use of global degrees inside a cell, the signed
+average in II.5 and the uniform estimates in II.6--7 require independent
+review. No kernel verification or historical priority is claimed.
+
+\end{document}

@@ -1,0 +1,893 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-09.md for review status.
+\newcommand{\ArticleTitle}{Krawtchouk zeros and vanishing Bernstein coefficients}
+\newcommand{\RunningTitle}{Zeros at fixed degree}
+\newcommand{\SeriesLabel}{ARITHMETIC GEOMETRY  /  APPROXIMATION}
+\newcommand{\ArticleAbstract}{At a fixed alphabet size of at least three and a fixed degree of at least three, only finitely many integral Krawtchouk zeros occur as the population parameter grows. This gives the finiteness conjectured by Habsieger and Stanton for degrees above four. For a nonzero real polynomial the number of vanishing Bernstein coefficients through degree \(H\) is \(AH+B\sqrt H+C\log H+O(1)\). We classify the linear and square-root terms and give a finite procedure for all three constants at rational input. The argument uses the Hermite expansion at infinity and Siegel's theorem. It gives no general cutoff for isolated exceptions.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M030-C \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{Integer zeros with the degree held fixed}
+
+In the alphabet-size convention, put
+\[
+ K_n(x,q,N)=[z^n](1-z)^x(1+(q-1)z)^{N-x}.
+\]
+One may fix $N$ and count integral roots of a single polynomial, or fix
+$n$ and ask how often an integral root appears as $N$ grows. It is the
+second question that we consider. Habsieger and Stanton
+\cite[Section~5]{hs} stated finiteness for $n=4$, $q\ge3$ fixed, and
+conjectured it for every larger fixed degree. We give that
+finiteness conclusion and place it in a count for arbitrary
+fixed Bernstein polynomials. The count distinguishes linear,
+square-root and logarithmic contributions, and identifies the
+source of each.
+
+\begin{theorem}\label{thm:fixed}
+Fix a rational number $a\in(0,1)$ and an integer $n\ge3$. Among the
+integer pairs $N\ge n$, $0\le x\le N$, the equation
+\begin{equation}\label{eq:K}
+       [z^n](1+(1-a)z)^x(1-az)^{N-x}=0
+\end{equation}
+has only finitely many solutions when $a\ne1/2$. At $a=1/2$
+the conclusion holds for $n\ge4$ after omitting $2x=N$ in odd
+degree. In particular $K_n(x,q,N)=0$ has only finitely many such
+solutions for fixed integer $q\ge3$ and fixed $n\ge3$.
+\end{theorem}
+
+The last assertion follows by taking $a=(q-1)/q$ and replacing
+$z$ by $-qz$. The fixed-alphabet cubic case already has
+a divisor argument in \cite[Section~4]{hs}. The binary
+finiteness statement is classical
+\cite{kr,kl}. It has appeared again in a recent study of the range
+criterion in quantum information theory \cite{hkl}. Other arithmetic
+questions about the binary polynomials include irreducibility at
+individual specializations \cite{cullinan}. The $q$ used here is the
+alphabet size. There is no deformation parameter.
+
+Two historical cautions are relevant. Explicit lists of binary
+exceptions, for instance in degrees six and seven~\cite{sdw}, give
+information beyond qualitative finiteness. Also, the fixed-degree
+question has a substantial literature, including two later papers
+by Habsieger~\cite{h1,h2}. We have not completed a comparison
+of their full texts, and make no claim to first resolution.
+The companion on irreducibility~\cite{compD} uses additional
+arithmetic inputs. No result here requires that stronger theorem.
+
+We will use a single curve for all values of $N$. A local calculation
+bounds how many branches of this curve can lie on one component with
+infinitely many integer points. Schur's theorem then forces all but
+possibly one of the branches onto a single large component. The same
+local calculation gives a counting result for a more general question
+about Bernstein coefficients.
+
+\section{A bound on components with infinitely many integer points}
+
+Write $(t)_i=t(t-1)\cdots(t-i+1)$, with $(t)_0=1$. For a polynomial
+$Q(X)=\sum_{i=0}^m q_iX^i\in\mathbb Q[X]$ of degree $m$, assume that
+$Q(0)Q(1)\ne0$. Its Bernstein coefficient at index $x$ in degree
+$N\ge m$ and its cleared numerator are
+\begin{align}
+ B_N(Q;x)&=\sum_{i=0}^m q_i\frac{(x)_i}{(N)_i},\notag\\
+ G_Q(N,x)&=(N)_m B_N(Q;x)
+        =\sum_{i=0}^m q_i(x)_i(N-i)_{m-i}.\label{eq:G}
+\end{align}
+Indeed the coefficients in the first line expand $Q$ in the basis
+$\binom Nx X^x(1-X)^{N-x}$, as follows by the binomial theorem for
+each monomial. In particular
+\begin{equation}\label{eq:genK}
+ \binom Nj B_N((X-a)^j;x)
+   =[z^j](1+(1-a)z)^x(1-az)^{N-x}.
+\end{equation}
+To verify this formula, factor out $(1-az)^N$ and expand the remaining
+power of $1+z/(1-az)$.
+
+\begin{lemma}\label{lem:degree}
+Suppose that an irreducible factor over $\mathbb Q$ of $G_Q$ contains
+infinitely many integer points. It is absolutely irreducible and its
+degree in $x$ is at most four. On its smooth projective model the
+function $N$ has at most two poles, each of order at most two.
+\end{lemma}
+
+\begin{proof}
+In fact every rational irreducible factor is absolutely irreducible.
+There is nothing to check for $m=0$. Otherwise the leading coefficient
+in $x$ is the nonzero constant $q_m$ and $G_Q(m-1,x)=q_m(x)_m$.
+Every factor has positive $x$-degree and constant leading coefficient
+in $x$, so it has a simple rational point on this fiber. If it split
+geometrically, that point would lie on every conjugate component
+and hence be singular.
+
+Since the leading coefficient of $G_Q$ is constant,
+$x$ is integral over $\mathbb Q[N]$, and the points at infinity on
+the smooth model are exactly the poles of $N$. The homogeneous
+part of degree $m$ in $G_Q$ is $N^mQ(x/N)$, so $x/N$ has a finite,
+nonzero value at each such point. By Siegel's theorem on integral
+points \cite{siegel,zannier}, a component with infinitely many
+integer points has genus zero and at most two geometric points at
+infinity, counted on the smooth model.
+
+We claim that all roots in $x$ for large $N$ are single-valued
+meromorphic functions of $t=N^{-1/2}$ near $t=0$. Allow complex
+$t$ and complex roots $\alpha$ of $Q$. Let $h$ be the multiplicity
+of $\alpha$ and choose either square root $\sigma$ of
+$\alpha(1-\alpha)\ne0$. In~\eqref{eq:genK} use $a=\alpha$,
+$x=\alpha t^{-2}+\sigma t^{-1}v$ and $z=tw/\sigma$.
+The logarithm of the product is
+\[
+                       vw-w^2/2+O(t)
+\]
+coefficientwise through each fixed power of $w$, with analytic
+coefficients in $t,v$. In particular, for the probabilists'
+Hermite polynomials defined by
+$\exp(vw-w^2/2)=\sum_j \mathrm{He}_j(v)w^j/j!$, we have
+\[
+ B_N((X-\alpha)^j;x)
+       =(\sigma t)^j\bigl(\mathrm{He}_j(v)+O(t)\bigr).
+\]
+These are algebraic identities in the parameters to each fixed
+coefficient order. Expanding $Q$ at $\alpha$ shows that
+$t^{-h}B_N(Q;x)$ is analytic in $(t,v)$ near $t=0$, with leading
+term a nonzero multiple of $\mathrm{He}_h(v)$. All the Hermite roots
+are simple by the derivative and three-term recurrence. The analytic
+implicit function theorem gives $h$ distinct branches
+\begin{equation}\label{eq:branches}
+    x=\alpha N+\sigma\sqrt N\,\xi+O(1),\qquad
+    \mathrm{He}_h(\xi)=0 ,
+\end{equation}
+meromorphic in $t$. Summing over $\alpha$ gives all $m$ roots.
+
+At a pole of order $e$ there is a local coordinate $u$ in which
+$1/N=u^e$. A loop around infinity cyclically permutes the $e$ local
+inverse branches. Their $x$-values are distinct for generic $N$,
+since the smooth model maps birationally to the plane component.
+Two loops restore all the $x$-values by the preceding calculation.
+Thus $e$ divides two. The degree in $x$ of the factor is the degree
+of the map to the $N$-line, the sum of the pole orders. This proves
+the lemma.
+\end{proof}
+
+The calculation also shows that $G_Q$ is squarefree. We will use
+the following simple restriction on possible linear factors.
+
+\begin{lemma}[Lines]\label{lem:lines}
+A rational line with infinitely many points on $G_Q=0$ in
+$0\le x\le N$, $N\ge m$, must be $x=aN$ with $a=p/q$ in lowest
+terms, $0<p<q$. It occurs precisely when
+\begin{equation}\label{eq:lineK}
+       Q(X)=(X-a)P\bigl(X^p(1-X)^{q-p}\bigr),
+       \qquad P\in\mathbb Q[X],\quad P(0)\ne0 .
+\end{equation}
+At most one such line occurs.
+\end{lemma}
+
+\begin{proof}
+No vertical line can divide $G_Q$. For a line $x=aN+b$ the highest
+degree term gives $Q(a)=0$, so $0<a<1$. If $m\ge1$, set $N=m-1$
+in the polynomial identity $G_Q(N,aN+b)=0$. Only the last term
+in~\eqref{eq:G} survives, so $u=a(m-1)+b$ is an integer between
+zero and $m-1$. Let $v=m-1-u$. For any polynomial $R$,
+\begin{equation}\label{eq:transfer}
+ B_N(X^u(1-X)^v R;x)=
+   \frac{(x)_u(N-x)_v}{(N)_{u+v}}\,
+       B_{N-u-v}(R;x-u).
+\end{equation}
+This follows by multiplying the Bernstein expansion of $R$ in
+degree $N-u-v$ and comparing basis coefficients. It holds identically
+as a rational function of $N,x$.
+
+Take $R=X-a$ in~\eqref{eq:transfer}. Subtract a multiple of
+$X^u(1-X)^v(X-a)$ from $Q$ to remove its highest term, preserving
+the identity along the line. Iterate to zero, since a nonzero
+constant cannot vanish on the line. All exponent pairs used satisfy
+$u-a(u+v)=b$ and hence differ by multiples of $(p,q-p)$. The
+smallest pair must be $(0,0)$ by the two endpoint hypotheses.
+This forces $b=0$ and gives~\eqref{eq:lineK}. Conversely the same
+transfer identity proves the vanishing. Finally
+$Q(1)/Q(0)=-(1-a)/a$ determines $a$ uniquely.
+\end{proof}
+
+\section{The fixed-degree proof}
+
+For the rest of this section use $Q=(X-a)^n$, $a\in\mathbb Q\cap(0,1)$.
+Write
+\[
+       Y=x-aN,\quad b=1-2a,\quad c=a(1-a),\quad
+       H_n(Y,N)=G_{(X-a)^n}(N,x).
+\]
+Here $H_n$ equals $n!$ times the coefficient in~\eqref{eq:K}.
+Logarithmic differentiation of~\eqref{eq:genK} gives
+\begin{equation}\label{eq:recur}
+ H_0=1,\quad H_1=Y,\quad
+ H_{j+1}=(Y-jb)H_j-cj(N-j+1)H_{j-1}\quad(j\ge1).
+\end{equation}
+
+\begin{proposition}\label{prop:absolute}
+For $n\ge2$ and rational $0<a<1$, $H_n$ is absolutely irreducible
+in the two variables $Y,N$, after removing $Y$ if $a=1/2$ and $n$
+is odd.
+\end{proposition}
+\begin{proof}
+Give $Y$ weight one and $N$ weight two. By~\eqref{eq:recur} the
+part of highest weight in $H_n$ is the polynomial
+\[
+      (cN)^{n/2}\mathrm{He}_n\bigl(Y/\sqrt{cN}\bigr)
+       =Y^\delta\prod_{j=1}^{k}(Y^2-c\rho_j N),
+       \qquad n=2k+\delta,\quad\delta\in\{0,1\},
+\]
+where the $\rho_j$ are the squares of the positive Hermite roots.
+These $k$ numbers form a single conjugacy class over
+$\mathbb Q$, by Schur's irreducibility theorem
+\cite{schur,fhv} when $k\ge2$ and trivially when $k=1$.
+Indeed a rational factorization in the squared
+variable would factor the even Hermite polynomial, or the odd one
+after division by its variable. Equivalently one may use Schur's
+theorem in the physicists' normalization, since the squared roots
+differ by a factor of two.
+
+Each $Y^2-c\rho_jN$ is irreducible over $\overline{\mathbb Q}[Y,N]$,
+being linear in $N$ with constant nonzero $N$-coefficient.
+Their product is therefore irreducible over $\mathbb Q$ by transitivity.
+The highest parts multiply, and each factor's weight is at least its
+$Y$-degree. Since $H_n$ has both weight and $Y$-degree $n$, equality
+holds for every factor. Consequently exactly one rational irreducible factor contains
+the entire product of quadratics in its highest part. Its
+$Y$-degree is at least $2k$, leaving at most one linear factor
+$Y-d$.
+
+Such a linear factor has infinitely many rational points in the
+region of Lemma~\ref{lem:lines}, so $d=0$. The endpoint ratio
+gives $(-(1-a)/a)^n=-(1-a)/a$. For $n\ge2$ this forces $a=1/2$
+and odd $n$, when $Y$ indeed divides $H_n$ by~\eqref{eq:recur}.
+The remaining rational factor is absolutely irreducible by the
+split fiber argument in Lemma~\ref{lem:degree}.
+\end{proof}
+
+\paragraph{The asymmetric cubic.}
+For $n=3$ write $a=p/q$ in lowest terms, with
+$z=q-2p\ne0$, $w=p(q-p)$ and $y=qx-pN$. The recurrence gives
+\[
+ q^3 H_3=F(y)-wN(3y-2z),\qquad
+ F(y)=y(y-z)(y-2z)+2wy.
+\]
+The following test is the rational-parameter version of the
+divisor test in \cite[eq.~(4.2)]{hs}. Write $D=3y-2z$. Then
+\[
+ 27F(y)=(D+2z)(D-z)(D-4z)+18w(D+2z).
+\]
+At a zero, $D$ cannot vanish, and $D\mid4z(2z^2+9w)$.
+Try both signs of each divisor of this nonzero integer and set
+\[
+   y=(D+2z)/3,\qquad N=F(y)/(wD),\qquad x=(y+pN)/q .
+\]
+Keep exactly the integral triples with $N\ge3$, $0\le x\le N$.
+This gives the entire finite list at any specified rational
+parameter other than one half.
+
+\paragraph{Larger degrees.}
+For $n\ge6$ the large factor has degree at least six and
+Lemma~\ref{lem:degree} proves finiteness on it. For $n=5$ and
+$a\ne1/2$ the absence of a line makes the large factor have
+degree five, again sufficient.
+
+\paragraph{The remaining quartics.}
+For $n=4$, treat $H_4$ as a quadratic in $N$ over $\mathbb Q[Y]$.
+Its leading coefficient is $3c^2$. With $z=Y-b$, $A=b^2+3c$ and
+$L=b(2b^2+9c)$, its discriminant by~\eqref{eq:recur} is
+\[
+              4c^2(6z^4-2Az^2-2Lz+A^2).
+\]
+This quartic is squarefree. At a repeated root one would have
+$L=12z^3-2Az$ and, setting $u=z^2/A$,
+\[
+        18u^2-2u-1=0,\qquad
+        \frac{L^2}{A^3}=u(12u-2)^2=\frac{76u-16}{9}.
+\]
+The first identity makes $u$ irrational, while the second makes it
+rational.
+
+For $n=5$, $a=1/2$, remove the central factor and set $z=2Y$.
+Then $16H_5/Y$ equals
+\[
+           z^4+(20-10N)z^2+15N^2-50N+24 .
+\]
+Its discriminant in $N$ is $20(2z^4-10z^2+53)$, also squarefree.
+In each case completing the square exhibits a double cover of the
+$z$-line branched at four distinct points, of genus one by
+Riemann--Hurwitz. The original component therefore has only finitely
+many integral points by Siegel's theorem. This proves
+Theorem~\ref{thm:fixed}.
+
+\begin{corollary}\label{cor:irrational}
+The finiteness result of Theorem~\ref{thm:fixed} holds for every
+real $a\in(0,1)$. For irrational $a$ it holds even when $n\ge1$.
+\end{corollary}
+\begin{proof}
+At any integral solution $a$ is algebraic, since
+$B_N((X-a)^n;x)$ is a polynomial in $a$ with rational coefficients
+and leading coefficient $(-1)^n$. Every algebraic conjugate $a'$
+satisfies precisely the same vanishing. Uniformly for $0\le x\le N$,
+the falling factorial formula gives
+\[
+       B_N((X-a')^n;x)=(x/N-a')^n+O_{n,a'}(N^{-1}).
+\]
+An infinite sequence of solutions with $N\to\infty$ would force
+$x/N$ to tend to every conjugate, so $a$ would be rational.
+\end{proof}
+
+\section{How many Bernstein coefficients vanish?}
+
+We return to an arbitrary fixed $Q\in\mathbb Q[X]$ of degree $m$
+with $Q(0)Q(1)\ne0$. Count the pairs of indices and degrees by
+\[
+ T_Q(H)=\#\{(N,x)\in\mathbb Z^2:m\le N\le H,\ 0\le x\le N,\
+                              B_N(Q;x)=0\}.
+\]
+A degree with two vanishing coefficients contributes twice.
+
+\begin{theorem}\label{thm:all}
+There are nonnegative constants $A,B,C$ depending on $Q$ such that
+\[
+             T_Q(H)=A H+B\sqrt H+C\log H+O_Q(1).
+\]
+If~\eqref{eq:lineK} holds, then $A=1/q$. Otherwise $A=0$.
+The coefficient $B$ vanishes apart from the following two cases,
+where $\lambda\in\mathbb Q\setminus\{0\}$.
+\begin{enumerate}
+\item If $Q=\lambda(X-p/q)^2$ with $0<p<q$ coprime and $r=q-p$,
+then
+\[
+                 B=\frac{2^{1+\omega(pqr)}}{q\sqrt{pr}},
+\]
+where $\omega$ counts distinct prime factors. In this case $A=C=0$.
+\item If $Q=\lambda(X-1/2)^3$, then $A=1/2$, $B=4/\sqrt3$ and $C=0$.
+\end{enumerate}
+If all interior roots of $Q$ are simple and none is a quadratic
+irrational, then $B=C=0$. All three constants are effectively
+computable for rational $Q$. This does not assert an effective
+bound for the remainder.
+\end{theorem}
+
+\subsection{One or two poles}
+
+We can discard any component with a finite set of integral points
+at a cost of $O_Q(1)$. Each remaining component is a geometrically
+irreducible curve of genus zero with a smooth rational point by
+Lemma~\ref{lem:degree}. Its smooth
+model is the projective line over $\mathbb Q$, for example by applying
+Riemann--Roch to a single rational point. Parametrization loses or
+repeats at most finitely many points, including intersections with
+other components. We give the relevant counting argument, in the
+setting of integral points on rational curves studied by Silverman
+\cite{silverman} and by Poulakis and Voskos~\cite{pv}. The
+general treatment of rational curves is classical. We need
+the coefficient of the logarithm for the particular height $N$
+with two additional inequalities on $x$.
+
+With just one pole, move it to infinity by a rational change of
+parameter. Then $N$ and $x$ are rational polynomials in the
+parameter, of degree at most two. In degree one we have exactly
+the contribution in Lemma~\ref{lem:lines}. In degree two,
+$x-aN$ is linear and nonconstant for a rational $a$, since
+otherwise the map would have degree two onto a line. Completing
+the square gives a parabola
+\begin{equation}\label{eq:parabola}
+                   (x-aN-b)^2=cN+d
+\end{equation}
+with rational constants. To contribute infinitely often in our
+region it needs $c>0$ and $0<a<1$, as $Q(0)Q(1)\ne0$.
+We determine these factors below.
+
+If there are two rational poles, move them to zero and infinity.
+The functions $N$ and $x$ are now Laurent polynomials with rational
+coefficients. Substituting an integer value for $N$ and clearing
+denominators gives a polynomial equation for the parameter with
+fixed nonzero leading and constant coefficients. The rational root
+test leaves only finitely many possibilities.
+
+In the remaining case the poles are conjugate over a quadratic
+field $K$. Write them as $\beta,\bar\beta$ in a rational
+coordinate $u$ and put $t=(u-\beta)/(u-\bar\beta)$.
+A rational $u$ gives $t\in K$ with $t\bar t=1$, and conversely
+each such $t$ gives a rational parameter, allowing infinity.
+Now $N,x$ are Laurent polynomials over $K$ in $t$. If $N$ is
+integral then $t$ and $t^{-1}$ have bounded denominators in
+$\mathcal O_K$. Indeed the equation for $N$, after clearing the
+Laurent powers and denominators, has fixed nonzero leading and
+constant coefficients in $\mathcal O_K$. Multiplying $t$ by
+the leading coefficient makes it integral, and similarly for
+$t^{-1}$ and the constant coefficient.
+
+Choose a positive integer $M$ such that $Mt\in\mathcal O_K$ for
+every such point. For instance the absolute norm of the leading
+coefficient just used suffices. If $K$ is imaginary quadratic,
+the norm-one condition and lattice discreteness leave only finitely
+many possibilities. Suppose that $K$ is real quadratic and fix
+one real embedding. Choose any unit $\epsilon>1$ of norm one.
+
+For completeness, such a unit can be found by an elementary
+argument. Write $K=\mathbb Q(\sqrt D)$ with squarefree $D>1$.
+Pigeonholing the fractional parts of $j\sqrt D$ for $0\le j\le L$
+gives $1\le y\le L$ and an integer $z$ with
+$|z-y\sqrt D|\le1/L$. The values $z^2-Dy^2$ are nonzero
+integers bounded in absolute value by $2\sqrt D+1$. There are
+infinitely many different pairs as $L$ grows. Choose two distinct
+positive elements $z+y\sqrt D$ with the same norm and the same
+coefficients modulo its absolute value. Dividing the larger by
+the smaller gives an element of $\mathbb Z[\sqrt D]$ by
+rationalizing, with norm one. Its inverse is its conjugate.
+
+Each possible $t$ belongs to exactly one sequence
+\[
+ t=t_0\epsilon^j,\qquad j\in\mathbb Z,\qquad
+ 1\le|t_0|<\epsilon,\quad t_0\bar t_0=1,\quad Mt_0\in\mathcal O_K.
+\]
+Indeed rescale by the unique power that puts $|t|$ in the
+indicated interval. There are finitely many possible $t_0$,
+effectively enumerable in the two-dimensional lattice since
+$|\bar t_0|\le1$. No choice of a fundamental unit is necessary.
+
+Integrality of $N$ and $x$ is periodic in $j$. Clear a common
+positive integer denominator in both Laurent polynomials after
+incorporating $t_0$, and reduce the unit modulo that denominator.
+Its powers, positive and negative, are periodic in the finite
+quotient ring. The values $N,x$ are rational, so integrality in
+$\mathcal O_K$ suffices. Write $l$ for a period and $b$ for the
+number of admissible residues in that period. If the denominator
+is one we can take $l=b=1$.
+
+As $j\to+\infty$ or $j\to-\infty$ the inequalities $N\ge m$,
+$x\ge0$, $N-x\ge0$ are eventually constant in truth value.
+Their eventual signs follow from the leading terms of the Laurent
+polynomials. On a surviving tail $N\sim c_0\epsilon^{e|j|}$
+with $c_0>0$ and $e\in\{1,2\}$ the pole order there. Thus the
+contribution to the coefficient of $\log H$ from that tail is
+exactly
+\begin{equation}\label{eq:log}
+                       \frac{b}{l e\log\epsilon}.
+\end{equation}
+Indeed the length of the allowed interval of $|j|$ differs from
+$(\log H)/(e\log\epsilon)$ by a bounded amount. Sum
+\eqref{eq:log} over both surviving directions, all representatives
+and all contributing components. Finite overlaps at singular
+points do not affect the coefficient.
+
+If all roots in $(0,1)$ are simple, any infinite tail inside the
+region tends to a simple root $\alpha=\lim x/N$. By the ordinary
+implicit function theorem applied to $B_N(Q;Nz)$ at $1/N=0$,
+there is just one branch there and the pole is simple. Two conjugate
+poles cannot have the same value of $x/N$ there. Thus $\alpha$ must
+then be a quadratic irrational. This proves the asserted restriction
+on $C$.
+
+\subsection{Determining all the parabolas}
+
+Suppose~\eqref{eq:parabola} is a factor of $G_Q$ with $0<a<1$
+and $c>0$. By~\eqref{eq:branches}, $a$ is a root of $Q$ of
+multiplicity $h\ge2$, and $c=a(1-a)\xi^2$ for a nonzero root
+$\xi$ of $\mathrm{He}_h$. Because $\xi^2$ is rational, Schur's
+theorem leaves just the possibilities
+\[
+       (h,c)=(2,a(1-a))\quad\text{or}\quad (3,3a(1-a)).
+\]
+Two consecutive small values of $N$ now determine the factor.
+
+At $N=m-1$ the specialization $G_Q=q_m(x)_m$ gives two distinct
+roots $u,u+k$ of the parabola, with $0\le u<u+k\le m-1$.
+At $N=m-2$, $G_Q$ is divisible by $(x)_{m-1}$ and has degree
+$m$ in $x$. Thus at least one root of the parabola is an integer
+$u+j$ in $0,\ldots,m-2$. Indeed the complementary factor has
+degree $m-2$ and cannot contain all $m-1$ prescribed roots.
+Comparing the two specializations of~\eqref{eq:parabola} gives
+\[
+              c=(j+a)(k-j-a),\qquad 0\le j\le k-1.
+\]
+At either end of that integer interval the product is at least
+$a(1-a)$, with equality only for $k=1$. For $0<j<k-1$ both
+factors exceed one, impossible since $c\le3/4$. In the cubic
+case the two end equations yield $k=3-2a$ or $k=1+2a$.
+The only choice is $k=2$, $a=1/2$.
+
+Set $v=m-h-u\ge0$. Then the polynomial
+\[
+                  Q_0=X^u(1-X)^v(X-a)^h
+\]
+has exactly the same parabolic factor. By~\eqref{eq:transfer}
+this amounts to translating $x$ by $u$ and $N$ by $u+v$ in
+the formulas obtained from~\eqref{eq:recur}, namely
+\begin{align*}
+ G_{(X-a)^2}&=(x-aN-(1/2-a))^2-a(1-a)N-(1/2-a)^2,\\
+ 8 G_{(X-1/2)^3}&=(2x-N)\big((2x-N)^2-3N+2\big).
+\end{align*}
+The slope, the constant $c$ and the two roots at $N=m-1$
+determine all coefficients of the parabola.
+
+Subtract a multiple of $Q_0$ from $Q$ to remove its highest term.
+If the remainder has degree $m'<m$, the same parabola must divide
+its cleared numerator, since clearing the two numerators in
+degree $m$ adds only factors depending on $N$. At $N=m'-1$ the
+squared gap between the roots must now be $k^2-4c(m-m')$.
+For $h=2$ this is smaller than one. For $h=3$ it is at most one,
+and equality would give gap one, which we proved requires
+$c=a(1-a)$ instead of $3a(1-a)$. Neither is possible.
+Thus $Q$ is a multiple of $Q_0$. The endpoint hypotheses force
+$u=v=0$, completing the classification.
+
+\subsection{Counting the two exceptional families}
+
+For the quadratic write $a=p/q$ in lowest terms and $r=q-p$.
+Set $y=qx-pN$. The equation for the parabola is equivalent to
+\[
+      x=\frac{y(y+p)}{qr},\qquad N-x=\frac{y(y-r)}{pq},\qquad
+      N=\frac{y(y+p-r)}{pr}.
+\]
+The three integers $p,q,r$ are pairwise coprime. At each prime
+power exactly dividing $pqr$, the integrality conditions on $x$
+and $N-x$ give two residue classes for $y$. For a prime dividing
+$p$ the choices are $0,r$ modulo the corresponding prime power.
+For a prime dividing $r$ they are $0,-p$, and for $q$ both tests
+coincide since $-p\equiv r\bmod q$. In each case the two roots
+are distinct modulo the prime. The Chinese remainder theorem
+therefore gives $2^{\omega(pqr)}$ classes modulo $pqr$. The
+condition $N\le H$ cuts out an interval of length
+$2\sqrt{prH}+O(1)$, with only boundedly many excluded values
+from the other inequalities. This gives the stated $B$.
+
+For the cubic there is the central line $2x=N$. Off it put
+$y=2x-N$ so that $N=(y^2+2)/3$ and $x=(N+y)/2$. The allowed
+integers are precisely $3\nmid y$ apart from the bounded range
+removed by the size conditions. Indeed $N$ and $y$ automatically
+have the same parity. This gives $4\sqrt{H/3}+O(1)$ further
+zeros. In both exceptional cases all factors have now been
+counted.
+
+\subsection{Determining the growth constants}
+
+We explain why identifying the components in the recipe for $C$
+does not require knowing which high-genus curves have integral
+points. Factor $G_Q$ over $\mathbb Q$. For instance substitute
+$x=t$, $N=t^{m+1}$, factor the resulting univariate polynomial,
+decode possible products of factors up to scalars and check
+division in two variables. Every actual factor occurs because
+the substitution separates the monomials of $x$-degree at most
+$m$. For $C$ one need only inspect factors $F$ of $x$-degree
+$d\le4$ by Lemma~\ref{lem:degree}.
+
+The following finite test determines whether the smooth projective
+model of $F=0$ has genus zero. Ask for homogeneous binary forms
+$U,V,W$ of degree $d$ with coefficients in
+$\overline{\mathbb Q}$ such that
+\[
+       \operatorname{Res}(U,W)\ne0,\qquad
+                   F(U/W,V/W)=0
+\]
+identically after clearing denominators. These are polynomial
+equations, adjoining a reciprocal of the resultant. Solvability
+is decidable by elimination, or by searching in parallel for
+algebraic solutions and for a polynomial identity expressing
+$1$ in the ideal, using the Nullstellensatz.
+
+If this test succeeds, the resulting map to the curve is
+birational. Indeed its composition with the projection to $N$
+has degree $d$, already the degree of that projection on the
+curve. Conversely a genus-zero component admits such forms
+over $\mathbb Q$. It has a smooth rational point on the split
+fiber, hence a rational parameter. In this parameter $N$ has
+degree $d$, and $x$ has no poles outside its poles or of greater
+order there, as proved above. Thus they share the same degree-$d$
+denominator. After a positive test one can find rational forms
+by enumeration.
+
+The distinct roots of $W$ give the poles with their orders.
+The preceding calculations now require only finitely many
+algebraic tests, unit powers modulo an integer, and the logarithms
+in \eqref{eq:log}. The tests for $A$ and $B$ are immediate
+from the line and parabola descriptions. This proves the
+effectivity claim of Theorem~\ref{thm:all}. In particular,
+infinitude is decidable for rational input, since every summand
+is nonnegative with decidable vanishing.
+
+\begin{example}[An exact logarithmic term]
+For $Q=1-2X^2$, set $u=2N-1$, $v=2x-1$. The equation
+$G_Q=0$ becomes $u^2-2v^2=-1$. All solutions in the stated
+range arise from
+\[
+      u+v\sqrt2=(1+\sqrt2)^{2j+1},\qquad j\ge1.
+\]
+Indeed $u>1$ forces $v\ge3$ in the range.
+Then $4/3<u/v<3/2$, and multiplication by $3-2\sqrt2$
+gives positive coordinates with the second strictly smaller.
+The descent ends at $(1,1)$. Conversely the displayed powers have
+odd coordinates, $1<v<u$, and give admissible indices.
+Successive first coordinates grow geometrically, giving
+\[
+          T_Q(H)=\frac{\log H}{\log(3+2\sqrt2)}+O(1).
+\]
+\end{example}
+
+\begin{corollary}
+Theorem~\ref{thm:all} also holds for real polynomials with nonzero
+endpoint values, allowing real coefficients for $P$ and $\lambda$.
+\end{corollary}
+\begin{proof}
+Choose a $\mathbb Q$-basis of the span of the coefficients and
+write $Q$ as a linear combination of rational polynomials in this
+basis. At integral $N,x$ the required vanishing is simultaneous
+vanishing for those rational polynomials. We may replace the system
+by an invertible rational linear combination of its equations so
+that each polynomial has full degree and nonzero endpoint values.
+Indeed the forbidden rows lie in three proper hyperplanes, and
+one can choose a basis outside them.
+
+Apart from finitely many intersection points, simultaneous zeros
+lie on components common to all the cleared curves. The previous
+count applies component by component. A common line gives precisely
+the representation~\eqref{eq:lineK} over $\mathbb R$ by summation,
+and conversely the transfer identity suffices. A common parabola
+forces all rational polynomials to be multiples of the same square
+or cube by the classification, so the identical alternatives for
+$B$ follow. Finally the local branch calculation for $Q$ works over
+$\mathbb R$ unchanged, so the restriction on simple roots and the
+logarithmic term also persists. The algorithmic assertion concerns
+rational input. It extends to given real algebraic coefficients by
+the same basis reduction, retaining only factors common to all
+rational equations.
+\end{proof}
+
+\begin{corollary}[Allowing zeros at the endpoints]
+For any nonzero real polynomial $Q=X^u(1-X)^v R$ with
+$R(0)R(1)\ne0$ and $\deg Q=m$, one has for $H\ge m$
+\[
+ T_Q(H)=(u+v)(\lfloor H\rfloor-m+1)+T_R(H-u-v).
+\]
+Thus the same three-term law holds, adding $u+v$ to the
+linear coefficient for $R$.
+\end{corollary}
+\begin{proof}
+In degree $N$ the first $u$ and last $v$ coefficients vanish.
+At each remaining index use \eqref{eq:transfer}, where the
+multiplier is nonzero. This gives exactly the shifted count.
+\end{proof}
+
+\section{Application to comparing finite populations}
+
+For two distinct abundance multisets with the same total number $M$ of
+individuals and the same species count, cancel their common
+abundances with multiplicity. Write $b$ for the smallest
+remaining abundance. If $w_j$ is the difference of the counts
+of species of size $b+j$, write
+\[
+          \sum_j w_j X^j=(1-X)^s Q(X),\qquad Q(1)\ne0.
+\]
+Here $s\ge2$ by equality of mass and length, and $Q(0)\ne0$.
+In a uniformly chosen sample of $u$ individuals without replacement,
+let $R_u$ denote the expected number of represented species.
+Counting samples missing a given species yields
+\[
+ \sum_{u=0}^{M}\binom Mu (R_u^{(2)}-R_u^{(1)})z^u
+      =z^s(1+z)^{M-b-s}Q((1+z)^{-1}).
+\]
+Thus the weighted difference at $u=M-b-x$ is
+$\binom Nx B_N(Q;x)$ for $N=M-b-s$ and $0\le x\le N$.
+Adding the same singleton species to both lists increases $N$
+by one while holding $Q$ fixed. Theorem~\ref{thm:all} counts
+all exact ties in this interval as the population increases,
+up to a bounded change from omitting the initial degrees.
+
+\paragraph{Scope and checks.}
+The use of Siegel's theorem is qualitative. In particular the
+finiteness conclusion does not list all exceptional pairs or bound
+the largest one. The accompanying script \texttt{parabolas.py}
+compares direct coefficient counts with the two parametrizations,
+tests the residue classes, and verifies the dimension of the space
+of polynomials giving each candidate parabola for a finite range.
+The companion \texttt{quartics.py} checks algebraic identities in
+the fixed-degree argument. A separate check in \texttt{rays.py}
+compares the cubic divisor test with the generating function, tests
+the Pell count through degree $200\,000$ and checks endpoint shifts
+by repeated degree elevation. All use the Python standard library
+with assertions enabled. None is needed for the proofs.
+
+\paragraph{A separate effective input.}
+The preceding proofs use only the classical qualitative integral-point
+theorem. There is a stronger possible conclusion if one accepts
+Theorem~A of the recent OpenAI preprint~\cite{oa}. To explain the
+precise distinction, let $X$ be the smooth projective model of a
+geometrically irreducible component over $\mathbb Q$, with reduced
+boundary $D$ consisting of the poles of $N$. Suppose
+$2g(X)-2+\deg D>0$. Then $L=K_X+D$ is ample. Choose the same height
+presentation for both occurrences of this line bundle in that
+theorem, with $A=L$, $r=1$ and $\varepsilon=1/2$.
+The rational lifts of integral affine points have discriminant term
+zero. Their truncated contact count is also zero after excluding
+finitely many fixed primes. Indeed the map $N$ extends to a morphism
+to the projective line after spreading out, with $D$ over infinity,
+while the integral values reduce to finite points. Singular affine
+points can be treated separately. Equation (1.1) there would give
+$h_L\le 2C_0$ off a computable finite subset, for its computed
+constant $C_0$. This applies to every positive-genus component and
+to any genus-zero component with at least three poles. It would
+supply height information on the isolated exceptions. It does
+not classify the one- and two-pole components or determine their
+counting constants. We have not independently checked that preprint
+or computed such heights.
+
+\begin{thebibliography}{99}
+
+\bibitem{hs} L.~Habsieger and D.~Stanton.
+\href{https://www-users.cse.umn.edu/~stant001/PAPERS/krhab.pdf}
+{More zeros of Krawtchouk polynomials}.
+\emph{Graphs and Combinatorics} \textbf{9} (1993), 163--172.
+
+\bibitem{h1} L. Habsieger.
+\href{https://doi.org/10.1090/dimacs/056/13}
+{Integral zeroes of Krawtchouk polynomials}.
+In \emph{Codes and Association Schemes}, DIMACS Ser. Discrete
+Math. Theoret. Comput. Sci. \textbf{56} (2001), 151--165.
+
+\bibitem{h2} L. Habsieger.
+\href{https://doi.org/10.1006/aama.2001.0743}
+{Integer zeros of $q$-Krawtchouk polynomials in classical combinatorics}.
+\emph{Advances in Applied Mathematics} \textbf{27} (2001), 427--437.
+
+\bibitem{sdw} R.~J. Stroeker and B.~M.~M. de Weger.
+\href{https://research.tue.nl/p/en/research-outputs/on-integral-zeroes-of-binary-krawtchouk-polynomials}
+{On integral zeroes of binary Krawtchouk polynomials}.
+\emph{Nieuw Archief voor Wiskunde} (4) \textbf{17} (1999), 175--186.
+
+\bibitem{kr} I.~Krasikov and Y.~Roditty.
+\href{https://doi.org/10.1016/0095-8956(92)90050-8}
+{Switching reconstruction and diophantine equations}.
+\emph{Journal of Combinatorial Theory, Series B} \textbf{54} (1992),
+189--195.
+
+\bibitem{kl} I.~Krasikov and S.~Litsyn.
+\href{https://doi.org/10.1006/jcta.1996.0038}
+{On integral zeros of Krawtchouk polynomials}.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{74} (1996),
+71--99.
+
+\bibitem{hkl} J.~Heo, Y.-H.~Kiem and C.-H.~Lee.
+\href{https://arxiv.org/abs/2611.08518}
+{Integral zeros of Krawtchouk polynomials and quantum entanglements}.
+Preprint (2026), arXiv:2611.08518.
+
+\bibitem{cullinan} J.~Cullinan.
+\href{https://www.mathjournals.org/jrms/2024-039-004/2024-039-004-002.html}
+{On the irreducibility of the Krawtchouck polynomials}.
+\emph{Journal of the Ramanujan Mathematical Society} \textbf{39} (2024),
+323--335. See also \href{https://arxiv.org/abs/2212.07539}
+{arXiv:2212.07539}, Section~1.1.
+
+\bibitem{siegel} C.~L.~Siegel.
+\emph{On Some Applications of Diophantine Approximations}.
+Edizioni della Normale, Pisa, 2014.
+Translation by C.~Fuchs, edited by U.~Zannier.
+Original German edition, 1929.
+
+\bibitem{zannier} U.~Zannier.
+\href{https://doi.org/10.1007/s00209-022-03030-7}
+{Integral points on curves $(f(X)-f(Y))/(X-Y)$}.
+\emph{Mathematische Zeitschrift} \textbf{301} (2022), 3609--3616.
+See Section~1.2 for the smooth-model form of Siegel's theorem.
+
+\bibitem{schur} I.~Schur.
+\href{https://doi.org/10.1515/crll.1931.165.52}
+{Affektlose Gleichungen in der Theorie der Laguerreschen und
+Hermiteschen Polynome}.
+\emph{Journal f\"ur die reine und angewandte Mathematik}
+\textbf{165} (1931), 52--58.
+
+\bibitem{fhv} M.~V.~Feigin, M.~A.~Halln\"as and A.~P.~Veselov.
+\href{https://doi.org/10.1007/s00220-021-04036-8}
+{Quasi-invariant Hermite polynomials and Lassalle--Nekrasov
+correspondence}.
+\emph{Communications in Mathematical Physics} \textbf{386} (2021),
+107--141. See Remark~1.
+
+\bibitem{silverman} J.~H.~Silverman.
+\href{https://doi.org/10.1016/S0304-3975(99)00189-9}
+{On the distribution of integer points on curves of genus zero}.
+\emph{Theoretical Computer Science} \textbf{235} (2000), 163--170.
+
+\bibitem{pv} D. Poulakis and E. Voskos.
+\href{https://doi.org/10.1006/jsco.2001.0515}
+{Solving genus zero Diophantine equations with at most two infinite
+valuations}. \emph{Journal of Symbolic Computation} \textbf{33}
+(2002), 479--491.
+
+\bibitem{oa} OpenAI.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{\emph{Vojta's conjecture and strong Bombieri--Lang}}.
+Preprint, 11 December 2026, Section~1.1, Theorem~A.
+
+\bibitem{compD} HopperLabs Mathematics.
+\emph{Irreducible integer specializations of Krawtchouk polynomials}.
+Working companion manuscript M030-D, 21 December 2026.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,2866 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-03.md for review status.
+\newcommand{\ArticleTitle}{How one missing pair changes Markov~width}
+\newcommand{\RunningTitle}{One missing pair}
+\newcommand{\SeriesLabel}{ALGEBRAIC STATISTICS  /  BINARY GRAPH MODELS}
+\newcommand{\ArticleAbstract}{Take a path on \(n\) vertices, add two vertices adjacent to the entire path, and join them to each other. We determine the Markov width of both binary edge models, with and without this last edge, at every length. Deletion first raises the width at \(n=8\), from nine to ten. For \(n\ge10\) the width rises from ten to \(2n-6\). Both graphs are planar and have pathwidth three in this range. The omitted count splits each fibre into levels. We determine the maximum cost of bridging two consecutive levels for both possible gap sizes. A gap of two with more than four changes requires five consecutive sites on which a flow of common records loses nothing. A construction using exactly five sites for this purpose attains the bound. For a forest in place of the path we give sharp maxima by order and by diameter. At fixed diameter the connected and disconnected answers differ. By suspension, the deletion example also gives an unbounded increase in generating degree after removing a single split from a cyclic split system.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M015 \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{The cost of one missing count}
+
+A survey records which questions each person answered yes. Suppose
+the original rows have been lost. We know the number of respondents,
+the number of yes answers to each question, and the number of joint
+yes answers for certain pairs. To explore the possible tables, one can
+replace a few rows at a time, keeping every reported count unchanged.
+For the reports in this paper, omitting one pair can change the size
+of a necessary replacement from a constant to a linear function of
+the number of questions.
+
+Throughout, a graph \(G\) is finite and simple. A table is a finite
+multiset of rows in \(\{0,1\}^{V(G)}\). Write \(c(f)\) for the sum of
+a row function \(f\), in particular \(c(x)\) for the count of ones at
+\(x\) and \(c(xy)\) for the count of joint ones. The report consists of
+\(c(1)\), the singleton counts and \(c(xy)\) for every edge. The
+\emph{fibre} consists of all tables with that report. The
+\emph{degree} of a replacement is the number of rows removed after
+cancelling common rows with their multiplicities. The \emph{Markov
+width} \(\mu(G)\) is the least bound on the degree of steps needed to
+connect every fibre.
+
+For a graph without isolated vertices this report gives precisely the
+four cells of every binary edge margin. It prescribes only two-way
+interactions even when the graph contains triangles. By the Markov
+basis criterion \cite[Theorem 1.2 and Definition 1.5]{ds}, \(\mu(G)\)
+is the largest degree required among minimal generators of the binary
+graph ideal. Indeed, all moves up to a fixed degree form a finite set.
+We use width zero for an ideal with no generators.
+
+Let \(P_n\) have consecutive vertices \(x_1,\ldots,x_n\). Join both
+\(u\) and \(v\) to every vertex of this path. Denote the resulting
+graph by \(D_n\) and put \(J_n=D_n+uv\).
+
+\begin{theorem}\label{jf:headline}
+For every positive number \(n\) of path vertices the widths are
+\[
+\begin{array}{c|rrrrrrr}
+ n&1&2&3,4&5,6,7&8&9&\ge10\\ \hline
+ \mu(J_n)&4&6&6&8&9&9&10\\
+ \mu(D_n)&2&4&6&8&10&12&2n-6
+\end{array}
+\]
+Both graphs are planar. For \(n\ge3\) both have treewidth and
+pathwidth three.
+\end{theorem}
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(393,123)
+\linethickness{.68pt}
+\color{Sea}
+\put(16,58){\line(1,0){242}}
+\newcommand{\spoke}[2]{\Line(137,105)(#1,58)\Line(137,11)(#1,58)\put(#1,58){\circle*{4.3}}\put(#1,46){\makebox(0,0){\scriptsize\color{Ink}\(x_{#2}\)}}}
+\Line(137,105)(16,58)\Line(137,11)(16,58)\put(16,58){\circle*{4.3}}
+\put(0,51){\makebox(0,0){\scriptsize\color{Ink}\(x_1\)}}\spoke{56}{2}\spoke{96}{3}\spoke{178}{4}\spoke{218}{5}\spoke{258}{6}
+\color{Rust}\linethickness{1.35pt}
+\qbezier(137,105)(-116,59)(137,11)
+\color{Ink}\put(137,105){\circle*{5}}\put(137,11){\circle*{5}}
+\put(137,116){\makebox(0,0){\(u\)}}\put(137,1){\makebox(0,0){\(v\)}}
+\put(283,91){\makebox(0,0)[l]{\footnotesize\sffamily\color{Dim}PAIR COUNTS}}
+\put(283,69){\color{Sea}\line(1,0){15}}\put(305,69){\makebox(0,0)[l]{\small in both graphs}}
+\put(283,47){\color{Rust}\line(1,0){15}}\put(305,47){\makebox(0,0)[l]{\small only in \(J_n\)}}
+\put(283,25){\makebox(0,0)[l]{\footnotesize\color{Dim}Six sites shown.}}
+\end{picture}
+\end{center}
+\noindent
+The drawing extends by inserting vertices in the face bounded by
+\(u,v\) and the current endpoint. The bags
+\(\{u,v,x_i,x_{i+1}\}\) in order give the path decomposition.
+Already in \(D_n\) the four branch sets
+\(\{u,x_1\},\{v\},\{x_2\},\{x_3\}\) give a \(K_4\) minor when
+\(n\ge3\).
+
+\subsection{Which part of the problem changes?}
+
+The omitted number \(h=c(uv)\) determines the sizes of the four
+classes \(00,11,01,10\) indexed by the pair \(uv\). A fixed value of
+\(h\) cuts out a fibre for \(J_n\). We show how to connect a whole
+level using ten rows, then ask how many rows suffice to pass from one
+level to the next. Every step in \(h\) can be taken of size one or two.
+A missing intermediate value imposes structure on a segment of the
+path. We use it to prove the exact upper bound. The lower example
+forces precisely such a gap.
+
+For two levels that are consecutive in increasing order, define
+their \emph{bridge cost} to be the least degree of a single move
+joining some table at one level to some table at the other. Let
+\(B_d(n)\) be the largest such cost over reports on \(D_n\) for
+which a pair of consecutive levels differs by \(d\).
+
+\begin{theorem}\label{jf:bridges}
+For \(n\ge2\), the only possible differences \(d\) are one and
+two. Both occur, and
+\[
+ B_1(n)=2\lfloor n/2\rfloor+2,\qquad
+ B_2(n)=\max\{4,2n-6\}.
+\]
+For \(n=1\) there are only unit gaps and \(B_1(1)=2\).
+\end{theorem}
+
+Develin and Sullivant \cite[Conjecture 4.3]{ds} asked whether edge
+deletion could ever increase width. Their minor operation in
+Definition 1.6 permits vertex deletion and contraction. The operation
+studied here was left separate. We also use the cut and split
+correspondences of Sturmfels and Sullivant \cite{ss}. Section~\ref{jf:models}
+gives a direct application to their split-removal question.
+
+The construction uses ideas familiar in gluing Markov bases
+\cite{ds,eks}. There is a specific difficulty here. Although \(J_n\)
+is a chain of complete graphs on four vertices, consecutive pieces
+meet along a triangle. Its three edge margins leave its three-way
+count free. Fixing that count at the outset would separate some
+tables that must be connected. Our first argument moves all the
+necessary three-way counts simultaneously.
+
+The bound of ten begins at length ten. Section~\ref{jf:smallpaths}
+shows how changing an outside leaf before the main step can save
+one or two records on shorter paths. Section~\ref{jf:all-deleted}
+combines those bounds with the bridge costs. In particular deletion
+first increases width at length eight.
+
+Our companion study \cite{planar} gives much larger ratios with
+growing starting widths, and shows a crossing of every fixed
+threshold from six onward. Here the starting width stays at ten
+and both widths are determined exactly.
+
+Sections~\ref{jf:branch} and~\ref{jf:sharp-diameter} treat an
+arbitrary forest in place of the path. At fixed order, branching
+raises the maximum for the graph with the apex edge to twelve.
+Without that edge a path already attains the maximum from eight
+vertices onward. At fixed diameter each of four classes can need
+its own long path, and connecting those paths can consume some
+of the available diameter. This explains the difference between
+trees and forests in Theorem~\ref{jf:diam-max}. Planarity ends
+at the first branch. A vertex of degree at least three together
+with \(u,v\) faces its three neighbours in a \(K_{3,3}\)
+subgraph of either join. Every linear forest embeds as a subgraph
+of a path on the same vertices, giving the converse.
+
+\section{Joining a forest to a fixed edge}\label{jf:section}
+
+Let \(F\) be a forest. Add two adjacent vertices \(u,v\), each joined
+to every vertex of \(F\). Write \(J(F)=K_2\vee F\) and \(J_n=J(P_n)\),
+where \(P_n\) is the path on \(n\) vertices.
+
+\begin{theorem}\label{jf:sharp}
+For every forest \(F\), \(\mu(J(F))\leq12\). Equality occurs when
+\(F\) is the subdivision of the four-leaf star obtained by subdividing
+each edge once. For every \(n\geq1\), \(\mu(J_n)\leq10\), with equality
+for every \(n\geq10\).
+\end{theorem}
+
+The four classes of records distinguished by \(uv\) are the key to
+the bounds. We first change the number of ones at individual vertices
+within each class. A step can involve many vertices at once. The
+essential point is that the same few records in each class suffice
+throughout the step.
+
+\subsection{Feasible projections}
+
+The report fixes the four class sizes \(N_g\), where we order the
+classes as \(g=00,11,01,10\). Write \(y_i=x_i\) in the first two
+classes and \(y_i=1-x_i\) in the other two. Refer to these as the
+oriented bits. Choose a reference table. Let \(A_{ig}\) count its ones
+at \(y_i\) in class \(g\), and let \(R_{ij}\) be its total joint count
+at \(y_i,y_j\) on a forest edge.
+
+All tables in the fibre have oriented counts and edge totals of the form
+\begin{equation}\label{jf:shift}
+                 A_{ig}+t_i,\qquad R_{ij}+2(t_i+t_j)
+\end{equation}
+for integers \(t_i\). Indeed the change in the four counts for \(x_i\)
+has zero two-way row and column sums as an array indexed by \(u,v\),
+so it has the form \((t_i,t_i,-t_i,-t_i)\) in our order. In the last
+two classes the joint count of the oriented bits is the original
+joint count plus \(N_g\) minus the two original singleton counts.
+This proves the second formula. Both calculations are reversible.
+We may also complement the oriented bit at any chosen vertex in
+\emph{all} four classes, replacing \(t_i\) by \(-t_i\). Indeed, when
+only \(i\) is complemented, the joint total becomes the number of
+ones at \(j\) minus the previous joint total, so its change is
+\(4t_j-2(t_i+t_j)=2(-t_i+t_j)\).
+
+For a single edge with vectors of class counts \(A,B\), the possible
+joint counts \(r_g\) in the classes range independently over the
+integer intervals
+\[
+       l_g=(A_g+B_g-N_g)^+\ \leq\ r_g\ \leq\
+       u_g=\min(A_g,B_g),
+       \qquad z^+=\max(z,0).
+\]
+Thus every integer total in
+\([L(A,B),U(A,B)]=[\sum_g l_g,\sum_g u_g]\) is possible. These edge
+tests and the bounds on the singletons suffice on a forest. In each
+class, label the records at a root and propagate the prescribed
+two-way counts down the tree, assigning child bits independently
+conditional on the parent bit. Use the same record labels for
+different components.
+
+In particular, besides the singleton bounds, the projection \(t\) in
+\eqref{jf:shift} is constrained just by intervals on \(t_i-t_j\) and
+\(t_i+t_j\). To see this, put \(A=A_i,B=A_j,R=R_{ij}\). The upper and
+lower edge tests, respectively, are
+\begin{align*}
+ \sum_g |A_g-B_g+t_i-t_j|
+   &\leq \sum_g(A_g+B_g)-2R,\\
+ \sum_g |A_g+B_g-N_g+t_i+t_j|
+   &\leq 2R-\sum_g(A_g+B_g-N_g).
+\end{align*}
+Each left side is convex in its single argument.
+
+All tables at a fixed projection are connected by moves of degree at
+most four. For each edge, transfer units of joint count between classes
+until the four counts agree with the target. A unit increase uses
+\(10,01\longmapsto11,00\) in one class, and a unit decrease uses the
+reverse operation in another. Both follow from the interval bounds
+when moving towards the target. Realize each by exchanging the
+subtrees on one side of the edge between two records of the class.
+This leaves all other edge counts intact. When the class edge tables
+match, one can match the entire records in each class by exchanges
+of degree two. First match root bits by exchanging whole components.
+Then, in parent-before-child order, exchange child subtrees among
+records agreeing at the parent. This matches one more column at
+each stage.
+
+\subsection{Choosing a step}
+
+From any projection to a different target, moving each coordinate by
+the sign of its remaining difference is feasible. For every sum or
+difference of two coordinates, its new value lies between its current
+and target values. Indeed the nonzero contributions to the unit step
+either cancel or all point in the same direction. Choose an
+inclusion-minimal nonempty subset \(S\) of coordinates with nonzero remaining difference whose
+simultaneous unit steps are feasible, leaving the others fixed.
+This decreases the distance to the target in \(\ell^1\), so it suffices
+to lift such a step.
+
+The induced forest on \(S\) is connected, since distinct components
+would be feasible separately. On an edge internal to \(S\), neither
+one-sided step can satisfy the edge test. Otherwise cutting this edge
+and moving just the corresponding component of \(S\) would contradict
+minimality. Take the current table as the reference, and orient each
+vertex of \(S\) so the step decreases its counts by one. In particular
+all \(N_g\geq1\) and \(1\le A_{ig}\le N_g\) on \(S\).
+
+\begin{lemma}\label{jf:internal}
+At an internal edge write \(A,B,R,L,U\) for the current data.
+Either \(R=U\), or \(R=U-1\) and \(A=B\) componentwise.
+\end{lemma}
+\begin{proof}
+When a single end moves, the required total is \(R-2\).
+The lower bound cannot fail, since
+\(\sum_g(A_g+B_g-N_g-s)^+\) is convex in \(s\) and the totals
+\(R,R-4\) are feasible at \(s=0,2\).
+The upper bound on moving the first end drops by
+\(\#\{g:A_g\le B_g\}\), and the corresponding drop for the second
+is \(\#\{g:B_g\le A_g\}\). Both drops must strictly exceed
+\(U-R+2\). They are at most four, proving the alternatives.
+\end{proof}
+
+At a boundary edge write \(A\) for the counts at its changing end.
+Choose old and new class joint counts \(r_g,r'_g\) with the prescribed
+totals \(R,R-2\). Write \(d_g=r_g-r'_g\).
+
+\begin{lemma}\label{jf:boundary}
+The counts can be chosen with all \(d_g\in\{0,1\}\) except possibly
+one, which may be \(-1\) or \(2\).
+\end{lemma}
+\begin{proof}
+Choose a pair minimizing \(\sum_g|d_g|\). The old and new endpoints
+of each class interval differ by zero or one, with the old endpoint
+larger in case of inequality. If \(d_g\ge2\) and \(d_h<0\), then
+\(r_g\ge l'_g+2>l_g\) and \(r_h<r'_h\le u'_h\le u_h\).
+Transferring one unit of old count from \(g\) to \(h\) decreases the
+objective. Consequently either all four \(d_g\) are nonnegative or
+all are at most one. Their sum is two, giving the claim.
+\end{proof}
+
+\subsection{Using the same records along the step}
+
+Mark the exceptional class, if any, chosen at each boundary edge in
+Lemma~\ref{jf:boundary}. In each class select a fixed number \(k_g\)
+of records along the whole step, taking
+\[
+ k_g=\begin{cases}
+       \min(3,N_g)&\text{if marked at any boundary edge},\\
+       \min(2,N_g)&\text{otherwise}.
+     \end{cases}
+\]
+We will construct old and new tables in which only selected records
+change. The others will be identical as complete rows. In the
+description for one class suppress \(g\) and put \(N=N_g,\ k=k_g\).
+For an old count \(A\) at a vertex of \(S\), let \(b\) be the number
+of old ones among the selected records. The new selected count is
+\(b-1\), so the other \(N-k\) records carry \(A-b\) ones throughout.
+
+Use the following rules for \(b\).
+\begin{enumerate}
+\item If \(k=N\), take \(b=A\).
+\item If \(k=3<N\), take \(b=\min(A,2)\) for \(A<N\) and \(b=3\) for
+\(A=N\).
+\item If \(k=2,\ N\ge4\), take \(b=1\) for \(A\le2\) and \(b=2\)
+for \(A\ge3\).
+\item If \(k=2,\ N=3\), take \(b=1\) for \(A=1\), \(b=2\) for
+\(A=3\), and allow either value for \(A=2\).
+\end{enumerate}
+In all cases \(1\le b\le k\) and \(0\le A-b\le N-k\).
+For \emph{strictly} increasing \(A\), both \(b\) and \(A-b\) are
+nondecreasing under all allowed choices. At equal counts we take
+equal \(b\)'s across an internal edge, with the specific exceptions
+below.
+
+At an edge with \(R=U\), use nested sets of ones in each class,
+separately among the selected and the other records. Both sets
+are nested in the direction of the larger class count by the
+monotonicities just proved. The new selected counts also have this
+property. This realizes \(U\) before and \(U-4\) after the step.
+
+At an edge with \(R=U-1\), the two old counts agree in each class.
+The target is also one below its upper bound. We want to lose a
+single joint one before and after the step. In any pool of \(m\)
+records with equal counts \(a\) at both ends, we can lose a unit by
+replacing \(11,00\) with \(10,01\) whenever \(0<a<m\).
+All classes and pools not specified below keep their maximum overlap.
+
+If some class has \(1<A<N\), choose one such class.
+For \(k=N\) or \(k=3\) the selected counts \(b,b-1\) are both
+strictly between zero and \(k\), so we lose one unit in the selected
+records in each table. For \(k=2,\ N\ge4\), we have
+\(0<A-b<N-2\), so the same unselected records carry the loss in both
+tables. In the remaining case \(N=3,k=2,A=2\), require
+\emph{opposite} choices of \(b\) on this edge. The selected counts
+are \(1,2\) before and \(0,1\) after the step, in some order.
+The unselected record has bits \(1,0\) in the corresponding order.
+Using maximal overlap within each pool therefore gives total overlaps
+one and zero, exactly as required.
+
+If no class has \(1<A<N\), feasibility before the step requires a
+class with \(A=1<N\), since otherwise all old counts are full.
+Feasibility after the step requires a class with \(1<A=N\), since
+otherwise all new counts are zero. In the first class lose one unit
+among the selected records before the step, and in the second lose
+one unit there after the step. The relevant selected counts are
+\(1\) and \(k-1\), respectively, and each class has \(k\ge2\).
+
+The only choices left are the binary choices at \(N=3,k=2,A=2\).
+On each edge between such vertices of a class, the instructions
+require either equality or opposition. They can all be met by
+propagating from roots, since these edges form a forest.
+
+It remains to check a boundary edge. Order its bits with the changing
+end first. In each class the local counts of Lemma~\ref{jf:boundary}
+differ by exactly one of the following replacements, after cancelling
+common pairs.
+\[
+\begin{array}{c|c|c}
+ d_g & \text{old}&\text{new}\\ \hline
+ -1&10,10,01&11,00,00\\
+ 0&10&00\\
+ 1&11&01\\
+ 2&11,11,00&10,01,01
+\end{array}
+\]
+The exceptional rows of the table require \(2\le A<N\) and a
+marked class. Then \(k=3,\ b=2\), exactly as required. In the other
+two rows, add unchanged pairs to both sides until there are \(k\)
+selected pairs with \(b\) old ones at the changing end. This is
+possible by the bounds on \(b,A-b\). The selected counts at the
+unchanged end agree before and after.
+
+First glue the specified pair counts on \(S\) and its incident
+boundary edges, separately for the old selected records, the new
+selected records and the common unselected records. Each component
+outside \(S\) attaches by at most one edge. For such a component,
+extend the entire old class through it with any feasible full-class
+edge tables. Copy those subtrees into the new class with a bijection
+of labels that preserves the bit at the attachment vertex outside
+\(S\). Use the identity on unselected labels. The selected counts
+there agree, so the bijection on selected labels exists and can
+be chosen independently for each component. Components disjoint
+from the step can be copied unchanged. This constructs the desired two
+tables. We can first reach the chosen old table by moves of degree
+at most four at fixed projection.
+
+There are at most twelve selected records. On a path the interval
+\(S\) has at most two boundary edges and hence at most two marked
+classes, giving at most \(4\cdot2+2=10\) records. This proves both
+upper bounds in Theorem~\ref{jf:sharp}.
+
+\subsection{Sharp examples}
+
+All four classes have size three. Write \(V_i(a)\) for the vector
+of four threes with entry \(i\) replaced by \(a\). An example is
+specified by old oriented singleton counts at the vertices and
+joint totals \(R\) on edges. The old tables exist by the interval
+tests and forest gluing. They determine a common original report
+by reversing the orientation. Write \(-\delta_j\) for the shift
+at a vertex \(j\), so each of its counts decreases by \(\delta_j\).
+
+For the path use ten vertices in this order, with the indicated counts
+at repeated names assigned to distinct vertices.
+\[
+ Z_1,\ Y_1,\ X_1,\ B_3,\ B_3,\ B_4,\ B_4,\ X_2,\ Y_2,\ Z_2,
+ \qquad
+ \begin{array}{ll}
+  Z_i=V_i(0),&Y_i=V_i(1),\\
+  X_i=V_i(2),&B_i=V_i(1).
+ \end{array}
+\]
+On both \(X_iY_i\) edges put \(R=9\). On each \(B_iB_i\) put
+\(R=U-1\). All other totals are \(U\), with \(U\) evaluated at the
+old counts. For \(X_iY_i\), the three classes other than \(i\)
+supply all nine joint ones, while in class \(i\) the two sets of
+sizes two and one are disjoint. On \(B_iB_i\), only class \(i\)
+can supply the one-unit loss. Thus all these data are feasible.
+
+Each \(Z_i\) is fixed, since it has a zero and a full count.
+The maximal edge \(Z_iY_i\) then fixes \(Y_i\). Indeed the difference
+of their vectors has just one nonzero entry, so the sum of its four
+absolute values is uniquely minimized at a common shift. The same
+argument fixes the shifts relative to one another on all maximal
+edges in the central interval \(X_1,\ldots,X_2\). Each difference
+vector there has two zeros and one entry of each strict sign.
+The sum of absolute values is uniquely minimized at zero shift
+difference, by the median criterion. On each doubled \(B_i\) edge
+the upper test instead gives \(4|\delta_j-\delta_{j+1}|\le2\),
+again forcing equality. Thus the six central vertices have a
+common shift parameter \(\delta\), which is zero or one by the
+singleton bounds at \(B_i\).
+
+The choice \(\delta=1\) is feasible. The maximal internal edges
+remain maximal, and on each doubled edge one can lose a unit in
+any of the three classes whose new count is two. At \(X_iY_i\)
+the required total becomes seven. The other three classes supply
+six and class \(i\) supplies one. In this class the old pairs
+\(10,10,01\) must become \(11,00,00\). All three records must
+therefore change in each of classes one and two. On the doubled
+\(B_i\) edges the old pairs of class \(i\) are \(10,01,00\),
+and the new ones are all \(00\), forcing two changes in each of
+classes three and four. Every path crossing between the two possible
+projections has a move of degree at least ten. Extra vertices of a
+longer path may be fixed at \(x=0\), proving the claim for all
+\(n\ge10\).
+
+For the forest bound use a centre \(A=(2,2,2,2)\) with four branches
+\(A,T_i,W_i\), where \(T_i\) and \(W_i\) have entries two and three,
+respectively, in class \(i\) and zero elsewhere. Give both edges
+of every branch total two. Once again each \(W_i\) is fixed. At
+\(T_iW_i\) the joint count is necessarily \(2-\delta_{T_i}\), whereas
+the required total is \(2-2\delta_{T_i}\), fixing \(T_i\).
+The total \(2-2\delta_A\) at \(AT_i\) lies between zero and two,
+so \(\delta_A\) is zero or one. Both are feasible. In class \(i\)
+the pairs of \(AT_i\) are \(11,11,00\) in the first case and
+\(10,01,01\) in the second. Thus all twelve records must change.
+In fact each projection determines a unique table here. Within
+class \(i\) only \(A\) and \(T_i\) can vary between records, and
+their joint table is fixed.
+
+
+\subsection{A sharp bound in terms of the number of leaves}
+\label{jf:leaves}
+
+For a forest \(F\) let \(\ell(F)\) be the largest number of
+degree-one vertices in any single component, with value zero
+for an edgeless forest.
+
+\begin{corollary}\label{jf:leafbound}
+For the binary edge model,
+\[
+                \mu(K_2\vee F)\leq 8+\min(4,\ell(F)).
+\]
+For every integer \(\ell\geq2\) equality is attained by a tree
+with exactly \(\ell\) leaves. In particular a subdivision of
+the three-leaf star gives Markov width exactly eleven.
+\end{corollary}
+\begin{proof}
+For the connected set \(S\) of a minimal projection step, each
+boundary edge leads into a different component outside \(S\).
+Each such component contains a leaf of the original tree, as is
+seen by choosing a vertex farthest from \(S\) in that component.
+Thus the number of marked classes in the preceding construction
+is at most \(\min(4,\ell(F))\). The bound follows by counting
+two selected records per class and at most one further record
+per marked class. At a fixed projection degree four suffices.
+
+The path and the subdivided four-leaf star of
+Theorem~\ref{jf:sharp} give equality for two and four leaves.
+Adding any number of new pendant edges at the centre of the
+four-leaf example preserves its lower bound. In the new report
+set each added binary variable identically zero. Restriction
+to the old vertices then gives a bijection of fibres preserving
+degrees.
+
+For the three-leaf example join \(B\) to \(C\) by one edge,
+attach paths \(X_i,Y_i,Z_i\) to \(B\) for \(i=1,2\), and attach
+the path \(X_3,Y_3,Z_3\) to \(C\). Each attachment is by its
+\(X_i\) end. The three arms from \(B\) have lengths \(3,3,4\)
+in edges. As before take three records in each class, in order
+\(00,11,01,10\). The two possible projections have the following
+oriented counts.
+\[
+\begin{array}{c|c|c}
+\text{vertex}&\delta=0&\delta=1\\ \hline
+B,C &(3,3,3,1)&(2,2,2,0)\\
+X_1 &(2,3,3,3)&(1,2,2,2)\\
+X_2 &(3,2,3,3)&(2,1,2,2)\\
+X_3 &(3,3,2,3)&(2,2,1,2)\\
+Y_1 &(1,3,3,3)&(1,3,3,3)\\
+Y_2 &(3,1,3,3)&(3,1,3,3)\\
+Y_3 &(3,3,1,3)&(3,3,1,3)\\
+Z_1 &(0,3,3,3)&(0,3,3,3)\\
+Z_2 &(3,0,3,3)&(3,0,3,3)\\
+Z_3 &(3,3,0,3)&(3,3,0,3)
+\end{array}
+\qquad
+\begin{array}{c|cc}
+\text{edge}&R_0&R_1\\ \hline
+BC&9&5\\
+BX_1,BX_2,CX_3&9&5\\
+X_iY_i&9&7\\
+Y_iZ_i&9&9
+\end{array}
+\]
+For explicit tables, label each class by \(1,2,3\) and initially
+put the ones of a count \(a\) on the first \(a\) labels.
+At \(\delta=0\) move the lone one of \(Y_i\) in class \(i\)
+to label \(3\), and the lone one of \(C\) in class \(4\)
+to label \(2\). At \(\delta=1\) instead cyclically permute
+the three labels \(1\mapsto2\mapsto3\mapsto1\) simultaneously
+at \(C,X_3,Y_3,Z_3\) in class \(1\). These choices realize
+the displayed edge totals. For instance the class overlaps
+at \(BC\) are \((3,3,3,0)\) and \((1,2,2,0)\), respectively.
+Undoing the orientation in classes \(01,10\) gives the same
+original report by~\eqref{jf:shift}.
+
+To prove exhaustion, every \(Z_i\) is fixed by its zero and full
+entries. The maximal \(Y_iZ_i\) edges fix \(Y_i\) by the upper
+test. The difference vectors on \(BX_1,BX_2,CX_3\) have two
+zero entries and one entry of each strict sign, so the same
+test forces equal shifts at their ends. On \(BC\) it gives
+\(4|\delta_B-\delta_C|\leq2\). Thus \(B,C,X_1,X_2,X_3\)
+have one common integer decrement \(\delta\), necessarily zero
+or one by the singleton bounds at \(B\).
+
+On each \(X_iY_i\) the three other classes force the class-\(i\)
+pairs to change from \(10,10,01\) to \(11,00,00\). Thus all
+three records must change in each of classes \(1,2,3\).
+On \(BC\) the class-\(4\) pairs change from \(10,01,00\) to
+\(00,00,00\), forcing two further changes. The four classes
+are distinguished by the bits at \(u,v\), so no cancellation
+can occur between them. Every path between the two projections
+therefore uses a move of degree at least \(3+3+3+2=11\),
+as required.
+\end{proof}
+
+\subsection{A path witness with only ten records}\label{jf:short}
+
+The path example above gives uniform class sizes. Here is a second
+one in which every record must change. Take \(N=(3,3,2,2)\).
+In order along the path use the following oriented vectors, still
+with \(00,11,01,10\) as the class order.
+\[
+\begin{array}{c|cccccccccc}
+      & W & Z & L & A & A & B & B & R & Z'&W'\\ \hline
+ 00&3&2&2&3&3&3&3&3&0&0\\
+ 11&0&0&3&3&3&3&3&2&2&3\\
+ 01&0&0&1&1&1&2&2&2&0&0\\
+ 10&0&0&2&2&2&1&1&1&0&0
+\end{array}
+\]
+Set the edge totals to their maxima except at the two repeated
+columns \(AA\) and \(BB\), where they are one less. The endpoints
+\(W,W'\) are fixed by a zero and a full entry. The edges \(WZ,Z'W'\)
+then fix \(Z,Z'\). The median test on \(LA,AB,BR\) and the doubled
+edge test on \(AA,BB\) give a common decrement \(\delta\) from \(L\)
+through \(R\). Entries equal to one and entries at capacity force
+\(\delta\in\{0,1\}\).
+
+At either decrement use maximal overlap on \(LA,AB,BR\).
+At \(AA\) put the unit of loss in class \(01\) before and \(10\)
+after. At \(BB\) reverse these two roles. The edges \(ZL,RZ'\)
+have total two before and zero after, both feasible. At \(ZL\) in
+class \(00\) the two-bit multiset changes from \(11,11,00\)
+to \(10,10,01\), forcing all three records to change. The reflected
+argument at \(RZ'\) applies in class \(11\). On \(AA\) the two old
+records \(10,01\) in class \(01\) must become \(00,00\). On \(BB\)
+the same is true in class \(10\). Thus the two projections have
+disjoint row supports and the required move has degree ten.
+
+\subsection{Exact widths on the shorter paths}\label{jf:smallpaths}
+
+\begin{theorem}\label{jf:allpaths}
+For \(J_n=K_2\vee P_n\) the complete list is
+\[
+\begin{array}{c|rrrrr}
+ n&1&2,3,4&5,6,7&8,9&\ge10\\ \hline
+ \mu(J_n)&4&6&8&9&10 .
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+We refine the selection in Theorem~\ref{jf:sharp}. Continue to orient
+the bits so the counts on a minimal changing interval \(S\) decrease
+by one in every class. We refer to the counts before this step as
+old. The degree bound at fixed projection remains four.
+
+\paragraph{Choosing which classes to enlarge.}
+Start with one selected record per class. A boundary edge with an
+exception in Lemma~\ref{jf:boundary} marks the exceptional class
+for three selected records. The exception really requires an old
+count \(1<A_g<N_g\) at its changing endpoint, as seen in the table
+of boundary replacements. We will occasionally avoid the mark by
+working through another projection at a leaf.
+
+An internal edge with \(R=U-1\) and no class satisfying
+\(1<A_g<N_g\) will be called critical. The counts at its two
+endpoints coincide by Lemma~\ref{jf:internal}. Each critical edge
+splits the classes with \(N_g\ge2\) into two nonempty parts
+\[
+                 \{g:A_g=1<N_g\},\qquad
+                 \{g:A_g=N_g>1\}.
+\]
+Both parts are required by feasibility before and after the step.
+For every distinct split it suffices to have at least one class
+with two or more selected records on each side. These classes
+supply the old and new losses of one joint count as in the proof
+of Theorem~\ref{jf:sharp}. Write \(c\) for the number of distinct
+splits, regarded without order. Two critical edges sharing a vertex
+have the same split, so distinct splits use disjoint pairs of
+vertices. No endpoint carrying a boundary exception can belong to
+a critical edge.
+
+Here are details ensuring the more economical selection is consistent.
+Write \(k\) for the number selected in one class and \(b\) for the
+selected old count at a changing vertex of count \(A\) in this class.
+With \(k=1\) put \(b=1\), and with \(k=3\) keep the previous rule,
+namely \(b=\min(A,2)\) for \(A<N\) and \(b=3\) at \(A=N\).
+With \(k=2\) take \(b=1\) at \(A=1\), \(b=2\) at \(A=N\) and
+allow either at \(1<A<N\).
+
+On a noncritical edge of slack one choose a class with \(1<A<N\)
+to supply both losses. For \(k=1\) the common unselected count
+\(A-1\) is strictly between zero and \(N-1\), so the loss can
+be shared by the two tables in those records. For \(k=3\) use the
+selected records as before. For \(k=2\) require opposite choices
+of \(b\) at the two ends. The selected counts \(1,2\) become
+\(0,1\) in some order, and the common unselected counts are
+\(A-1,A-2\) in that order. Nest within each pool to obtain total
+overlaps \(A-1,A-2\). All other classes take equal choices for
+equal counts on the edge.
+
+At a maximal edge take equal choices for equal counts. For strictly
+increasing \(A\), require both \(b\) and \(A-b\) to be nondecreasing.
+For \(k=2\) the choices can be propagated from any allowed value
+at the first endpoint of the interval. Keep \(b\) on strictly
+unequal successive counts unless the next count is \(1\) or \(N\),
+where the required change, if any, has the correct sign and
+magnitude one. On equal counts keep \(b\) or switch it as specified
+above. This proves consistency even if one prescribes an arbitrary
+allowed value at one end for a class with \(k=2\). The previous
+gluing argument then applies.
+
+\paragraph{Replacing an exceptional step at a leaf.}
+Suppose the unchanged end of an exceptional boundary edge is a
+leaf of the path. Write \(A\) for the old count vector at its
+changing neighbour and \(B\) at the leaf. Complement the leaf if
+necessary so that the exceptional difference is \(d_g=2\);
+complementation changes every \(d_j\) to \(1-d_j\).
+Thus all other differences are zero. We may suppose
+\[
+                    B_j=0\quad(j\ne g).
+\]
+Indeed, if \(B_j>0\) in another class, transfer one old overlap
+from \(g\) to \(j\) whenever \(r_j<u_j\). Otherwise transfer one
+new overlap from \(j\) to \(g\). The latter is possible since
+\(r'_j=r_j=u_j=\min(A_j,B_j)>(A_j-1+B_j-N_j)^+\).
+In both transfers the room in class \(g\) follows from \(d_g=2\)
+and the interval endpoints changing by at most one. This removes
+the exception entirely, giving the ordinary one-record rule in
+each class.
+
+Let \(R=r_g\) and \(r'_g=R-2\). The old cell \(00\) in class
+\(g\) has size \(z=N_g-A_g-B_g+R\ge1\). Denote by \(B+1\)
+the vector with one added to all four entries, so the leaf at
+this alternative projection adds two to the joint total.
+The following detours are permissible because changing just the
+leaf between two feasible neighbouring projections costs at most
+six by Lemma~\ref{jf:boundary} and the original selection with
+one record per unmarked class. At fixed projection any needed
+realignments cost at most four.
+
+If \(A_g>R\), change \(A\) to \(A-1\) and \(B\) to \(B+1\)
+together by \(10\mapsto01\) in every class. Then change the leaf
+back. If \(z\ge2\), first change the leaf to \(B+1\), then
+reduce both ends by \(11\mapsto00\) in every class. This is
+possible by working backwards from the desired new table, which
+has at least one \(00\) in every class, including \(z-1\) in \(g\).
+The main step in either detour needs only one selected source in
+each class, padded with unchanged records as necessary.
+
+It remains to consider
+\[
+                      A_g=R,\qquad B_g=N_g-1 .
+\]
+Given any other class \(h\) of size at least two, the mark on \(g\)
+can be replaced by selecting two records in \(g\) and two or three
+in \(h\). There are two versions, with the changing bit listed first.
+\begin{enumerate}
+\item If \(A_h\ge2\), change the leaf to \(B+1\) at the same time as
+the main step and restore it afterwards. In \(g\) use
+\(11,00\mapsto01,01\), in \(h\) use
+\(10,10\mapsto11,00\), and elsewhere \(10\mapsto01\).
+The old \(00\) in \(g\) is available since \(z=1\). For
+\(k_g=k_h=2\) this requires selected old counts \(1,2\),
+respectively.
+\item If \(A_h<N_h\), first change the leaf to \(B+1\), then
+decrease both ends in the main step. In \(g\) use
+\(11,11\mapsto10,01\), in \(h\) use
+\(10,01\mapsto00,00\), and elsewhere \(11\mapsto00\).
+These pairs can be checked backwards in the target table. In that table
+class \(g\) has a \(10\) and at least one \(01\), and \(h\) has
+\(N_h-A_h+1\ge2\) copies of \(00\). For \(k_g=k_h=2\) this
+requires selected old counts \(2,1\), respectively.
+\end{enumerate}
+At least one version applies. With three selected records in \(h\)
+use the same replacements, padding by one unchanged pair. In the
+first version, when \(A_h=N_h\) pad by \(10\), and otherwise by
+\(00\). In the second version pad by \(10\) if \(A_h\ge2\) and by
+\(00\) otherwise. These choices give exactly the prescribed
+three-record rule for \(b\).
+
+There is a further option when \(1<A_h<N_h\). The mark can be
+assigned to \(h\) alone, leaving one selected record in \(g\).
+Hold the leaf at \(B+1\) throughout the main step, moving it there
+first and restoring it afterwards. In \(g\) its bit is always one,
+so its overlaps are \(A_g,A_g-1\). Among the other three classes
+the old overlaps must sum to two and the new to one. Select two
+classes for old overlap one, including any with \(A_j=N_j\),
+and keep just one of those with \(A_j\ge2\) for new overlap one.
+Every change now needs only one record per class. This selection
+is possible unless the two classes other than \(g,h\) are both
+full of size one. In that case use these two for the old overlaps
+and \(h\) for the new one. The only exceptional difference is now
+\(-1\) in \(h\), as claimed. All the local intervals are respected
+since \(1<A_h<N_h\).
+
+\paragraph{Counting records.}
+Suppose first there are no marks. For \(c=0\) four records
+suffice. For \(c=1\) or \(2\), two classes suffice to meet both
+sides of every split. Indeed two nonconstant binary partitions
+admit two elements separated by both. If two elements separated
+by the first agree in the second, compare them to any element
+on the opposite side of the second. Thus the cost is at most
+six for \(c\le2\). In general taking two records in each class
+of size at least two gives at most eight records.
+
+With just one marked class, take three records in that class.
+Adding one further record in one class on the opposite side of
+each split suffices, giving a bound of \(6+c\) and always at
+most nine. We have \(2c\le n-2\) since an exception uses one
+vertex outside the interval and one changing vertex outside
+the critical edges.
+
+With two distinct marked classes the analogous bound is
+\(8+c\), always at most ten. For \(c>0\) the two changing
+endpoints are distinct and \(2c\le n-4\). If either exceptional
+edge meets a leaf outside the interval, keep three records for
+the other mark \(h\) and use the leaf detour with at most two
+records in \(g\). This gives \(7+c\), always at most nine.
+The only possible two-record prescription at an endpoint is
+then for class \(g\), so the propagation rule applies.
+When neither exterior vertex is a leaf and \(c>0\) we have the
+stronger count \(2c\le n-6\), since there are at least four
+vertices outside the interval.
+
+These estimates give at most eight for \(5\le n\le7\) and at most
+nine for \(8\le n\le9\). For \(2\le n\le4\) we check the remaining
+possibilities for exceeding six.
+\begin{itemize}
+\item With one marked class and a critical edge we must have
+\(n=4\), an interval of three vertices, and the mark at a leaf
+boundary. Use the two-record detour with \(h\) any class on the
+opposite side of the split from \(g\). The two endpoint
+prescriptions propagate from the same end.
+\item With two distinct marks at least one is at a leaf boundary.
+If the opposite marked class has an interior count at that
+changing endpoint, keep just the opposite mark. Use a one-record
+detour when possible and the last option above in the remaining
+case. This always applies for a one-vertex interval.
+There are no critical edges.
+\item Otherwise the interval must have two vertices and both
+outside vertices are leaves. Each of the two marked classes
+has an interior count at its own end and either one or the full
+count at the other. Use two selected records in each of these
+classes and one elsewhere. Use the two-record detours at both
+ends, each employing the other marked class as its partner.
+A leaf whose exception was removable with one record instead
+may use that simpler detour. In either marked class the choice
+at its extreme end is forced and the choice at its interior
+end is allowed to be either one or two. These values meet
+both monotonicity inequalities across the internal edge, which
+is maximal because the vectors differ. The leaf preparations and
+restorations can be done successively, with the two boundary
+replacements glued to the same main step as before.
+Indeed each leaf meets only its own neighbour. Forest gluing allows
+the two preparations independently once the selected counts on the
+changing interval have been chosen.
+\end{itemize}
+For \(n=1\) the single projection change needs one record in each
+class. This completes the upper bounds.
+
+\paragraph{Examples attaining the bounds.}
+The triangle has width at least four from the two parity classes
+of the binary cube. Indeed each two-way report contains every
+pair once, forcing the value of a third bit to alternate in both
+other directions.
+
+For \(n=2\) take class sizes \((2,2,1,1)\), both oriented count
+vectors \((1,2,1,1)\) and total \(R=4=U-1\). Only a common
+decrease by one is possible in addition to the original projection,
+by the singleton and upper tests. The old unit of lost overlap
+is forced in class one, and the new one in class two. Thus the
+two projections share no record in either of those classes or
+in the singleton classes. All six records must change.
+
+For \(n=5\) keep exactly two branches with distinct indices in
+the twelve-record tree example of Theorem~\ref{jf:sharp}.
+The argument forces all three records to change in each marked
+class, and at least one in each remaining class by the change
+at the centre. This gives eight.
+
+For \(n=8\) omit the two occurrences of \(B_4\) from the
+ten-vertex path example of Theorem~\ref{jf:sharp}, giving the new
+edge \(B_3X_2\) its maximum total. Its count difference has two
+zeros and two entries of opposite signs, so the same proof still
+forces a common choice of the central shift. Classes one and two
+require three changes apiece, class three requires two and class
+four at least one, giving nine. Fixing extra vertices at zero
+extends every lower bound to longer paths.
+\end{proof}
+
+\section{Two ways to force a large move}\label{jf:lower}
+
+Throughout the rest of the argument the graph is \(D_n\). A level
+means all tables in the fibre with a specified value of \(h=c(uv)\).
+Its class sizes are determined by \(h,c(u),c(v)\) and the total.
+The two examples illustrate consecutive levels differing by one and
+by two respectively. Here all class counts refer to the original
+bits, without the orientation of Section~\ref{jf:section}.
+
+\subsection{A fibre with exactly two tables}
+
+\begin{proposition}\label{jf:sample}
+For even \(n\ge2\) there is a fibre on \(D_n\) consisting of exactly
+two tables, each with \(n+2\) rows, whose supports are disjoint.
+\end{proposition}
+\begin{proof}
+Index the first table by \(0\le j\le n+1\) and put
+\[
+ u=[j=0],\quad v=[j\text{ odd}],\qquad
+ x_i=\begin{cases}
+    [i\text{ odd}] & j=0,\\
+    [j\le i]& j\ge1.
+ \end{cases}
+\]
+Here brackets give the indicator of a statement. Complement \(v\)
+to obtain the other table. Their report is
+\begin{align*}
+ c(1)&=n+2,& c(u)&=1,& c(v)&=(n+2)/2,\\
+ c(x_i)&=i+[i\text{ odd}],&
+ c(ux_i)&=[i\text{ odd}],& c(vx_i)&=\lceil i/2\rceil,\\
+ c(x_ix_{i+1})&=i &&(1\le i<n).
+\end{align*}
+In any realization, the \(ux_i\) counts identify the entire path
+word on the unique row with \(u=1\). Remove that row. Among the
+remaining \(n+1\) rows the \(i\) ones at site \(i\) all persist
+at site \(i+1\), since the singleton and joint counts both equal
+\(i\). Thus there is one row of each threshold type, including the
+all-zero type. Denote their \(v\) bits by \(w_1,\ldots,w_{n+1}\),
+and that of the removed row by \(w_0\). Then
+\[
+      \sum_{j=1}^{i}w_j=\lceil i/2\rceil-w_0[i\text{ odd}].
+\]
+Consecutive differences give \(w_i=1-w_0\) at odd sites and
+\(w_i=w_0\) at even sites. The total for \(v\) gives
+\(w_{n+1}=1-w_0\). The two choices disagree on the last free bit
+of every distinct \((u,x_1,\ldots,x_n)\) word.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{c@{\qquad}c@{\quad}c@{\qquad}cc}
+\toprule
+\(j\)&\(u\)&\(x_1x_2x_3x_4x_5x_6\)&\(v\) at \(h=0\)&\(v\) at \(h=1\)\\
+\midrule
+0&1&\texttt{101010}&0&1\\
+1&0&\texttt{111111}&1&0\\
+2&0&\texttt{011111}&0&1\\
+3&0&\texttt{001111}&1&0\\
+4&0&\texttt{000111}&0&1\\
+5&0&\texttt{000011}&1&0\\
+6&0&\texttt{000001}&0&1\\
+7&0&\texttt{000000}&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+For six sites each of the last two columns completes the table.
+Changing just that bit in fewer than eight rows cannot take us
+between the two realizations, even if intermediate steps may change
+every column.
+
+\subsection{Five sites that forbid the intermediate count}
+
+\begin{proposition}\label{jf:force}
+For \(n\ge6\), \(\mu(D_n)\ge 2n-6\).
+\end{proposition}
+\begin{proof}
+Put \(M=n-5\ge1\). The two class-size vectors in order \(00,11,01,10\)
+are
+\[
+       (M,0,M+2,2)\quad\text{and}\quad(M+2,2,M,0).
+\]
+They give the same total \(2M+4\) and counts \(c(u)=2,c(v)=M+2\).
+Thus \(h\) can only be \(0,1,2\). At a site the class counts of ones
+in any realization differ from those at \(h=0\) by a vector of the
+form \((t,t,-t,-t)\) because \(c(x_i),c(ux_i),c(vx_i)\) are fixed.
+
+On the first \(M\) sites the count vectors are
+\((a_i,0,a_i,0)\), where
+\[
+       a_i=\begin{cases} M-i+1 & i\text{ odd},\\ i & i\text{ even}.\end{cases}
+\]
+These counts are forced even at a putative intermediate level, since
+\(t\) and \(-t\) must both be nonnegative. On the edge out of
+\(i<M\) prescribe two joint ones for odd \(i\) and zero for even
+\(i\). The two consecutive counts in either active class sum to
+\(M+2\) and \(M\), respectively. It follows that on odd edges the
+smaller active class of size \(M\) must supply both joint ones,
+while the larger supplies none. These choices pass the interval
+tests.
+
+Append five sites \(F,H,E,L,L\), with the following counts at \(h=0\).
+\[
+\begin{array}{c|rrrr}
+ &00&11&01&10\\ \hline
+ H &M&0&1&1\\
+ E &0&0&1&1\\
+ L &0&0&M+1&1\\
+ F\ (M\text{ even}) &M&0&1&1\\
+ F\ (M\text{ odd}) &M&0&M+1&1
+\end{array}
+\]
+At \(h=2\) add \((1,1,-1,-1)\) at all five sites. On the four
+appended edges prescribe, in order, \(M+1,2,2,M+1\) joint ones.
+Both outer edges have feasible interval \([M,M+2]\) at either
+level, and the two inner edges attain their maximum. On the edge
+joining site \(M\) to \(F\), prescribe \(M\) for even \(M\) and one
+for odd \(M\). The feasible intervals for even \(M\) are
+\([M,M+1]\) at \(h=0\) and \([M-1,M]\) at \(h=2\).
+For odd \(M\) both intervals are \([1,2]\). Hence both levels
+exist by gluing along the path.
+
+Suppose \(h=1\). At each appended site \(t\in\{0,1\}\) by the
+second and fourth classes. At \(H\), taking \(t=1\) fills both
+classes \(00,11\) and empties the other two. The joint count on
+\(FH\) would then be \(M\) or \(M+2\) according to \(t_F\).
+Hence \(t_H=0\). On \(LL\), if either end has \(t=0\), it fills
+the two opposite classes, again giving \(M\) or \(M+2\). Thus
+both \(L\)'s have \(t=1\). But \(HE,EL\) have maximal totals
+and the two vectors on each edge differ in just one coordinate
+at the reference level. Unequal changes would strictly increase
+the sum of the four absolute differences, lowering the maximum.
+Thus \(t_H=t_E=t_L\), a contradiction.
+
+It remains to rule out even one common row at levels zero and two.
+In an active class of size \(M\) there are no \(00\) pairs on
+the first \(M\) sites, and on even edges the bits must differ.
+A row with \(11\) on an odd edge cannot contain \(11\) on any
+later odd edge. The next even edge forces a zero, and the absence
+of \(00\) then forces a one, continuing alternately. Thus
+\(2\lfloor M/2\rfloor\) distinct rows meet odd edges in \(11\).
+
+For even \(M\) this accounts for every row. For odd \(M\), the
+single row left over has a one at site \(M\), since that site
+has count one and every earlier occurrence of \(11\) forces a
+zero there. In the smaller class site \(F\) is full, so this row
+gives \(11\) on the joining edge. No larger active class supplies
+\(11\) on any of the edges just used. The two remaining classes
+are each empty at one of the levels. Every crossing between the
+levels must therefore replace \(2M+4=2n-6\) rows.
+\end{proof}
+
+\section{How to pass between levels}\label{jf:deleted}
+
+At one level, Theorem~\ref{jf:sharp} already gives a path of moves
+of degree at most ten. It is enough to find one pair of realizations
+bridging each pair of consecutive attainable levels. We first give
+a bound that requires no optimization of this choice, then refine it
+for each of the two possible step sizes.
+
+\subsection{Choosing compatible edge tables}
+
+We continue to use the original bits \(x_i\) on the path. The two classes \(00,11\) are called growing and the two
+classes \(01,10\) shrinking when \(h=c(uv)\) increases.
+
+\begin{proposition}\label{jf:linear}
+Consecutive attainable values of \(h\) differ by one or two.
+For \(n\geq1\),
+\[
+             \mu(D_n)\leq\max\{10,\ 4+8\lfloor n/2\rfloor\}.
+\]
+\end{proposition}
+\begin{proof}
+Tables at a fixed \(h\) are connected with degree at most ten by
+Theorem~\ref{jf:sharp}. Take two different attainable values of \(h\)
+and work in increasing order. From a reference table write \(\Delta\)
+for the change in \(h\), and \(t_i\) for the change in \(c(uvx_i)\).
+Writing \(\sigma_g=1\) on growing classes and \(-1\) on shrinking
+classes, class sizes and singleton counts change by
+\(\sigma_g\Delta,\sigma_g t_i\), respectively. These formulas follow
+from the fixed separate margins involving \(u,v\).
+
+The bounds on the class sizes and singletons give intervals on
+\(\Delta,t_i,t_i-\Delta\). The edge tests give intervals on
+\(t_i-t_j,t_i+t_j-\Delta\). Indeed the original total joint count
+\(R\) stays fixed. Writing each class upper bound as
+\(\min(A,B)=(A+B-|A-B|)/2\), its summed linear part is constant
+and its absolute terms depend only on \(t_i-t_j\). Similarly,
+the lower bound uses
+\((A+B-N_g)^+=(A+B-N_g+|A+B-N_g|)/2\).
+Its summed linear part is constant and the absolute terms depend
+only on \(t_i+t_j-\Delta\). The tests suffice by forest gluing.
+
+Put \(w_i=2t_i-\Delta\) for the changes to a higher target.
+The interval arguments, up to factors of two, are now
+\(\Delta,w_i\pm\Delta,w_i\pm w_j\). Set \(d=1\) if \(\Delta\)
+is odd and \(d=2\) otherwise. Take a step replacing \(\Delta\) by \(d\)
+and \(w_i\) by \(d\operatorname{sgn}(w_i)\). Every argument stays
+between zero and its target, since each nonzero \(w_i\) has magnitude
+at least \(d\) and contributions of opposite signs cancel in the step.
+Parity is preserved in the sense needed for
+\(a_i=(d+d\operatorname{sgn}(w_i))/2\) to be integral. In the odd
+case no \(w_i\) vanishes. Thus a feasible step increases \(h\) by
+\(d\) and \(c(uvx_i)\) by \(a_i\in\{0,d/2,d\}\).
+Repeat from the new table until reaching the target value of \(h\).
+
+For this one step, complement individual \(x_i\)'s throughout the
+fibre as necessary to replace every \(a_i=d\) by zero. This operation
+is reversible and preserves move degrees. After the complements
+all \(a_i=0\) if \(d=1\), and \(a_i\in\{0,1\}\) if \(d=2\).
+
+Fix an edge \(ij\) and write \(a=a_i,b=a_j\). In each class call
+the smaller of its two sizes the base size, attained in the old
+table for growing classes and the new table for shrinking classes.
+The larger margins increase the base size by \(d\) and its singleton
+counts by \(a,b\). Write \([l_g,u_g]\) for the base overlap interval
+and \([\widehat l_g,\widehat u_g]\) for the larger one. Put
+\[
+                 l=(a+b-d)^+,\qquad u=\min(a,b).
+\]
+For each integer \(c\in[l,u]\) we can take any base overlap \(r\)
+and the larger overlap \(r+c\). In the order \(11,10,01,00\)
+the larger cell counts minus the base counts are
+\begin{equation}\label{jf:cells}
+                   (c,\ a-c,\ b-c,\ d-a-b+c).
+\end{equation}
+
+We choose old and new overlaps with the required common total \(R\).
+If \(R\in[\sum_g l_g+2l,\sum_g u_g+2u]\), write it as a sum of
+four base overlaps and two integers in \([l,u]\). Use those same
+two increments in the two growing classes and in the two shrinking
+classes. The base edge counts are then dominated cellwise by the
+larger counts.
+
+If \(R<\sum_g l_g+2l\), take all four base overlaps equal to their
+lower endpoints. In each pair of classes of the same sign choose
+increments \(c_g\) with
+\[
+ \widehat l_g-l_g\leq c_g\leq l,\qquad
+ \sum_{\text{pair}}c_g=R-\sum_g l_g.
+\]
+These intervals suffice because each sign pair occupies the larger
+sizes in one of the feasible tables. Also \(\widehat l_g-l_g\)
+is between zero and \(a+b-d\), in either order. In particular
+the chosen large overlaps are possible, since both the lower
+endpoint and the increment \(l\) are possible. The case
+\(R>\sum_g u_g+2u\) instead uses all base upper endpoints and
+increments in \([u,\widehat u_g-u_g]\) with sum
+\(R-\sum_g u_g\) on each pair. Here \(\widehat u_g-u_g\)
+is between \(a\) and \(b\).
+
+It follows from \eqref{jf:cells} that in any class the base edge
+table can exceed the larger one in at most one cell. For \(a=b=0\)
+only \(11\) can have a deficit, at most \(d\). For \(d=2\) and
+\(\{a,b\}=\{0,1\}\) the deficit is at most one, in a cell whose
+bit at the end with increment zero is one. For \(a=b=1\) there
+is no deficit.
+
+We now bound how many base records can fail to be common along the
+whole path. For one class use a directed network with two nodes
+at each path position, one for each bit. From one position to the
+next give each arc capacity equal to the smaller of its two cell
+counts. Connect a source and sink at the ends using the base
+counts of both zeros and ones, respectively, at the first and last
+sites. Each such count is dominated by its counterpart at the
+larger size.
+The base edge tables themselves give a flow \(f\) of the base size
+before lowering the capacities. Write \(c\) for the lowered capacities.
+For any source--sink cut, the base size minus its capacity is
+\[
+          \sum_{\text{outgoing}}(f-c)-\sum_{\text{incoming}} f .
+\]
+In two consecutive path edges the first sum receives at most \(d\).
+Indeed, if the middle increment is zero, a positive contribution
+from the first edge requires the middle one-node on the sink side,
+while a contribution from the second requires it on the source
+side. If the middle increment is one then \(d=2\) and each
+contribution is at most one. A lone edge contributes at most \(d\).
+Pairing the path edges consecutively therefore bounds the loss by
+\(d\lfloor n/2\rfloor\).
+
+By integral max-flow and path decomposition we can retain at least
+\(\max(0,N^{\rm base}_g-d\lfloor n/2\rfloor)\) common complete
+records in a class of base size \(N^{\rm base}_g\).
+Subtract the common paths from both sets of local counts and glue
+the two nonnegative residual systems separately. Doing this in all
+four classes leaves at most \(2d+4d\lfloor n/2\rfloor\) records to
+replace. We can first reach the chosen old realization at fixed
+\(h\). Since \(d\le2\), this proves the bound.
+\end{proof}
+
+\subsection{Sharp one-unit bridges}\label{jf:unitsharp}
+
+\begin{proposition}\label{jf:unitexact}
+Let \(n\ge1\). In a fibre of \(D_n\) having \(h_0\) and \(h_0+1\) as
+attainable values of \(h=c(uv)\), there are realizations at those values joined
+by a single move of degree at most
+\[
+                            2\lfloor n/2\rfloor+2 .
+\]
+\end{proposition}
+\begin{proof}
+Choose a pair of feasible projections at these heights with
+\(a_i\in\{0,1\}\) as in Proposition~\ref{jf:linear}. Complement
+each \(x_i\) of increment one, so all increments are zero. We
+will optimize over such pairs, applying this normalization separately
+to each pair. The complements are reversible permutations of the set of row types.
+
+In class \(g\) write \(b_g\) for the base size, namely the smaller
+of the two sizes. The normalized singleton counts \(A_{ig}\) agree
+at the two projections. For an edge \(ij\) write
+\[
+    l_g=(A_{ig}+A_{jg}-b_g)^+,\qquad
+    m_g=\min(A_{ig},A_{jg}),\qquad
+    S=\sum_g m_g-R,\qquad D=\bigg(\sum_g l_g-R\bigg)^+ ,
+\]
+where \(R\) is the normalized joint total. The upper bounds are the
+same in both tables. Enlarging a class by one reduces its lower
+bound by one precisely when \(l_g>0\). Hence \(0\le D\le S\)
+and \(D\le2\), since each table has just two enlarged classes.
+Choose a pair minimizing \(\sum D\) over all edges.
+Call an edge high if \(D=2\), and ordinary otherwise.
+
+For \(D=0\), take the same overlaps in both tables, as in
+Proposition~\ref{jf:linear}. For \(D>0\), take base overlaps
+\(r_g=l_g\), reducing the overlap in the enlarged table by one
+in \(D\) chosen classes of each sign pair. The sign pairs are the
+two growing classes and the two shrinking classes. Feasibility
+ensures enough eligible classes \(g\) with \(l_g>0\) in each pair.
+The only cell in which the base table exceeds the enlarged one is
+then \(11\), by one in each chosen class.
+
+\paragraph{Exchanges at one or two positions.}
+Fix a sign pair \(P\) and let \(Q\) be the other. At a position \(i\)
+with positive counts in both classes of \(P\), we may try decreasing
+these two counts by one and increasing the other two by one in the
+projection where \(P\) has base sizes. For growing \(P\) this reduces
+the old \(c(uvx_i)\) by one. For shrinking \(P\) it increases the
+new one by one. The singleton bounds hold. After the adjustment we
+complement the position, restoring zero increment. This gives an
+admissible competitor in the original optimization since the
+complements can first be undone to recover the original variables.
+
+On an incident edge \(ij\) the lower test before complementation
+is automatic since its corrected sum becomes the one at the
+opposite projection. Put
+\[
+ z=\#\{g\in P:A_{ig}\le A_{jg}\},\qquad
+ y=\#\{g\in Q:A_{ig}<A_{jg}\}.
+\]
+The upper bound drops by \(z-y\), so the test is \(z-y\le S\).
+After complementing, the count at \(i\) is
+\(b_g+\mathbf1_{\{g\in P\}}-A_{ig}\), and the joint total becomes
+\(\sum_g A_{jg}-R\). Thus the new edge deficit is
+\begin{equation}\label{jf:unitexchange}
+                  D'=(z-S)^+\le (2-S)^+ .
+\end{equation}
+Indeed the new sum of base lower bounds is
+\(\sum_g(A_{jg}-A_{ig})^++z\).
+
+A high edge has all four counts positive at both ends and \(S\ge2\).
+Either exchange at one end works on this edge and erases its deficit.
+Thus no terminal edge is high. Every neighbour of a high edge
+has \(S\le1\), since otherwise an exchange at the shared vertex
+would strictly improve the objective. In particular high edges
+cannot be consecutive. If a neighbour has \(S=1\), both exchange
+choices must fail there, otherwise erasing the high deficit costs
+at most one. In both tests failure requires \(z=2,y=0\), forcing
+identical positive endpoint vectors \(A_i=A_j=A\) on this neighbour.
+
+We also need a simultaneous exchange at the two ends of an edge
+with \(S\le1\) and positive counts in all classes at both ends.
+Before complementation the sum of the upper bounds is unchanged,
+since each minimum in \(P\) decreases by one and each in \(Q\)
+increases by one. Complementing both ends also preserves upper
+slack, since each minimum and the joint count undergo the same
+inclusion-exclusion correction after summing over classes.
+Thus the adjusted deficit is at most \(S\). For \(S=0\) feasibility
+on this edge is automatic. For \(S=1\) we need only the case of
+equal endpoint vectors \(A\). Then feasibility before complementation
+holds if at least one of the four adjusted intervals has positive
+width. Their widths are
+\[
+         \min(A_g-1,b_g-A_g+1) \quad(g\in P),\qquad
+         \min(A_g+1,b_g-A_g) \quad(g\in Q).
+\]
+They all vanish only if \(A_g=1\) on \(P\) and \(A_g=b_g\) on \(Q\).
+
+Consequently two high edges cannot be separated by just one edge,
+unless the total number of records is six. Indeed the simultaneous
+exchange through the intervening edge would remove both high
+deficits and create at most one there. At slack one both choices
+could fail only when \(A_g=b_g=1\) in all four classes. This
+exception requires \(n\ge4\) and the claimed bridge then follows
+by replacing the entire table. We henceforth exclude this case.
+
+\paragraph{Choices on ordinary edges.}
+Consecutive edges with \(D=1\) have a common eligible class in each
+sign pair. Otherwise, for a pair \(P\) with disjoint choices, both
+its counts at the shared vertex are positive. On an edge with
+\(S=1\) we have \(l_g=m_g\) in every class. An ineligible class
+of \(P\) there has zero count at the other endpoint, so \(z\le1\).
+When \(S\ge2\) we already have \(z\le S\). The exchange for \(P\)
+at the shared vertex is therefore feasible on both edges and
+eliminates both deficits, contrary to minimality.
+
+Use the four directed path networks from Proposition~\ref{jf:linear}.
+We record two facts about an ordinary edge \(F\) immediately next to
+a high edge \(H\). Such an edge will be called a flank.
+\begin{enumerate}
+\item We may give every flank its full base capacities without
+increasing the maximum common flow. For \(D_F=0\) they already
+agree with the common capacities. For \(D_F=1\) we have \(S_F=1\),
+equal positive vectors \(A\) and \(l_g=m_g\), so necessarily
+\(A_g=b_g\) in every class. The entire base flow at \(F\) is on
+the \(11\) arc. The edge \(H\) already limits the total common
+flow in class \(g\) to at most \(b_g-1\), since its \(11\)
+capacity is reduced by one. Thus the possible reduction of the
+\(11\) capacity at \(F\) to \(b_g-1\) is redundant. The same
+reason applies to all such flanks at once.
+\item If a further ordinary edge \(K\) immediately beyond \(F\)
+has \(D_K=1\), every class eligible on \(K\) has positive base
+overlap on \(F\). At \(S_F=0\) the overlap is the minimum of
+two positive counts. At \(D_F=1\) the preceding argument suffices.
+In the remaining case \(S_F=1,D_F=0\), the endpoint vectors of
+\(F\) agree. If the base overlap in an eligible class \(g\) were
+zero, these two equal counts would have to be one, since the
+total upper slack is one. Then \(b_g\ge2\), and eligibility on
+\(K\) forces the far count on \(K\) to be \(b_g\).
+Exchange simultaneously through \(F\), taking \(Q\) to contain
+\(g\). Its adjusted interval on \(F\) has positive width since
+\(A_g=1<b_g\). On \(K\) we have \(y\ge1\), so \(z-y\le1\le S_K\).
+The exchange kills the high deficit, creates at most one on \(F\),
+and does not increase the deficit of \(K\), a contradiction.
+\end{enumerate}
+
+\paragraph{Cut estimate in one sign pair.}
+In each class fix a cut of the network with the redundant flank
+constraints removed. A hit is a chosen unit deficit on a \(11\)
+arc leaving the cut. The loss of common records is bounded by
+counting the hits and subtracting the base flow on incoming arcs.
+Consecutive edges cannot both be hit in a class. Two hits in the
+same class separated solely by edges with positive base overlap
+there entail a penalty of at least one, since the bit-one nodes
+must cross back from the sink side to the source side.
+
+We show the two classes of each sign pair lose at most \(n/2\)
+in total. All reduction choices below can be made before the cuts
+are taken. If there are no high edges, partition the \(n-1\) edges
+into consecutive pairs and a possible final singleton. Within
+each pair choose a common class for the reductions when both
+edges have \(D=1\). Each pair or singleton has at most one hit
+in the sign pair, giving at most \(\lceil(n-1)/2\rceil\).
+
+Otherwise divide the ordinary edges into gaps between successive
+high edges and the two exterior gaps. Give each gap half the
+charge for hits on its bounding high edges. The high edges are
+neither terminal nor consecutive, so each exterior gap has at
+least one edge and each interior gap has at least two.
+
+First consider an interior gap with \(g\ge3\) edges. The two
+flanks have no outgoing deficits. Among the \(L=g-2\) edges
+remaining, split each run of \(D=1\) into consecutive pairs
+and a possible singleton. Call the number of these blocks \(B\).
+Choose one eligible class per sign pair throughout each block.
+Every block contributes at most one hit to the sign pair.
+Call an end active if the edge adjacent to its flank belongs to
+a block, and let \(t\) count the active ends. When \(L=1\), the
+same edge can make both ends active.
+
+The two half high-edge charges and the blocks give at most \(2+B\).
+For every active end we can save at least \(1/2\) from that bound.
+If its end block has no hit, the unused unit covers even two such
+savings. Otherwise, in the class hit on that block, either the
+bounding high edge has no hit, leaving \(1/2\) unused, or the
+intervening edges have positive base overlap in this class. This
+uses the second flank fact and, if needed, the common choice
+inside the block. An incoming arc then pays at least one.
+Savings at the two ends can be taken together, since even when
+the end blocks coincide the incoming arcs lie on opposite sides
+of the hit.
+
+If there are \(k\) runs, the number of zero-deficit edges among
+these \(L\) edges is at least \(k+1-t\). Hence \(2B-t\le L-1\),
+by charging at most one rounding unit for each run. This also
+holds with no runs since \(L\ge1\). The charge to the gap is
+therefore at most
+\[
+                       2+B-t/2\le (g+1)/2 .
+\]
+
+If \(g=2\), the two flanks meet at one vertex. In each sign pair
+there is a class with positive base overlap on both flanks.
+Indeed, if both have \(S=0\), the shared vertex must have at least
+one positive count in each sign pair. Otherwise use the pair with
+both counts zero for an exchange at its neighbour on a high edge.
+Then \(z=0\) on that flank, so both deficits become zero.
+If either flank has \(S=1\), the shared vertex has four positive
+counts and both flanks have positive minima. A slack-one flank
+can lose at most one positive base overlap. If both have slack
+one their endpoint vectors and joint totals coincide, so choose
+the same base overlaps in both. This proves the assertion.
+In the persistent class two bounding high hits require an incoming
+penalty. Thus this class contributes at most \(1/2\), and the other
+at most one, giving \((g+1)/2\) again.
+
+For an exterior gap of \(g\ge1\) edges discard its sole flank,
+leaving \(L=g-1\) edges. Use the same blocks and let \(t\in\{0,1\}\)
+record activity at the end adjacent to the flank. There are now
+at least \(k-t\) zero-deficit edges, so \(2B-t\le L\). The charge
+is at most \(1+B-t/2\le(g+1)/2\), including \(L=0\).
+The sum of \(g+1\) over all gaps is \(n\).
+Thus the two classes in either sign pair together lose at most
+\(\lfloor n/2\rfloor\) common rows, by integrality. Restoring the
+two compulsory records from the shrinking classes proves the claim.
+\end{proof}
+
+\section{Why a missing level saves five sites}\label{jf:two}
+
+\begin{proposition}\label{jf:gapcost}
+Suppose two consecutive attainable heights differ by two.
+They admit a bridge of degree at most \(\max\{4,2n-6\}\).
+\end{proposition}
+
+Consider a two-unit step, keeping its two values of \(h\) fixed.
+Among all pairs of feasible projections whose changes
+\(a_i\) lie in \(\{0,1,2\}\), choose one minimizing the number of
+indices where \(a_i\ne1\). Such a pair exists by Proposition~\ref{jf:linear}.
+We are free to choose the old and new projections because all tables
+at fixed \(h\) are connected at cost at most ten.
+
+Complement as before so every increment is zero or one.
+Minimality is preserved, since a complement interchanges zero and
+two. At each position of increment zero the original bit has the same count
+\(A_{ig}\) in class \(g\) at both projections.
+
+Call the smaller class sizes \(b_g\). The total number of records is
+\(4+\sum_g b_g\). Write \(A_{ig}\) for the old singleton count in
+class \(g\) at site \(i\), and call the normalized step there \(a_i\).
+
+\subsection{The intermediate height test}
+
+\begin{lemma}\label{jf:longrun}
+If at least two \(b_g\)'s are positive and the intermediate value
+of \(h\) is unattainable, then some run of consecutive positions
+with \(a_i=1\) has at least five vertices.
+\end{lemma}
+\begin{proof}
+At the putative intermediate value set \(t_i=0\) where \(a_i=0\)
+and choose \(t_i\in\{0,1\}\) where \(a_i=1\), measuring all changes
+from the old projection. Both choices in the latter case obey
+the singleton bounds. On an edge with both increments zero the
+corrected sum lies between its two feasible endpoint values,
+and the difference does not change. On a mixed edge each of
+the two interval arguments is individually one of its two
+endpoint values. Thus these edges impose no restriction on the
+choices. Each run of ones may be solved independently.
+
+On such a run let \(A_{ig}\) be the original class counts at
+the old projection. Put
+\[
+ p_{ig}=
+ \begin{cases}
+      A_{ig}&g\text{ growing},\\
+      b_g+1-A_{ig}&g\text{ shrinking}.
+ \end{cases}
+\]
+In particular \(0\leq p_{ig}\leq b_g\). At the intermediate
+value each class has size \(b_g+1\), and the counts after
+complementing the shrinking classes are \(p_{ig}+t_i\).
+
+For an edge \(ij\) of the run write \(S=U-R,\ T=R-L\) for
+the upper and lower slacks at the old projection, using the
+original bits. The width of a single overlap interval is the
+minimum of the two singleton counts and their two complements.
+In shrinking classes both singleton counts are \(b_g+1-p\)
+at size \(b_g+2\). Thus
+\begin{equation}\label{jf:slackwidth}
+ S+T=2+\sum_g\min(p_{ig},p_{jg},b_g-p_{ig},b_g-p_{jg}).
+\end{equation}
+The admissibility tests at the intermediate value are exactly
+\[
+\begin{array}{c|l}
+ (t_i,t_j)&\text{necessary and sufficient condition}\\ \hline
+ (0,1)&\#\{g:p_{ig}>p_{jg}\}\geq2-S\\
+ (1,0)&\#\{g:p_{ig}<p_{jg}\}\geq2-S\\
+ (0,0)&\#\{g:p_{ig}+p_{jg}>b_g\}\geq2-T\\
+ (1,1)&\#\{g:p_{ig}+p_{jg}<b_g\}\geq2-T
+\end{array}
+\]
+Indeed, for a mixed choice the corrected sum is unchanged.
+In row one, the absolute terms in the upper test change from
+\(|p_{ig}-p_{jg}|\) to \(|p_{ig}-p_{jg}-1|\).
+Their total increases by four minus twice the indicated count.
+For an equal choice the difference is unchanged. In row three
+the absolute terms in the lower test change from
+\(|p_{ig}+p_{jg}-b_g|\) to \(|p_{ig}+p_{jg}-b_g-1|\).
+Changing the sign of the unit gives the other two rows.
+
+If \(S\geq2\), both mixed pairs work. If \(T\geq2\), both
+equal pairs work. In either case neither end is forced. Otherwise
+\eqref{jf:slackwidth} gives \(S=T=1\) and at least one extreme
+value in each class at one end of the edge. There is still a
+feasible pair, since failure of all four tests would give
+\(p_i=p_j\) and \(2p_i=b\), contradicting extremality in a
+positive class.
+
+If the edge forces \(t_j=0\), the first and fourth tests fail,
+so \(p_i\leq p_j\) and \(p_i+p_j\geq b\) entrywise. Together
+with extremality in every class this gives \(p_j=b\).
+Similarly a forced \(t_j=1\) gives \(p_j=0\).
+The same statements apply at \(i\).
+
+A run of one or two vertices is now feasible. In a run of three,
+incompatible forces at the middle vertex would make its vector
+simultaneously \(0\) and \(b\), which is impossible. For a run
+of four, the two outer edges prescribe nonempty sets of possible
+values at the two inner vertices. If at most one such set is
+a singleton, the middle edge admits a compatible pair, since
+it cannot force a value contrary to a value already forced at
+one of its ends. If both are singletons, the two prescribed
+values are compatible as well. For \(00\) the inner vectors
+are \(b,b\), for \(11\) they are \(0,0\), and for \(01,10\)
+they are \(b,0\) and \(0,b\), respectively. In each case
+the corresponding test is met in every positive class, of
+which there are at least two.
+
+If all runs had length at most four, these choices and forest
+gluing would give a feasible intermediate table, a contradiction.
+\end{proof}
+
+\subsection{Why some positions must move together}
+At a position of increment zero, consider decreasing the old
+\(c(uvx_i)\) by one, keeping the new value fixed. The singleton
+bounds permit this unless \(A_{ig}=0\) for some growing class.
+Indeed the shrinking classes in the old table have two spare
+places compared with their smaller sizes. Likewise increasing
+the new \(c(uvx_i)\) by one is permitted by singleton bounds unless
+\(A_{ig}=0\) for some shrinking class. Call these two obstructions a
+growing and a shrinking zero, respectively. Call a position free
+if it has neither.
+
+For either proposed adjustment, all sum constraints move towards
+the other projection. The same is true of all difference constraints
+on edges to positions of increment one. Explicitly on such an edge
+the difference and the corrected sum \(t_i+t_j-\Delta\) both
+decrease by one from old to new, writing the zero end first.
+On edges between positions of increment zero the corrected sum
+decreases by two, so changing either or both ends is admissible
+for this constraint. The only possible obstruction besides a
+singleton bound is therefore an upper overlap bound on an edge
+between two positions of increment zero when just one end adjusts.
+
+On such an edge \(ij\), write
+\[
+        m_{ij,g}=\min(A_{ig},A_{jg}),\qquad
+        S_{ij}=\sum_g m_{ij,g}-R_{ij}.
+\]
+Form two directed graphs on the positions of increment zero. In the
+first put an arc \(i\to j\) if decreasing the old coordinate at \(i\)
+alone violates the upper bound on \(ij\). In the second use the
+increase of the new coordinate instead. The amount by which the
+upper bound drops for the first test is
+\[
+ 2-\#\{g\text{ growing}: A_{ig}>A_{jg}\}
+   -\#\{g\text{ shrinking}: A_{ig}<A_{jg}\}.
+\]
+For the second test interchange growing and shrinking. An arc
+occurs precisely when the drop exceeds \(S_{ij}\). In particular
+every arc has \(S_{ij}\le1\). On an arc with \(S_{ij}=1\) of the
+first graph, all growing counts at the head are at least those at
+the tail. Thus such an arc cannot take a position without a growing
+zero to one with a growing zero. The analogous assertion holds in
+the second graph for shrinking zeros. If both graphs have an arc
+in the same direction, then at \(S_{ij}=1\) the count vectors are
+identical, and at \(S_{ij}=0\) they differ in at most two entries.
+
+In the first graph every position must reach a growing zero.
+Otherwise start at a counterexample and adjust the old coordinates
+at all positions reachable from it, including itself. Singleton
+bounds hold, and closure under arcs ensures the upper bounds.
+This strictly reduces the number of zero increments, contradicting
+minimality. In the second graph every position must similarly reach
+a shrinking zero. For each graph keep one outgoing arc along a
+shortest such path at each position without its required zero,
+and none at the other positions. Take the undirected components of
+the union of the retained arcs. Each is an interval, possibly one
+vertex. Regard every position of increment one as a separate
+singleton component.
+
+\subsection{Accounting for the four cuts together}
+Choose the base and larger edge tables as in
+Proposition~\ref{jf:linear}, then fix any one cut in the path
+network of each class. Write \(q_{ig}=1\) if the node for bit one
+at \(i\) in class \(g\) is on the source side of its cut, and zero
+otherwise. We bound the sum of the four base sizes minus their
+four cut capacities. End arcs give no positive contribution.
+
+On a boundary edge between components, use just the nonnegative
+outgoing deficits \(f-c\) from the preceding proof, dropping all
+incoming penalties. Say a class is hit on that edge if its
+outgoing deficit is positive. Let \(\lambda\) be the sum over
+classes of these outgoing deficits. At any zero-increment end a
+hit uses its bit-one node, and in particular requires \(A_{ig}>0\).
+A hit on the left boundary of a zero-increment interval requires
+\(q_{ig}=0\) at the leftmost vertex, and one on the right boundary
+requires \(q_{ig}=1\) at the rightmost vertex.
+
+On a boundary edge with both increments zero, divide the outgoing
+deficits equally between its endpoints. On a mixed edge charge
+them entirely to the end of increment zero. There is no deficit
+when both increments are one. Each boundary charge is therefore
+at most one per hit class, and no charge goes to a position of
+increment one.
+
+An endpoint with a growing or shrinking zero has charge at most
+two. Indeed, before restricting to the cut the total deficits agree
+in the two sign pairs. In the low case these deficits are \(l-c_g\)
+and in the high case \(c_g-u\), with the same sum in each pair
+by~\eqref{jf:cells}. A zero excludes one of the two classes of its
+sign. Its pair then contributes at most two on a zero--zero edge
+and one on a mixed edge, which gives the claim after charging.
+
+On an internal edge \(ij\) of a zero-increment component, with
+\(i\) to the left, the total contribution to the cut bound is at most
+\begin{equation}\label{jf:saving}
+     2S_{ij}-\sum_{g:q_{ig}=0,\ q_{jg}=1}m_{ij,g}.
+\end{equation}
+To verify this put \(e_g=m_{ij,g}-r_g\) for the base overlap and
+\(\widehat e_g=m_{ij,g}-\widehat r_g\) for the larger overlap.
+Both are nonnegative, and the sum of all eight numbers is
+\(2S_{ij}\), by summing over old and new tables.
+Only \(11\) can give an outgoing deficit, at most
+\(\widehat e_g\). When \(q_{ig}=0,q_{jg}=1\) that arc instead
+enters the cut and contributes \(-r_g=-m_{ij,g}+e_g\).
+Discarding other incoming penalties proves~\eqref{jf:saving}.
+
+Consider a zero-increment component \(C\) with \(b\) internal edges
+having \(S_{ij}=0\) and \(s\) having \(S_{ij}=1\), so
+\(|C|=b+s+1\). By~\eqref{jf:saving} the internal contribution is
+at most \(2s\) minus a saving of at least
+\(\min_{i\in C} A_{ig}\) for every class hit at both boundaries.
+Indeed along the interval its bit-one cut membership must change
+from zero to one somewhere. Denote the sum of these guaranteed
+savings by \(P\). Write \(C_L,C_R\) for the boundary charges, taking
+zero at a missing boundary. We claim
+\begin{equation}\label{jf:budget}
+                    C_L+C_R-P\le2(b+1).
+\end{equation}
+
+If \(b\ge3\) this follows from the bound of four per boundary.
+If \(b=0\), paths consisting only of arcs with \(S_{ij}=1\) cannot
+lead to a missing zero of the required kind. Every vertex must
+therefore have both kinds of zero. No outgoing arc is retained,
+so this is a singleton. At most two classes can be hit, each
+on only one side, and each contributes at most one after splitting.
+
+For \(b=1\), the bound is automatic unless an endpoint is free.
+Start with that endpoint. Its paths in both graphs must go towards
+the unique edge of slack zero. Along the prefix of slack-one edges
+both arcs must point inwards, forcing equality of the count vectors.
+Both kinds of zero must occur immediately across the slack-zero edge,
+since neither could be reached farther by slack-one edges from a
+position lacking it. This vertex is the other endpoint of \(C\), since no arc is retained
+out of it and no further vertex could reach a
+missing zero by traversing only slack-one edges. The slack-zero edge
+has both inward arcs, so its endpoints differ in at most two entries.
+Consequently exactly two classes drop to zero at the far endpoint
+and the other two have constant positive counts along \(C\).
+
+At most those two persistent classes can be hit on both sides.
+Each repeated class then saves at least one. After subtracting the
+savings each class costs at most one, as required.
+
+For \(b=2\), a nonfree endpoint gives \(C_L+C_R\le6\).
+Otherwise follow both paths inwards from each end as before.
+The two outer segments of slack-one edges have constant free
+vectors. Immediately inside each slack-zero edge both kinds of
+zero must occur. Indeed neither path could find its missing zero
+on the intervening slack-one segment unless it already occurred
+upon entering it, and beyond the other slack-zero edge every
+position is free. No vertex strictly between the two inner ends
+could reach a missing zero either. Thus each vertex on the
+intervening segment has both zeros and retains no outgoing arc.
+The segment is a single vertex. As in the preceding case each
+inward slack-zero edge changes exactly two entries, so the other
+two classes are positive throughout \(C\).
+These two classes cost at most one each after savings. The other
+two cost at most two each. Together they cost at most six.
+This proves~\eqref{jf:budget}.
+
+\begin{proof}[Proof of Proposition~\ref{jf:gapcost}]
+If at most one \(b_g\) is positive, both base classes of one
+sign are empty. No deficit is possible in these classes. The
+equality of the full deficit totals between signs shows that
+there is no deficit anywhere and four rows suffice.
+
+Otherwise Lemma~\ref{jf:longrun} gives at least five sites of
+increment one. Each zero-increment component is charged at most
+\(2s+2(b+1)=2|C|\), including its internal edges. This holds for
+arbitrary simultaneous cuts, in particular the four minimum cuts.
+Restoring the four excess records, the bridge therefore costs
+at most \(2(n-5)+4=2n-6\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{jf:bridges}]
+Proposition~\ref{jf:linear} excludes larger gaps. The two upper
+bounds are Propositions~\ref{jf:unitexact} and~\ref{jf:gapcost}.
+For the first lower bound use Proposition~\ref{jf:sample} on an
+even path. One may append a constant zero bit to treat odd lengths.
+For \(n=1\) take one constant path bit and two rows with
+\(c(u)=c(v)=1\). Only unit gaps are possible here because at each
+value of \(x_1\) the allowable joint counts of \(u,v\) form an
+integer interval, and the two intervals add.
+
+For the second lower bound Proposition~\ref{jf:force} covers
+\(n\ge6\). For \(2\le n\le5\), take the two-site report with
+class sizes \((0,0,2,2)\) and \((2,2,0,0)\), respectively.
+At each site take counts \((0,0,1,1)\) or \((1,1,0,0)\) in
+the corresponding classes, with joint count one on the edge.
+Both choices are feasible. At height one all four classes have
+size one. Each site must still have one of the two displayed
+count vectors. The joint count is then either zero or two.
+The two attainable levels have disjoint classes, forcing four
+changes. Append constant zero sites as needed.
+\end{proof}
+
+\subsection{The complete list after deleting the edge}
+\label{jf:all-deleted}
+\begin{proof}[Completion of Theorem~\ref{jf:headline}]
+For \(n\ge3\), paths at fixed \(h\) cost at most \(\mu(J_n)\).
+One-unit bridges cost at most \(2\lfloor n/2\rfloor+2\) by
+Proposition~\ref{jf:unitexact}. Two-unit bridges cost at most
+\(\max(4,2n-6)\) by Proposition~\ref{jf:gapcost}. Taking the maximum
+of these three bounds gives the asserted upper bounds for \(n\ge3\)
+by Theorem~\ref{jf:allpaths}.
+
+For \(n=1\), permuting the \(v\)-bits within each \(x_1\)-cell
+gives connectivity by degree two. With \(x_1\) constant and \(u,v\)
+each taking both values once, two records must change.
+For \(n=2\), the two triangles on \(u,x_1,x_2\) and \(v,x_1,x_2\)
+share a prescribed two-way table on \(x_1,x_2\). Lift a move on
+either triangle by assigning the opposite apex bits on the removed
+records to the inserted records within matching \(x_1,x_2\)-cells.
+After matching the triangle tables, swaps within those cells finish
+the coupling. The degree bound is four.
+
+For \(n\ge2\), imposing \(x_1=u\) yields every fibre of \(J_{n-1}\)
+with a redundant copy of \(u\). Equality is forced by the reported
+edge \(x_1u\), and \(x_1v\) supplies the missing edge \(uv\).
+Restriction and extension preserve move degrees. This gives the
+required lower bounds for \(2\le n\le7\) except at \(n=5\).
+
+For that case use the two branches with indices one and three
+in the five-vertex example of Theorem~\ref{jf:allpaths}.
+The two outer vertices \(W_1,W_3\) have counts for the original
+bits \(x\), in class order \(00,11,01,10\), of
+\[
+                   (3,0,3,3),\qquad (0,0,0,3).
+\]
+After deletion, a shift \(\delta\) in \(h\) would give class
+sizes \((3+\delta,3+\delta,3-\delta,3-\delta)\).
+The two margins with \(u,v\) permit a change only of the form
+\((t,t,-t,-t)\) in either vector, with its own \(t\).
+The first vector forces \(0\le t\le\delta\).
+For the second, nonnegativity gives \(t=0\) and the final entry
+requires \(\delta\le0\). Thus the report already forces
+\(\delta=0\), preserving the eight-record obstruction.
+For \(n\ge8\), Proposition~\ref{jf:force} gives \(2n-6\).
+\end{proof}
+
+\section{The case of a branching forest}\label{jf:branch}
+
+For a forest \(F\), let \(D(F)\) join two nonadjacent vertices
+\(u,v\) to every vertex of \(F\). Write \(n=|V(F)|\ge1\), and
+let \(m\) be the number of vertices on a longest simple path of
+\(F\), counting a singleton as a path. The fixed-height theorem for
+\(J(F)\) gives a cost of at most twelve. The projection tests,
+parity reduction and compatible edge tables in
+Proposition~\ref{jf:linear} apply on a forest. Indeed the change
+of variables, parity step and table selection have constraints
+on single vertices and single edges only. To glue feasible edge
+tables in a class, root each component. Beginning with the chosen
+root bits on its records, distribute each child's bits among records
+of a given parent bit using the prescribed cell counts. Subtrees
+have no further shared vertices. Different components can use the
+same record indices without constraint. The
+difficulty is to retain the same records along different branches.
+
+\begin{lemma}\label{jf:pathobstruction}
+Fix the old and new singleton and edge tables in one class on a
+forest. The greatest possible number of common complete records,
+over realizations with these tables, equals the minimum of the
+corresponding numbers over simple paths, including singletons.
+\end{lemma}
+\begin{proof}
+To retain \(r\) common records, let \(x_{ia}\) count the common
+records with bit \(a\) at vertex \(i\). These are nonnegative
+integers bounded by both singleton counts, with
+\(x_{i1}=x_i,\ x_{i0}=r-x_i\). On an edge \(ij\) let \(c_{ab}\)
+be the smaller of the two counts in cell \(ab\). We need a
+nonnegative integer two-by-two array below these capacities
+with row and column sums \(x_{ia},x_{jb}\).
+By integral max-flow the conditions are
+\[
+ r\le\sum_{a,b}c_{ab},\qquad
+ x_{ia}\le\sum_b c_{ab},\qquad x_{jb}\le\sum_a c_{ab},\qquad
+ x_{ia}+x_{jb}\le r+c_{ab}.
+\]
+Indeed these are the nontrivial cut tests in the capacitated
+transportation network. Once they hold, glue the common edge
+arrays, then subtract them and glue the old and new remainders
+separately. This works also for disconnected forests by matching
+the \(r\) labels across components.
+
+In a rooted subtree the admissible values of its root count form
+an integer interval, possibly empty. Inductively take a child's
+interval and the inequalities on the joining edge. Their real
+projection to the parent coordinate is an interval. At an
+integral parent value all upper and lower bounds on the child
+are integral, so this projection is exact at integers.
+Intersect the intervals from the children and the root's own bounds.
+
+If retaining \(r\) records is impossible, take a smallest connected
+subtree where it is impossible. At a vertex of degree at least
+three, each branch together with the vertex gives a nonempty
+interval at the vertex. These intervals meet pairwise since any
+two branches together form a smaller subtree. Their common point
+would glue all branches, a contradiction. The smallest obstruction
+is therefore a path. Restriction gives the reverse inequality.
+\end{proof}
+
+\begin{corollary}\label{jf:diameter}
+Between consecutive attainable heights at distance \(d\), a bridge costs at most
+\(2d+4d\lfloor m/2\rfloor\). In particular
+\[
+             \mu(D(F))\le \max\{12,\,4+8\lfloor m/2\rfloor\}.
+\]
+Hence the widths are bounded at fixed maximum component diameter,
+independently of the number of vertices or components.
+\end{corollary}
+\begin{proof}
+Use the compatible edge tables of Proposition~\ref{jf:linear}.
+In each class separately choose a path witnessing the greatest
+loss of common records. Its path cut bound is \(d\lfloor m/2\rfloor\).
+Sum over the four classes and restore the \(2d\) compulsory records.
+\end{proof}
+
+The path attaining the minimum can depend on the class. This
+causes no compatibility problem because the common records are
+selected within a class and the edge tables were fixed before
+choosing paths. In what follows we choose one witnessing path per class, allowing
+different paths, orientations and endpoints. We take a minimum cut
+on each of these four paths. No other edges of a class need be
+charged. A connected subtree meets each chosen path in an interval.
+In particular there are at most two boundary crossings per class
+even when the subtree has many incident edges.
+
+\subsection{A sharp size bound for a missing height}
+
+\begin{proposition}\label{jf:treegap}
+On every forest a two-unit gap between consecutive attainable
+heights can be crossed at degree at most \(\max(4,2n-6)\).
+For each \(n\ge2\) the maximum over forests of order \(n\) equals
+this bound.
+\end{proposition}
+\begin{proof}
+Use the minimizing projections of Proposition~\ref{jf:gapcost}
+and the same normalized increments \(a_i=0,1\). If at most one
+class has positive base size, the four-record argument there
+applies on every edge.
+
+Otherwise the vertices of increment one contain a simple path
+on at least five vertices. Indeed use the tentative intermediate
+projection of Lemma~\ref{jf:longrun}. Edges outside the induced
+forest of ones place no further restrictions. Inside it we have
+binary variables and binary edge constraints. A smallest infeasible
+subtree is a path, by the same branch argument as in
+Lemma~\ref{jf:pathobstruction}: nonempty subsets of a two-element
+set which meet pairwise have a common element. The four short
+path tests of Lemma~\ref{jf:longrun} give the assertion.
+
+On the zero-increment forest use the same two directed graphs
+and the retained shortest paths from Section~\ref{jf:two}.
+Call a vertex pinned for a sign pair if it has a zero count in
+that pair. Every unpinned vertex for that sign has a retained
+route to a pin, since otherwise the simultaneous change on the
+reachable set would contradict minimality exactly as there.
+Retained edges have upper slack \(S=0\) or \(1\).
+On a directed edge of slack one, counts of the chosen sign are
+nondecreasing and the others nonincreasing in the direction of
+travel. In particular no retained route reaches its first pin
+using edges of slack one alone.
+
+Fix a component \(C\) of the undirected union of retained arcs,
+with \(b\) edges of slack zero and \(s\) of slack one.
+Use the boundary charges of Section~\ref{jf:two}. Each class is
+charged at most one at either end of the segment where its
+witnessing path meets \(C\). Thus there are at most eight units of
+boundary charge, and a hit requires a positive count in its class.
+Estimate~\eqref{jf:saving} applies to internal edges with only the
+classes whose paths traverse that edge, oriented separately in
+their directions of travel. The omitted error terms are nonnegative.
+Thus the internal charge is at most \(2s\), less at least one
+for each class hit twice whose counts are positive throughout its
+segment in \(C\). Indeed the bit-one cut membership must return
+from zero to one along that segment. Call a class \emph{interrupted}
+if hit twice with a zero somewhere between the hits. After these
+savings the boundary charge is at most four plus the number of
+interrupted classes.
+
+We need at most \(2s+2(b+1)\) in total.
+For \(b\ge3\) use the gross boundary bound of eight.
+For \(b=0\) every vertex has both pins, so the component is a
+singleton. At most two classes can hit it, each only once.
+
+For the remaining cases we record two facts about a slack-one
+edge. Call it inactive if all four base overlaps agree with the
+corresponding enlarged overlaps, as chosen in
+Proposition~\ref{jf:linear}. Its contribution is nonpositive,
+and the estimate~\eqref{jf:saving} improves by one while keeping
+every indicated saving. Indeed there are no outgoing deficits and
+the sum of the four base errors \(m_g-r_g\) is just one.
+Also, if a sign pair has no class positive at both ends, the
+edge is inactive, by equality of the total deficits in the two
+sign pairs.
+
+Suppose cutting a slack-one edge separates a piece containing no
+slack-zero edge from the rest of \(C\). Every retained arc there
+across the cut must point out of that piece: its route must reach
+a slack-zero edge, and a shortest route is simple. If the tail
+is free, both routes use this edge, so its two count vectors
+coincide. Otherwise the tail has a zero in the other sign pair.
+Along the arc the chosen pair stays positive, while the other
+pair can lose at most one positive entry. If this happens the
+whole other pair vanishes at the head. The edge is then inactive.
+In particular each such edge changes the set of positive classes
+by at most one, and only if inactive.
+
+If \(b=1\), every slack-one edge has this property.
+An interrupted class must change between positive and zero on
+at least two edges along its segment, hence on some slack-one
+edge. Different interrupted classes use different inactive edges.
+The improvement of one per such edge pays all the interruptions,
+leaving at most \(2s+4\).
+
+Let \(b=2\). A single inactive slack-one edge saves two against
+the gross bound \(2s+8\), since its actual contribution is
+nonpositive. We may therefore assume all slack-one edges are
+active. Removing the two slack-zero edges gives two outer trees
+and a middle tree. The set of positive classes is constant on
+each outer tree. In the middle tree, take the path between the
+two attachment vertices, possibly a singleton. Every branch off
+this path has the same positive classes as its attachment. These
+assertions follow from the preceding cut argument.
+
+For a fixed sign pair the pinned vertices along this middle
+path form an interval. Otherwise an unpinned vertex between two
+pins could reach neither slack-zero edge without first meeting
+a pin on a route of slack one, which is impossible. If the
+middle tree has an edge, activity ensures at least one class of
+the pair is positive at every vertex. Consecutive pinned vertices
+have the same missing class, since an active edge needs a common
+positive class of that sign. Thus only one class of this sign
+can vanish in the middle tree. Any interruption must involve a
+zero in the middle tree, since the two outer supports are constant.
+
+If the middle tree is a singleton the same conclusion on
+interruptions holds unless both classes of this sign vanish
+there. For both to be interrupted, both must be positive in
+each outer tree. Their routes to a pin would have to cross the
+corresponding slack-zero edges toward the middle. Such an arc
+is impossible: both counts of its chosen pair would decrease
+strictly, so the upper-bound drop in the directed test is at
+most zero. Thus in all cases at most one class per sign pair
+is interrupted. Hence at most two of the four classes are interrupted. The
+internal charge plus the boundary after savings is at most
+\(2s+4+2=2s+6\), as required.
+
+In total each component costs at most \(2|C|\).
+At least five vertices have increment one and none of them is
+charged. Restoring the four extra records gives \(2(n-5)+4\).
+The path examples of Theorem~\ref{jf:bridges} give equality
+over forests for every stated order.
+\end{proof}
+
+\subsection{Packing the one-unit reductions}
+
+Let \(b\) count the vertices of \(F\) of degree at least three,
+which we call branch vertices. We have \(b\le n-m\): each branch
+vertex on a longest path requires an attached vertex off the path,
+and each further branching in an attached tree requires another.
+Equivalently, in each nontrivial tree the number of leaves exceeds
+the number of branch vertices by at least two, and a path uses at
+most two leaves.
+
+\begin{proposition}\label{jf:forestunit}
+For a unit step on a forest with \(n\ge4\), the bridge cost is at most
+\[
+             2+\min\{4\lfloor m/2\rfloor,\
+                              2\lfloor(n+b)/2\rfloor\}.
+\]
+\end{proposition}
+\begin{proof}
+The first bound is Corollary~\ref{jf:diameter}. For the second
+we may assume the sample size exceeds six. Use the normalized
+pair minimizing \(\sum D\) and the overlaps of
+Proposition~\ref{jf:unitexact}. Choose identical base overlaps
+on edges of identical singleton data and joint total when
+\(D=0\). Keep the definitions of high and ordinary edges.
+All exchanges from that proof remain valid at vertices of
+degree at most two. In particular a high edge is never terminal.
+
+Fix a sign pair \(P\). For each of its two classes, consider
+the components of the graph of edges whose base \(11\) count is
+positive. On an ordinary edge with \(D=1\) we must choose one
+eligible class of \(P\) for a reduction, thus one of the
+corresponding components. On a high edge we must choose both
+classes, as two separate requirements. Each requirement has
+one or two possible components. An ordinary edge with \(D=0\)
+has none to impose.
+
+The total loss for the two classes is at most the number of
+distinct components chosen. Indeed, on each witnessing path,
+two hits in the same component have positive base \(11\) counts
+on every intervening edge. An incoming arc then cancels at
+least one unit between successive hits, leaving at most one
+per chosen component.
+
+Minimizing the number of chosen components is bipartite vertex
+cover. Put the components of the two classes on opposite sides,
+use an edge for each two-choice requirement and a private dummy
+neighbour for a one-choice requirement. A dummy in a cover can
+be replaced by its real neighbour. By K\H onig's theorem the
+minimum is the greatest number of requirements with pairwise
+disjoint sets of possible components. Call these packed
+requirements. We bound the size \(p\) of any such packing.
+
+Count a packed requirement at each end of its forest edge.
+Each vertex has count at most two, since incident requirements
+eligible for the same class share a component. Call a vertex
+with count two saturated. A saturated vertex of degree at most
+two must be an endpoint of a high edge packed twice. In fact a
+leaf cannot be saturated. At a degree-two vertex, two incident
+ordinary requirements would have a common eligible class by the
+one-position exchange. Two incident high edges are impossible.
+If one edge is high, its ordinary neighbour with \(D=1\) has
+equal positive vectors and all counts full by the first flank
+fact in Proposition~\ref{jf:unitexact}, so it is eligible in
+both classes.
+
+For each saturated degree-two vertex \(v\), let \(w\) be its
+neighbour away from its doubly packed high edge \(H\).
+The edge \(vw\) is a flank. If \(w\) has degree at most two,
+it is unused. Indeed if there is a further edge \(K\), it cannot
+be high by the simultaneous exchange through \(vw\).
+If \(D_K=1\), the second flank fact makes every eligible class
+on \(K\) overlap positively on \(vw\), conflicting with \(H\).
+If \(w\) is a branch vertex it has count at most one. At slack
+zero any class used at \(w\) would have positive overlap on
+\(vw\). At slack one the two count vectors are equal and strictly
+positive, so at most one class can lack positive overlap.
+
+The map \(v\mapsto w\) is injective. Otherwise two doubly
+packed high edges are joined by two flanks meeting at \(w\).
+There is a class of \(P\) with positive base overlap on both
+flanks. At slack zero on both, \(w\) must have a positive count
+in \(P\), since otherwise an exchange decreasing \(P\) at an
+adjacent degree-two vertex erases its high deficit at no cost.
+At slack one on either flank all four counts at \(w\) are
+positive. A slack-one flank loses at most one positive overlap,
+and if both have slack one their chosen overlaps are identical.
+This proves the assertion in every case. The two high edges
+would then share a component, contradicting the packing.
+
+Consequently the number of saturated vertices exceeds the number
+of unused vertices by at most \(b\). Each saturated degree-two
+vertex uses a distinct unused vertex or a branch vertex of count
+one, while each saturated branch vertex uses its own allowance.
+Summing the vertex counts gives \(2p\le n+b\). Make both sign
+pairs' choices independently and restore the two compulsory
+records to obtain the second bound.
+\end{proof}
+
+\begin{corollary}\label{jf:forestlarge}
+For \(n\ge10\), the maximum width of \(D(F)\) over forests on
+\(n\) vertices equals \(2n-6\).
+\end{corollary}
+\begin{proof}
+If \(m\le n-4\) use the diameter bound for the unit step.
+Otherwise \(b\le3\), and \(\lfloor(n+3)/2\rfloor\le n-4\)
+for \(n\ge10\). The two-unit step costs at most \(2n-6\)
+by Proposition~\ref{jf:treegap}, while each fixed level costs
+at most twelve. The path attains the bound.
+\end{proof}
+
+\subsection{The two short unit-step exceptions}
+
+\begin{proposition}\label{jf:forestshort}
+For forests on eight or nine vertices a unit bridge costs at most
+\(2n-6\).
+\end{proposition}
+\begin{proof}
+We use the notation and choices of
+Proposition~\ref{jf:forestunit}, and may assume more than six
+records. Combining its bounds with \(b\le n-m\) leaves only
+\[
+                (n,m,b)=(9,6,3),\quad (8,6,2).
+\]
+In either case the forest is a path \(1,\ldots,6\) with one extra
+leaf on each of \(b\) distinct internal sites. Indeed equality
+\(b=n-m\) requires all vertices outside the path to be leaves
+at distinct branch vertices, by the leaf count.
+
+For nine vertices the two losses in a sign pair cannot both
+equal three. That would require two diameter paths hit on their
+first, third and fifth edges with no incoming penalty. The
+two terminal hits at either end must be on different edges since
+terminal edges are ordinary. Thus sites two and five are branch
+vertices. The central edge \(34\) is high and one of sites three
+and four has degree two. The flank on that side has positive
+base overlap in at least one class of the pair, since its slack
+is at most one and each class is positive at both ends.
+This entails an incoming penalty between the two hits in that
+class, a contradiction. Thus each sign pair loses at most five.
+
+For eight vertices a sign pair loses at most five by packing.
+If one pair contains an empty base class its total loss is at
+most three by the diameter bound for the other class. This
+already suffices, so suppose all base sizes are positive.
+We will rule out a packing of size five for either pair \(P\).
+Write \(Q\) for the other pair.
+
+Such a packing would give equality in \(2p\le n+b\).
+Every unused vertex would therefore be the image of a saturated
+degree-two vertex in the injection of
+Proposition~\ref{jf:forestunit}. Each branch vertex must either
+be saturated or be an image with count one. In particular a leaf
+adjacent to a branch vertex must carry a packed requirement.
+No branch vertex can lie on a doubly packed edge, since it has
+such a leaf. The only possible doubly packed edges join the two
+remaining degree-two vertices when adjacent.
+
+At every branch vertex both classes of \(P\) are positive and
+linked by positive base overlaps to packed requirements of the
+respective classes. This is immediate for a saturated vertex.
+At a branch vertex of count one, the flank leading to the doubly
+packed edge must have slack one, and the class other than the
+one used there must have positive overlap on the flank.
+In particular if the branch vertices are adjacent and their
+joining edge is unpacked, both its base overlaps in \(P\)
+must be zero. The linked requirements on the two sides are
+distinct, so a positive overlap would violate the packing.
+This gives slack at least two on the joining edge.
+
+We record one local implication. Suppose a saturated branch
+vertex \(v\) with two distinct packed incident edges is joined by
+an unpacked edge \(F\) to a degree-two vertex \(w\), whose other
+edge \(K\) carries one requirement, say in class \(g\in P\).
+An exchange decreasing \(P\) at \(v\) works on both packed edges
+and kills their deficits. On a high edge this is automatic.
+On an ordinary one, the class of the other requirement must be
+ineligible. At slack one this gives \(z\le1\) in the exchange test
+of Proposition~\ref{jf:unitexact}, since the ineligible class is
+positive at \(v\) and hence zero at the far end. Greater slack
+poses no restriction. Thus \(S_F\le1\). The base overlap in \(g\)
+on \(F\) is zero by the packing, while its minimum is positive.
+Consequently \(S_F=1,\ D_F=0\), and the other class of \(P\)
+has positive overlap provided it is positive at \(w\).
+The exchange at \(v\) must be blocked by \(F\), so
+\[
+      A_{v,P}\le A_{w,P},\qquad A_{v,Q}\ge A_{w,Q}
+\]
+entrywise. In particular both classes of \(P\) are positive at
+\(w\), \(A_{vg}=1\), and \(A_{wg}<b_g\).
+
+Now an exchange decreasing \(P\) at \(w\) works on \(K\).
+Indeed if \(K\) is ordinary its other class is ineligible by
+the positive overlap on \(F\), giving the same argument as at
+\(v\). Simultaneous exchange at \(v,w\) would therefore improve
+the objective unless infeasible on \(F\). Its upper slack remains
+one. The adjusted interval widths on \(F\) are
+\[
+ \min(A_{vj}-1,b_j-A_{wj}+1)\quad(j\in P),\qquad
+ \min(A_{wj}+1,b_j-A_{vj})\quad(j\in Q).
+\]
+Feasibility fails only if all vanish. We have proved
+\begin{equation}\label{jf:branchpin}
+            A_{v,P}=(1,1),\qquad A_{v,Q}=b_Q .
+\end{equation}
+
+Up to reflection the two branch sites are as follows.
+\begin{enumerate}
+\item At \(2,3\) both leaf edges at site two are packed, so
+\(23\) is unpacked and has slack at least two. Exchanging at
+two in \(P\) kills both leaf deficits and any deficit on \(23\),
+which is impossible.
+
+\item At \(2,5\) both leaf edges at each branch are packed.
+The middle edge \(34\) cannot be doubly packed, since its two
+images would be saturated branch vertices. Hence \(34\) is
+packed once and \(23,45\) are unpacked: otherwise three or four
+would be unused without an image source. Apply the local implication
+from each end with \(K=34\). Its packed class \(g\) satisfies
+\(A_{3g},A_{4g}<b_g\) and \(A_{3g}+A_{4g}>b_g\), so both
+counts exceed one. Exchanging in \(P\) at three kills the
+deficit on \(34\) and leaves zero deficit on \(23\), since
+\(A_{3g}>A_{2g}=1\). This is impossible.
+
+\item At \(2,4\) no doubly packed edge is possible. The packed
+edges are the four leaf edges and \(34\), since every vertex
+has positive count in the packing and both branches are
+saturated. Apply the local implication to \(v=2,w=3\)
+and to \(v=4,w=5\). In the packed class of \(34\) this
+gives \(A_{3g}<b_g\) and \(A_{4g}=1\), contradicting eligibility.
+
+\item At \(3,4\) again there is no doubly packed edge, and the
+packed edges are the four leaf edges and \(34\). Apply the
+local implication to \(v=3,w=2\) and \(v=4,w=5\).
+Both branch vectors satisfy~\eqref{jf:branchpin}.
+The class packed on \(34\) must have base size one. The
+other class \(g\) of \(P\) has \(b_g>1\), since only this
+class can have zero overlap on the unpacked edge \(23\).
+Thus both leaf edges at sites two and three use class \(g\).
+Edge \(34\) is ordinary with slack at least two, since in
+class \(g\) its minimum exceeds its lower bound.
+
+If \(A_{2g}>1\), exchange in \(P\) at two. This kills the
+leaf deficit and leaves zero deficit on \(23\), impossible.
+Hence \(A_{2,P}=(1,1)\). If \(A_{2,Q}\ne b_Q\), exchange in
+\(Q\) at three. On \(23\) we have \(z\le1\), and on the
+leaf edge at three we have \(y\ge1\), since the leaf count
+in \(g\) must be \(b_g>1\). The exchange thus kills the
+deficit of \(34\) without increasing any other one.
+
+Finally both vectors on \(23\) agree. Exchange in \(Q\)
+at two and three simultaneously. On either leaf edge we
+have \(y\ge1\), so these exchanges work and do not increase
+its deficit. The adjusted interval in \(g\) on \(23\) has
+positive width, proving feasibility. Its deficit is still
+zero: under simultaneous exchange the signed lower excess
+\(\sum l_j-R\) changes by
+\(2-\sum_{j\in Q}\min(2,l_j)\), which is nonpositive since
+\(l_j=b_j\ge1\) on \(Q\). This identity follows by complementing
+both adjusted counts. The deficit of \(34\) is erased, the
+last contradiction.
+\end{enumerate}
+Thus both sign pairs lose at most four when \(n=8\).
+Adding the two compulsory records proves both assertions.
+\end{proof}
+
+\subsection{Sharp maxima by number of forest vertices}
+
+\begin{theorem}\label{jf:forestenvelope}
+For forests \(F\) on \(n\) vertices the largest possible widths
+are as follows. The maxima are the same if \(F\) must be a tree.
+\[
+\begin{array}{c|rrrrrrr}
+ n&1&2&3,4&5,6&7&8&\ge9\\ \hline
+ \max_F\mu(J(F))&4&6&6&8&10&10&12\\
+ \max_F\mu(D(F))&2&4&6&8&10&10&2n-6
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+We first sharpen the fixed-height estimate on small forests.
+Consider one minimal changing subtree \(S\) as in
+Theorem~\ref{jf:sharp}. Use the critical splits, boundary
+exceptions and selections of Section~\ref{jf:smallpaths}.
+The propagation of two-record counts works on a tree: root the
+tree separately for each class, at its prescribed value if there
+is one. Each child can take a compatible value by the same
+equal-count and strict-count rules. We will use at most one
+prescription per two-record class.
+
+Let \(M\) be the number of distinct marked classes. Of these,
+let \(p\) have an exception at a boundary whose unchanged vertex
+is not a leaf, and put \(q=M-p\). The unchanged components of
+different boundaries are disjoint. Thus there are at least
+\(2p+q\) vertices outside \(S\). If at most one of the \(q\)
+classes occurs at just one boundary, the lower bound improves
+to \(2M-1\). If none occurs just once, it improves to \(2M\).
+With \(c\) distinct critical splits and \(M>0\) there are at
+least \(2c+1\) vertices in \(S\), since the critical edges of
+distinct splits are disjoint and none carries an exception.
+
+We use two consequences of the leaf replacements.
+\begin{enumerate}
+\item A class marked at just one boundary, there meeting an
+unchanged leaf, can take two records instead of three whenever
+some other marked class keeps three. Use that other class as its
+partner, or use the simpler one-record replacement if available.
+This imposes at most one prescription on the reduced class and
+none on the three-record partner. Several different classes may
+be reduced this way with the same retained partner.
+\item At a given changing vertex all leaf marks can be assigned
+to a single class with interior count there. Take a class already
+marked there, preferring a nonleaf mark if present. The final
+leaf option of Section~\ref{jf:smallpaths} transfers each other
+exception to that class or removes it. If simpler leaf replacements
+apply, use those first.
+\end{enumerate}
+Each preliminary or final leaf change costs at most six. They
+can be done one at a time, since their only incident edges meet
+the changing subtree. During the main step different leaf edges
+have independent pair assignments conditional on the selected
+and unselected records at their attachment vertices. Thus forest
+gluing remains valid even for several simultaneous leaf detours.
+
+For \(n\le8\) we need ten records. With at most two marked classes
+the original selection suffices. With three it also suffices unless
+a critical split requires increasing the fourth class from one
+record to two. In that case \(|S|\ge3\), so a singly occurring leaf
+class exists by the bound \(2M\) above. Reduce it by one record.
+With four marks reduce two singly occurring leaf classes whenever
+possible, retaining the other two. Otherwise there are at least
+seven unchanged vertices, forcing \(|S|=1\). Here \(p\le3\) and
+all leaf marks can be combined at the sole changing vertex.
+At most three classes remain marked and there is no critical edge.
+
+For \(n\le6\) we need eight records. With no marks use two per
+class when available. With one mark use three there, one elsewhere
+and one extra record for each critical split, giving \(6+c\le8\).
+With two marks the only difficulty is a critical split. There
+can be only one, and \(|S|\ge3\), so one mark occurs just once
+at a leaf. Reduce it to two and use the saved record to meet the
+opposite side of the split if necessary.
+
+With three marks and no critical edge, reduce two singly occurring
+leaf classes if possible. Otherwise \(|S|=1,\ p\le2\), so combine
+the leaf marks as above. With three marks and a critical edge
+we must have \(|S|=3,\ p=0\). All exceptions attach at the same
+changing vertex away from that edge. Combine them into one mark
+and meet the split with a further class. With four marks we have
+\(|S|\le2\) and no critical edge. If \(|S|=1\), then \(p\le1\)
+and we can combine the leaf marks there. If \(|S|=2\), then
+\(p=0\) and we can combine them separately at the two sites.
+
+For \(n\le4\), a changing component that is a path already has
+the asserted bound from Theorem~\ref{jf:allpaths}. The only
+other possibility is the three-leaf star on four vertices.
+If its centre changes, all boundary exceptions meet this centre
+and have unchanged leaves, so at most one mark is needed.
+A critical edge would use the centre too, and hence cannot
+coexist with a mark. If the centre does not change, only one
+leaf changes. Thus six records suffice in the star as well.
+These arguments work componentwise because a step lies in one
+component and extends over the others by gluing.
+
+For the deleted edge we need only bound bridges.
+The two-unit result is Proposition~\ref{jf:treegap}.
+For unit steps on \(n\ge8\) use Propositions~\ref{jf:forestunit}
+and~\ref{jf:forestshort}, as in Corollary~\ref{jf:forestlarge}.
+For \(4\le n\le7\), \(2b+2\le n\) whenever there is a branch
+vertex, so the packing estimate suffices except possibly at
+\(n=6,\ b=2\). This last tree consists of two adjacent centres
+with two leaves on each. We may assume more than six records.
+A packing of size four in one sign pair would have to use all
+four leaf edges. Indeed equality in the packing bound leaves
+no unused vertices here, since there are no degree-two vertices.
+The centre edge would have zero base overlap in both classes of
+the pair, to avoid linking packed requirements on opposite sides.
+Both classes are positive at both centres, so its slack is at
+least two. Exchanging at either centre in that pair kills both
+leaf deficits and any deficit on the centre edge, impossible.
+This gives at most three per pair and hence a cost of eight.
+For \(n=3\) use the diameter bound for a unit step. For \(n=2\)
+the connected case is the path. With no forest edge, the two
+tables at a unit step have dominated singleton counts in each
+class and hence need lose no common base records. The single
+vertex case is already settled.
+
+For sharpness, the paths give all required examples except for
+the larger fixed-height maxima and the deleted example at seven
+vertices. Use three branches of the four-branch construction in
+Theorem~\ref{jf:sharp}, with indices \(1,2,3\). Each marked
+class must change all three records and the remaining class
+at least one, giving ten. The terminal vertices \(W_1,W_3\)
+force the omitted height as in Section~\ref{jf:all-deleted},
+so the lower bound survives deletion. With four branches the
+original example gives twelve at nine vertices. Add constant
+zero leaves to extend any construction.
+\end{proof}
+
+\section{Sharp bounds at fixed diameter}\label{jf:sharp-diameter}
+
+Here \(m\) counts the vertices on a longest path. Thus the maximum
+component diameter is \(m-1\). The number of vertices is otherwise
+unrestricted. Put \(U_m=2+4\lfloor m/2\rfloor\) and
+\(V_m=4+8\lfloor m/2\rfloor\).
+
+\begin{theorem}\label{jf:diam-max}
+The following are maxima over forests with the indicated longest
+path order and separately over trees with the same longest path order \(m\).
+The largest unit bridge cost is \(U_m\) in both families, except
+that for the two-vertex tree it is four. The two-unit bridge
+costs and widths have maxima
+\[
+\begin{array}{c|rrrrrrrrr}
+ m&1&2&3&4&5&6&7&8&\ge9\\ \hline
+ \text{Two-unit bridge, forest}&-&4&4&4&12&22&28&36&V_m\\
+ \text{Two-unit bridge, tree}&-&4&4&4&8&12&20&28&V_m\\
+ \mu(D(F)),\ \text{forest}&4&6&6&10&12&22&28&36&V_m\\
+ \mu(D(F)),\ \text{tree}&2&4&6&10&12&14&20&28&V_m
+\end{array}
+\]
+A dash means the gap cannot occur.
+\end{theorem}
+
+\subsection{How long must a missing-height obstruction be?}
+
+Use the normalized two-unit projections of
+Proposition~\ref{jf:treegap}. Write \(s\) for the number of
+positive base sizes \(b_g\). Recall that \(s\le1\) gives cost
+at most four. Assume \(s\ge2\). Take a shortest infeasible path
+of \(r\) increment-one sites in the binary intermediate test of
+Lemma~\ref{jf:longrun}.
+
+\begin{lemma}\label{jf:longer}
+We have \(r\ge s+3\). At least \(s-(r-3-s)\) positive classes
+have a constant bit within their base records at \emph{each}
+interior site of this path. The constant may depend on the site.
+\end{lemma}
+\begin{proof}
+Number the sites \(1,\ldots,r\). Each interior site admits just
+one value of the binary variable from its prefix, and the opposite
+value from its suffix. Indeed the two sets are nonempty by
+minimality and disjoint by infeasibility. Complement each interior
+site if necessary so the prefix value is zero. In the intermediate
+test this replaces \(t_i\) by \(1-t_i\) and \(p_{ig}\) by
+\(b_g-p_{ig}\), preserving increment one.
+
+The first edge forces zero at site two, giving \(p_2=b\)
+by Lemma~\ref{jf:longrun}. The final edge forces one at site
+\(r-1\), giving \(p_{r-1}=0\). Every edge between interior
+sites excludes \((0,1)\), so by the first row of the test
+at most one class can have \(p_{ig}>p_{i+1,g}\) there.
+Every positive class needs a strict decrease, and any such
+class passing through an intermediate value strictly between
+zero and \(b_g\) needs at least two. This proves both counts.
+For a growing class the base count is \(p_{ig}\), and for a
+shrinking class it is \(b_g-p_{ig}\). Extremality thus means
+that all base records have the same bit there.
+\end{proof}
+
+By Corollary~\ref{jf:diameter} each positive class loses at most
+\(2\lfloor m/2\rfloor\), and the others lose nothing. Thus the
+forest upper bound follows at once from \(s\le\min(4,m-3)\)
+when \(s\ge2\). Unit bridges already have the stated upper bound.
+For \(m=1\) the feasible heights are the intersection of the
+integer intervals for the separate sites, by gluing at a common
+height, so a two-unit gap is impossible.
+
+\paragraph{Why connectivity matters.}
+Suppose now \(F\) is a tree. If a class has a constant base bit
+at a vertex, the loss on a path through it is the maximum of
+the losses on the two parts split there. Indeed any chosen number
+of common records up to the smaller of the two attainable numbers
+can be matched there, since all have that one bit. We may shorten
+a witnessing path accordingly.
+
+Consider a class constant at every interior vertex of the
+obstruction. Its witnessing path therefore needs no such vertex
+in its interior. Any branch at site \(i\) off the obstruction has
+depth at most
+\[
+ (m-1)-\max(i-1,r-i).
+\]
+This follows by distances to the two end sites. Consequently
+each piece attached to an interior site after cutting at the other
+interior sites has depth at most
+\[
+                       H=m-1-\lfloor r/2\rfloor.
+\]
+Here the pieces toward sites \(1,r\) are included: their depths
+from the adjacent interior site are at most \(m-r+1\).
+A path avoiding interior sites except at an endpoint either
+lies in one such branch, with at most \(2H-1\) vertices, or
+starts at its attachment, with at most \(H+1\) vertices, or is
+a single edge. In particular for \(H\ge2\) the class loses at
+most \(2(H-1)\).
+
+For \(m=5\) necessarily \(s=2,\ r=5\), giving \(H=2\) and
+cost at most eight. For \(m=6,\ s=3\), we have \(r=6\) and
+\(H=2\), giving cost at most ten. For \(m=6,\ s=2,\ r=5\)
+we have \(H=3\), hence cost at most twelve. If \(r=m\) is even,
+each diameter path contains the two middle sites of the obstruction,
+since these are the two central vertices of the tree. Each class
+loses at most one per zero-increment vertex on its witnessing path,
+by splitting zero--zero hits and charging mixed hits to their zero
+end. The two central sites have increment one, so a diameter path
+costs at most \(m-2\) per class. A shorter path satisfies the same
+bound by consecutive-edge pairing. This treats \(m=r=6,\ s=2\).
+
+For \(m=7,\ s=4\) we have \(r=7,\ H=3\), giving at most twenty.
+For \(s=3\) we have \(r=6\) or \(7\); at least two classes are
+constant at every interior site by Lemma~\ref{jf:longer}, so
+the cost is at most \(4+2\cdot4+6=18\). For \(m=8,\ s=4\) we
+have either \(r=7,\ H=4\), or \(r=8\) and the two-centre argument
+applies. In both cases each class loses at most six.
+All other cases follow from the forest bounds or the bound for
+the given number of positive classes.
+
+\subsection{Constructions attaining the bridge bounds}
+
+Fix \(d=1\) or \(2\). Write \(M=dq\) for a positive integer
+multiple of \(d\). Choose a set of active classes meeting both
+sign pairs. Let \(b_g=M\) for active classes and zero otherwise.
+The class sizes are \(b_g\) in growing classes and \(b_g+d\)
+in shrinking classes at the lower level, with the roles reversed
+at the higher level. We specify the old and new singleton counts,
+differing by \(\sigma_g a_i\) at site \(i\), and the common joint
+totals on forest edges. These data determine one report by the
+projection rules. Let \(\delta\) denote the height change from
+the lower level.
+
+\paragraph{Alternating paths.}
+Take an active growing class and an active shrinking class.
+On a path of order \(2q\) use equal counts in these two classes
+and zero in the others, unchanged between levels. The counts are
+\[
+             a_{2j-1}^*=d(q-j+1),\qquad a_{2j}^*=dj
+                         \qquad(1\le j\le q).
+\]
+The stars distinguish the counts from the increments, which are
+zero. Put joint total \(d\) on odd-numbered edges and zero on
+even-numbered edges. At each site the two unused classes force
+the projection change \(t_i=0\) by nonnegativity. The first
+counts \(M\) imply \(0\le\delta\le d\).
+
+The adjacent counts sum to \(M+d\) on odd edges and \(M\)
+on even edges. At either endpoint level the smaller active
+class supplies all \(d\) joint ones on each odd edge.
+On even edges its bits differ, and on no edge does it contain
+a \(00\) pair. Thus each occurrence of \(11\) on an odd edge
+excludes every later such occurrence in the same record,
+because every following even edge forces a zero and the next
+edge forces a one. These \(dq=M\) occurrences
+use every base record in that class. Since its larger counterpart
+has no such occurrences, no complete record can be common there.
+These overlap choices are feasible by the single-edge bounds.
+Take enough paths to include every active class, allowing a
+partner to be reused.
+
+\paragraph{A path excluding the middle level.}
+When \(d=2\), add a path on \(s+3\) vertices, where \(s\) is
+the number of active classes. Its first two sites have \(p=b\)
+and its last two \(p=0\). Between the inner copies change one
+positive entry of \(p\) from \(b_g\) to zero at a time. Use the
+old counts \(p_g\) in growing classes and \(b_g+1-p_g\) in
+shrinking classes. All increments are one. Use the maximum joint
+total \(U\) on every edge except the two end edges, where use
+\(U-1\). The maxima agree at both levels. The end edges admit
+a loss of one: at the lower level the two shrinking classes each
+have one unit of interval width, and at the higher level the two
+growing classes do.
+
+At the intermediate height the two inner copies and all sites
+between them must have equal integer changes \(t_i\). Indeed the
+upper test on each intervening edge is maximal with at least
+three zero differences, forcing equality. At the first inner
+copy \(t_i\le1\). Equality would fill both growing classes and
+empty both shrinking classes. The joint total on the first edge
+would be \(\sum_{\rm growing} b_g+2t_1\) instead of
+\(\sum_{\rm growing}b_g+1\).
+At the last inner copy \(t_i\ge0\), and equality would similarly
+give \(\sum_{\rm shrinking} b_g+2-2t_{s+3}\) instead of
+\(\sum_{\rm shrinking}b_g+1\). Thus the common integer change
+is at once at most zero and at least one. This rules out all
+intermediate projections, including changes outside the binary
+test used for the upper bound.
+
+For \(m=1\) use the one-site unit step of Theorem~\ref{jf:bridges}.
+For forests with \(m\ge2\) take disjoint paths with \(q=\lfloor m/2\rfloor\).
+For \(d=1\) use four active classes. For \(d=2,\ m\ge5\) use
+\(s=\min(4,m-3)\) active classes. The bridge must replace all
+\(sM+2d\) records. Add a constant zero endpoint if needed to
+reach order \(m\). The four-record example from
+Theorem~\ref{jf:bridges} suffices for \(2\le m\le4,\ d=2\).
+
+\paragraph{Joining the constructions into a tree.}
+When all four classes are active use disjoint pairs of opposite
+signs in the two alternating paths. We may identify their sites
+at the same middle position, now using its count \(a^*\) in all
+four classes. Pin its change to zero by adding a leaf with counts
+\((a^*,0,a^*,0)\) and joint total \(2a^*\).
+The leaf change is zero. If the change at the shared site is
+\(t\), the upper test gives \(2a^*\le 2a^*-|t|\), forcing
+\(t=0\).
+We can instead identify the two central edges, pinning both
+shared sites this way. Double the prescribed total on their
+common edge, exactly the sum of the four base or enlarged lower
+bounds at either level. On every other core edge
+only the original two classes contribute, since the others have
+zero singleton count at the unshared end. Hence the previous
+loss argument remains valid for each class. The first unshared
+full sites still restrict \(0\le\delta\le d\); if a first site
+is shared, its pinned counts give the same restriction.
+
+For unit steps use the shared central edge for even \(m=2q\ge4\).
+The side branches have length at most \(q-1\) from the respective
+central sites. For odd \(m\ge5\) add a constant zero endpoint to
+the preceding even example. For \(m=3\) identify a single
+endpoint of the two order-two paths and add its pinning leaf.
+The remaining cases follow from the path theorem.
+
+For two-unit steps with four active classes, order the four
+changes in the additional seven-site path so its midpoint has
+old counts \((0,M,M+1,1)\). Attach that midpoint by one edge to
+a shared core site of count \(a^*\) with joint total \(2a^*\).
+At either level the interval is \([2a^*-1,2a^*+1]\).
+For \(m=7,8\) take \(q=2,3\), respectively, and identify just
+one central site in the alternating paths. The core has radius
+\(q\) there and the added path reaches distance four. The
+longest path has \(q+5=m\) vertices. For odd \(m=2q+1\ge9\)
+the same construction has two opposite branches of length \(q\)
+and the added path fits. For even \(m=2q\ge10\), identify the
+central edge. The additional path attached at one central site
+reaches distance four, at most \(q-1\), so the order of a longest
+path stays \(2q\).
+
+For \(m=5,6\) take just two active classes \(00,01\),
+with \(q=1,2\), respectively. Attach a middle site of their one
+alternating path to the midpoint of the five-site obstruction
+by an edge of total zero. Choose the midpoint's old counts
+\((0,0,1,1)\), so the total is feasible at both levels.
+The longest path now has \(q+4=m\) vertices. This gives the
+required eight and twelve records.
+
+\paragraph{Widths.}
+All these examples use just the two indicated heights, so their
+bridge lower bounds apply to width. At fixed height use twelve
+when \(m\ge5\). At \(m=4\) each component is a double star or
+smaller, so at most two marks are needed after combining leaf
+marks at each changing centre as in Theorem~\ref{jf:forestenvelope}.
+Any nonleaf boundary mark at a changing centre can be used as
+the retained partner there. A changing leaf alone needs at most
+one mark. Thus ten suffice. At \(m=3\) a star needs at most
+six, by the same centre argument and the fact that any critical
+edge uses that centre. At \(m=2\) use six and at \(m=1\) use
+four, from the componentwise path bounds. The two smallest
+connected cases follow directly from Theorem~\ref{jf:headline}.
+For \(m=1\) in the forest case use two isolated sites and impose
+equality of the first with \(u\), recovering a triangle. At
+\(m=5\) the subdivided four-leaf star has width twelve even
+after deletion since \(W_1,W_3\) force the missing height.
+This proves Theorem~\ref{jf:diam-max}.
+
+\section{The same deletion in two other models}\label{jf:models}
+
+\begin{corollary}\label{jf:splits}
+Removing one nontrivial split from a cyclic split system containing
+all trivial splits can increase the generating degree of the binary
+Jukes--Cantor ideal from ten to \(2n-6\), for every \(n\ge10\).
+Both split systems have \(n+3\) taxa.
+\end{corollary}
+\begin{proof}
+Adjoin a universal vertex \(w\) to \(J_n\) and \(D_n\), producing
+their suspensions. The cut ideal of each suspension identifies
+with the corresponding binary graph ideal by
+\cite[Theorem 4.1]{ss}. To see the count correspondence, represent
+a cut by putting \(w\) on the zero side. Separation from \(w\)
+records each singleton. On a base edge \(xy\) the separation count
+is \(c(x)+c(y)-2c(xy)\), which determines the joint count once
+the singletons are known. The monomial degrees are unchanged.
+
+Both suspensions have the cycle
+\[
+                     u,x_1,\ldots,x_n,v,w,u .
+\]
+Number the positions cyclically. To an edge with endpoints
+\(a<b\) assign the unordered split with one side
+\(\{a+1,\ldots,b\}\). The cycle gives every trivial split.
+By \cite[Theorem 5.5]{ss} the resulting cyclic split model has
+the same ideal, up to the stated identification of variables.
+Deleting \(uv\) removes only the split having a two-element side
+across the end of the order. Apply Theorem~\ref{jf:headline}.
+\end{proof}
+
+The question appears after Corollary 5.7 of \cite{ss}. These are
+binary cyclic split systems. The conclusion concerns neither the
+restriction to trees nor the phylogenetic complexity of a fixed
+group on trees. In the cut formulation it contradicts the proposed
+monotonicity under edge deletion \cite[Conjecture 3.4]{ss}.
+For every \(k\ge10\), choose \(n\ge10\) with \(2n-6>k\).
+The class of graphs whose cut ideal is generated in degree at most
+\(k\) then fails to be minor closed \cite[Conjecture 3.1]{ss}.
+This argument uses no general face assertion for cut polytopes under
+induced subgraphs. See \cite[Example 5.1]{rs} for the obstruction
+to such an assertion.
+
+\section{What can be checked independently}
+
+\paragraph{Formal theorem.}
+The Lean 4.35.0 sources specify a row as two Boolean coordinates and
+a Boolean function on \(\operatorname{Fin} n\). In
+\texttt{Sample.lean}, \texttt{Fits} fixes exactly the counts displayed
+in Proposition~\ref{jf:sample}. The unmeasured \(c(uv)\) is called
+\texttt{phase}. The declaration \texttt{Deleted.two\_tables} proves
+that every fitting list is a permutation of one of the two samples.
+The declaration \texttt{Deleted.disjoint} excludes a common row.
+In \texttt{Walk.lean}, a replacement retains any common submultiset
+and allows arbitrary permutations. The theorem \texttt{Deleted.required}
+proves that \emph{all} fitting tables are connected by moves of degree
+at most \(D\) if and only if \(n+2\le D\). This is the exact cost of
+that fibre for every even \(n\), including the endpoints of the path.
+
+The second formalization proves the lower bound of
+Proposition~\ref{jf:force} for every \(n\ge6\). Put \(M=n-5\).
+In \texttt{GraphWidth.lean}, \texttt{Gap.SameReport} compares
+two actual lists using the total, the singleton counts, the two
+spokes at each site and the consecutive joint counts. The two
+apex bits are never measured jointly. The assertion
+\texttt{Gap.Connects} quantifies over every pair of lists with
+the same report and allows any finite chain of such replacements.
+
+The constructive lemma \texttt{Gap.realize} glues the edge counts.
+The equivalence \texttt{Gap.agrees} links the four-class description
+to the original reports. The intermediate height is excluded by
+\texttt{Gap.no\_middle}. Alternation is used in
+\texttt{Gap.separate}. Finally \texttt{Gap.witness} constructs
+a pair for which reachability at degree \(D\) is equivalent to
+\(D\ge 2M+4\), and \texttt{Gap.sharp\_lower} proves
+\(\mu(D_n)\ge2n-6\) in the sense that \emph{every} degree bound
+connecting all reports satisfies that inequality. This proof
+allows more than one table within a height.
+
+\paragraph{Independent proof checking.}
+In the later archive the two runs cover forty distinct named
+declarations, with four and eight rejected statements respectively.
+The reported axioms are \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. For a joint selection of twenty-six roots,
+Lean and Nanoda accepted 2,460 declarations including dependencies.
+The second checker rejected an altered copy replacing the proof of
+\texttt{Gap.sharp\_lower} with its own type. The sealed replay gave
+the same result. The older export of 2,094 declarations concerns
+the first study. The counts overlap. This edition verifies the
+thirteen module digests against the later record. The forest upper
+bounds and the translations to cuts and splits remain written proofs.
+
+
+\paragraph{Integer computations.}
+In \texttt{evidence/} run \texttt{python3 -IB recover.py} and
+\texttt{python3 -IB heights.py} using Python 3.10 or later.
+The program \texttt{recover.py} reconstructs complete row multisets
+in the original bits using only the reports. Each of the nine input
+examples has two projections. The last column gives the largest
+number of common rows attainable between the projections, including
+multiplicity.
+\[
+\begin{array}{lrrr}
+\text{example}&\text{rows}&\text{tables in the two projections}&
+        \text{common}\\ \hline
+ J_1 &4&1,\ 1&0\\
+ J_2 &6&1,\ 1&0\\
+ J_5\text{ and }D_5\text{ separately}&12&1,\ 1&4\\
+ J_8 &12&10,\ 1&3\\
+ J_{10}\text{ of Section~\ref{jf:short}}&10&25,\ 1&0\\
+ J_{10}\text{ with uniform classes}&12&121,\ 1&2\\
+ \text{three-leaf tree}&12&30,\ 1&1\\
+ \text{four-leaf tree}&12&1,\ 1&0
+\end{array}
+\]
+For \(D_5\) the search inspects every possible size vector before
+working at the unique feasible value of \(h\). For each example it
+also builds the graph of all recovered tables, adding pairs in order
+of increasing replacement degree. For \(J_8\) the number of components
+drops from eleven to four at degree two, to two at degree four and
+to one at degree nine. The other examples likewise become connected
+exactly at the claimed lower bound.
+
+The program also checks all \(v\) assignments after reconstructing
+the thresholds for even \(n\) from two through sixteen. Two impossible
+reports are rejected. Making the doubled edges maximal in the
+ten-record example restores common rows in two classes.
+
+A second program, \texttt{heights.py}, works directly from the
+singleton and edge counts in Proposition~\ref{jf:force}. Its states
+are possible four-class vectors at a single site. It joins two
+states if the exact interval tests hold. A product of two such
+calculations also requires each transition to contain the same
+specified bit pair of a candidate common record. Subtracting that
+record from the margins tests this condition. Consistency along
+the path suffices by forest gluing. For every \(n=6,\ldots,136\)
+it finds exactly one projected path at each extreme, none at the
+intermediate height and no common record. Lowering the first joint
+count destroys both extremes. Raising the last one restores the
+intermediate height.
+
+Three further programs test the extension to forests.
+On the three-leaf star, \texttt{verify\_forest.py} compared
+66,080 pairs of reports. In 5,376 cases separate edge tests
+overestimated the number of common rows. The minimum over paths
+was exact in every case. It also recovers the three small
+branching examples and lists the exceptional packings on eight
+vertices. The program \texttt{verify\_forest\_local.py} checks
+unit exchanges on 209,525 local reports and tests the pinned
+and intermediate configurations separately.
+Finally, \texttt{verify\_forest\_diameter.py} reconstructs
+the examples at each longest path order through fourteen from
+their margins. It tests feasibility and the absence of common
+rows at the two specified heights. These are tests of the
+constructions and local deductions. None substitutes a finite
+cutoff for an unbounded quantifier.
+
+AI systems assisted with the constructions, criticism, writing
+and verification. These are early working results. We make no
+claim of priority or external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ds}
+M. Develin and S. Sullivant.
+\href{https://arxiv.org/abs/math/0308280}{Markov bases of binary graph models}.
+\emph{Annals of Combinatorics} 7 (2003), 441--466.
+Numbering follows the arXiv version.
+\bibitem{eks}
+A. Engström, T. Kahle and S. Sullivant.
+\href{https://arxiv.org/abs/1102.2601}{Multigraded commutative algebra of
+graph decompositions}. Sections 4 and 5.
+\bibitem{ss}
+B. Sturmfels and S. Sullivant.
+\href{https://arxiv.org/abs/math/0606683}{Toric geometry of cuts and splits}.
+\emph{Michigan Mathematical Journal} 57 (2008), 689--709.
+\bibitem{rs}
+T. Römer and S. Saeedi Madani.
+\href{https://arxiv.org/abs/1608.04973}{Retracts and algebraic properties of cut algebras}.
+\bibitem{planar}
+HopperLabs. \emph{How graph structure controls Markov width}.
+Working companion manuscript, 21 December 2026.
+\end{thebibliography}
+
+\end{document}

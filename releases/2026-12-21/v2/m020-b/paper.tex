@@ -1,0 +1,2520 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-04.md for review status.
+\newcommand{\ArticleTitle}{Sharp growth of Graver complexity on complete bipartite graphs}
+\newcommand{\RunningTitle}{Growth of Graver complexity}
+\newcommand{\SeriesLabel}{INTEGER PROGRAMMING  /  PRIMITIVE RELATIONS}
+\newcommand{\ArticleAbstract}{On a complete bipartite graph, give each simple cycle alternating signs. How many such cycles can cancel on every edge without a proper nonempty subcollection cancelling? Write \(g_{L,M}\) for this maximum, the Graver complexity of the incidence matrix of \(K_{L,M}\). We prove \(g_{L,M}^{1/(LM)}=(1+o(1))\sqrt{2L}\) uniformly for \(M\ge L\) as \(L\to\infty\). The lower bound realizes a large primitive coefficient by arranging almost orthogonal paths and closing them into simple cycles. With \(d\ge3\) rows fixed, we prove that \(\rho_d=\lim_{M\to\infty}g_{d,M}^{1/M}\) exists. For three rows a strip construction and an overlap estimate give \(2.6358<\rho_3<3.188\).}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC REVIEW}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M020-B\quad / \quad Research manuscript, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{Cycles that cancel}
+
+Give the edges of a simple cycle in a bipartite graph alternating
+signs. Consider a collection of such cycles, allowing repetitions,
+whose signs sum to zero at every edge. How large can the collection
+be if no proper nonempty subcollection has the same property?
+
+Write \(A_{L,M}\) for the vertex--edge incidence matrix of \(K_{L,M}\),
+with a one at both ends of each edge. The number in question is the
+Graver complexity \(g_{L,M}=g(A_{L,M})\). In a three-way table it
+counts the greatest possible number of nonzero layers in a conformally
+indecomposable integer move with all two-way margins zero. A single
+cycle occupies at most \(2L\) cells when \(L\le M\). It is precisely
+this maximum size that governs the leading asymptotic growth.
+
+\paragraph{What is being maximized?}
+With two rows, write \(C_{ij}\) for the signed square whose first row
+is \(e_i-e_j\) and whose second is its negative. The relation
+\[
+                    C_{12}+C_{23}+C_{31}=0
+\]
+has no vanishing proper nonempty subsum. Doubling every multiplicity
+produces a longer cancellation that already contains the first one.
+This distinction explains a difficulty in using determinants. If the
+signed maximal minors that give a dependence share a large divisor,
+dividing it out can remove much of the apparent gain. The lower bound
+must control what survives this division and realize the resulting
+columns by cycles in a single graph.
+
+\begin{theorem}[Two growing sides]\label{gr:main}
+For every \(\epsilon>0\), as \(L\) tends to infinity,
+\[
+ \frac{\log g_{L,M}}{LM}
+        =\tfrac12\log(2L)+O_\epsilon(L^{-1/5+\epsilon})
+       \qquad\text{uniformly for } M\ge L .
+\]
+In particular \(g_{L,M}^{1/(LM)}=(1+o(1))\sqrt{2L}\).
+\end{theorem}
+
+For a fixed number of rows our second result is a limit theorem.
+A circuit of the cycle matrix means an integral relation on a
+minimal dependent list of signed simple cycles, normalized so that
+its coefficients have greatest common divisor one. Let \(C_{d,M}\)
+be the largest absolute coefficient in such a circuit on \(K_{d,M}\).
+
+\begin{theorem}[Fixed number of rows]\label{gr:limit}
+For every integer \(d\ge3\) both exponential rates exist and satisfy
+\[
+       \rho_d=\lim_{M\to\infty}g_{d,M}^{1/M}
+             =\lim_{M\to\infty}C_{d,M}^{1/M}.
+\]
+Moreover \(\rho_{d+e-1}\ge\rho_d\rho_e\) for \(d,e\ge3\).
+\end{theorem}
+
+For \(d=2\), a square is an oriented edge between two column
+labels. Minimal zero sums are directed simple cycles, including
+a pair of opposite edges. Thus \(g_{2,M}=M\) for \(M\ge2\).
+The two theorems also give
+\[
+        \frac{\log\rho_d}{d}
+           =\tfrac12\log(2d)+O_\epsilon(d^{-1/5+\epsilon}).
+\]
+Small row counts require different estimates. We show
+\[
+      2.6358<\exp\!\big(3m(1+x+y)\big)
+            \le\rho_3\le 2\sqrt3\,e^{-1/12}<3.188 ,
+\]
+where \(m\) denotes logarithmic Mahler measure. The lower bound
+holds with an \(O(\sqrt M)\) loss in the logarithm at finite width.
+Section~\ref{gr:toepsupp} improves this loss to
+\(O(M^{1/3}(\log M)^{4/3})\) and the exponent
+\(-1/5+\epsilon\) in Theorem~\ref{gr:main} to
+\(-1/3+\epsilon\).
+Other transfers give bounds in dimensions four through nine,
+including \(\rho_9>6471.6078793621\). We also retain two explicit
+families of inequalities valid starting at specified graph widths.
+
+\paragraph{Reading the two limits.}
+In Theorem~\ref{gr:main} the normalization counts individual cells.
+At fixed \(d\), Theorem~\ref{gr:limit} measures growth per added column.
+To compare the two, take the limit in \(M\) first for each sufficiently
+large \(d\). Uniformity in \(M\ge d\) gives the displayed estimate for
+\(d^{-1}\log\rho_d\). It gives no numerical evaluation at \(d=3\).
+For that purpose Sections~\ref{gr:mahler} and~\ref{gr:overlap} use
+the geometry of six-cycles directly.
+
+\paragraph{Previous bounds.}
+Santos and Sturmfels~\cite[Theorem~3]{gr:ss} characterized
+Graver complexity by the maximum norm of a relation in the
+Graver basis of a second matrix. Berstein and Onn~\cite{gr:bo}
+proved \(g_{3,M}\ge17\cdot2^{M-3}-7\) for \(M>3\) and gave an
+upper bound \(O(M^4 6^M)\). Finhold and Hemmecke~\cite{gr:fh}
+proved \(g_{3,M}\ge24\cdot2^{M-3}-21\) for \(M\ge4\).
+Their final construction improves the prefactor further, approaching
+28 in place of 24. Kudo and Takemura~\cite[Theorem~1.1]{gr:kt}
+gave lower bounds with base \(d-1\) for each fixed \(d\ge4\).
+The elementary one-column extension in Section~\ref{gr:replace}
+comes from that line of work.
+
+\paragraph{Proof strategy.}
+In the growing case the upper bound is a volume estimate.
+To attain it we need a large determinant and a primitive relation
+that retains its size. Large inverse entries and related constructions
+have a long history, including work of Graham and Sloane~\cite{gr:gs}
+and Alon and V\~u~\cite{gr:av}. In the language of zero-sum sequences,
+\(g_{L,M}\) is the Davenport constant of the signed cycle set.
+Kuhlmann, Oertel and Wengiel~\cite{gr:kow} obtain large primitive
+relations for integer cubes and other families, using random
+perturbations and structured matrices. The constraint here is that
+each vector has to be an alternating simple cycle on a common grid.
+For instance, deleting a row and a column embeds the zero-margin
+lattice for three rows in \(\mathbb Z^{2(M-1)}\), where each cycle
+has at most four nonzero entries, all in \(\{1,-1\}\). The sparse
+ternary cube bound of \cite[Corollary~1.4]{gr:kow} therefore yields
+\(\rho_3\le 2+\sqrt3\). Its lower construction allows arbitrary
+vectors in that cube. The restriction to cycles is essential to the
+smaller upper bound proved here.
+
+We first prescribe a small number of paths per cycle and leave just
+enough unused edges to close them. The path systems encode a product
+of nearly orthogonal matrices. A perturbation at the two ends
+of the product ensures that normalizing the relation loses none
+of the target determinant. For fixed \(d\), four-cycles allow us
+to copy and combine selected coefficients. The cost of joining
+copies of a relation is sublinear in the number of graph columns.
+In three rows the same operations let us use an open strip with
+a computable exponential rate. A separate volume estimate accounts
+for unavoidable overlaps between its possible competitors.
+
+\section{From an integer relation to a table}
+
+Identify an edge vector with an \(L\)-by-\(M\) array. Membership in
+\(\ker A_{L,M}\) means that all row sums and column sums vanish. Write
+\(v\sqsubseteq w\) when each coordinate of \(v\) lies between zero and
+the corresponding coordinate of \(w\). The Graver basis of an integer
+matrix consists of the minimal nonzero integer kernel vectors for this
+order. A move in a higher Lawrence lifting of \(A_{L,M}\) is a finite
+list of layers in its integer kernel whose sum is zero. Its type is the
+number of nonzero layers. Graver complexity is the maximum type of a
+Graver move over all numbers of layers.
+
+Represent positive entries by arrows from rows to columns and negative
+entries by arrows from columns to rows, using multiplicities. Equal
+indegrees and outdegrees give a decomposition into directed simple
+cycles. Thus the Graver elements of \(A_{L,M}\) are exactly the signed
+simple cycles. Indeed, on a single cycle any conformal submove that uses
+one edge must use every edge.
+
+Let \(C\) have as columns all the signed simple cycles, including both
+orientations. Splitting every layer of a Graver move into conformal
+cycles cannot create a proper nonempty zero-sum subcollection. Regrouping
+such a subcollection by its original layers would give a proper conformal
+submove. Conversely, if a multiset of cycles sums to zero and has no
+proper nonempty zero-sum subcollection, taking one cycle per layer
+gives a Graver move. This proves the interpretation in the opening
+paragraph and gives the special case of~\cite[Theorem~3]{gr:ss} that
+we need.
+
+\begin{lemma}[Primitive relation criterion]\label{gr:primitive}
+Let \(x_1,\ldots,x_s\) be signed simple cycles. Suppose their space of
+rational relations has dimension one, and \(h\) is a nonzero integer
+relation with relatively prime entries. Then
+\(g_{L,M}\geq\sum_i |h_i|\).
+\end{lemma}
+\begin{proof}
+For each \(i\), take \(|h_i|\) copies of
+\(\operatorname{sgn}(h_i)x_i\), omitting zero coefficients. Any
+vanishing subcollection gives a relation conformal to \(h\). It must
+be a rational multiple of \(h\), and B\'ezout's identity makes that
+multiple an integer. The only possibilities are zero and one.
+\end{proof}
+
+\begin{proposition}\label{gr:upper}
+For \(2\le L\le M\), put \(R=(L-1)(M-1)\) and let
+\(\Delta_{L,M}\) be the largest absolute determinant of a basis
+of signed cycles in the coordinates obtained by dropping one row
+and one column of the grid. Then
+\begin{align*}
+ C_{L,M}\le g_{L,M}
+      &\le N_{L,M}(R+1)C_{L,M},\\
+ C_{L,M}\le\Delta_{L,M}
+      &\le\frac{(2L)^{R/2}}{L^{(M-1)/2}M^{(L-1)/2}} .
+\end{align*}
+Here \(N_{L,M}=\sum_{j=2}^L (L)_j(M)_j/j\) and
+\((a)_j=a(a-1)\cdots(a-j+1)\).
+\end{proposition}
+
+\begin{proof}
+The columns of the cycle matrix span the space of zero-margin
+arrays, of dimension \(R\). The rectangles through the omitted
+row and column form an integer basis. The number of columns of the
+cycle matrix is \(N_{L,M}\). List the ordered row and column
+vertices for a directed cycle of length \(2j\) and divide by
+the \(j\) choices of first row vertex. The two orientations give
+the two sign choices.
+
+The first inequality is Lemma~\ref{gr:primitive}. In the cone
+\(Cw=0,\ w\ge0\), an extreme ray must have a one-dimensional
+space of relations on its support. Otherwise a small perturbation
+in both directions splits a point on the ray. A primitive integer
+ray generator therefore has at most \(R+1\) entries in its support,
+each of size at most \(C_{L,M}\). By conic Carath\'eodory, an
+indecomposable nonnegative integer relation is a nonnegative real
+combination of at most \(N_{L,M}\) such generators. If any multiplier
+is at least one, subtracting the corresponding generator leaves
+a nonnegative integer relation which must vanish. Otherwise their
+sum of multipliers is below \(N_{L,M}\).
+
+For a circuit, extend all but one of its columns to a basis of
+cycles. The signed maximal minors of this basis augmented by the
+remaining column give an integer multiple of the primitive circuit
+padded by zeros. This gives \(C_{L,M}\le\Delta_{L,M}\).
+
+Finally, write \(X\) for a full \(LM\)-by-\(R\) matrix of basis
+cycles and \(X_0\) for its restriction to the indicated coordinates.
+Restoring a zero-sum vector of length \(a\) from its first \(a-1\)
+entries has Gram matrix \(I+\mathbf{1}\mathbf{1}^{\mathsf T}\)
+of determinant \(a\). The restoration on the grid is the tensor
+product of the two maps. Hence
+\[
+       \det(X^{\mathsf T}X)
+           =L^{M-1}M^{L-1}(\det X_0)^2 .
+\]
+Each full column has squared norm at most \(2L\). Hadamard's
+inequality proves the last bound.
+\end{proof}
+
+This is the standard route through minors, Hadamard's inequality
+and conic Carath\'eodory, with the grid volume factor retained.
+For three rows it gives \(O(M^3(2\sqrt3)^M)\).
+For the uniform estimate, \(N_{L,M}\le LM^{2L}\), so
+\(\log(N_{L,M}(R+1))/(LM)=O((\log L)/L)\) when \(M\ge L\).
+This proves the upper half of Theorem~\ref{gr:main}.
+
+\subsection{Completing a partially specified cycle}
+
+We prescribe the restrictions of cycles to a set \(P\) of grid
+positions and call the remaining positions free. The following
+lemma lets us solve a linear system on \(P\) before attending to
+the other edge equations.
+
+\begin{lemma}[Completion]\label{gr:complete}
+Suppose columns of a matrix \(Q\) are restrictions to \(P\) of signed
+simple cycles and \(\ker Q\) has dimension one over the rationals.
+If \(w\) is a primitive integer generator, then
+\(g_{L,M}\geq\|w\|_1\).
+\end{lemma}
+\begin{proof}
+Choose a cycle for each column. Their combination with coefficients
+\(w\) has zero margins and uses only free edges. Append one fundamental
+cycle for each edge outside a spanning forest of the graph of free
+edges. These cycles form an integer basis for the circulations on that
+graph. To see this, eliminate the coefficient on each nonforest edge
+using its own cycle. A circulation supported on a forest vanishes by
+leaf removal.
+
+Consequently the relation on \(P\) extends uniquely to a relation on
+the full grid with integer coefficients. Conversely, every full relation
+projects to a multiple of \(w\), and the appended cycles are independent.
+The full relation space has dimension one and its generator retains the
+relatively prime coordinates of \(w\). Apply Lemma~\ref{gr:primitive}.
+\end{proof}
+
+\section{Turning a determinant into a primitive coefficient}
+\label{gr:terminal}
+
+A long cycle in \(K_{L,M}\) has squared norm \(2L\). We will use
+nearly all of this norm, and nearly all of the \(LM\) edges, as
+follows. Each equation occupies an edge of the grid. A variable
+is a column of the system, so its nonzero coefficients must be
+the prescribed part of one alternating cycle. First we construct
+a sequence of equations
+\begin{equation}\label{gr:chain}
+            x_{i+1}=A_i x_i\quad (1\le i\le K),
+          \qquad T=A_K\cdots A_1 ,
+\end{equation}
+where every \(A_i\) is an invertible signed matrix of order \(n\).
+Here and below a signed matrix has entries in \(\{0,1,-1\}\).
+Even if \(|\det T|\) is enormous, its cofactors might have nearly
+as large a common divisor. We deal with this issue only at the
+ends of the chain.
+
+A primitive set of integer rows can be recognized by independence
+modulo every prime. For results on its probability in boxes of
+growing side length and fixed dimension, see Elizalde and
+Woods~\cite{gr:ew}. We give a direct argument which allows both
+the dimension and the bit length of a prescribed center to grow.
+It also controls a particular determinant.
+
+\begin{lemma}[Row perturbation]\label{gr:perturb}
+Let \(L\) be sufficiently large. Suppose \(T\) is a nonsingular
+integer matrix of order \(n\le L^2\), with
+\[
+             n\log_2(2+\max_{i,j}|T_{ij}|)\le L^3 .
+\]
+There is an integer perturbation \([D\mid u]\) of absolute entries
+at most \(H=L^{16}\) such that \([T+D\mid u]\) has relatively
+prime maximal minors and \(|\det(T+D)|\ge|\det T|\).
+\end{lemma}
+\begin{proof}
+Perturb the rows of \([T\mid 0]\), one at a time, by vectors in
+\([-H,H]^{n+1}\cap\mathbf Z^{n+1}\). We insist that the absolute
+determinant on the first \(n\) columns never decreases, and that
+the rows already perturbed are independent modulo every prime.
+Every square minor throughout has absolute value below \(2^{L^4}\),
+by the assumed height bound and the determinant expansion.
+
+Suppose \(j<n\) rows have been perturbed. Choose the next perturbation
+uniformly in the indicated box. At least half of the choices
+preserve the determinant inequality, by pairing a vector with its
+negative and using linearity in the changed row. We show that fewer
+than half fail independence at some prime.
+
+For a prime \(p\), membership in the previous span fixes at least
+two coordinates modulo \(p\) once the others are given. Thus for
+\(p\le 2H+1\) the sum of the failure probabilities is at most
+\[
+      \sum_{p\le 2H+1}\left(\frac1p+\frac1{2H+1}\right)^2
+      \le \frac14+\sum_{a\ge1}\frac1{(2a+1)^2}+o(1)
+      < \frac12 .
+\]
+The last series is strictly smaller than
+\(\sum_{a\ge1}1/(4a(a+1))=1/4\), leaving an absolute margin.
+
+Fix a nonzero \(j\)-row minor \(d\) of the previous rows,
+taking \(d=1\) at the first step. There are at most \(L^4\)
+larger primes dividing \(d\), and the two-coordinate bound for
+each is now \((2H+1)^{-2}\). For the remaining large primes, expose
+the new row in the \(j\) columns of \(d\) and one further column.
+The resulting minor \(d'\) is affine in the latter entry with
+slope \(\pm d\). The chance of \(d'=0\) is at most \(1/(2H+1)\).
+Otherwise, failure requires \(p\mid d'\), giving at most \(L^4\)
+possibilities, conditional on the exposed entries. For each such
+prime, a second fresh column must take one particular value
+modulo \(p\), with probability at most \(1/(2H+1)\). The total
+additional loss is \(o(1)\), as required.
+
+In the resulting matrix \([T+D\mid u]\) no prime divides all
+maximal minors. This proves the lemma.
+\end{proof}
+
+\begin{lemma}[Closing the chain]\label{gr:close}
+Suppose \(L\) is sufficiently large, \(n,K\le L^2\) and
+\(nK\le 2L^2\). There are integers \(D_{ab},u_a,\beta_b\),
+each with \(O((\log L)^2)\) bits, such that adjoining
+\begin{equation}\label{gr:end}
+     x_{K+1}+D x_1+u t=0,\qquad z=\beta^{\mathsf T} x_1
+\end{equation}
+to \eqref{gr:chain} gives a one-dimensional rational kernel.
+In a primitive integer generator the two scalars \(t,z\) are
+coprime and \(|t|\ge |\det T|\).
+\end{lemma}
+
+\begin{proof}
+The entries of \(T\) are bounded by \(n^K\), so
+Lemma~\ref{gr:perturb} applies. The signed cofactor vector
+\((v,R)\) of \([T+D\mid u]\) generates the integer kernel,
+with \(2^{L^4}>|R|\ge|\det T|\). Take \(x_1=v\) and \(t=R\).
+The chain supplies all remaining vectors integrally.
+
+We give the short sieve argument needed to obtain a second, coprime
+scalar. For every prime \(p\mid R\) the vector \(v\) is nonzero
+modulo \(p\). Let \(J\) be the least odd integer at least
+\(300\log L\), and choose each entry of \(\beta\) independently
+and uniformly from \(0,\ldots,L^{40J}-1\).
+For the primes \(p\mid R\), \(p\le H\), consider the events
+\(p\mid\beta^{\mathsf T}v\). For any product \(a\) of at most
+\(J\) distinct such primes, the joint probability differs from
+\(1/a\) by at most \(na/L^{40J}\). Indeed the linear functional
+is onto modulo \(a\) by the Chinese remainder theorem, and each
+entry has total variation distance at most \(a/L^{40J}\) from
+uniform modulo \(a\). Replacing the entries successively gives
+the bound.
+
+Bonferroni's inequality, stopped at the odd order \(J\), now
+bounds the probability of avoiding all the small primes below by
+\[
+ \prod_{\substack{p\mid R\\p\le H}}(1-1/p)
+ - (J+1)L^{4J}\frac{nH^J}{L^{40J}}
+ - \sum_{j>J}\frac{(1+\log H)^j}{j!}.
+\]
+Here there are at most \(L^4\) distinct primes dividing \(R\), and
+the final sum bounds the discarded tail of the product expansion.
+Both error terms are \(o(L^{-10})\), using
+\(j!\ge(j/e)^j\). The product is at least \(1/(2\sqrt H)\).
+To see this include \(2\) and all odd numbers \(a\) from \(3\)
+to \(H\), and use \((1-1/a)^2\ge(a-2)/a\) on the odd factors.
+The remaining primes \(p>H\) dividing \(R\) have total failure
+probability at most \(L^4(1/H+L^{-40J})\), by fixing all but a
+coordinate with \(v_i\ne0\pmod p\). A suitable \(\beta\) therefore
+exists. Adjoining \(z=\beta^{\mathsf T}v\) preserves primitivity
+and gives the desired pair.
+\end{proof}
+
+\section{An almost orthogonal family of paths}\label{gr:paths}
+
+The local construction uses a field of characteristic two.
+The two elements of a coset supply opposite signs on a path.
+The same cancellation makes the translated columns orthogonal.
+
+Take \(q=2^a\), \(F=\mathbf F_q\),
+\(V=F/\{0,1\}\) as an additive quotient, and let
+\(\pi:F\to V\) be the projection. Choose a linear functional
+\(\tau:F\to\mathbf F_2\) with \(\tau(1)=1\). Put
+\[
+       \ell=q^2/2,\qquad N=q^3/2,\qquad
+       \mathcal I=F\times F\times V .
+\]
+Both parts of a local bipartite grid of side \(\ell\) have labels
+\((u,w)\in F\times V\). For a fixed \(d\in V\) identify the
+\(N\) triples with edges by
+\begin{equation}\label{gr:positions}
+             (u,v,w)\ \longleftrightarrow
+                        ((u,w),(v,w+d)).
+\end{equation}
+As \(d\) varies these sets partition the local grid. An alternating
+path is directed by reading a positive sign from row to column,
+and a negative sign in reverse. We count only nonempty paths.
+
+\begin{lemma}[Local determinant]\label{gr:local}
+For all sufficiently large \(q\) there is a signed matrix \(A\)
+with both index sets equal to \(I\subseteq\mathcal I\), of order
+\(r\ge N(1-q^{-1+o(1)})\), such that
+\[
+                \frac1r\log|\det A|\ge\log q-q^{-1+o(1)}.
+\]
+On the edges \eqref{gr:positions} each column \((u',v',w')\)
+is a union of vertex-disjoint directed paths, avoiding all row
+vertices with first coordinate \(u'\) and all column vertices
+with first coordinate \(v'\). The number of paths averaged over
+the \(r\) columns is at most \(q^{1+o(1)}\).
+\end{lemma}
+
+\begin{proof}
+On all \(N\) labels take the matrix
+\[
+     Q_{(u,v,w),(u',v',w')}=
+       (-1)^{\tau(y)}\mathbf 1_{w-w'=\pi(y)},
+       \qquad y=(u-u')(v-v').
+\]
+Each column has \(q^2\) nonzero entries. Two columns whose first
+two labels agree and whose last labels differ have disjoint supports.
+For other distinct columns the difference of their two products
+\(y\) is a nonconstant affine function of \((u,v)\). Each value
+occurs \(q\) times. Overlap fixes its coset modulo \(\{0,1\}\),
+and fixes \(w\) for each pair \((u,v)\). The two possible values
+in that coset give opposite products of signs. Thus
+\(Q^{\mathsf T}Q=q^2 I_N\).
+
+In each column erase the two axes \(u=u'\), \(v=v'\).
+For a given \(w\) the remaining edges lie on the product curves
+\(y=y_0\) and \(y=y_0+1\) for a single coset. Every nonzero
+product gives a matching on the \(q-1\) nonzero labels in
+translated coordinates. If one product is zero, only the other
+matching remains. Otherwise the matchings have opposite signs
+and form alternating cycles. A two-step walk multiplies the first
+translated coordinate by \((y_0+1)/y_0\) or its inverse. Erase
+one edge from each such cycle, making the same choice after
+translation to the origin in every column. Thus a surviving entry
+still depends only on the difference of its two triple labels.
+Since the labels form a group of exponent two, the modified matrix
+is symmetric. The total number of cycles in one
+column is
+\[
+             \frac{q-1}{2}
+               \sum_{a\in F^*\setminus\{1\}}
+                     \frac{1}{\operatorname{ord}(a)}
+                \le q^{1+o(1)}.
+\]
+Indeed \(y_0\mapsto(y_0+1)/y_0\) runs over
+\(F^*\setminus\{1\}\) when both products are nonzero and counts
+each unordered pair twice. At most \(h\) elements have order
+\(h\), and \(q-1\) has \(q^{o(1)}\) divisors. For the latter
+estimate, given \(\nu>0\), the divisor factor \(j+1\) for
+\(p^j\) is at most \(p^{\nu j}\) for \(p\ge2^{1/\nu}\).
+For the finitely many smaller primes the ratio is bounded
+independently of \(j\). The surviving columns consist of at most
+\(q^{1+o(1)}\) paths each, including the single edges in the
+exceptional coset.
+
+\paragraph{Selecting the same row and column labels.}
+Write \(Q-E\) for the modified matrix and \(D=(Q-E)/q\).
+Let \(\sigma_j\) be its singular values and
+\(h=\|E\|_F^2/q^2\le Nq^{-1+o(1)}\).
+Since \(Q/q\) is orthogonal, a singular value decomposition gives
+\[
+ \sum_j\sigma_j\ \ge\ \operatorname{tr}\big((Q/q)^{\mathsf T}D\big)
+        =N-h,\qquad
+ \sum_j\sigma_j^2=N-h .
+\]
+Consequently \(\sum_j(\sigma_j-1)^2\le h\).
+At most \(4h\) singular values are below \(1/2\).
+For all others use \(\log x\ge(x-1)-2(x-1)^2\).
+Their log sum is at least \(-3h\), since omitting small values
+can only increase the sum of the linear terms.
+
+Take \(\tau=q^{-6}\). By symmetry of \(D\),
+\[
+       |\det(D+\mathrm i\tau I_N)|
+        =\prod_j(\sigma_j^2+\tau^2)^{1/2}
+        \ge \exp(-3h)\tau^{4h}.
+\]
+Expand the determinant over principal minors. For each \(k\),
+the terms using \(k\) diagonal perturbations have total absolute
+value at most
+\[
+       \binom Nk\tau^k\max_{|I|=N-k}|\det D[I,I]|
+        \le q^{-3k}\max_{|I|=N-k}|\det D[I,I]|.
+\]
+For some \(k,I\) this last quantity is at least
+\(\exp(-3h)\tau^{4h}/(N+1)\).
+Every principal minor has absolute value at most one by the
+column norms. It follows both that \(k=O(1+h)\) and that
+\(\log|\det D[I,I]|\ge-O((1+h)\log q)\).
+Taking \(A=qD[I,I]\) proves the determinant assertion.
+
+Finally, the restriction of the edge labels to \(I\) erases
+at most \(kq^2\) further entries in total, since each row of
+\(Q\) has \(q^2\) nonzeros. Each deletion raises the number
+of paths by at most one. Dividing by \(r\) gives the claimed
+average bound. The two erased axes remain empty.
+\end{proof}
+
+\section{Placing the equations on the grid}\label{gr:grid}
+
+We first use a strip of \(m\) columns, \(L\le m\le 2L\).
+All estimates in this section are uniform on that range.
+Fix \(0<\theta<1/5\), take \(q\) to be the largest power of
+two at most \(L^{1/5}\), and set
+\[
+      s=\lceil L^{4/5+\theta}\rceil,\qquad
+      B_0=\lfloor(L-6s)/\ell\rfloor,\qquad
+      c=\lfloor(m-6s)/\ell\rfloor .
+\]
+Reserve six disjoint sets of \(s\) rows and six of \(s\) columns.
+We call these auxiliary sets 1 through 6, and call the product
+of the row and column sets with a common number an auxiliary square. By Baker, Harman and
+Pintz~\cite[Theorem~1]{gr:bhp} there is a prime
+\(B_0-B_0^{0.525}\le b\le B_0\) for large \(L\).
+Thus \(c\ge b\), both \(b\) and \(c\) have order \(L^{3/5}\),
+and
+\begin{equation}\label{gr:usage}
+             b\ell=L(1-O(L^{-1/5+\theta})),\qquad
+             c\ell=m(1-O(L^{-1/5+\theta})).
+\end{equation}
+In the remaining grid use \(b\) row groups and \(c\) column groups,
+each of size \(\ell\). We leave any surplus vertices unused.
+
+\subsection{Balancing the path counts}
+
+We use a sign matrix \(U\) of order \(b\) with
+\[
+               |\det U|\ge (\sqrt b-1)^{b-1}.
+\]
+For completeness, let \(C_{ij}=\chi(j-i)\) over \(\mathbf F_b\),
+where \(\chi\) is the quadratic character with \(\chi(0)=0\),
+and put \(U=I_b+C\). The classical Paley identity~\cite{gr:paley} is
+\(CC^{\mathsf T}=bI_b-\mathbf{1}\mathbf{1}^{\mathsf T}\).
+Indeed distinct rows have inner product \(-1\), since
+\((k-i)/(k-j)\) for \(k\ne j\) ranges over the field with
+\(1\) omitted. Both row and column sums of \(C\) vanish.
+Thus \(U\) is the identity on the constant line, and expands
+lengths by at least \(\sqrt b-1\) on its orthogonal complement.
+This proves the determinant estimate.
+
+Pair row group \(i\) with column group \((i+h)\bmod c\),
+\(0\le i<b\), first with shift \(h=0\) and successively up
+to \(c-1\). At each shift use all \(d\in V\), in a fixed order,
+before changing the shift. Each pair \((h,d)\) gives one block
+of equations, for a total of
+\[
+                         K=cq/2,\qquad n=br
+\]
+blocks and equations per block, respectively. Within a block use
+the row labels \((i,\alpha)\) with \(\alpha\in I\) from
+Lemma~\ref{gr:local}, placed in its paired groups by
+\eqref{gr:positions}. Distinct blocks use distinct edges.
+
+Enumerate the local index set \(I\) cyclically and write
+\(\sigma_i(j)\) for its \(i\)-step rotation. The block matrix
+has columns \((k,j)\) with \(0\le k<b\), \(j\in I\), and entries
+\begin{equation}\label{gr:tensor}
+                 U_{ik} A_{\alpha,\sigma_i(j)} .
+\end{equation}
+This factors as the block diagonal matrix of the \(b\) column
+permutations of \(A\), times \(U\otimes I_r\). Denote the
+result by \(W\). We have
+\begin{align}
+   \frac{1}{n}\log|\det W|
+     &=\frac{1}{r}\log|\det A|+\frac{1}{b}\log|\det U|
+       \notag\\
+     &\ge \tfrac12\log(2L)-O(L^{-1/5+\theta}).
+       \label{gr:blockdet}
+\end{align}
+Here \(q^2 b=2\ell b\), so \eqref{gr:usage} gives the constant
+inside the logarithm.
+
+In an individual column of \(W\), the local path systems use
+disjoint groups of vertices. The rotations are important.
+Each local column appears at most \(\lceil b/r\rceil\) times
+as \(i\) varies. Since \(b/r\) is bounded away from zero, Lemma~\ref{gr:local}
+bounds the number of vertex-disjoint directed paths in
+\emph{each} column of \(W\) by
+\begin{equation}\label{gr:pathsbound}
+       bq^{1+o(1)}=L^{4/5+o(1)}=o(s).
+\end{equation}
+
+\subsection{Passing from one block to the next}
+
+Every block applies \(W\), followed by a permutation of its
+outputs. We now specify the permutations, which affect the
+product \(T\) but do not change the absolute determinants.
+At a transition with unchanged shift \(h\), pair the output
+slot \((i,\alpha)\) with input variable \((i,j)\) of the next
+block whenever
+\[
+                 \alpha=\sigma_i(j)\in I .
+\]
+This is a bijection. In the previous slot place a coefficient
+\(-1\) for the next variable. In its own block this variable
+avoids both endpoints of the slot. Indeed in group \(i\) the
+first two components of \(\alpha\) identify the two axes erased
+in the local construction. The paired row and column groups have
+not changed. Other groups at this shift have neither endpoint.
+The extra edge is therefore an isolated directed edge in that
+variable's prescribed support.
+
+\paragraph{At a change of shift.}
+Pair the \(n\) previous outputs with the \(n\) next inputs
+arbitrarily. Put a fresh variable of coefficient \(-1\) in each
+previous output slot. Set it equal to its paired next input by an
+equation on an edge joining an auxiliary row from set 1 to an
+ordinary column. We must choose distinct edges so that each one
+is disjoint from the old slot and from the prescribed support of
+the next input.
+
+Suppose the new shift is \(h\) and this input is \((k,j)\).
+Use column group \((k+h)\bmod c\). In that group every column
+vertex whose first coordinate is the second component of
+\(\sigma_k(j)\) is unused by this input, by axis erasure.
+There are \(q/2\) such vertices. Exclude the column vertex of
+the old slot if necessary, leaving at least \(q/2-1\).
+For fixed \(h,k\) at most \(q^2/2\) indices \(j\) ask for any
+given first coordinate, since \(\sigma_k\) permutes \(I\).
+Always choose a least used vertex from the allowed list for
+this \(h,k\). Its final load is \(O(q)\), since immediately
+before any choice its load is at most
+\((q^2/2)/(q/2-1)\). Each ordinary column group occurs for
+at most \(b\) pairs \((h,k)\). The load on any ordinary column
+is therefore \(O(bq)=O(L^{4/5})<s\), so distinct auxiliary
+rows can be assigned to its requests.
+
+The fresh variables have two disjoint edges. Every variable
+in a block has gained at most one extra, disjoint edge.
+In the very last block use a separate output variable for
+each slot, without a permutation.
+
+We have realized \eqref{gr:chain} with \(A_i=P_iW\) for
+permutation matrices \(P_i\). The additional variables are
+determined integrally and uniquely. In particular
+\begin{equation}\label{gr:area}
+     nK=bc\ell^2\frac{r}{N}
+          =Lm(1-O(L^{-1/5+\theta}))\le 2L^2 .
+\end{equation}
+
+\subsection{The cost of the end equations}
+
+Apply Lemma~\ref{gr:close}. We explain in detail how to place
+\eqref{gr:end} with unit coefficients, without affecting the
+path bound on the large blocks. Use the second, third and fourth
+auxiliary squares for these equations. The first and last vectors
+of the chain and the scalars \(t,z\) will be called the original
+variables for this operation.
+
+For each original variable whose powers of two are needed, make
+its doubles successively. A double of \(y\) uses two new variables
+and the equations \(y'=y\), \(y''=y+y'\). Thus each coefficient
+in \eqref{gr:end} can be written using distinct variables, one for
+each occupied binary place, with the appropriate sign. In this terminal subsystem the
+numbers of variables and equations after expansion are
+\(O(n(\log L)^2)\) each, and each matrix entry is \(0,1\) or
+\(-1\).
+
+Fill batches of \(\lfloor s/2\rfloor\) equations, allowing the last
+batch to be shorter.
+Assign each batch to a separate matching in the second square,
+using distinct cyclic shifts of its columns. There are enough
+shifts since \(n=O(L^{6/5})\) and \(n(\log L)^2=o(s^2)\).
+For each variable use separate copies in the different batches
+where it occurs. Link consecutive copies by equations equating
+their values, keeping each original variable at the start of
+its chain and outside all batches. Newly introduced doubling
+variables may start with their first batch copy. Put the links
+alternately in the third and fourth squares, restarting the
+alternation for each variable and choosing distinct edges within
+each square. Their total number is
+\[
+        O\left(n(\log L)^2+\frac{n^2(\log L)^4}{s}\right)
+          =o(s^2).
+\]
+This follows by multiplying the number of variables by one
+plus the number of batches and using
+\(n^2(\log L)^4/s^3=O(L^{-3\theta}(\log L)^4)\).
+All these operations preserve the
+rational kernel up to unique extension, and take integer solutions
+to integer solutions.
+
+Each batch copy occupies a matching of at most \(s/2\) edges,
+and at most one edge in each link square. Each original variable
+has gained at most one disjoint edge. The fifth square is reserved
+for joining strips. The sixth supplies \(s\) rows and \(s\) columns
+all of whose incident edges are free.
+
+\subsection{Closing paths and joining strips}
+
+Declare the used equation slots prescribed and all other edges
+free. In the prescribed part of every variable column we have at
+most \(s\) vertex-disjoint directed paths, by \eqref{gr:pathsbound}
+and the preceding construction. The scalar columns \(t,z\)
+can also take one additional edge each in a fifth square.
+A nonempty collection of at most \(s\) paths closes to one
+directed simple cycle. Arrange the paths cyclically. Connect
+successive endpoints in the same part via a fresh vertex of the
+opposite part in the sixth square. For endpoints in opposite
+parts use a path of length three with one fresh vertex in each
+part there. All inserted edges are free. This also closes a single
+isolated edge into a square. An empty prescribed column, if needed,
+can be realized by a free square.
+
+The rational kernel on this strip has dimension one. Its primitive
+generator has coefficients \(R,S\) at \(t,z\), respectively,
+with \(\gcd(R,S)=1\) and
+\begin{equation}\label{gr:strip}
+ \log|R|\ge K\log|\det W|
+      \ge Lm\big(\tfrac12\log(2L)-O(L^{-1/5+\theta}\log L)\big),
+\end{equation}
+by \eqref{gr:blockdet} and \eqref{gr:area}. In particular both
+coefficients are nonzero for large \(L\).
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{gr:main}]
+For arbitrary \(M\ge L\), set
+\[
+      a=\lceil M/(2L)\rceil,\qquad m=\lfloor M/a\rfloor.
+\]
+Then \(L\le m\le 2L\). Take \(a\) identical copies of the strip
+on the same row labels and disjoint column intervals of length
+\(m\). Leave the remaining columns unused. For each consecutive
+pair add the equation \(z_i=t_{i+1}\), using a slot in the fifth
+square of strip \(i+1\). The row sets reserved for each purpose
+are the same in all strips. Thus the new edge is disjoint from
+every other prescribed edge of either variable. The closing
+construction still works.
+
+If the strip generators are multiplied by factors \(a_i\), the
+new equations read \(S a_i=R a_{i+1}\). The kernel still has
+dimension one. Taking \(a_i=R^{a-i}S^{i-1}\), for \(1\le i\le a\),
+gives an integer relation with coefficients \(R^a,S^a\) at its
+ends. These are coprime, so the relation is primitive. By
+Lemma~\ref{gr:complete} the Graver complexity is at least
+\(|R|^a\). Since \(am/M\ge1-1/L\), \eqref{gr:strip} proves
+\[
+       \frac{\log g_{L,M}}{LM}
+         \ge \tfrac12\log(2L)-O(L^{-1/5+\theta}\log L)
+\]
+uniformly for \(M\ge L\). Choose \(\theta<\epsilon\).
+\end{proof}
+
+\section{A limit for every fixed number of rows}\label{gr:limitsec}
+
+Proposition~\ref{gr:upper} compares \(g_{d,m}\) and
+\(C_{d,m}\) up to a polynomial factor for fixed \(d\).
+We prove that a large coefficient can be used repeatedly
+at a cost of \(o(m)\) extra graph columns per copy.
+The other coefficients need only be collectively coprime
+with the given one.
+
+\subsection{Arithmetic with squares}
+
+Here a root means a vector \(e_i-e_j\) on distinct row labels.
+A signed four-cycle, or square, inserts one root in one column of
+the graph and its negative in a different column. We reserve one
+column as a common destination for unused terms. Its equation
+follows automatically from all the other column equations, since
+the entries in each row of a cycle sum to zero.
+
+Suppose a fresh graph column has received a single term \(x r\),
+where \(x\) is a scalar coefficient and \(r=e_i-e_j\).
+Choose a third row \(k\) and split
+\[
+                 r=r'+r'',\qquad
+           r'=e_i-e_k,\qquad r''=e_k-e_j .
+\]
+Insert two squares having \(-r'\) and \(-r''\) at this column
+and the opposite roots at chosen destinations. Independence of
+\(r',r''\) forces both square coefficients to be \(x\).
+Either destination can be the reserved column.
+This operation copies a scalar and can change the root that
+carries it. It allows one endpoint of an ordered pair of distinct
+labels to change at a time. All ordered pairs are connected by
+such changes when \(d\ge3\). In particular the root can be
+reversed, using a third label.
+
+We can also read a coefficient of a given cycle without altering
+the relations on the old columns. Move one root \(r\) of the
+cycle from its old column to a fresh column. The changed cycle
+is still simple. Split \(r=r'+r''\) there, sending \(r'\) to
+a second fresh column and \(r''\) to the reserved column.
+At the second column split \(r'=r+(-r'')\), returning \(r\)
+to the original position and sending \(-r''\) onward. Thus the
+old contribution has been restored and the coefficient is available
+for further use. No new choice of coefficients has been introduced.
+
+To add scalars, deliver them on a common root to the same fresh
+column. A square with the opposite root there transfers their sum
+to its other end. Omitting that square imposes the equation that
+their sum is zero. Doubling uses a split, conversion to a common
+root and addition. An extra free scalar can be supplied by one
+square from the reserved column. In particular a linear combination
+with integer coefficients \(c_i\) can be formed using
+\(O_d(\sum_i(1+\log(1+|c_i|)))\) fresh columns, by binary
+doubling and addition. Each step extends the specified solution
+uniquely over the rationals and preserves integrality. All transfers
+can use fresh intermediate columns, so no square needs to have
+both ends at the same column. Final scalar values can be retained
+as cycle coefficients by adding one last transfer to the reserved
+column.
+
+\begin{lemma}[Two coefficients]\label{gr:ports}
+Fix \(d\ge3\). Let \(h\) be a primitive generator of a
+one-dimensional relation on \(K_{d,m}\), with a distinguished
+coefficient \(R\ne0\). For a positive integer \(D\) divisible by
+\(|R|\), one can retain \(R\) and obtain a further scalar \(S\)
+coprime to \(D\), using \(O_d(1+\omega(D))\) extra columns.
+Here \(\omega(D)\) is the number of distinct prime divisors of
+\(D\). Both distinguished scalars can be delivered on prescribed
+roots to fresh columns. The system before their final delivery
+has only the original scalar multiple as a free parameter.
+\end{lemma}
+
+\begin{proof}
+For each prime dividing \(D\) choose a coordinate of \(h\)
+nonzero modulo that prime. Order the selected coordinates without
+repetition. If a coordinate is needed more than once, split its
+output into copies before use. Assign each prime to the \emph{last} selected coordinate
+nonzero modulo that prime. Form a linear combination in this order.
+At a coordinate with \(k\) assigned primes, exactly one residue
+class for its multiplier is forbidden modulo each of them. Later
+choices cannot affect avoidance of those classes.
+
+By inclusion-exclusion the number of admissible choices in
+\(0,\ldots,N-1\) is at least
+\[
+              N\prod_p(1-1/p)-2^k\ge N/2^k-2^k ,
+\]
+where the product runs over the assigned primes. Each intersection
+is one residue class by the Chinese remainder theorem.
+Take \(N=2^{2k+1}\). The total number of bits used is
+\(O(\omega(D))\), and the preceding square construction suffices.
+If \(D=1\), a copy of \(R\) will do.
+\end{proof}
+
+\begin{proof}[Proof of convergence in Theorem~\ref{gr:limit}]
+Choose a relation attaining \(R=C_{d,m}\) with positive sign,
+and apply Lemma~\ref{gr:ports} with \(D=R\). Hadamard's bound
+gives \(\log R=O_d(m)\), while \(R\ge\omega(R)!\), so
+\(\omega(R)=O_d(m/\log m)\). A copy, including the cost of
+its output columns, takes at most
+\(b_m=m+O_d(m/\log m)\) graph columns.
+
+Take \(a\) copies on disjoint graph columns and impose equality
+between the second output of each copy and the first output
+of the next. Use opposite roots at the same new column to impose
+each equality, and send the two unused endpoints through a final
+transfer each. A single common reserved column suffices. The number
+of columns is at most \(a b_m\), enlarging the constant in
+\(b_m\) if necessary. As in the proof of Theorem~\ref{gr:main},
+the scaling factors \(R^{a-i}S^{i-1}\) give a unique relation
+up to scale, with coprime endpoint coefficients \(R^a,S^a\).
+It follows that \(C_{d,M}\ge R^{\lfloor M/b_m\rfloor}\)
+for every \(M\ge b_m\), by padding with unused columns. Thus
+\[
+ \liminf_{M\to\infty}\frac{\log C_{d,M}}{M}
+       \ge \frac{\log C_{d,m}}{b_m}.
+\]
+Taking a limit superior on the right proves convergence. Proposition~\ref{gr:upper} transfers it to Graver complexity
+and gives finiteness. The product assertion follows next.
+\end{proof}
+
+\begin{corollary}\label{gr:product}
+For \(d,e\ge3\), the fixed-row rates satisfy
+\(\rho_{d+e-1}\ge \rho_d\rho_e\).
+\end{corollary}
+\begin{proof}
+Choose two primitive relations on \(m\) columns with distinguished
+coefficients \(R_1=C_{d,m}\) and \(R_2=C_{e,m}\).
+Use row sets meeting in just one row. Their spaces of zero-margin
+arrays intersect only at zero, since every column sum must vanish.
+Use Lemma~\ref{gr:ports} on the first with \(D=R_1R_2\),
+and obtain \(S_1\) coprime to \(R_2\) at cost \(o(m)\).
+The second only needs a copy of \(R_2\). All auxiliary columns
+are fresh and the original \(m\) columns are shared. The old
+equations still separate since each original cycle has zero
+column sums on its own row set. Use root conversions on the
+combined row set to equate the copy of \(S_1\) with that of
+\(R_2\), using a common reserved column. The two original
+relations must therefore be scaled proportionally to
+\((R_2,S_1)\), giving a coefficient \(R_1R_2\).
+These factors are coprime and both primitive lists of coefficients
+are retained, so the resulting relation is primitive. Take limits.
+\end{proof}
+
+\section{Bounds from an open strip of cycles}\label{gr:stripprinciple}
+
+Here we describe a way to use an arbitrary finite transfer matrix.
+It leads to explicit lower bounds in small dimensions and also
+explains why a periodic array need not have a primitive relation
+of large norm on the period itself.
+
+\begin{lemma}[Open strip]\label{gr:open}
+Fix \(d\ge3\), a set of \(k\) transverse labels, and a list of
+\(b\) signed simple cycles on two adjacent slices of \(k\) graph
+columns each. Place a translated copy of the list between each
+pair of consecutive slices \(x,x+1\) for \(0\le x<N\).
+Let \(w_x\) be its vector of coefficients. Suppose the edge
+equations at each interior slice are equivalent to
+\(w_x=F w_{x-1}\), for a fixed integer \(b\)-by-\(b\) matrix \(F\).
+Then
+\[
+          \log\rho_d\ge\frac1k
+            \sum_{\lambda\in\operatorname{spec}F}
+                 \log\max(1,|\lambda|),
+\]
+counting algebraic multiplicity. In particular
+\(\rho_d^k\ge|\det F|\). More precisely, if the displayed right
+side is \(a\), then \(\log g_{d,M}\ge aM-O(\log M)\) as
+\(M\to\infty\), with constants allowed to depend on the fixed list.
+\end{lemma}
+
+\begin{proof}
+At each graph column of the two end slices add \(d-1\) squares
+to the reserved column, one for each root of an integer basis
+of the zero-sum lattice, for instance \(e_i-e_d\), \(1\le i<d\).
+They cancel the end residuals with uniquely determined integer
+coefficients whenever the \(w_x\) are integral. The only free
+parameters are now the entries of \(w_0\).
+Read the coefficients of \(w_0,w_{N-1}\) by the square operations
+of Section~\ref{gr:limitsec}. This uses \(O_{b,d}(1)\) columns
+and leaves the original equations unchanged.
+
+The entries of \(T=F^{N-1}-2I_b\) have \(O_F(N)\) bits.
+For every fixed eigenvalue \(\lambda\), the quantity
+\(|\lambda^{N-1}-2|\) belongs to \([1,3]\) if \(|\lambda|\le1\)
+and tends to infinity otherwise. Hence \(T\) is nonsingular
+for all sufficiently large \(N\). Apply Lemma~\ref{gr:perturb}
+with size parameter \(N\). With one extra free scalar \(t\),
+impose
+\[
+               w_{N-1}-2w_0+D w_0+u t=0
+\]
+using \(O_{F,d}(\log N)\) further columns and the same reserved
+column. The signed maximal minors of \([T+D\mid u]\) give a
+primitive relation on \(w_0,t\) with \(|t|\ge|\det T|\).
+These entries occur as cycle coefficients, and the remaining
+coefficients are uniquely determined and integral. We therefore
+have a one-dimensional relation with a primitive generator of
+norm at least \(|\det T|\). Its graph uses
+\(k(N+1)+O_{F,d}(\log N)\) columns. Since the spectrum is fixed,
+\(\log|\det T|=k(N-1)a+O_F(1)\). Take
+\(N=\lfloor(M-C\log M)/k\rfloor-1\) for a sufficiently large
+constant \(C\), pad any remaining columns and apply
+Lemma~\ref{gr:primitive} and Theorem~\ref{gr:limit}.
+\end{proof}
+
+\subsection{A bound in every fixed dimension}
+
+Let \(m(P)\) denote the logarithmic Mahler measure of a polynomial,
+the integral of \(\log|P|\) over the unit torus against normalized
+Haar measure. Put \(m_n=m(z_1+\cdots+z_n)\). Jensen's formula
+in the last variable gives
+\[
+       m_n=\int\log\max(1,|z_1+\cdots+z_{n-1}|)\,d\mu(z).
+\]
+This also verifies integrability since the positive part of
+the original logarithm is bounded.
+
+\begin{proposition}\label{gr:randomwalk}
+For every integer \(n\ge2\),
+\[
+                     \rho_{n+1}\ge n\exp((n-1)m_n).
+\]
+\end{proposition}
+
+\begin{proof}
+Use \(n+1\) rows with roots
+\(f_i=e_i-e_{i-1}\), \(0\le i\le n\), subscripts here modulo
+\(n+1\). Thus \(f_0,\ldots,f_{n-1}\) form an integer basis
+and \(f_n=-\sum_{j<n}f_j\). Take the transverse labels
+\(y\in(\mathbf Z/h\mathbf Z)^n\), for any \(h\ge2\), and let
+\(a_1,\ldots,a_n\) be the coordinate vectors. For each \(y\)
+and \(0\le j<n\) use one cycle placing
+\begin{align*}
+ f_j &\quad\text{at } (x,y),\\
+ f_{(j+i)\bmod n}&\quad\text{at } (x+1,y+a_i)
+                           \quad (1\le i<n),\\
+ f_n&\quad\text{at } (x+1,y+a_n).
+\end{align*}
+Each of the \(n+1\) roots occurs once, in a distinct graph column.
+The current slice contributes the identity in basis coordinates.
+The negative of the next-slice contribution is therefore the
+integer transfer matrix \(F\).
+
+For each \(n\)-tuple \(z\) of \(h\)-th roots of unity, restrict to
+a common eigenspace for transverse translations with eigenvalues
+\(z_i\). On this space \(F\) is
+\[
+            z_n\mathbf{1}\mathbf{1}^{\mathsf T}
+                        -\sum_{i=1}^{n-1} z_i P^i ,
+\]
+where \(P\) is the cyclic permutation of \(n\) coordinates.
+The eigenvalue on constants is
+\(nz_n-\sum_{i<n}z_i\). For each nontrivial \(n\)-th root
+\(\omega\) there is one other eigenvalue
+\(-\sum_{i<n}\omega^i z_i\).
+Apply Lemma~\ref{gr:open} with \(k=h^n\) and let \(h\to\infty\).
+The logarithms with cutoff at one are continuous, so their
+averages converge to the corresponding integrals. For the
+constant eigenvalue the cutoff has no effect since its modulus
+is at least one. Integration in \(z_n\) gives \(\log n\)
+by Jensen's formula. Each other integral is \(m_n\), by
+rotation of the variables. This proves the proposition.
+\end{proof}
+
+For example \(m_3=m(1+x+y)\) by dividing by one variable.
+Thus the evaluation in Section~\ref{gr:mahler} gives
+\(\rho_4\ge 3\exp(2m(1+x+y))>5.724\).
+Also \(m_4=m(1+x+y+z)=7\zeta(3)/(2\pi^2)\) by the
+second evaluation of Smyth in~\cite[Appendix~1]{gr:boyd},
+so \(\rho_5\ge4\exp(21\zeta(3)/(2\pi^2))>14.36\).
+For the last inequality, bound \(\zeta(3)\) below by the first
+ten terms plus \(1/(2\cdot11^2)\), use \(\pi<355/113\)
+and take the first thirteen terms of the exponential series.
+
+This construction is useful for small fixed row counts.
+Jensen's inequality gives \(m_n\le\frac12\log n\) from the
+second moment, so even the largest bound this formula could
+yield is insufficient for the sharp constant of
+Theorem~\ref{gr:main}.
+
+\subsection{Short transfers in five through nine rows}\label{gr:compact}
+
+A finite choice of translations and a different order of the row
+vertices improve several small cases. The following table gives
+complete data for the constructions. Each digit in a word gives
+one entry, with \(\mathrm A=10\) and \(\mathrm D=13\).
+
+\begin{proposition}\label{gr:compactnine}
+In each row of the table, \(\rho_d\ge|\det F|^{1/k}\) for
+the matrix \(F\) defined below. The number \(b\) in the last
+column satisfies \(b<|\det F|^{1/k}<b+10^{-10}\).
+\begin{center}
+\begin{tabular}{@{}rrllr@{}}
+\toprule
+ \(d\)&\(k\)&\(s\)&\(t\)&\(b\)\\
+\midrule
+5&8&\(\mathtt{0124}\)&\(\mathtt{0213}\)&13.7917030086\\
+6&8&\(\mathtt{01246}\)&\(\mathtt{01324}\)&66.4100899321\\
+7&8&\(\mathtt{012456}\)&\(\mathtt{013254}\)&199.1486639789\\
+8&16&\(\mathtt{0124658}\)&\(\mathtt{0135426}\)&1353.8574691030\\
+9&16&\(\mathtt{01248DA5}\)&\(\mathtt{01435267}\)&6471.6078793621\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular \(\rho_{17}>41\,881\,708\).
+\end{proposition}
+
+\begin{proof}
+Put \(n=d-1\), and use row labels
+\(\{\infty\}\cup\mathbf Z/n\mathbf Z\).
+The transverse labels are the binary vectors of length
+\(\log_2 k\), written as integers from 0 to \(k-1\), with
+vector addition denoted by \(\oplus\).
+For every \(j\in\mathbf Z/n\mathbf Z\) and transverse label
+\(y\), take a cycle with row vertices in the order
+\[
+                \infty,\ j+t_0,\ j+t_1,\ldots,j+t_{n-1},\ \infty .
+\]
+Use graph column \((x,y)\) between the first two rows, and
+\((x+1,y\oplus s_i)\) after row \(j+t_i\). Each step between
+rows \(u,v\) places the root \(e_v-e_u\) in its graph column.
+Since the shifts are distinct and \(t\) is a permutation,
+these are signed simple cycles. In the basis \(e_j-e_\infty\)
+the current slice is the identity. The transfer \(F\) is the
+negative of the matrix on the next slice.
+
+For a short determinant calculation, put
+\(\chi_h(z)=(-1)^{h\cdot z}\), \(0\le h<k\), using the
+dot product of bit vectors. On the transverse character
+\(\chi_h\) the matrix is circulant of order \(n\).
+Its first column \(c\) satisfies
+\[
+ c_{t_0}=\chi_h(s_0),\qquad
+ c_{t_i}=\chi_h(s_i)-\chi_h(s_{i-1})\quad(1\le i<n).
+\]
+Indeed, each row except \(j+t_0\) occurs twice on the second
+slice, with opposite signs. Translation by \(j\) gives the other
+columns. Since the characters form a basis, the product of the
+absolute determinants of these \(k\) blocks is \(|\det F|\).
+
+For example the absolute determinants for the last line, in order
+of \(h\), are
+\begin{align*}
+ &(1,\ 37359,\ 20111,\ 3425,\ 40959,\ 28145,\ 7025,\ 9087,\\
+ &\hspace{12pt}833,\ 50575,\ 7825,\ 48671,\ 5535,\ 28145,\ 10959,\ 1825).
+\end{align*}
+One can check the entire table with integer arithmetic by forming
+the matrices \((c_{(i-j)\bmod n})_{i,j}\) and comparing each
+determinant product with the two \(k\)-th powers after clearing
+denominators. The accompanying verifier also constructs the full
+transfers directly from the signed cycles.
+Lemma~\ref{gr:open} now proves each bound, and
+Corollary~\ref{gr:product} gives the assertion for 17 rows.
+\end{proof}
+
+\section{An open strip for three rows}\label{gr:mahler}
+
+Now set \(d=3\). Write \(f_j=e_j-e_{j-1}\) with row indices modulo
+three. At three distinct graph columns \(a,b,c\), let \(X(a,b,c)\)
+place \(f_0,f_1,f_2\), respectively. This gives a signed six-cycle.
+A linear combination of the three roots vanishes precisely when its
+three coefficients are equal.
+
+\begin{theorem}\label{gr:three}
+With \(m(P)\) denoting the logarithmic Mahler measure of \(P\),
+\[
+         \rho_3\ge\exp\!\big(3m(1+x+y)\big)>2.6358 .
+\]
+\end{theorem}
+
+\begin{proof}
+Fix \(k\ge3\). Label the graph columns by pairs \((x,y)\) with
+\(0\le x\le N\), \(y\in\mathbf Z/k\mathbf Z\). For \(0\le x<N\)
+take the cycles
+\begin{align*}
+ U_{x,y}&=X\big((x,y),(x+1,y),(x+1,y+1)\big),\\
+ V_{x,y}&=X\big((x,y+1),(x,y),(x+1,y+1)\big).
+\end{align*}
+Write their scalar coefficients as \(u_{x,y},v_{x,y}\), and
+let \(s\) denote the backward shift in \(y\), so \((su)_y=u_{y-1}\).
+The equations at an interior slice \(0<x<N\) say
+\[
+       u_x+s v_x=u_{x-1}+v_x=s(u_{x-1}+v_{x-1}).
+\]
+Consequently the \(2k\)-component vectors \(w_x=(u_x,v_x)^{\mathsf T}\)
+satisfy
+\begin{equation}\label{gr:transfer}
+ w_x=F(s)w_{x-1},\qquad
+ F(Y)=\begin{pmatrix}2Y-Y^2&Y-Y^2\\Y-1&Y\end{pmatrix}.
+\end{equation}
+
+We have checked the interior equations of Lemma~\ref{gr:open}.
+The backward shift is diagonalizable with eigenvalues the \(k\)-th
+roots of unity. Thus
+\begin{equation}\label{gr:spectral}
+ \log\rho_3\ge\frac1k\sum_{\zeta^k=1}
+        \sum_{\lambda\in\operatorname{spec}F(\zeta)}
+               \log\max(1,|\lambda|),
+\end{equation}
+counting eigenvalues with multiplicity.
+
+The inner sum is continuous in \(\zeta\). Letting \(k\) tend to
+infinity and using Jensen's formula in \(X\), the right hand side
+converges to \(m(P)\), where
+\[
+ P(X,Y)=\det(XI-F(Y))=X^2+(Y^2-3Y)X+Y.
+\]
+Here \(m\) is the integral of \(\log|P|\) against normalized Haar
+measure on the unit torus. The integral exists since \(P\) is monic
+in \(X\), so the inner mean is nonnegative and the positive part
+is bounded.
+
+Dividing by the monomial \(XY\) and writing \(z=X/Y,\ w=Y\)
+gives \(z+w+1/(zw)-3\). Make the further substitution
+\(z=a^2/b,\ w=b^2/a\). Both maps are surjective homomorphisms
+of the torus, hence preserve Haar measure. The resulting expression
+factors as
+\[
+ \frac{a^3+b^3+1-3ab}{ab}
+   =\frac1{ab}\prod_{j=0}^2
+        (1+\omega^j a+\omega^{-j} b),\qquad
+              \omega=e^{2\pi i/3}.
+\]
+The three factors have equal measure by rotation. This proves
+\(m(P)=3m(1+x+y)\).
+
+For the numerical inequality we use Smyth's evaluation
+\cite[Appendix~1]{gr:boyd}. A short derivation is included.
+Jensen's formula gives
+\begin{align*}
+ m(1+x+y)
+    &=\frac2\pi\int_0^{\pi/3}\log(2\cos u)\,du\\
+    &=\frac1\pi\sum_{n\ge1}
+       \frac{(-1)^{n-1}\sin(2\pi n/3)}{n^2}
+      =\frac{3\sqrt3}{4\pi}\sum_{j\ge0} f(j),\\
+ f(x)&=(3x+1)^{-2}-(3x+2)^{-2}.
+\end{align*}
+The series for the real part of \(\log(1+e^{2iu})\) converges
+uniformly on the integration interval by Dirichlet's test. In the
+last equality, the even terms of the series without the alternating
+sign have sum \(-1/4\) times that series. Since \(f\) is convex,
+the trapezoidal bound gives
+\[
+ \sum_{j\ge0}f(j)\ge
+ \sum_{j=0}^7 f(j)+\tfrac12 f(8)+\frac1{3\cdot25\cdot26}
+                       >\frac{781298}{10^6}.
+\]
+Using \(\sqrt3>1.73205\), \(\pi<355/113\) and the first eleven
+terms of the exponential series gives the stated strict inequality.
+\end{proof}
+
+\subsection{A finite-width estimate}
+
+For the open strip we can also bound the loss as the width grows.
+
+\begin{corollary}\label{gr:threefinite}
+For all sufficiently large \(M\),
+\[
+       \log g_{3,M}\ge 3m(1+x+y)M-O(\sqrt M).
+\]
+\end{corollary}
+
+\begin{proof}
+Let \(a(\theta)\) be the inner sum in \eqref{gr:spectral}
+at \(\zeta=e^{\mathrm i\theta}\).
+The only zero of \(P\) on the unit torus is \((1,1)\), by
+equality in the triangle inequality for
+\(X/Y+Y+1/X=3\).
+The two roots in \(X\) have product \(Y\), so exactly one has
+modulus greater than one for \(0<\theta<2\pi\).
+Its logarithmic modulus is \(a(\theta)\). The discriminant
+\(Y(Y-1)^2(Y-4)\) shows that the two roots have local analytic
+branches even at \(Y=1\). Thus \(a\) has bounded second derivative
+on this interval, with one-sided derivatives at the ends.
+The trapezoidal rule approximates its mean by the right side
+of \eqref{gr:spectral} with error \(O(k^{-2})\).
+
+Take \(k=\lfloor M^{1/4}\rfloor\), and use \(N\) steps with
+\(N\le M/k\). In the proof of Lemma~\ref{gr:open} replace 2 by
+an integer \(v\) in \([2,2k+2]\) at distance at least \(1/2\)
+from every eigenvalue of \(F(s)^{N-1}\). Each of the \(2k\)
+eigenvalues excludes at most one integer. Hence
+\[
+ \log|\det(F(s)^{N-1}-vI)|
+       \ge (N-1)\sum_{j=0}^{k-1}a(2\pi j/k)-O(k\log k).
+\]
+Indeed for \(|z|>2v\) we have \(|z-v|\ge|z|/2\), and for
+smaller eigenvalues we use the distance \(1/2\).
+The perturbation lemma applies with size parameter \(M\)
+since the matrix order is \(2k\) and the entries have
+\(O(N+\log M)\) bits.
+
+We give the column count because independently multiplying
+every entry would introduce an extra logarithm. The system
+at the ends has \(O(k)\) inputs and \(O(k)\) outputs,
+with integer coefficients of \(O(\log M)\) bits.
+Partition the inputs into groups of at most
+\(\lfloor\log_2 k\rfloor\). Within each group compute every
+subset sum. This costs at most \(O(k)\) additions per group
+by adjoining one input to previously formed sums.
+At each binary place of each output, choose one positive
+and one negative subset per group, sum the results and use
+binary doubling from the highest place down. In total we need
+\[
+ O\left(\frac{k^2}{\log k}+
+          \frac{k^2\log M}{\log k}\right)=O(k^2)
+\]
+operations. Every reuse of an intermediate value can be
+implemented by a split, with the number of uses bounded by
+the total number of inputs to these operations. Each operation
+uses only a bounded number of graph columns by the square
+construction. This bound includes reading both end vectors
+and correcting the end columns.
+
+Choose \(N=\lfloor(M-Ck^2)/k\rfloor-1\) with a sufficiently
+large absolute constant \(C\), and pad any surplus columns.
+Then \(k(N-1)=M-O(k^2)\). Combining the preceding bounds gives
+a loss \(O(M/k^2+k^2+k\log k)=O(\sqrt M)\).
+\end{proof}
+
+\section{An upper bound from the overlaps of cycles}\label{gr:overlap}
+
+For three rows a long cycle visits three graph columns and contributes
+a root at each. Two of these roots have inner product \(-1\).
+A square contributes opposite roots, with inner product \(-2\).
+These signs impose a cost on the volume of any large basis.
+
+\begin{theorem}\label{gr:threeupper}
+The three-row rate satisfies
+\[
+                   \rho_3\le 2\sqrt3\,e^{-1/12}<3.188 .
+\]
+\end{theorem}
+
+\begin{proof}
+Take a basis consisting of \(2(M-1)\) signed simple cycles. Write
+\(t_i\) for the number visiting graph column \(i\). Their sum is
+at most \(6(M-1)\). Omit a column \(o\) with \(t_o\le6\).
+In every remaining graph column use orthonormal coordinates in the
+plane \(\mathbf 1^\perp\subseteq\mathbf R^3\). The resulting square
+matrix \(Y\) of cycle vectors is nonsingular. If \(\Delta\) is the
+absolute determinant in the integer coordinates of
+Proposition~\ref{gr:upper}, then
+\[
+                       |\det Y|=3^{(M-1)/2}\Delta .
+\]
+Indeed the integer basis \(e_1-e_3,e_2-e_3\) in each plane has
+area \(\sqrt3\). We can choose any omitted graph column, since
+changing it is an invertible integer coordinate change.
+
+Write \(B_i\) and \(C_{ij}\) for the diagonal and off-diagonal
+blocks of \(YY^{\mathsf T}\). For graph columns \(i,j\), including
+the omitted one if needed, put
+\[
+ w_{ij}=\#\{\text{six-cycles using both}\}
+                  +2\#\{\text{squares using both}\}.
+\]
+Then \(\sum_{j\ne i}w_{ij}=2t_i\).
+The trace of \(C_{ij}\) is \(-w_{ij}\), using the same plane
+coordinates everywhere. We claim
+\begin{equation}\label{gr:cross}
+                  \|C_{ij}\|_F^2\ge 2w_{ij}.
+\end{equation}
+Cauchy--Schwarz gives \(w_{ij}^2/2\). In the original three
+coordinates the same operator is a \(3\)-by-\(3\) integer matrix
+with zero row and column sums, vanishing on \(\mathbf{1}\). Its
+Frobenius norm is unchanged. Its squared norm is even since
+\(z^2\equiv z\bmod 2\), and is at least four if it is nonzero
+since at least four entries are then required. These observations
+cover \(w_{ij}=1,2,3\), proving the claim.
+
+At an unomitted column \(i\), let the three root directions,
+ignoring sign, occur \(a,b,c'\) times. With \(t=t_i=a+b+c'\),
+the eigenvalues of the positive definite block \(B_i\) are
+\(t\pm\delta_i\), where
+\[
+     \delta_i^2=t^2-3(ab+bc'+c'a),\qquad
+            0\le\delta_i<t,\qquad t\ge2 .
+\]
+This follows from the trace \(2t\) and the squared area three
+of a pair of nonparallel roots. Put \(\lambda_i=t_i+\delta_i\)
+and normalize by
+\[
+ Z=\operatorname{diag}(B_i^{-1/2})Y,\qquad G=ZZ^{\mathsf T}.
+\]
+The diagonal blocks of \(G\) are identities. Its eigenvalues are
+at most three. Indeed the contribution to \(\|Z^{\mathsf T}x\|^2\)
+from a single cycle is the square of a sum on at most three graph
+columns. Bounding by three times the sum of their squares and
+then summing over all cycles gives \(3\|x\|^2\). From
+\eqref{gr:cross},
+\[
+ \operatorname{tr}\big((G-I)^2\big)
+   =2\sum_{i<j,\ i,j\ne o}
+      \|B_i^{-1/2}C_{ij}B_j^{-1/2}\|_F^2
+   \ge 4\sum_{i<j,\ i,j\ne o}\frac{w_{ij}}{\lambda_i\lambda_j}.
+\]
+
+We record explicit constants to make the size of the improvement
+reproducible. All terminating decimals in the proof are rational.
+Set
+\[
+ \gamma=0.2809,\quad \alpha=0.91,\quad f_0=0.5471,\quad
+ \eta=\gamma\alpha/9,\quad
+ B=\log(5/6)+1/5-\gamma/36 .
+\]
+Let \(f(x)\) be \(f_0-\log(x/6)\) clipped to \([-1,1]\).
+For positive \(x,y\),
+\[
+           \frac{36}{xy}\ge\alpha\big(f(x)+f(y)\big).
+\]
+Before clipping this follows from \(u\ge 1+\log u\) for
+\(u=36/(\alpha xy)\) and \(2f_0\le1-\log\alpha\).
+Clipping above only weakens the assertion, and clipping below
+makes the right side nonpositive. Since \(2t_o\le12\), it follows
+that
+\[
+         \operatorname{tr}\big((G-I)^2\big)
+       \ge \frac{2\alpha}{9}\sum_{i\ne o}t_i f(\lambda_i)-O(1).
+\]
+
+On \(0<x\le3\) we have
+\[
+ \log x\le \log(5/6)+\tfrac65(x-5/6)-\gamma(x-5/6)^2.
+\]
+Indeed the quotient of the linear Taylor remainder of \(-\log x\)
+by \((x-5/6)^2\) is decreasing, by the integral remainder
+formula. At \(x=3\) it equals
+\((13/5-\log(18/5))/(13/6)^2>\gamma\).
+Sum over the eigenvalues of \(G\), using
+\(\operatorname{tr} G=2(M-1)\), to obtain
+\begin{align}
+ \log |\det Y|
+ &\le (M-1)\log 6+\sum_{i\ne o} D(t_i,\delta_i)+O(1),
+        \label{gr:volume}\\
+ D(t,\delta)&=\tfrac12\log\frac{t^2-\delta^2}{36}
+                   -\eta t f(t+\delta)+B .\notag
+\end{align}
+
+For all admissible \(t,\delta\) we claim that
+\begin{equation}\label{gr:scalar}
+          D(t,\delta)\le -1/12+0.186(t-6)=:P(t).
+\end{equation}
+For \(t=2,3\) we have \(f(t+\delta)\ge0\), and
+\(\log(t/6)+B<P(t)\). For \(t\ge15\), the bound
+\(\log(t/6)+\eta t+B\) suffices by comparison at 15 and
+then of derivatives.
+
+For \(4\le t<15\) the upper clip is inactive. Dropping the lower
+clip gives the upper bound
+\[
+ D_*(t,\delta)=\tfrac12\log\frac{t^2-\delta^2}{36}
+       +\eta t\left(\log\frac{t+\delta}{6}-f_0\right)+B .
+\]
+With \(z=\delta/t\), use
+\(\frac12\log(1-z^2)+\eta t\log(1+z)
+ \le -z^2/2+\eta t z\le(\eta t)^2/2\). Thus
+\[
+ D_*(t,\delta)\le
+ U(t):=(1+\eta t)\log(t/6)-\eta t f_0+(\eta t)^2/2+B .
+\]
+Direct substitution gives \(U(4)<P(4)\), \(U(8)<P(8)\),
+and \(U'(8)<0.186\). On \([8,15]\),
+\(t^2U''(t)=-1+\eta t+(\eta t)^2<0\), so this treats all
+remaining values except \(5,6,7\).
+
+For fixed \(t\), \(D_*(t,\delta)\) increases up to
+\(\delta=\eta t^2/(1+\eta t)\) and then decreases.
+Since \(\delta^2\) is a nonnegative integer congruent to \(t^2\)
+modulo three, the only values needing comparison are the following.
+The last column gives strict rational upper bounds.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+ \(t\)&\(\delta\)&\(D_*(t,\delta)-P(t)\) is less than\\
+\midrule
+ 5&1&\(-0.001\)\\
+ 6&0&\(-0.00002\)\\
+ 6&\(\sqrt3\)&\(-0.0002\)\\
+ 7&1&\(-0.0005\)\\
+ 7&2&\(-0.0005\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, every logarithm in these checks can be enclosed
+by the first 20 terms of
+\(\log x=2\sum_{j\ge0}v^{2j+1}/(2j+1)\), \(v=(x-1)/(x+1)\),
+with error at most \(2|v|^{41}/(41(1-v^2))\), and
+\(1.732050<\sqrt3<1.732051\).
+
+Summing \eqref{gr:scalar} in \eqref{gr:volume} uses
+\(\sum_{i\ne o}t_i\le6(M-1)\). We obtain
+\[
+         \log\Delta\le(M-1)\big(\log(2\sqrt3)-1/12\big)+O(1).
+\]
+Proposition~\ref{gr:upper} and Theorem~\ref{gr:limit} finish the proof.
+\end{proof}
+
+\section{Reusable finite certificates}\label{gr:replace}
+
+The open strip yields a limiting bound without specifying the
+first width at which a given rate holds. A closed arrangement
+gives explicit inequalities at every width beyond a stated
+threshold. The same substitution works in higher dimensions.
+
+\begin{theorem}\label{gr:fixed}
+For each triple \((d,r,a)\) in the list
+\[
+ \begin{array}{ll}
+ (3,35,2.3505212663),&(3,182,2.5559910203),\\
+ (3,930,2.6154365332),&(9,17,247.4185154616),
+ \end{array}
+\]
+there is an integer \(D\) specified in Section~\ref{gr:seeds}
+such that \(a<D^{1/r}<a+10^{-10}\) and
+\[
+   g_{d,M}\ge D^u(d-1)^v,\qquad
+   M=d+ur+v,\quad u\ge1,\quad 0\le v<r .
+\]
+In particular \(\rho_9>247.4185154616\).
+\end{theorem}
+
+Extending the notation for three rows, for \(d\geq3\) let \(f_j=e_j-e_{j-1}\) in \(d\) rows numbered modulo
+\(d\). Write \(X(c_0,\ldots,c_{d-1})\) for the array that places
+\(f_j\) in column \(c_j\), where the \(c_j\) are distinct. These are
+signed simple cycles. The only relation among the \(f_j\) up to scale
+is \(\sum_j f_j=0\).
+
+\begin{lemma}[Substitution]\label{gr:sub}
+Fix \(X=X(c_0,\ldots,c_{d-1})\) on old columns. Suppose a list of
+cycles \(Y_b\) on these and \(r\) new columns satisfies
+\[
+                  \sum_b a_bY_b=D X,\qquad D>1,
+\]
+with integer coefficients. Assume that restriction of the \(Y_b\)
+to the new columns has a one-dimensional space of relations, and
+that one of the \(Y_b\) is another cycle of the form \(X(\cdot)\)
+with coefficient \(A\) coprime to \(D\). If \(d-1\) divides \(D\),
+then, for \(u\geq1\) and \(0\leq v<r\), there is a primitive
+relation on \(d+ur+v\) columns containing two distinguished cycles
+with coefficient magnitudes
+\[
+                        D^u(d-1)^v,\qquad |A|^u .
+\]
+\end{lemma}
+\begin{proof}
+At the first step use the relation with coefficients \((-D,a)\).
+Restriction to the new columns forces any relation to be a multiple
+of this one. Its two distinguished coefficients are coprime.
+
+Suppose the current second distinguished cycle has coefficient \(b\).
+Relabel the old columns of a fresh substitution to match that cycle.
+Delete the cycle, multiply all surviving coefficients by \(D\), and
+insert the fresh cycles with coefficients \(ba_j\). This is a relation.
+Restriction to the newest columns forces the fresh coefficients in
+any relation to be proportional to \(a\). Collapsing them back to the
+deleted cycle then recovers a relation on the preceding list. This
+proves uniqueness up to scale. After \(u\) substitutions the first
+coefficient has magnitude \(D^u\) and the current continuation has
+magnitude \(|A|^u\). Their coprimality proves primitivity.
+
+To add one more column \(p\), take the \(d\) cycles that replace
+exactly one \(c_j\) by \(p\). Their sum is \((d-1)X\), and the
+restrictions to \(p\) are the \(f_j\). Any one of the new cycles
+can serve as the continuation with multiplier one. Since \(d-1\)
+divides \(D\), the distinguished coefficients remain coprime through
+all \(v\) such steps.
+\end{proof}
+
+\begin{lemma}[Preparing a substitution]\label{gr:prepare}
+Suppose a list of cycles on \(r\) columns has a one-dimensional space
+of relations with integer generator \(h\). Among them choose a cycle
+\(X(p_0,\ldots,p_{d-1})\) with coefficient \(H\neq0\), and another
+cycle of the form \(X(\cdot)\) whose coefficient \(A\) is coprime
+to \(D=(d-1)|H|\). Then this list yields the substitution in
+Lemma~\ref{gr:sub}.
+\end{lemma}
+\begin{proof}
+Reverse the relation if necessary to make \(H>0\). Regard its \(r\)
+columns as new, and delete the chosen cycle of coefficient \(H\).
+On \(d\) old columns \(c_0,\ldots,c_{d-1}\), put \(X=X(c_0,\ldots,c_{d-1})\).
+For each \(j\) insert a copy of \(X\) with \(c_j\) replaced by \(p_j\),
+giving each copy coefficient \(H\). The unweighted sum of the
+inserted cycles is \((d-1)X+X(p_0,\ldots,p_{d-1})\), giving the
+required identity.
+
+For any dependence restricted to the new columns, sum the column
+vectors there. Every retained cycle contributes zero, and the \(d\)
+inserted cycles contribute the \(f_j\). Their coefficients must
+therefore be equal. Replacing those \(d\) terms by the deleted cycle
+with this common coefficient recovers a dependence on the original
+list, proving the required nullity.
+\end{proof}
+
+The one-column operation is the familiar replacement of a vertex in a
+long cycle used by Kudo and Takemura~\cite{gr:kt}. The gain in the
+first \(r\) columns of Lemma~\ref{gr:sub} instead comes from a
+coefficient inside the auxiliary relation.
+
+\section{The finite cycle lists}\label{gr:seeds}
+
+\subsection{A torus of columns for three rows}
+
+Let \(n,k\geq3\). Index the \(r=nk\) columns by pairs \((x,y)\)
+with coordinates taken modulo \(n,k\), respectively. For each
+\((x,y)\neq(0,0)\) use the two cycles
+\begin{align*}
+ U_{x,y}&=X\big((x,y),(x+1,y),(x+1,y+1)\big),\\
+ V_{x,y}&=X\big((x,y+1),(x,y),(x+1,y+1)\big).
+\end{align*}
+Add the square \(Z\) that places \(f_0\) at \((0,0)\) and \(-f_0\)
+at \((0,1)\). Denote their coefficients by \(u_{x,y},v_{x,y},z\),
+using \(u_{0,0}=v_{0,0}=0\) for the missing cycles.
+
+\begin{lemma}\label{gr:return}
+The space of relations on this list is the solution space of a
+homogeneous system with \(2(k-1)\) equations and \(2(k-1)+1\)
+unknowns. The following recursion constructs the system over the
+integers.
+\end{lemma}
+\begin{proof}
+At column \((x,y)\) the coefficients of \(f_0,f_1,f_2\) are
+\begin{align*}
+ &u_{x,y}+v_{x,y-1}
+      +z\,\mathbf{1}_{x=0}(\mathbf{1}_{y=0}-\mathbf{1}_{y=1}),\\
+ &u_{x-1,y}+v_{x,y},\\
+ &u_{x-1,y-1}+v_{x-1,y-1}.
+\end{align*}
+They must be equal. Given \(u_y,v_y\) at \(x-1\), the values
+\(u'_y,v'_y\) at \(x\) are therefore
+\begin{align}
+ v'_y&=u_{y-1}+v_{y-1}-u_y,\label{gr:recva}\\
+ u'_y&=u_y+v'_y-v'_{y-1}
+       -z\,\mathbf{1}_{x=0}(\mathbf{1}_{y=0}-\mathbf{1}_{y=1}).
+       \label{gr:recua}
+\end{align}
+Start with \(x=0\), the two omitted coefficients zero, and the
+other \(2(k-1)\) coefficients free. Apply the recursion \(n\)
+times, using the term in \(z\) only on the last step. Require return
+to the initial values for \(y=1,\ldots,k-1\) in both arrays.
+The sums of the \(u\)'s and of the \(v\)'s are separately conserved,
+so the two values at \(y=0\) return as well. Every solution recovers
+all edge equations, and every relation yields one such solution.
+\end{proof}
+
+Write the return equations as \(Tw+zb=0\), where \(w\) comprises
+the initial free coefficients. In the three instances below \(T\)
+is nonsingular. Choose \(z=|\det T|\), solve by exact integer back
+substitution, and set
+\[
+                         D=2|v_{0,k-1}|.
+\]
+The continuation is \(V_{x,y}\) at the indicated coordinates.
+Each row of the table records \(\gcd(v_{x,y},D)=1\) and a strict
+bracket for the base. Both inequalities in each bracket are checked
+after raising to the integer power \(r\) and clearing denominators.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+\((n,k)\)&\(r\)&\(\operatorname{rank}T\)&\((x,y)\)&Interval for \(D^{1/r}\)\\
+\midrule
+\((5,7)\)   &35  &12&\((1,6)\)   &\((2.3505212663,\,2.3505212664)\)\\
+\((13,14)\) &182 &26&\((0,3)\)   &\((2.5559910203,\,2.5559910204)\)\\
+\((31,30)\) &930 &58&\((30,28)\) &\((2.6154365332,\,2.6154365333)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The largest case has \(1{,}859\) cycles before substitution. The
+return calculation requires only 58 columns of \(T\) and the
+additional column \(b\). The verifier also reconstructs all signed
+cycles and checks every edge equation directly. A large determinant
+alone would be insufficient. Common factors removed from a relation
+could reduce its exponential rate.
+
+\subsection{A cyclic example for nine rows}
+
+Here the 17 temporary columns are residues modulo 17. Put
+\[
+               s=(0,1,4,9,10,12,13,14,15).
+\]
+For \(1\leq p\leq16\) and \(0\leq j<8\) take the cycle
+\(W_{p,j}=X(c_0,\ldots,c_8)\) defined by
+\[
+       c_i=p+s_{(i+j)\bmod8}\quad(0\leq i<8),\qquad
+       c_8=p+s_8 .
+\]
+Include the square with \(e_0-e_1\) in column zero and \(e_1-e_0\)
+in column one. Restrict the 128 long cycles to rows \(0,\ldots,7\)
+and columns \(1,\ldots,16\). Order the cells by row then column,
+and the cycles by \(p\) then \(j\), with the second index varying
+fastest in both orders. The determinant of this square matrix is
+\(724\) modulo the prime \(1009\). The long cycles are consequently
+independent over the rationals.
+
+The integer relation supplied in \texttt{verify\_nine.py} has
+coefficient \(H\) on \(W_{8,3}\) and coefficient \(A\) on
+\(W_{1,2}\). They satisfy
+\begin{align*}
+ D=8H&=48791856701014912361385028022677135836544,\\
+ A&=-1892926117273128927496416874487215544505,\\
+ \gcd(A,D)&=1,\qquad
+ 247.4185154616<D^{1/17}<247.4185154617 .
+\end{align*}
+One can also recover the relation by setting the coefficient of the
+square to \(-27077242400166172930699471897154389613623\)
+and solving the indicated nonsingular system. The initial relation
+on 26 columns has norm
+\(328429397592491100153641145688599252726430\).
+
+\begin{proof}[Proof of Theorem~\ref{gr:fixed}]
+For three rows, nonsingularity in Lemma~\ref{gr:return} gives
+nullity one. For nine rows the nonzero minor and the supplied
+relation do the same. The indicated continuation coefficients meet
+the coprimality condition of Lemma~\ref{gr:prepare}. Apply
+Lemma~\ref{gr:sub}, followed by Lemma~\ref{gr:primitive}.
+As \(M\to\infty\) we have \(u/M\to1/r\) and \(v/M\to0\), giving
+\(\rho_d\geq D^{1/r}\) in each case.
+\end{proof}
+
+\subsection{Joining relations along an edge}
+
+We can reuse these two coefficients even when adding rows.
+The two marked cycles play different roles in the next construction.
+
+\begin{proposition}\label{gr:splice}
+Suppose a one-dimensional primitive relation on \(d\) rows and \(M\)
+columns contains two distinct \(2d\)-cycles with positive coefficient
+magnitudes \(R,S\), where \(\gcd(R,S)=1\) and \(M\geq2d-1\).
+For every integer \(b\geq1\),
+\[
+                         g_{1+b(d-1),M}\geq R^b .
+\]
+\end{proposition}
+\begin{proof}
+We maintain a pair of distinguished cycles with coefficient magnitudes
+\(R^b,S^b\). Add a fresh copy of the original relation, sharing just
+one row with the preceding rows. Choose the common row on the current
+second cycle. Permute the new columns so that this cycle and the first
+distinguished cycle of the new copy also share exactly one column,
+and their common row and column form an edge of each. This is possible
+because each uses \(d\) columns. Orient those cycles \(Y,Z\) oppositely
+on the shared edge, changing coefficient signs as needed. Then \(Y+Z\)
+is a simple cycle. Deleting the common edge from each gives the two
+internally disjoint paths that form it.
+
+If the corresponding signed coefficients are \(s,r\), multiply the
+current relation by \(r\) and the new one by \(s\). Replace their
+two terms \(rsY,rsZ\) by \(rs(Y+Z)\). The zero-margin subspaces on
+the two row sets intersect trivially, since an array on one row with
+zero column sums vanishes. Thus in any relation the term on \(Y+Z\)
+splits uniquely between the two subspaces. Each resulting relation
+is a multiple of the corresponding original one, and the common
+coefficient fixes their relative scale. This proves nullity one.
+The surviving first and last coefficients have magnitudes
+\(R^{b+1},S^{b+1}\), still coprime, completing the induction.
+\end{proof}
+
+Padding by zero rows preserves a primitive relation. Consequently the
+nine-row construction gives, for \(L\geq9\),
+\[
+             \rho_L\ \geq
+             D^{\lfloor(L-1)/8\rfloor/17}
+             \qquad(D\text{ from the nine-row example}).
+\]
+Proposition~\ref{gr:compactnine} gives a larger limiting rate at
+17 rows. The advantage here is the explicit finite-width inequality
+beginning with the 26-column example.
+
+\section{Sharper error terms from structured perturbations}
+\label{gr:toepsupp}
+
+This section gives a refinement of the two error estimates.
+The main proofs can be read independently of it.
+
+\begin{theorem}\label{gr:sharper}
+For every \(\epsilon>0\) we have
+\begin{align*}
+ \log g_{3,M}
+   &\ge 3m(1+x+y)M-O(M^{1/3}(\log M)^{4/3}),\\
+ \frac{\log g_{L,M}}{LM}
+   &= \tfrac12\log(2L)+O_\epsilon(L^{-1/3+\epsilon})
+                               \qquad (M\ge L).
+\end{align*}
+\end{theorem}
+
+A dense matrix of small coefficients can still be costly to implement.
+The next lemma produces one whose action is a convolution. We can
+then perform many fewer additions, at the expense of a small loss
+in the logarithm of the determinant.
+
+\subsection{A Toeplitz perturbation}
+
+\begin{lemma}\label{gr:toeplitz}
+Let \(L,T,n\) obey the hypotheses of Lemma~\ref{gr:perturb}.
+There exist an integer Toeplitz matrix \(D\) and an integer
+column \(u\) such that
+\begin{enumerate}
+\item the entries of \(D\) have \(O(\log L)\) bits and those
+of \(u\) have \(O((\log L)^2)\) bits,
+\item the maximal minors of \([T+D\mid u]\) are relatively prime,
+\item \(\log|\det(T+D)|\ge\log|\det T|-O(n\log L)\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose \(H=L^{20}\) and \(P=L^{10}\). Let
+\(\Phi_{ij}=z_{i-j}\) with the \(2n-1\) integers \(z_a\) chosen
+independently and uniformly from \([-H,H]\).
+Independently choose a uniform prime \(r\) in
+\((P,2L^{12}]\) that does not divide \(\det T\).
+There are more than \(L^5\) available choices for large \(L\).
+Indeed take \(X=L^{12}\). Each prime contributes a power at most
+\(2X\) to \(\binom{2X}{X}\), since the difference
+\(\lfloor 2X/p^j\rfloor-2\lfloor X/p^j\rfloor\) is zero or one
+at each level. Multiplying the inequalities
+\((X+j)/j\ge2\) for \(1\le j\le X\) gives \(\binom{2X}X\ge2^X\),
+so there are at least \(X\log2/\log(2X)\) primes up to \(2X\).
+We exclude at most \(P+L^4\) primes, by the minor bound below. Put \(A=T+r\Phi\).
+Every square minor of \(T\) or \(A\) has absolute value at most
+\(2^{L^4}\). For example, writing \(m_0=\max|T_{ij}|\), the
+determinant expansion gives a logarithm to base two of at most
+\[
+ n\log_2 n+n\log_2(2+m_0+2L^{32})
+       \le L^3+O(L^2\log L)< L^4
+\]
+for any nonzero minor.
+
+\paragraph{Small primes.}
+Fix \(r\). For any prime \(p\le P\) and any nonzero row
+\(y\in\mathbf F_p^n\), the condition \(yA=0\pmod p\)
+imposes \(n\) independent linear conditions on the \(z_a\).
+Indeed the \(n\) shifted copies of \(y\) giving the coefficients
+in \(y\Phi\) are independent, as seen from their first nonzero
+coordinates. Explicitly, if \(j\) is the first nonzero
+index of \(y\), the equations in successive columns \(a\) have
+pivots \(z_{j-a}\). All other indices in each equation are larger.
+Conditional on the nonpivot entries, each pivot is forced in
+one residue class. Thus the expected number of nonzero left null
+vectors is at most
+\[
+ (p^n-1)\left(\frac1p+\frac1{2H+1}\right)^n
+       \le\exp(nP/(2H+1))=1+o(1).
+\]
+A nullity of at least two would give at least \(p^2-1\) such
+vectors. Summing over primes and bounding by all integers
+\(j\ge2\), the probability of any such failure is at most
+\[
+             (1+o(1))\sum_{j\ge2}\frac1{j^2-1}
+                        =\tfrac34+o(1).
+\]
+
+\paragraph{Large primes.}
+For a consecutive principal interval \(I\) write
+\(a_I=\det A[I,I]\), with \(a_\varnothing=1\).
+Expose the new diagonals \(z_{\pm(m-1)}\) as the interval
+length \(m\) increases, starting with the single variable \(z_0\).
+With probability \(1-o(1)\) all \(a_I\) are nonzero over the
+integers and no prime \(p>P\), \(p\ne r\), divides both
+\(a_I\) and one of the two determinants obtained by deleting
+an endpoint of \(I\).
+
+For length one the loss is at most \(n/(2H+1)\).
+Inductively, when the two extreme diagonals for length \(m\ge2\)
+are exposed, the determinant \(a_I\) is bilinear up to affine terms
+in these two entries. The coefficient of their product is
+\(\pm r^2 a_{I^\circ}\), where \(I^\circ\) omits both endpoints.
+This is nonzero over the rationals. It is also nonzero modulo each
+prime \(p>P,\ p\ne r\) dividing either immediate shorter determinant,
+since \(I^\circ\) is obtained by deleting one endpoint of that
+shorter interval. This is where the induction is used.
+
+For any one interval the chance of vanishing over the rationals is
+at most \(2/(2H+1)\), first excluding a zero slope and then a zero
+value. For each specified prime the same argument gives at most
+\(2/p+2/(2H+1)\). Each shorter nonzero determinant has at most
+\(L^4\) prime divisors. There are at most \(n^2\) intervals, so
+the total conditional losses sum to \(O(n^2 L^4/P)=o(1)\).
+Sharing the two variables among intervals of a given length causes
+no problem for this union bound.
+
+In particular, for \(p>P\) dividing the full determinant, either
+immediate shorter determinant is nonzero modulo \(p\). The excluded
+prime \(r\) cannot divide the full determinant, by its choice.
+Thus outside the combined exceptional events, \(A\) is nonsingular
+over the rationals and has rank at least \(n-1\) modulo every prime.
+
+\paragraph{Controlling the determinant.}
+Now condition instead on \(\Phi\) and consider
+\(f(X)=\det(T+X\Phi)\), of degree at most \(n\).
+At most \(n\) possible primes \(r\) satisfy
+\[
+            |f(r)|<\frac{|f(0)|}{(n+1)(2L^{12})^n}.
+\]
+Otherwise interpolate at \(n+1\) such primes and evaluate at zero.
+Each Lagrange multiplier has absolute value at most \((2L^{12})^n\),
+since distinct integer abscissas differ by at least one, giving
+a contradiction. This failure probability is \(o(1)\).
+Averaging the first two bounds over \(r\) and this last bound
+over \(\Phi\) gives unconditional bounds on the three failure
+probabilities. Their sum is at most \(3/4+o(1)\). Thus we can take \(D=r\Phi\).
+
+For every prime \(p\mid\det A\) let \(y_p\) span the left kernel
+modulo \(p\). Choose \(u\) with \(y_pu\ne0\pmod p\) simultaneously
+by the sieve in Lemma~\ref{gr:close}, using its original
+small-prime cutoff \(L^{16}\) and the bound of \(L^4\) on
+the number of primes dividing \(\det A\). That proof applies unchanged
+to different nonzero linear forms at different primes. For any
+squarefree product the coordinatewise Chinese remainder theorem
+makes the combined value uniform when the input is uniform, and
+the same total variation estimate holds in a box.
+The augmented matrix is now surjective modulo every prime.
+\end{proof}
+
+\subsection{Computing the perturbation by additions}
+
+\begin{lemma}\label{gr:fasttoeplitz}
+The equations
+\[
+                 x'+Dx+ut=0,\qquad z=\beta^{\mathsf T}x
+\]
+for \(D,u\) as above and \(\beta\) of \(O((\log L)^2)\)-bit
+entries can be imposed using
+\(O(n(\log L)^2)\) scalar operations.
+Only copying, addition, sign changes and testing a scalar for zero
+are needed. All auxiliary scalars are uniquely determined over
+the rationals and are integers on integer inputs.
+\end{lemma}
+
+\begin{proof}
+A Toeplitz product is a segment of the coefficient list of the
+product of one fixed polynomial and one with variable coefficients.
+Indeed with indices \(0\le i,j<n\) and \(D_{ij}=d_{i-j}\),
+use the product
+\[
+ \left(\sum_{a=1-n}^{n-1} d_a X^{n-1+a}\right)
+ \left(\sum_{j=0}^{n-1}x_j X^j\right)
+\]
+at degrees \(n-1+i\).
+
+We use the polynomial transform approach to fast convolution
+\cite{gr:ssfft,gr:nuss,gr:ck}. We give the details because we
+count additions and need integral intermediate values. Pad both
+lists to the least power of two \(N=2^m\) with \(N\ge 3n-2\).
+At this length reduction modulo \(x^N+1\) preserves the desired
+product. We recursively compute products modulo \(x^N+1\)
+multiplied by an integer \(D_m>0\) depending only on \(m\).
+When \(m\le5\), use direct multiplication and \(D_m=1\).
+
+For \(m>5\), write \(k=2^{\lceil m/2\rceil}\) and \(h=N/k\).
+Read the inputs in consecutive blocks of length \(k\), giving
+polynomials \(\sum_{j=0}^{h-1}a_j(X)Y^j\) and
+\(\sum_{j=0}^{h-1}b_j(X)Y^j\) with each block of degree less
+than \(k\). Multiply modulo \(Y^h+1\) over the ring
+\[
+             \mathcal R=\mathbf Z[X]/(X^{2k}+1).
+\]
+In each output block the sums and differences of block products
+have degree below \(2k\), so they are recovered exactly from
+\(\mathcal R\). Substituting \(X=x,\ Y=x^k\) in these
+representatives, adding overlaps and reducing modulo \(x^N+1\)
+gives the required product.
+
+Set \(\alpha=X^{2k/h}\) and \(\omega=\alpha^2\), so
+\(\alpha^h=-1\). For any integer \(u\) we have
+\[
+           \sum_{j=0}^{h-1}\omega^{ju}
+                    =h\,\mathbf{1}_{h\mid u}.
+\]
+Indeed if \(u=2^e v\) with \(v\) odd and \(2^e<h\),
+the halves of each group of \(h/2^e\) consecutive terms
+cancel in pairs. Compute
+\[
+          \widehat a_i=\sum_{j=0}^{h-1}\omega^{ij}\alpha^j a_j
+                      \qquad (0\le i<h),
+\]
+and similarly \(\widehat b_i\). Multiply the corresponding
+entries recursively at length \(2k=2^{m'}\). Taking
+\[
+       \alpha^{-j}\sum_{i=0}^{h-1}
+          \omega^{-ij}D_{m'}\widehat a_i\widehat b_i
+\]
+returns exactly \(hD_{m'}\) times output block \(j\).
+Indices wrapping past \(h-1\) acquire the factor \(\alpha^h=-1\).
+Thus \(D_m=hD_{m'}\), with no division.
+
+A power of \(X\) acts by a signed permutation in \(\mathcal R\).
+Splitting a transform into the even and odd input indices gives
+two transforms of length \(h/2\) with root \(\omega^2\).
+The two halves of the answer are the sum and difference of
+the results after multiplying the odd part at index \(i\)
+by \(\omega^i\). This and the inverse transform together cost
+\(O(kh\log h)=O(Nm)\) scalar operations at this node.
+
+At each recursion level the total length doubles, since
+\(h(2k)=2N\), and \(m'=\lceil m/2\rceil+1\) satisfies
+\(m'-3\le(m-3)/2\). Consequently for depth \(a\) we have
+\(2^a=O(1+m)\). At level \(i\) the total operation count
+outside the recursive calls is \(O(2^iN(3+m/2^i))\).
+In particular this costs \(O(N(1+m)^2)\) in all, and the
+total length at the leaves is \(O(N(1+m))\).
+The product of the successive transform lengths \(h\) along a
+branch is \(D_m=2^aN/N_{\mathrm{leaf}}\), by cancellation. Since each
+forward transform increases the largest absolute fixed coefficient
+by at most \(h\), every fixed leaf coefficient still has
+\(O(\log L)\) bits. Each scalar multiplication at a leaf thus
+costs \(O(\log L)\) additions by binary doubling.
+
+This proves the required cost, since \(N=O(n)\), \(n\le L^2\),
+and \(m=O(\log L)\). Multiply \(x'+ut\) by the same \(D_m\),
+which has \(O(\log L)\) bits. The terms involving \(u\)
+and \(\beta\) cost \(O(n(\log L)^2)\) operations by binary
+doubling and summation. Every intermediate value has
+been defined by integer linear operations. If a computed scalar
+is used repeatedly, insert a tree of copies. Its cost is at most
+linear in the number of uses, which is bounded by the total
+number of inputs to the operations. Multiplying an equation by
+\(D_m\) preserves its solution set, including the integer
+solutions. Primitivity is read from the unscaled original
+variables retained in that solution.
+\end{proof}
+
+\begin{proof}[Proof of the first assertion of Theorem~\ref{gr:sharper}]
+Use the proof of Corollary~\ref{gr:threefinite} with
+\(k=\lfloor(M/(\log M)^2)^{1/3}\rfloor\).
+For a sufficiently large absolute constant \(C\), fix
+\[
+           N=\left\lfloor\frac{M-Ck(\log M)^2}{k}\right\rfloor-1 .
+\]
+Now choose \(v\) avoiding the eigenvalue powers as before.
+Apply Lemma~\ref{gr:toeplitz} at size parameter \(M\) to
+\(T=F(s)^{N-1}-vI\). With its perturbation \(D\) impose
+\[
+                   w_{N-1}+(D-vI)w_0+ut=0 .
+\]
+The matrix \(D-vI\) is Toeplitz. The determinant loss is
+\(O(k\log M)\). Lemma~\ref{gr:fasttoeplitz} and the square
+operations at three rows need only
+\(O(k(\log M)^2)\) additional graph columns.
+These fit in the reserved columns by the choice of \(C\).
+The trapezoidal loss is \(O(M/k^2)\).
+Together the losses are \(O(M/k^2+k(\log M)^2)\),
+as claimed.
+\end{proof}
+
+\subsection{Hadamard orders}
+
+Brent, Osborn and Smith~\cite[p.~4]{gr:bos} report an unpublished
+argument of W.~D. Smith for the qualitative gap bound below.
+Recent preprints state stronger bounds. Mark~\cite[Theorem~6.1]{gr:mark}
+gives \(\exp(O(\log x/\log\log x))\), using sparse multibase
+representations and a construction of Craigen~\cite{gr:craigen}.
+Kolpakov~\cite[Corollary~2]{gr:kolpakov} gives an interval
+shorter than any fixed positive power of an iterated logarithm.
+For the weaker estimate needed here we include a complete
+construction using two Golay pairs and an irrational rotation.
+
+\begin{lemma}\label{gr:hadorder}
+For every sufficiently large \(x\) there is a Hadamard order
+\(b\le x\) with \(x-b=O_\nu(x^\nu)\) for every fixed \(\nu>0\).
+\end{lemma}
+
+\begin{proof}
+A binary Golay pair of length \(u\) consists of two polynomials
+\(A,B\) with all coefficients of degrees \(0,\ldots,u-1\)
+in \(\{1,-1\}\) and
+\(|A(z)|^2+|B(z)|^2=2u\) on the unit circle.
+Multiplication verifies the following classical pairs, listed
+in~\cite[Section~5.2]{gr:schmidt}, with signs in increasing
+order of degree.
+\[
+\begin{array}{c|ll}
+u&A&B\\ \hline
+ 2&\mathtt{++}&\mathtt{+-}\\
+10&\mathtt{++-+-+--++}&\mathtt{++-+++++--}
+\end{array}
+\]
+Lengths multiply by the Golay--Turyn construction
+\cite{gr:golay,gr:turyn}. Indeed let \(A,B\) have length \(u\),
+and let \(C,D\) be the half-sum and half-difference of a pair
+of length \(v\). Their supports partition the \(v\) positions.
+Put \(C'=C(z^u)\), \(D'=D(z^u)\). The polynomials
+\[
+         C'A+D'B,\qquad
+         z^{u(v-1)}(-\overline{D'}A+\overline{C'}B)
+\]
+on the unit circle have all \(uv\) coefficients in \(\{1,-1\}\).
+Their squared magnitudes sum to \(2uv\) by orthogonality of
+the two coefficient rows. Thus all \(2^a10^b\) with \(a,b\ge0\)
+are available, including length one directly.
+
+Every large integer \(m\) is a sum of \(o(\log m)\) such lengths.
+For any \(\xi>0\), the irrational rotation by \(\log_2 10\)
+has a finite initial orbit meeting every circular interval of
+length \(\xi\). Thus for every sufficiently large \(w\) there
+exist \(a,b\ge0\) with \(2^{-\xi}w\le2^a10^b\le w\).
+Indeed choose \(b\) from the fixed orbit so that the fractional
+part of \(\log_2 w-b\log_2 10\) lies in \([0,\xi]\), and take
+\(a=\lfloor\log_2 w-b\log_2 10\rfloor\ge0\). Repeated subtraction
+leaves at most a fraction \(1-2^{-\xi}\) each time, until an
+amount bounded in terms of \(\xi\) remains. Using ones for the
+remainder gives at most
+\[
+          \frac{\log m}{-\log(1-2^{-\xi})}+O_\xi(1)
+\]
+summands. The coefficient of \(\log m\) tends to zero with \(\xi\).
+
+We spell out a transfer to a Hadamard order, allowing a larger
+power of two than is required in sharper constructions.
+For \(p=2m+1\), partition \(1,\ldots,m\) into \(r=o(\log p)\)
+intervals of the chosen lengths. For each pair use its half-sum
+and half-difference, translated to occupy its interval, as
+polynomials on \(\mathbf Z/p\mathbf Z\).
+The \(2r\) polynomials \(U\) so obtained have disjoint supports
+covering \(1,\ldots,m\), and
+\[
+                       \sum_U |U(z)|^2=m
+                  \qquad (z^p=1).
+\]
+On the group \(G=(\mathbf Z/p\mathbf Z)\times(\mathbf Z/2\mathbf Z)\)
+form the circulant matrices with symbols
+\[
+              U(z)+U(z^{-1}),\qquad
+               w\big(U(z)-U(z^{-1})\big)
+                 \qquad(w^2=1)
+\]
+for every \(U\), and add the two symbols \(1,w\).
+The \(h=4r+2\) matrices \(A_i\) have disjoint supports filling
+the whole grid. In fact the coefficients on \(1,\ldots,m\)
+and their negatives use disjoint positions modulo \(p\).
+Every nonzero entry is a sign. Each matrix is
+symmetric or skew-symmetric, all commute, and
+\[
+                  \sum_i A_iA_i^{\mathsf T}=2p I_{2p}
+\]
+by the character basis and the identity \(4m+2=2p\).
+
+Let \(H_s\) be the Sylvester Hadamard matrix of order
+\(s=2^{h-1}\), and use \(H_2\) for the order-two case.
+Put
+\[
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+ \qquad Z=\operatorname{diag}(1,-1),\quad
+ M_i=A_i\otimes(J^{\epsilon_i}H_2)
+\]
+where \(\epsilon_i=0\) in the symmetric case and 1 otherwise.
+The matrices \(A_i\otimes J^{\epsilon_i}\) commute and are
+symmetric. Hence
+\(M_iM_j^{\mathsf T}=M_jM_i^{\mathsf T}\) and
+\(\sum_iM_iM_i^{\mathsf T}=4p I_{4p}\).
+Choose \(h\) signed permutation matrices of order \(s\)
+by taking the identity and
+\[
+             Z^{\otimes j}\otimes J\otimes I_2^{\otimes(h-2-j)}
+                       \qquad (0\le j\le h-2).
+\]
+Denoting these matrices by \(E_i\), we have
+\(E_iE_j^{\mathsf T}=-E_jE_i^{\mathsf T}\) for \(i\ne j\)
+because \(ZJ=-JZ\).
+It follows that
+\[
+                           \sum_i E_iH_s\otimes M_i
+\]
+is Hadamard of order \(4ps=2^{4r+3}p\). At any fixed pair
+of group indices exactly one \(A_i\) has a nonzero entry, while
+\(E_iH_s\) and \(J^{\epsilon_i}H_2\) have full sign support.
+Off-diagonal terms in the product with its transpose cancel
+in pairs. The diagonal terms sum to
+\(sI_s\otimes\sum_iM_iM_i^{\mathsf T}=4ps I_{4ps}\).
+
+We have shown that every large odd \(p\) admits a Hadamard
+matrix of order \(p2^a\) for \(a=o(\log p)\), and hence
+for any larger exponent by doubling. For fixed \(0<\nu<1\)
+take \(a=\lfloor\nu\log_2 x\rfloor\) and the largest odd
+\(p\le x/2^a\). For large \(x\) the exponent suffices and
+\(0\le x-p2^a<2^{a+1}\). The largest available order at most
+\(x\) satisfies the assertion for every \(\nu\).
+\end{proof}
+
+\subsection{A smaller reserve of graph vertices}
+
+\begin{proof}[Proof of the second assertion of Theorem~\ref{gr:sharper}]
+We describe the changes to Section~\ref{gr:grid}. Take
+\(0<\theta<\min(1/3,\epsilon)\), let \(q\) be the largest
+power of two at most \(L^{1/3}\), and set
+\(s=\lceil L^{2/3+\theta}\rceil\).
+Use Lemma~\ref{gr:hadorder} with \(0<\nu<3\theta\)
+to choose \(b\le B_0\) with \(B_0-b=O_\nu(B_0^\nu)\),
+and take the sign matrix \(U\) there to be Hadamard of order
+\(b\). Now \(b,c\asymp L^{1/3}\), \(r\asymp L\), and
+\[
+    b\ell=L(1-O(L^{-1/3+\theta})),\qquad
+    c\ell=m(1-O(L^{-1/3+\theta})).
+\]
+The local determinant lemma and \(|\det U|=b^{b/2}\)
+give
+\[
+ \frac1n\log|\det W|
+       \ge \tfrac12\log(2L)-O(L^{-1/3+\theta}),\qquad
+             nK=Lm(1-O(L^{-1/3+\theta})).
+\]
+
+The rotations used earlier are replaced by permutations
+\(\sigma_i\) chosen successively. At step \(i\), assign the
+local path counts in decreasing order to the cumulative counts
+in increasing order. For two labels the old difference and the
+newly added difference have opposite signs. Thus the spread never
+exceeds the largest local count, at most \(q^2\). Every cumulative
+count is consequently at most
+\[
+                    bq^{1+o(1)}+q^2=L^{2/3+o(1)}=o(s).
+\]
+The bijection of slots at fixed shift uses only that \(\sigma_i\)
+is a permutation. The bound on the number of requests at a change
+of shift still holds, with \(O(bq)=O(L^{2/3})\) per ordinary
+column.
+
+For the terminal equations \(n=O(L^{4/3})\) and \(nK\le2L^2\).
+Since the entries of \(T\) are bounded by \(n^K\), the height
+quantity of Lemma~\ref{gr:toeplitz} is \(O(L^2\log L)\). The resulting
+cofactor vector \((v,R)\) is primitive, and
+\[
+          \log|R|\ge K\log|\det W|-O(n\log L).
+\]
+Use the short sieve from Lemma~\ref{gr:close} again to select
+\(\beta\) with \(\beta^{\mathsf T}v\) coprime to \(R\).
+By Lemma~\ref{gr:fasttoeplitz} the terminal equations can be
+realized with \(o(s^2)\) elementary operations, since
+\(n(\log L)^2/s^2=O(L^{-2\theta}(\log L)^2)\).
+
+For clarity, give each distinct occurrence of a variable in
+these operations its own name, and equate successive occurrences
+in a chain. Keep the original input at the beginning of its
+chain, outside the operations. This uses \(o(s^2)\) equations
+of at most three terms each and leaves each new variable in at
+most three equations. Each original variable occurs in at most
+one extra equation. In the second auxiliary square, give each
+equation a different edge, avoiding the vertices already used
+by any equation sharing a variable. There are at most six such
+other equations, so at most \(12s\) edges are excluded on top
+of the \(o(s^2)\) already used. The assignment always succeeds
+for large \(L\). Every auxiliary variable thus occupies at most
+three disjoint edges. The additional edges of the original
+variables are disjoint from all their earlier support.
+
+The remaining path closure, joining of strips and correction on
+free edges apply without change. The new determinant loss divided
+by \(Lm\) is \(O(L^{-2/3}\log L)\). The total logarithmic error
+per grid cell is \(O(L^{-1/3+\theta}\log L)\), proving the claim.
+\end{proof}
+
+\section{Reproduction and scope}\label{gr:repro}
+
+The five main Python checks use only Python 3.10 or later and its
+standard library. In the \texttt{evidence} directory run
+\begin{verbatim}
+python3 -I -B verify_strips_v2.py
+python3 -I -B verify_transfers.py
+python3 -I -B verify_upper.py
+python3 -I -B verify_graver.py --certificate torus-31-30.json
+python3 -I -B verify_nine.py
+\end{verbatim}
+
+The first checks the transfer, endpoint operations and coefficient
+copying on a three-row example. It checks the signed autocorrelations
+over fields of orders \(2,4,8,16\). A padded example over
+\(\mathbf F_4\) exercises the principal minor, change of shift,
+binary expansion, repeated strips, path closure and correction on
+a free spanning tree. Another allows different row and column label
+sets. These finite tests illustrate the constructions. The
+asymptotic estimates are proved in the text.
+
+The second verifier constructs the entire transfer for every
+row of Proposition~\ref{gr:compactnine}. It checks all signed
+cycles and the initial identity matrix, computes each determinant
+by fraction-free elimination and independently checks the
+decomposition into character blocks. The third verifier checks
+the scalar comparisons in Section~\ref{gr:overlap} by rational
+intervals.
+
+The last two programs supply the computer-assisted inputs to
+Theorem~\ref{gr:fixed}. The torus program builds the return map on
+basis vectors from \eqref{gr:recva}--\eqref{gr:recua} and uses
+fraction-free elimination. It also reconstructs the two largest
+cycle lists directly from the archived coefficient arrays, checks
+every edge balance before and after substitution, and compares
+the canonical bytes with the recomputation. The rank calculation
+uses the return map. The SHA-256 of \texttt{torus-31-30.json},
+shown on two lines, is
+\begin{verbatim}
+dadadf55a4ce745c2245d616fbc03965
+f1a8d7752726482dc57e7310cbb8e7a0
+\end{verbatim}
+The option \texttt{--full} prints the coefficients for all three
+tori. The nine-row verifier checks all 153 temporary cells and all
+234 cells after substitution and recomputes the indicated modular
+minor. Both programs reject deliberate coefficient changes.
+
+An independent arithmetic check of these last two constructions
+uses Node.js 18 or later. Run
+\begin{verbatim}
+node check-graver.mjs verify_nine.py
+\end{verbatim}
+It powers a polynomial transfer in a cyclic quotient ring for the
+three tori and checks the nine-row relation from the supplied
+integer witness with a separate implementation.
+
+Two supplementary checks use the same Python environment.
+\begin{verbatim}
+python3 -I -B verify_refinements.py
+python3 -I -B verify_fft.py
+\end{verbatim}
+The first constructs a small Toeplitz perturbation and tests the
+Hadamard construction, including direct row orthogonality at order
+640. It also obtains the scaled Toeplitz product by integer polynomial
+interpolation. The second compares the transforms in
+Lemma~\ref{gr:fasttoeplitz} with direct products, checks the
+extraction of all columns in one example and tests an incorrect
+inverse transform.
+
+A separate Lean 4.35.0 development, \texttt{lean/TheoremA.lean}
+(SHA-256 \texttt{d6e29cca\ldots80ac8}),
+concerns an earlier three-row family. The declaration
+\texttt{graver\_3xM\_beats\_2324717} proves that for every \(M\ge7\)
+there exists a primitive relation of norm greater than
+\(2.324717^M/6\). Applying Lemma~\ref{gr:primitive} gives a bound
+for \(g_{3,M}\) and hence \(\rho_3\ge2.324717\).
+It was checked using only the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}; the log is
+\texttt{logs/pool-lean-02.log}. Nothing in this paper depends on it.
+The limits, analytic estimates and computer-assisted certificates
+of this paper carry no Lean verification claim. In particular the
+bound \(\rho_3>2.6154365332\) rests on the written proofs of
+Lemmas~\ref{gr:primitive}, \ref{gr:sub}, \ref{gr:prepare}
+and~\ref{gr:return} together with exact integer arithmetic.
+
+The exact value of \(\rho_3\) remains open in this analysis.
+The lower bound comes from one periodic arrangement of six-cycles.
+The upper bound uses only lengths and pairwise overlaps.
+A sharper comparison might exploit additional restrictions on
+which overlaps can occur together.
+
+\paragraph{Development note.}
+The fixed-row limit argument and its use of coefficient copying
+grew out of the HopperLabs publications group's review of the
+earlier finite constructions.
+
+\paragraph{Manuscript status.}
+This working edition consolidates the HopperLabs Mathematics research
+record for M020-B. AI systems assisted in research, drafting and
+editing. The arguments are presented for independent review.
+No claim of publication priority is made.
+
+\begin{thebibliography}{99}
+\bibitem{gr:av}
+N.~Alon and V.~H. V\~u.
+Anti-Hadamard matrices, coin weighing, threshold gates, and
+indecomposable hypergraphs.
+\emph{Journal of Combinatorial Theory, Series A} 79 (1997), 133--160.
+\href{https://doi.org/10.1006/jcta.1997.2780}{doi:10.1006/jcta.1997.2780}.
+\bibitem{gr:bhp}
+R.~C. Baker, G. Harman and J. Pintz.
+\href{https://doi.org/10.1112/PLMS/83.3.532}{The difference between
+consecutive primes, II}.
+\emph{Proc. London Math. Soc.} (3) 83 (2001), 532--562.
+
+\bibitem{gr:bo}
+Y.~Berstein and S.~Onn.
+\href{https://arxiv.org/abs/0709.1500}{The Graver complexity of
+integer programming}.
+\emph{Annals of Combinatorics} 13 (2009), 289--296.
+\bibitem{gr:boyd}
+D.~W. Boyd.
+\href{https://doi.org/10.4153/CMB-1981-069-5}{Speculations concerning
+the range of Mahler's measure}.
+\emph{Canadian Mathematical Bulletin} 24 (1981), 453--469.
+Appendix~1 gives the formulas of C.~J. Smyth.
+\bibitem{gr:ew}
+S.~Elizalde and K.~Woods.
+\href{https://arxiv.org/abs/math/0607390}{The probability of choosing
+primitive sets}. \emph{Journal of Number Theory} 125 (2007), 39--49.
+\bibitem{gr:fh}
+E.~Finhold and R.~Hemmecke.
+\href{https://arxiv.org/abs/1311.3853}{Lower bounds on the Graver
+complexity of \(M\)-fold matrices}.
+\emph{Annals of Combinatorics} 20 (2016), 73--85.
+\bibitem{gr:gs}
+R.~L. Graham and N.~J.~A. Sloane.
+\href{https://doi.org/10.1016/0024-3795(84)90090-9}{Anti-Hadamard
+matrices}. \emph{Linear Algebra and its Applications} 62 (1984), 113--137.
+\bibitem{gr:kt}
+T.~Kudo and A.~Takemura.
+\href{https://arxiv.org/abs/1102.4674}{A lower bound for the Graver
+complexity of the incidence matrix of a complete bipartite graph}.
+\emph{Journal of Combinatorics} 3 (2012), 695--708.
+\bibitem{gr:kow}
+S.~Kuhlmann, T.~Oertel and N.~Wengiel.
+\href{https://arxiv.org/abs/2611.14140}{Davenport constants of
+high-dimensional integer sets}. Preprint, 2026.
+\bibitem{gr:paley}
+R.~E.~A.~C. Paley.
+\href{https://doi.org/10.1002/sapm1933121311}{On orthogonal matrices}.
+\emph{Journal of Mathematics and Physics} 12 (1933), 311--320.
+\bibitem{gr:ss}
+F.~Santos and B.~Sturmfels.
+\href{https://arxiv.org/abs/math/0209326}{Higher Lawrence configurations}.
+\emph{Journal of Combinatorial Theory, Series A} 103 (2003), 151--164.
+\bibitem{gr:craigen}
+R. Craigen.
+\href{https://doi.org/10.1016/0097-3165(95)90002-0}{Signed groups,
+sequences, and the asymptotic existence of Hadamard matrices}.
+\emph{Journal of Combinatorial Theory, Series A} 71 (1995), 241--254.
+\bibitem{gr:golay}
+M.~J.~E. Golay.
+\href{https://doi.org/10.1109/TIT.1961.1057620}{Complementary series}.
+\emph{IRE Transactions on Information Theory} 7 (1961), 82--87.
+\bibitem{gr:mark}
+J. Mark.
+\href{https://aixiv.online/pdf/2611.00465}{Sparse multi-base
+representations and asymptotic existence of Hadamard matrices}.
+aiXiv:2611.00465, 4 November 2026.
+\bibitem{gr:turyn}
+R.~J. Turyn.
+\href{https://doi.org/10.1016/0097-3165(74)90056-9}{Hadamard matrices,
+Baumert--Hall units, four-symbol sequences, pulse compression,
+and surface wave encodings}.
+\emph{Journal of Combinatorial Theory, Series A} 16 (1974), 313--333.
+\bibitem{gr:bos}
+R.~P. Brent, J.-A.~H. Osborn and W.~D. Smith.
+\href{https://arxiv.org/pdf/1211.3248v3}{Lower bounds on maximal
+determinants of \(\{\pm1\}\) matrices via the probabilistic method}.
+arXiv:1211.3248v3, 2013.
+\bibitem{gr:kolpakov}
+A. Kolpakov.
+\href{https://hexagonmath.org/2612.00445v3}{Hadamard orders in
+short intervals}. Hexagon:2612.00445v3, submitted 10 December 2026.
+\bibitem{gr:schmidt}
+K.-U. Schmidt.
+\href{https://math.uni-paderborn.de/fileadmin-eim/mathematik/AG-Diskrete_Mathematik/Publications-schmidt/sequences.pdf}{Sequences with small correlation}.
+Section~5.2, p.~26 of the author's manuscript.
+\bibitem{gr:ssfft}
+A. Sch\"onhage and V. Strassen.
+\href{https://doi.org/10.1007/BF02242355}{Schnelle Multiplikation
+gro\ss er Zahlen}. \emph{Computing} 7 (1971), 281--292.
+\bibitem{gr:nuss}
+H.~J. Nussbaumer.
+\href{https://doi.org/10.1109/TASSP.1980.1163372}{Fast polynomial
+transform algorithms for digital convolution}.
+\emph{IEEE Transactions on Acoustics, Speech, and Signal Processing}
+28 (1980), 205--215.
+\bibitem{gr:ck}
+D.~G. Cantor and E. Kaltofen.
+\href{https://doi.org/10.1007/BF01178683}{On fast multiplication
+of polynomials over arbitrary algebras}.
+\emph{Acta Informatica} 28 (1991), 693--701.
+\end{thebibliography}
+
+\end{document}

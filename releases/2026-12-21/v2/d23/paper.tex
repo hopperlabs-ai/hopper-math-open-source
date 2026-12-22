@@ -1,0 +1,727 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-11.md for review status.
+\newcommand{\ArticleTitle}{Divisibility and the second term for transitive cutoff failures}
+\newcommand{\RunningTitle}{Transitive families and compulsory sets}
+\newcommand{\SeriesLabel}{EXTREMAL COMBINATORICS  /  UNION-CLOSED FAMILIES}
+\newcommand{\ArticleAbstract}{In a point-transitive union-closed family, how close to the top can every point lose the same strict comparison at a size cutoff? We give a second-order answer under a local deletion hypothesis on the complementary rows. An orbit of compulsory sets has an additional cost of at least $\mathrm e\log g-O(1)$ above $\mathrm e\log n$ when each point lies in $g\le n/(500\log^2 n)$ such sets. A second theorem allows several orbits. Outside a fraction $K/d$ of the top rows, one witness must be connected in an invariant graph of degree at most $Cn/(\log n)^3$, where $d$ is the cutoff distance. In that class we determine the minimum distance up to bounded error by a minimization over divisors of $n$. On prime grounds the correction is $\mathrm e\log\log n+O(1)$. On powers of any fixed prime the normalized correction has every limit in $[0,\mathrm e/2]$. The proof combines an entropy estimate for completions, a bound on collisions under one-letter replacements and an explicit cyclic construction.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad D23 \quad / \quad Provisional, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\bn}[2]{\binom{#1}{#2}}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\ppp}{\mathcal P}
+\newcommand{\rr}{\mathcal A}
+\begin{document}
+\firstpage
+\section{When does transitivity have a cost?}
+
+Let $\F$ be a union-closed family on an $n$-element set $U$, and suppose a group acts transitively on the points and preserves $\F$. For an integer $1\le d<n$ suppose that every point $x$ satisfies
+\begin{equation}\label{eq:test}
+ |\{A\in\F:x\in A,\ |A|>n-d\}|
+       <|\{A\in\F:x\notin A,\ |A|\ge n-d\}|.
+\end{equation}
+The cutoff $n-d$ is the same for every point, as in the simultaneous version of the question of Gowers~\cite{gowers}. In the family of complements call a set a \emph{row}, a row of size $d$ a \emph{top}, and a smaller row a \emph{lower row}. Rows are closed under intersection. Larger rows will not enter the proof.
+
+Suppose $\mathcal C$ is a single orbit of $B$ distinct $a$-sets under the same group, $2\le a<d$. Call these sets \emph{cores}. Each point belongs to $g=aB/n$ cores. Write $h=d-a$, $L=\log n$, with natural logarithms. Say a core $C$ witnesses a top $A$ if
+\begin{equation}\label{eq:core}
+          C\subset A,\qquad A\setminus\{x\}\text{ is a row for every }x\in A\setminus C .
+\end{equation}
+The witness may depend on the top. The optional choices can be arbitrary and the orbit need not partition the ground.
+
+\begin{theorem}\label{th:orbit}
+Under \eqref{eq:test}, suppose each top has a witness in $\mathcal C$ and
+\[
+                     g\le n/(500L^2).
+\]
+Then as $n\to\infty$,
+\begin{equation}\label{eq:main}
+    d\ge\ee\log(Bh)-O(1),\qquad
+    d\ge\ee\log n+\ee\log g-O(1).
+\end{equation}
+\end{theorem}
+
+In particular the theorem includes $g=n^{o(1)}$ and $g\le n^{1-\epsilon}$ for any fixed $\epsilon>0$. The numerical constant 500 simplifies the preliminary counting estimates. We make no claim about its optimal value.
+
+\begin{corollary}\label{cor:cyclic}
+For the class in which $U=\mathbb Z/n$, the family is invariant under translations and $\mathcal C$ consists of all $n$ distinct translates of one core, the minimum possible distance is
+\[
+                         \ee\log n+\ee\log\log n+O(1).
+\]
+For disjoint transitive blocks the scale $\ee\log n+O(1)$ is attainable along a sequence.
+\end{corollary}
+
+\begin{proof}
+For the cyclic lower bound we may assume $d\le\ee L+\ee\log L+O(1)$, hence $g=a=O(L)$. The preliminary density argument in Section~\ref{sec:density} requires only $d\le\ee(L+\log g)+O(\log L)$ and yields $h\sim L$ in this case. Apply the first inequality of \eqref{eq:main} with $B=n$.
+
+The all-translate construction in \cite[Theorem 16.2 and its proof]{d22} uses $n$ distinct translates of a set with distinct nonzero directed differences. All the $h$ individual deletions outside its compulsory set are retained. This gives the matching upper bound on every large ground. For disjoint blocks $g=1$, and the equal-block version of \cite[Sections 15--16]{d22} gives the stated sequence.
+\end{proof}
+
+A transitive family need not come equipped with a witnessing orbit. In Section~\ref{sec:graph} we allow several orbits and an exceptional fraction of tops, assuming an invariant graph of small degree connects each of the remaining witnesses. Theorem~\ref{th:arith} gives the exact second term up to bounded error in that class. Whether either structural hypothesis can be dropped is open. The unrestricted leading constant $\ee$ was obtained in \cite{d22}.
+
+\plate{\textbf{Status.} Working preliminary manuscript. The orbit, boundary, graph and divisor arguments originate in \cite{orbit}. We extend the degree ranges and the prime-power conclusion. Proofs are mathematical drafts pending independent review. No formal verification or priority claim is made.}
+
+\section{The cost of repeated optional sets}\label{sec:count}
+
+We argue by contradiction along a sequence on which one of the two differences in \eqref{eq:main} is unbounded in the unfavorable direction. Pass to a subsequence on which it tends to infinity. Thus
+\[
+         d\le\ee\log(Bh)+O(1)
+      \quad\text{or}\quad d\le \ee(L+\log g)+O(1).
+\]
+As $B\le ng\le n^2$ and $h\le n$, first $d=O(L)$. Now $\log h=O(\log L)$, so in either case $d\le6L$ eventually. We will use $\log B=L+\log g-\log a\ge L-O(\log L)$.
+
+\subsection{Tops containing more than one core}
+
+Let $H$ count the tops and $b$ count the lower rows. A lower row of size $j$ contributes $2j-n$ to the sum over points of the right side minus the left side of \eqref{eq:test}. A top contributes $d$. Thus $(n-2d)b<dH$ for large $n$.
+
+Discard from the count each top containing at least two cores. Given such a top, choose a witness $C_i$, another core $C_j$ and $x\in C_j\setminus C_i$. By \eqref{eq:core} deleting $x$ gives a lower row $Y$ containing exactly $a-1$ points of $C_j$. There are at most $dg/(a-1)$ choices of $C_j$ for fixed $Y$, by summing incidences on $Y$. The missing point of $C_j$ then determines $x$ and the original top. Thus at most $dgb/(a-1)$ tops are discarded.
+
+The remaining $F$ tops are invariant and have a unique core each. Write $F=Bf$, where $f$ is the common number of optional $h$-sets $S$ used at each core, meaning $C_i\cup S$ is one of these tops. Define
+\[
+  \theta=\frac{2d}{n}+\frac{d^2g}{(a-1)n},\qquad
+  \varepsilon=\frac{d\theta}{1-\theta}.
+\]
+Eventually $\theta\le0.073/(a-1)$, by $d\le6L$. Substitution in the strict inequality for $H$ gives $F>0$ and $nb/F\le d+\varepsilon$. We have
+\begin{equation}\label{eq:error}
+      \varepsilon\le0.08d/(a-1)\le0.48L/(a-1).
+\end{equation}
+
+In one class form the immediate shadow of the optional sets by deleting one point from each in all possible ways. Write $P$ for its size. The corresponding lower rows, with the core put back, contain that unique core and no other. Thus the shadows from different classes are disjoint. Write $A_*=b-BP$ for the number of remaining lower rows, called extras, and $A_j$ for the extras of size $j$. Then
+\begin{equation}\label{eq:budget}
+                       \frac{nP}{f}+\frac{nA_*}{F}\le d+\varepsilon .
+\end{equation}
+
+\subsection{A charge determined by one core}
+
+Put $Z=\binom nh$, $\lambda=F/Z$. For each $h$-set $S$ let $R(S)$ count the classes using it. Let $J$ count incidences $(i,S)$ for which $S$ occurs at least twice, so $J=\sum_{R(S)\ge2}R(S)$.
+
+\begin{lemma}\label{lem:charge}
+We have
+\begin{align}
+     J&\le (n/a) A_h+dg\sum_{j>h}A_j\le(n/a)A_* ,\label{eq:J}\\
+     F&\le (1+n/a) Z+dg A_* .\label{eq:lambda}
+\end{align}
+\end{lemma}
+\begin{proof}
+Fix a repeated $S$ and consider its selected cores. If $C_i$ meets some other selected $C_j$, the intersection of the corresponding tops is
+\[
+                        Y=S\cup(C_i\cap C_j).
+\]
+It contains no core since the two tops have distinct unique cores. Hence it is an extra of size greater than $h$. Charge $(i,S)$ to one such $Y$. Knowing just $Y$ and $C_i$ recovers $S=Y\setminus C_i$. There are at most $dg$ choices for $C_i$ meeting $Y$, so no multiplicity for the second core is needed.
+
+The remaining selected cores are disjoint from every other selected core, hence pairwise disjoint. There are at most $n/a$ of them. If one exists, $S$ itself is the intersection with a second top, so is an extra of size $h$. This proves the first inequality in \eqref{eq:J}. For the second use $dag\le n$. There are at most $Z$ nonrepeated incidences and at most $Z$ possible values of $S$ in the disjoint charge. This gives \eqref{eq:lambda}.
+\end{proof}
+
+\section{Controlling the density of optional sets}\label{sec:density}
+
+This section requires only $d\le\ee(L+\log g)+O(\log L)$, which still gives $d\le6L$ and \eqref{eq:error}. Apply the shadow inequality
+\[
+                            P\ge\frac{hf}{(h!f)^{1/h}} .
+\]
+Indeed, take a uniform ordered word on the $h!f$ orderings of the optional sets of one class. Each deletion projects to at most $(h-1)!P$ words. The sum of the entropies of the $h$ projections is at least $h-1$ times the full entropy, by the chain rule since each retained position is conditioned on fewer predecessors. This is the projection form of Shearer's inequality~\cite{shearer}. Rearrangement gives the bound, also for $h=1$ with one empty prefix. Using $h!f=(n)_h\lambda/B$, where $(n)_h=n(n-1)\cdots(n-h+1)$, gives
+\begin{equation}\label{eq:shadow}
+       \frac{nA_*}{F}\le d+\varepsilon-h(B/\lambda)^{1/h}.
+\end{equation}
+By \eqref{eq:J} and $J/F\ge1-1/\lambda$, and then by $\exp t\ge1+t$,
+\begin{equation}\label{eq:dens}
+         \log(B/\lambda)\le a/\lambda+\varepsilon .
+\end{equation}
+
+\begin{lemma}\label{lem:density}
+Under the assumptions of this section, $\lambda=O(1)$.
+\end{lemma}
+
+\begin{proof}
+Assume along a subsequence that $\lambda\to\infty$. From \eqref{eq:budget} and \eqref{eq:error} we have
+\[
+               dg A_*/F \le dg(d+\varepsilon)/n<0.08 .
+\]
+Thus \eqref{eq:lambda} implies $\lambda\le2n/a$ eventually. If $g\ge n^{3/4}$, then $\log(B/\lambda)\ge\log(g/2)\ge 3L/4-\log2$. This contradicts \eqref{eq:dens} and \eqref{eq:error} since $a=O(L)$ and $\lambda\to\infty$.
+
+We may suppose $g<n^{3/4}$. Now $\varepsilon=o(1)$. First \eqref{eq:dens} implies $\log(B/\lambda)=o(L)$ and $\lambda\ge n^{1-o(1)}$. Applying it again gives $f/Z=\lambda/B\to1$. We use intersections that exchange two labels to exclude this possibility.
+
+Independently choose two uniform cores $C_i,C_j$, points $x\in C_i,y\in C_j$ uniform conditional on their respective cores, and a uniform $(h-1)$-set $R$. The points are individually uniform by transitivity. The expected core intersection size is $a^2/n$, and $R$ avoids both cores with probability $1-o(1)$. Also with probability $1-o(1)$, the choice $R\cup\{y\}$ is selected at $i$, and $R\cup\{x\}$ is selected at $j$. Each has size $h$ with probability $1-o(1)$, and conditional only on having that size it is uniform and independent of its intended core. A union bound suffices.
+
+The two tops then intersect in $Y=R\cup\{x,y\}$. This row contains no core and is an extra. Given $Y$, there are at most $(dg)^2$ possible tuples by choosing $x,y$ in $Y$, their incident cores, and then recovering $R$. Consequently
+\[
+ A_*\ge(1-o(1))\frac{B^2a^2}{(dg)^2}\binom n{h-1}
+            =(1-o(1))\frac{n^2}{d^2}\binom n{h-1}.
+\]
+But $F\le BZ$ now gives $nA_*/F\ge(1-o(1))anh/(d^2g)$, contradicting \eqref{eq:budget} since $g<n^{3/4}$ and $d\le6L$. This includes $h=1$.
+\end{proof}
+
+Write $L'=L+\log g$. By \eqref{eq:shadow} and the lemma,
+\[
+       h\log(d/h)\ge\log B-O(1)-\varepsilon ,
+\]
+since $h\log(1+\varepsilon/d)\le\varepsilon$. The left side is at most $d-h=a$. By \eqref{eq:error} this gives $a\ge L/2$ eventually, hence $\varepsilon=O(1)$. Now the same inequality and $\log B=L'-\log a$ give
+\[
+             L'-O(\log L)\le h\log(d/h)\le d/\ee
+                                          \le L'+O(\log L).
+\]
+As $q\log(1/q)$ on $[0,1]$ has a unique maximum at $q=1/\ee$, we have
+\begin{equation}\label{eq:scales}
+                  d\sim\ee L',\qquad h\sim L',\qquad a\sim(\ee-1)L' .
+\end{equation}
+In particular $\log(Bh)=L'+\log(h/a)=L'+O(1)$. Returning to the contradiction sequence, either starting bound gives $d\le\ee\log(Bh)+O(1)$.
+
+\section{A boundary estimate on products of finite sets}\label{sec:refresh}
+
+We use a counting lemma that permits overlap between many different sets of possible completions. Here and below we use the term \emph{palette} for a set of allowed letters.
+
+\begin{lemma}\label{lem:refresh}
+Let $P_1,\ldots,P_b$ be subsets of an $n$-letter alphabet, each of size $m$. Let $r\to\infty$, $p=m/n\to1/\ee$, $b\asymp r^2$ and $\lambda_0=bp^r$. For each $i$ suppose $A_i\subset P_i^r$ has size $(1-o(1))m^r$ uniformly. Starting at a uniform word of $P_i^r$, replace a specified coordinate by an independent uniform letter of $P_i$. Suppose the probability of going from $A_i$ to its complement is at most $\beta=o(\lambda_0)$, uniformly over indices and coordinates.
+
+Count an incidence $(i,w)$ once whenever $w\in A_i$ and $w\in A_j$ for at least one $j\ne i$. The total number of such incidences is $\Omega(b\lambda_0 m^r)$.
+\end{lemma}
+
+\begin{proof}
+Write $R_{ij}=P_i\cap P_j$, $t_{ij}=|R_{ij}|/m$. First suppose some $t_{ij}\ge p+1/1000$. Choose $R\subseteq R_{ij}$ of size $\lceil(p+1/2000)m\rceil$. Such a choice is possible eventually since $m\to\infty$, a consequence of $p$ converging to an irrational number. Write $t=|R|/m<0.6$.
+
+Start with all words of $R^r$, each with mass $m^{-r}$, so the total mass is $t^r$. On side $i$ replace positions successively from first to last by independent uniform letters from $P_i$. After $k$ replacements the density with respect to the uniform probability on $P_i^r$ is
+\begin{equation}\label{eq:path}
+              t^k\,\mathbf 1_{\{\text{last } r-k\text{ letters lie in }R\}} .
+\end{equation}
+The final mass outside $A_i$ is $o(t^r)$. Under a uniform replacement the probability of entering $A_i$ equals that of leaving it by symmetry of old and new letters. Every start outside $A_i$ that ends inside must make such an entry. Thus the starting mass outside $A_i$ is at most $o(t^r)+\beta\sum_{k<r}t^k=o(t^r)$, since $t^r/(b^2p^r)\to\infty$. Applying the same argument on the other side proves the lemma in this case.
+
+Hence assume every $t_{ij}<p+1/1000<0.6$. Cauchy--Schwarz on the palette memberships of each letter gives
+\[
+     \frac{\sum_{i\ne j}t_{ij}}{b(b-1)}\ge\frac{bp-1}{b-1}.
+\]
+Indeed the sum of the membership counts is $bm$, so their sum of squares is at least $b^2m^2/n$. Jensen's inequality and $r/b\to0$ give $\sum_{i<j}t_{ij}^r=\Omega(b^2p^r)$. Pairs with $t_{ij}<p/2$ contribute at most $b^2(p/2)^r$ and may be discarded.
+
+Fix a remaining pair with $R=R_{ij}$, $\alpha=|R|/n\ge p^2/2$. At most an absolute constant $K$ of the palettes cover at least $3/4$ of $R$. In fact suppose that $u$ do. In the uniform inner product on the alphabet put $v_j=\mathbf 1_{P_j}-p$ for these palettes. The off-diagonal inner products are at most $p/1000$, so
+\[
+  (3/4-p)^2\alpha^2u^2
+      \le\left\langle\mathbf 1_R,\sum_jv_j\right\rangle^2
+      \le\alpha\{up(1-p)+u(u-1)p/1000\}.
+\]
+The coefficient $(3/4-p)^2\alpha-p/1000$ is bounded below by a positive constant. This proves the claim.
+
+For each pair keep only starts in $R_{ij}^r$ whose last $\lceil r/2\rceil$ letters are contained together in at most $K$ palettes. The discarded proportion is at most $b(3/4)^{\lceil r/2\rceil}=o(1)$ by the preceding claim. Giving each kept start mass $m^{-r}$ as before, the total mass over all pairs is
+\[
+                 W=(1-o(1))\sum_{i<j,\ t_{ij}\ge p/2}t_{ij}^r
+                                 =\Omega(b^2p^r).
+\]
+
+Replace letters on both sides as before. For one side $i$ and partner $j$ the density after $k$ replacements is bounded by \eqref{eq:path} with $R=R_{ij}$ and $t=t_{ij}$. Restricting starts can only lower this density. Up to and including $k=\lfloor r/2\rfloor$ the unchanged suffix permits at most $K$ partners at any current word. After that use the bound $b$. Summing densities \emph{before} estimating entries into $A_i$ therefore gives a total crossing mass at most
+\[
+             \beta\left(\sum_{0\le k\le r/2}K(0.6)^k+
+                         \sum_{r/2<k<r}b(0.6)^k\right)=O(\beta)
+\]
+on this side. Summing over $i$ yields $O(b\beta)=o(W)$. The total unaccepted endpoint mass on both sides is $o(W)$, since each endpoint is uniform conditional on the side and the start. Thus mass $(1-o(1))W$ starts accepted on both sides. Each such incidence is counted at most $K-1$ times by the suffix condition. Multiplication by $m^r$ proves the result.
+\end{proof}
+
+\section{An entropy bound for completions}\label{sec:entropy}
+
+Resume the notation of Sections~\ref{sec:count}--\ref{sec:density}. We claim $h\lambda=O(1)$. Suppose instead, after passing to a subsequence, that $h\lambda\to\infty$. Write
+\[
+ q=h/d,\qquad m=nq,\qquad
+ D_0=\log(h!f/m^h),\qquad D_1=1+\log(h\lambda).
+\]
+Here $m$ need not be an integer. Since $(n)_h/n^h=1+O(h^2/n)$ and $d\le\ee\log(Bh)+O(1)$,
+\begin{align*}
+ D_0&=h\log(d/h)-\log B+\log\lambda+O(h^2/n)
+                 \le\log(h\lambda)+O(1),\\
+ \frac{nA_*}{F}&\le d(1-\exp(-D_0/h))+\varepsilon .
+\end{align*}
+The second line is the original shadow inequality in \eqref{eq:budget}. Since $\varepsilon=O(1)$, this also gives $D_0\ge-O(1)$. We have $D_1=O(\log h)$ by Lemma~\ref{lem:density}. Hence
+\begin{equation}\label{eq:smallJ}
+             \frac JF\le\frac{nA_*}{aF}
+                    =O(D_1/h)=o(\lambda).
+\end{equation}
+The last comparison uses $(1+\log(h\lambda))/(h\lambda)\to0$.
+
+\subsection{A reciprocal completion count}
+
+Choose a uniform class $I$ and a uniform ordered optional word $X=(X_1,\ldots,X_h)$ from the $h!f$ available there. Denote Shannon entropy by $\mathsf H$, and put
+\[
+                c_j=\mathsf H(X_j\mid I,X_1,\ldots,X_{j-1}).
+\]
+By exchangeability and conditioning, $c_1\ge\cdots\ge c_h$. The sum is $h\log m+D_0$. Given the class and the first $h-1$ positions, the last letter is uniform on the available fiber of size $W$. An ordered prefix of this length has conditional probability $W/(h!f)$. Therefore
+\begin{equation}\label{eq:recip}
+          \E(1/W)=\frac{P}{hf}\le\frac{1+O(1/h)}{m},
+        \qquad c_h=\E\log W\ge\log m-O(1/h).
+\end{equation}
+This uses \eqref{eq:budget} and Jensen's inequality on $1/W$. For any $1\le r=O(\log h)$,
+\[
+                 c_{h-r+1}\le\log m+O(D_1/h).
+\]
+Indeed at least $h-r+1$ summands are at least this large, and the rest are at least $c_h$.
+
+\subsection{A good prefix and a set of available letters}
+
+For a class $I=i$ and ordered prefix $V$ of length $h-r$, let $\mathcal W_i(V)$ be the set of ordered completions. Given $(i,V)$ with positive probability, write $Q$ for the uniform law on that set and $\pi$ for the law of any one remaining position. Exchangeability makes this marginal independent of the position. Write $F_0$ for the available last letters after revealing the first $r-1$ positions of the completion, so $|F_0|=W$. Denote relative entropy by $\mathcal D$. Under the original experiment,
+\begin{align}
+ \E\,\mathcal D(Q\Vert\pi^{\otimes r})
+      &=r c_{h-r+1}-\sum_{j=h-r+1}^h c_j=O(rD_1/h),\label{eq:KL1}\\
+ \E\,\mathcal D(\mathrm{Unif}(F_0)\Vert\pi)
+      &=c_{h-r+1}-c_h=O(D_1/h),\label{eq:KL2}\\
+ \E\{\log(W/m)+m/W-1\}&=O(D_1/h).\label{eq:KL3}
+\end{align}
+The first two lines expand the definition of relative entropy, and the last uses \eqref{eq:recip} and the upper bound on $c_{h-r+1}$. All three quantities being averaged are nonnegative.
+
+Call $(i,V)$ good if the first relative entropy and the conditional means of the other two quantities given this pair satisfy their respective upper bounds with sufficiently large fixed constants. By Markov's inequality the good pairs carry at least $3/4$ of the original probability. For a good pair choose one fiber $F_0$ on which the sum of the last two quantities is $O(D_1/h)$. Since $\log t+1/t-1$ is positive away from one and has a quadratic minimum there, $W/m=1+O(\sqrt{D_1/h})$ on this fiber. The total variation distance between $\pi$ and the uniform law on this fiber is $O(\sqrt{D_1/h})$ as well. Indeed for probability vectors $\mu,\nu$, the squared distance of their coordinatewise square roots is at most $\mathcal D(\mu\Vert\nu)$ by $-\log t\ge1-t$ applied to $\sqrt{\nu/\mu}$. Cauchy--Schwarz bounds total variation by that square-root distance.
+
+Put $\rho=(\log h)^{-2}$ and $m_0=\lfloor(1-\rho)m\rfloor$. We may choose $P_i(V)\subseteq F_0$ with exactly $m_0$ elements on which
+\[
+                            \pi(x)\ge (1-\rho)/m .
+\]
+Indeed each failing letter costs at least $\rho/(2m)$ in the positive mass deficit from the uniform law for large $h$. The fraction of failing letters on $F_0$ is $O(\sqrt{D_1/h}/\rho)=o(\rho)$. This proves the selection.
+
+\subsection{Density and one-coordinate boundary}
+
+For a fixed good pair abbreviate the palette to $P_i$ and the completions to $\mathcal W_i$. Uniformly in the pair,
+\begin{equation}\label{eq:almost}
+          |\mathcal W_i|=(1+o(1))m^r,\qquad
+          |P_i^r\cap\mathcal W_i|=(1-o(1))m_0^r .
+\end{equation}
+In fact $\pi^{\otimes r}(P_i^r)=1-o(1)$ since $\rho r=o(1)$ and $r/m=o(1)$. The total variation bound from \eqref{eq:KL1} implies $Q(P_i^r)=1-o(1)$. Also $\pi^{\otimes r}(\mathcal W_i^c)=o(1)$. Each word in $P_i^r$ has product probability at least $((1-\rho)/m)^r$, proving the second assertion. Divide by $Q(P_i^r)$ and use $m_0^r\sim m^r$ for the first.
+
+The rate needed for the boundary is stronger. Under the uniform law on $P_i^r$, replacement of a specified letter by a new independent uniform letter from $P_i$ gives probability at most
+\begin{equation}\label{eq:beta}
+                  \beta_i=O(D_1/h)
+\end{equation}
+of leaving the accepted set $P_i^r\cap\mathcal W_i$ from inside. To see this start at $Q$ and replace the last letter from $\pi$. Given the first $r-1$ letters, the probability of leaving $\mathcal W_i$ is $\pi(F_0^c)$. This is at most $\mathcal D(\mathrm{Unif}(F_0)\Vert\pi)$ by conditioning $\pi$ on $F_0$ and using $-\log \pi(F_0)\ge1-\pi(F_0)$. The conditional average given the good pair is $O(D_1/h)$ by \eqref{eq:KL2}. Restrict both the start and the new letter to the palette. On accepted starts changing to uniform on $P_i^r$ costs a factor $|\mathcal W_i|/m_0^r$, and on the new letter changing to uniform on $P_i$ costs at most $m/((1-\rho)m_0)$. Both factors tend to one. Exchangeability gives every position. This proves \eqref{eq:beta} without paying the factor $r$ in \eqref{eq:KL1}.
+
+\section{Packing completions with a common prefix}\label{sec:packing}
+
+Each pair $(i,V)$ contributes $|\mathcal W_i(V)|/(Bh!f)$ to the total probability. By \eqref{eq:almost} and $Bh!f=\lambda(n)_h$, the number $G$ of good pairs satisfies
+\begin{equation}\label{eq:good}
+              G\ge0.7\,Bh!f/m^r
+                      \ge0.6\,\lambda q^{-r} n^{h-r}
+\end{equation}
+eventually. A completion accepted at two classes for the same prefix is an ordering of a repeated optional set. Counting each class-word incidence at most once, we therefore have at most $h!J$ such incidences over all prefixes.
+
+First $\lambda\to0$. Otherwise take a subsequence on which $\lambda\ge c>0$ and fix $r$ sufficiently large that \eqref{eq:good} gives $G>20 n^{h-r}$. For each prefix batch its good classes in eights, dropping leftovers. At least a fixed positive fraction of good pairs remain. In each batch two palettes intersect in at least a fixed positive fraction of $m_0$ by the average intersection estimate in Lemma~\ref{lem:refresh}, since $8m_0/n\to8/\ee>1$. As $r$ is fixed, \eqref{eq:almost} gives at least a fixed positive multiple of $m^r$ common accepted words in this pair. Summing proves $h!J=\Omega(Gm^r)=\Omega(h!F)$, contradicting \eqref{eq:smallJ} and the boundedness of $\lambda$.
+
+Now write $u=\log(1/\lambda)\to\infty$ and take
+\[
+       r=\left\lceil\frac{u+2\log u}{\log(1/q)}\right\rceil,\qquad
+       b_0=\lfloor\lambda q^{-r}/10\rfloor .
+\]
+Since $h\lambda\to\infty$, $r=O(\log h)$ and $r\to\infty$. Also $\lambda q^{-r}\asymp u^2$, $b_0\asymp r^2$, and $b_0(m_0/n)^r\asymp\lambda$ by $\rho r=o(1)$. For each prefix form batches of $b_0$ good classes. Dropping fewer than $b_0$ leftovers per prefix still retains a fixed proportion by \eqref{eq:good}.
+
+Apply Lemma~\ref{lem:refresh} within each batch with palettes of size $m_0$ and accepted sets $P_i^r\cap\mathcal W_i$. The boundary cost in \eqref{eq:beta} is $O(D_1/h)=o(\lambda)$. The lemma gives $\Omega(b_0\lambda m_0^r)$ repeated incidences per batch, uniformly since all input estimates are uniform. Incidences from different batches or prefixes are distinct, each recording its class and full ordered word. Thus
+\[
+                h!J=\Omega(G\lambda m_0^r)
+                              =\Omega(\lambda h!F).
+\]
+This contradicts \eqref{eq:smallJ} and proves $h\lambda=O(1)$. Finally \eqref{eq:shadow} and $\varepsilon=O(1)$ give
+\[
+      d/\ee\ge h\log(d/h)\ge\log(B/\lambda)-O(1)
+                                \ge\log(Bh)-O(1).
+\]
+In view of \eqref{eq:scales} this contradicts either starting sequence. Theorem~\ref{th:orbit} follows. \hfill$\square$
+
+\section{An invariant graph instead of one orbit}\label{sec:graph}
+
+A different hypothesis allows several orbits and an exceptional fraction of tops. Fix $K\ge0$ and $C_0>0$. Suppose the transitive group preserves a simple graph $\Gamma$ on $U$ of maximum degree
+\begin{equation}\label{eq:degree}
+                  \Delta\le C_0 n/L^3 .
+\end{equation}
+Require that all but at most $KH/d$ tops $A$ have a witness $C$ as in \eqref{eq:core}, now with $2\le|C|\le d$ and $\Gamma[C]$ connected. We permit $C=A$ here. Different witnesses may have different sizes. Say the system satisfies the \emph{graph condition} if such a group and graph exist.
+
+\begin{theorem}\label{th:graph}
+Under \eqref{eq:test} and the graph condition, if $d\le\ee L+\ee\log L+O(1)$ then for some integer $2\le a<d$ and $h=d-a$,
+\begin{equation}\label{eq:necessary}
+                 h\log(d/h)\ge\log\frac{n}{\gcd(n,a)}+\log h-O(1).
+\end{equation}
+The constant can depend on $K,C_0$ and the upper allowance on $d$.
+\end{theorem}
+
+\subsection{A coatom that separates an edge}
+
+The unrestricted leading lower bound in \cite{d22} implies $d\sim\ee L$. Recall $(n-2d)b<dH$. In a top $A$ call any maximal proper subrow a coatom. Discard from our count each top with a coatom $Y$ that separates the ends of some edge in $\Gamma[A]$. Given $Y$ and the outside endpoint $z$, the intersection of all rows containing $Y\cup\{z\}$ is a subrow of $A$ strictly containing $Y$, hence is $A$. This charges at most $d\Delta b$ tops. Also discard tops with no witness. Both tests are invariant. The number $F_{\rm all}$ of remaining tops satisfies
+\[
+ F_{\rm all}\ge H(1-K/d-O(d^2\Delta/n)),\qquad
+                  nb/F_{\rm all}\le d+O(1)
+\]
+since $d^3\Delta/n=O(1)$. Throughout, subrow tests and the count $b$ refer to the original system.
+
+In a remaining top, every point outside a witness $C$ is isolated in $\Gamma[A]$, since its deletion gives a coatom. Every point of $C$ lies on an edge of $\Gamma[C]$. Consequently $C$ is intrinsic, the set of all nonisolated points. Write $S=A\setminus C$.
+
+\begin{claim}\label{cl:noinc}
+No proper subrow of $A$ contains $S$ and meets $C$. Moreover $S\ne\varnothing$.
+\end{claim}
+\begin{proof}
+Enlarge such a subrow inside $A$ to a coatom. It contains $S$ and thus misses a point of $C$, while meeting $C$. This separates a connected graph. For the second assertion, $H\le1$ would force $b=0$ by $(n-2d)b<dH$, making strictness impossible on a label outside the only possible top. Thus $b\ge1$ by intersection. Every label lies in some lower row, since otherwise at most one top contains it and its comparison in \eqref{eq:test} cannot be strict. Intersect a lower row through a point of $C$ with $A$. This rules out $S=\varnothing$.
+\end{proof}
+
+The immediate shadows of classes with fixed $C$ are disjoint, since their edge endpoints determine $C$. If an optional set $S$ occurs in different classes, its cores are pairwise disjoint by Claim~\ref{cl:noinc} applied to the intersections. Then $S$ is itself an edgeless lower row outside the shadows. There are at most $n/a$ uses, where $a=d-|S|$.
+
+For distinct $x,y$ outside an $(h-1)$-set $R$ we cannot have both
+\begin{equation}\label{eq:noswap}
+\begin{split}
+ &R\cup\{y\}\text{ selected at a core containing }x,\\
+ &R\cup\{x\}\text{ selected at a core containing }y.
+\end{split}
+\end{equation}
+The two tops are distinct since $x$ has an edge in the first and is isolated in the second. Their intersection violates Claim~\ref{cl:noinc} at the first top.
+
+\subsection{An orbit with a small total charge}
+
+For each optional set let $R_{\rm all}(S)$ count its uses across the remaining tops. Assign each use weight
+\[
+          w(S)=
+          \begin{cases}
+             n/R_{\rm all}(S),& R_{\rm all}(S)\ge2,\\
+             0,& R_{\rm all}(S)=1 .
+          \end{cases}
+\]
+Every positive weight is at least $a$. Over all orbits, $n$ times the number of shadow rows plus the sum of weights is at most $nb$. Divide by $F_{\rm all}$ and choose an orbit whose average charge is no larger. Use $B,a,h,f,P,F=Bf,Z,\lambda=F/Z,J$ for this orbit alone as in Section~\ref{sec:count}. In particular $J$ counts incidences on sets repeated \emph{within} this orbit. We have
+\begin{equation}\label{eq:graphbudget}
+ \frac{nP}{f}+\frac{aJ}{F}
+ \le \frac{nP}{f}+\frac1F\sum_{(i,S)\text{ in orbit}}w(S)
+ \le d+O(1).
+\end{equation}
+Transitivity gives $n\mid aB$, hence $B\ge n/\gcd(n,a)$. Also $\lambda\le n/a$ by disjointness.
+
+\begin{lemma}\label{lem:graphdensity}
+The chosen orbit satisfies $\lambda=O(1)$.
+\end{lemma}
+\begin{proof}
+Suppose $\lambda\to\infty$ on a subsequence. The shadow bound and $J/F\ge1-1/\lambda$ in \eqref{eq:graphbudget} imply $\log(B/\lambda)\le a/\lambda+O(1)$. First this is $o(L)$, so $\lambda\ge n^{1-o(1)}$. Then it is $O(1)$, so $f/Z$ is bounded below by a positive constant.
+
+A short injection bounds the word length. Map $(i,S,x)$ with $x\in C_i$ to $S\cup\{x\}$. Two preimages with different distinguished points would violate \eqref{eq:noswap}. With the same distinguished point the optional sets are equal, and different selecting cores would meet at that point. Thus
+\[
+        aBf\le\binom n{h+1},\qquad
+        f/Z\le \frac{n-h}{aB(h+1)}\le\frac1{h+1}.
+\]
+Consequently $h$ is bounded.
+Now $a\sim d\to\infty$. At most $1/\lambda$ of the incidences pay zero. Since $nP/f\ge h$, the average excess of positive weights above $a$, assigning zero excess to zero weights, is at most $O(1)+a/\lambda=O(1)$. All but $o(1)$ of the incidences therefore pay between $a$ and $a+\sqrt a$. Their optional sets form a collection $\mathcal P'$ of positive density in $\binom Uh$, since each set accounts for at most $n/a$ incidences and $B\ge n/a$, $f/Z\gg1$. For each $S\in\mathcal P'$ the union of its selecting cores across all orbits has size at least $an/(a+\sqrt a)=(1-o(1))n$.
+
+Sample a uniform $(h-1)$-set $R$ and independent uniform labels $x,y$. The probability both $R\cup\{x\}$ and $R\cup\{y\}$ belong to $\mathcal P'$ is bounded below, by conditioning on $R$ and applying Jensen's inequality to the single success probability. Coincidences cost $o(1)$. Before imposing both successes, the probability that $R\cup\{x\}$ succeeds but $y$ misses all its selecting cores is $o(1)$ by independence. The reverse bound holds too. This again violates \eqref{eq:noswap}, possibly across two orbits.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:graph}]
+The shadow bound gives $h\log(d/h)\ge\log B-O(1)\ge L-O(\log L)$. Thus $h\sim L$, $a\sim(\ee-1)L$ and $\log B\sim L$. Suppose \eqref{eq:necessary} fails by an unbounded amount for the chosen orbit. Passing to a subsequence gives $h\log(d/h)\le\log B+\log h$. The estimates of Sections~\ref{sec:entropy} and~\ref{sec:packing} now apply. To check their inputs explicitly, put $m=nh/d$ and $D_0=\log(h!f/m^h)$. Then
+\[
+ -O(1)\le D_0\le\log(h\lambda)+O(1),\qquad
+ aJ/F\le d(1-\exp(-D_0/h))+O(1).
+\]
+Indeed the upper bound follows from the assumed inequality, and the other two from \eqref{eq:graphbudget} and the shadow estimate. Also $\E(m/W)\le1+O(1/h)$ by \eqref{eq:graphbudget}. If $h\lambda\to\infty$ these give \eqref{eq:smallJ} in the form $J/F=O(D_1/h)=o(\lambda)$, and \eqref{eq:recip}. All subsequent entropy and packing estimates concern only this one orbit. They give the same contradiction, hence $h\lambda=O(1)$. The lower bound on $D_0$ now yields $h\log(d/h)\ge\log B+\log h-O(1)$ as required.
+\end{proof}
+
+
+\section{A construction for each useful divisor}\label{sec:upper}
+
+Put $A_0=(\ee-1)L$. We next realize the condition in Theorem~\ref{th:graph} up to a bounded error. This uses an explicit construction, including the choices of all optional labels.
+
+\begin{proposition}\label{pr:enough}
+Let $a=A_0+O(\sqrt{L\log L})$, $d=\ee L+O(\log L)$ and $h=d-a$ be integers. Put $G=\gcd(n,a)$, $N=n/G$ and $s=a/G$. If for some fixed $\delta>0$
+\begin{equation}\label{eq:sufficient}
+ h\log(d/h)\ge\log N+\log h+1+\log((1+\ee)/2)+\delta ,
+\end{equation}
+then for sufficiently large $n$ there exists a transitive system with \eqref{eq:test} at distance $d$. Every top has a connected witness for an invariant graph of degree $O(L^2)$.
+\end{proposition}
+
+\subsection{Cores and optional labels}
+
+Identify the labels with $N$ fibers of $G$ points, the fibers indexed by $\mathbb Z/N$. Take a core $C_i$ in each class $i$ consisting of the fibers in $i+D$, where
+\[
+               D=\{2s^2 j+j^2:0\le j<s\}.
+\]
+All nonzero directed differences in $D$ are distinct. Indeed every positive difference has the form $2s^2 v+(j^2-k^2)$ with $v=j-k>0$ and $0<j^2-k^2<s^2$. This determines $v$ and then $j+k$. Reduction modulo $N$ introduces no new coincidences because $s^3=O(L^3)=o(N)$. Two cores are disjoint or share one fiber, and each meets at most $s(s-1)$ others.
+
+Put $\gamma=h/d$ and $p=h^2/(d(h-1))$, so both tend to $1/\ee$. Let $P$ be the first prime larger than $N$, at most $2N$ by Bertrand's postulate~\cite{bertrand}. Start with the offsets
+\[
+ R_0=\{0\le t<N:(t^3\bmod P)<\lfloor pP\rfloor\}.
+\]
+Use the least nonnegative residue. Remove the union of $D$ and all translates that meet $D$, at a cost of $O(s^3)$ offsets. Call the remaining set $R$. Class $i$ takes its optional labels $T_i$ from all fibers in $i+R$. Uniformly for $i\ne j$,
+\begin{equation}\label{eq:correlation}
+ k=|T_i|=pn+O(n^{3/4+o(1)}),\quad
+ u_{ij}=|T_i\cap T_j|=p^2n+O(n^{3/4+o(1)}).
+\end{equation}
+
+Here is the short Fourier calculation underlying \eqref{eq:correlation}, as in \cite[Section 15]{d22}. For a shift $1\le w<N$, split $0\le x<N$ into two intervals according as the shifted argument is $x+v$ with $v=w$ or $w-N$. Expand the interval indicator and the two cubic tests in additive characters modulo $P$. The coefficients of each interval, normalized by $1/P$, have sum of absolute values $O(\log P)$ by the geometric sum bound $O(1/\min(j,P-j))$ at nonzero frequency $j$. The constant terms of the cubic tests give $p^2 N+O(1)$ over the two intervals. Every other complete sum has phase
+\[
+  j x^3+j'(x+v)^3+t x,\qquad (j,j')\ne(0,0).
+\]
+If $j+j'=0$, the quadratic coefficient $3j'v$ is nonzero. A nondegenerate quadratic sum has squared modulus $P$ by grouping pairs of inputs by their difference. Each nonzero difference gives a nonconstant linear phase with zero sum. For a cubic, each nonzero difference gives a nondegenerate quadratic instead. Thus the squared modulus is at most $P+(P-1)\sqrt P$. The total error is $O(N^{3/4}\log^3 N)$, also for one test alone. Excluding the indicated offsets and multiplying by $G=O(L)$ proves the estimates.
+
+\subsection{Deletion and closure}
+
+For each $i$ take all rows $C_i\cup S$ with $S\subseteq T_i$, $|S|\le h$. No such row contains another core. For disjoint cores this follows from $2a>d$, and for meeting cores from the exclusions in $R$. Thus classes are disjoint. Write $i\to j$ when the positive residue of $j-i$ is at most $N/2$, taking both directions for antipodes. Delete the top with choice $S$ if for some $j\ne i$
+\[
+         S\subseteq C_j\cup T_j,\qquad
+         S\cap C_j\ne\varnothing\ \text{or}\ i\to j .
+\]
+Both displayed conditions are required. Add all subsets of all intersections of retained rows from distinct classes. Also include the empty set, the singletons and $U$.
+
+Intersections within a class remain because only maximal choices were deleted. Cross intersections are proper, and the new small rows are closed downwards. This gives an intersection-closed family. Taking complements gives $\F$. Cyclic shifts and all permutations within the fibers preserve the row system and act transitively. Join two labels when some core contains both. This gives an invariant graph of maximum degree at most $s(a-1)$. Every top has its core connected and all deletions outside the core present.
+
+\subsection{Counting the losses}
+
+Set $M=\binom kh$. For an ordered pair of classes, the number of maximal choices contained in the second class's union of core and palette is at most $\binom{u_{ij}+a}{h}=(1+o(1))Mp^h$ by \eqref{eq:correlation}. Indeed $h=O(L)$ factors incur a total relative error $o(1)$. Choices hitting the second core cost at most $a\binom{u_{ij}+a}{h-1}=o(Mp^h)$, even when charged in both directions. There are $N^2/2+O(N)$ directed pairs including antipodes. Thus at most $(1+o(1))N^2 Mp^h/2$ tops are deleted.
+
+Consider a cross intersection of two retained rows. It contains at most $h-1$ optional points from each side. If it contained $h$ from the first, the first choice would be maximal and entirely in the second row. It must miss the second core by the deletion test, so is the second choice as well. One of the two directions then deletes a row. This proves the bound from either side.
+
+For a fixed pair write $b_{ij}=|C_i\cap C_j|$ and $u=u_{ij}$. A subset of a cross intersection has some $h-v$ points in $T_i\cap T_j$, at most $v-1$ from each of the two regions $C_i\cap T_j$ and $C_j\cap T_i$, and any subset of $C_i\cap C_j$. Hence the total number of possible subsets for that pair is at most
+\[
+  2^{b_{ij}}\sum_{v=1}^h
+           \binom{u}{h-v}\left(\sum_{\ell=0}^{v-1}\binom a\ell\right)^2
+       =(1+o(1))2^{b_{ij}} M p^h\,\frac{h}{p^2n}.
+\]
+The ratio of consecutive summands is $O((a+1)^2 h/u)=o(1)$, using $\binom av\le a\binom a{v-1}$. For $s=1$ the cores are disjoint. Otherwise $G\le a/2$ and the average excess of $2^{b_{ij}}$ above one is
+\[
+      O(s^2 2^G/N)\le n^{-1+(\ee-1)\log(2)/2+o(1)}=o(1).
+\]
+Therefore at most $(1+o(1))N^2 M p^h h/(2p^2 n)+n+1$ lower rows need be added.
+
+Let $E_x$ denote the right side minus the left side of \eqref{eq:test}. The original lower rows per class number
+\[
+ \sum_{t<h}\binom kt
+ =M\frac h{k-h+1}(1+O(h/k)).
+\]
+Their cost multiplied by $n/M$ is at most $h/p+o(1)$, by \eqref{eq:correlation}. Also $n(n+1)/(NM)=o(1)$ since $h\sim L$. We have $Nh p^h=O(1)$ by \eqref{eq:sufficient} and $p^h=(\ee+o(1))\gamma^h$. Adding the costs, at $d$ per removed top and at most $n$ per added lower row, gives
+\[
+  \frac{\sum_x E_x}{NM}
+      \ge d-h/p-\tfrac12 N(d+h/p^2)p^h-o(1).
+\]
+Now $d-h/p=d/h$ exactly. Dividing the loss by this margin gives
+\[
+ \frac{Nh p^h}2 (1+\gamma/p^2)+o(1)\le\exp(-\delta)+o(1).
+\]
+Thus $\sum_x E_x>0$. By transitivity every $E_x>0$, proving Proposition~\ref{pr:enough}.\hfill$\square$
+
+\section{The arithmetic correction}\label{sec:arith}
+
+For fixed $K,C_0$ in the graph condition let $d_*(n)$ be the least distance at which some system satisfying it gives \eqref{eq:test}. The group and graph can vary with $n$.
+
+\begin{theorem}\label{th:arith}
+With $L=\log n$, $A_0=(\ee-1)L$, put
+\begin{equation}\label{eq:arith}
+   \Phi(n)=\min_{a\in\mathbb Z,\ a\ge2}
+         \left\{\frac{(a-A_0)^2}{2L}-\log\gcd(n,a)\right\}.
+\end{equation}
+Then, uniformly over integers $n$ for the fixed constants,
+\[
+              d_*(n)=\ee L+\ee\log L+\ee\Phi(n)+O(1).
+\]
+The same conclusion holds with the degree bound in \eqref{eq:degree} replaced by $n^{1-\epsilon}$ for any fixed $\epsilon\in(0,1)$.
+\end{theorem}
+
+\begin{proof}
+In the range of Proposition~\ref{pr:enough}, Taylor expansion at $h=d/\ee$ gives
+\begin{equation}\label{eq:expand}
+        h\log(d/h)=d/\ee-\frac{(a-A_0)^2}{2L}+o(1),
+           \qquad \log h=\log L+o(1).
+\end{equation}
+Indeed the second derivative of $v\log(d/v)$ is $-1/v$ and the third is $1/v^2$. The cubic remainder is $O((L\log L)^{3/2}/L^2)=o(1)$. Replacing $d/\ee$ by $L$ in the denominator and $(1-1/\ee)d$ by $A_0$ in the squared deviation costs $o(1)$ as well.
+
+The minimum in \eqref{eq:arith} exists since the quadratic dominates $\log a$. Its value is at most $O(1/L)$ by taking $a$ nearest $A_0$. As $\gcd(n,a)\le a$, a minimizer has $a=O(L)$ and then $|a-A_0|=O(\sqrt{L\log L})$. In particular $\Phi(n)\ge-\log L-O(1)$. With this $a$ take
+\[
+                 d=\lceil\ee L+\ee\log L+\ee\Phi(n)+C\rceil
+\]
+for a sufficiently large fixed $C$. Then \eqref{eq:expand} gives \eqref{eq:sufficient}, proving the upper bound for either graph hypothesis.
+
+This gives $d_*(n)\le\ee L+\ee\log L+O(1)$, so Theorem~\ref{th:graph} applies in either case. At the chosen orbit, $h\sim L$ and
+\[
+ d/\ee\ge h\log(d/h)\ge L+\log h-\log a-O(1)\ge L-O(1).
+\]
+The loss from the maximum is $O(\log L)$. Since the absolute second derivative is at least $1/d$ on $(0,d]$, this forces $|h-d/\ee|=O(\sqrt{L\log L})$. Thus \eqref{eq:expand} holds for this orbit too. Substitution in \eqref{eq:necessary} gives the matching lower bound.
+\end{proof}
+
+The correction also has a finite divisor form. For each positive $v\mid n$, write $\delta_v$ for the distance from $A_0$ to the nearest multiple of $v$ that is at least two. Then
+\begin{equation}\label{eq:divisor}
+             \Phi(n)=\min_{v\mid n}\{\delta_v^2/(2L)-\log v\}.
+\end{equation}
+Indeed for fixed $a$ the best common divisor of $a$ and $n$ in this expression is their greatest common divisor. Minimize instead over the same pairs $(a,v)$ in the opposite order.
+
+\subsection{Prime grounds and powers of a fixed prime}
+
+\begin{corollary}\label{cor:powers}
+Along primes $n$ we have $d_*(n)=\ee L+\ee\log L+O(1)$. For any fixed prime $\ell$, the set of subsequential limits of
+\[
+                 \frac{d_*(\ell^k)-\ee L}{\log L},
+                   \qquad L=k\log\ell,
+\]
+is exactly $[0,\ee/2]$.
+\end{corollary}
+
+\begin{proof}
+For large prime $n$, a minimizing $a=O(L)$ has $\gcd(n,a)=1$, and rounding $A_0$ costs $O(1/L)$. Now fix $\ell$ and put $\alpha=(\ee-1)\log\ell$, so $A_0=\alpha k$. A power of $\ell$ between $\sqrt L/\ell$ and $\sqrt L$ is a divisor of $n$ eventually, giving $\Phi(n)\le-\tfrac12\log L+O(1)$ by \eqref{eq:divisor}. Together with $\Phi(n)\ge-\log L-O(1)$ this confines all limits to the stated interval.
+
+For zero take $k$ nearest $\ell^m/\alpha$. The choice $a=\ell^m$ divides $n$ for large $m$ and lies within bounded distance of $A_0$.
+
+For $\ee/2$ take $k$ nearest $\ell^m/((\ell+1)\alpha)$. For every $v=\ell^j$ with $0\le j\le m$, the distance from $\ell^m/(\ell+1)$ to any multiple of $v$ is at least $v/(\ell+1)$, since $\ell$ is coprime to $\ell+1$. For $j>m$ the same estimate holds for positive multiples. Since rounding moves $A_0$ by $O(1)$, we have
+\[
+       \delta_v^2/(2L)-\log v
+        \ge v^2/(4(\ell+1)^2 L)-\log v-O(1)
+        \ge -\tfrac12\log L-O(1),
+\]
+by minimizing over positive real $v$. This matches the preceding upper estimate.
+
+Finally fix $1/2<\theta<1$, take $j=\lfloor\theta m\rfloor$ and $a_0=\ell^m+\ell^j$, and choose $k$ nearest $a_0/\alpha$. Then $a_0$ lies within bounded distance of $A_0$ and $\log\gcd(n,a_0)=j\log\ell=\theta\log L+O(1)$. Every integer divisible by $\ell^{j+1}$ differs from $a_0$ by at least $\ell^j$, which exceeds the minimizing range $O(\sqrt{L\log L})$ by an unbounded factor. Thus $\Phi(n)=-\theta\log L+O(1)$, giving coefficient $\ee(1-\theta)$.
+\end{proof}
+
+
+\subsection{A finite prime example}\label{sec:prime}
+
+The following example uses the deletion rule in Section~\ref{sec:upper} with different explicit offsets. The prime ground and the initial parameters are from the lab calculation~\cite{finite}. We give a slightly stronger certificate by counting the sizes of the added rows.
+
+\begin{proposition}\label{pr:prime}
+There is a cyclically invariant union-closed family on $24{,}049$ points satisfying \eqref{eq:test} with cutoff $24{,}009$. Every top of the omission system has a witness of size $25$ and all $15$ individual deletions outside that witness.
+\end{proposition}
+
+\begin{proof}
+Set $n=24{,}049$, $a=25$, $h=15$, $d=40$ and use the following subsets of $\mathbb Z/n$.
+\begin{align*}
+ C=\{&0,1,3,7,12,20,30,44,65,80,96,122,147,181,203,\\
+     &251,289,360,400,474,564,592,661,774,821\},\\
+ T=\{&0\le x<n:(x^3\bmod 24061)<9591\}\setminus C.
+\end{align*}
+The $600$ nonzero directed differences of $C$ are distinct, and $k=|T|=9554$. Use the $n$ translates of this pair as cores and palettes. Two distinct cores have union size at least $49>d$. Hence no row of one class can contain another core, even without the translate exclusions of Section~\ref{sec:upper}. Delete and close exactly as there. The graph joining labels lying in a common core is invariant and has degree $600$.
+
+For any nonzero displacement $z$ define
+\[
+ (u,v,w,j)=
+ \bigl(|T\cap(T+z)|,\ |T\cap(C+z)|,\ |C\cap(T+z)|,\ |C\cap(C+z)|\bigr).
+\]
+Take $1\le z\le(n-1)/2$ so each displacement represents $n$ unordered pairs. The number of removed tops charged to one pair is at most
+\[
+      D_z=\binom{u+v}h+\binom{u+w}h-\binom uh ,
+\]
+because a shared choice with no core hit is deleted in only one direction.
+
+Write $Q_{t,b}(X)=\sum_{i=0}^b\binom ti X^i$. The polynomial
+\[
+  R_z(X)=(1+X)^j\sum_{i=0}^{h-1}
+       \binom ui X^i Q_{v,h-1-i}(X) Q_{w,h-1-i}(X)
+\]
+counts candidate additional lower rows by size for this pair. Indeed the two lateral allowances are each $h-1-i$ by the cross intersection bound. Every counted set lies in the union of possible choices from each side and has size at most $d-1$. Thus its cost $n-2|Y|$ is positive, and counting duplicates can only worsen the bound. The cost per pair is at most $n R_z(1)-2R'_z(1)$.
+
+By transitivity the per-point margin equals the total margin divided by $n$. With the empty and singleton charges included this gives
+\begin{align*}
+ E_x\ \ge\ & d\binom kh-\sum_{i<h}(n-2a-2i)\binom ki -(n-1)\\
+           &-\sum_{z=1}^{(n-1)/2}\left(dD_z+nR_z(1)-2R'_z(1)\right)\\
+       =\ &29\,319\,838\,133\,059\,767\,312\,273\,789\,162\,999\,394\,037\,260\,225\,927 .
+\end{align*}
+
+Here is one integer algorithm to reproduce the calculation. For sets $A,B$ multiply $\sum_{x\in A}2^{16x}$ by $\sum_{y\in B}2^{16((-y)\bmod n)}$ and fold the digits at position $n$ by adding the high half to the low half in base $2^{16}$. Digit $z$ is $|A\cap(B+z)|$ because each folded count is at most $n<2^{16}$. Use the three pairs $(T,T),(C,T),(C,C)$ and reverse the displacements for the other cross count. Evaluate each displayed polynomial and derivative at one using integer binomial sums. Trial division up to the square root verifies primality of both parameters. The bundled checker implements these steps.
+\end{proof}
+
+Recomputing the certificate with two-sided deletion for shared choices gives a negative lower bound. The same occurs with $d=39$ on omitting $821$ from $C$ and recalculating $T$. These signs show the limits of the certificate. They do not decide whether either modified family works.
+
+
+\section*{Scope and reproducibility}
+
+The formula concerns a minimum taken over the graph class. In particular it supplies no lower bound of order $\log\log n$ above $\ee L$ for arbitrary transitive systems on prime grounds. Even in the graph class it leaves a bounded error. The open structural question is whether every near-minimizing family admits enough removable labels with witnesses of the type used here.
+
+The four underlying notes are included in \texttt{evidence/}. The single-orbit charge in Lemma~\ref{lem:charge}, the degree ranges, the divisor form \eqref{eq:divisor} and the extension to every fixed prime are developed here. For the unrestricted leading lower bound and the equal-block examples we use the companion manuscript \cite{d22}.
+
+Run \texttt{python3 -IB check.py} to reproduce \texttt{Tests.json}. The checker compares charges on $2{,}363$ cyclic systems, tests the reciprocal and boundary identities on all $1{,}023$ nonempty families of triples on five points, and checks $110{,}592$ directed one-letter moves on binary cubes with restricted starting sets. It also tests the coatom argument and the exchange exclusion on small graphs. A separate 55-digit decimal calculation compares direct minimization and the divisor formula for $3\le n\le2500$. Integer tests check the prime-power residues and directed differences. These finite checks do not certify the limiting estimates.
+
+\begin{thebibliography}{9}
+\bibitem{gowers} W. T. Gowers.
+\href{https://gowers.wordpress.com/2016/02/13/func3-further-strengthenings-and-variants/}{\emph{FUNC3: Further strengthenings and variants}}, 13 February 2016. See the reply of 15 February 2016 at 9:43 am, final comparison with reversed quantifiers.
+\bibitem{shearer} F. R. K. Chung, R. L. Graham, P. Frankl and J. B. Shearer.
+\href{https://doi.org/10.1016/0097-3165(86)90019-1}{Some intersection theorems for ordered sets and graphs}.
+\emph{Journal of Combinatorial Theory, Series A} 43 (1986), 23--37.
+\bibitem{bertrand} The Mathlib Community.
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Bertrand.html}{Bertrand's postulate}, theorem \texttt{Nat.bertrand}.
+\bibitem{d22} HopperLabs Mathematics.
+\emph{The sharp distance to a common failing cutoff}.
+Private manuscript D22, 21 December 2026.
+\bibitem{orbit} HopperLabs Independent Discovery Lab.
+\emph{What a transitive system of compulsory sets costs},
+\emph{Why prefix collisions have a cost},
+\emph{Allowing many orbits and exceptional tops} and
+\emph{An arithmetic correction to the distance}.
+Private notes, 21 December 2026.
+\bibitem{finite} HopperLabs Independent Discovery Lab.
+\emph{A prime ground with a one-sided deletion certificate}.
+Private integer calculations \texttt{prime.py} and \texttt{prime.mjs}, 21 December 2026. The injection in Lemma~\ref{lem:graphdensity} is due to a concurrent reviewer of the lab's graph argument.
+\end{thebibliography}
+\end{document}

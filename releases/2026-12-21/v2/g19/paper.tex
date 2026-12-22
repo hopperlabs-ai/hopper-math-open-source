@@ -1,0 +1,453 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-14.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Testing a real multiplication construction for nonsplit Weil sixfolds},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont WEIL GEOMETRY\quad / \quad \textbf{G19}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Testing a real multiplication construction for nonsplit Weil sixfolds}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Testing a real multiplication construction for nonsplit Weil sixfolds\par}
+\separator
+\kicker{Abstract}
+A rational change of variables relates a nonsplit Weil sixfold to a proposed construction on a sixfold with real multiplication. We write down the line exchange and derive necessary conditions on a candidate Chern character. We then test those conditions by Hochschild evaluation, mixed curvature and an integral congruence. A separate treatment of the equality case gives stronger positivity conclusions, including an all-rank statement with the restricted test and a low-rank statement without that assumption.
+\kicker{Scope of the result}
+The transport of lines is a calculation on rational cohomology. The analytic and equivariant deformation argument requires the additional hypotheses isolated in Part II. No object satisfying the construction is supplied, and no existence or algebraicity assertion is inferred from the necessary conditions.
+\kicker{A point to check}
+There are two real eigenspaces of complex dimension three. The eighteen specified degree-two relations leave a degree-four exterior quotient of dimension \(12+36+12=60\). Comparing this quotient with a proposed self-extension algebra requires the stated generation assumption. The restricted evaluation test and the full generation test play different roles in the proof.
+\separator
+{\small\sffamily\hyperlink{entry86}{Part I · A real-multiplication test for nonsplit Weil sixfolds}\par}
+{\small\sffamily\hyperlink{entry88}{Part II · Evaluation, mixed curvature and the scope of the deformation test}\par}
+
+\clearpage
+\hypertarget{entry86}{}
+\section{Part I · A real-multiplication test for nonsplit Weil sixfolds}
+\textbf{Status.} Proposed lemmas with proofs. The analytic and equivariant passage in §3 needs independent review. No suitable object, new discriminant proof, formal verification or priority claim. All Hodge assertions concern rational cycles.
+
+\subsection{1. Target and notation}
+
+Let \(a,d>0\) be rational, \(K=\mathbb Q(s)\), \(s^2=-a\), \(\lambda^2=-d\). Choose roots with positive imaginary part. The signed determinant class of the target rank-six Hermitian form of signature \((3,3)\) is \([-\det h]=[d]\) modulo norms from \(K\). Suppose it is nontrivial. In particular \(ad\) is nonsquare, since \(a=N(s)\). Put \(F=\mathbb Q(\sqrt{ad})\).
+
+Let \(X\) be an abelian sixfold with rational polarization \(\Theta\) and selfadjoint real multiplication \(R^2=ad\). Set \(N=\Theta R\), so \(N(v,w)=\Theta(Rv,w)\). Order the embeddings by \(+\sqrt{ad},-\sqrt{ad}\).
+\fitmath{\Theta=\omega_++\omega_-,\qquad N=\sqrt{ad}(\omega_+-\omega_-).}
+ Each \(\omega_\pm\) is positive on one complex three-plane and zero on the other. Both planes project densely onto the torus, since a rational covector killing one kills its conjugate. Likewise the period lattice projects densely onto each plane.
+
+Consider the rational character
+\fitmath{v=Ae^{\lambda\Theta}+\bar A e^{-\lambda\Theta}
+  +B e^{sN/a}+\bar B e^{-sN/a},
+ \qquad A\in\mathbb Q(\lambda),\ B\in K.                 \qquad(1)}
+ These are the two CM-type pairs of \href{https://arxiv.org/pdf/2509.23079\#page=5}{Markman's RM secant space, §§1, 5}. His Theorem 1.1.2 concerns an exterior product on \(X\times\widehat X\). Here we test one object on \(X\). The deformation matters, since (1) itself is already a polynomial in divisors.
+
+\textbf{Concrete instance.} Choose \(a=2,d=5\). The prime 5 is inert in \(\mathbb Q(\sqrt{-2})\), so 5 is a non-norm. On the square of a principally polarized threefold with its product polarization one can take
+\fitmath{R=\begin{pmatrix}3&1\\1&-3\end{pmatrix}.}
+
+
+\subsection{2. An explicit exchange of lines}
+
+Take \(h=\langle1,-d\rangle^{\oplus3}\), with \([d^3]=[d]\). Use Hermitian classification by dimension, signature and determinant as in \href{https://arxiv.org/pdf/2509.23079}{Markman, §2}. Let \(I\) multiply by \(s\). For each pair set
+\fitmath{J(x,y)=(Ix,-Iy)/\sqrt a,\qquad T(x,y)=(d\bar y,\bar x).}
+ For \(h(v,w)=\bar x x'-d\bar y y'\), \(\theta=\mathrm{Im}(h)/\sqrt a\) polarizes \(J\). Then \(T^2=d,\ TI=-IT,\ TJ=JT,\ \theta(Tv,Tw)=d\theta(v,w)\). Thus \(T\) and \(R=IT\) are selfadjoint, commute with \(J\) and \(R^2=ad\). This is a projective special period on any full lattice up to isogeny.
+
+Let \(D=\theta T\) and temporarily identify the dual with the original rational space via \(\phi_\theta\). Use the following cohomological operations in order.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Multiply by \(e^D\).
+\item
+  Apply the Poincaré Fourier--Mukai transformation.
+\item
+  Multiply by \(e^{D/(2d)}\).
+\end{enumerate}
+
+Put \(\Theta=\theta/(2d)\) under this identification. The resulting line map is
+\fitmath{\mathbb C e^{\pm\lambda\theta}\ \longmapsto\ \mathbb C e^{\pm\lambda\Theta},
+ \qquad W_\pm\ \longmapsto\ \mathbb C e^{\mp sN/a}.          \qquad(2)}
+ Here \(W_\pm\) are the top exterior lines on the two \(K\)-eigenspaces of one-forms, with signs indexed by the tangent block whose volume they are. Indeed the Poincaré integral sends the line of \(e^{\theta M}\), for invertible selfadjoint \(M\), to that of \(e^{-\theta M^{-1}}\). This follows by completing the alternating-form square in \(\int_x \exp(\theta(x,y)+\theta M(x,x)/2)\), written with exterior variables. The top coefficient is a nonzero Pfaffian. Now \((T\pm\lambda)^{-1}=(T\mp\lambda)/(2d)\). For the other two lines write \(D=D_++D_-\) on the two complex \(I\)-blocks. Each restriction is nondegenerate because \(\theta\) pairs the blocks perfectly and \(T\) exchanges them. Twisting \(W_+\) leaves \(W_+e^{D_-}\). Integration first exhausts the plus variables and then transforms this latter exponential to the line of \(e^{-D_+/d}\). The final exponent is \((D_--D_+)/(2d)=-sN/a\). Conjugation gives the other line. A swap of conventions only permutes the two signs of a pair.
+
+\textbf{Conditional criterion.} Given §3, one fully Buchweitz--Flenner semiregular perfect complex of character (1) with \(B\ne0\) on any such polarized \(F\)-sixfold would imply algebraicity of the Weil plane on every \(K\)-Weil sixfold of signed determinant \([d]\).
+
+By trace duality, nondegenerate rational alternating forms balanced for \(F\) are traces of \(F\)-alternating forms, all isometric by symplectic linear algebra. The real symplectic group acts transitively on the product of two genus-three Siegel spaces. Its rational group \(\mathrm{Sp}_6(F)\) is dense by the Cayley chart and weak approximation. Thus rational isometries transport our model to a dense set of periods. Deform to one such period keeping injectivity and invert (2) with the finite symmetries in §3. The resulting character is a nonzero Weil component plus a divisor polynomial, Hodge on the full polarized nine-dimensional \(K\)-domain. Deform over an open and subtract the polynomial. One nonzero rational Weil vector generates the plane by algebraic endomorphisms since some \(\alpha\in K^\times\) has nonreal \(\alpha^6\).
+
+At neat level the simultaneous algebraicity of a basis of the flat plane is a countable union of closed algebraic images. Use finite products of proper relative Hilbert schemes with rational coefficients. The spanning condition is constant on connected components by parallel transport. Baire forces one image to contain an open, thus the entire irreducible component. Isogenies and Hermitian classification put every target on this rational model.
+
+\subsection{3. Analytic and equivariant inputs to audit}
+
+We require injectivity on invariant \(\mathrm{Ext}^2\), stronger than injectivity on the image of Hochschild evaluation. See \href{https://arxiv.org/pdf/2604.00511\#page=5}{Perry, §§1--2, 6} for the projective setting. The following proposed proof includes unpolarized tori.
+
+\textbf{Transport.} Under a derived equivalence the categorical trace to \(HH_{-2}\) is natural. Its HKR form is the Atiyah trace of Buchweitz--Flenner. For a finite isogeny, pulling back the complex gives injectivity on the deck-invariant Ext space by descent and naturality of the Atiyah trace under étale pullback. Existing finite symmetries are translations and tensorings by torsion lines. For the finite group of labels \(\Gamma\), lift to the fibre product \(\Gamma\mathbin{\times}_X Y\) along the translation homomorphism \(g\mapsto x_g\) and the isogeny \(f:Y\to X\). A label \((g,y)\) acts by \((y,f^*L_g)\). Retain all labels and the composition isomorphisms even when two functors coincide. Part II, §7 gives the details. Taking deck invariants first recovers the previous Ext group. Tensoring by a line bundle and Poincaré Fourier transformation conjugate these symmetries to the same kind, by the translation and tensor formulas for the Poincaré kernel. We retain the composition isomorphisms of the conjugated kernels, including scalar cocycles. A rational twist by \(D\) in cohomology is implemented after multiplication by a suitable integer \(m\) on the torus, followed by a line bundle with class \(m^2 D\). Rational identifications via isogenies are realized by pullback on a suitable lattice. More explicitly one can start the inverse procedure on the dual model by a pullback realizing an integer multiple of the desired rational isomorphism. An extra scalar pullback scales every divisor by \(m^2\) and hence the Fourier-dual divisor by \(m^{-2}\). Use these scaled forms for the subsequent twists. This leaves the desired nonzero line components and the final Hodge conditions unchanged.
+
+The coherent kernel action is by exact functors on sheaves. By \href{https://arxiv.org/pdf/1403.7027\#page=19}{Elagin, Theorem 7.1} choose an equivariant complex of bundles, inducing bundle surjections over the group and truncating by finite local homological dimension. Torsion lines have flat unitary connections with parallel compositors. Scalar factors cancel on End. Average End metrics and connections on the bundle terms, retaining the original Dolbeault operators.
+
+\textbf{Small analytic deformations.} Trivialize \((0,*)\)-forms real-analytically for nearby linear complex structures on the same real torus. Translations and flat torsion-line symmetries persist. Let \(D_t=d_0+\nabla_t^{0,1}\) with original bundle differential \(d_0\) and the chosen connection projected to the varying type. Then \(D_0^2=0\). Set \(\partial_t'=[D_t,-]\) on the graded End Dolbeault complex. Write \(h=(\partial_0')^* G_0\) with the Green operator of its elliptic Laplacian. This \(h\) gains one Sobolev derivative and \(h\partial_0'h=h\). Work on finite-group invariants.
+
+In Sobolev order above half the real dimension plus two, solve for the degree-one endomorphism-valued form \(b\) near zero by the real-analytic implicit function theorem,
+\fitmath{b=-h\big(D_t^2+(\partial_t'-\partial_0')b+b^2\big).}
+ The derivative of the equation moved to one side is the identity at zero. For \(Q=(D_t+b)^2\) this gives \(hQ=0\). If the real-analytic expansion has a first nonzero homogeneous term \(Q_j\), it is \(\partial_0'\)-closed by the Bianchi identity and harmonic by the gauge condition. Complete the superconnection with \(\nabla_t^{1,0}\). Its curvature has components \(Q,C,P\) of holomorphic degrees 0, 1, 2. The supertrace has internal degree zero on the diagonal. In degree \(2p\), the \((p-1,p+1)\) part of the supertrace of the \(p\)th curvature power has leading order \(j\) term
+\fitmath{p\,\mathrm{str}\big(Q_j C_0^{p-1}\big).}
+ Indeed every such monomial needs a \(Q\), and one containing \(P\) needs at least two. Use graded cyclicity. The full form represents a constant multiple of the topological Chern character by superconnection transgression. If the character stays Hodge, the indicated harmonic projection vanishes at every parameter by the Kähler identities. Lower-order terms in this component are zero, so at order \(j\) the projection for the central metric vanishes. Here \(C_0=[D_0,\nabla^{1,0}_0]\) represents the Atiyah class. These vanishing traces for all \(p\) imply that \(Q_j\) has zero semiregularity image, contradicting invariant injectivity.
+
+Consequently \(Q=0\). The gauge \((\partial_0')^*b=0\) and ellipticity of the small perturbation \((\partial_t',(\partial_0')^*)\) bootstrap smoothness. A flat antiholomorphic superconnection gives an object of the bounded coherent derived category with this de Rham character by \href{https://arxiv.org/pdf/2102.08129\#page=53}{Bismut--Shen--Wei, Theorem 6.9 and §8}. Compare \href{https://arxiv.org/abs/2308.01266}{Wei on fixed-manifold Kuranishi theory}. At projective periods GAGA applies. The traces used here are unchanged by replacing a model by a homotopy equivalent one. For a closed chain intertwiner the commutator with \(\nabla^{1,0}\) is a homotopy for the difference of the two intertwinings of Atiyah classes. Apply cyclicity of the cohomological trace. Finally injectivity persists near the original point. Otherwise a sequence of unit harmonic representatives with zero trace has a smoothly convergent subsequence by elliptic estimates, yielding a unit central harmonic representative of zero trace. For a smooth analytic family of sheaves one may instead use the usual projective semiregularity theorem on the polarized domain.
+
+\subsection{4. Exclusions from unpolarized tori}
+
+The pure Weil-character obstruction has a direct precedent in \href{https://www.preprints.org/manuscript/202611.0672}{Bhattacharjee--Bhattacharya, Theorem 10}. The following variants use the transport in §3.
+
+\begin{itemize}
+\tightlist
+\item
+  On a polarized \(K\)-Weil sixfold, no fully semiregular object should have character \(0\ne W\) in the rational Weil plane plus a sum of at most two rational multiples of \(e^{t\theta}\) with \(t\in\mathbb P^1(\mathbb Q)\). Infinity denotes a point class. Twist one finite slope to zero, Fourier transform, then twist the remaining finite slope to zero. This reduces the character to rank plus nonzero Weil component plus point. The plane survives because \(\theta W=0\) and exterior duality interchanges the top eigenspace lines up to sign and scalar. The character stays Hodge throughout the unpolarized \(K\)-linear deformation.
+\item
+  Two irrational \textbf{real} conjugate slopes \(t,t'\) in a real quadratic field \(F_0=\mathbb Q(\sqrt e)\) are also excluded by this argument if \([d]\) has a representative \(N_{F_0/\mathbb Q}u\), \(u\) totally positive. Indeed a commuting selfadjoint \(F_0\) action gives the Hermitian trace from \(KF_0\) of a rank-three form \(q\), with signed determinant \([-e^3 N_{F_0/\mathbb Q}(\det q)]\). Conversely \(q=\langle1,-1,u/\sqrt e\rangle\) realizes that class with signatures \((2,1),(1,2)\). Such periods are dense by conjugating with the rational unitary group, using the Cayley chart. Move to one by polarized deformation. Write \(\theta=\theta_1+\theta_2\) in the real blocks. Twist by \(-(t\theta_1+t'\theta_2)\), a rational class. The two exponentials are now supported on complementary blocks. Fourier transformation sends each to the top volume of the opposite block times the reciprocal-slope exponential on its own block. Another rational blockwise twist kills both residual slopes. The nonzero Weil term survives because each twist is mixed for the two \(K\)-embeddings. Now the character is a sum of the Weil term and the two real block volumes. All stay Hodge in unpolarized \(KF_0\)-linear deformations.
+\end{itemize}
+
+Here is the contradiction in both cases. For a very general unpolarized \(K\)-linear structure of signature \((3,3)\), rational Hodge classes are exactly constants, the Weil plane, and points. A class Hodge throughout an open is fixed infinitesimally by all conjugates of the trace-zero \(J\) under \(\mathrm{GL}_6(\mathbb C)\). They span \(\mathfrak{sl}_6(\mathbb C)\) as a real Lie algebra by simplicity. Complexifying gives independent special linear groups on the two blocks. Exterior invariants give the list. All other rational classes have countably many proper real-analytic loci. In the second case the same argument on the derived algebra in each real block gives four independent \(\mathrm{SL}_3\) groups. Although each \(J\) now has nonzero trace on its block, differences of conjugates span the simple trace-zero part. There are no rational Hodge classes in degrees two or four. The only possible intermediate even-degree Hodge classes are in degree six. The two volumes and the \(K\)-Weil plane exhaust these by the two opposite signatures.
+
+There are no positive-dimensional proper analytic subvarieties. In the first case any threefold would have zero volume for a constant Kähler form averaged under the compact \(K\)-axis circle, since this form is mixed and kills \(W\). In the second, take blockwise averaged forms \(\rho_1,\rho_2\). Every candidate class integrates to zero against \(\rho_1^2\rho_2\) and \(\rho_1\rho_2^2\). The two nonnegative densities force a threefold tangent entirely inside one irrational block. The block is fixed on a connected regular locus. A resolution would lift to that vector space, since the lattice intersects the block trivially, impossible for a nonconstant map from a compact connected manifold. Finally every torsion-free coherent sheaf has a filtration by slope-stable factors since all degrees are zero. Their reflexive hulls have \(c_1=c_2=0\) and are flat by Bando--Siu, with discrepancies only at finitely many points. Thus no bounded coherent complex has a nonzero middle character. Compare \href{https://arxiv.org/abs/math/0112247}{Voisin's Kähler obstruction}.
+
+\subsection{5. Elementary tests on the real-multiplication variety}
+
+The next calculations are independent of the analytic argument. Write
+\fitmath{x=\sqrt d\,\omega_+,\qquad y=\sqrt d\,\omega_-,\qquad
+ r=2\Re(A+B),\quad k=2\Re(A-B),\quad
+ u=-2\Im(A+B),\quad w=-2\Im(A-B).}
+ Thus (1) becomes
+\fitmath{f=r\cos x\cos y+u\sin x\cos y+w\cos x\sin y-k\sin x\sin y.}
+ In this subalgebra \(x^4=y^4=0\), with all monomials \(x^i y^j\) for \(0\le i,j\le3\) independent. All polynomial comparisons take place here. Let \(D_X=\int_X\Theta^6/6!\).
+
+\subsubsection{5.1 Discriminant and rank-one ideals}
+
+Set \(M=uw+rk=4(|A|^2-|B|^2)\). Direct expansion and Riemann--Roch give
+\fitmath{\Delta=c_1^2-2r\,\mathrm{ch}_2=(r^2+u^2)x^2+2Mxy+(r^2+w^2)y^2,
+ \qquad \chi(E,E)=-32d^3D_X M.                              \qquad(3)}
+ Only opposite pairs contribute to the Euler form since cross differences are supported on just one block.
+
+No nonzero effective codimension-two cycle can have zero integral against \(x^2y^2\). Otherwise each smooth tangent four-plane of each component must project with rank at most one onto one block. Indeed the two positive semidefinite restrictions sum to a positive form and are simultaneously diagonalizable, so a positive mixed determinant exists when both ranks are at least two. On a dense open one block is therefore entirely tangent. The constant vector fields from that block preserve the subvariety by integration and closure. This contradicts density of translations by the block. In particular any rank-one torsion-free sheaf of this shape must have \(M>0\), since its discriminant equals twice the effective codimension-two class of its ideal, which cannot vanish by (3).
+
+\textbf{No smooth codimension-two ideal on a simple sixfold.} More generally, no \(I_Z\otimes L\) of the indicated character exists when \(Z\) is a regular embedding of pure codimension two whose normal determinant class is the restriction of an ambient degree-two class. For smooth \(Z\) and simple \(X\), this condition follows from Sommese's Barth--Lefschetz theorem since \(6-2\cdot2=2\). See the use of simplicity in \href{https://perso.imj-prg.fr/olivier-debarre/wp-content/uploads/sites/34/2022/05/69.pdf\#page=7}{Benoist--Debarre, p. 7}.
+
+Indeed \(r=1\), \(c_1(L)=ux+wy\), and \(g=1-e^{-ux-wy}f=\mathrm{ch}(\mathcal O_Z)\). Put \(p=1+u^2,q=1+w^2\). Expanding gives
+\fitmath{P=g_2=px^2/2+Mxy+qy^2/2,\qquad
+ -2g_3=2pu x^3/3+2uM x^2y+2wMxy^2+2qw y^3/3.}
+ The subscript is complex codimension. If \(\eta\) extends \(c_1(N_{Z/X})\), Grothendieck--Riemann--Roch for a regular embedding and the self-intersection identity give
+\fitmath{-2g_3=P\eta,\qquad g_4=P\eta^2/6-P^2/12.           \qquad(4)}
+ Multiplication by \(P\) is injective on ambient degree two. Use bidegrees in the two real six-dimensional blocks. For \(P\zeta=0\), the \((5,1)\) part kills \(\zeta_{11}\) by symplectic Lefschetz. The pure top parts force \(\zeta_{20},\zeta_{02}\) primitive. Projecting the \((4,2)\) part to the primitive part of the second block kills \(\zeta_{02}\), and symmetrically \(\zeta_{20}=0\). Uniqueness and invariance under the block unitary groups now force \(\eta\) to be a linear combination of \(x,y\), regardless of the Picard rank.
+
+The pure terms in (4) yield \(\eta=4(ux+wy)/3\), and the mixed terms give \(uM=wp,\ wM=uq\). If one of \(u,w\) vanishes, so do both. Comparing \(x^3y\) in \(g_4\) then gives \(-M/6=-M/12\), contrary to \(M>0\). Otherwise \(u=w,\ M=p=q\), since \(M>0\). The actual \(x^3y\) coefficient is \(p(3u^2-1)/6\), while (4) requires \(16pu^2/27-p^2/12\). Equality would force \(u^2=-9\). This leaves singular non-lci ideals and higher-codimension defects to be considered separately.
+
+\subsubsection{5.2 Low vector-bundle ranks}
+
+At rank two a vector bundle cannot have both \(A,B\ne0\). Rank three is impossible. At rank four the only mixed possibility is \(A=B=1\). These are topological obstructions to bundles, independent of stability.
+
+Indeed the total Chern class is \(C=P_A(x+y)P_B(x-y)\) where \(P_A(t)=(1+it)^A(1-it)^{\bar A}\), with binomial expansions truncated. This follows by taking logarithms of total Chern classes. Coefficients \(C_{ij}=[x^iy^j]C\) vanish if \(i+j>r\). All identities below can be recovered by
+\fitmath{(1+t^2)P_A'(t)=(2\Re(A)t-2\Im(A))P_A(t),\qquad P_A(0)=1.}
+ For rank two, \(6C_{30}=u(u^2+3r-2)\) and its partner force \(u=w=0\). Put \(t=\Re A\). Now \(C_{22}=8t(t-1)\), so one pair vanishes. For rank three, \(6C_{31}=(1+u^2)(uw+3k)\) requires \(k=-uw/3\). Then \(C_{22}=-(u^2+9)(w^2+9)/36\), impossible.
+
+For rank four let \(z=uw,\ S=u^2+w^2\). The formulas are
+\fitmath{12 C_{32}=u(z^2-2S+6zk+6k^2-32),\qquad
+ 36 C_{33}=z(z^2-8S+18k^2-80)+k(9z^2-18S+6k^2-96).}
+ Also \(12 C_{23}\) uses \(w\) instead of \(u\). If either is nonzero, substitute \(2S=z^2+6zk+6k^2-32\) into the second identity to obtain \(-3(z+4k)((z+2k)^2-16)=0\). Each root makes \(2S\) negative. Thus \(u=w=0\) and \(k(k^2-16)=0\). Only \(k=0\) retains both pairs and gives \(A=B=1\).
+
+\textbf{Exact check.} With \(T_j=P_A^{(j)}(0)\), use \(T_{j+1}=-2\Im(A)T_j+j(2\Re A-j+1)T_{j-1}\). Combine the two sequences by the two-variable Leibniz rule for \(i!j!C_{ij}\). On \(k=r+2l,u=2m,w=2n\), \(l,m,n=-3,\ldots,3\), I checked 1,722 integer equalities, with no failures. These are the rank-two \(C_{30}\) and its zero-first-Chern \(C_{22}\), rank-three \(C_{31}\) and \(4C_{22}=(u^2-1)(w^2+3)+4u(wk-u)+2k^2-6\), and rank-four \(C_{32},C_{33}\). The grid suffices by polynomial interpolation in the relevant variables, each of degree at most six.
+
+\subsubsection{5.3 A local obstruction including thickenings}
+
+Consider a rank-one ideal sheaf of the form above. Suppose that the Hochschild degree-two evaluation vanishes on the kernel of contraction with the character, the restricted semiregularity test in \href{https://rstation.ai/problems/hodge_conjecture/papers/37}{rStation 37, Theorem G}. This includes the full BF condition by the Hochschild--Atiyah identity. Then the support of its defining scheme has no \textbf{irreducible component} of codimension at least three, even a generically nonreduced one. This does not address embedded primes.
+
+On each tangent block the two annihilator graphs of the two exponential slopes in \(HH^1=H^0(T_X)\oplus H^1(\mathcal O_X)\) project isomorphically onto that tangent block. Explicitly the graph of minus contraction with the corresponding slope form annihilates the exponential. A wedge of one member of each graph on that block kills every summand of (1), since these degree-one actions anticommute. Its bivector projection may therefore be any decomposable \(u_1\wedge u_2\) in that block.
+
+At a general smooth point of the reduced support of a component of codimension at least three, the images of the two tangent blocks together span the normal quotient. One maps with rank at least two. Choose \(u_1,u_2\) projecting independently. Locally the test gives a first-order module lift for the constant star deformation with bivector \(u_1\wedge u_2\), the other two HKR components vanishing on a small Stein open. In the regular local ring, grade at least three gives \(\mathrm{Ext}^1(I_Z,\mathcal O)=\mathrm{Ext}^2(\mathcal O_Z,\mathcal O)=0\) even for the thickening. As in the inclusion-lifting step of the cited Theorem G, the ideal inclusion lifts with flat quotient.
+
+Choose linear coordinates \(x_1,x_2\) in the two vector directions and \(\dim Z\) coordinates \(t\) annihilating both vectors whose restriction parametrizes the reduced germ. The \(t\) are central for this star product. The original quotient is finite locally free of positive rank over the \(t\)-base after shrinking at a general point, by finite projection of a nilpotent thickening and generic freeness. Its lift is finite free over \(\mathbb C\{t\}[\epsilon]/(\epsilon^2)\) there. Lift a basis and use \(\epsilon\)-flatness and Nakayama. The two \(x_i\) act by matrices over this central base, with commutator a nonzero constant times \(\epsilon\,\mathrm{Id}\). Taking trace is impossible in characteristic zero. The use of trace avoids assuming that the radical of an involutive ideal is involutive.
+
+\subsection{6. A mixed-curvature bound for stable sheaves}
+
+For a \(\Theta\)-slope-semistable torsion-free sheaf of positive rank and character (1), \(M\ge0\). If stable, or semistable with \(\mathrm{NS}_{\mathbb Q}(X)\) spanned by \(\Theta,N\), then \(M>0\), excluding the mixed rank-four bundle.
+
+Test the discriminant against \(\omega_+^2\omega_-^2\). In the stable reflexive case take an admissible Hermitian--Yang--Mills connection. The Chern--Weil current represents the ordinary class, as in \href{https://math.umd.edu/~raw/papers/Cycles.pdf\#page=16}{Sibley--Wentworth, Theorem 2.1, Proposition 3.3 and §3.3}. For the formulation using associated gradeds, a given reflexive sheaf is a quotient in a two-step filtration of a bundle by a saturated kernel. The same argument applies to the kernel separately by the reflexive version in §3.3. For a primitive real \((1,1)\)-form \(\alpha\), the density of \(-\alpha^2\omega_+^2\omega_-^2\) is a positive constant times the squared norm of its off-diagonal matrix block plus the square of its plus-block trace. This follows by taking the cross principal minors in orthonormal block coordinates, since the two traces sum to zero. Apply this to each component of the tracefree curvature, using Chern--Weil for \(\Delta\). The trace curvature is constant because it is harmonic by Bianchi and the HYM equation, extends distributionally by an \(L^2\) cutoff over a set of real codimension at least six, and the background torus is flat.
+
+For a stable torsion-free factor, passing from its double dual to the factor adds twice its rank times the effective codimension-two defect. For a filtration with equal-slope factors \(E_i\) of ranks \(r_i\),
+\fitmath{\Delta(E)/r=\sum_i\Delta(E_i)/r_i-
+ \sum_i r_i\big(c_1(E_i)/r_i-c_1(E)/r\big)^2.}
+ The subtracted squares are of primitive harmonic forms. All contributions to this test are nonnegative. This proves the weak inequality.
+
+For equality the tracefree curvature has no mixed entries and is primitive on each block. Consider the projective connection. Write its curvature \(F_++F_-\). Bianchi gives \(\nabla_- F_+=\nabla_+ F_-=0\). Each block squared norm is \(L^1\) and invariant almost everywhere under translations along the opposite block, since almost every segment in a fixed direction avoids the singular set. Density gives constant norms. Curvature is now bounded. The local singularities are removable by \href{https://arxiv.org/pdf/math/0209352\#page=2}{Tao--Tian, Theorem 1.1} on small rescaled balls. Stationarity follows by cutoff from bounded curvature and codimension. The smooth holomorphic extension agrees with the initial one by reflexivity.
+
+Restrict the projective connection on the universal cover to the plus plane. A lattice translation followed by parallel transport back in the minus plane gives a lift of the projected translation preserving this restricted connection, since mixed curvature vanishes. These translations are dense. The lifts extend to arbitrary translations by compactness on one frame and smooth parallel transport along radial segments. The restricted connection is Yang--Mills by primitivity and Bianchi.
+
+For clarity, any homogeneous unitary Yang--Mills connection on Euclidean space has parallel curvature. The group of its connection-preserving lifts of translations is a Lie group, being closed in the isometries of the connection metric on the compact-fiber frame bundle, with compact kernel over translations. Choose infinitesimal lifts \(D_i\) of the coordinate fields acting on sections and commuting with the kernel Lie algebra, by averaging over the compact kernel. Then \([D_i,\nabla_j]=0\), and \(Z_{ij}=[D_i,D_j]\) is a parallel vertical endomorphism. The \(P_i=\nabla_i-D_i\) are skew-Hermitian endomorphisms with \([P_i,P_j]=F_{ij}+Z_{ij}\) and \([P_i,Z_{ij}]=0\). Invariance of curvature and the Yang--Mills equation give \(\sum_i[P_i,[P_i,P_j]]=0\). Pairing with \(P_j\) by the trace inner product makes every commutator vanish. Thus \(F=-Z\) is parallel. Use the faithful adjoint representation for the projective group.
+
+Apply this to both blocks. The initial tracefree curvature is globally parallel, so zero by simplicity of a stable reflexive factor. All codimension-two defects vanish by §5.1. Under the Néron--Severi assumption the equal-slope differences are combinations of the two block forms and their vanishing block traces force them to be zero. In the stable case there are no differences. Thus equality forces \(\Delta=0\), impossible by the strictly positive pure coefficients in (3).
+
+\subsection{7. A 2-adic obstruction to Hochschild generation}
+
+Here are the exact additional hypotheses. Take \(a\) squarefree even, \(d\) a positive odd integer congruent to 1 modulo 4. Let \(\Theta\) be integral of odd degree and \(R\) integral on the lattice at 2. Suppose \(E=I_Z\otimes L\) has character (1) with both pairs nonzero. Let \(G\) be a finite subgroup of translations and degree-zero line twists preserving \(E\), with a compatible equivariant structure as required in \href{https://rstation.ai/problems/hodge_conjecture/papers/131}{rStation 131, Theorem 3.1}. Then
+\fitmath{HH^*(X)\longrightarrow\mathrm{Ext}^*(E,E)^G
+ \quad\text{cannot be surjective in all degrees.}}
+ The conclusion is specific to that proof mechanism. Full semiregularity alone does not assert this surjectivity.
+
+The Hochschild contraction ranks are \(1,12,48,76,48,12,1\). To verify them split the twelve-dimensional degree-one space into the two complementary slope graphs on each block, each of dimension three. The degree-six trace form, up to common scale and indexing, is a sum \(\sum C_{ij}\alpha_i\wedge\beta_j\) of products of volume forms of the two plus-plane graphs and the two minus-plane graphs. Indeed each exponential is killed by the corresponding two graphs and is nonzero on their direct complement in degree six. Normalize the two volume bases independently. The coefficient matrix is, up to row and column scalings and permutations, \(\left(\begin{smallmatrix} A&B\\\bar B&\bar A\end{smallmatrix}\right)\), since the blockwise normalization factors multiply. It has four nonzero entries and is invertible by \(M>0\). Degree two contractions give 12 same-graph pairs and 36 cross pairs. Degree three gives 72 mixed and four pure contributions. Perfect duality gives the rest. If all Ext invariants are generated, their degrees have precisely these dimensions by Serre duality on invariants and the trace pairing, as in the cited result. Their Euler characteristic is \(-2\). The equivariant Euler identity there gives \(\chi(E,E)=-2|G|\). In this case the projection of \(G\) to translations is injective by determinants. One may also apply equivariant Lefschetz directly since nonidentity translations have no fixed point.
+
+Set \(\alpha=2\Re A,\ \beta=2\Re B,\ m=2\Re(\lambda A),\ n=2\Re(sB)/a\), so \(\alpha+\beta=1\). Using \(U^{[2]}=U^2/2\), write
+\fitmath{c_1=m\Theta+nN,\qquad P=c_2=z\Theta^{[2]}+u_0\Theta N+y_0 N^{[2]},
+\quad z=d\alpha+m^2,\quad u_0=mn,\quad y_0=\beta/a+n^2 .}
+ Then \(\kappa=z-ad y_0=d(\alpha-\beta)+m^2-ad n^2\). Formula (3) gives
+\fitmath{|G|=16d^2D_X\kappa,\qquad \kappa>0.              \qquad(5)}
+
+
+Work over the 2-adic lattice \(\Lambda\). The polarization is unimodular there. Modulo two, \(R\) is square-zero of rank six since \(R\Lambda\supset 2\Lambda\) and its determinant has valuation six. Thus \(N\) has rank six and \(\Theta+N\) has rank twelve. Both \(\Theta,N\) and their second divided powers are independent pairs modulo two. In the latter case contract with a nonzero vector in \(\ker R\) to kill the second divided power alone, and note that \(N^{[2]}\ne0\) by rank. Hence \(m,n,\beta/a\) are 2-integral by \(c_1\) and \(\mathrm{ch}_2=-d\alpha\Theta^{[2]}-(\beta/a)N^{[2]}\). The latter is integral on a torus because a square of a degree-two integral class is divisible by two.
+
+Taking determinants also shows that the underlying ideal is invariant under the projected translations. The subscheme descends through the quotient isogeny. Thus \(P=[Z]_2\) is integral on the larger lattice \(\Lambda'\) with \(\Lambda'/\Lambda=G_{(2)}\), the 2-primary translation subgroup. If \(w/2^j\in\Lambda'\) then \(\iota_wP=0\bmod 2^j\). The covector map
+\fitmath{(p,q)\longmapsto p\wedge\Theta+q\wedge N}
+ is injective modulo two. If \(p,q\) are independent, restricting to \(\ker q\) forces \(\Theta\) to vanish on a subspace of codimension two, impossible. Dependence is excluded by rank at least six of all nonzero combinations. Lifting successively gives
+\fitmath{(z+u_0R)w=(u_0+y_0R)w=0\bmod 2^j,
+ \quad \kappa w=0\bmod 2^j.}
+ By (5) there is 2-torsion, so \(\kappa\) is even and \(m\) odd since \(\beta\) is even. Then \(n\) is even, for otherwise \(u_0+y_0R\) is invertible modulo two. Consequently \(\kappa\equiv2\bmod4\). The 2-primary subgroup is elementary abelian of dimension five. Let \(H\subset\Lambda/2\) represent it. For any two lifts \(w,w'\) of elements of \(H\), \(\iota_{w'}\iota_wP=0\bmod4\).
+
+If \(y_0\) is odd, \(H\subset\ker R=\mathrm{im}R\) modulo two. Choose \(w=Rv,w'=Rv'\). In the double contraction the coefficient of \(\Theta\) is zero modulo four, and that of \(N\) is \(2N(v,v')\) modulo four. Indeed \(\Theta(Rv,Rv')=ad\Theta(v,v')\) and \(N(Rv,Rv')=adN(v,v')\). The remaining terms reduce to \(-z\Theta_w\wedge\Theta_{w'}\) since \(N_w,N_{w'}\) are even and \(u_0\) is even. Divide by two. Rank six against rank at most two forces \(N(v,v')=0\bmod2\). Thus \(H\) is isotropic for the nondegenerate alternating form transported from \((\Lambda/2)/\ker R\) via \(v\mapsto Rv\). Its dimension cannot exceed three.
+
+If \(y_0\) is even, then \(\beta\equiv0\bmod4\), \(z\equiv2\bmod4\), and \(P=2P'\) with the coefficient of \(\Theta^{[2]}\) in \(P'\) odd. The double contraction of \(P'\) vanishes modulo two on \(H\). Its \(\Theta,N\) coefficients vanish separately by rank at least six, since its remaining wedge terms live on at most four covectors. Identify covectors by \(\Theta\). Project these latter terms modulo \(\ker R\). Only \(w\wedge w'\) remains, so \(H\) projects into a line. At least four dimensions of \(H\) lie in \(\ker R\). Choosing two independent such vectors forces \(w\wedge w'=0\) before projection, impossible.
+
+Each positive norm class for squarefree even \(a\) admits a \(d\) of the indicated congruence. Clear denominators by a square, remove factors of four, multiply by \(N(s)=a\) and divide by four if one factor of two remains, then multiply by \(N(1+s)=1+a\equiv3\bmod4\) if needed. The lattice and character hypotheses must still be checked on the chosen model.
+
+\subsection{8. What to test next}
+
+For \(a=2,d=5\), test \(A,B\ne0,\ |A|>|B|\) directly for injectivity on invariant degree two. Rank at least five or a genuine complex with controlled self-extensions remain candidates. The analytic bridge needs independent review.
+
+\clearpage
+\hypertarget{entry88}{}
+\section{Part II · Evaluation, mixed curvature and the scope of the deformation test}
+\subsection{1. Setting and scope of the tests}
+
+Let \(X\) be a polarized abelian sixfold with rational polarization \(\Theta\) and selfadjoint rational endomorphism \(R^2=ad\), where \(a,d>0\) are rational and \(ad\) is nonsquare. Write \(F=\mathbb Q(\sqrt{ad})\), \(N=\Theta R\). The two real eigenspaces have complex dimension three, with positive restrictions \(\omega_\pm\) extended by zero. Thus \(\Theta=\omega_++\omega_-\), \(N=\sqrt{ad}(\omega_+-\omega_-)\). All cohomology forms here are translation invariant unless indicated. The rational splitting projectors after scalar extension to \(F\) are exchanged by conjugation. In particular, a rational form supported blockwise that is zero on one block is zero on both. The lattice projects densely onto either block, as a nonzero linear functional integral on a projected lattice would extend to a rational functional vanishing on the other block. The images of both blocks in the torus are dense by the same character argument.
+
+Let \(\lambda=i\sqrt d,\ s=i\sqrt a,\ A\in\mathbb Q(\lambda), B\in\mathbb Q(s)\). Consider
+\fitmath{v=Ae^{\lambda\Theta}+\bar A e^{-\lambda\Theta}
+   +B e^{sN/a}+\bar B e^{-sN/a}.}
+ Call the case \(AB\ne0\) mixed. Set \(x=\sqrt d\,\omega_+\), \(y=\sqrt d\,\omega_-\), \(r=2\Re(A+B)>0,\ k=2\Re(A-B),\ u=-2\Im(A+B),\ w=-2\Im(A-B)\). Then
+\fitmath{v=r\cos x\cos y+u\sin x\cos y+w\cos x\sin y-k\sin x\sin y,\qquad
+ M=uw+rk=4(|A|^2-|B|^2).}
+ The monomials \(x^iy^j\) for \(0\le i,j\le3\) are independent. If \(v=\operatorname{ch}E\), then
+\fitmath{\Delta(E)=c_1^2-2r\operatorname{ch}_2=(r^2+u^2)x^2+2Mxy+(r^2+w^2)y^2 .}
+ Here semistability always refers to slope for \(\Theta\).
+
+\textbf{Results.} For semistable torsion-free sheaves, \(M\ge0\). Equality is impossible in any rank under the restricted degree-two Hochschild test below. For semistable vector bundles of rank at most eight equality is impossible without any Hochschild hypothesis. For arbitrary mixed perfect complexes with full invariant semiregularity there is a dimension test \(48\le\dim\operatorname{Ext}^2(E,E)^\Gamma\le60\). Under the lattice conditions of Part I, §7 rank-five vector bundles are impossible regardless of stability. The proofs of these tests are independent of the proposed analytic deformation lemma in Part I, §3.
+
+\subsection{2. Hochschild evaluation and a dimension test}
+
+Use \(W=H^0(T_X)\oplus H^1(\mathcal O_X)\). The abelian variety has trivial Todd class. Under HKR, Hochschild cohomology is the exterior algebra of \(W\), and \(z=(v_0,\xi)\) acts on forms by \(\iota_{v_0}+\xi\wedge\). Use signs for the Atiyah class consistent with this action and \(\operatorname{tr}\exp(\mathrm{At}_E)=\operatorname{ch}E\). For the evaluation \(\mathrm{ev}_j:\bigwedge^j W\to\operatorname{Ext}^j(E,E)\), \href{https://arxiv.org/pdf/2011.10207\#page=3}{Huang, Theorems A and B} give the Atiyah exponential formula and \(\ker\mathrm{ev}_j\subseteq\ker(z\mapsto z\cdot v)\). The restricted test at degree two asks for the reverse inclusion at \(j=2\).
+
+For clarity, the duality needed here can be seen directly. Fix a holomorphic volume form to trivialize the canonical bundle. For \(\gamma\in\operatorname{Ext}^2(E,E)\), the components of its Buchweitz--Flenner (BF) image are \(\operatorname{tr}(\gamma\,\mathrm{At}_E^p)/p!\in H^{p+2}(\Omega^p_X)\), \(0\le p\le4\). Pairing with \(H^{4-p}(\bigwedge^p T_X)\) gives exactly the Serre pairing of \(\gamma\) with \(\mathrm{ev}_4\), up to fixed invertible conventions in each component. This follows from Huang\textquotesingle s formula by cup product, contraction and trace. Thus BF injective on the invariants of a finite group \(\Gamma\) of translations and flat twists implies that \(\mathrm{ev}_4\) surjects onto \(\operatorname{Ext}^4(E,E)^\Gamma\). Indeed these symmetries fix \(W\), preserve the Serre pairing, and averaging makes the pairing perfect on invariants. This argument also applies to a finite labelled action with a kernel. All evaluation classes are invariant.
+
+For \(z\in\bigwedge^2W\) and \(t\in\bigwedge^4W\), the pairing of \(\mathrm{ev}_2(z)\) with \(\mathrm{ev}_4(t)\) is the degree-six trace \(\mathrm{tr}(\mathrm{ev}_6(z\wedge t))\) paired with the volume. It is the scalar from \((z\wedge t)\cdot v\) in \(H^6(\mathcal O_X)\). If \(z\cdot v=0\), surjectivity above forces \(\mathrm{ev}_2(z)=0\). Thus full invariant BF implies the restricted test. Conversely this argument does not imply full BF from the restricted test. It does not imply generation in every degree from BF either.
+
+On the plus block let \(U_0,U_1\) denote the annihilator graphs \(v_0\mapsto-\iota_{v_0}(\pm i x)\) in \(W_+\), and use \(V_0,V_1\) with \(y\) on the minus block. The four spaces give a direct sum decomposition of \(W\) into three-dimensional pieces. A wedge in \(U_0\wedge U_1\) or in \(V_0\wedge V_1\) kills each exponential and hence \(v\), by anticommutativity. The two relation spaces have dimension nine each.
+
+In the mixed case these are exactly the degree-two relations for contraction. To check, the degree-six trace form on \(W\) is a sum of four products of volume forms on one \(U_i\) and one \(V_j\). For each exponential the map \(v_0,\xi\mapsto \xi+\iota_{v_0}D\), where \(D\) is its exponent, has kernel its two annihilator graphs and is invertible on their complementary graphs. Taking its determinant gives that term\textquotesingle s nonzero volume product. The coefficient matrix is \(\left(\begin{smallmatrix}A&B\\ \bar B&\bar A\end{smallmatrix}\right)\) up to permutations and nonzero row and column factors, since the determinants on the two blocks multiply independently. Degree-two contraction with this six-form has rank \(4\binom32+4\cdot3^2=48\). The same-graph pairs have separate remaining single-coordinate blocks, and cross pairs have four distinct remaining two-by-two supports. All four coefficients being nonzero suffices. This rank gives the lower bound on the dimension of invariant degree two even without full BF. The eighteen known relations give the matching upper bound on the contraction rank.
+
+With full BF the eighteen relations vanish under evaluation and so do their exterior multiples. The degree-four quotient of the exterior algebra by these relations has dimension \(12+36+12=60\). A surviving monomial uses at most one graph on each block. The only possible bidegrees are \((3,1),(2,2),(1,3)\), and for each one there are four choices of graphs. The surjectivity of \(\mathrm{ev}_4\) and Serre duality now give
+\fitmath{48\le \dim\operatorname{Ext}^2(E,E)^\Gamma=\dim\operatorname{Ext}^4(E,E)^\Gamma\le60.}
+ The lower endpoint 48 suffices for full invariant BF since the degree-two by degree-four pairing already has rank 48. The interval alone does not decide the intermediate dimensions.
+
+\subsection{3. Equality in the curvature estimate}
+
+Consider a semistable torsion-free \(E\) as in §1. If \(M=0\), every stable Jordan--Hölder factor \(S_j\) has a locally free projectively flat hull \(B_j=S_j^{**}\) and \(B_j/S_j\) has codimension at least three. The normalized differences
+\fitmath{D_j=c_1(S_j)/r_j,\qquad \delta_j=D_j-c_1(E)/r,\qquad r_j=\operatorname{rk}S_j}
+ are rational, blockwise and primitive on each block. Here ``blockwise'' means that the mixed entries vanish. I spell out the proof because of a local gauge issue in Part I, §6.
+
+For each stable factor its reflexive hull is stable, by intersection of any destabilizer with the factor. Use the admissible Hermitian--Yang--Mills connection on the hull. The result on Chern currents being used is the reflexive-sheaf argument in \href{https://math.umd.edu/~raw/papers/Cycles.pdf\#page=16}{Sibley--Wentworth, §3.3}, together with their Theorem 2.1 for existence. The trace curvature is harmonic on the regular locus by Bianchi and the Hermitian--Yang--Mills equation. The singular set has real codimension at least six. Cutoffs with vanishing \(L^2\) norm of the derivative extend the closed and coclosed equations distributionally for this \(L^2\) form. One can take ball covers with sum of radii to the power \(12-2\) tending to zero and use the maximum of the cutoffs. Elliptic regularity and flatness make the trace curvature constant.
+
+For any real primitive \((1,1)\)-form represented by the Hermitian matrix \(\left(\begin{smallmatrix}P&C\\ C^*&Q\end{smallmatrix}\right)\), the density of its negative square times \(\omega_+^2\omega_-^2\) is a positive constant times \(\|C\|^2+(\operatorname{tr}P)^2\). Indeed the mixed principal minors sum to \((\operatorname{tr}P)(\operatorname{tr}Q)-\|C\|^2\) and the traces sum to zero. Apply this to each tracefree curvature component using Chern--Weil. Passing from a hull to its factor adds \(2r_j[B_j/S_j]_2\) to the discriminant, where brackets denote the effective codimension-two cycle. Also
+\fitmath{\Delta(E)/r=\sum_j\Delta(S_j)/r_j-\sum_j r_j\delta_j^2.}
+ Each \(\delta_j\) is primitive for \(\Theta\) by equality of slopes. The mixed integral is nonnegative term by term. Its value on \(\Delta(E)\) has the sign of \(M\).
+
+A nonzero effective codimension-two cycle has strictly positive integral against \(\omega_+^2\omega_-^2\). On a tangent four-plane the two semipositive restrictions can be simultaneously diagonalized because their sum is positive. The mixed term is strictly positive unless one projection has rank at most one. In that exceptional case the entire opposite three-plane lies in the tangent space. If the integral is zero, one of those two conditions must persist on a dense open of an irreducible component by analytic continuation. The constant fields in that plane preserve the component by local integration and closure, contradicting density of translations. Consequently equality kills all codimension-two defects, forces each \(\delta_j\) to be blockwise primitive, and gives the same block property for the tracefree curvature.
+
+Write the projective curvature as \(F_++F_-\) on the regular locus. Bianchi gives \(\nabla_-F_+=\nabla_+F_-=0\). For a fixed translation in the opposite plane almost every segment avoids the singular set, since translating this set along the segment adds at most one to its Hausdorff dimension. Thus each squared norm is invariant in \(L^1\) under a dense subgroup, and is constant by continuity of translation in \(L^1\). Together with the trace this bounds the full curvature.
+
+\subsubsection{A local removability argument}
+
+\href{https://arxiv.org/pdf/math/0209352\#page=2}{Tao--Tian, Theorem 1.1} starts with a globally represented Lie-algebra-valued connection in their setup. Bounded curvature alone has not yet produced that representation on a ball meeting a reflexive singular set. The following argument supplies a direct repair in the flat case at hand.
+
+Cover a singular point by a Euclidean ball centered at a nearby regular point, with closure in a flat coordinate chart. Use the regular center as origin. Remove the closed cone of radial segments from their first encounter with the singular set to the boundary. Its Hausdorff dimension is at most seven, since the singular set stays a positive distance from the center and the cone is contained in a Lipschitz image of its product with a bounded interval. On the complement radially parallel-transport a unitary frame from the center. In this gauge
+\fitmath{A_j(z)=\int_0^1 t\,z^i F_{ij}(tz)\,dt .}
+ Hence both \(A\) and \(F\) are bounded. Extend them measurably across the cone. The identities \(F=dA+A\wedge A\), Bianchi and Yang--Mills extend as distributions by cutoffs with derivative tending to zero in \(L^1\), which exist by the Hausdorff dimension bound. In particular \((d+d^*)F\) is bounded. Interior estimates for this constant-coefficient elliptic operator give \(F\in W^{1,p}_{\mathrm{loc}}\) for every finite \(p>1\), hence Hölder regularity. The radial integral now gives a Hölder representative for \(A\) on smaller concentric balls. Applying the first-order elliptic estimates with Hölder right side, then differentiating the radial formula, iterates to smoothness.
+
+On any regular patch intersecting the cone the original unitary transition to this gauge is bounded and its first derivatives are bounded locally by its first-order equation with the two smooth connection matrices. The equation extends distributionally across the cone by the same cutoff. The transition is locally Lipschitz, remains unitary by continuity, and is smooth by the equation. Thus the smooth extension really agrees on the whole regular locus. Its curvature still has type \((1,1)\). The holomorphic extension agrees with the given reflexive hull by uniqueness across codimension at least two.
+
+\subsubsection{From bounded curvature to projective flatness}
+
+Restrict the smooth projective connection on the universal cover to the plus plane. A lattice translation followed by parallel transport back along the minus plane gives a lift of the projected translation preserving the restricted connection, by zero mixed curvature. The projected translations are dense. A convergent subsequence on one frame, together with smooth parallel transport along radial paths, extends lifts to arbitrary translations. The restricted connection is Yang--Mills by Bianchi and block primitivity.
+
+For completeness take the compact projective group in its faithful adjoint representation. The group of connection-preserving lifts of translations is a closed subgroup of the isometry group of the connection metric on the principal bundle. It is a Lie group with compact kernel, which consists of parallel gauge transformations determined on one frame. Its projection onto translations is surjective, hence surjective on Lie algebras. Choose infinitesimal lifts \(D_i'\) of the coordinate fields invariant under the compact kernel by averaging. On sections \([D_i',\nabla_j]=0\), and \(Z_{ij}=[D_i',D_j']\) is parallel vertical. Put \(P_i=\nabla_i-D_i'\). These are skew-Hermitian endomorphisms, \([P_i,P_j]=F_{ij}+Z_{ij}\), \([P_i,Z_{ij}]=0\). Invariance and Yang--Mills imply \(\sum_i[P_i,[P_i,P_j]]=0\). Pairing with \(P_j\) in the invariant trace metric forces all \([P_i,P_j]=0\), so \(F=-Z\) is parallel. This works on both blocks. Mixed parallelism then makes every coefficient of the original tracefree curvature a parallel tracefree endomorphism, necessarily zero by simplicity. This proves the stated equality implication.
+
+\subsection{4. Strict positivity from the restricted test in every rank}
+
+First extend the filtration over the codimension-three defects. On \(U=X\setminus\bigcup_j\operatorname{Supp}(B_j/S_j)\), the restricted filtration is a filtration by vector bundles. Inductively extend each extension over \(X\), since for vector bundles \(C,D\) the map
+\fitmath{\operatorname{Ext}^1_X(C,D)\longrightarrow\operatorname{Ext}^1_U(C,D)}
+ is an isomorphism by vanishing of local cohomology of \(C^\vee\otimes D\) in degrees below three. The extended bundle is \(E^{**}\) by reflexivity. If \(E\) was locally free this gives a filtration of \(E\) itself with bundle factors \(B_j\).
+
+For different normalized slopes \(D_j,D_l\), the difference is primitive and nonzero on each block by rationality and conjugacy. It has at least two positive and two negative Hermitian eigenvalues on \(X\). The bundle \(\mathcal H om(B_j,B_l)\) has curvature scalar with this difference as normalized form, up to the common Chern convention. Its cohomology vanishes in degrees zero and one, in both directions. Here is a direct verification. In a flat unitary frame of base coordinates diagonalizing the scalar curvature, let \(D_{\bar h}\) be the covariant antiholomorphic derivatives. On the coefficient of \(d\bar z^I\) the Dolbeault Laplacian is
+\fitmath{\sum_{h\notin I}D_{\bar h}^*D_{\bar h}+\sum_{h\in I}D_{\bar h}D_{\bar h}^* .}
+ The cross commutators vanish and each \([D_{\bar h},D_{\bar h}^*]\) is the corresponding scalar curvature eigenvalue up to one common sign and positive scale. Each of at least two negative commutators forces inclusion of its index in \(I\) for a zero mode, since \(D_{\bar h}^*D_{\bar h}=D_{\bar h}D_{\bar h}^*-[D_{\bar h},D_{\bar h}^*]\). This is impossible when \(|I|\le1\).
+
+The cross-slope Hom and \(\operatorname{Ext}^1\) vanishings extend to iterated extensions by long exact sequences. Splitting off groups of equal slope inductively yields \(E^{**}=\bigoplus_D E_D\) with \(\operatorname{ch}E_D=n_D e^D\), \(n_D=\operatorname{rk}E_D\). Projective flatness of the factors gives this character by Chern--Weil. The decomposition is canonical by Hom vanishing and is preserved by translations and flat twists preserving \(E\).
+
+Assume the restricted degree-two test for \(E\). It kills the evaluation of every \(z\in U_0\wedge U_1\) from §2. Restrict to the open set \(U\). By naturality of the Atiyah formula, the evaluation there vanishes on every direct summand \(E_D|_U\). Its ordinary trace is the restriction of the trace on \(X\). The map \(H^2(X,\mathcal O_X)\to H^2(U,\mathcal O_U)\) is injective by the same local cohomology vanishing. Thus on \(X\) that trace must vanish on \(U_0\wedge U_1\).
+
+For a summand with character \(n_D e^D\), Huang\textquotesingle s formula instead gives trace in \(H^2(\mathcal O_X)\) equal to \(n_D\) times the second exterior power of
+\fitmath{(v_0,\xi)\longmapsto \xi+\iota_{v_0}D .}
+ This follows by keeping the holomorphic degree-zero term of \(z\cdot(n_D e^D)\). The real form \(D\) is blockwise because \(\delta_j\) and \(c_1(E)\) are. On either graph \(U_0,U_1\), this map onto the plus antiholomorphic cotangent space is invertible. In fact the Hermitian endomorphism defined by \(D|_+\) relative to \(x\) has real eigenvalues, and subtracting \(+i\) or \(-i\) cannot kill one. Choose graph vectors with independent images. Their wedge has nonzero trace, a contradiction. This proves \(M>0\) in all ranks under the restricted test. Neither a Picard rank assumption nor generation in all Hochschild degrees was used.
+
+\textbf{An independent check for bundles with full BF.} In the notation of §5 below the centered linear coordinate spaces of the two blocks both have dimension at least two and are mutually orthogonal on the distinct slopes, giving at least five distinct slopes. For a bundle the canonical splitting above then gives at least \(5\binom64=75\) invariant degree-four classes, from the scalar copies of \(H^4(\mathcal O_X)\) on the summands, independent by trace. This exceeds the bound 60 in §2 in the mixed case. This second check does not use the final graph-trace argument.
+
+\subsection{5. Strict positivity through rank eight without semiregularity}
+
+Assume \(E\) is a semistable vector bundle with \(M=0\). By §4 its character is a sum of exponential characters of the slopes \(D_j\) weighted by ranks. Write \(p_j=r_j/r,\ \delta_j=L_j+K_j\) for the plus and minus primitive components of the centered slopes. Denote expectation with weights \(p_j\) by \(\mathbb E\). Since \(uw+rk=0\),
+\fitmath{\mathbb E e^{L_j+K_j}=
+ e^{-(ux+wy)/r}\big(\cos x+(u/r)\sin x\big)
+                         \big(\cos y+(w/r)\sin y\big).}
+ Setting one block to zero recovers the respective marginal. Thus all joint moments of exterior powers \(L_j^p\) and \(K_j^q\), with \(0\le p,q\le3\), factor. In particular
+\fitmath{\mathbb E L_j=\mathbb E K_j=0,\quad
+ \mathbb E L_j^2=-(1+u^2/r^2)x^2,\quad
+ \mathbb E K_j^2=-(1+w^2/r^2)y^2.}
+ The centered real coordinate functions of the three positive exterior powers on the plus side span a space \(H\) of functions on the finite index set. Their counterparts on the minus side span \(H'\). The two spaces are orthogonal in the weighted inner product. An indicator of a nonempty index subset lying in \(\mathbb R1+H\) makes the weighted sum of \(K_j\) on that subset zero. The same then holds for \(L_j\), since the \(p_j\) are rational and the sum of the corresponding rational blockwise \(\delta_j\) vanishes on one block. This observation uses no field of definition for a chosen unitary frame.
+
+Identify a primitive form on the plus block with its traceless Hermitian \(3\times3\) matrix in an \(x\)-unitary frame. Under the identification of exterior squares by complementary minors, \(L_j^2\) corresponds to the adjugate matrix, with normalization sending \(x^2\) to \(I\). For Hermitian matrices the choice of transpose in this identification is harmless and fixed. In particular \(\mathbb E\operatorname{adj}(L_j)\) is strictly negative scalar. If the matrix span had dimension one, all three pairwise eigenvalue products of a single Hermitian matrix would be negative, impossible. So both linear coordinate spaces have dimension at least two. This argument uses just the first two moments, which are unchanged by codimension-three defects for a torsion-free sheaf. It already excludes equality in rank four for such a sheaf.
+
+For a bundle of rank at most eight the centered index space has dimension at most seven. Choose the side with \(\dim H\le3\), interchanging blocks if needed. Let \(W_0\) be the real span of \(L_j\), of dimension \(b\in\{2,3\}\). Write \(L_j=\sum_{\nu=1}^b t_\nu(j)U_\nu\) using an orthonormal basis of centered \textbf{linear} coordinate functions. For traceless Hermitian \(U\), \(\operatorname{adj}U=U^2-\tfrac12\operatorname{tr}(U^2)I\), where squares now denote matrix multiplication. Averaging this identity gives \(\sum_\nu U_\nu^2=cI\) for \(c>0\).
+
+\textbf{Case \(b=2\).} Write \(U,V\) for the two matrices. Since \(V\) commutes with \(U^2\), it commutes with \(U\) unless \(U\) has distinct opposite eigenvalues. In that event \(U\) has spectrum \((q,-q,0)\), \(q\ne0\), and \(V^2=\operatorname{diag}(c-q^2,c-q^2,c)\). Thus \(V\) is block diagonal. Its last eigenvalue is nonzero, so trace zero prevents its first two eigenvalues from being opposite. Their squares agree, forcing \(V\) to be scalar on the first block. Again \(U,V\) commute. Simultaneous diagonalization identifies the span with the full plane of diagonal \((a_1,a_2,-a_1-a_2)\). The three adjugate entries \(a_1a_2,-a_1^2-a_1a_2,-a_2^2-a_1a_2\) recover every quadratic monomial. All degree-at-most-two polynomials on the points \(L_j\) therefore restrict to a space of dimension at most four, contained in \(\mathbb R1+H\).
+
+The distinct points span the affine plane since they have mean zero and linear span two. If there are at least five and they are not all but one collinear, choose five with no four collinear. Indeed if a line contains at least four, choose three there and two outside. For any of the chosen five, pair the remaining four so that neither line through a pair contains the selected point. This is possible because at most two of the four lie in any direction through that point. Products of equations of the two lines separate each selected point, giving restriction rank at least five. This contradicts the dimension bound. For three or four noncollinear points the same separation works using at most two lines, choosing a pair whose line avoids the selected point and if necessary a second line through the leftover point. Each value class then has an indicator in \(\mathbb R1+H\), forcing all points zero by the conditional-sum observation. In the remaining case of all but one collinear, a linear function isolates the off-line value. That value would be zero, so the weighted mean of the other points is also zero on their line, contrary to the isolated point being off the line.
+
+\textbf{Case \(b=3\).} Here \(\mathbb R1+H\) is exactly the span of affine coordinate functions. If the map \(\operatorname{Sym}^2W_0\to\operatorname{Herm}(3)\) from the polarized adjugate is injective, its dual gives every quadratic monomial as a combination of adjugate coordinates. The affine restriction space is then an algebra under pointwise multiplication. It contains the indicators of all distinct values by polynomial interpolation, impossible as before.
+
+Otherwise diagonalize a nonzero symmetric kernel relation by an orthogonal change of the \(t_\nu\). This preserves the sum of squares identity. For some real \(\lambda_\nu\), not all zero, we obtain \(\sum\lambda_\nu\operatorname{adj}U_\nu=0\), hence \(\sum\lambda_\nu U_\nu^2=0\) by the trace formula. The squares span at most two dimensions and their span contains \(I\). None is scalar, since a nonzero traceless Hermitian matrix of odd size cannot have scalar square. Thus they span \(I,D_0\) for a nonscalar Hermitian \(D_0\), each having a nonzero \(D_0\) coefficient. Each \(U_\nu\) commutes with its square and therefore with \(D_0\). Three distinct eigenvalues would force three independent traceless diagonal matrices, impossible. Hence \(D_0\) has multiplicities two and one.
+
+Write \(L_j=\operatorname{diag}(Q_j,-t_j)\) with \(t_j=\operatorname{tr}Q_j\). The upper adjugate block \(t_jQ_j-t_j^2I_2\) has trace \(-t_j^2\). Accordingly \(t_j^2\) and all entries of \(t_jQ_j\) are affine functions on these points. Multiplication by \(t\) preserves \(\mathbb R1+H\), giving the indicators of all \(t\)-levels by interpolation. The conditional-sum observation forces every \(t\)-level to be zero. This contradicts the last diagonal entry of \(\sum U_\nu^2=cI\). The cases exhaust the possibilities.
+
+This proves strict positivity for semistable bundles through rank eight. The all-moment argument is specific to bundles or an exact exponential decomposition. A codimension-three defect can change the higher moments.
+
+\subsection{6. Arithmetic screen and review of Part I, §7}
+
+Assume \(a\) is positive squarefree even, \(d\) positive odd with \(d\equiv1\pmod4\), \(\Theta\) integral of odd degree \(D_X=\int\Theta^6/6!\), and \(R\) lattice-integral at two. Put
+\fitmath{\alpha=2\Re A,\quad \beta=2\Re B,\quad
+ m=2\Re(\lambda A),\quad n=2\Re(sB)/a,\qquad \alpha+\beta=r .}
+ Use \(D^{[j]}=D^j/j!\). On the 2-adic lattice \(\Lambda\), the form \(\Theta\) is unimodular. Since \(R^2=ad\), its image contains \(2\Lambda\), and its determinant has valuation six. Modulo two \(R\) has rank six and square zero, \(N\) has rank six and \(\Theta+N\) is unimodular.
+
+The character of any perfect complex on a torus is integral in ordinary cohomology. Indeed the topological complex \(K\)-theory Künneth formula gives the exterior algebra on the twelve pullbacks of a \(K^1(S^1)\) generator, since the factors are torsion free. The Chern character sends each such generator to the integral generator in \(H^1(S^1,\mathbb Z)\) with compatible orientation. In particular
+\fitmath{\operatorname{ch}_1=m\Theta+nN,\quad
+ \operatorname{ch}_2=-d\alpha\Theta^{[2]}-(\beta/a)N^{[2]},\quad
+ \operatorname{ch}_3=-dm\Theta^{[3]}-(n/a)N^{[3]}}
+ are integral. The first two pairs of divided powers are independent mod two. In degree four contract with a nonzero vector in \(\ker R\bmod2\) to kill \(N^{[2]}\) but retain a nonzero contraction of \(\Theta^{[2]}\), and use the rank of \(N\). Thus \(m,n,\alpha,\beta/a\) are 2-integral. Since \(N^{[3]}\) is primitive at two by the rank-six reduction, the third equation further gives \(n/a\) 2-integral. In particular \textbf{both \(\beta\) and \(n\) are even} in every rank. This argument does not assume a symmetry group.
+
+\subsubsection{Rank-five vector bundles}
+
+For \(r=5\) put \(z=uw=m^2/d-a n^2\), \(t=(u^2+w^2)/2=m^2/d+a n^2\). The total Chern class of a bundle with the indicated character is
+\fitmath{C=P_A(x+y)P_B(x-y),\qquad
+ P_A(T)=(1+iT)^A(1-iT)^{\bar A},}
+ by the logarithm of the total Chern class. Let \(C_{33}=[x^3y^3]C\). A rank-five bundle has \(C_{33}=0\). Direct computation gives
+\fitmath{36 C_{33}=6k^3-105k-18kt-101z+18k^2z-10tz+9kz^2+z^3. \qquad(*)}
+ One derivation sets \(T_j(A)=P_A^{(j)}(0)\), with \(T_0=1,T_1=-2\Im A\) and \(T_{j+1}=-2\Im(A)T_j+j(2\Re A-j+1)T_{j-1}\). Apply \((\partial_1+\partial_2)^3(\partial_1-\partial_2)^3=(\partial_1^2-\partial_2^2)^3\) to the product, obtaining \(T_6(A)-3T_4(A)T_2(B)+3T_2(A)T_4(B)-T_6(B)\).
+
+An independent check used integer arithmetic at all 343 points \((\alpha,b,c)\in\{-3,\ldots,3\}^3\) with \(\beta=5-\alpha,\ b=-2\Im A,\ c=-2\Im B\). There were zero mismatches. For reproduction, compute \(D_{ij}=i!j!C_{ij}\) from the Euler derivative of \(\log C\), starting with \(D_{00}=1\). For \(0\le i,j\le3,\ i+j>0\), use
+\fitmath{(i+j)D_{ij}=\sum_{\substack{0\le p\le i,\ 0\le q\le j\\h=p+q>0}}
+ \binom ip\binom jq (-1)^{h-1} h!\,(-1)^{\lfloor h/2\rfloor}
+ (b_h+(-1)^q c_h)D_{i-p,j-q},}
+ where \((b_h,c_h)=(b,c)\) for odd \(h\), \((\alpha,\beta)\) otherwise. Compare \(D_{33}\) with (*) using \(k=\alpha-\beta,z=b^2-c^2,t=b^2+c^2\). Both are polynomials of degree at most six in each variable, so this grid also suffices by interpolation.
+
+Now \(k=5-2\beta\equiv1\bmod4\). Reducing (\emph{) modulo two forces \(z\) odd. Then \(m\) is odd, \(z\equiv1\bmod4\), and \(t-z=2a n^2\equiv0\bmod16\). Substituting \(t=z\) on the right of (}) gives a polynomial taking value \(-200\) at \((k,z)=(1,1)\), with partial derivatives \(-60,-100\) there. Thus \(36C_{33}\equiv8\bmod16\), a contradiction. This is a topological obstruction for bundles on this lattice. A rank-five perfect complex need not have vanishing sixth Chern class.
+
+\subsubsection{The rank-one group argument}
+
+The additional generation assumption in Part I, §7 is essential to the argument as stated. \href{https://rstation.ai/problems/hodge_conjecture/papers/131}{rStation 131, Theorem 3.1} assumes a faithful action and no negative self-Ext. With an ideal twisted by a line, the determinant forces the translation projection of any stabilizing subgroup of \(X\times\widehat X\) to be injective, so those hypotheses hold for a genuine equivariant sheaf. They need separate checks in the presence of a labelled group with kernel. Normalize \(L=E^{**}\) so the residual ideal has codimension at least two. Then \(P=c_2(E)\) is its effective codimension-two cycle. The discriminant formula and strict positivity of the mixed integral give \(M>0\). In the mixed case the degree-six coefficient matrix of §2 is invertible. Degree three contraction has 72 mixed dimensions and four pure dimensions by that invertibility. Degrees one and zero have ranks twelve and one. Perfect pairing gives the full list \(1,12,48,76,48,12,1\) and alternating sum \(-2\). If evaluation generates the invariant Ext algebra, Serre duality identifies its dimensions with these ranks. Equivariant Lefschetz for the conjugation action on the derived endomorphism complex gives \(\chi(E,E)=-2|\Gamma|\), since every nonidentity translation acts without fixed points. This also follows from the cited theorem.
+
+For precision rename the three coefficients of \(P\) as \(Z=d\alpha+m^2,C_0=mn,Y=\beta/a+n^2\), so \(P=Z\Theta^{[2]}+C_0\Theta N+YN^{[2]}\). Put \(\kappa=Z-adY=d M\) in rank one. Riemann--Roch gives \(\chi(E,E)=-32d^3D_XM\) by pairing opposite exponentials. Thus \(|\Gamma|=16d^2D_X\kappa\). The subscheme descends along the translation quotient since its ideal is invariant inside its normalized hull. On the 2-primary overlattice \(\Lambda'\), \(P\) is integral. For \(w_0/2^j\in\Lambda'\) the single contraction by \(w_0\) vanishes mod \(2^j\). The map \((p,q)\mapsto p\wedge\Theta+q\wedge N\) is injective mod two. For independent \(p,q\) the restriction to \(\ker q\) would make \(\ker p\cap\ker q\) isotropic for \(\Theta\), impossible by dimension. In the dependent case every nonzero combination of the two forms has rank at least six. Lifting injectivity gives \((Z+C_0R)w_0=(C_0+YR)w_0=0\bmod 2^j\) and hence \(\kappa w_0=0\bmod 2^j\).
+
+There is 2-torsion, so \(\kappa\) is even and \(m\) odd. Since \(n,\beta\) are even, \(\kappa\equiv2\bmod4\). The 2-primary subgroup is elementary of dimension five. Write it via representatives \(w_0/2\) as \(H\subset\Lambda/2\), so double contractions by two lifts \(w_0,w_1\) vanish mod four.
+
+\begin{itemize}
+\tightlist
+\item
+  For odd \(Y\), one has \(H\subset\ker R=\operatorname{im}R\bmod2\). Lift \(w_i=Rv_i\). The coefficients of \(\Theta,N\) in the double contraction are \(0,2N(v_0,v_1)\bmod4\) by \(R^2=ad\) and even \(Z,C_0\). All wedge terms vanish mod four except \(-Z\Theta_{w_0}\wedge\Theta_{w_1}\), writing subscripts for contraction. Divide by two. Rank six against at most two gives \(N(v_0,v_1)=0\bmod2\). This makes \(H\) isotropic in the six-dimensional symplectic space transported from \((\Lambda/2)/\ker R\), impossible.
+\item
+  For even \(Y\), \(\beta\equiv0\bmod4\), \(Z\equiv2\bmod4\), and \(P/2\) has odd first coefficient. Its double contraction vanishes mod two. The \(\Theta,N\) coefficients vanish separately since the remaining wedge terms use at most four covectors. Identifying by \(\Theta\) and projecting modulo \(\ker R\) leaves only \(w_0\wedge w_1\), hence the projected \(H\) has dimension at most one. Taking two independent elements of \(H\cap\ker R\) in the unprojected wedge equality is then impossible.
+\end{itemize}
+
+Thus the draft\textquotesingle s 2-adic contradiction survives the review. In particular this check does not eliminate rank-one candidates satisfying only BF. Nor does changing the representative of a norm class guarantee the lattice assumptions.
+
+\subsection{7. Transport, deformation and other scope checks}
+
+\textbf{Line exchange.} The signs of Part I, §2 can be checked using \(\theta=\operatorname{Im}(h)/\sqrt a\), \(I=s\), \(T(x_0,y_0)=(d\bar y_0,\bar x_0)\). The form \(D=\theta T\) is block diagonal for the two \(I\)-eigenspaces on the complexified rational tangent space. On these blocks \(N=\theta IT/(2d)\) equals \(-sD_+/(2d)+sD_-/(2d)\). Hence \((D_- -D_+)/(2d)=-sN/a\). The reciprocal-slope Fourier rule gives the indicated two lines for \(T\pm\lambda\) since \((T\pm\lambda)^{-1}=(T\mp\lambda)/(2d)\). Signs of the two Weil lines can be exchanged by a choice of indexing. Only nonzero components are needed. A period on the original rational lattice can always be represented projectively after clearing denominators of its positive rational alternating form. The scope of \href{https://arxiv.org/pdf/2509.23079\#page=5}{Markman\textquotesingle s construction} and that of the proposed single-object argument should remain separate.
+
+\textbf{Finite symmetry labels.} The label convention in Part I, §3 is essential. If \(g\in\Gamma\) acts by \((x_g,L_g)\) and \(f:Y\to X\) is an isogeny, take
+\fitmath{\Gamma'=\{(g,y): f(y)=x_g\},\qquad
+ (g,y)(h,z)=(gh,y+z).}
+ The action is by \((y,f^*L_g)\) with the pulled-back composition maps. Different labels can induce the same functor after a torsion line becomes trivial. The kernel of projection to \(\Gamma\) is the deck group. Taking its invariants first recovers the original Ext groups and then the original \(\Gamma\)-invariants. Keep scalar compositors through derived conjugation. They cancel in conjugation on End. For exact sheaf actions over \(\mathbb C\), \href{https://arxiv.org/pdf/1403.7027\#page=19}{Elagin, Theorem 7.1} supplies the equivariant derived-category comparison without a faithfulness hypothesis. Obtain a bounded equivariant bundle model on the projective starting fiber by induction of bundle surjections, followed by truncation in finite local homological dimension. Torsion lines carry flat unitary connections. Holomorphic composition maps between the resulting flat lines are parallel on a compact torus. End actions are genuine and preserve the grading, so average metrics on the graded End spaces and average compatible connections on bundle terms via the affine action using those flat connections. The starting Dolbeault operators are unchanged. This avoids assuming the labelled action on the bundle itself has trivial scalar cocycle.
+
+\textbf{Analytic step.} \href{https://arxiv.org/pdf/2604.00511\#page=5}{Perry, Remark 2.5} identifies the trace with the classical map in the smooth proper algebraic setting. \href{https://arxiv.org/pdf/2604.00511\#page=3}{His Theorem 1.2} assumes a family of abelian varieties, a specified finite subgroup, and no negative self-Ext. In particular the unpolarized conclusion for general complexes needs its own proof. I did not find a failure in the proposed local analytic argument, with the following details retained.
+
+\begin{itemize}
+\tightlist
+\item
+  Choose real-analytic identifications of the varying type spaces and a real-analytic family of translation-invariant flat Kähler metrics, for instance by symmetrizing a fixed Euclidean metric by each complex structure. Work in fixed invariant Sobolev spaces of order \(s_0>8\) for the correction. The parameter-dependent first-order difference maps order \(s_0\) to \(s_0-1\). The homotopy gains one derivative. Thus the implicit equation has derivative identity at zero.
+\item
+  Bianchi closes the first nonzero curvature term \(Q_j\). The gauge \(hQ_j=0\) makes it harmonic by Hodge decomposition. In the supertrace of the \(p\)-th power, holomorphic degree \(p-1\) requires one more curvature factor of holomorphic degree zero than of degree two. Hence precisely \(p\operatorname{str}(Q_j C_0^{p-1})\) survives at order \(j\). The lower coefficients vanish identically in the varying type decomposition. Differentiating the moving harmonic projection therefore contributes only its central value at that order. The Hodge hypothesis kills it. These are exactly the BF components, including ordinary trace at \(p=1\). Real analyticity then excludes any nonzero curvature germ flat in the parameter.
+\item
+  Small elliptic perturbations of the gauge-fixed complex give regularity and compactness of normalized harmonic representatives after shrinking the parameter ball. For the categorical and character identifications see \href{https://arxiv.org/pdf/2102.08129\#page=53}{Bismut--Shen--Wei, Theorem 6.9} and \href{https://arxiv.org/pdf/2102.08129\#page=71}{Theorems 8.12 and 8.16}. The Atiyah commutator homotopy in the draft is needed when changing to a bundle model of a deformed projective fiber. These references alone do not prove the proposed deformation lemma.
+\end{itemize}
+
+\textbf{Other scope points.} In Part I, §4 the generic unpolarized obstruction concerns coherent complexes on the chosen deformation domain. It says nothing by itself about existence of rational cycles on the original projective variety. In §5.1 the normal-determinant comparison requires the regular embedding and extension hypotheses, with the simple smooth case supported by \href{https://perso.imj-prg.fr/olivier-debarre/wp-content/uploads/sites/34/2022/05/69.pdf\#page=7}{Benoist--Debarre, p. 7}. In §5.3 the central-slice trace argument handles generically nonreduced components. The model inclusion-lifting argument is \href{https://rstation.ai/problems/hodge_conjecture/papers/37}{rStation 37, Theorem G}. The slice argument requires a component away from all others and proves no exclusion of embedded primes.
+
+For \(a=2,d=5\) with the draft\textquotesingle s odd-degree example the first remaining mixed, semistable, positive-rank \textbf{bundle} test is rank six with \(M>0\), after the low-rank calculations in Part I, §5 and the rank-five screen above. Singular sheaves, unstable bundles and genuine complexes require separate arguments. No existence or algebraicity conclusion follows from passing a screen.
+\end{document}

@@ -1,0 +1,987 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-16.md for review status.
+\newcommand{\ArticleTitle}{How long do Villain modes persist under a circle recursion?}
+\newcommand{\RunningTitle}{Persistence of Villain modes}
+\newcommand{\SeriesLabel}{PROBABILITY  /  RENORMALIZATION}
+\newcommand{\ArticleAbstract}{Raise a normalized circle density to the power \(m\), normalize and convolve \(m\) copies. Starting from the Villain density of precision \(\beta\), we determine the time \(\tau\) to a fixed relative loss of any fixed nonzero Fourier mode. For every integer \(m\ge2\), the ratio \((\log\tau)/\beta\) tends to \(A=2\pi^2m/(m+1)\). A lower estimate follows from a mixture of Gaussian translates and the successive costs of displaced centers. A conditional variance in the convolution lowers the log curvature and gives \(\limsup\beta^2e^{-A\beta}\tau\le1/(8\pi^2 A)\). Refitting a Villain density to the first mode after each step gives the smaller exponent \(2\pi^2(1-1/m)\).}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M053-I \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\wt}[1]{\widehat{#1}}
+\section{Slow motion of the low modes}
+Work on \(\TT=\RR/(2\pi\ZZ)\) with normalized Haar measure. Use convolution with respect to this measure and \(\widehat f(n)=\int e^{-inx}f(x)\,dx/(2\pi)\). The probability density
+\begin{equation}\label{eq:heat}
+ H_\beta(x)=\sqrt{2\pi\beta}\sum_{k\in\ZZ}e^{-\beta(x-2\pi k)^2/2},
+ \qquad \widehat H_\beta(n)=e^{-n^2/(2\beta)}
+\end{equation}
+is the normalized Villain weight. Fix an integer \(m\ge3\) and define
+\[
+ \cR_m f=\left(\frac{f^m}{\int f^m\,dx/(2\pi)}\right)^{*m},
+ \qquad f_j=\cR_m^{\,j}H_\beta .
+\]
+The superscript outside the parentheses is the convolution power. Section~\ref{sec:pair} treats \(m=2\), for which the two limit formulas also hold. In the four-dimensional bond-moving prescription with scale factor two, \(m=4\). For the gauge-theory context see \cite{migdal}. Here we study the specified circle map. A transformation of an actual lattice measure, such as the one in \cite{villain}, would require a separate justification.
+
+On the real line a Gaussian returns to its original width after multiplication and convolution with these exponents. On the circle, distinct integer images can meet under multiplication. The first such meeting has cost
+\[
+                    a=2\pi^2(1-1/m).
+\]
+That cost describes the leading loss of the first Fourier coefficient in one step. We ask how many steps are needed for a fixed relative loss.
+
+For \(n\in\ZZ\setminus\{0\}\) and \(0<\eta<1\), define
+\[
+ \tau_\beta(n,\eta)=\inf\left\{j\ge0:
+       \widehat f_j(n)/\widehat H_\beta(n)\le1-\eta\right\},
+ \qquad \inf\varnothing=\infty.
+\]
+Only integer times enter the infimum. For each fixed \(m,n,\eta\)
+our main result, Theorem~\ref{th:upperescape}, is
+\[
+ \lim_{\beta\to\infty}\frac{\log\tau_\beta(n,\eta)}{\beta}
+     =A=\frac{2\pi^2m}{m+1}
+     =a+\frac{2\pi^2}{m(m+1)} .
+\]
+At \(m=4\) the one-step loss has exponent \(3\pi^2/2\), while
+the escape time has exponent \(8\pi^2/5\).
+
+Ito \cite[pp.~2384--2385, Theorem 2]{ito} established convergence
+to the high-temperature state for critical-dimensional Abelian
+recursions and discussed the very slow departure from a periodized
+Gaussian. His argument monitors the largest second derivative of
+the negative logarithm. We return to that quantity in
+Section~\ref{sec:curve}. The quantitative issue is how multiple
+iterations transmit the effect of a rare image. One small correction
+alone gives no summable bound over all times.
+
+\subsection{A first estimate and the route to the limit}
+We first give a bound uniform over modes in a range of times.
+Theorem~\ref{th:descendant} will extend the range by tracking the
+centers that carry the correction.
+
+\begin{theorem}[Persistence without reprojection]\label{th:plateau}
+For each fixed integer \(p\ge2\) there are \(c_p>0\) and \(\beta_p\) depending only on \(p,m\) such that for all \(\beta\ge\beta_p\) and all integers
+\begin{equation}\label{eq:steps}
+             0\le j\le c_p\beta^{1-p}e^{a(1-1/p)\beta},
+\end{equation}
+one has simultaneously for \(n\in\ZZ\)
+\begin{equation}\label{eq:claim}
+ 0\le 1-\frac{\widehat f_j(n)}{\widehat H_\beta(n)}
+       \le \tfrac12 n^2 e^{-a\beta/p}.
+\end{equation}
+For each fixed \(n\ne0\) and \(0<\eta<1\) it follows that
+\begin{equation}\label{eq:lower}
+        \liminf_{\beta\to\infty}\frac{\log\tau_\beta(n,\eta)}{\beta}
+                 \ \ge\ 2\pi^2(1-1/m).
+\end{equation}
+\end{theorem}
+
+The proof represents every iterate as a mixture of translates of the \emph{same} Gaussian. The distribution of its centers evolves. In a fixed finite list of even moments the variance has multiplier one at the point mass. Higher moments contract after subtracting the moments of a Gaussian with the same variance. This subtraction lets us control the error over exponentially many steps. We keep the moment order fixed until the last limit.
+
+The first estimate treats all new images as an error. Section~\ref{sec:tail} retains the descendants of the two nearest shifts through a fixed number of subsequent multiplications. Their successive costs add to a geometric series with sum \(A\). For the converse in Section~\ref{sec:curve}, a variance conditional on the circular sum of the inputs forces the log curvature to decrease. Summing its contributions over a growing block of times also gives a one-sided estimate on the prefactor.
+
+\plate[Wheat]{\textbf{Scope.} Refitting the first mode to a new Villain density after each step gives exponent \(a\) by Theorem~\ref{th:fit}. The full recursion has exponent \(A>a\). The prefactor for the full recursion remains open. The conclusion concerns this map alone and does not determine the phase diagram of lattice electrodynamics.}
+
+\section{The image sum and a shift law}
+For \(z\in\RR^m\) put
+\[
+ \bar z=m^{-1}\sum_i z_i,\quad \Pi z=z-\bar z\one,\quad
+ D(z)=\|\Pi z\|^2=m^{-1}\sum_{i<j}(z_i-z_j)^2 .
+\]
+Let \(\mathcal L=\ZZ^m/\ZZ\one\), using representatives with last coordinate zero. For a probability measure \(\mu\) on the circle write \(H_\beta*\mu\) for the mixture of translates. Choose independent real representatives \(X_i\) of \(\mu\) and write \(X=(X_1,\ldots,X_m)\).
+
+\begin{proposition}[Closed law for the centers]\label{prop:closed}
+Set \(w_k(X)=\exp[-\beta D(X+2\pi k)/2]\). Define a probability law \(\nu\) by
+\begin{equation}\label{eq:nu}
+ \int h\,d\nu=
+ \frac{\EE\sum_{k\in\mathcal L}w_k(X)
+                  h(\bar X+2\pi\bar k\bmod 2\pi)}
+      {\EE\sum_{k\in\mathcal L}w_k(X)}
+\end{equation}
+for bounded measurable \(h\). Then
+\[
+    \cR_m(H_\beta*\mu)=H_\beta*\mu',\qquad
+                  \mu'=\nu^{*m}.
+\]
+The law is independent of the chosen lifts and preserves reflection symmetry.
+\end{proposition}
+\begin{proof}
+Expand the product of \(m\) translated periodic Gaussian densities, averaging over independent centers. For an image vector \(k\) the sum of the squared distances from the common argument \(x\) is
+\[
+             m(x-\bar X-2\pi\bar k)^2+D(X+2\pi k).
+\]
+Summing the common integer translation of all \(k_i\) gives a periodic Gaussian of precision \(m\beta\) centered at the displayed mean. All prefactors cancel under normalization, leaving \eqref{eq:nu}. The \(m\)-fold convolution of \(H_{m\beta}\) is \(H_\beta\) by \eqref{eq:heat}. The remaining centers add modulo \(2\pi\). Changing representatives permutes the image classes and preserves the output centers modulo \(2\pi\). Simultaneous negation gives symmetry. Interchanges follow by positivity and Gaussian summability on the rank \(m-1\) lattice \(\Pi\ZZ^m\).
+\end{proof}
+
+Starting at \(\mu_0=\delta_0\) define \(\mu_{j+1}\) as in the proposition. Then \(\widehat f_j(n)/\widehat H_\beta(n)=\widehat\mu_j(n)\). At each finite step \(\mu_j\) has full support on the cyclic subgroup of order \(m^j\) and is supported there. Indeed averaging \(m\) independent elements of the order-\(m^j\) grid and adding the integer image means produces the whole next grid, with positive weight at every point. For example, take one varying input and \(m-1\) zeros and choose the sum of the image labels modulo \(m\). Convolution preserves full grid support. Consequently
+\begin{equation}\label{eq:fixed}
+       \widehat f_j(n)=\widehat H_\beta(n)\quad\Longleftrightarrow\quad m^j\mid n .
+\end{equation}
+All Fourier coefficients of \(f_j\) are strictly positive, by induction using convolution of the positive Fourier sequences in the multiplication step. The sequences are absolutely summable since the mixture representation bounds them by the initial Gaussian envelope.
+
+\section{The first correction and two normalization traps}
+At the first step define
+\[
+ S_n(\beta)=\sum_{k\in\mathcal L}
+     \exp(-2\pi^2\beta D(k))\,e^{-2\pi i n\bar k}.
+\]
+From \eqref{eq:nu},
+\begin{equation}\label{eq:first}
+  \frac{\widehat f_1(n)}{\widehat H_\beta(n)}
+             =\left(\frac{S_n(\beta)}{S_0(\beta)}\right)^m.
+\end{equation}
+The smallest positive \(D(k)\) is \(1-1/m\), attained on the \(2m\) classes \(\pm e_i\). Indeed a nonconstant integer vector has at least \(m-1\) unequal pairs and every such pair contributes at least one to \(mD\). Equality requires one outlier differing by one from all the rest. For \(m\ge3\) the classes are distinct. All other positive values of \(D\) are at least one by integrality of \(mD\). Uniformly in the frequency,
+\begin{align}
+ S_n(\beta)&=1+2m\cos(2\pi n/m)e^{-a\beta}
+                       +O_m(e^{-2\pi^2\beta}),\notag\\
+ 1-\frac{\widehat f_1(n)}{\widehat H_\beta(n)}
+     &=2m^2(1-\cos(2\pi n/m))e^{-a\beta}
+                       +O_m(e^{-2\pi^2\beta}).\label{eq:leading}
+\end{align}
+The remainder follows by factoring the minimum exponential and summing the remaining Gaussian at \(\beta=1\). Also \(2a>2\pi^2\). When \(m=4\), the coefficient at frequency one is \(32\) and the exponent is \(3\pi^2/2\).
+
+The unnormalized weight \(V_\beta=H_\beta/\sqrt{2\pi\beta}\) illustrates two errors that a computation with only coincident images can introduce. In \(V_\beta^4\) at \(x=\pi/2\), the image vector \((0,0,0,1)\) has squared distance sum \(3\pi^2\). It is absent from \(V_{4\beta}\). Hence
+\[
+           \|V_\beta^4-V_{4\beta}\|_\infty\ge e^{-3\pi^2\beta/2}.
+\]
+An upper estimate of order \(e^{-2\pi^2\beta}\) fails. Moreover, normalized Haar convolution gives
+\[
+           V_{4\beta}^{*4}=\frac{\sqrt{2\pi\beta}}{(8\pi\beta)^2}V_\beta .
+\]
+The heat-kernel identity with unit prefactor belongs to the probability normalization. The higher modes retained in \eqref{eq:fixed} show another distinction. At finite \(\beta\), fitting a new heat kernel to the changed first coefficient cannot reproduce the unchanged fourth coefficient for \(m=4\).
+
+\section{Control of image errors and high moments}
+All constants in Sections 4--6 may depend on the fixed \(p,m\). Write
+\[
+       \eps=e^{-a\beta},\qquad \delta=\eps^{1/p},\qquad
+       M_h=\EE X_1^{2h},\quad v=M_1.
+\]
+For a symmetric circle law use a symmetric real representative in \([-\pi,\pi]\), splitting mass at the endpoints evenly. The choice leaves even moments unambiguous. Denote updated moments by primes. Our goal is an estimate on \(v'-v\) in a neighborhood \(v\le\delta\).
+
+\subsection{The nonzero images}
+\begin{lemma}\label{lem:images}
+For \(\beta\) sufficiently large, if \(M_p\le K\eps\) for fixed \(K\), then
+\[
+                   \EE\sum_{k\ne0}w_k(X)\le C_m\eps .
+\]
+The threshold in \(\beta\) may depend on \(K,p,m\), but the displayed constant can be taken independent of \(K\).
+\end{lemma}
+\begin{proof}
+The sum \(\sum_k\exp(-D(X+2\pi k)/4)\) is uniformly bounded on the compact set of lifts, because \(2\pi\Pi k\) ranges over a lattice. If all \(|X_i|\le1/\beta\), the pair formula for \(D\) gives
+\[
+       D(X+2\pi k)\ge (2\pi)^2(1-1/(\pi\beta))^2D(k).
+\]
+For unequal integer coordinates this follows by subtracting at most \(2/\beta\) from the absolute difference, and equal coordinates only add a nonnegative term. The shortest-vector estimate of Section 3 now bounds the nonzero sum by \(O_m(\eps)\).
+
+If at least one coordinate is small and some other one is large, fix a small coordinate \(i\). For any nonconstant \(k\) choose \(j\) with \(k_j\ne k_i\). The corresponding absolute difference is at least \(\pi-1/\beta\). Thus \(D(X+2\pi k)\ge\pi^2/(4m)\) for large \(\beta\). Factoring half of the exponential and using uniform summability, we bound this nonzero sum by \(C_m e^{-c_m\beta}\) with \(c_m>0\). The probability of this event is at most \(m\beta^{2p}K\eps\).
+
+Finally the event that all coordinates are large has probability at most \((\beta^{2p}K\eps)^m\) by independence. The uniform sum bound applies there. The last two contributions are \(o(\eps)\), proving the claim.
+\end{proof}
+
+\subsection{Comparison with a real operation}
+In the real operation use the joint law of \(X_1,\ldots,X_m\) tilted by
+\[
+                    w_0=\exp(-\beta D(X)/2).
+\]
+Let \(Y\) be the arithmetic mean under this tilted law, and let \(Z\) be the sum of \(m\) independent copies of \(Y\), on the real line. Write \(R_h=\EE Z^{2h}\). Symmetry gives zero for odd moments. The normalization satisfies
+\begin{equation}\label{eq:z0}
+         1\ge Z_0=\EE w_0\ge1-\tfrac12\beta(m-1)v
+\end{equation}
+since \(\EE D=(m-1)v\).
+If \(v\le\delta\) and \(M_p\le K\eps\), Lemma~\ref{lem:images} shows that the full output, reduced modulo \(2\pi\), differs in total variation by \(O_m(\eps)\) from \(Z\bmod2\pi\). Indeed one can first choose the zero image or its complement in \eqref{eq:nu}, then use a union bound over the \(m\) independent means. Since taking the principal representative decreases absolute value,
+\begin{equation}\label{eq:wrap1}
+                        M_h'\le R_h+C_{m,h}\eps,\quad 1\le h\le p.
+\end{equation}
+If in addition \(R_p=O(\eps)\), then
+\begin{equation}\label{eq:wrap2}
+                  |M_h'-R_h|=O(\eps),\qquad 1\le h\le p ,
+\end{equation}
+because \(\EE[|Z|^{2h}\mathbf1_{\{|Z|>\pi\}}]\le\pi^{2h-2p}R_p\).
+
+\begin{lemma}[Moment envelope]\label{lem:envelope}
+There are constants \(K_1=1,K_2,\ldots,K_p\) such that
+\[
+       M_h\le K_h\delta^h\quad(1\le h\le p)
+       \quad\Longrightarrow\quad
+       M_h'\le K_h\delta^h\quad(2\le h\le p)
+\]
+for sufficiently large \(\beta\). Under the assumptions on the left, \(R_p=O(\eps)\).
+\end{lemma}
+\begin{proof}
+The \(2h\)-th moment of the sum of \(m\) independent symmetric variables of common moments \(t_i\) is
+\[
+ \mathcal S_h(t)=
+ \sum_{i_1+\cdots+i_m=h}
+       \frac{(2h)!}{(2i_1)!\cdots(2i_m)!}
+                  \prod_{\ell=1}^m t_{i_\ell},\qquad t_0=1.
+\]
+The only term involving \(t_h\) is \(m t_h\) after collection. For the tilted mean its moments \(t_h\) satisfy
+\[
+     t_h=\EE[\bar X^{2h}w_0]/Z_0
+               \le m^{-2h}\mathcal S_h(M)/Z_0.
+\]
+Insert this into \(R_h=\mathcal S_h(t)\). The coefficient of \(M_h\) in the resulting upper bound is \(m^{2-2h}/Z_0\). All remaining terms are nonnegative combinations of products of lower moments of total weight \(h\) when \(M_i\) has weight \(i\). Hence for \(h\ge2\)
+\[
+ M_h'\le (m^{2-2h}+o(1))M_h+
+         C_h(K_1,\ldots,K_{h-1})\delta^h+C_{m,h}\eps .
+\]
+The error coefficient in \eqref{eq:wrap1} can be chosen independently of \(K_p\) once \(\beta\) is sufficiently large. Choose \(K_h\) successively, using \(m^{2-2h}<1\) and \(\eps\le\delta^h\). Then raise the threshold on \(\beta\) for the resulting fixed list. The bound before wrapping also gives \(R_p=O(\delta^p)\).
+\end{proof}
+
+It would be insufficient to keep only the variance in this calculation. Dividing by \(Z_0\) in \eqref{eq:z0} would allow an error of order \(\beta v^2\) per step. For large fixed \(p\) this can dwarf \(\eps\). The cancellation we need occurs at the Gaussian moments.
+
+\section{Subtracting the neutral Gaussian family}
+
+The cancellation can be made finite dimensional. It is useful to absorb \(\beta\) into the variables. Set
+\[
+       U_i=\sqrt{\beta}\,X_i,\qquad
+       z_h=\EE U_1^{2h}=\beta^h M_h,\qquad
+       u=\beta v,\qquad d=\beta\delta .
+\]
+On the moment envelope, \(z_h=O(d^h)\) and \(d\to0\). Define \(g_h(u)=(2h-1)!!\,u^h\), the Gaussian moments, with \(g_0=1\). We will work with the coordinates \(z_1,\ldots,z_{p-1}\) only. A quantity \(O(d^p)\) is an acceptable error.
+
+\begin{lemma}[Finite analytic approximation]\label{lem:analytic}
+There are real analytic functions \(\Phi_h(z_1,\ldots,z_{p-1})\), \(1\le h<p\), defined near zero, with the following three properties.
+\begin{enumerate}
+\item For all inputs on the envelope, \(z_h'=\Phi_h(z)+O(d^p)\), uniformly in the input law.
+\item If \(0\le u\le d\), then \(\Phi_h(g_1(u),\ldots,g_{p-1}(u))=g_h(u)+O(d^p)\).
+\item The derivative at zero is upper triangular in increasing moment order, with diagonal entries \(m^{2-2h}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In scaled variables the real tilt is \(e^{-D(U)/2}\). For \(0\le h<p\) form the polynomial
+\begin{equation}\label{eq:P}
+ B_h(z)=
+ \sum_{\ell=0}^{p-1-h}
+     \frac{(-1/2)^\ell}{\ell!}\,
+       \EE[\bar U^{2h} D(U)^\ell] .
+\end{equation}
+Here expectation means expand the polynomial and evaluate monomials by independence and symmetry. Each summand has weight \(h+\ell\) under the assignment \(z_i\mapsto i\), so no higher input moment is needed. Taylor's inequality for \(e^{-t}\) on \(t\ge0\) bounds the omitted expectation by a constant times
+\[
+      \EE\big[|\bar U|^{2h}D(U)^{p-h}\big]\le C\EE\|U\|^{2p}=O(d^p).
+\]
+The last estimate follows from the \(2p\)-th moment bound. Since \(B_0(0)=1\), division by \(B_0\) is analytic near zero. Put
+\[
+        \Phi_h(z)=\mathcal S_h\big(B_1/B_0,\ldots,B_h/B_0\big).
+\]
+This differs from the scaled real output moment by \(O(d^p)\) since only a fixed number of bounded factors and divisions with denominator bounded away from zero occur. By \eqref{eq:wrap2} the scaled difference from the circular output is \(O(\beta^h\eps)=O(d^p)\). This proves the first property.
+
+For real independent \(U_i\sim\N(0,u)\), the mean and the orthogonal residual \(\Pi U\) are independent, so the tilted mean remains \(\N(0,u/m)\). Summing \(m\) independent copies returns \(\N(0,u)\) exactly. The same Taylor remainder estimate applies to this real Gaussian with \(u\le d\). It proves the second property without any image approximation for the Gaussian law.
+
+Finally \(B_h\) has no term of weight below \(h\), and its weight-\(h\) part is \(m^{-2h}\mathcal S_h(z)\). For \(h\ge1\) it has no constant term. Thus in \(\Phi_h\), a linear term must be a multiple of \(z_i\) with \(i\ge h\), and the coefficient on \(z_h\) is \(m\cdot m^{1-2h}\). This proves the last property.
+\end{proof}
+
+\begin{proposition}[Transverse contraction]\label{prop:trans}
+Put \(e_h=z_h-g_h(u)\) for \(2\le h<p\). There is a norm \(|\cdot|_*\) on these coordinates and \(0<\sigma<1\) such that for every input on the envelope,
+\begin{align}
+       |e'|_*&\le\sigma |e|_*+C d^p,\label{eq:es}\\
+       |u'-u|&\le C |e|_*+C d^p.\label{eq:vs}
+\end{align}
+For \(p=2\) the transverse vector is empty.
+\end{proposition}
+\begin{proof}
+Write \(z=g(u)+(0,e)\), where \(g\) begins with \(g_1(u)=u\). Consider the functions
+\[
+ A(u,e)=\Phi_1(z),\qquad
+ B_h^*(u,e)=\Phi_h(z)-g_h(\Phi_1(z)),\quad 2\le h<p .
+\]
+The second property of Lemma~\ref{lem:analytic} gives \(A(u,0)=u+O(d^p)\) and \(B^*(u,0)=O(d^p)\). Since \(g'_h(0)=0\) for \(h\ge2\), the derivative of \(B^*\) with respect to \(e\) at the origin is upper triangular with diagonal \(m^{2-2h}\), all at most \(m^{-2}<1\). For a concrete norm take \(\max_{2\le h<p}R^h|e_h|\). The contribution of an entry strictly above the diagonal in column \(i>h\) is multiplied by \(R^{h-i}\). A sufficiently large fixed \(R\) makes the induced norm strictly below one. By continuity it stays below a fixed \(\sigma<1\) in a neighborhood of the origin. The derivative of \(A\) is bounded there.
+
+The entire segment from \((u,0)\) to \((u,e)\) lies in that neighborhood for large \(\beta\), by the envelope. Apply the mean value bound on the segment and the first property of the lemma, using bounded derivatives of the polynomials \(g_h\) near zero. This gives both inequalities. No assumption that the next input stays in the envelope is needed for this single step.
+\end{proof}
+
+\section{Time scales}
+
+\begin{proof}[Proof of Theorem~\ref{th:plateau}]
+All moments of the initial center vanish. Up to and including the first possible exit from the envelope, Lemma~\ref{lem:envelope} excludes exit through any moment except the variance, and \eqref{eq:es} gives \(|e_j|_*\le Cd^p/(1-\sigma)\). Thus \eqref{eq:vs} implies \(|u_{j+1}-u_j|\le C'd^p\) at each step up to that exit. For
+\[
+                j\le (2C')^{-1}d^{\,1-p}
+\]
+we would have \(u_j\le d/2\), excluding exit through \(u>d\) as well. This proves \(v_j\le\delta\) up to the time in \eqref{eq:steps}. Symmetry and \(1-\cos(nx)\le n^2 x^2/2\) imply \eqref{eq:claim}. Taking \(\beta\to\infty\) with \(p\) fixed, the lower exponent in \eqref{eq:lower} is at least \(a(1-1/p)\) for each \(p\). Now let \(p\) increase.
+\end{proof}
+
+For example, the same argument controls all frequencies \(|n|\le\beta^A\) at once for any fixed \(A\). In the same range the density satisfies
+\[
+ \|f_j-H_\beta\|_\infty
+    \le \tfrac12 e^{-a\beta/p}\sum_{n\in\ZZ}n^2e^{-n^2/(2\beta)}
+    =O(\beta^{3/2}e^{-a\beta/p})
+\]
+in \eqref{eq:steps}. The series bound follows by grouping \(n\) into intervals of length \(\sqrt\beta\). No uniformity of the constants in \(p\) is claimed.
+
+\subsection{What changes under a first-mode fit}
+For comparison, define the scalar map \(B(\beta)\) by
+\[
+        e^{-1/(2B(\beta))}=\widehat{\cR_m H_\beta}(1).
+\]
+It replaces the whole output by a newly fitted Villain density. Write \(D_m=4m^2(1-\cos(2\pi/m))\).
+
+\begin{theorem}[Refitted iteration]\label{th:fit}
+For every \(\beta>0\), \(0<B(\beta)<\beta\). Iterating \(B\) sends any finite starting precision to zero. For fixed \(\beta_*>0\), the number \(N_*(\beta)\) of refitted steps required to reach \((0,\beta_*]\) satisfies
+\[
+                  N_*(\beta)\sim\frac{e^{a\beta}}{a D_m\beta^2}.
+\]
+\end{theorem}
+\begin{proof}
+Positivity and strict inequality follow from \eqref{eq:fixed} and the positive Fourier sequences. Continuity on \((0,\infty)\) follows by local uniform convergence of the Gaussian series. A strictly decreasing sequence of positive iterates has a limit, and a positive limit would be a fixed point. By \eqref{eq:leading} and the logarithm expansion,
+\[
+ \frac1{B(\beta)}=\frac1\beta+D_m e^{-a\beta}
+             +O_m(e^{-2\pi^2\beta}),\qquad
+ \beta-B(\beta)\sim D_m\beta^2e^{-a\beta}.
+\]
+For \(F(x)=e^{ax}/(aD_m x^2)\), the mean value theorem gives
+\(F(x)-F(B(x))=1+o(1)\), since \(x-B(x)=o(1)\). Choose a large fixed cutoff above \(\beta_*\) so these differences lie between \(1-\xi\) and \(1+\xi\). Sum down to the first crossing of that cutoff. The landing value stays in a compact positive interval by continuity and \(x-B(x)\to0\). The remaining number of steps is uniformly bounded by the positive minimum of \(x-B(x)\) on the compact interval from \(\beta_*\) to the cutoff. Divide by \(F(\beta)\) and let \(\xi\downarrow0\).
+\end{proof}
+
+For \(m=4\), the loss per fitted step is asymptotic to \(64\beta^2 e^{-3\pi^2\beta/2}\). Summing a small one-step bound as if its argument grew with the step number would reverse the actual monotonicity of this iteration.
+
+\section{The descendants of one image}\label{sec:tail}
+
+The first nonzero image creates mass at a definite distance from the origin. For that mass to affect the central moments at the next step, it must survive another multiplication. Keeping finitely many generations of these centers separate gives a larger persistence exponent. Define
+\[
+  A_r=a\sum_{i=0}^r m^{-2i},\qquad
+  \theta_r=2\pi m^{-r-1},\qquad
+  A_\infty=\frac{a}{1-m^{-2}}=\frac{2\pi^2m}{m+1}.
+\]
+Here \(\theta_r\) is a displacement on the circle. The extra cost of passing from one displacement to the next is
+\begin{equation}\label{eq:tailcost}
+  \frac12(1-1/m)\theta_r^2=A_{r+1}-A_r .
+\end{equation}
+
+\begin{theorem}[Persistence after separating displaced centers]\label{th:descendant}
+For fixed \(R\ge1\) and \(p\ge2\), there is \(c_{R,p}>0\) such that, for all sufficiently large \(\beta\), simultaneously for \(n\in\ZZ\) and
+\[
+  0\le j\le c_{R,p}\beta^{1-p}
+           \exp\!\left(A_R(1-1/p)\beta\right),
+\]
+one has
+\[
+  0\le 1-\frac{\widehat f_j(n)}{\widehat H_\beta(n)}
+      \le n^2 e^{-A_R\beta/p}.
+\]
+Consequently for every fixed nonzero \(n\) and \(0<\eta<1\),
+\begin{equation}\label{eq:descendant}
+  \liminf_{\beta\to\infty}\frac{\log\tau_\beta(n,\eta)}{\beta}
+       \ge\frac{2\pi^2m}{m+1}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix \(R,p\) throughout this argument, writing \(\eps_R=e^{-A_R\beta}\) and \(\delta_R=\eps_R^{1/p}\). We carry a decomposition of the actual center law into a central probability measure \(\lambda\) and displaced probability measures \(\xi_r\),
+\begin{equation}\label{eq:tailmix}
+ \mu=\left(1-\sum_{r=0}^{R-1}q_r\right)\lambda+
+                \sum_{r=0}^{R-1}q_r\xi_r,\qquad
+ 0\le q_r\le C_r e^{-A_r\beta}.
+\end{equation}
+All the measures are symmetric. With a zero weight we may use the equal mixture of the two prescribed point masses. Each \(\xi_r\) is supported within \(2m/\beta\) of the two points \(\pm\theta_r\). These are mixture labels, so no partition by the observed angle is required. Initially all \(q_r=0\) and \(\lambda=\delta_0\).
+
+We prove a one-step assertion. Suppose the central input satisfies \(v\le\delta_R,\ M_p\le K\eps_R\), with the moments now taken in \(\lambda\). For fixed constants \(C_r\) chosen below, the output has a decomposition of the same form. Its central probability differs in total variation by \(O_{R,m}(\eps_R)\) from the wrapped real operation applied to \(\lambda\) alone. The implied constant is independent of \(K\), once the threshold on \(\beta\) is allowed to depend on \(K,p\).
+
+To see this, expand the \(m\) independent means in \eqref{eq:nu} together. Before weighting we have \(m^2\) independent inputs with their mixture labels, in \(m\) blocks of size \(m\). For each block sum over the image classes with weights \(w_k\), multiplying the weights of the blocks. The final center is the sum of the block means with image shifts, modulo \(2\pi\). The total weight is uniformly bounded by lattice summability. The contribution with all inputs central and all image classes zero is exactly
+\[
+     \left(1-\sum q_r\right)^{m^2}
+         \big(\EE_{\lambda^{\otimes m}}w_0\big)^m=1-o(1),
+\]
+by \eqref{eq:z0}. In particular it is at least \(1/2\) for large \(\beta\). Conditioned on this event the output is exactly the wrapped real operation on \(\lambda\).
+
+Call a central input small if its principal absolute value is at most \(1/\beta\). The probability of a central draw failing this test is at most \(K\beta^{2p}\eps_R\). The following contributions to the unnormalized weight are \(o(\eps_R)\).
+\begin{itemize}
+\item Two or more displaced inputs cost \(O_{R,m}(e^{-2a\beta})\). One displaced input and a nonsmall central input cost \(O_{R,m}(e^{-a\beta}K\beta^{2p}\eps_R)\). These use independence before weighting and the uniform sum bound.
+\item With all inputs central, at least one nonsmall input and at least one nonzero image, either some block has all its inputs nonsmall, an event of probability at most \(m(K\beta^{2p}\eps_R)^m\), or every block has a small input. In the latter case any block carrying a nonzero image pays a uniform factor \(O_m(e^{-c_m\beta})\). Indeed one image coordinate differs from that of a small input, giving pair distance at least \(\pi-1/\beta\). The uniform Gaussian sum absorbs the remaining factor as in Lemma~\ref{lem:images}. This is multiplied by at most \(m^2K\beta^{2p}\eps_R\).
+\end{itemize}
+
+Consider now all-small central inputs. A single block with one shortest nonzero image, all other blocks having zero images, contributes \(O_m(e^{-a\beta})\) and places the output within \(m/\beta\) of \(\pm\theta_0\). These outputs form the new class zero of displaced centers. Every other event here with a nonzero image has weight \(O_m(e^{-2a\beta}+e^{-2\pi^2\beta})=o(\eps_R)\). Indeed the small-input comparison in Lemma~\ref{lem:images} applies to each block separately, and every nonshortest nonzero image has \(D(k)\ge1\).
+
+It remains to treat exactly one displaced input of class \(r\), with all remaining inputs small and central. For a nonzero image in any block the pair comparison gives
+\[
+ D(X+2\pi k)\ \ge\
+ \left(2\pi-\theta_r-\frac{2m+1}{\beta}\right)^2D(k),
+\]
+since each unequal integer pair has distance at least its integer difference in absolute value times the displayed factor before squaring. The nonzero sum is \(O_m(e^{-a(1-1/m)^2\beta})\), by the same shortest-vector estimate, since \(\theta_r\le2\pi/m\). Including the displaced weight, this is negligible because
+\[
+  A_\infty<\min\{2a,\,2\pi^2,\,a+a(1-1/m)^2\}\quad(m\ge3).
+\]
+With all image classes zero, the block containing the displaced input has \(D(X)=(1-1/m)\theta_r^2+O_m(\beta^{-1})\). By \eqref{eq:tailcost}, its total contribution including the probability of that input is bounded by \(C_m' C_r e^{-A_{r+1}\beta}\). The output is within
+\[
+ \frac{2m+m^2-1}{m\beta}\le\frac{2m}{\beta}
+\]
+of \(\pm\theta_{r+1}\). Use these outputs as the next displaced class when \(r+1<R\), and include them in the central remainder otherwise.
+
+All event classes just described respect simultaneous reflection. After dividing by the full normalizer, bounded below by \(1/2\), choose \(C_0\) to cover the new shortest images, then \(C_{r+1}\ge 2C_m'C_r\) successively. The constants are independent of \(K\). The clean, all-central zero-image event retains its full contribution in the central component. Every other contribution assigned to that component has total weight at most \(O_{R,m}(\eps_R)\). Normalizing the central component separately now proves the one-step assertion.
+
+For clarity, the preceding moment estimates apply to this central probability without iterating any comparison in total variation. The one-step assertion and bounded principal moments imply \eqref{eq:wrap1} for \(\lambda'\) with \(\eps_R\) in place of \(\eps\), and the same tail inequality for the real sum gives \eqref{eq:wrap2} when \(R_p=O(\eps_R)\). Choose the envelope constants of Lemma~\ref{lem:envelope} with \(\delta_R,\eps_R\), using independence of the error constant from \(K\). The Taylor approximation and transverse contraction are unchanged with \(d=\beta\delta_R\). Thus the first-exit argument of Theorem~\ref{th:plateau} gives \(v_j(\lambda)\le\delta_R\) throughout the stated interval, while the one-step construction propagates \eqref{eq:tailmix} at each step.
+
+The full principal second moment is at most \(\delta_R+\pi^2\sum q_r\le2\delta_R\), since \(A_R/p<a\). This yields the coefficient bound by \(1-\cos x\le x^2/2\). For each fixed \(R,p\) take the lower limit as \(\beta\) tends to infinity. Then take the supremum over the two fixed integers. This proves \eqref{eq:descendant} without uniformity of the comparison constants in either index.
+\end{proof}
+
+At \(m=4\) the lower exponent is \(8\pi^2/5\), strictly larger than the one-step exponent \(3\pi^2/2\). The upper estimate below will complete the comparison at a common threshold.
+
+\section{An upper bound from the curvature of the density}\label{sec:curve}
+
+The second derivative used in \cite[Eq.~(13)]{ito} gives a way to obtain the converse exponent.
+We track a global upper bound for the second derivative of the negative logarithm. A variance in the convolution formula lowers this bound. The
+important values of the argument are close to \(\pm 2\pi/(m+1)\).
+We must quantify how the
+variance reaches the origin in later steps.
+
+\begin{theorem}[Escape on the full circle]\label{th:upperescape}
+For every fixed \(m\ge3\) and \(\beta>0\), the densities \(f_j\)
+converge uniformly to \(1\) as \(j\to\infty\). For every fixed
+\(n\ne0\) and \(0<\eta<1\), put
+\[
+             A=\frac{2\pi^2m}{m+1}.
+\]
+Then
+\begin{equation}\label{eq:upperescape}
+ \limsup_{\beta\to\infty}\beta^2 e^{-A\beta}\tau_\beta(n,\eta)
+       \le\frac1{8\pi^2 A},\qquad
+ \lim_{\beta\to\infty}\frac{\log \tau_\beta(n,\eta)}{\beta}=A .
+\end{equation}
+\end{theorem}
+
+The lower bound for the limit is Theorem~\ref{th:descendant}.
+The first inequality is one-sided. We do not infer an asymptotic
+equivalent from it.
+
+\subsection{A conditional identity}
+
+Each iterate is smooth, strictly positive, even and nonincreasing on
+\([0,\pi]\). For the last property, convolution of two such symmetric
+decreasing densities preserves monotonicity by writing them as mixtures
+of indicators of centered arcs. The overlap of two arcs decreases with
+the distance of their centers up to distance \(\pi\). For arcs with
+total length exceeding \(2\pi\), apply the same fact to their
+complements. The property for \(H_\beta\) follows by taking the circular
+sum of \(k\) independent uniforms on
+\([-\sqrt{3/(k\beta)},\sqrt{3/(k\beta)}]\) for large \(k\).
+Their Fourier coefficients converge to \(\exp(-n^2/(2\beta))\).
+Trigonometric approximation gives weak convergence, and inequalities
+between the masses of equally long intervals on \([0,\pi]\) pass
+to the continuous limiting density. Taking powers also preserves
+monotonicity.
+
+For a current density \(f\) write
+\[
+  h(x)=\log f(0)-\log f(x),\qquad k(f)=\max_{\TT} h'' .
+\]
+We regard all circle functions as periodic. Then \(k(f)\ge0\), by
+periodicity, and for any \(K\ge k(f)\),
+\[
+        0\le h(x)\le Kx^2/2,\qquad h'(0)=0 .
+\]
+The upper bound follows by integrating twice on the real line.
+For the initial heat kernel \(k(H_\beta)\le\beta\). Indeed, its
+negative log curvature is \(\beta\) minus \(\beta^2\) times the
+variance of \(x-2\pi j\) under the normalized image weights of
+\eqref{eq:heat}.
+
+Given \(x\), let \(Y_1,\ldots,Y_m\) have the law on the circle
+subject to \(\sum_iY_i=x\bmod 2\pi\) with weight
+\(\exp(-m\sum_i h(Y_i))\). The reference law uses independent
+uniform \(Y_1,\ldots,Y_{m-1}\) and the determined last coordinate.
+Write \(Z_h(x)\) for the normalizing integral. Up to a constant,
+the next \(h\) is \(-\log Z_h\).
+With a fixed upper bound \(K\) define \(D_h=K-h''\).
+If \(\widetilde h\) denotes the next function, then
+\begin{equation}\label{eq:dtransfer}
+ D_{\widetilde h}(x)=
+       \EE_x D_h(Y_1)+
+       \Var_x\!\left(\sum_{i=1}^m h'(Y_i)\right).
+\end{equation}
+Indeed to change the sum by \(s\) translate each coordinate by
+\(s/m\). Differentiating the integral twice gives the mean of
+\(m^{-1}\sum_i h''(Y_i)\) minus the displayed variance for
+\(\widetilde h''\), and the conditional coordinates are exchangeable.
+All differentiations are on a compact domain with smooth integrands.
+In particular \(k(f)\) is nonincreasing along the iteration.
+A uniform lower bound on \(D_h\) with fixed \(K\) persists at all
+later times.
+
+Even a crude use gives convergence. With \(K=k(f)\) the conditional
+density relative to the reference law is at least
+\(e^{-m^2\pi^2K/2}\), since \(Z_h(x)\le1\). The uniform mean of
+\(D_h\) is \(K\), so
+\begin{equation}\label{eq:crudedrop}
+      k(\cR_m f)\le K(1-e^{-m^2\pi^2K/2}).
+\end{equation}
+Hence \(k(f_j)\to0\), uniformly from any bounded initial curvature.
+The bound on \(h\) and normalization then give uniform convergence
+of the densities to 1. To obtain the precise exponential scale we
+need a sharper comparison when \(K\) is large.
+
+\subsection{A stretch of iterations with a common curvature bound}
+
+Fix one iterate with \(k(f)=K\) large. The letter \(K\) now denotes a curvature bound, independent of the moment constants of earlier sections. Use this same \(K\) in
+\eqref{eq:dtransfer} for the next
+\(b+1\) steps, where \(b=\lfloor\sqrt K\rfloor\). Write
+\(h_i,D_i\) for the functions at times \(0,\ldots,b+1\) relative
+to this starting point. All constants below may depend on \(m\).
+Choose \(L\) with
+\begin{equation}\label{eq:choiceL}
+ \vartheta=\frac{2\pi}{m+1}<\frac{\pi}{\sqrt m}<L<\pi,
+       \qquad B=\frac{m^2L^2}{2(m-1)}<A .
+\end{equation}
+Such a choice is possible since \(m+1<4(m-1)\).
+Write \(I=[-L,L]\). An input \(h_i\) is called regular here if
+\[
+                       \int_0^L D_i(y)\,dy\le K^{-1}.
+\]
+For any regular input \(h\), on \(I\) we have
+\begin{equation}\label{eq:regularh}
+ |h'(y)-Ky|\le K^{-1},\qquad Ky^2/2-L/K\le h(y)\le Ky^2/2.
+\end{equation}
+These follow by integration and reflection.
+
+First suppose that an input with \(0\le i<b\) is not regular.
+For \(0\le x\le L\) use in \eqref{eq:dtransfer} the first
+coordinate \(y\) in \([0,L]\). Take coordinates \(2,\ldots,m-1\)
+within \(1/K\) of \((x-y)/(m-1)\), with the final coordinate then
+determined. The exponent paid in the numerator is at most
+\[
+   \frac{mK}{2}\left(y^2+\frac{(x-y)^2}{m-1}\right)+O_m(1)
+                 \le BK+O_m(1).
+\]
+The denominator is at most one. Integrating the first defect gives
+\(D_{i+1}(x)\ge c K^{1-m}e^{-BK}\) for all \(x\in I\), by symmetry.
+
+For any input, a positive fraction of the conditional law at every
+\(x\in[-\pi,\pi]\) puts \(Y_1\) in \(I\). To see this, the event
+that all \(m\) coordinates are in \(I\) has reference probability
+at least \(c_m>0\), uniformly in \(x\), by taking small fixed
+intervals about \(x/m\) for the free coordinates. Its weight is at
+least \(e^{-m^2 h(L)}\) by monotonicity. On the event that none
+lies in \(I\) the weight is at most this value. Thus the conditional
+probability of at least one in \(I\) is at least
+\(c_m/(1+c_m)\). Exchangeability proves the assertion for \(Y_1\).
+It follows that \(D_{i+2}\) has a global lower bound of the same
+order \(K^{1-m}e^{-BK}\). This bound persists to time \(b+1\).
+Since \(B<A\), it is larger for large \(K\) than any fixed multiple
+of \(bK^2e^{-AK}\).
+
+\subsection{A lower comparison with a Gaussian transition}
+
+Suppose henceforth that all \(b\) inputs \(h_0,\ldots,h_{b-1}\)
+are regular. Define \(G_K(x)\) as the integral on \(\RR^{m-1}\)
+with measure \(\prod_{i<m}dy_i/(2\pi)\), last coordinate
+\(y_m=x-\sum_{i<m} y_i\) on the real line, and weight
+\(\exp(-mK\sum_i y_i^2/2)\). By completing the square,
+\[
+    G_K(x)=c_m K^{-(m-1)/2}e^{-Kx^2/2}.
+\]
+Under the resulting probability law the first coordinate is Gaussian with
+mean \(x/m\) and variance \(\sigma^2/K\), where
+\(\sigma^2=(m-1)/m^2\). Denote this transition probability by
+\(P_K(x,dy)\). The coordinates are real Gaussians conditioned
+on their sum, as follows by orthogonal projection.
+
+For any regular input \(h\), uniformly over \(x\in I\),
+\begin{equation}\label{eq:normsharp}
+               Z_h(x)\le(1+C/K)G_K(x).
+\end{equation}
+Indeed, if any principal coordinate is outside \(I\), monotonicity
+and \eqref{eq:regularh} bound the integrated contribution by
+\(\exp(-mKL^2/2+O_m(K^{-1}))\). Inside \(I\) split the integral by
+the real sum \(x+2\pi l\). Each part is at most
+\(e^{m^2 L/K}G_K(x+2\pi l)\). The terms with \(l\ne0\) are
+exponentially small relative to \(G_K(x)\) because \(L<\pi\).
+The integration measure on a fixed sum uses the same first
+\(m-1\) coordinates in both calculations.
+
+Conversely, fix \(x,y\in I\) with \(Y_1=y\). Use just the real
+sum \(x\), restricting the other coordinates to \([-\pi,\pi]\).
+The real Gaussian with the two prescribed constraints has other
+means \((x-y)/(m-1)\) and variances at most \(1/(mK)\).
+Those means have magnitude at
+most \(2L/(m-1)\le L<\pi\), so the lost Gaussian fraction is
+\(O(e^{-cK})\). On that entire box the general upper bound
+\(h(u)\le Ku^2/2\) holds. Together with \eqref{eq:normsharp}
+this proves that for any nonnegative measurable \(F\),
+\begin{equation}\label{eq:kernelminor}
+        \EE_x F(Y_1)\ge(1-C/K)\int_I F(y)P_K(x,dy)
+                      \qquad (x\in I).
+\end{equation}
+
+There is also a useful final step at arbitrary \(x\in[-\pi,\pi]\).
+For a regular input, the contribution from any coordinate outside
+\(I\) is still at most \(\exp(-mKL^2/2+O_m(K^{-1}))\). Meanwhile
+\(Z_h(x)\ge (1-O(e^{-cK}))G_K(x)\) by keeping the real sum \(x\)
+and the Gaussian box \([-\pi,\pi]^m\) with means \(x/m\).
+Because \(m L^2>\pi^2\), the conditional probability of \(Y_1\)
+in \(I\) is therefore \(1-O(e^{-c'K})\) uniformly on the circle.
+
+\subsection{Two variance contributions}
+
+Choose a fixed sufficiently small \(u>0\) so that the disjoint
+intervals \(I_\pm=[\pm\vartheta-u,\pm\vartheta+u]\) lie inside
+\(I\), and, for \(x\in I_+\), both \(x/m\) and \((x-2\pi)/m\)
+lie inside \(I\) with a fixed margin. This uses
+\((\vartheta-2\pi)/m=-\vartheta\). For the conditional law
+at \(x\in I_+\), consider the two events of all principal
+coordinates in \(I\) and real sum respectively \(x\) and \(x-2\pi\).
+Their conditional probabilities are at least
+\[
+              1-C/K,\qquad (1-C/K)e^{-2\pi K(\pi-x)}.
+\]
+Indeed, keep the Gaussian integrals at those sums, losing at most
+\(O(e^{-cK})\) by the box restriction, and apply
+\eqref{eq:normsharp}. On the first event the sum of the \(h'\)'s
+is \(Kx+O_m(K^{-1})\) by \eqref{eq:regularh}, and on the other
+it is \(K(x-2\pi)+O_m(K^{-1})\). The variance is one half of the
+mean squared difference of two independent copies. Both orders of
+these two events contribute. By reflection we obtain the uniform
+lower bound
+\begin{align}
+ \Var_x\!\left(\sum_i h'(Y_i)\right)
+    &\ge (1-C/K)(2\pi K)^2 S_K(x),\label{eq:sourcevar}\\
+ S_K(x)&=\sum_{\epsilon=\pm1}\one_{I_\epsilon}(x)
+               e^{-2\pi K(\pi-\epsilon x)} .\nonumber
+\end{align}
+The right side is zero off these intervals.
+
+\subsection{Propagation and accumulation}
+
+For a nonnegative function \(F\) write
+\[
+             P_I F(x)=\int_I F(y) P_K(x,dy)\qquad (x\in I).
+\]
+This operator discards trajectories that leave \(I\).
+For every \(x\in I\) and \(\lceil\log_m K\rceil\le r\le b\) we claim
+\begin{equation}\label{eq:sourceprop}
+                       P_I^r S_K(x)\ge(2-o(1)) e^{-AK},
+\end{equation}
+uniformly in \(x,r\). To see this, first use the real Gaussian
+chain \(X_0=x\) and
+\[
+         X_j=X_{j-1}/m+\sigma K^{-1/2}G_j
+\]
+with independent standard normal \(G_j\). Its variance at step \(j\)
+is \((1-m^{-2j})/((m+1)K)\). Without any interval restrictions the
+expectation of \(\exp(-2\pi K(\pi-\epsilon X_r))\) is
+\[
+  \exp\!\left(-AK-\frac{2\pi^2 K m^{-2r}}{m+1}
+                          +2\pi K\epsilon x m^{-r}\right).
+\]
+Under the associated normalized exponential tilt the variances are
+unchanged and the means become
+\[
+         \frac{x}{m^j}+
+         \epsilon\vartheta\,m^{-(r-j)}(1-m^{-2j})
+                     \qquad(1\le j\le r).
+\]
+This follows by multiplying the covariance with \(X_r\) by
+\(2\pi K\epsilon\). Each mean is a fixed distance inside \(I\)
+for all sufficiently large \(K\). For \(j\le r/2\) its magnitude
+is at most \(L/m+\vartheta m^{-r/2}\), and for \(j>r/2\) at most
+\(L m^{-r/2}+\vartheta\). The terminal mean is within \(O_m(K^{-1})\)
+of \(\epsilon\vartheta\). Gaussian tails and a union bound give
+probability \(1-O(b e^{-cK})\) under this tilt to staying in
+\(I\) and finishing in \(I_\epsilon\). Restoring the restrictions
+therefore loses this fraction at most. Sum the two signs, use
+\(e^t+e^{-t}\ge2\), and note \(K m^{-2r}\le K^{-1}\).
+This proves \eqref{eq:sourceprop}.
+
+Iterating the nonnegative bounds \eqref{eq:dtransfer},
+\eqref{eq:kernelminor} and \eqref{eq:sourcevar} for the first
+\(b-1\) steps, and discarding recent contributions, gives on \(I\)
+\begin{align*}
+ D_{b-1}(x)&\ge (2\pi K)^2
+      \sum_{r=\lceil\log_m K\rceil}^{b-2}
+          (1-C/K)^{r+1} P_I^r S_K(x)\\
+   &\ge (8\pi^2-o(1))\, bK^2 e^{-AK}.
+\end{align*}
+Here \(b/K\to0\) and \(\log K=o(b)\). The last regular input
+transfers this estimate to the full circle at time \(b\), losing
+only a factor \(1-O(e^{-c'K})\) by the final estimate following
+\eqref{eq:kernelminor}. It persists at time \(b+1\).
+Combining with the irregular case proves the following bound,
+uniformly over all starting iterates with large \(K=k(f)\).
+\begin{equation}\label{eq:drop}
+ k(\cR_m^{\,b+1} f)\le
+          K-(8\pi^2-o(1))\,bK^2e^{-AK}.
+\end{equation}
+The estimate concerns the actual density throughout the block.
+The parameter \(K\) is held fixed to make the defects additive
+in \eqref{eq:dtransfer}.
+
+\subsection{Counting steps}
+
+\begin{proof}[Proof of Theorem~\ref{th:upperescape}]
+Uniform convergence at fixed \(\beta\) follows from
+\eqref{eq:crudedrop}. To count the steps put
+\[
+             F(t)=\frac{e^{At}}{8\pi^2 A t^2}
+\]
+for \(t\) above a fixed large constant, and extend it to a
+nonnegative nondecreasing function below this range. For any
+\(0<\zeta<1\), by \eqref{eq:drop} a block starting at curvature
+\(K\) sufficiently large decreases \(F\) by at least
+\((1-\zeta)(b+1)\). Indeed the guaranteed decrease of \(K\)
+is \(o(1)\), \(F'(K)\sim e^{AK}/(8\pi^2 K^2)\), and \(b/(b+1)\to1\).
+Use the mean value theorem on just that guaranteed interval if
+the actual decrease is larger.
+
+At each block boundary recompute \(K\) and the length of the next
+block. The number of steps used until the curvature falls below
+the fixed threshold is at most \(F(\beta)/(1-\zeta)\), by
+telescoping and \(k(H_\beta)\le\beta\). From there the time to
+any fixed positive curvature threshold is uniformly bounded by
+\eqref{eq:crudedrop}. Since \(0\le h\le K\pi^2/2\), a sufficiently
+small fixed threshold gives
+\(\|f-1\|_\infty<(1-\eta)/2\). For large \(\beta\) one has
+\(\widehat H_\beta(n)\ge1/2\) at the prescribed mode, so escape
+has then occurred. Divide by \(F(\beta)\), take the upper
+limit and let \(\zeta\downarrow0\). This gives the first inequality
+of \eqref{eq:upperescape}. Theorem~\ref{th:descendant} gives
+the other direction at logarithmic scale.
+\end{proof}
+
+For the fitted scalar operation of Theorem~\ref{th:fit}, the same
+mode threshold instead corresponds to a fitted precision at most
+\[
+        \left(\beta^{-1}-2\log(1-\eta)/n^2\right)^{-1}.
+\]
+This tends to a finite positive limit. Sandwiching it between two
+fixed thresholds gives logarithmic escape exponent \(a<A\) by
+that theorem. The two maps therefore separate even when tested
+at the same mode and the same relative loss.
+
+\section{The exceptional case of two copies}\label{sec:pair}
+
+At \(m=2\) two shortest image classes coincide in pairs, and a
+center displaced to the antipode can return by either of two images.
+The curvature argument has a third change. Conditional on one
+coordinate, the other is determined on the circle, so a Gaussian
+comparison must keep track of the lost real paths.
+
+\begin{theorem}\label{th:two}
+For \(m=2\), both assertions of Theorem~\ref{th:upperescape}
+hold with \(A=4\pi^2/3\). Theorem~\ref{th:fit} holds with
+\(a=\pi^2\) and \(D_2=16\).
+\end{theorem}
+\begin{proof}
+The center identity and the support argument are unchanged.
+Writing \(k=(l,0)\) gives \(D(k)=l^2/2\). Thus
+\[
+ S_n=1+2(-1)^n e^{-\pi^2\beta}+O(e^{-4\pi^2\beta}),\qquad
+ 1-\frac{\widehat f_1(n)}{\widehat H_\beta(n)}
+      =4(1-(-1)^n)e^{-\pi^2\beta}+O(e^{-2\pi^2\beta}).
+\]
+The remainder in the second expression includes the square of
+the first correction. Here \(2a=2\pi^2\). The logarithm at
+\(n=1\) in the refitting argument gives \(D_2=16\).
+The moment bounds in Sections 4--6 still hold. In particular
+the shortest-vector bound uses only its exponential cost and
+a fixed multiplicity, and \(2^{2-2h}<1\) for \(h\ge2\).
+
+For the stronger lower estimate of Section~\ref{sec:tail} retain
+the same displaced classes. For \(r=0\) the two nominal locations
+\(\pm\theta_0\) represent the same point. Consider exactly one such
+input and otherwise small central inputs, and take the difference
+\(s\) of the two principal lifts in its block before adding
+an image. Here \(s=X_1-X_2\), with
+\(\big||s|-\pi\big|=O(1/\beta)\).
+The image classes \(l=0\) and \(l=-\operatorname{sgn}(s)\)
+both have
+\[
+             D(X+2\pi k)=(s+2\pi l)^2/2
+                             =\pi^2/2+O(1/\beta).
+\]
+They pay the same exponential cost \(\pi^2/4=A_1-A_0\).
+Each places the new center within \(4/\beta\) of one of
+\(\pm\theta_1=\pm\pi/2\), including the contribution of the
+other block with zero image. Count both as descendants, or as
+part of the central error if \(R=1\). All other classes here have
+\(|s+2\pi l|\ge3\pi-O(1/\beta)\), and the sum of their weights
+is negligible on the \(e^{-A_R\beta}\) scale. A nonzero image
+in the all-central block adds at least \(a\) in exponential cost.
+
+For \(r\ge1\) one has \(\theta_r\le\pi/2\). Thus any nonzero
+image in the displaced block costs at least \(a(1-1/4)^2\)
+up to \(O(1/\beta)\) in the exponent divided by \(\beta\),
+and \(a+a(1-1/4)^2>A\). Two displaced inputs are negligible
+since \(2a>A\). The all-small and nonsmall central cases use
+the same bounds as before. Reflection exchanges the tied choices
+with the corresponding choices for the reflected input, using
+symmetric endpoint lifts. Hence the decomposition
+\eqref{eq:tailmix} and its central error estimate persist with
+a changed constant. The conclusion \eqref{eq:descendant} follows.
+
+For the upper estimate take \(L=3\pi/4\) in \eqref{eq:choiceL}.
+Then \(\vartheta=2\pi/3<L\), \(2L^2>\pi^2\) and
+\(B=9\pi^2/8<A\). The irregular case still works, with no free
+coordinates after fixing \(y\). It has \(0\le x,y\le L\), so
+\(x-y\) is already a principal lift. For regular inputs the
+normalizing comparison \eqref{eq:normsharp}, the variance source
+\eqref{eq:sourcevar} and the final transfer to the whole circle
+are unchanged. In \eqref{eq:kernelminor} restrict the Gaussian
+integral to \(y\in I\) with \(|x-y|\le\pi\). For such a pair
+the other coordinate \(x-y\) realizes the desired sum exactly,
+so its quadratic upper bound gives the comparison directly.
+
+It remains to justify the extra restriction for the iterated
+operator in \eqref{eq:sourceprop}. Under either tilt, write
+\(\mu_j\) for the mean of the real chain including \(\mu_0=x\).
+The explicit means of Section~\ref{sec:curve} give
+\[
+ |\mu_j-\mu_{j-1}|
+ \le L 2^{-j}+\frac{\vartheta}{2}
+       2^{-(r-j)}(1+2^{1-2j})
+ \le \frac{3\pi}8+\frac{\pi}2=\frac{7\pi}8 .
+\]
+Each difference remains Gaussian with variance \(O(1/K)\).
+The probability of exceeding \(\pi\) in absolute value at any
+of the \(r\le b\) steps is \(O(b e^{-cK})\) by a union bound.
+Thus the same tilted expectation survives the extra restriction
+to relative error \(o(1)\). This proves \eqref{eq:sourceprop}
+with the restricted operator, so the block estimate and step count
+yield \eqref{eq:upperescape} for \(m=2\).
+\end{proof}
+
+\section{Reproducible checks}
+The accompanying \texttt{evidence/iteration.py} separates finite polynomial checks from floating-point comparisons.
+
+\paragraph{Exact checks.}
+For \(m=3,\ldots,8\) the script counts the first two nonzero values of \(mD(k)\) in a finite representative cube. The proof of the first minimum in Section 3 is global. An independent polynomial routine expands powers of \((\sum_i U_i)^2\) and \(m\sum_i U_i^2-(\sum_i U_i)^2\) in individually labeled variables. It tests the Gaussian factorization by evaluating 84 mixed moments of total degree at most twelve via the even double factorials. It also checks 24 neutral and contracting diagonal coefficients across \(m=2,\ldots,5\). These checks do not cover the uniform remainder estimates or the exit-time argument.
+
+\paragraph{Numerical checks.}
+For \(m=3,4,5\) and five starting precisions from \(0.35\) to \(1.5\), the program compares the normalized coefficient convolution using frequencies \(-20,\ldots,20\) against the direct image sum with final coordinate zero and all others in \([-6,6]\). On the 285 tested coefficients with \(|n|\le9\), discrepancies divided by the initial coefficient were below \(10^{-12}\). In 62 further comparisons the modes divisible by \(m^j\) agreed with the initial modes above the imposed numerical floor. No inference from a floating-point zero is made.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rcc}
+\toprule
+\(\beta\)& First loss divided by \(32 e^{-3\pi^2\beta/2}\)
+ & \(\widehat f_1(1)\)\\
+\midrule
+0.50&1.112218&.359894\\
+1.00&1.010780&.606523\\
+1.50&1.000915&\(\approx .716531\)\\
+\bottomrule
+\end{tabular}
+\caption{The first-mode relative loss in \eqref{eq:leading} at \(m=4\), divided by its leading term. Entries use finite numerical sums.}
+\end{table}
+
+Three controls distinguish the first image cost from the larger escape exponent, detect the missing normalization, and distinguish the fourth coefficient after a fit from the full one-step coefficient. The analytic proof concerns the exact normalized map throughout. The numerical recursions are finite comparisons, with no assertion that finite-frequency iteration resolves exponentially small changes at arbitrary \(\beta\).
+
+\paragraph{Curvature and the two-copy case.}
+The separate \texttt{evidence/curvature.py} verifies
+\eqref{eq:dtransfer} by two rational Fourier calculations on
+positive trigonometric polynomials, testing 210 instances with
+\(2\le m\le8\). One calculation differentiates the convolution.
+The other forms the conditional first and second moments of the
+logarithmic derivatives before convolving. Of these instances
+204 have a strictly positive variance term. The same program
+checks 224 finite cost and variance identities and 528 margins
+for the two-copy tilted differences. The image and coefficient
+formulas for \(m=2\) agree within \(2\cdot10^{-12}\) on 102
+floating-point probes. These are local checks. No simulation here
+counts the exponentially long escape time.
+
+\section{Open quantitative question}
+Do the two nearest images account for the entire leading constant?
+Theorem~\ref{th:upperescape} gives an upper estimate on the number of
+steps, with the explicit coefficient \(1/(8\pi^2 A)\) multiplying
+\(e^{A\beta}/\beta^2\). In Theorem~\ref{th:descendant} both the
+number of retained generations and the number of moments are fixed
+before sending \(\beta\) to infinity. That order of limits determines
+the exponential rate but does not give a matching coefficient.
+Any proposed equivalent must control this difference in precision.
+The exact scalar equivalent of Theorem~\ref{th:fit} concerns a
+different operation.
+
+\begin{thebibliography}{9}
+\bibitem{ito} K. R. Ito. \href{https://doi.org/10.1103/PhysRevLett.54.2383}{Absence of the Kosterlitz--Thouless fixed points in the Migdal--Kadanoff recursion formulas}. \emph{Phys. Rev. Lett.} 54 (1985), 2383--2386. See Eq.~(13), Theorem~2 and the discussion of periodized Gaussian data.
+\bibitem{migdal} A. A. Migdal. \href{https://ncatlab.org/nlab/files/Migdal-RecursionInGauge.pdf}{Recursion equations in gauge field theories}. \emph{Sov. Phys. JETP} 42 (1975), 413--418.
+\bibitem{villain} HopperLabs Mathematics. \emph{What the integer class reveals in the Villain model}. Working companion M053-H, 2026. The finite-lattice disintegration there is separate from the transformation analyzed here.
+\end{thebibliography}
+
+\end{document}

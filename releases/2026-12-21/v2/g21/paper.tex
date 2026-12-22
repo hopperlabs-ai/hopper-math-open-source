@@ -1,0 +1,451 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-14.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Semihomogeneous complexes and the kernel of Hochschild evaluation},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont WEIL GEOMETRY\quad / \quad \textbf{G21}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Semihomogeneous complexes and the kernel of Hochschild evaluation}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Semihomogeneous complexes and the kernel of Hochschild evaluation\par}
+\separator
+\kicker{Abstract}
+We bound the image of a fixed subspace of degree-two Hochschild cohomology under evaluation on a two-term complex of semihomogeneous bundles. A common homotopy couples the two endpoints and yields trace identities on exterior products. In the real quadratic sixfold case the image dimension is at least four under the specified nonvanishing hypotheses, and at least six when the effective slopes preserve both eigenspaces. A second version for a single pair of graphs gives a binomial lower bound.
+\kicker{Scope of the result}
+The structural assumptions on the two-term presentation, common shift and Chern character are part of the results. The sufficient conditions for longer complexes are additional hypotheses. The argument excludes a specific evaluation behavior and leaves other presentations and objects open.
+\kicker{A point to check}
+The first proof gives a lower bound of three. Retaining the common trace relations at both endpoints raises it to four in Part II. For a single pair of graphs in dimension six the bound becomes \(\binom{5}{2}=10\). That ten-dimensional estimate concerns a different subspace from the two-place test and cannot replace the bound four there.
+\separator
+{\small\sffamily\hyperlink{entry81}{Part I · A degree-two obstruction for complexes of semihomogeneous bundles}\par}
+{\small\sffamily\hyperlink{entry71}{Part II · Exterior products in the kernel of evaluation}\par}
+
+\clearpage
+\hypertarget{entry81}{}
+\section{Part I · A degree-two obstruction for complexes of semihomogeneous bundles}
+\subsection{Statement}
+
+Let \(X\) be a complex abelian sixfold with a rational polarization \(\Theta\). Let \(R\) be a rational selfadjoint endomorphism with \(R^2=c>0\), where \(c\) is rational and nonsquare. Put \(T=H^0(X,T_X)\), \(V=H^1(X,\mathcal O_X)\) and identify \(T\) with \(V\) by \(w\mapsto\iota_w\Theta\). Write \(V=U_1\oplus U_2\) for the two eigenspaces transported from \(T\). They are orthogonal for the positive Hermitian form and each has dimension three. Indeed the two Galois-conjugate eigenvalues occur with equal multiplicities on first homology, and the real eigenspaces are complex subspaces.
+
+Choose \(d>0\) and \(\lambda=i\sqrt d\). In \(HH^1(X)=T\oplus V=V\oplus V\) put
+\fitmath{G_k^\pm=\{(u,\pm\lambda u):u\in U_k\},\qquad
+  \mathcal K=\bigoplus_{k=1}^2 G_k^+\wedge G_k^- \ \subseteq\ HH^2(X).}
+ Here \(HH^*(X)\) is the exterior algebra on \(HH^1(X)\) under Hochschild--Kostant--Rosenberg, since the torus has trivial tangent bundle. Thus \(\mathcal K\) has dimension 18. We use the evaluation convention \((w,\xi)\mapsto \xi+\iota_wD\) for a line of first Chern class \(D\). Reversing the graph sign interchanges the two factors in each mixed product.
+
+\textbf{Proposition.} Let \(F=[Q\xrightarrow{s}P]\) in degrees \(-1,0\), up to an overall shift. Each term may be any finite sum of semihomogeneous vector bundles of arbitrary slopes. Then
+\fitmath{\operatorname{ch}(F)\ne 0
+  \quad\Longrightarrow\quad
+  \dim \operatorname{ev}_F(\mathcal K)\ \ge 3.                         \qquad(1)}
+ For sums of lines the same conclusion holds whenever \(F\ne0\) in the derived category. No condition on the rank of \(s\), the positivity of its entries, stability, or the Picard number is needed. A version for longer complexes is given below.
+
+\textbf{Application.} Write \(\Theta=\omega_1+\omega_2\) by blocks. Suppose the nonzero character belongs to the span of
+\fitmath{\exp\big(\lambda(\epsilon_1\omega_1+\epsilon_2\omega_2)\big),
+              \qquad \epsilon_1,\epsilon_2\in\{1,-1\}.}
+ Then the kernel of the degree-two Buchweitz--Flenner map has dimension at least three. The same bound holds on invariant Ext for every compatible finite action by translations and flat twists. Each mixed product in \(\mathcal K\) kills every displayed exponential. One factor annihilates the exponential by the contraction formula, and the factors anticommute. The semiregularity image of \(\operatorname{ev}_F(z)\) is the Hochschild action of \(z\) on the character. Translations and flat twists act trivially on \(HH^1\), hence on its exterior algebra, so these evaluation classes are invariant. This conclusion also applies to a common rational real \((1,1)\)-shift \(C\) in the four exponents, after replacing the second coordinate of the graphs by \(\pm\lambda u-\iota_w C\) and using \(D_A-C\) in the evaluation maps in place of the actual slope \(D_A\). The character formula uses the actual slope.
+
+For the evaluation and character identities see \href{https://arxiv.org/pdf/2011.10207\#page=3}{Huang, Theorem A and Lemma 3.2} and \href{https://arxiv.org/pdf/2604.00511\#page=5}{Perry, Remark 2.5 and Definition 2.6}. The Todd corrections are trivial here. The four exponentials are the two-real-place case of the spinor space in \href{https://arxiv.org/pdf/2509.23079\#page=38}{Markman, §11.1}. A related exclusion for resolutions in Picard rank one appears in \href{https://www.preprints.org/manuscript/202611.0672/v1}{\emph{Secant Objects for Weil Classes on Abelian Varieties}, §4.6, Theorem 37 and Remark 29}. Our argument treats the possible nonvanishing of \(\operatorname{Ext}^2\) across different slopes.
+
+\subsection{1. Scalar evaluations}
+
+For any semihomogeneous bundle \(A\) of rank \(r>0\), put \(D_A=c_1(A)/r\) and define \(T_A\) on \(V\) by \(T_A(\iota_w\Theta)=\iota_wD_A\). It is Hermitian, since \(D_A\) is a real \((1,1)\)-class. We have
+\fitmath{\operatorname{At}(A)=D_A\,\mathrm{id}_A,\qquad
+    \operatorname{ch}(A)=r e^{D_A}.}
+ Here is a direct argument including nonsimple bundles. By \href{https://doi.org/10.1215/kjm/1250522574}{Mukai\textquotesingle s definition}, every translate of \(A\) is a line twist of \(A\). Its determinant shows that the twist is flat, since the Néron--Severi group of a complex torus is torsion-free. Put \(L_y=t_y^*\det A\otimes(\det A)^{-1}\). By the theorem of the square, \(y\mapsto L_y\) is a homomorphism to \(\operatorname{Pic}^0(X)\). In
+\fitmath{t_{r y}^* A \simeq A\otimes L_y\otimes T_y'}
+ the residual twist \(T_y'\) is \(r\)-torsion. Its coset modulo flat twists stabilizing \(A\) is well-defined and additive, since translations preserve flat line classes. The stabilizing twists themselves are \(r\)-torsion by determinants. A homomorphism from the divisible group \(X(\mathbb C)\) to this finite quotient vanishes. Hence the family \(t_{r y}^*A\otimes L_y^{-1}\) is fiberwise isomorphic to \(A\).
+
+The family is locally trivial near \(0\) as a family of bundles on \(X\). Indeed, the relative Hom from the constant family \(A\) is a vector bundle on the product with constant fiber cohomology dimensions over the parameter space. Proper cohomology and base change give a locally free direct image commuting with specialization. Lift the identity at zero to a section. The noninvertibility locus is closed with proper image avoiding zero. Differentiating the trivialization now gives \(r\,\iota_w\operatorname{At}(A)=\iota_w c_1(A)\,\mathrm{id}_A\). This identity can also be read off by differentiating the transition matrices \(g(x+r y)\) and the determinant transition functions at \(y=0\). The cotangent bundle is trivial, so the contractions determine the class. Taking the trace of the exponential gives the character.
+
+Consequently, if \(D=D_A\) and \(T_D=T_A\), the evaluation of \(z\in\mathcal K\) on \(A\) is \(Z_D(z)\mathrm{id}_A\), with \(Z_D:\mathcal K\to\bigwedge^2 V\) given blockwise by
+\fitmath{Z_D(u\otimes v)=(T_D+\lambda)u\wedge (T_D-\lambda)v.
+                                                                     \qquad(2)}
+ Here we used \(G_k^+\wedge G_k^-\cong U_k\otimes U_k\). Both \(T_D\pm\lambda\) are invertible by reality of the Hermitian spectrum.
+
+\subsection{2. The same homotopy controls both endpoints}
+
+Let \(S\subseteq\mathcal K\) be a subspace on which evaluation on \(F\) vanishes. For each \(z\in S\) there is a \textbf{single} \(h_z\in\operatorname{Ext}^2(P,Q)\) with
+\fitmath{h_z s=\operatorname{ev}_Q(z),\qquad
+                s h_z=\operatorname{ev}_P(z).                         \qquad(3)}
+ Choose the \(h_z\) linearly using a basis of \(S\). In particular,
+\fitmath{h_z\operatorname{ev}_P(z')
+                 = \operatorname{ev}_Q(z)h_{z'}                        \qquad(4)}
+ by associativity. Separate factorizations at the two endpoints would not justify (4).
+
+Here are details at the level of complexes. Take a bounded-below injective resolution \(I^\bullet\) of \(\mathcal O_\Delta\) on \(X\times X\) in sheaves of modules. For a vector bundle \(A\) put \(J(A)=p_{2*}(p_1^*A\otimes I^\bullet)\), an injective resolution of \(A\). Tensor with a finite locally free sheaf preserves injectives by exactness of its adjoint, and \(p_{2*}\) preserves them because \(p_2\) is flat. The derived direct image of the tensor with \(\mathcal O_\Delta\) is \(A\) in degree zero. The lifted diagonal map is natural for actual maps of bundles.
+
+Represent \(z\) by a map \(\mathcal O_\Delta\to I^\bullet[2]\). Applying the same kernel construction term by term gives the evaluation cocycle \(F\to\operatorname{Tot}J(F)[2]\), concentrated in horizontal displacement zero. The target before shifting is a bounded-below injective resolution of \(F\). Use horizontal differential induced by \(s\) and vertical differential multiplied by \((-1)^p\) on term \(p\). A zero evaluation is a total coboundary, so there is a degree-one cochain \(H\) with \(dH+Hd\) equal to this cocycle. Its displacement \(-1\) component \(P\to J^2(Q)\) is vertically closed, because there is no displacement \(-2\). Taking vertical cohomology in displacement zero now gives (3) with this same component. Both signs are positive because the vertical degree of the component is even.
+
+Equivalently, in the associated hyper-Ext spectral sequence the only columns are \(-1,0,1\). The incoming differential to \((0,2)\) can only be \(d_1\) from \((-1,2)\). The possible \(d_2\) from \((-1,2)\) lands in \((1,1)\), and no \(d_2\) reaches or leaves the middle column. A later extension of the filtration cannot undo the necessary boundary (3). The cochain proof also identifies the evaluation representative used in that assertion.
+
+\subsection{3. Two exterior-algebra bounds}
+
+Fix a slope \(D\), set \(V_k^\pm=(T_D\pm\lambda)U_k\), and let \(E\) be a quotient of \(V\). Write \(A_k,B_k\) for the images of \(V_k^+,V_k^-\) in \(E\), and \(Z\) for (2) projected to \(\bigwedge^2 E\). Then
+\fitmath{A_1+A_2=B_1+B_2=E,\qquad
+        Z(\mathcal K)= A_1\wedge B_1+A_2\wedge B_2.}
+ We use the following elementary facts. For two subspaces \(A,B\) of dimensions \(a,b\) meeting in dimension \(j\), the space \(A\wedge B\) has dimension \(ab-j(j+1)/2\), by choosing a basis of their intersection and completing in both spaces. If \(A,B\) are nonzero and their wedge space is nonzero, the smallest subspace supporting this wedge space is \(A+B\). Indeed a nonzero decomposable bivector recovers its two-plane by contraction. Every nonzero vector in either subspace lies in the span of factors of nonzero mixed wedges, as is seen by adding a vector with a nonzero wedge when necessary.
+
+\textbf{Five-dimensional quotient.} Suppose \(E=V/\langle w\rangle\), where \(w\) belongs to neither \(U_1\) nor \(U_2\). Then
+\fitmath{\operatorname{rank} Z\ge 6.             \qquad(5)}
+ All four dimensions are two or three. If a block has two distinct three-planes its wedge space already has dimension at least six. If a block has one three-plane and one two-plane which is not contained in it, the wedge space has dimension at least five. In case of equality its support has dimension four. The other block has a nonzero wedge space and its support adds the missing dimension, so it increases the wedge rank. This proves (5) in those cases.
+
+It remains to consider nested planes whenever one is three-dimensional. Some \(A_k\) and some \(B_j\) have dimension three. If no block contains two three-planes, the two larger planes are in different blocks and span \(E\), since the smaller planes are nested in the respective larger ones. The two wedge spaces are the full exterior squares of the larger planes, by the dimension formula. The larger planes meet in a line, so the exterior squares meet in zero and have total dimension six.
+
+Otherwise, after renumbering, \(A_1=B_1=C\) has dimension three. Both \(A_2\) and \(B_2\) surject onto \(E/C\). If either contains a nonzero vector of \(C\), wedging it with two lifts of a basis in the other produces two independent classes in \((C\wedge E)/\bigwedge^2 C\). One more wedge maps nontrivially to \(\bigwedge^2(E/C)\). Together with \(\bigwedge^2 C\) this gives six dimensions. In the remaining case \(A_2,B_2\) are complementary to \(C\). Write \(B_2\) as the graph of \(L:A_2\to C\). If \(L\ne0\), choose a basis \(a,b\) with \(La\ne0\). Mixed wedges give \(a\wedge La\) and \(b\wedge La+a\wedge Lb\), independent modulo \(\bigwedge^2 C\), as well as a wedge mapping to \(a\wedge b\) modulo \(C\). If \(L=0\), both original three-planes \(V_2^+,V_2^-\) are the preimage of the same two-plane and hence coincide. Their common space contains \(U_2\) by taking the difference of \(T_D+\lambda\) and \(T_D-\lambda\). It therefore equals \(U_2\) and contains \(w\), contrary to choice. This proves (5). In particular the unprojected \(Z_D\) has rank at least six.
+
+\textbf{Four-dimensional quotient.} Put \(E=V/H\), where \(H\) is a two-plane. Then
+\fitmath{\operatorname{rank} Z\ge2.                \qquad(6)}
+ If the rank is at most three and \(H\) contains a vector in neither \(U_1\) nor \(U_2\), at least one of the following holds.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(H=(H\cap U_1)\oplus(H\cap U_2)\) with both intersections lines.
+\item
+  Up to swapping signs or blocks, \(V_1^-=V_2^+=L\) and \(V_1^+=V_2^-=L'\).
+\end{enumerate}
+
+Here is a verification covering all dimensions. Each projected space has dimension between one and three. Assume the rank is at most three. If all four dimensions are at most two, all equal two since \(A_1+A_2=B_1+B_2=E\). If \(A_1\ne B_1\) their wedge rank is at least three, and equality gives support a three-plane. The second wedge is nonzero with support outside that three-plane, a contradiction. The same applies to the second block, so \(A_k=B_k\) in both blocks. The resulting complementary two-planes give rank two. The image of \(U_k\) is contained in \(A_k\) by subtraction of the two graph maps. The images of the \(U_k\) together span \(E\), so each has dimension two. This is case 1.
+
+Otherwise, by symmetry let \(A=A_1\) have dimension three, and put \(B=B_1,\ C=A_2,\ J=B_2\). If \(\dim B\ge2\), the only way to have rank at most three is \(B\subseteq A\) and \(A\wedge B=\bigwedge^2 A\). Since \(C+A=E\), the other wedge must be zero. Thus \(C=J\) is a line. Its preimage in \(V\) is both \(V_2^+\) and \(V_2^-\), hence equals \(U_2\) by subtraction and contains \(H\). This gives rank three but is excluded if \(H\) contains a vector outside both blocks.
+
+There remains \(\dim B=1\). Then \(J\) is a three-plane complementary to \(B\). If \(B\subseteq A\), the first wedge has dimension two and lies in \(B\wedge E\). If \(C\subseteq J\), the second wedge is in \(\bigwedge^2J\), disjoint from the first, and has dimension at least two. If \(C\not\subseteq J\), rank at most three forces \(C\) to be a line, with \(C\wedge J=C\wedge E\) of dimension three. The inclusion \(A\wedge B\subseteq C\wedge E\) forces \(C=B\), since two independent bivectors in \(A\wedge B\) determine two-planes intersecting precisely in \(B\). This contradicts \(A+C=E\).
+
+Finally if \(B\not\subseteq A\), the first wedge is \(B\wedge E\) of dimension three. Projecting \(C\wedge J\) modulo \(B\) forces \(C\subseteq B\), since \(J\) projects onto the three-dimensional quotient. Thus \(C=B\) and its preimage is \(V_1^-=V_2^+\). The map \((T_D+\lambda)^{-1}(T_D-\lambda)\) is unitary, as follows by diagonalizing the Hermitian \(T_D\). It maps \(U_1\) onto \(U_2\), so it maps their orthogonal complements onto one another as well. This gives the second equality in case 2 and completes (6).
+
+In case 2 one has \(V=L\oplus L'\) and \(Z_D(\mathcal K)=L\wedge L'\). For \textbf{any} two-plane \(H\) giving projected rank at most three, either \(H\subseteq L\) or \(H\subseteq L'\). In fact if the projected dimensions of \(L,L'\) are \(p,q\), their sum is at least four and the rank is \(pq-\binom{p+q-4+1}{2}\). For \(2\le p,q\le3\) this is at least four. A one-dimensional projection means its original three-plane contains \(H\).
+
+\subsection{4. Compatibility at a single arrow}
+
+Write \(Q=\bigoplus_i Q_i\), \(P=\bigoplus_j P_j\). For a fixed pair of summands let \(D=D_{Q_i}\), \(D'=D_{P_j}\), \(a=s_{ji}\), and \(h(z)=(h_z)_{ij}\). Define
+\fitmath{b(z)=\operatorname{tr}_{Q_i}(h(z)a)
+            =\operatorname{tr}_{P_j}(a h(z))\in\bigwedge^2 V .}
+ The equality follows from cyclicity of trace, since the degrees are 2 and 0. Naturality of the degree-one Hochschild action on \(a\) gives
+\fitmath{W\wedge b(z)=0,\qquad W=\operatorname{im}(T_{D'}-T_D).
+                                                                     \qquad(7)}
+ Indeed for each \(u\in V\), the scalar class \((T_{D'}-T_D)u\) kills \(a\) in \(\operatorname{Ext}^1(Q_i,P_j)\). Compose with \(h(z)\) and take trace. The same reason gives \(b(z)\wedge (Z_{D'}(z')-Z_D(z'))=0\), since the difference in (2) has a factor in \(W\). Taking the corresponding entry of (4), composing with \(a\), and tracing yields
+\fitmath{b(z)\wedge Z_D(z')=b(z')\wedge Z_D(z)
+                \quad (z,z'\in S).                                  \qquad(8)}
+ The slope \(D'\) may replace \(D\) in (8).
+
+Suppose \(D\ne D'\). The space \(W\) contains a vector \(w\) in neither \(U_1\) nor \(U_2\). To see this, the endomorphism \(\Theta^{-1}(D'-D)\) on first homology is rational and commutes with the complex structure, by the rational \((1,1)\) hypotheses. Its image on holomorphic tangents identifies with \(W\) via \(\Theta\). If this image lay in one eigenspace, the conjugate image would lie in the same real-eigenvalue summand. The nonzero rational image on homology would then consist of eigenvectors of a rational endomorphism with irrational eigenvalue. This is impossible. A complex vector space is not the union of two proper linear subspaces.
+
+Assume henceforth \(\operatorname{codim}_{\mathcal K} S\le2\). By (7), \(b(z)=w\wedge f(z)\) for a unique linear \(f:S\to E=V/\langle w\rangle\), using any lift in the wedge. Project \(Z_D\) to \(Z\) as in (5). Equations (5) and (8) imply
+\fitmath{\operatorname{rank}(Z|_S)\ge4,\qquad
+       f(z)\wedge Z(z')=f(z')\wedge Z(z)\quad\text{in }\bigwedge^3 E.  \qquad(9)}
+ The rank \(t\) of \(f\) is either zero or one. Here is the verification.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(t=2\) or \(3\), \(Z(\ker f)\) is annihilated by wedging with every element of \(\operatorname{im}f\). The dimension of the common kernel on bivectors is 1 for \(t=2\), and 0 for \(t=3\), by a basis calculation. This gives \(\operatorname{rank}(Z|_S)\le3\), a contradiction.
+\item
+  For \(t\ge4\) choose \(z_i\) such that \(e_i=f(z_i)\), \(1\le i\le t\), are a basis of the image, extended to a basis of \(E\). Write \(Z_i=Z(z_i)\). Reducing \(e_i\wedge Z_j=e_j\wedge Z_i\) modulo \(e_i\) shows that the reduction of \(Z_i\) is divisible by each \(e_j\), \(j\ne i\) among the first \(t\). There are at least three independent such vectors, so \(Z_i=e_i\wedge v_i\). Substitution gives \(v_i+v_j\in\langle e_i,e_j\rangle\) for \(i\ne j\). Fix a coordinate \(k\) in the extended basis. For the at least three indices \(i\le t\) different from \(k\), the \(k\)-coefficients of \(v_i\) are pairwise negatives and hence zero over \(\mathbb C\). Thus \(Z_i=0\) for all \(i\). Also \(Z(\ker f)=0\), contradicting (9).
+\end{itemize}
+
+If \(t=1\), let \(H\) be the preimage of \(\operatorname{im}f\) in \(V\). This is a two-plane containing \(w\), and \(b(S)\subseteq\bigwedge^2 H\). Substituting \(f(z)=\ell(z)e\) with \(e\ne0\) in (9) shows that \(Z_D(\ker\ell)\) projects to zero in \(\bigwedge^2(V/H)\). Hence \(Z_D(S)\) projects to a space of dimension at most one, and \(Z_D(\mathcal K)\) to one of dimension at most three. In particular, if \(S=\mathcal K\), (6) already excludes \(t=1\). The classification after (6) handles the two extra dimensions allowed in (1).
+
+\subsection{5. Traces and conclusion}
+
+At fixed slope \(D\), all incident arrows of different slopes have the following common restriction on \(b(S)\), independently of the maps or flat twists.
+
+\begin{itemize}
+\tightlist
+\item
+  If the exceptional equalities of case 2 in §3 hold at \(D\), then \(b(S)\subseteq\bigwedge^2 L\oplus\bigwedge^2 L'\). This space is disjoint from \(Z_D(\mathcal K)=L\wedge L'\), and \(Z_D(S)\) has dimension at least four by (5).
+\item
+  Otherwise, case 1 gives \(b(S)\subseteq U_1\wedge U_2\). The projection of \(Z_D(\mathcal K)\) to \(\bigwedge^2 U_1\) is surjective. In (2) use the first block and project the two linear maps to \(U_1\). They become \(T_{11}\pm\lambda\), with \(T_{11}\) the Hermitian diagonal block of \(T_D\), so both are invertible. The projection has rank three on \(\mathcal K\), hence at least one on \(S\). Thus \(Z_D(S)\) is not contained in \(U_1\wedge U_2\).
+\end{itemize}
+
+In both cases the indicated space contains the zero contributions as well. Sum the traces of (3) at all summands of slope \(D\), taking the \(P\) terms with plus sign and the \(Q\) terms with minus sign. Each same-slope arrow contributes equal and opposite traces and cancels. The result expresses
+\fitmath{\left(\sum_{j:D_{P_j}=D}\operatorname{rk}P_j
+       -\sum_{i:D_{Q_i}=D}\operatorname{rk}Q_i\right) Z_D(z)}
+ as a signed sum of different-slope contributions \(b(z)\). The preceding restrictions force the parenthesis to vanish for each slope. Section 1 gives \(\operatorname{ch}(F)=0\). Taking \(S=\ker(\operatorname{ev}_F|_{\mathcal K})\) proves (1).
+
+For sums of lines, a nonzero arrow of equal slope is invertible. Indeed its ratio line is numerically trivial, and a nonempty effective divisor has positive intersection against a high power of an ample class. Such an arrow can be split off as a contractible pair by invertible row and column operations. Repeating finitely many times leaves no nonzero same-slope entry. If a summand remains, taking the trace \textbf{at that summand alone} contradicts the same restrictions. Hence vanishing on \(S\) of codimension at most two forces the complex to be zero in the derived category. The stronger zero-object conclusion also applies when every term splits into lines after a common isogeny. Pull back the graphs, polarization and complex. Evaluation commutes with étale pullback by the Atiyah formula, and faithful flatness detects nonzero cohomology sheaves. In particular this covers sums of simple semihomogeneous bundles by \href{https://doi.org/10.1215/kjm/1250522574}{Mukai, Theorem 5.8}, since a simple block is the pushforward of a line under an isogeny and pulls back to a sum of translates. Finitely many isogenies admit a common refinement.
+
+\subsection{6. What changes with a third term}
+
+Let \(F^\bullet\) be a bounded complex of the same kind of bundles, with differential \(s\). The nonzero-character conclusion of (1) continues to hold if
+\fitmath{\begin{aligned}
+   \operatorname{Ext}^{r+1}(F^p,F^{p-r})&=0
+                         &&\text{for all }p\text{ and }r\ge2,\\
+   \operatorname{Ext}^{4}(F^p,F^{p-2})&=0
+                         &&\text{for all }p.
+ \end{aligned}                                                       \qquad(10)}
+ In particular for three terms \(A\to B\to C\) it suffices to check just \(\operatorname{Ext}^3(C,A)=\operatorname{Ext}^4(C,A)=0\).
+
+To prove the extension, in the total nullhomotopy of §2 kill all components of displacement \(-r\le-2\), starting at the most negative. At each step this component is vertically closed, as the evaluation cocycle is diagonal and lower components have been removed. Its vertical degree is \(r+1\), so the first line of (10) makes it vertically exact. Subtracting the total differential of a primitive removes it without changing lower components or the total coboundary. The surviving displacement \(-1\) gives a family of adjacent maps \(h_z\) of vertical degree two with
+\fitmath{Z(z)=s h_z+h_z s ,}
+ where \(Z(z)\) denotes the diagonal evaluation on all terms. As matrices in ordinary Ext the identity
+\fitmath{h_z Z(z')-Z(z)h_{z'}=h_z h_{z'}s-s h_z h_{z'}}
+ now replaces (4). The second line of (10) kills each product \(h_z h_{z'}\), so the argument of §§3--5 applies entrywise. Traces are summed with the alternating signs of the degrees.
+
+These sufficient conditions make two distinct issues explicit. Without the first line, an incoming \(d_2\) from displacement \(-2\) can change the middle column. Without the second, a product of two adjacent homotopies can obstruct (4). The argument does not treat arbitrary three-term complexes. Any three-term candidate of nonzero character passing the restricted test must have at least one of the indicated endpoint Ext groups nonzero. This necessary condition alone supplies no positive example.
+
+\subsection{7. Two further tests}
+
+\textbf{A trace test on four-dimensional quotients.} Let \(S\) be any subspace of \(HH^2\) evaluating to zero on the complex. Use (2) in its natural extension to all of \(HH^2\), the exterior square of the degree-one evaluation. At every slope \(D\) with nonzero alternating rank, and for every four-dimensional quotient \(E\) of \(V\), the projection of \(Z_D(S)\) is a proper subspace of \(\bigwedge^2E\).
+
+Indeed (7) and (8) still apply. Write \(Z,b_E\) for the projections of \(Z_D,b\) to \(\bigwedge^2 E\). If \(Z:S\to\bigwedge^2 E\) were onto, (8) and perfection of the wedge pairing on \(\bigwedge^2E\) would imply \(\ker Z\subseteq\ker b_E\). Thus every different-slope contribution would factor as \(b_E=M_b Z\) with \(M_b\) selfadjoint for that pairing. Its image is totally isotropic, since (7) makes every element of \(b(S)\) divisible by one fixed nonzero vector before projection. Hence \(M_b^2=0\), giving trace zero. The alternating trace at slope \(D\) would express a nonzero multiple of the identity on \(\bigwedge^2 E\) as a signed sum of trace-zero operators. This contradiction proves the test.
+
+\textbf{A single imaginary-quadratic pair.} Now let the dimension be \(g\ge6\), with only a polarization and no real multiplication assumed. Let \(G^\pm\) be the two graphs on all of \(V\), with a common real \((1,1)\)-shift allowed as in the application. Write \(\mathcal K_1=G^+\wedge G^-\). For the same class of two-term complexes with nonzero character, or the longer ones under (10), one has
+\fitmath{\dim\operatorname{ev}_F(\mathcal K_1)
+                 \ \ge\ \binom g2-g-1 .                             \qquad(11)}
+ Thus a character in the shifted span of the two exponentials \(e^{\pm\lambda\Theta}\) forces at least eight independent classes in the semiregularity kernel at \(g=6\). The proof allows any nonzero purely imaginary \(\lambda\).
+
+To see this, take \(S=\ker(\operatorname{ev}_F|_{\mathcal K_1})\) and a slope \(D\) with nonzero alternating rank. Such a slope exists by the character formula. Since \(T_D\pm\lambda\) are both invertible, \(Z_D(\mathcal K_1)=\bigwedge^2V\). Put \(A=Z_D(S)\) and \(m=\dim A\). We show that \(m\le g+1\), which implies (11). Suppose \(m\ge g+2\). At each incident different-slope arrow with \(b\ne0\) choose any nonzero \(w\) in \(W\) of (7). Again \(b=w\wedge f\) in the sense of §4 and the compatibility in (9) holds. The projection of \(A\) modulo \(w\) has dimension at least \(m-(g-1)\ge3\). The basis proof in §4 works in arbitrary dimension and shows that if \(\operatorname{rank} f\ge2\), this projection has dimension at most three. If \(\operatorname{rank}f=1\), the plane \(H\) from §4 satisfies \(b(S)\subseteq\bigwedge^2H\) and the projection of \(A\) modulo \(H\) has dimension at most one.
+
+First suppose an arrow has \(\operatorname{rank} f\ge2\). Then \(m=g+2\) and \(w\wedge V\subseteq A\) by equality in the projection bound. Every other such arrow has its chosen vector proportional to \(w\), since two independent vectors would give a sum of dimension \(2g-3>g+2\) in \(A\). Every plane of a rank-one contribution contains \(w\) as well. Otherwise \(w\wedge V\) alone projects to dimension \(g-3>1\) modulo this plane. All contributions therefore lie in \(w\wedge V\), contradicting the alternating trace, which forces their span to contain \(A\).
+
+It remains to consider only rank-one contributions. If two of their planes \(H,H'\) are disjoint, the intersection of \(H\wedge V\) and \(H'\wedge V\) is \(H\wedge H'\), of dimension four. The simultaneous projection of \(A\) modulo the two planes has rank at most two. Thus \(m\le6\), a contradiction. The planes are therefore pairwise intersecting. Such a family either contains a common line or lies in a three-plane. Indeed two distinct planes span a three-plane and meet in a line. Any further plane missing the line must lie in their span, since it meets them in distinct lines. Once such a plane exists, any plane outside their span meeting both original planes can meet their span only in their common line, and therefore misses that further plane. In the common-line case all contributions lie in the exterior products of that line with \(V\), of dimension \(g-1\). In the three-plane case they lie in its exterior square, of dimension three. Both contradict the trace condition. This proves (11).
+
+\subsection{8. Scope and checks}
+
+The argument applies directly to the rank-six and rank-31 constructions with line-bundle presentations. All flat twists, pullbacks through isogenies, and extra maps whose differences are pulled from elliptic or surface quotients are covered. In particular neither changing only a presentation matrix nor allowing semihomogeneous summands in its two terms can make these characters pass the restricted degree-two test. If a rational two-form twist is used, the shifted statement requires that twist to be a real \((1,1)\)-class. A general smooth two-form need not meet this hypothesis.
+
+The weaker conclusion that full vanishing on \(\mathcal K\) is impossible has a shorter check. In dimension five each projected space has dimension at least two, and at least one of the two \(A\)-spaces has dimension three. Its mixed wedge has dimension at least three, with equality only when the other plane in the block is contained in it. The remaining block then adds a dimension by support. In dimension four a mixed wedge space of dimension one is supported on a two-plane, and a zero mixed wedge with both factors nonzero is supported by a common line of factors. Two blocks of total wedge rank at most one cannot span the four-dimensional quotient. These bounds of four and two, respectively, suffice in (9) and the rank-one case for \(S=\mathcal K\), even without irrationality. The fuller classifications above are used for the quantitative bound.
+
+The result concerns a class of resolutions. It leaves open the existence of other objects satisfying the degree-two criterion and the algebraicity of generic Weil classes. The arguments are mathematical deductions, with no machine verification, independent certification or priority claim.
+
+\clearpage
+\hypertarget{entry71}{}
+\section{Part II · Exterior products in the kernel of evaluation}
+\subsection{Results and scope}
+
+The common homotopy is essential. The proof below uses its trace identities to strengthen both quantitative conclusions. The term \emph{supplement} below refers to Part I.
+
+\begin{itemize}
+\tightlist
+\item
+  In the real quadratic sixfold setting of the supplement, the lower bound in (1) increases from three to \textbf{four}.
+\item
+  If every effective summand slope preserves both eigenspaces, the lower bound increases to \textbf{six}. A line bundle attains it for the unshifted test.
+\item
+  For the single pair of graphs in dimension \(g\ge6\), the lower bound in (11) increases to \textbf{\(\binom{g-1}{2}\)}. At \(g=6\) this gives \textbf{ten}.
+\end{itemize}
+
+The hypotheses for nonzero Chern character, the allowed common shifts and the longer-complex assumptions (10) remain as in the supplement. An effective slope is the actual slope after subtraction of the common shift. The proofs also apply at a single summand with no nonzero same-slope arrows. Consequently the two-term conclusions for nonzero sums of lines and for bundles splitting into lines after a common isogeny hold with the strengthened bounds. The semiregularity conclusions require the corresponding restrictions on the character. These are proposed mathematical deductions, with no formal certification or claim of priority.
+
+\subsection{1. An abstract trace relation}
+
+Fix one slope with nonzero alternating rank. For a subspace \(S\) of classes evaluating to zero, put \(Z=Z_D|_S\), \(A=Z(S)\subseteq\bigwedge^2 V\), and \(m=\dim A\). Absorb the incidence signs and the reciprocal of the alternating rank into the different-slope contributions of §§4--5 of the supplement. Discard zero contributions. The resulting linear maps satisfy
+\fitmath{Z=\sum_i b_i,\qquad b_i(S)\subseteq w_i\wedge V,\qquad
+ b_i(z)\wedge Z(z')=b_i(z')\wedge Z(z).                  \qquad(A)}
+ Here each \(w_i\) is a fixed nonzero vector. In the two-block application it can be chosen to have nonzero components in both blocks by rationality of the slope difference. No such rationality is needed in §§1--3 below.
+
+\textbf{Lemma.} Over \(\mathbb C\), if (A) holds and \(m\ge6\), there is a nonzero \(w\) such that \(A\subseteq w\wedge V\). Consequently
+\fitmath{m\le\max(5,\dim V-1).                \qquad(B)}
+
+
+Here are the elementary facts used in the proof. For any subspace \(H\) let \(q_H\) denote projection on exterior powers induced by \(V\to V/H\). Write \(q_w\) for \(q_{\langle w\rangle}\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(b_i\) has rank one then \(b_i(z)=\ell(z)h_1\wedge h_2\) for a two-plane \(H=\langle h_1,h_2\rangle\). The last part of (A) gives \(q_H Z(\ker\ell)=0\). Hence \(\dim q_H A\le1\). If \(q_H A\ne0\), then \(\ker(q_H Z)=\ker b_i\).
+\item
+  Write \(w=w_i\), \(E=V/\langle w\rangle\), \(b_i=w\wedge f\) for a map \(f\) to \(E\), and \(P=q_w Z\). Compatibility gives
+\fitmath{f(z)\wedge P(z')=f(z')\wedge P(z).   \qquad(C)}
+ If \(t=\operatorname{rank}f\ge2\), then \(\operatorname{rank}P\le3\). Indeed, \(P(\ker f)\) is annihilated by wedging with the image of \(f\). This common kernel on bivectors has dimension one for \(t=2\), and zero for \(t\ge3\). This proves the bound for \(t=2,3\). For \(t\ge4\) take \(f(z_j)=e_j\) forming a basis of the image. Modulo \(e_j\), the bivector \(P(z_j)\) is divisible by each of the other \(e_k\), hence vanishes. Put \(P(z_j)=e_j\wedge u_j\). Equation (C) gives \(u_j+u_k\in\langle e_j,e_k\rangle\) for distinct indices. In a basis extending the \(e_j\), each coordinate outside its own index is zero, since at least three coefficients for that coordinate are pairwise negatives. Thus \(P=0\). This last calculation also proves the following fact used below. If \(C\subseteq E\) has dimension at least four and \(U\colon C\to\bigwedge^2E\) satisfies \(U(a)\wedge a'=U(a')\wedge a\), then \(U=0\), by taking \(f\) to be the inclusion.
+\item
+  If \(t\ge2\) and \(P(S)\) has dimension three, its members cannot all have a common nonzero factor \(e\). Otherwise write \(P=e\wedge R\), where \(R\) takes values in \(E/\langle e\rangle\) with rank three. Equation (C) becomes \(\bar f(z)\wedge R(z')=\bar f(z')\wedge R(z)\), with bars denoting reduction modulo \(e\). Hence \(\bar f\) kills \(\ker R\) and induces a map \(L\) on \(\operatorname{im}R\) with values in the quotient. For independent \(a,b\) in this image the identity \(L(a)\wedge b+a\wedge L(b)=0\) forces \(L(a)\in\langle a,b\rangle\) by wedging with \(a\). Varying \(b\) shows that \(L\) is scalar, and then the identity forces that scalar to be zero. This contradicts \(t\ge2\). In particular in the rank-three case (C) gives \(b_i(\ker P)=0\).
+\item
+  If \(C\subseteq E\) has dimension three and \(U\colon C\to\bigwedge^2E\) satisfies \(U(a)\wedge a'=U(a')\wedge a\), then \(U(C)\subseteq\bigwedge^2 C\). To see this, split \(E=C\oplus N\). The component in \(\bigwedge^2 N\) vanishes by comparing the coefficients of two independent \(a,a'\) in \(C\otimes\bigwedge^2N\). Contract the mixed component against each functional on \(N\). The resulting map \(L\colon C\to C\) satisfies the identity in fact 3, so it vanishes as well. Choosing a volume form identifies \(\bigwedge^2 C\) with \(C^*\), and the displayed identity says that \(U\) is symmetric. For every functional \(\gamma\) on \(E\) the endomorphism \(a\mapsto\iota_\gamma U(a)\) of \(C\) has trace zero. Indeed the map \(\iota_\gamma\colon\bigwedge^2 C\to C\) is skew in this identification. The product of a skew matrix and a symmetric matrix has zero trace.
+\end{enumerate}
+
+\subsection{2. Proof of the lemma}
+
+\textbf{A large intersection with a fixed factor.} Suppose first that \(B=A\cap(w\wedge V)\) has dimension \(r\ge4\) for some \(w\ne0\). Write \(B=w\wedge C\) for \(C\subseteq E=V/\langle w\rangle\). Choose a linear section \(a\mapsto z_a\) with \(Z(z_a)=w\wedge a\), using any lift of \(a\) in this expression. For every \(i\), (A) shows that \(U_i(a)=q_w b_i(z_a)\) satisfies the relation of fact 2, so \(U_i=0\). For \(w_i\) independent of \(w\) this gives \(b_i(z_a)\in\langle w\wedge w_i\rangle\). The kernel of this map on \(C\) has dimension at least three. For each \(a\) in this kernel, (A) gives \(q_w b_i(z)\wedge a=0\) for all \(z\in S\). Divisibility by three independent vectors forces \(q_w b_i=0\). This is automatic for \(w_i\) proportional to \(w\). Summation gives \(A\subseteq w\wedge V\), as desired.
+
+\textbf{An arrow of rank at least two.} Assume now that every such intersection has dimension at most three and some \(b_i\) has rank at least two. Write \(w=w_i\). By fact 2 and \(m\ge6\), necessarily \(m=6\), \(\dim B=3\) and \(\dim q_w A=3\). Fact 3 excludes a common factor in \(q_w A\). The same conclusions hold for the direction of any contribution of rank at least two.
+
+Write \(B=w\wedge C\) as before, let \(D_0\subset V\) be the four-dimensional inverse image of \(C\), and take the same kind of linear section. For a covector \(\beta\) with \(\beta(w)=1\) define
+\fitmath{M_j^\beta(a)=\overline{\iota_\beta b_j(z_a)}\quad
+              \text{in }E=V/\langle w\rangle.}
+ The difference between the maps for two choices of \(\beta\) takes values in \(C\) and has trace zero by fact 4 applied to \(U_j(a)=q_w b_j(z_a)\). Thus to show that \(M_j^\beta\) takes values in \(C\) and has trace zero, one may choose \(\beta\) separately for each \(j\).
+
+\begin{itemize}
+\tightlist
+\item
+  A contribution of rank at least two with direction \(w\) vanishes on the section by fact 3. A rank-one contribution with plane \(H\) containing \(w\) also vanishes there by fact 1, since \(q_w A\) has no common factor and thus \(q_H A\ne0\).
+\item
+  If a rank-one plane \(H\) misses \(w\), then \(\dim q_H B\le1\). Equivalently the image of \(H\) in \(E\) meets \(C\) in at least two dimensions, so \(H\subseteq D_0\). Here \(\dim q_H B=1\). By fact 1 the map \(M_j^\beta\) kills the image of \(H\) in \(C\), and its image lies in that same plane. Its trace is zero.
+\item
+  Let \(v=w_j\) be a direction independent of \(w\) of a contribution of rank at least two. Then \(w\wedge v\in B\). Otherwise \(q_v B\) would be a three-dimensional space with common factor the image of \(w\), contradicting fact 3 for \(q_v A\). Choose \(\beta(v)=0\). Now \(M_j^\beta\) takes values in the line generated by \(\bar v\in C\), and it kills that line since \(b_j\) vanishes on \(\ker(q_v Z)\) by fact 3. Its trace is zero.
+\end{itemize}
+
+With a single fixed \(\beta\), summing the maps gives the identity of \(C\) by (A). Its trace is three, a contradiction.
+
+\textbf{Only rank-one contributions.} For two disjoint planes \(H,H'\) in this family,
+\fitmath{(H\wedge V)\cap(H'\wedge V)=H\wedge H',\qquad
+  \operatorname{rank}((q_H,q_{H'})|_A)\le2.}
+ Hence \(m\le6\), with equality forcing \(H\wedge H'\subseteq A\). Put \(D_0=H\oplus H'\). Every other plane \(J\) must lie in \(D_0\). Otherwise the images of \(H,H'\) modulo \(J\) would be nonzero and jointly span at least three dimensions. Their mixed wedge would have dimension at least two, contrary to fact 1. Therefore \(A\subseteq\bigwedge^2 D_0\) by (A), and equality follows from dimensions.
+
+This equality is impossible. The wedge pairing on \(\bigwedge^2D_0\) is perfect after choosing a volume form. By compatibility, each \(b_i\) kills \(\ker Z\) and induces a selfadjoint operator on \(\bigwedge^2D_0\) with isotropic image. Each such operator squares to zero. Their sum cannot be the identity, by trace.
+
+If the planes are pairwise intersecting, either they share a common line or they all lie in a three-plane. Indeed two distinct ones span a three-plane and meet in a line. A third plane missing that line meets the first two in distinct lines and lies in their span. Then any plane outside this span meeting the first two can meet the span only in their common line and must miss the third. In the common-line case (A) gives the lemma. In the three-plane case \(m\le3\). This completes the proof.
+
+\subsection{3. The single pair of graphs}
+
+For any linear space of tests \(K\) and \(S=\ker(\operatorname{ev}_F|_K)\), at a slope where (A) holds,
+\fitmath{\dim\operatorname{ev}_F(K)
+       =\operatorname{codim}_K S\ge\dim Z_D(K)-\dim Z_D(S).       \qquad(D)}
+ For \(K=G^+\wedge G^-\) on all of \(V\), the two degree-one evaluation maps are invertible because the effective slope operator is Hermitian and the parameter is nonzero purely imaginary. Thus \(Z_D(K)=\bigwedge^2 V\). When \(g\ge6\), (B) and (D) give \(\binom g2-(g-1)=\binom{g-1}2\). For the abstract trace relation the dimension bound is attained by \(A=w\wedge V\) with one contribution equal to \(Z\). This example makes no assertion about realizability by a complex of bundles.
+
+\subsection{4. The two real places}
+
+Take \(V=U\oplus W\) with both summands three-dimensional and orthogonal, and \(K=\mathcal K\) as in the supplement. Write \(T\) for the effective Hermitian slope operator at the chosen slope. The letter \(W\) here denotes the second block, independently of the notation for slope differences in the supplement.
+
+\textbf{When the slope mixes the blocks.} Put \(J=(T+\lambda I)^{-1}(T-\lambda I)\). This operator is unitary because \(T\) is Hermitian and \(\lambda\) is purely imaginary. Since \(I-J\) is invertible and \(T=\lambda(I+J)(I-J)^{-1}\), the operator \(J\) preserves the two blocks exactly when \(T\) does. Applying \(\bigwedge^2(T+\lambda I)^{-1}\) to \(Z_D(K)\) gives
+\fitmath{U\wedge JU+W\wedge JW.}
+ Write \(k=\dim\operatorname{pr}_W(JU)\). Then \(\dim\operatorname{pr}_U(JW)=k\), since \(JW=(JU)^\perp\) and the orthogonal complement of \(\operatorname{pr}_U(JW)\) inside \(U\) is \(U\cap JU\). Both mixed wedge spaces have dimension \(9-\binom{4-k}{2}\) by the intersection formula of §3 of the supplement. Their intersection lies in \(U\wedge W\), where it belongs to
+\fitmath{(U\otimes\operatorname{pr}_W(JU))
+       \cap (\operatorname{pr}_U(JW)\otimes W)
+       = \operatorname{pr}_U(JW)\otimes\operatorname{pr}_W(JU).}
+ Consequently the lower bounds for \(\dim Z_D(K)\) at \(k=1,2,3\) are \(11,12,9\), respectively. By (B), \(m\le5\) on a sixfold. This proves the lower bound four via (D) in every case with \(k>0\).
+
+\textbf{When the chosen slope preserves the blocks.} Now \(Z_D(K)=\bigwedge^2U\oplus\bigwedge^2 W\) has dimension six. Write \(Z=(\alpha,\delta)\) in this decomposition. We prove \(m\le2\) using the directions in (A). For one contribution write
+\fitmath{b=(a+c)\wedge(x+y),\qquad
+  p=a\wedge x,\quad q=c\wedge y,\quad M=a\otimes y-x\otimes c,}
+ where \(a\in U,c\in W\) are fixed nonzero vectors and \(x,y\) are linear maps on \(S\) with values in \(U,W\), respectively. This representation exists since division by the fixed factor gives a linear map to the quotient and one may choose a linear lift. The components of \(b\) in bidegrees \((2,0),(0,2),(1,1)\) are \(p,q,M\).
+
+Choose \(\eta\in W^*\) with \(\eta(c)=1\) and put \(\Psi=a\eta(y)-x\). The \((3,1)\) part of (A), contracted in the second block by \(\eta\), gives
+\fitmath{\Psi(z)\wedge\alpha(z')=\Psi(z')\wedge\alpha(z),
+       \qquad p=-a\wedge\Psi .                             \qquad(E)}
+ The \((2,2)\) part gives
+\fitmath{p(z)\otimes\delta(z')+\alpha(z')\otimes q(z)
+  =p(z')\otimes\delta(z)+\alpha(z)\otimes q(z').            \qquad(F)}
+ Both signs in (F) are positive because the pure components have even degree.
+
+Fix a volume form on \(U\) to identify \(\bigwedge^2 U\) with \(U^*\) by the wedge pairing. Write \(B=\operatorname{im}\alpha\subseteq U^*\), with annihilator \(B^\perp\subseteq U\). By (E), \(\Psi\) induces a symmetric map \(B\to U/B^\perp=B^*\). Indeed \(\Psi(\ker\alpha)\) pairs trivially with all of \(B\), and the induced bilinear form is symmetric.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(\dim B=3\), then \(p\) factors through \(\alpha\) by an endomorphism of \(B\) with trace zero. The induced map \(B\to B^*\) is symmetric and \(-a\wedge(-)\colon B^*\to B\) is skew. Applying this to all contributions contradicts \(\sum_i p_i=\alpha\). Interchanging blocks gives \(\operatorname{rank}\alpha,\operatorname{rank}\delta\le2\).
+\item
+  If \(\dim B=2\) and \(B=a\wedge U\), the same trace-zero conclusion holds for this contribution on \(B\). In fact \(B^\perp=\langle a\rangle\) and \(-a\wedge(-)\) descends to the skew map \(U/\langle a\rangle\to B\).
+\end{itemize}
+
+Suppose now \(m\ge3\). By interchanging the blocks if necessary, \(\operatorname{rank}\alpha=2\), and there exists \(z_0\in\ker\alpha\) with \(\delta(z_0)\ne0\). Because \(\sum_i q_i=\delta\), choose one contribution with \(q(z_0)\ne0\). Equation (F) becomes
+\fitmath{p(z)\otimes\delta(z_0)-p(z_0)\otimes\delta(z)
+                           =\alpha(z)\otimes q(z_0).}
+ The left side belongs to \((a\wedge U)\otimes\bigwedge^2W\). Therefore \(B\subseteq a\wedge U\), hence equality by dimension. The second bullet shows \(p=P\alpha\) with \(\operatorname{tr}P=0\), so \(p(z_0)=0\). The last display forces \(P\) to be a nonzero scalar on \(B\), by applying a functional taking value one on \(\delta(z_0)\) and using \(q(z_0)\ne0\). This is impossible. We have proved \(m\le2\). Equation (D) now gives the lower bound four in the remaining case.
+
+\textbf{When every effective slope preserves the blocks.} Each nonzero difference of slopes has image meeting both blocks in nonzero subspaces. Indeed the image is a direct sum of its two block images, and the rationality argument of §4 of the supplement rules out a single nonzero block. Equation (7) of the supplement forces each \(b_i\) to be divisible by one nonzero vector from each block. Thus \(\sum_i b_i\) lies in \(U\wedge W\), whereas \(Z\) lies in \(\bigwedge^2U\oplus\bigwedge^2 W\). It follows that \(Z=0\) on \(S\), proving the bound six by (D). For the unshifted test the line \(\mathcal O_X\) alone has evaluation image exactly \(\bigwedge^2 U\oplus\bigwedge^2 W\). This establishes sharpness for this class of tests and objects without the additional restriction on the Chern character.
+
+\subsection{5. Changes of scale and shift}
+
+The same estimates hold for parameters \(\lambda_j=i b_j\) with different \(b_j>0\) at the two real places. On \(V\) set \(B_0=b_1 I_U\oplus b_2 I_W\). Apply \(B_0^{-1/2}\) to the output of degree-one evaluation and put \(u=B_0^{-1/2}v\) in the input block. The graph maps become
+\fitmath{B_0^{-1/2}(T\pm iB_0)B_0^{-1/2}
+     =B_0^{-1/2}TB_0^{-1/2}\pm iI .}
+ The new middle operator is Hermitian. Applying the same change of output coordinates to exterior powers preserves (A), dimensions and the property that a vector has a nonzero component in both blocks. The proof of nonvanishing of both components uses the original rational difference before changing coordinates.
+
+Similarly the common shift may be any real \((1,1)\)-class for these complex-linear estimates. Each effective slope remains Hermitian and their differences remain rational, because the shift cancels. This is a statement about graph tests and the corresponding exponential formula. Rationality can still matter for a separate arithmetic or deformation problem. The spinor comparison is with \href{https://arxiv.org/pdf/2509.23079\#page=38}{Markman, equation (11.1.2)}. A rational positive parameter gives the same scale at both places. A totally positive parameter in the real quadratic field permits different scales. Arbitrary positive real scales do not by themselves define a number field.
+
+\subsection{6. Critical review of the supplement}
+
+\textbf{Conventions and the application.} The decomposition into orthogonal three-planes follows from the selfadjoint action and conjugate multiplicities on rational homology. The polarization, slopes, contractions and Chern classes must all use the same comparison between rational cohomology and \(H^1(\Omega_X^1)\). One can take the algebraic first Chern class of a line to agree with its Atiyah class and include the same Tate normalization in the polarization and in a common shift. A global change of sign in the contraction convention also changes the sign used for the shift. With the stated convention the shifted evaluation has the sign \(D-C\).
+
+For perfect complexes the identity
+\fitmath{\sigma_F(\operatorname{ev}_F(z))=z\cdot\operatorname{ch}(F)}
+ is precisely the diagram of \href{https://arxiv.org/pdf/math/0606730\#page=31}{Buchweitz--Flenner, Proposition 6.2.1, Corollary 6.3.2 and Theorem 6.4.2} after matching conventions. This is a preferable direct reference for the application. \href{https://arxiv.org/pdf/2011.10207\#page=3}{Huang, Theorem A} identifies evaluation via the Atiyah class, while \href{https://arxiv.org/pdf/2011.10207\#page=8}{Lemma 3.2} states a vanishing implication. The full diagram supplies the stronger identity. Todd corrections vanish on an abelian variety. Each exponential has an annihilating graph in each block, and anticommutation kills the mixed products. Translation and tensoring by a flat line act trivially on degree-one Hochschild classes, the latter because the line has zero Atiyah class. A compatible equivariant structure therefore fixes the evaluated classes. This rules out injectivity of the \textbf{ordinary map restricted to invariant Ext}, in the sense of \href{https://arxiv.org/pdf/2604.00511\#page=5}{Perry, Definition 2.6}. The Hochschild target of the equivariant category itself can contain further components. Failure of weak equivariant semiregularity does not follow from this argument.
+
+\textbf{Scalar evaluations, §1.} The proof covers nonsimple bundles. Taking determinants puts the residual translations in a fixed finite group modulo the stabilizer, and divisibility of \(X(\mathbb C)\) kills the homomorphism to this group. The family of determinant ratios can be constructed directly on the product using addition and the first projection. There is no need to choose a family of the original twists. In the base-change step it is the vector bundle of internal Hom on the product whose direct image is locally free on the parameter space. Fiberwise isomorphism gives constant cohomology dimensions. The lift of the identity is invertible after shrinking because the projection from the product is proper. Differentiating with respect to translation has the multiplier \(r\) on the bundle and multiplier one on the determinant ratio. Triviality of the cotangent bundle then gives the claimed class equality. This argument uses neither semisimplicity nor a flat splitting of a unipotent extension.
+
+\textbf{One homotopy and the spectral sequence, §2.} The kernel resolution is legitimate in all sheaves of modules. Tensoring with a vector bundle has the exact left adjoint given by tensoring with its dual, and flat pullback is left adjoint to direct image. Hence the indicated functors preserve injectives. The diagonal input has no positive derived direct images after tensoring with the pulled-back bundle since the second projection restricts to an isomorphism on the diagonal. The total target is bounded below and injective termwise, so the Hom complex computes the desired morphisms. A representative \(\mathcal O_\Delta\to I[2]\) acts diagonally on every actual bundle map. The even shift contributes no extra column sign. For a cochain of total degree one the Hom differential is \(dH+Hd\). In displacement \(-1\) the vertical degree is two, and in displacement zero the two horizontal terms are \(s h\) and \(h s\), both positive. There is no displacement \(-2\) for two terms. Thus both factorizations use the very same \(h\), which justifies (4). On the spectral sequence the only incoming boundary to \((0,2)\) is \(d_1\) from \((-1,2)\). An outgoing \(d_2\) from that source could affect a surviving class in the left column but cannot create another boundary in the middle. The direct cochain argument also verifies the needed representative of evaluation.
+
+\textbf{Small quotients and incidence, §§3--5.} One verifies the formula \(ab-j(j+1)/2\) by separating the common basis vectors in the two factors. In dimension five the only complementary equal two-planes left over in the final case lift to a common three-plane containing the quotient direction. Subtracting the graph maps identifies it with one of the original blocks, contradicting the mixed direction. In dimension four the nested three-plane case with a zero second wedge indeed requires identical one-dimensional factors on that side and hence forces the quotient kernel into one block. A complementary line in the last case gives the swapped three-planes by unitarity. In that case the full mixed image has dimension nine, and the projected rank at most three forces the quotient kernel into one of those three-planes. For ranks two and three of the divided contribution the common annihilator bounds in (9) are respectively one and zero. For rank at least four the coefficient comparison in fact 2 above is valid. For rank one the projection through the preimage two-plane loses the entire kernel of the scalar coefficient. The graph shifts cancel in (7). In (8) the equality of the two traces is sign-free in degrees zero and two, and the replacement of the other endpoint slope is legitimate by (7). The cancellation at a fixed slope requires summing traces with alternating signs. A zero total Chern character alone need not imply vanishing of each alternating rank.
+
+\textbf{Line cancellation and isogenies, §5.} A nonzero entry between lines of the same slope is an isomorphism. Row and column operations split a contractible summand, and the finite reduction leaves a valid single-summand trace relation if anything survives. The common étale pullback for simple semihomogeneous bundles follows from \href{https://www.cambridge.org/core/journals/moduli/article/semihomogeneous-vector-bundles-on-abelian-varieties-moduli-spaces-and-their-tropicalization/6C9081AB500C372415662A2B2ED3339D}{Mukai\textquotesingle s characterization, also stated in Theorem 2.6 of Gross and collaborators}. Pullback identifies the spaces of invariant tangent vectors and \(H^1(\mathcal O)\), and the Atiyah class pulls back compatibly. The kernel of evaluation downstairs thus maps into the kernel upstairs, which is the correct direction for the lower bound. Faithful flatness detects nonzero cohomology sheaves. This extension makes no claim of a line splitting for arbitrary nonsimple bundles.
+
+\textbf{Longer complexes, §6.} The descending removal of lower components is justified because the first remaining component at displacement \(-r\) has vertical degree \(r+1\), and a primitive has total degree zero. Its total differential changes only this and the next displacement. After this removal the surviving adjacent maps have even vertical degree. Associativity gives exactly \(h_z h_{z'}s-s h_z h_{z'}\) as the error in (4). The second line of (10) kills the products, so the alternating trace argument carries through. One can weaken this second condition to vanishing of the relevant Yoneda products of the chosen adjacent maps. For three terms the first line removes a possible incoming \(d_2\) and the second removes a different error. There is no claim for unrestricted three-term complexes.
+
+\textbf{Additional tests and scope, §§7--8.} The four-dimensional trace test uses a perfect pairing only after surjectivity of the projected image is assumed. Selfadjointness and isotropy then force square zero, precisely as in §2 above. The original estimate (11) follows from the stated counting argument, including the strict inequality \(2g-3>g+2\) for \(g\ge6\). The new estimate (B) handles the boundary cases missed by that counting. The comparison with \href{https://www.preprints.org/manuscript/202611.0672}{\emph{Secant Objects for Weil Classes on Abelian Varieties}, Theorem 37 and Remark 29} concerns the exclusion of simple isogeny blocks in the setting of that paper. Its hypotheses should travel with that citation. The present review treats the general proof and its conditional applications. The individual rank-six and rank-31 presentation matrices and their Chern characters were outside the reviewed input. Neither nonexistence of other semiregular objects nor a conclusion on the algebraicity of generic Weil classes follows.
+
+The source argument is reproduced in Part I with the hypotheses stated there.
+
+\subsection{7. A weaker sufficient criterion for longer complexes}
+
+The proof only needs compatibility after composition with the individual arrow and taking its trace. This permits a refinement of (10). In the bounded hyper-Ext spectral sequence from the supplement, write
+\fitmath{E_1^{a,b}=\bigoplus_p\operatorname{Ext}^b(F^p,F^{p+a})
+       \quad\Longrightarrow\quad \operatorname{Ext}^{a+b}(F,F).}
+ In each term group together all summands of the same slope, writing \(F^p=\bigoplus_i F^p_i\). These groups have scalar evaluation by direct sum, which is all the argument needs from the decomposition. Write \(s^p_{ji}\) for the component of \(s^p\) from \(i\) to \(j\).
+
+The conclusions depending on a nonzero alternating rank remain valid under the following two assumptions together.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every differential \(d_r\) entering \(E_r^{0,2}\) for \(r\ge2\) vanishes. It suffices that the source groups \(E_2^{-r,r+1}\) vanish.
+\item
+  For each \(p,i,j,k\), at least one of the following holds.
+\fitmath{s^{p+1}_{kj}s^p_{ji}=0,\qquad
+   \operatorname{Ext}^4(F^{p+2}_k,F^p_i)=0.                   \qquad(G)}
+
+\end{enumerate}
+
+To prove this, observe that the diagonal representative of a vanishing evaluation is an actual total cocycle and a total boundary. Its vertical cohomology class is a \(d_1\)-cycle. It has no outgoing higher differential because it already has a closed lift, and its image at infinity is zero. The first assumption forces its \(E_2\) class to vanish. We may therefore choose a linear family of \(d_1\)-primitives \(h^p_z\in\operatorname{Ext}^2(F^{p+1},F^p)\). The column differential with this total degree is the anticommutator, so
+\fitmath{Z^p(z)=h_z^p s^p+s^{p-1}h_z^{p-1}.}
+ For any \(z,z'\), ordinary composition in Ext yields
+\fitmath{h_z^p Z^{p+1}(z')-Z^p(z)h_{z'}^p
+  = h_z^p h_{z'}^{p+1}s^{p+1}
+                 -s^{p-1}h_z^{p-1}h_{z'}^p .}
+ Take entry \((i,j)\), compose on the right with \(s^p_{ji}\), and trace. Each term from the first product is a sum over \(k\) of traces of
+\fitmath{(h_z^p h_{z'}^{p+1})_{ik}\,s^{p+1}_{kj}s^p_{ji}.}
+ It vanishes by (G). For the second product cyclically move the degree-zero leftmost arrow to the end. Each trace now involves
+\fitmath{(h_z^{p-1} h_{z'}^p)_{\ell j}\,s^p_{ji}s^{p-1}_{i\ell},}
+ which vanishes by (G) at \(p-1\). Thus the traced compatibility used in (8) of the supplement holds. The individual terms in the matrix error need not vanish. Naturality still gives (7), so all proofs based on (A) apply.
+
+For three terms the first condition reduces to the vanishing of the single incoming \(d_2\), which holds in particular if \(\operatorname{Ext}^3(F^2,F^0)=0\) after numbering the terms from zero. The second condition concerns each intermediate slope separately. The identity \(s^{p+1}s^p=0\) alone gives only a sum over that intermediate index. When the middle term has just one slope the second condition is automatic. This does not settle the general three-term case.
+\end{document}

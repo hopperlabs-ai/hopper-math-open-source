@@ -1,0 +1,285 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-06.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Counting four-bit tables with two prescribed offsets}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D04}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Two offsets and exact periods}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Counting four-bit tables with two prescribed offsets}{paper}
+\eyebrow{ALGEBRAIC STATISTICS \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{d_2}
+\newcommand{\ds}{d_0}
+\newcommand{\pair}[2]{\left(#1,#2\right)}
+\newcommand{\ct}[1]{\left[#1\right]}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\word}[1]{\texttt{#1}}
+
+\begin{document}
+\color{ink}
+\discoverytitle{Counting four-bit tables with\\ two prescribed offsets}{Selected formal results and written proofs}{Consider nonnegative integer tables on four binary variables. When the four margins on a cycle are uniform, two offsets determine both remaining margins. We give a count using six univariate coefficient evaluations. Under integral dilation the least quasiperiod is \(1,2,3\) or \(6\). We decide whether each prime divides the period by testing three linear forms for positivity and divisibility. The proof explains why the periodic terms that matter cannot cancel. We classify all shortest tests in this language and prove that sharing tests between the two primes requires four distinct forms.}
+
+\section{Five linear forms}
+
+A table is a multiset of binary words $ABCD$. Thus the sixteen word counts are nonnegative integers. Bit values and positions are labelled. Suppose each cell of the four pair margins $AC,AD,BC,BD$ has count $q$. There are $4q$ words. Write the counts of $AB=11$ and $CD=11$ as $q+a$ and $q+b$. In each of these two margins the count at $00$ equals that at $11$, and the remaining two cells have equal counts. Complementing one bit changes the sign of its offset and interchanging the two pairs interchanges the offsets. We may therefore take $0\le b\le a\le q$. Let $L(q,a,b)$ count the tables.
+
+Fix $Q\ge A\ge B\ge0$ with $Q>0$. Our ray is the sequence $N(n)=L(nQ,nA,nB)$ for integers $n\ge0$. The zero table contributes $N(0)=1$. For example, $N(1)$ vanishes on the central ray $(1,0,0)$, since four mutually orthogonal balanced sign columns cannot fit in the three-dimensional complement of the constant column on four runs. This is the familiar hole in the binary complete graph on four vertices \cite{sul}. The first six counts on this ray are $1,0,10,16,51,96$.
+
+\begin{theorem}[Least period]\label{test}
+Set
+\begin{equation}\label{slopes}
+\begin{aligned}
+ u&=Q-A,& v&=Q-A-B,\\
+ w_1&=Q-2A+B,&w_2&=Q-2A-B,&w_3&=Q-A-2B .
+\end{aligned}
+\end{equation}
+Let $e=1$ if at least one of $u,v,w_1$ is positive and odd, and $e=0$ otherwise. Let $f=1$ if at least one of $v,w_1,w_3$ is positive and not divisible by three, and $f=0$ otherwise. Then $N$ is a quasipolynomial of least period $2^e3^f$ on all of $\mathbb Z_{\ge0}$. Its degree is five when $Q>A$. When $Q=A$ it is $1+n(A-B)$.
+\end{theorem}
+
+By a period we mean that a polynomial on each residue class gives the sequence exactly. The values themselves usually grow. For fixed $Q=6$ all four periods already occur in the interior.
+\[
+\begin{array}{cc|rrrrr|r}
+ A&B&u&v&w_1&w_2&w_3&\text{period}\\ \hline
+ 4&2&2&0&0&-4&-2&1\\
+ 3&0&3&3&0&0&3&2\\
+ 2&0&4&4&2&2&4&3\\
+ 1&1&5&4&5&3&3&6
+\end{array}
+\]
+The period-one example has coprime reduced direction $(3,2,1)$ after division by two. Its primitive ray has period two. The change of stride matters.
+
+\section{Coordinates for counting}
+
+Index the rows and columns of a four by four table by $AB$ and $CD$. On each side split the indices into the two even and the two odd parities, giving vertex sets $R_+,R_-,C_+,C_-$. Arrange them as $L_0=R_+,L_1=C_+,L_2=R_-,L_3=C_-$. Each word is an arc, directed from the earlier layer to the next in this cyclic order. Thus every layer has two vertices and sends four arcs to the next. This is the signed graph description for this hierarchical model \cite{bernstein}.
+
+Use as reference the table with multiplicity $q$ on the arcs from $L_3$ to $L_0$ and zero elsewhere. Every table with the four given margins differs from this one by a vector $p_i-p_j$ on arcs $i\to j$, with $p$ integral and unique up to translation. Here is a direct verification. Multiply each difference entry by the product of its row and column parities. On rectangles whose row indices differ in one bit and whose column indices differ in one bit, the alternating sum is zero by a reported margin. By telescoping along single-bit changes this holds on all rectangles. The signed matrix is therefore a row function minus a column function, obtained integrally from one row and one column. Undo the signs to get the stated differences. The argument reverses.
+
+Let $H_i,l_i$ be the larger and smaller potentials on layer $i$. Nonnegativity is equivalent to
+\[
+ H_0\ge l_0\ge H_1\ge l_1\ge H_2\ge l_2\ge H_3\ge l_3\ge H_0-q.
+\]
+The successive gaps between layers and the absolute differences inside them sum to $q$. Keep the sign of each within-layer difference to distinguish the two vertex orders. This parametrizes the tables bijectively. A unit of gap gives the four arcs out of its layer. The centred offsets of these four unit tables go round the corners $(1,1),(-1,1),(-1,-1),(1,-1)$. A unit of absolute difference, in either order, gives the midpoint of the adjacent corners. For instance, for $L_0$ the four arcs consist of the two entering its lower vertex and the two leaving its higher vertex. Both orders give $(1,0)$.
+
+Let $G(t,x,y)$ sum the weights $t^q x^a y^b$ over all tables, including both signs of each offset. The gap and signed difference coordinates yield
+\begin{equation}\label{gf}
+ G(t,x,y)=
+ \frac{(1+tx)(1+t/x)(1+ty)(1+t/y)}
+ {(1-tx)(1-t/x)(1-ty)(1-t/y)
+  \displaystyle\prod_{\epsilon,\eta=\pm1}(1-tx^\epsilon y^\eta)} .
+\end{equation}
+Here the product has four factors. A signed integer with absolute-value weight $w$ contributes $(1+w)/(1-w)$, since the sign at zero has only one choice.
+
+\section{Six coefficient evaluations}
+
+For a power series $R$ put $R_j=[t^j]R(t)$, taking $R_j=0$ at negative indices. Define
+\begin{equation}\label{kernels}
+\begin{aligned}
+ E(t)&=\frac{1+4t^2+t^4}{(1-t)^4(1-t^2)^2},&
+ F(t)&=\frac{1+t^2}{(1-t)^4(1-t^2)},\\
+ \mathcal B(t)&=\frac{2t^2(1+t^3)}{(1-t)^2(1-t^2)^3(1-t^3)},&
+ \mathcal C(t)&=\frac{-4t(1+t^2)^2}{(1-t)^3(1-t^2)^2(1-t^3)}.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[A coefficient formula]\label{count}
+With the slopes in \eqref{slopes}, including repeated entries,
+\begin{equation}\label{answer}
+ N(n)=E_{nu}+n(A-B)F_{nu}+\mathcal C_{nv}+\sum_{i=1}^3\mathcal B_{nw_i}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For fixed nonnegative $a\ge b$, extract $[x^a y^b]$ in \eqref{gf}, keeping $t$ small and positive. Choose $1<|y|<1/t$ and $|x|=1$. As a rational function of $x$, $G$ vanishes at infinity. The poles outside the unit circle occur at $x=(ty^j)^{-1}$ for $j=-1,0,1$. Hence
+\[
+ [x^a]G=t^a\left(y^a H(y)+J(y)+y^{-a}H(1/y)\right).
+\]
+Indeed, multiply $G$ by $1-txy^j$ and evaluate at the corresponding pole. The two functions are
+\[
+\begin{aligned}
+ H(y)&=\frac{(1+t^2y)(1+t/y)}
+ {(1-t^2)(1-y^{-1})^2(1-ty)^2(1-t^2y)(1-t/y)},\\
+ J(y)&=\frac{2(1+t^2)(1+ty)(1+t/y)}
+ {(1-t^2)\displaystyle\prod_{\eta=\pm1}
+ (1-y^\eta)(1-ty^\eta)(1-t^2y^\eta)} .
+\end{aligned}
+\]
+This choice of radii also specifies how to treat the factors singular at $y=1$. We extract all three terms on the same circle. In particular we do not expand both a factor and its reciprocal argument as if they lay on the same side of that pole.
+
+For $J$, enlarge the circle to infinity. The function goes to zero there, so for $b\ge0$ only the two outer poles contribute. Evaluating $(1-ty)J$ at $y=1/t$ gives $\mathcal C$, and evaluating $(1-t^2y)J$ at $y=1/t^2$ gives $\mathcal B$. Thus $[y^b]J=t^b\mathcal C+t^{2b}\mathcal B$. The same operation on $H(1/y)$ gives $[y^{a+b}]H(1/y)=t^{a+b}\mathcal B$ from its sole outer pole at $1/t$.
+
+Finally put $k=a-b\ge0$ and $D(y)=(1-y^{-1})^2H(y)$. For $[y^{-k}]H$ shrink the circle to zero, using $H(0)=0$ after removal of the apparent singularity. The pole at $t$ contributes $t^k\mathcal B$. The double pole at one contributes the derivative of $y^{k+1}D(y)$ at one. Direct substitution gives
+\[
+ D(1)=F,\qquad
+ \frac{D'(1)}{D(1)}=\frac{2t^2}{1-t^4}+\frac{2t^2}{1-t^2},
+ \qquad D(1)+D'(1)=E .
+\]
+The result holds for $k=0$ as well. We have proved
+\[
+ [x^ay^b]G=t^a\left(
+ E+(a-b)F+t^b\mathcal C+
+ (t^{a-b}+t^{a+b}+t^{2b})\mathcal B\right).
+\]
+Extract $[t^{nQ}]$ at $a=nA,b=nB$. The equality, proved for small positive $t$, is an identity of analytic germs. This proves \eqref{answer}.
+\end{proof}
+
+The method of using iterated partial fractions to evaluate vector partition functions is established \cite{bliem}. A convenient feature here is that the two extractions use only simple poles and a single double pole.
+
+\section{Why the oscillations survive}
+
+Write $\theta(j)$ for $-4,0,4$ as $j$ is congruent to $0,1,2$ modulo three. Each coefficient of \eqref{kernels} is a polynomial in $j$ of degree at most five plus the following terms for $j\ge0$.
+\begin{equation}\label{waves}
+\begin{array}{c|c|c}
+ &\text{period two part}&\text{period three part}\\ \hline
+ E_j&3(-1)^j(j+2)/32&0\\
+ F_j&2(-1)^j/32&0\\
+ \mathcal B_j&3(-1)^j(j+2)/32&\theta(j)/27\\
+ \mathcal C_j&8(-1)^j(j+2)/32&\theta(j)/27
+\end{array}
+\end{equation}
+For example, multiply $E,\mathcal B,\mathcal C$ by $(1+t)^2$. Their values at $-1$ are $3/32,3/32,8/32$, respectively. In each case the derivative there equals the value. The simple pole of $F$ has coefficient $2/32$ in front of $(1+t)^{-1}$. For either $\mathcal B$ or $\mathcal C$, multiplication by $1+t+t^2$ gives $-4(1+t)/27$ at either primitive cube root. The corresponding term is $-4(1-t^2)/(27(1-t^3))$. The rational functions are proper, and the only pole left after subtracting these terms is at one, of order at most six. For $F$ the order is at most five.
+
+\subsection{Proof of the least-period criterion}
+\begin{proof}
+If a slope is negative its term in \eqref{answer} is absent even at $n=0$, since $\mathcal B_0=\mathcal C_0=0$. A zero slope gives no oscillation. A positive odd slope gives a contribution to $(-1)^n$ with strictly positive constant coefficient and nonnegative linear coefficient, through $E$, $\mathcal B$ or $\mathcal C$. The extra term from $F$ has nonnegative coefficient since $A\ge B$. Thus these contributions cannot cancel. We need only test $u,v,w_1$, because $w_2$ has the parity of $w_1$ and is no larger, and $w_3$ has the parity of $u$ and is no larger.
+
+For each positive slope among $v,w_1,w_2,w_3$ that is nonzero modulo three, the ternary part has a strict minimum at $n=0$ modulo three. Again these contributions cannot cancel. If $w_2>0$ and both $v,w_3$ are divisible by three, then $B=v-w_3$ is also divisible by three. Now $w_1-w_2=2B$, so $w_2$ adds no further test. This gives the stated rule for $f$.
+
+For clarity, the two effects cannot hide each other by passing to a shorter period. If a period $d$ works, a single polynomial gives all values at multiples of $d$. Compare its restrictions to $6dk$ and $6dk+3d$. The ternary part is the same. If $d$ is odd the alternating terms must vanish, by identity of polynomials agreeing at infinitely many points. Compare next $6dk$ with $6dk+2d$ and $6dk+4d$. If $3$ does not divide $d$ the three constants must agree. The converse follows immediately from \eqref{waves}.
+
+If $Q=A$, \eqref{answer} reduces to $1+n(A-B)$. If $Q>A$, the degree is at most five by the pole orders. Add a fixed table counted by $L(nA,nA,nB)$ to each table counted by $L(n(Q-A),0,0)$. This is injective. The central count has a degree-five leading term, since the coefficient of $(1-t)^{-6}$ in $E+3\mathcal B+\mathcal C$ is $3/2+3/6-4/3=2/3$. This proves the lower bound on degree.
+\end{proof}
+
+\section{How many tests are necessary?}
+
+Theorem~\ref{test} uses three tests for each prime. We show the representation is shortest in a specified language, without a bound on the coefficients. Work in coordinates
+\[
+ u=Q-A,\qquad t=B,\qquad r=A-B.
+\]
+The inverse map is \(B=t,\ A=t+r,\ Q=u+t+r\), so the domain is all nonzero triples of nonnegative integers. For a prime \(p\) and an integer linear form \(h=au+bt+cr\), call the test positive if \(h>0\) and \(p\nmid h\). A list of tests answers yes if at least one of its members is positive. We require it to decide whether \(p\) divides the least period, on every triple.
+
+\begin{theorem}[Shortest lists]
+For \(p=2\) and \(p=3\) every correct list contains at least three forms. Up to permutation, each shortest list contains positive multiples of \(u-t\) and \(u-r\) with multipliers coprime to \(p\). Its remaining form is as follows.
+\begin{itemize}
+\item For \(p=2\), it is \(au+bt+cr\) with \(a\) positive odd and \(b,c\) nonnegative even.
+\item For \(p=3\), it is a positive multiple of \(u-2t\) with multiplier coprime to three.
+\end{itemize}
+Conversely, every such list works. A shared collection from which each prime may use its own sublist requires exactly four forms.
+\end{theorem}
+\begin{proof}
+In these coordinates the two lists in Theorem~\ref{test} are
+\[
+ (u,u-t,u-r),\qquad (u-t,u-r,u-2t).
+\]
+Fix any finite correct list and take \(N\equiv5\bmod6\) larger than ten times one plus the sum of the absolute values of all its coefficients. On the two triples
+\((N+1,N,N^2)\) and \((N+1-p,N,N^2)\) the answer changes from yes to no. Indeed the first difference \(u-t\) changes from \(1\) to \(1-p\), \(u-r\) stays negative, \(u\) stays even when \(p=2\), and \(u-2t\) stays negative when \(p=3\).
+
+Choose any form positive in the test at the first triple. Its residue modulo \(p\) is unchanged at the second, so its value there must be nonpositive. Consequently
+\[
+ 0<a+N(a+b+cN)\le pa,\qquad p\nmid a+N(a+b+cN).
+\]
+In particular \(a>0\). The multiple of \(N\) has absolute value less than \(N\), hence vanishes. The size of \(N\) now forces \(c=0,\ b=-a\) and \(p\nmid a\). Exchanging \(t\) and \(r\) in the two test triples similarly forces a multiple of \(u-r\). For \(p=3\) in this second comparison \(u-2t\) stays negative.
+
+For \(p=3\) compare \((2N+1,N,N^2)\) and \((2N-2,N,N^2)\). The values of \(u-t\) are divisible by three, \(u-r<0\), and \(u-2t\) changes from \(1\) to \(-2\). The same argument with \(2a+b+cN\) in place of \(a+b+cN\) forces the third direction \(u-2t\).
+
+For \(p=2\) the forced tests both fail at \((1,1,1)\), which requires a positive answer. Suppose there is just one further form \(h\). On each of the lines \((1,j,1),(1,1,j)\), \(j\ge1\), it must be positive and odd. Thus \(b,c\) are nonnegative even and \(a\) is odd. On \((2j+1,1,1)\) both differences are even, so positivity for every \(j\) forces \(a>0\). Conversely any such \(h\) tests precisely whether \(u\) is odd. This proves both classifications.
+
+Finally a common pool of three would have to consist of the three directions forced for \(p=3\). None has the coefficient signs of the remaining parity form. The four unscaled forms in the two displayed lists suffice.
+\end{proof}
+
+The lower bound concerns disjunctions of tests of homogeneous integer forms. It does not constrain arbitrary Boolean formulas or other arithmetic algorithms.
+
+\section{Exact arithmetic and the experiment}
+
+\subsection{A short evaluation rule}
+The next table gives an alternative to series expansion. Its entries are the coefficients in the Newton basis $\binom ji$ of the polynomial part of each sequence multiplied by $864$. In other words, first multiply the row by the column of six binomial coefficients at $j$, then add $864$ times both corresponding terms in \eqref{waves}. Finally divide by $864$.
+\begin{equation}\label{newton}
+\begin{array}{c|rrrrrr}
+ i&0&1&2&3&4&5\\ \hline
+ E&702&2997&6804&8316&5184&1296\\
+ F&810&2700&4104&3024&864&0\\
+ \mathcal B&-34&277&756&924&576&144\\
+ \mathcal C&-304&-2504&-6048&-7392&-4608&-1152
+\end{array}
+\end{equation}
+These are the successive forward differences at zero after removing the periodic parts. The degree bounds prove that six entries suffice. Equivalently, multiply the row by the series $t^i/(1-t)^{i+1}$, sum over $i$ and add the two periodic contributions as generating functions. Clearing the denominators reproduces $864$ times the associated function in \eqref{kernels}. This also avoids any rounding, even for large inputs.
+
+\subsection{How the conjecture arose}
+The experiment used every triple $1\le Q\le6$, $0\le B\le A\le Q$. These 83 triples include changes of stride of the same ray. The generating function \eqref{gf} was available at the start, as was the interpretation of the central case through orthogonal arrays. The trial tested enumeration and extrapolation, with a search space chosen to include small root-of-unity periods.
+
+To obtain observations, first fix the offsets $c,d$ contributed by the corners. The corner series at those offsets is zero for different parities and otherwise equals
+\[
+       \frac{t^{\max(|c|,|d|)}}{(1-t^2)^2}.
+\]
+Indeed, at total $s$ the positive row and column totals of the two by two corner table are $(s+c)/2$ and $(s+d)/2$. For feasible $s$ there are $1+(s-\max(|c|,|d|))/2$ choices. Each pair of opposite midpoints contributing offset $k$ has series $(1+3t^2)/(1-t^2)$ if $k=0$, and $2t^{|k|}(1+t^2)/(1-t^2)$ otherwise. Convolve with offsets $a-c,b-d$. This is a different calculation from \eqref{answer}.
+
+One search allowed a polynomial of common degree on each residue class. The second allowed different orders at primitive roots of orders $1,2,3,4,6$. Both searches required the recurrence to fit every observed coefficient and leave at least two observations beyond its order. We fixed the proposed forecasts before computing the next interval. The common-degree method supplied a forecast for 29 triples from 12 observations, and for 52 from 24 observations. The combined search selected a law for all 83 triples in both rounds. Every selected law agreed on $12\le n<24$ and then, after refitting, on $24\le n<42$. Where more than one model qualified they agreed throughout the corresponding test window. These forecasts demonstrate coverage and exact finite agreement. They cannot distinguish competing laws with the same predictions on the measured interval.
+
+Independent multiplication of the original eight column series matched \eqref{answer} at all 156,849 signed grid positions for $0\le q\le48$. Sixth differences on 42 values of \eqref{answer} per ray agreed with the period rule for 20,824 triples through $Q=48$. These include boundary and nonprimitive directions.
+
+\subsection{Verification boundary}
+The first formal development proved the least period of the explicit sequence in \eqref{newton} and \eqref{waves}. A later Lean 4.35.0 development links the six raw histograms to the coefficient identities and period rule. In particular \texttt{K22Count.periodTheorem} applies to duplicate-free exhaustive enumerations of the original tables. The proof includes sign and order reduction as well as the case where the undilated report has no integer table. The direct partial fraction derivation printed here is a separate written proof.
+
+The extended archive includes the classification of shortest lists and the size of a common pool. The audit compiled \(38\) mathematical modules plus an audit module. Its export contains \(29\) selected theorem roots, with \(5{,}135\) declarations including dependencies. The Lean kernel and Nanoda accepted that export. The separate export replay used the same hardware. The check rejecting a changed proof term concerns one deliberate corruption. This edition verifies source and export digests against the archived receipts.
+
+The lattice-point interpretation and the distinction between an available period and the least period belong to Ehrhart theory \cite{woods,beck}. The centred case also connects with the interaction description of orthogonal arrays \cite{st}. We have not established priority for the explicit formula or the period criterion. The formula concerns the four specified uniform margins. The companion study D05 treats arbitrary six-margin reports, including polytope denominators, while the arithmetic test above uses the extra symmetry of uniform cycle margins.
+
+\subsection*{Reproduction}
+Run \texttt{python3 check.py} in \texttt{evidence} and compare the JSON output with \texttt{verified.json}. The finite test uses the original signed grid and the two previously fixed prediction windows. The formal source list and proof export are in \texttt{Verification/D04} at the collection level.
+
+\disclosure
+\begin{thebibliography}{99}
+\bibitem{sul} S. Sullivant. \href{https://arxiv.org/pdf/0906.1784\#page=5}{\emph{Normal binary graph models}}. Lemma 2.6.
+
+\bibitem{bernstein} D. I. Bernstein and C. O'Neill. \href{https://arxiv.org/pdf/1704.09018\#page=10}{\emph{Unimodular hierarchical models and their Graver bases}}. Proposition 5.1.
+
+\bibitem{bliem} T. Bliem. \href{https://arxiv.org/abs/0912.1131}{\emph{Towards computing vector partition functions by iterated partial fraction decomposition}}. Iterated coefficient extraction.
+
+\bibitem{woods} T. B. McAllister and K. M. Woods. \href{https://arxiv.org/abs/math/0310255}{\emph{The minimum period of the Ehrhart quasi-polynomial of a rational polytope}}. Denominators and minimum periods.
+
+\bibitem{beck} M. Beck, S. Sam and K. Woods. \href{https://arxiv.org/abs/math/0702242}{\emph{Maximal periods of (Ehrhart) quasi-polynomials}}. Periods of the coefficient functions.
+
+\bibitem{st} J. Stufken and B. Tang. \href{https://arxiv.org/pdf/0708.1908}{\emph{Complete enumeration of two-level orthogonal arrays of strength $d$ with $d+2$ constraints}}. Lemmas 1--6 and Theorems 1--4.
+\end{thebibliography}
+\end{document}

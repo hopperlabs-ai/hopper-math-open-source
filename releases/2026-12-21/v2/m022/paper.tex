@@ -1,0 +1,982 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-08.md for review status.
+\newcommand{\ArticleTitle}{Distance profiles of a fixed number of binary landmarks}
+\newcommand{\RunningTitle}{Four landmarks on the binary cube}
+\newcommand{\SeriesLabel}{DISCRETE GEOMETRY  /  METRIC DIMENSION}
+\newcommand{\ArticleAbstract}{How many distinct replies can a fixed number of Hamming distance queries produce? For four landmarks we give an exact formula and all extremizers in every dimension. For any fixed \(k\geq2\), with \(N=2^{k-1}\), we prove that the maximum is eventually a quasipolynomial of degree \(k\) and least period \(N\). Every maximizing panel uses each normalized column type \(m/N+O_k(1)\) times. We give the first two asymptotic coefficients and a characterization of the third, quantify the loss for random placements and prove ordinary rounding on the residues \(0,\pm1,\pm2\). The second coefficient counts missing classes in rank-one quotients, including their torsion. Eighty explicit families at eleven landmarks force a strict correction to the ambient lattice count. At twelve, a separate example has a saturated section and no column of primitive height one.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M022 \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{A fixed number of questions}
+
+Choose \(k\) distinct binary words \(L_0,\ldots,L_{k-1}\) of length
+\(m\).  A word \(Y\) is described by the ordered vector of its Hamming
+distances to these landmarks.  Let
+\[
+ D(L)=\{(d_H(Y,L_i))_{0\leq i<k}:Y\in\{0,1\}^m\},
+ \qquad M_k(m)=\max_L |D(L)|.
+\]
+The maximum is defined when \(2^m\geq k\).  Every word can be queried,
+including a landmark, and distances are never truncated.  In the
+terminology of \cite[Definitions 2--3]{profiles}, this is the
+diameter-radius profile complexity \(\mathrm{pc}_m(Q_m,k)\).
+Full resolution asks for \(2^m\) replies.  Once that is impossible
+the maximum image size is still a meaningful measure of information.
+
+Flip positions simultaneously in all words to make \(L_0=0\).  Let
+\(u_x\) count the positions in which the remaining words display
+the column \(x\in\{0,1\}^{k-1}\).  For four landmarks in dimension
+ten it matters \emph{which} two of the eight types occur twice.
+Starting with one of each type, repeating \(000\) and \(100\) gives
+290 replies.  Repeating \(000\) and \(110\) gives 292, the maximum.
+The difference is the parity of the two extra types.
+
+\begin{theorem}\label{th:four}
+Write \(m=8t+r\), \(0\leq r<8\).  For \(m\geq5\) a four-landmark
+panel maximizes \(|D(L)|\) if and only if every type occurs \(t\) or
+\(t+1\) times and the \(r\) extra copies fill one parity class before
+using the other.  For \(m=2,3\) the criterion is distinctness of the
+types, for \(m=4\) affine independence.  With the rows of Table~\ref{tab:f},
+\[
+ M_4(m)=60t^4+c_3t^3+c_2t^2+c_1t+c_0-\mathbf1_{\{m=4\}}.
+\]
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}
+\toprule
+\(r\)&\(c_0\)&\(c_1\)&\(c_2\)&\(c_3\)&
+\(r\)&\(c_0\)&\(c_1\)&\(c_2\)&\(c_3\)\\
+\midrule
+0 & 1&8&28&56 &4&17&96&196&176\\
+1 & 2&15&49&86&5&32&151&265&206\\
+2 & 4&28&84&116&6&56&228&348&236\\
+3 & 8&53&133&146&7&94&333&445&266\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients of the exact maximum for four landmarks.}
+\label{tab:f}
+\end{table}
+
+Put \(N=2^{k-1}\), \(p=N^{-1}\mathbf1\), \(a_x=(1,x)\), and
+\[
+ V(z)=\sum_{|I|=k}|\det(a_x:x\in I)|\prod_{x\in I}z_x,
+         \qquad B=D^2V(p).
+\]
+An index set always consists of distinct types.  The notation \(O_k\)
+allows constants depending on the fixed number \(k\).
+
+\begin{theorem}\label{th:general}
+For every fixed \(k\geq2\), \(M_k(m)\) is eventually a quasipolynomial
+of degree \(k\) and \emph{least} period \(N\).  Its first two terms are
+\[
+ M_k(m)=m^k V(p)+m^{k-1}W(p)+O_k(m^{k-2}),\qquad
+ V(p)=\frac{\mathbb E|\det R_k|}{2^{k-1}k!},
+\]
+where \(R_k\) has independent fair sign entries.  Formula~\eqref{eq:W}
+gives \(W\), and \eqref{eq:third} gives the coefficient of \(m^{k-2}\)
+on each residue.
+
+A sequence of panels is asymptotically optimal in ratio exactly when
+\(u/m\to p\).  All exact maximizers satisfy \(u=mp+O_k(1)\).
+On each residue \(m=Nt+r\) the set of maximizing offsets
+\(u-t\mathbf1\) eventually stabilizes.  On residues \(0,\pm1,\pm2\)
+every sufficiently large maximizer has only floor and ceiling entries.
+\end{theorem}
+
+\begin{theorem}\label{th:random}
+For a uniformly chosen ordered panel of distinct landmarks put
+\(Z_m=M_k(m)-|D(L)|\).  Then
+\[
+ \mathbb E Z_m=\binom{k}{2}V(p)m^{k-1}+O_k(m^{k-2}),\qquad
+ \frac{Z_m}{m^{k-1}}\ \Longrightarrow\
+        \frac{1}{2N}\sum_{i=1}^{N-1}\lambda_i G_i^2 ,
+\]
+where \(G_i\) are independent standard normal variables and
+\(\lambda_i>0\) are the eigenvalues of \(-B\) on
+\(\mathbf1^\perp\).  If \(h_r\) is the eventual number of maximizing
+histograms on residue \(r\), then along this residue
+\[
+        \Pr(Z_m=0)\sim
+        \frac{h_r N^{N/2}}{(2\pi m)^{(N-1)/2}} .
+\]
+\end{theorem}
+
+A fourth result, Proposition~\ref{prop:loss}, shows by finite
+certificates that the ambient lattice-point polynomial gives an
+incorrect second term for every \(k\geq11\).  Some lost points at
+eleven occur even though a unit of primitive height exists.  This
+distinguishes two arithmetic obstructions that would be invisible
+in a volume calculation.
+
+\subsection*{Context}
+Hypergraph and graph resolving problems typically ask how many
+landmarks suffice for injectivity.  For example C\'aceres et al.\
+\cite[Section 2]{metric} exhibit a resolving panel in the five-cube.
+In two-color static Mastermind the number of exact matches is
+\(m-d_H\), so our problem can equally be phrased as maximizing the
+number of distinct reply strings to a fixed number of questions.
+
+The lattice count in the four-landmark case is an instance of the
+multivariate arithmetic Tutte formula of Br\"and\'en and Moci
+\cite[Proposition 10.1]{BM}.  Its missing selections agree exactly
+with the two families of Rauh and Sullivant
+\cite[Lemma 2]{RS}.  We prove this specialization directly and optimize
+over the multiplicities.  For general \(k\) we use the polynomial
+growth argument of Nathanson and Ruzsa \cite[Theorem 2]{NR}.  Work
+on chromatic sumsets \cite{Nathanson} describes the two ends of
+large sumsets of integers.  The finite torsion left by a contraction
+here matters at both ends.  The qualitative test for missing classes
+reflects the codimension-one criterion of Vitulli
+\cite[Theorem 2.7]{Vitulli} and the hole families of Katth\"an
+\cite[Theorem 5.2]{Katthan}.  We give the quantitative coefficient
+for each independent sublist.
+
+Expected absolute determinants and zonotopes have a well-developed
+mixed-volume theory, see for instance \cite{Ross}.  Strict curvature
+can also be approached through the equality theorem for Minkowski's
+quadratic inequality \cite{Shenfeld}.  We use a direct contraction
+argument for these particular cube directions.  The optimization, the
+residue dependence and the random loss all use that strictness.
+
+\section{The sumset and the eight types}
+
+Regard a word as the set of positions at which it is one.  The first
+distance is \(|Y|\), and the others satisfy
+\[
+ d_H(Y,L_i)=|Y|+|L_i|-2|Y\cap L_i|.
+\]
+Thus the reply is equivalent to the vector of \(|Y|\) and all the
+intersection counts.  Exactly \(y_x\) positions can be chosen
+independently in each type, so
+\begin{equation}\label{eq:H}
+ H(u):=|D(L)|=
+ \left|\left\{\sum_x y_x a_x: y_x\in\mathbb Z,\ 0\leq y_x\leq u_x
+ \right\}\right|.
+\end{equation}
+Every nonnegative histogram is realizable if repeated landmarks
+are allowed.  Full support guarantees distinctness.  We will first
+optimize without the distinctness restriction and verify attainment.
+
+For \(k=4\) write the two rows of capacities as
+\[
+\begin{array}{c|cccc}
+ x&000&110&101&011\\
+ y&111&001&010&100
+\end{array}
+\]
+so that equal indices are antipodes.  Use \(e_j\) for elementary
+symmetric functions, \(e_0=1\).  Write \(F(u)\) for the number of
+ambient integral points of the zonotope obtained from
+\eqref{eq:H} by allowing real choices.  For each pairing
+\(\pi=ij\mid k\ell\) of the four indices define
+\[
+       A_\pi(x)=x_ix_j+x_kx_\ell,\qquad
+       C_\pi(x)=(x_i+x_j)(x_k+x_\ell).
+\]
+
+\begin{lemma}\label{le:F}
+With \(u=(x,y)\) as above,
+\begin{equation}\label{eq:F}
+ F(u)=\sum_{j=0}^4e_j(u)+\prod_i x_i+\prod_i y_i
+                     -\sum_{\pi}A_\pi(x)A_\pi(y).
+\end{equation}
+If both rows have positive total then \(H=F\).  If just one row
+has positive total, subtract the product of its four capacities from
+\(F\) to obtain \(H\).
+\end{lemma}
+\begin{proof}
+The lattice zonotope formula \cite{BM} sums products of capacities
+over independent subsets, weighted by their lattice indices in their
+real spans.  Every set of at most three distinct columns has index
+one.  Indeed, reflect a vertex to zero and subtract its column.
+Two different nonzero binary vectors are independent and have a
+nonzero two-row minor of magnitude one.
+
+The even basis has determinant of magnitude two.  In this basis the
+odd column of index \(i\) has coefficient \(-1/2\) at \(i\) and
+\(1/2\) elsewhere.  A single replacement gives determinant of
+magnitude one.  A double replacement gives zero when the inserted
+and removed index pairs coincide or are disjoint, and magnitude one
+otherwise, by a two-row minor.  Exchanging parities handles three or
+four replacements.  Thus the 70 quadruples have determinant
+magnitudes \(0,1,2\) with multiplicities \(12,56,2\).  The twelve
+dependent products are exactly the last sum of \eqref{eq:F}.
+
+For an integral target choose a vertex of the real preimage inside
+the box.  The columns at coordinates strictly between bounds are
+independent, since otherwise a perturbation of either sign preserves
+feasibility.  The remaining entries are integral.  A fractional
+vertex must therefore have four free entries on a parity basis.
+They are all half-integral with fractional part \(1/2\), since half
+the column sum gives the unique nonzero residue.  A positive capacity
+in the other row permits moving one of its boundary entries inward
+by one.  The displayed basis expansion compensates by a half step
+at each free entry, within its available slack.  This makes every
+entry integral.  With only one parity available the preimage is
+unique and the four half-integers have exactly the product of their
+capacities as their number of choices.
+\end{proof}
+
+\subsection{An exchange that determines all maximizers}
+
+Put \(A=\sum x_i\), \(B'=\sum y_i\).  Regrouping \eqref{eq:F} gives
+\begin{align*}
+ F={}&(1+A)(1+B')+(1+B')(e_2(x)+e_3(x))\\
+    &+(1+A)(e_2(y)+e_3(y))+2\left(\prod x_i+\prod y_i\right)
+      +\sum_\pi C_\pi(x)A_\pi(y).
+\end{align*}
+For fixed \(A\), smoothing two entries of \(x\) that differ by at
+least two strictly raises \(e_2(x)\) and cannot lower \(e_3(x)\)
+or \(\prod x_i\).  Repeat to balance the row.  Its entries can be
+ordered so the last sum is at least as large as before.  Indeed
+\(C_\pi(x)\leq\lfloor A^2/4\rfloor\).  A balanced row attains all
+three bounds unless \(A\equiv2\bmod4\), in which case it misses
+one by one.  Every integer row then misses at least one, since
+three equal splits force all entries to equal \(A/4\).  Assign
+the single loss to a minimum of \(A_\pi(y)\).  Thus each row of
+any maximizer of \(F\) is balanced.
+
+Choose a recipient \(a\) in \(x\) and a positive donor \(b\) in
+\(y\).  In pairing \(i\), let \(p_i,q_i\) be their respective
+partners, for \(1\leq i\leq3\).  Each remaining entry in each row
+occurs once.  Write \(S_i=p_i+q_i\), \(d_i=q_i-p_i\), \(D=b-a-1\).
+The gain \(\Delta\) in \(F\) on sending one unit from \(b\) to \(a\)
+satisfies
+\begin{equation}\label{eq:exchange}
+ 2\Delta=2D(1+\sum_i S_i)
+       +\sum_{i=1}^3(2D-d_i)\prod_{j\ne i}S_j+d_1d_2d_3 .
+\end{equation}
+To verify it, the elementary part changes by
+\(D(1+\sum S_i+e_2(p,q))\) on the six other entries.  The pure
+products contribute \(\prod p_i-\prod q_i\).
+The negative term for pairing \(i\) contributes
+\(-Dp_iq_i+q_ip_jp_k-p_iq_jq_k\), where \(j,k\) are the other
+indices.  Subtracting \(\sum p_iq_i\) from \(e_2(p,q)\) leaves
+\(\sum_{j<k}S_jS_k\).  After doubling, the residual cubic has
+coefficient \(2\) on choices of at most one \(q\), and \(-2\) on
+the rest, giving \eqref{eq:exchange}.
+
+If the largest and smallest entries differ by at least two they lie
+in opposite rows.  Choose these as donor and recipient.  Row balance
+gives \(0\leq D-1\leq d_i\leq D+1\leq2D\), making the gain positive.
+Hence every maximizing entry is \(t\) or \(t+1\).
+Suppose now the rows have \(i,j\) extras with \(0<j\leq i<4\).
+Choose \(a=t\) in the first and \(b=t+1\) in the second.
+Then \(D=0\), the three differences belong to \(\{-1,0,1\}\) and
+sum to \(j-1-i<0\).  If one is positive the others are \(-1\)
+and \(2\Delta=(2t+1)^2+1\).  Otherwise all are nonpositive and
+some is negative.  For \(t\geq1\) each \(S_i\geq2\), giving strict
+gain even if the last product is \(-1\).  If \(t=0\) and \(m\geq5\),
+then \(i=3,\ j\geq2\), so every \(p_\ell=1\), some \(q_\ell=1\)
+and the product vanishes.  Again the gain is positive.
+
+This forces the claimed parity rule.  All remaining arrangements
+have equal value since one row is constant and
+\(\sum_\pi A_\pi=e_2\) on the other.  For \(m\geq5\) they use
+both parities, so they attain the upper bound \(F\).  At least five
+types occur, excluding equality of two landmark rows.  Substitution
+in \eqref{eq:F} gives Table~\ref{tab:f}.
+
+For \(2\leq m\leq4\) the bound is \(2^m\).  Repeated types cause
+two singleton queries to collide.  Any set of at most three distinct
+columns is independent, and the twelve dependent quadruples are
+parallelograms by the basis expansion, so they too give a collision.
+Independent columns give all \(2^m\) replies.  The two types \(110,101\)
+already distinguish the four rows, and one can extend them within
+the even basis.  At \(m=4\) the lattice formula on that basis counts
+one extra point, explaining the correction in the theorem.
+This proves Theorem~\ref{th:four}.
+
+\begin{corollary}
+For \(m\geq5\) the number of unordered optimal sets of four landmarks is
+\[
+ \frac{2^m m!\,h_r}{24(t!)^{8-r}((t+1)!)^r},
+ \qquad h_0=1,\qquad h_r=2\binom4{r\bmod4}\ (1\leq r\leq7).
+\]
+For \(m=2,3,4\) the counts are \(1,64,928\).
+\end{corollary}
+\begin{proof}
+Choose an optimal histogram, permute its positions and choose the
+first landmark before translation.  Divide the ordered count by
+\(24\).  At \(m=4\) there are \(58\) affine bases.  At \(m=3\)
+exclude triples in any of the six planes \(x_i=0\) or \(x_i=x_j\).
+Each excludes four triples, and no triple is excluded twice since
+two planes share at most two vertices.  This leaves
+\(\binom83-24=32\) choices.  At \(m=2\) all four words are needed.
+\end{proof}
+
+\section{The polynomial for large multiplicities}\label{sec:poly}
+
+Let \(b_1,\ldots,b_s\) generate a finitely generated abelian group
+\(G\).  Write \(H_G(u)\) for the analogue of \eqref{eq:H}, using
+these elements as the directions.
+\begin{lemma}\label{le:contract}
+When every \(u_i\) is sufficiently large, \(H_G(u)\) agrees with a
+multiaffine polynomial \(Q_G\).  Its derivative in direction \(i\)
+is zero if \(b_i\) has finite order.  Otherwise
+\[
+                 \partial_i Q_G=Q_{G/\mathbb Z b_i}
+\]
+on the images of the remaining directions.
+\end{lemma}
+\begin{proof}
+Here is the two-point case of the argument in \cite{NR}.
+Encode a selection by pairs of nonnegative integers \((s_i,t_i)\)
+recording the unused and used capacities.  In each class specified
+by the vector \(u_i=s_i+t_i\) and the element \(\sum t_i b_i\), keep
+only the lexicographically first vector.  The discarded vectors form
+an upward-closed set, since one can add the same vector to two
+representatives without reversing their order.  Its minimal elements
+are finite by Dickson's lemma, or by extracting a nondecreasing
+subsequence in each coordinate successively.  Intersections of the
+resulting orthants have counts at fixed \(u\) of the form
+\[
+            \prod_i \max(0,1+u_i-S_i-T_i),
+\]
+where \(S_i,T_i\) are the largest respective lower bounds in the
+intersection.  Inclusion--exclusion gives the polynomial.
+
+Fix all capacities but \(u_i\).  If \(b_i\) has infinite order, each
+occupied coset of \(\mathbb Z b_i\) consists initially of a finite
+set on an integer line.  Adding \(0,\ldots,u_i\) steps eventually
+gives one interval in that line, increasing by one with each further
+step.  Thus the eventual forward difference counts represented cosets.
+A finite-order direction instead saturates its cosets.  For sufficiently
+large other capacities both polynomials apply, and multiaffinity
+identifies the forward difference with the derivative.  This proves
+the identity without a uniform bound on the interval-filling time.
+\end{proof}
+
+Apply this to all \(a_x\) and \(G=\mathbb Z^k\), generated by the
+origin and unit words after lifting.  Write \(Q=\sum Q_j\) in
+homogeneous parts.  Dependent index sets give zero derivatives after
+a suitable sequence of contractions.  A basis leaves a finite group
+of order the absolute determinant, all of whose classes are eventually
+represented.  It follows that \(Q\) has degree \(k\) and \(Q_k=V\).
+The same homogeneous polynomial gives the volume of
+\(\sum_x[0,z_x a_x]\) for \(z_x\geq0\), by the zonotope determinant
+formula.  The map
+\[
+                  (t,x)\mapsto(t,t\mathbf1-2x)
+\]
+has absolute determinant \(2^{k-1}\) and identifies the directions
+with antipodal pairs of sign vectors in dimension \(k\).
+A uniform sign column modulo reversal is a uniform direction.
+Repeated directions have zero determinant and each basis occurs in
+\(k!\) orders, proving the expression for \(V(p)\).
+
+\subsection{Counting the losses in the next coefficient}
+
+For each independent \(I\) of size \(k-1\) put
+\[
+     G_I=\mathbb Z^k/\sum_{x\in I}\mathbb Za_x
+             \simeq\mathbb Z\oplus T_I .
+\]
+The free coordinate is a primitive integral height \(\ell\).
+Orient every remaining column so its height \(h_j\) is nonnegative.
+Reversing a direction translates the bounded sumset and preserves its
+cardinality.  Write \(g_I\) for the number of elements of \(G_I\)
+at nonnegative heights missing from the monoid generated by these
+oriented images, including all images of height zero.
+
+\begin{proposition}\label{pr:W}
+The numbers \(g_I\) are finite, and
+\begin{equation}\label{eq:W}
+     W(z):=Q_{k-1}(z)=
+     \sum_{\substack{|I|=k-1\\I\ {\rm independent}}}
+        \bigl(|T_I|-2g_I\bigr)\prod_{x\in I}z_x .
+\end{equation}
+One has \(g_I=0\) if and only if the zero-height images generate
+\(T_I\) and some remaining image has height one.
+\end{proposition}
+\begin{proof}
+Let \(L=|T_I|\operatorname{lcm}_{h_j>0}h_j\).  For each positive
+direction \(b_j\), \(L/h_j\) copies sum to \(w=(L,0)\).
+The quotient by \(\mathbb Zw\) is finite.  All classes have nonnegative
+representations since the images generate it as a group.  In each
+class choose such a representation of least height \(\lambda\) and
+write \(\rho\) for the least nonnegative ambient height in that class.
+There is one element at each permitted height in the class, and
+adding \(w\) fills everything from \(\lambda\) onward.  Hence that
+class contributes \((\lambda-\rho)/L\) missing elements.
+
+For caps \(v_j\) write \(A=\sum h_jv_j\) and
+\(C=\sum_{h_j>0}(L-h_j)\).  Once the selected representations fit,
+each can be extended by whole blocks of \(L/h_j\) unused copies.
+Every number of blocks up to their combined total is available.
+The unused remainders have total height at most \(C\).  Thus every
+monoid element up to height \(A-C\) is represented within the box.
+Let \(R=\max(C,\max\lambda)\).  For \(A>2R\) the entire middle
+interval is filled.  Complementation in the box reflects the lower
+missing elements to the upper end, including an affine reflection
+of the torsion coordinates.  The resulting count is
+\[
+                    |T_I|(A+1)-2g_I .
+\]
+Its constant term is the coefficient at \(I\) by
+Lemma~\ref{le:contract}.  Finally height zero requires generation of
+\(T_I\), and height one requires a unit direction.  Together they
+suffice by addition.
+\end{proof}
+
+The lattice-point coefficient in \cite{BM} is \(|T_I|\).  The loss
+in \eqref{eq:W} counts missing classes, even at an occupied height.
+Equivalently, write \(D\) for the lattice generated by \emph{all}
+zero-height columns and \(K=\ker_{\mathbb Z}\ell\).
+Then \(g_I=0\) exactly when \(D=K\) and some column has absolute
+height one.  More generally the missing count after quotienting
+by \(D\) is multiplied by \([D:\sum_{x\in I}\mathbb Za_x]\) in
+\(G_I\).  The intervening finite group is filled by nonnegative
+zero-height sums, so every represented class lifts to every member
+of its fiber.
+
+\section{Strict curvature and a finite integer comparison}
+
+Signed permutations of sign coordinates permute the column directions
+up to individual reversals.  The linear transformation is invertible
+and the reversals just translate the bounded sumset.  Thus \(H\) is
+invariant under this transitive action, as are \(Q\) and each
+homogeneous part by polynomial identity.  All their polynomial
+gradients at \(p\) vanish on the tangent space
+\(\mathcal T=\mathbf1^\perp\).
+
+\begin{lemma}\label{le:hess}
+The Hessian \(B=D^2V(p)\) is negative definite on \(\mathcal T\).
+The unique maximum of \(V\) on the probability simplex occurs at \(p\).
+\end{lemma}
+\begin{proof}
+By Brunn--Minkowski, \(V^{1/k}\) is concave.  Group averaging gives
+the maximum at \(p\), and \(D_v^2V(p)\leq0\) for \(v\in\mathcal T\).
+Suppose equality holds.  For an independent contraction \(J\) write
+\(F=\partial_J V\) and \(s=k-|J|\).  Up to positive scale this is the
+volume polynomial in the quotient by the contracted span, by extending
+the contracted vectors to a basis and expanding determinants.
+Thus \(F^{1/s}\) is concave, even if some directions now vanish or
+coincide.
+
+Whenever \(D_v F=D_v^2F=0\) at \(p\), the negative semidefinite
+Hessian of \(F^{1/s}\) annihilates \(v\).  The chain rule implies
+\(D^2F(p)v=0\), so \(D_v\partial_iF=0\) for every child.  For \(s>2\)
+the concavity for each nonzero child gives
+\(D_v^2\partial_iF\leq0\).  By homogeneity
+\[
+        \sum_i p_i D_v^2\partial_iF=(s-2)D_v^2F=0 .
+\]
+All \(p_i\) are positive, so every term vanishes.  Beginning with
+\(V\) we reach every rank-two contraction, with its Hessian
+annihilating \(v\).
+
+In two dimensions choose coordinates avoiding vertical directions.
+Orient each nonzero projected vector as \(w_i(1,t_i)\) with \(w_i>0\).
+The Hessian entries are proportional to \(w_iw_j|t_i-t_j|\).
+On the distinct slopes the matrix of distances is nonsingular.
+Indeed, if \(\sum_j c_j|t-t_j|\) vanishes at every node, it vanishes
+between them.  The slope jumps kill all interior coefficients, then
+evaluation at the endpoints kills the two remaining coefficients.
+There are at least two distinct slopes.  Grouping equal slopes now
+shows that \(\sum w_i v_i=0\) within each group.
+
+Each type can be isolated in such a contraction.  Complement bits to
+make the chosen vertex zero.  Put \(d=k-1\).  The hyperplane
+\(x_d=\sum_{j<d}x_j\) contains exactly zero and the \(d-1\) vertices
+\(e_j+e_d\), \(j<d\), of the binary cube.  Their lifts together with
+the lifted zero are independent.  Contract just the other \(d-1\)
+lifts.  The chosen type is alone in its group and its component
+of \(v\) is zero.  This includes \(k=2\) with no contraction.  Hence
+\(v=0\).  Local strictness and concavity of the volume root along
+segments from \(p\) give global uniqueness.
+\end{proof}
+
+The ambient lattice-point formula bounds
+\[
+             H(u)\le V(u)+O_k((m+1)^{k-1})
+\]
+uniformly over all histograms of total \(m\), including the boundary.
+Rounding \(mp\) to floors and ceilings gives
+\(m^kV(p)+O_k(m^{k-1})\) since the result eventually has full support
+and enters the polynomial range.  Uniqueness and compactness now
+force any asymptotically optimal sequence to satisfy \(u/m\to p\).
+Conversely this convergence puts all multiplicities in the polynomial
+range and gives the optimal leading term.
+
+On a small fixed neighborhood of \(p\) the Hessians of
+\(m^{-k}Q(mz)\) converge uniformly to \(D^2V(z)\).  All tangent
+gradients at \(p\) vanish.  By Lemma~\ref{le:hess} and Taylor's
+theorem there are constants \(0<c<C\) for which, whenever \(u/m\)
+is in this neighborhood and \(m\) is large,
+\[
+ c\,m^{k-2}\|u-mp\|^2
+ \leq Q(mp)-Q(u)
+ \leq C\,m^{k-2}\|u-mp\|^2 .
+\]
+Comparison with a rounded choice proves \(u-mp=O_k(1)\) for every
+exact maximizer.
+
+Now put \(m=Nt+r\), \(0\leq r<N\), and write
+\(u=t\mathbf1+w\), \(v=w-rp\).  Only finitely many integral offsets
+\(w\) of sum \(r\) can eventually compete, and every fixed offset
+is feasible for sufficiently large \(t\).  Their polynomials in \(t\)
+stabilize in order.  The first two coefficients in \(m\) are common
+to all offsets.  The third, for the maximum, is
+\begin{equation}\label{eq:third}
+     Q_{k-2}(p)+\frac12
+       \max_{\substack{w\in\mathbb Z^N\\\sum w_i=r}}
+                   (w-rp)^{\mathsf T}B(w-rp).
+\end{equation}
+Indeed the linear variations of \(V,W\) vanish.  Negative definiteness
+makes the displayed maximum finite and attained.  To bound the search,
+choose any rounded offset \(w_0\) and \(\eta>0\) with
+\(-B\geq\eta I\) on \(\mathcal T\).  Discard offsets with
+\(\eta\|v\|^2>-(w_0-rp)^{\mathsf T}B(w_0-rp)\).  Compare the remaining
+polynomials from highest degree downward to resolve ties.
+
+The coefficient in \eqref{eq:third} is strictly highest on residue
+zero, since precisely there \(v=0\) is possible.  This proves minimality
+of the period \(N\).  Indeed any other eventual period \(q\) would
+assign the same polynomial to multiples of \(Nq\) and to those
+multiples plus \(q\), forcing \(q\equiv0\bmod N\) by comparing the
+polynomials on the two infinite progressions.
+
+\subsection{Rounding with one or two extra positions}
+
+The directions form the group
+\(\Gamma=\{-1,1\}^k/\{\mathbf1,-\mathbf1\}\) under multiplication.
+The real characters \(\chi_S(x)=\prod_{i\in S}x_i\), indexed by even
+subsets \(S\) of the \(k\) indices, are an orthogonal basis.  Translation
+invariance diagonalizes \(B\) in this basis.  On nonconstant
+characters its eigenvalues are strictly negative.  Thus at fixed
+sum the aim in \eqref{eq:third} is to minimize a positive weighted
+sum of squares of the nonconstant coefficients
+\(\widehat w_S=\sum_x w_x\chi_S(x)\).
+
+When \(r=1\), all coefficients are odd.  A unit vector attains absolute
+value one simultaneously, and equality forces \(\sum w_x^2=1\) by
+Parseval.  When \(r=2<N\), define \(z=\prod_x x^{w_x}\in\Gamma\),
+allowing negative weights.  For every character \(\chi\),
+\[
+      \widehat w_\chi
+          =2-2\sum_{\chi(x)=-1}w_x\equiv
+        \begin{cases}
+          2\pmod4 &\chi(z)=1,\\
+          0\pmod4 &\chi(z)=-1 .
+        \end{cases}
+\]
+At fixed \(z\) the vector \(e_1+e_z\), where \(1\) is the identity of
+\(\Gamma\), simultaneously attains every least possible absolute
+value.  The case \(z=1\) is strictly dominated by any \(z\ne1\),
+since some nonconstant character takes value \(-1\) there.  For
+\(z\ne1\) equality implies \(\sum w_x^2=2\) by Parseval.  Two
+distinct positive units are forced.  The two chosen types must
+maximize the off-diagonal entry \(B_{xy}\), since \(B_{xx}=0\).
+For \(r=N-1,N-2\) use \(w\mapsto\mathbf1-w\) at the quadratic
+comparison.  Residue zero has the unique offset zero.  This completes
+Theorem~\ref{th:general}.  The argument does not assume that
+complementation preserves lower-order comparisons.
+
+\section{Random placements}
+
+\begin{proof}[Proof of Theorem~\ref{th:random}]
+First choose landmarks independently with replacement.  Their
+normalized types are independent uniform members of \(\Gamma\).
+Repeated landmarks have probability \(O_k(2^{-m})\).  Since all counts
+are polynomially bounded, conditioning on distinctness affects none
+of the claims.
+
+The histogram is multinomial with probability vector \(p\).  The
+chance that any entry is below the fixed polynomial threshold is
+exponentially small by the binomial formula.  Multiaffinity gives
+\[
+      \mathbb EH(u)=\sum_{j=0}^k(m)_j Q_j(p)+O_k(e^{-c_k m}),
+        \qquad (m)_j=m(m-1)\cdots(m-j+1),
+\]
+for some \(c_k>0\), by choosing different positions for different
+types.  Comparing with Theorem~\ref{th:general} gives the claimed mean.
+
+The multinomial central limit theorem gives
+\((u-mp)/\sqrt m\Longrightarrow Z\) with covariance
+\(\operatorname{diag}(p)-pp^{\mathsf T}\), equal to \(I/N\) on
+\(\mathcal T\) and zero in the constant direction.
+Since \(M_k(m)=Q(mp)+O_k(m^{k-2})\), Taylor expansion and vanishing
+of all tangent linear terms give the limit
+\(-Z^{\mathsf T}BZ/2\).  Diagonalizing proves the distributional
+formula.  Finally the probability of any single fixed bounded offset
+is
+\[
+           \frac{m!}{N^m\prod_x u_x!}
+           \sim\frac{N^{N/2}}{(2\pi m)^{(N-1)/2}}
+\]
+by Stirling's formula.  Sum over the \(h_r\) eventual winners,
+all of which have full support.
+\end{proof}
+
+For four landmarks the off-diagonal entries of \(64B\) are 14 for
+types of the same parity and 12 for opposite parities, by
+\eqref{eq:F}.  Thus the limiting loss after division by \(m^3\)
+is distributed as \((14X+6Y)/1024\), where \(X,Y\) are independent
+chi-square variables of six and one degrees of freedom, respectively.
+The six directions compare multiplicities within a parity class.
+The last compares the two class totals.
+
+\section{An explicit correction at eleven landmarks}\label{sec:loss}
+
+Let \(W_{\rm lat}\) denote the homogeneous degree \(k-1\) part of
+the ambient lattice count.  In \eqref{eq:W} replace each \(g_I\)
+by zero to obtain it.  Every correction has the same sign at \(p\).
+
+\begin{proposition}\label{prop:loss}
+For \(k=11\) one has
+\[
+ W_{\rm lat}(p)-W(p)\ \geq\ \frac{5\,272\,849\,612\,800}{1024^{10}} .
+\]
+The inequality \(W_{\rm lat}(p)>W(p)\) persists for every \(k>11\).
+At \(k=12\) there is also an independent set \(I\) of eleven tight
+columns with \(|T_I|=1\) and \(g_I=1\), for which the coefficient
+in \eqref{eq:W} is \(-1\).
+\end{proposition}
+
+\subsection{One witness without any search}
+
+For \(k=11\) on a bit word \(x\) of length ten take height
+\(\ell(1,x)=w\cdot x-108\) with
+\[
+         w=(11,15,18,20,22,23,24,27,30,36).
+\]
+Number the bits from the least significant one.  The tight words,
+as integer masks, are
+\[
+       218,\ 310,\ 361,\ 405,\ 557,\ 595,\ 688,\ 792,\ 836,\ 898.
+\]
+For a short way to check completeness, start with the set
+\(\{(0,0)\}\) and for \(i=1,\ldots,10\) adjoin to every existing pair
+\((s,m)\) its translate \((s+w_i,m+2^{i-1})\).  Keep just pairs with
+first coordinate 108 at the end.  Equivalently match the 32 sums of
+the first five weights against 108 minus the 32 sums of the last five.
+
+Appending mask 63, of height one, gives a lifted determinant of
+absolute value two.  One small determinant check uses the unknown
+weights \(a,b,c,d,e,f,g,h,i,j\) and target \(T\) for the rows
+\(\sum_{r\ {\rm selected}}w_r-T\).  Eliminate \(T\) by 898.
+Masks 836, 792, 688 give
+\(g=b+h-c,\ d=b+h-e,\ f=b+i-e\).
+Masks 595 and 557 give \(i=a+b+e-c,\ a=2e-b-c\).
+Masks 405 and 310 give \(j=3e-2b,\ h=3b-c\).
+The three remaining rows 361, 218, 63 on \(b,c,e\) give
+\[
+                 \begin{pmatrix}
+                  6&-5&0\\ 10&-1&-6\\3&0&-2
+                 \end{pmatrix},
+                 \qquad |\det|=2 .
+\]
+All pivots previously used are units.  Thus the tight columns have
+index two in the primitive height kernel.  They all have even
+intersection with positions \(4,5,9,10\).  Masks 63 and 234 both
+have height one and opposite values of this parity.  The missing
+class at zero is the only loss, since both classes occur at every
+positive height.  Hence \(g_I=1\).
+
+For any larger \(k\), extend the form by zero coefficients.  The
+lattice generated by all tight columns and the full height kernel
+each acquire a direct summand \(\mathbb Z^{k-11}\), because differences
+of tight copies give the new coordinate vectors.  Their index remains
+two.  Any basis of the enlarged tight span therefore has a nonzero
+correction.
+
+\subsection{Eighty independently checkable classes}
+
+The quantitative bound uses the accompanying table
+\texttt{weights.csv}.  Here we specify its interpretation and every
+finite test in the proof.  In sign coordinates, a primitive height
+\(bt+w\cdot x\) has twice its value given by the sign normal
+\[
+                  c=(2b+\textstyle\sum_i w_i,-w).
+\]
+A tight point implies \(\gcd(w)\mid b\).  Hence primitivity is
+preserved.  Conversely a primitive sign normal with a tight sign
+has even sum and gives an integral primitive height.  The common
+parity lattice, the image of \((t,x)\mapsto(t,t\mathbf1-2x)\), is
+preserved by signed permutations.  Reversing a column changes neither
+its tight lattice nor its image after orientation to positive height.
+
+Each of the 80 rows \(c\) in the table is sorted, positive, primitive,
+and of even sum \(2T\).  With the last sign fixed positive evaluate
+\[
+          \ell(1,x)=\sum_{i=1}^{10}c_i x_i-(T-c_{11})
+              \qquad(x\in\{0,1\}^{10}).
+\]
+The following finite checks use only the rows themselves.
+\begin{enumerate}
+\item List the ten zero-height words and all words of absolute height
+one by looping over the 1024 binary words.  Verify that there are
+exactly ten zeros and at least one unit.
+\item Append any one lifted unit to the ten tight lifts.  The absolute
+determinant is two.  This certifies the rank and index of the full
+tight lattice.
+\item Compute the binary span of these eleven lifted vectors by
+starting at zero and adjoining a translate by each vector.  It has
+1024 elements.  Some further unit lies outside it.  Indeed, the
+full integer span has index two, so it contains every doubled vector
+and the binary test distinguishes its two cosets.  Orienting a unit
+does not change its binary residue.
+\end{enumerate}
+As in the single witness, these tests prove \(g_I=1\) on each
+section.  If the multiplicities of equal entries of \(c\) are \(m_j\),
+there are \(2^{10}11!/\prod m_j!\) different hyperplanes from it,
+by signed permutations modulo simultaneous reversal.  Distinct rows
+give disjoint families because primitive normals are unique up to
+sign.  Each section has precisely ten tight lifts and hence contributes
+one independent set.  Summing the orbit sizes gives
+\(2\,636\,424\,806\,400\).  The loss per set is two, proving the
+quantitative bound without needing completeness of the table.
+
+\subsection{A saturated example with no unit}
+
+At \(k=12\) use
+\[
+  w=(14,24,32,44,79,95,133,186,189,191,194),\qquad
+  \ell(1,x)=w\cdot x-627 .
+\]
+Write \(A,\ldots,K\) for the positions.  The first seven weights
+sum to 421.  To be within one of 627 a choice must use two or three
+of the last four.  The sums on \(A,B,C,D\) are
+\[
+  0,14,24,32,38,44,46,56,58,68,70,76,82,90,100,114 .
+\]
+With three late positions, the residual targets are \(61,58,56,53\),
+allowing no middle position \(E,F,G\).  Only 58 and 56 occur and no
+neighbor of a target occurs.  With two late positions the middle
+weight must lie in \([127,253]\), leaving \(G,EF,EG,FG\).
+The residual targets after those choices are
+\[
+\begin{array}{c|rrrrr}
+   & HI & HJ & HK\text{ or }IJ & IK & JK\\ \hline
+ G &119&117&114&111&109\\
+ EF&78&76&73&70&68\\
+ EG&40&38&35&32&30\\
+ FG&24&22&19&16&14
+\end{array}
+\]
+No neighbor of an entry occurs in the low list.  There are nine
+exact matches counting \(HK,IJ\) separately, hence eleven tight
+words in all.  Appending mask 444 or 719 to their lifts gives
+determinants of absolute values two and three respectively.  The
+appended heights are \(-2,-3\), so the tight rows are independent
+and their integer span is saturated.  The oriented positive heights
+generate two and three and miss just one.  This proves the last
+assertion of Proposition~\ref{prop:loss}.
+
+\section{What has been checked}
+
+The four-landmark theorem also has a Lean proof, which is included
+in the directory \texttt{lean}.  The declaration
+\texttt{SurveyAffine.Bipartite.Three.Landmarks.exact\_diameter}
+gives the upper bound and the equality test also for repeated
+landmarks, with existence of a distinct maximizing panel for \(m\geq2\).
+That development uses polynomial identities different from the
+exchange in \eqref{eq:exchange}.  The unordered placement counts,
+the general asymptotic results and the quantitative section bound are
+outside that theorem.  The development has 32 modules, uses only the
+core library of Lean~4.35.0 (commit \texttt{eb6cafb7}), and is
+checked by \texttt{python3 -IB check.py} in that directory.  The
+script verifies the digests in \texttt{lean/sources.sha256}, whose own
+SHA-256 is \texttt{43811d02\ldots}, compiles the modules in order
+without cached output, rejects \texttt{sorry}, \texttt{admit} and
+\texttt{native\_decide}, and requires all 82 audited declarations to
+depend only on \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.  It passed on 21 December 2026; the log is
+\texttt{build-logs/landmarks-recheck-01.log}.
+
+With \texttt{weights.csv} beside it, run
+\texttt{python3 -I -B evidence/check.py} under Python 3.9 or later with
+assertions enabled.  It uses no external packages.  It compares the
+image of \eqref{eq:H} with Lemma~\ref{le:F} and the equality test for
+every histogram through \(m=8\).  It also enumerates literal distances
+to distinct landmarks through \(m=5\), checks the quartic table at
+five arguments in each residue, and performs all 80 arithmetic
+tests of Section~\ref{sec:loss} plus the twelve-landmark computation.
+The rank and lattice tests use exact rational elimination and a binary
+span computation.  This is a finite certificate for the stated lower
+bound.  It does not test all primitive normals.
+
+After deleting zero coordinates the possible sorted absolute sign
+normals are precisely the \emph{novel partitions} of Arratia and DeSalvo
+\cite[Theorem 3]{AD}.  This is their technical term for a class of
+integer partitions.  Through length eight there are
+\(1,0,1,1,4,14,122\) of them for the lengths \(2,\ldots,8\), as
+Arratia and DeSalvo conjectured for length eight
+\cite[Conjecture 5]{AD}.  The program \texttt{evidence/shapes.py}
+enumerates them from Hadamard bounds without an input list.  A shape
+of length \(j\) gives \(2^{j-1}\,8!/((8-j)!\prod_i m_i!)\) labelled
+hyperplanes spanned by vertices of the seven-cube, where the \(m_i\)
+are the multiplicities of its distinct parts.  The 143 shapes give
+71,343,208 hyperplanes in 623 symmetry classes.  These are exactly the
+numbers of cocircuits of the seven-cube, in total and up to symmetry,
+in Rambau's complete enumeration \cite[Table 5]{Rambau}.  So any list
+through length eight whose entries pass the test is certified complete
+by his count, and we claim no priority for the number 122.  His table gives aggregate counts of hyperplanes,
+whereas the present application needs the lattice generated by all
+tight directions and the heights of the remaining ones.  To establish
+a first failing dimension one must exclude every earlier obstruction.
+Our positive certificates establish strict loss at eleven and a
+failure of unit height at twelve without making that additional
+exhaustiveness assumption.
+
+The least period theorem gives eventual behavior without an explicit
+onset.  Among the remaining questions are the precise onset for
+larger \(k\) and whether floor-or-ceiling rounding holds eventually
+on every residue for every fixed \(k\).
+
+\begin{thebibliography}{99}
+\bibitem{AD}
+R. Arratia and S. DeSalvo.
+\href{https://doi.org/10.1007/s00026-013-0176-7}{On the singularity of random
+Bernoulli matrices --- novel integer partitions and lower bound
+expansions}.  \emph{Ann. Comb.} 17 (2013), 251--274.  Theorem and
+conjecture numbers follow \href{https://arxiv.org/abs/1105.2834}{arXiv:1105.2834}.
+
+\bibitem{profiles}
+L. Beaudou, J. Bok, F. Foucaud, D. A. Quiroz and J.-F. Raymond.
+\href{https://arxiv.org/abs/2501.08895}{Profile and neighbourhood
+complexity of graphs excluding a minor and tree-structured graphs}.
+arXiv:2501.08895.
+
+\bibitem{BM}
+P. Br\"and\'en and L. Moci.
+\href{https://arxiv.org/abs/1207.3629}{The multivariate arithmetic
+Tutte polynomial}.  arXiv:1207.3629.
+
+\bibitem{metric}
+J. C\'aceres, C. Hernando, M. Mora, I. M. Pelayo, M. L. Puertas,
+C. Seara and D. R. Wood.
+\href{https://arxiv.org/abs/math/0507527}{On the metric dimension of
+Cartesian products of graphs}.  arXiv:math/0507527.
+
+\bibitem{Katthan}
+L. Katth\"an.
+\href{https://arxiv.org/abs/1209.6258}{Non-normal affine monoids}.
+arXiv:1209.6258.
+
+\bibitem{Nathanson}
+M. B. Nathanson.
+\href{https://arxiv.org/abs/2006.10170}{Chromatic sumsets}.
+arXiv:2006.10170.
+
+\bibitem{NR}
+M. B. Nathanson and I. Z. Ruzsa.
+\href{https://doi.org/10.5802/jtnb.374}{Polynomial growth of sumsets
+in abelian semigroups}.
+\emph{Journal de Th\'eorie des Nombres de Bordeaux} 14 (2002), 553--560.
+
+\bibitem{Rambau}
+J. Rambau.
+\href{https://arxiv.org/abs/2607.05967v2}{Symmetric lexicographic
+symmetric-subset reverse search for the enumeration of circuits,
+cocircuits, and triangulations up to symmetry}.
+arXiv:2607.05967v2, 2026.
+
+\bibitem{RS}
+J. Rauh and S. Sullivant.
+\href{https://arxiv.org/abs/1406.5936}{The Markov basis of \(K_{3,N}\)}.
+arXiv:1406.5936.
+
+\bibitem{Ross}
+J. Ross and D. Witt Nystr\"om.
+\href{https://arxiv.org/abs/2310.09697}{Harmonic interpolation and a
+Brunn--Minkowski theorem for random determinants}.  arXiv:2310.09697.
+
+\bibitem{Shenfeld}
+Y. Shenfeld and R. van Handel.
+\href{https://arxiv.org/abs/1902.10029}{The extremals of Minkowski's
+quadratic inequality}.  arXiv:1902.10029.
+
+\bibitem{Vitulli}
+M. A. Vitulli.
+\href{https://arxiv.org/abs/0712.3818}{Serre's condition \(R_\ell\)
+for affine semigroup rings}.  arXiv:0712.3818.
+\end{thebibliography}
+
+\end{document}

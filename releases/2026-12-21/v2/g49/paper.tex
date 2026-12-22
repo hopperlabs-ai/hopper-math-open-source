@@ -1,0 +1,386 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-14.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Addition of distinct genus-one torsors at a split prime},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont INTEGRAL HODGE CLASSES\quad / \quad \textbf{G49}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Addition of distinct genus-one torsors at a split prime}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Addition of distinct genus-one torsors at a split prime\par}
+\separator
+\kicker{Abstract}
+Fix an imaginary quadratic field in which two splits. On any product of singular K3 surfaces in that field with even transcendental determinant, together with CM elliptic curves in the field of odd conductor, the integral cycle map is onto in all degrees. The result includes surfaces of odd content and even conductor, which need not be Kummer.
+\kicker{Scope of the result}
+For arbitrary elliptic conductors we reduce the remaining assertion to one parity test on a fourfold for each positive conductor exponent. Paired occurrences in degree one need no test. For a possible nonzero residue we derive restrictions on dominance, on the Kummer double cover and on quotients of products of curves.
+\kicker{A point to check}
+The two auxiliary torsors have different Brauer kernels even when their indices coincide. Two projections of one graph force opposite choices of a primitive direction. The transfer uses an algebraic adjoint and an integral Hodge lift. Algebraicity of the latter is unnecessary. No assertion covers inert or ramified two in this argument.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · A saturated correspondence from a sum of two torsors}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · A fourfold criterion for the elliptic conductors}\par}
+{\small\sffamily\hyperlink{entry3}{Part III · A restriction on quotients of products of curves}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · A saturated correspondence from a sum of two torsors}
+\subsection{1. Statement}
+
+All varieties are smooth and projective over \(\mathbb C\) unless a generic fibre or a graph closure is specified. Algebraicity means membership in the image of the integral cycle class map, allowing differences of effective cycles. We use G32 for mixed CM elliptic products and general transfer after inverting two, G41 for Kummer products and the odd-degree criterion, and G43 for the split difference construction. The mixed elliptic input is due in this generality to \href{https://github.com/tavisrudd/elliptic-integral-hodge/blob/v0.1.0/sections/05-all-degrees.tex\#L47-L118}{Rudd, Lemma 5.2} in one isogeny class and \href{https://zenodo.org/records/25227105}{Geiger, Theorem A}.
+
+\textbf{Theorem A.} Fix an imaginary quadratic field \(K\) in which 2 splits. Integral Betti Hodge classes in every codimension are algebraic on every product of complex singular K3 surfaces with CM field \(K\) and \textbf{even transcendental determinant}, together with CM elliptic curves of field \(K\) and odd conductor. Repetitions are unrestricted.
+
+In this paper, singular means Picard number 20. Write \(H_X=H^2(X,\mathbb Z)\), \(N_X=\mathrm{NS}(X)\), \(T_X=N_X^\perp\), \(Q_X=(\ ,\ )/2\) on \(T_X\), and \(\Delta_X=\det T_X\). With \(g\) the content of \(Q_X\), put
+\fitmath{-\Delta_X/g^2=f^2 D_K,\qquad
+               a=v_2(g),\quad c=v_2(f),\quad h=a+c .}
+ Then \(v_2(\Delta_X)=2h\). The case \(c=0,\ a>0\) is G43, Part III by G41, Part II. Here we reduce every slot with \(c>0\) to two slots with \(c=0\) of positive contents at 2. This includes \(a=0,\ c>0\), when the original surface is not Kummer. No step assumes \(h>c\).
+
+For example, in \(K=\mathbb Q(\sqrt{-7})\) the half-pairings \(2(s^2+st+2t^2)\) and \(s^2+2st+8t^2\) both have determinant 28. The former has even content and the latter has odd content and even conductor. Theorem A includes arbitrary products of these surfaces with each other and with elliptic curves of full CM order in this field.
+
+The case \(a=c=0\) falls outside this reduction. One can include factors of that type admitted by G41, Part I, as explained in §6. There is no claim about all odd determinants.
+
+\subsection{2. Two characters on a common Jacobian}
+
+Fix \(X\) with \(c\ge1\). Put \(d_1=2^h,\ d_2=2^c\). In split coordinates over \(\mathbb Z_2\), the lattice and form of \(X\) have the description
+\fitmath{x\equiv y\pmod{d_2},\qquad Q_X=\eta\,2^a xy,\quad
+            \eta\in\mathbb Z_2^\times .}
+ Indeed the primitive binary form represents a unit by testing the two basis vectors and their sum. Take that vector first, and factor the primitive form as a unit times the product of two linear forms with coefficient one on the first coordinate. Their other coefficients are integral because they are roots of a monic quadratic with split discriminant, and their difference has valuation \(c\). This gives precisely the displayed lattice.
+
+Put \(u=2^a x,\ v=y\). Enlarge the lattice to the full \((u,v)\)-plane over \(\mathbb Z_2\) with form \(\eta uv\), changing nothing at any odd prime. This defines an oriented positive even integral overlattice \(T_J\) of \(T_X\) globally. For instance, take the inverse image of the prescribed local subgroup in \(d_1^{-1}T_X/T_X\), a finite 2-group unchanged by completion. Integrality of the quadratic form can be checked at every prime. The local inclusion is
+\fitmath{u-2^a v\equiv 0\pmod{d_1}.}
+ Thus \(T_X\) is exactly the kernel of \(\alpha+\beta\) on \(T_J\), where
+\fitmath{\alpha=u/d_1\bmod1,\qquad \beta=-v/d_2\bmod1 .}
+ These are characters to \(\mathbb Q/\mathbb Z\) via the canonical dyadic torsion identification. Their orders are \(d_1,d_2\), and the sum has order \(d_0=d_1\) by independence of the coordinates. The kernels of \(\alpha,\beta\) have respective data \((a_i,c_i)=(h,0),(c,0)\).
+
+Choose a Jacobian elliptic fibration on the singular K3 \(J\) of lattice \(T_J\), using \href{https://arxiv.org/pdf/1609.05312\#page=9}{Kuwata--Utsumi, Theorem 7.1}. Use \href{https://arxiv.org/pdf/2303.16638\#page=12}{Meinsma--Shinder, (4.1) and Lemma 4.4} for the Brauer characters, their torsors and the corresponding transcendental lattices. Let \(X_1,X_2,X_0\) be the genus-one K3 torsors of classes \(\alpha,\beta,\alpha+\beta\) respectively over the same base \(B=\mathbb P^1\). Their indices are \(d_i\) and their transcendental lattices are Hodge isometric to the kernels above. By the oriented classification of singular K3 surfaces \(X_0\simeq X\). Write \(F_i\) for the primitive fibre classes, with primitivity as in G43, Part III, §2. Both auxiliaries \(X_1,X_2\) are singular Kummers with odd primitive discriminant.
+
+\subsection{3. Addition and its inverse in the first variable}
+
+On each generic fibre choose a divisor \(D_i\) of degree \(d_i\) over the base field. Write \(s_i:X_i\dashrightarrow J\) for \(x_i\mapsto[d_i x_i-D_i]\), and put
+\fitmath{\phi_i=s_i^*/d_i:T_{J,\mathbb Q}\longrightarrow T_{X_i,\mathbb Q},
+          \qquad f_i=\phi_i\phi_0^{-1}\quad(i=1,2).}
+ These are rational Hodge isometries since the maps \(s_i\) have degree \(d_i^2\). Indeed after resolving a rational map the exceptional classes are algebraic, so normalized pullback on the transcendental plane preserves the form by the projection formula. The planes have equal rank. We need no identification of the \(\phi_i\) with any particular markings of the kernels.
+
+Use the chosen identifications of all relative Jacobians with \(J\) in the maps \(s_i\). Under \href{https://arxiv.org/pdf/2303.16638\#page=13}{Meinsma--Shinder, diagram (4.3)}, restriction from the first étale cohomology of the sheaf of local sections to the generic point respects addition. Equivalently, the translation cocycles on a common trivializing cover add, and continue to do so after restriction. The contracted sum of the first two torsors is isomorphic to the third over the generic point of \(B\), by equality of the classes in the group of torsors. Fix such an equivariant isomorphism. The resulting map \(X_1\times_B X_2\dashrightarrow X_0\) is addition up to translation in local trivializations. Its graph closure \(G\) in \(X_1\times X_2\times X_0\) is a codimension-three cycle. With the indicated slots used as sources, its actions are
+\fitmath{\begin{aligned}
+    z\in T_{X_0,\mathbb Q} &\longmapsto
+           f_1 z\otimes F_2+F_1\otimes f_2 z,                                 \\
+    y\in T_{X_1,\mathbb Q} &\longmapsto
+           f_1^{-1} y\otimes F_2-F_0\otimes f_2 f_1^{-1} y .
+ \end{aligned}\qquad(1,2)}
+ In (2) the output order is \(X_0,X_2\). Both maps take integral inputs to integral outputs in the tensor products of the full middle cohomologies. We take the middle Künneth projections throughout. They are algebraic over \(\mathbb Z\) on a K3 surface by subtracting the two projections through a point from the diagonal.
+
+Indeed on a resolution of the graph with maps \(p_i\), one has
+\fitmath{p_0^*\phi_0\omega=p_1^*\phi_1\omega+p_2^*\phi_2\omega}
+ for a holomorphic two-form \(\omega\) on \(J\). On the smooth open, wedge a base differential with the relative invariant differential. Each normalized pullback uses the same relative differential, and addition pulls it back to the sum. Translation contributes only base terms killed by the wedge. The equality extends on the resolution and the conjugate equation supplies the other line. Projection to either pair of factors is generically degree one onto the fibre product, since the torsor equation determines the third point from either two. Pushing forward as in G43, Part III, §3 gives (1) and (2). Their integrality comes from the integral cycle.
+
+\subsection{4. The two fibre directions must be opposite}
+
+Use \(R=(\mathcal O_K)_{\mathfrak p}\) at one split prime above 2 with normalized valuation \(v_2\). Lattices below are extended to \(R\). Hodge spaces after extension mean scalar extension of the rational Hodge spaces followed by intersection with the integral lattices, as in G41, Part III, §5. The two signs refer to the same two Hodge types on all transcendental planes.
+
+Choose primitive eigenvectors \(t_0^+,t_0^-\) on \(T_{X_0}\). The split model of §2 gives
+\fitmath{v_2(t_0^+,t_0^-)=h+c,\qquad
+    t_0^+\equiv\lambda t_0^-\pmod{d_2 T_{X_0,R}},\quad\lambda\in R^\times .}
+ Here and below \(v_2(t,t')\) denotes the valuation of the pairing. Their span has index ideal \(d_2R\) in \(T_{X_0,R}\). Indeed after completion the two primitive vectors are unit multiples of \((d_2,0),(0,d_2)\) in the original \(x,y\) coordinates. The statements descend from completion, choosing \(\lambda\) modulo \(d_2\).
+
+On \(X_i,\ i=1,2\), use the two integral blocks \(W_i^\pm\) of G41, Part III, §5, (9), with bases \(n_i^\pm,u_i^\pm\), divisor vectors \(n_i^\pm\), and primitive eigenvectors
+\fitmath{t_i^\pm=n_i^\pm+d_i u_i^\pm .}
+ The difference graph on each \(X_i\times_B X_i\) shows that for one sign \(\epsilon_i\) the divisor vector can be taken to be \(F_i\), rescaling \(t_i^{\epsilon_i}\) by a unit. Indeed G43, Part III, §4 only uses the unit pairing on \(T_J\) at 2 and \(v_2(t_i^+,t_i^-)=v_2(d_i)\).
+
+Write \(f_1t_0^\pm=A_\pm t_1^\pm,\ f_2t_0^\pm=B_\pm t_2^\pm\), and let \(p_\pm=v_2(A_\pm),\ q_\pm=v_2(B_\pm)\). The isometries give
+\fitmath{p_++p_-=c,\qquad q_++q_-=h.                            \qquad(3)}
+ By integrality, (1) applied to the two signs gives congruent outputs modulo \(d_2\) up to the unit \(\lambda\).
+
+Suppose first \(\epsilon_1=\epsilon_2=+\), relabeling signs if needed. The positive output is in the \((+,+)\) block. The negative output has two terms in the distinct \((-,+),(+,-)\) blocks. Thus both outputs are divisible by \(d_2\) and \(p_-,q_-\ge c\). Consequently \(p_+\le0\). In the positive output the coefficient of \(n_1^+\otimes u_2^+\) is \(d_2 B_+\), whence \(q_+\ge0\). The coefficient \(A_++B_+\) of \(n_1^+\otimes n_2^+\) is divisible by \(d_2\). This forces \(p_+=q_+=0\), hence \(p_-=c,\ q_-=h\). In (2) applied to \(t_1^-\) the first term now has valuation \(-c\) and the second has valuation \(h-c=a\ge0\), since the eigenvectors and fibre classes are primitive. This contradicts integrality.
+
+Thus we may take \(\epsilon_1=+,\ \epsilon_2=-\). The positive output lies in blocks \((+,-),(+,+)\) and the negative output in \((-,-),(+,-)\). All four coefficients are integral since each output separates into distinct blocks. The congruence forces \(p_-\ge c\), so (3) gives \(p_+=0\). In the common block it gives
+\fitmath{A_+ t_1^+\otimes n_2^- \equiv
+           \lambda B_- n_1^+\otimes t_2^-\pmod{d_2}.}
+ In particular \(q_-=0\). This argument includes \(h=c\).
+
+\subsection{5. A saturated transfer and its adjoint}
+
+Consider the integral blocks
+\fitmath{V=W_1^+\otimes W_2^-,\qquad V'=W_1^-\otimes W_2^+ .}
+ For comparing with \(H_X\) give both a Tate twist by one, suppressing it in the lattice notation. The product pairing between \(V\) and \(V'\) is perfect. Indeed on each auxiliary, \(t_i^\pm\) is orthogonal to all divisors, and
+\fitmath{(n_i^+,n_i^-) = -(t_i^+,t_i^-)+d_i^2(u_i^+,u_i^-)}
+ has valuation \(v_2(d_i)\). Both mixed pairings of \(n_i^\pm\) with \(u_i^\mp\) are units, since each equals \(-(n_i^+,n_i^-)/d_i\). This proves unimodularity of the cross pairing of the two blocks.
+
+Let \(P:H_X\to V\) be (1) on the middle cohomology, followed by projection onto \(V\), using the full graph action before projection. This is an algebraic correspondence over \(R\). The Künneth projections are algebraic, and the projections onto the individual \(W_i^\pm\) are integral maps preserving the Hodge types after extension. They are algebraic over \(R\) by G41, Part II, §4 on pairs of singular Kummers.
+
+Let \(T_V\) be the intersection of \(V\) with the fraction-field span of
+\fitmath{r=t_1^+\otimes n_2^-,\qquad s=n_1^+\otimes t_2^- ,}
+ and define \(T_{V'}\) with the signs reversed. These are the saturated nonzero-weight subspaces in the sense of G41, Part III, §6. The span \(Rr+Rs\) has index ideal \(d_2R\) in \(T_V\). Indeed in the block basis the two vectors are
+\fitmath{n_1^+ n_2^-+d_1u_1^+n_2^-,\qquad
+         n_1^+ n_2^-+d_2n_1^+u_2^- ,}
+ so their two-row minors generate \(d_2R\). The same index holds for \(V'\). By §4 the two eigenvectors of \(T_X\) map to unit multiples of \(r,s\). The indices are equal, and therefore
+\fitmath{P:T_X\xrightarrow{\ \sim\ } T_V .              \qquad(4)}
+
+
+The pairing of \(T_V,T_{V'}\) has determinant of valuation \(2h\). Before saturation the pairing matrix of the two displayed generators with the two opposite generators is diagonal, with both diagonal entries of valuation \(h+c\). Off-diagonal entries vanish by orthogonality of \(t\)\textquotesingle s to divisors. Saturating each side subtracts \(c\) from the determinant valuation. The resulting valuation equals \(v_2(\Delta_X)\).
+
+Define the adjoint \(P^\dagger:V'\to H_X\) by
+\fitmath{(P^\dagger w,z)_X=(w,Pz).}
+ It is integral and algebraic over \(R\), being the transpose of the full projected correspondence restricted to \(V'\). This uses the transpose of the projections as well. They need not be orthogonal. The adjoint takes \(T_{V'}\) into \(T_X\), because \(P N_X\) has weight zero and is orthogonal to \(T_{V'}\). Comparing the determinants in this identity using (4) gives
+\fitmath{P^\dagger:T_{V'}\xrightarrow{\ \sim\ } T_X .          \qquad(5)}
+
+
+\subsection{6. Passing to arbitrary products}
+
+There is an integral Hodge map \(C:H_X\to V'\) over \(R\) whose restriction to \(T_X\) is the inverse of (5). To see this, prescribe that inverse on the primitive submodule \(T_X\) and extend a basis of \(T_X\) to one of \(H_X\). For each extra basis vector \(b\), choose \(Cb\in V'\) lifting the functional
+\fitmath{t\longmapsto (b,P^{-1}t)_X,\qquad t\in T_V .}
+ Such a lift exists by primitivity of \(T_V\) and perfection of \(V,V'\). The prescription already holds on \(T_X\) by adjunction. Thus \(C N_X\) is orthogonal to \(T_V\), precisely the weight-zero subspace of \(V'\) over the fraction field. On the two transcendental lines \(C\) preserves the signs by (5). This proves the Hodge condition, with the twist above. Equivalently the map preserves the types in the split bases, whose balanced intersections are the extensions of the rational Hodge spaces by conjugation and saturation.
+
+Algebraicity of \(C\) is unnecessary. The integral endomorphism
+\fitmath{I-P^\dagger C}
+ kills \(T_X\) and takes \(H_X\) into \(N_X\), by the Hodge condition. Under Poincaré duality it belongs to \(N_X\otimes N_X\) over \(R\), since \(N_X\) is primitive and equals the annihilator of \(T_X\). It is a sum of divisor correspondences.
+
+Now take any integral Hodge tensor in a fixed Künneth component of the original product, after extension to \(R\). In each middle slot with \(c>0\), expand the identity as \(P^\dagger C\) plus the divisor correspondences. A divisor term contracts away that slot and reinserts a divisor. In the other term first apply \(C\) to replace that slot by the two auxiliary middle slots. All these operations preserve integrality and the Hodge condition, with the stated degree changes. The transformed tensors are algebraic by G43, Part III, since every remaining K3 slot has \(c=0,\ a>0\). Applying the algebraic \(P^\dagger\)\textquotesingle s gives algebraicity of the original tensor. Degree-zero and top slots pose no problem.
+
+For any additional \(a=c=0\) surfaces satisfying G41, Part I, Theorem 1, first use its transfer to the cubic model and thence the abelian product in G32, Part III. All degrees inverted are odd and the transcendental pairing remains unimodular at 2 up to an odd unit. The corresponding two elliptic periods therefore have odd conductors by the periods computed in G41, Part II, §2. These extra slots are allowed by the split difference theorem.
+
+Faithful flatness over \(\mathbb Z_{(2)}\) descends the result at 2. At odd primes use G32, Parts II--III. The integral assertion follows. \(\square\)
+
+The proof uses two different kernels even when the indices coincide. Its essential inputs are the independent split coordinates and the second projection of the same graph. It does not establish a corresponding reduction at inert or ramified 2.
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · A fourfold criterion for the elliptic conductors}
+\subsection{1. Statement}
+
+Work over \(\mathbb C\) with integral Betti Hodge classes. Fix an imaginary quadratic field \(K\) in which 2 splits. For \(h\ge0\) let
+\fitmath{O_h=\mathbb Z+2^h\mathcal O_K,\qquad E_h=\mathbb C/O_h,\qquad
+   A_h=E_h\times E_0 .}
+ For \(h\ge1\) put
+\fitmath{d=2^h,\qquad X_h=\mathrm{Km}(A_{h-1}),\qquad
+               M_h=X_h\times A_h .}
+ The indexing of \(A_h\) in this note is by the conductor exponent on the varying elliptic leg. Thus \(X_h\) agrees with the reference model of G43, Part I. The quadratic forms on \(T_{X_h}\) and \(T_{A_h}\) are both \(d\) times the maximal-order norm, by the period construction in G41, Part II, §2. The sign of the middle coefficient of the norm form gives the same elliptic lattices in these models.
+
+\textbf{Theorem B.} For the given field, the following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Integral Hodge classes are algebraic in every degree on all products in Part I, §1 with the odd-conductor restriction on CM elliptic curves removed.
+\item
+  For every \(h\ge1\), integral Hodge classes of codimension two on the fourfold \(M_h\) are algebraic.
+\item
+  For every \(h\ge1\), the parity class \(D_h\) of §2 is algebraic over the splitting ring.
+\item
+  For every \(h\ge1\), an irreducible surface in \(M_h\) has nonzero residue (2) below.
+\end{enumerate}
+
+For a fixed product it suffices to test the positive conductor exponents that occur. In any given Künneth component it suffices to test the positive exponents occurring an \textbf{odd} number of times among degree-one elliptic slots. In particular all products in the first assertion with elliptic factors of one common conductor exponent at 2 already satisfy integral surjectivity, with no test needed. A fourfold test over the splitting ring uses the saturation convention below. The formulation with one irreducible surface refers to an ordinary integral cycle.
+
+\textbf{Theorem C.} If the test fails at \(h\), the entire integral Hodge cycle cokernel of \(M_h\) is \((\mathbb Z/2)^2\) in codimension two and zero elsewhere. Any irreducible surface giving a nonzero residue must dominate both \(A_h\) and \(X_h\). It must have connected generic pullback under every Kummer presentation of \(X_h\). It must dominate the product of the bases for \textbf{every} pair consisting of an elliptic quotient of \(A_h\) and a genus-one fibration of \(X_h\), including fibrations with no section.
+
+The last condition rules out the direct fibrewise construction of this class. It does not rule out arbitrary surface correspondences. The existence of the requisite surfaces remains open in this note.
+
+\subsection{2. The residue}
+
+Let \(R=(\mathcal O_K)_{\mathfrak p}\) for one prime above 2. This is a DVR with uniformizer 2 and residue field \(\mathbb F_2\). Use the convention of G41, Part III on Hodge spaces over \(R\), extending the rational subspaces and taking saturated intersections. The signs on K3 and elliptic legs refer to the corresponding holomorphic and antiholomorphic lines. The K3 weights in this convention are \(+1,0,-1\), and the elliptic weights are \(+1/2,-1/2\).
+
+Use the two rank-two blocks \(W^\pm\) of G41, Part III, §5, (9) on the Kummer surface. Write their bases as \(n^\pm,u^\pm\), with \(n^\pm\) divisor classes and \(t^\pm=n^\pm+d u^\pm\) primitive transcendental eigenvectors. On \(E_h\) use primitive eigenvectors \(y^\pm\) with
+\fitmath{y^+=y^-+d v,\qquad y^-,v\ \text{an integral basis}.}
+ Indeed in the dual basis of the periods \(1,2^h\omega\), with \(\mathcal O_K=\mathbb Z+\mathbb Z\omega\), the two eigenvectors have coordinates \((1,2^h\omega),(1,2^h\bar\omega)\), and \(\omega-\bar\omega\) is a unit. On \(E_0\) take an integral eigenbasis \(x^+,x^-\). The following tensor is an integral extended Hodge class of codimension two on \(M_h\).
+\fitmath{D_h=\frac{t^+\otimes y^- - n^+\otimes y^+}{d}\otimes x^- .
+                                                                             \qquad(1)}
+ The numerator divided by \(d\) is \(u^+\otimes y^--n^+\otimes v\).
+
+For a codimension-two Hodge class \(\gamma\), take its Künneth component \((2,1,1)\) and project onto \(W^+\otimes H^1(E_h)_R\otimes Rx^-\). The result has the form
+\fitmath{(\alpha\,t^+\otimes y^- +\beta\,n^+\otimes y^+)\otimes x^- .}
+ The exact integrality conditions are \(d\alpha,d\beta,\alpha+\beta\in R\) by expanding in the indicated bases. Put
+\fitmath{\lambda_h(\gamma)=d\alpha\bmod 2R .                \qquad(2)}
+ In particular \(\lambda_h(D_h)=1\). Equivalently up to a unit this measures the coefficient on \(T_{A_h}^+\to T_{X_h}^+\) of the correspondence from \(A_h\) to \(X_h\), reduced modulo two. Indeed \(y^+\otimes x^+\) is primitive on that transcendental line, and its pairing with \(y^-\otimes x^-\) is \(d\) times a unit. This interpretation does not depend on the choice of divisors in the Kummer blocks.
+
+The integral lattice on this block is generated by \(D_h\) and \(n^+\otimes y^+\otimes x^-\). The second is a divisor product by the integral Lefschetz \((1,1)\) theorem after extension. The block with signs reversed is identical with the opposite class \(D_h'\). The other two block choices have only divisor products by weights. The eighteen other divisor lines and the other Künneth components need only divisors, units and points. In particular the Hodge cycle cokernel over \(R\) is generated by \(D_h,D_h'\). Twice each is algebraic by G41, Part II, (8) with one Kummer and at most one marked edge.
+
+The projections to \(Rx^\pm\) on \(E_0\) are algebraic over \(R\), by the diagonal and CM endomorphisms, since the two eigenvalues of multiplication by \(\omega\) differ by a unit. Thus the two candidate cokernel summands separate algebraically. Complex conjugation on the real models defined by these elliptic lattices and their Kummer interchanges the two signs, preserving the cycle image. Here one uses the induced maps on cohomology extended \(R\)-linearly, and each primitive eigenvector maps to a unit multiple of the other. One may choose the negative block to be the image of the positive one, since the two divisor vectors reduce to independent eigenvectors modulo 2. Conjugation therefore interchanges the two tests up to units and divisor products.
+
+Consequently a single algebraic class with nonzero (2) suffices for both tests, by projecting to \(x^-\) first and subtracting divisor products. Conversely algebraicity of (1) over \(R\) requires an irreducible surface with nonzero residue by linearity. If no such surface exists, both classes survive independently with order two. Faithful flatness and the fact that \(R/2R=\mathbb F_2\) give the asserted ordinary integral cokernel, using G32, Part III at odd primes.
+
+\subsection{3. Replacing a degree-one slot}
+
+Assume \(D_h\) algebraic over \(R\). View it as a correspondence from \(X_h\times E_0\) to \(E_h\), acting by contraction in the first and third positions in (1). With the Tate twist by one on its source it restricts to an isomorphism of integral Hodge modules
+\fitmath{W^-\otimes Rx^+\ (1)\ \xrightarrow{\ \sim\ }\ H^1(E_h)_R .    \qquad(3)}
+ Indeed up to one common unit the images of \(t^-\otimes x^+\) and \(n^-\otimes x^+\) are respectively \(k y^-\) and \(\ell y^+\), where
+\fitmath{k=(t^+,t^-)/d,\qquad \ell=-(n^+,n^-)/d .}
+ Both are units congruent modulo \(d\), by the cross pairing computation of Part I, §5. The primitive lines on both sides span submodules of index ideal \(dR\), so the integral map is bijective. This order of signs follows directly from (1). The input of type \((0,2)\otimes(1,0)\) has twisted type \((0,1)\), and \((1,1)\otimes(1,0)\) has twisted type \((1,0)\). More explicitly \(u^-\otimes x^+\) maps up to the same unit to \(((k-\ell)/d)y^--\ell v\). Together with the image \(\ell y^+\) of \(n^-\otimes x^+\) this has determinant a unit.
+
+For an arbitrary elliptic curve of CM field \(K\) with conductor of valuation \(h\), there is an odd-degree isogeny to \(E_h\). To check this directly, take a primitive quadratic period with odd leading coefficient \(A\), using a change of oriented basis as in G41, Part I, §2. Its lattice at 2 is \(\mathbb Z_2+2^h(\mathcal O_K\otimes\mathbb Z_2)\), since the period is integral at 2 with discriminant \(f^2 D_K/A^2\) for conductor \(f\). A suitable odd integer therefore carries the original lattice into \(O_h\) with odd index. Pullback and normalized pushforward give inverse correspondences over \(R\).
+
+Use the inverse of (3) just as a Hodge map to replace each such degree-one slot by \(X_h,E_0\) slots. The resulting tensor is integral and Hodge in the extended sense. It is algebraic by Part I, §1, since \(X_h\) has even determinant and \(E_0\) has odd conductor. Now use (3) in the algebraic direction, and the indicated isogenies, to recover the original tensor. The other Künneth degrees on elliptic curves require only units and points. Descent at 2 and the result away from 2 finish this implication. Conversely the family contains \(M_h\) for every \(h\), proving the equivalences.
+
+\subsubsection{Pairing equal exponents without the test}
+
+Two degree-one slots of the same positive exponent \(h\) can first be replaced by two copies of \(E_h\) at 2. Let \(S_h\) be the singular K3 surface of norm form on \(O_h\). Its transcendental lattice equals the oriented lattice of \(E_h^2\) by the Shioda--Mitani period construction, since the norm has leading coefficient one. Thus \(S_h\) meets the order-three criterion in G32, Part II, and it has even transcendental determinant since \(h>0\). Explicitly, a half-pairing \(X^2+BXY+CY^2\) embeds primitively in \(U\oplus A_2\). Take hyperbolic basis \(e,f\) of \(U\) and a root basis \(r,s\) in \(A_2\) with \((r,s)=1\). The vectors \(r,\ Bs+e+(C-B^2)f\) have this pairing and the minor in rows \(r,e\) is one. This also proves the order-three criterion here independently of any sign convention for the two CM periods.
+
+The integral extension lemma of G32, Part III, §6 gives integral Hodge maps both ways between \(H^2(S_h)\) and \(L=H^1(E_h)\otimes H^1(E_h)\), restricting to inverse isometries on the transcendental lattices. Here one includes \(L\) into \(H^2(E_h^2)\) and projects back by Künneth. The resulting endomorphism of \(L\) differs from the identity by a divisor correspondence, since \(L\) is unimodular and the transcendental submodule primitive. The map from \(S_h\) to \(L\) is algebraic by the cubic result on \(S_h\times E_h^2\). Expand this identity on each paired slot. The divisor term removes the pair and reinserts a divisor, and the other term replaces it by \(S_h\) before using the algebraic map back. These new K3 slots are allowed by Part I, §1. This proves the stated refinement. If all elliptic factors have one common exponent, their active degree-one count must be even by degree parity.
+
+\subsubsection{A multiplier with unmatched exponents}
+
+There is a quantitative consequence even if the fourfold tests remain undecided. For a Künneth component in Theorem B, let \(r\) count the distinct positive elliptic conductor exponents occurring an odd number of times in degree one and for which the fourfold criterion is unavailable. Multiplication by \(2^r\) carries the entire integral Hodge lattice in this component into the cycle image.
+
+Indeed pair equal exponents first. For an unmatched exponent use the integral Hodge inverse in (3) to replace the elliptic slot as before. The map (3) need not yet be algebraic, but twice that map is algebraic by §2. All replacements can be made before invoking Theorem A, since the inverse maps act on the integral lattices after localization. Return on each unmatched slot with the doubled algebraic correspondence, using the single map whenever its class is known algebraic. The product of the resulting scalars is \(2^r\). Faithfully flat descent at two and G32 away from two give the stated integral multiplier. This is a bound and may overcount the necessary factors.
+
+\subsection{4. A necessary double-cover condition}
+
+Suppose \(Z\subset A_h\times X_h\) is an irreducible surface with \(\lambda_h([Z])\ne0\). Its action on the holomorphic two-form is nonzero by (2). On a smooth projective resolution with projections \(p,q\) to \(A_h,X_h\), respectively, this means
+\fitmath{\int_{\widetilde Z}p^*\omega_A\wedge
+                                     q^*\overline{\omega_X}\ne0               \qquad(4)}
+ for nonzero holomorphic two-forms. Both projections are dominant.
+
+Take any Kummer presentation \(b:B\dashrightarrow X_h\), so \(B\) is an abelian surface of maximal Picard number with \(T_B(2)\simeq T_{X_h}\) by \(b_*\). If the generic double cover of \(Z\) split, one of its components would give a cycle \(Z'\) on \(A_h\times B\) mapping generically with degree one to \(Z\). The correspondence on transcendental parts would factor as
+\fitmath{T_{A_h}\xrightarrow{Z'_*} T_B \xrightarrow{b_*} T_{X_h}.}
+ Indeed use the graph of \(b\) and discard any components over the indeterminacy points, whose images on the K3 are algebraic curves or points. They have zero action on two-forms.
+
+Here \(A_h\) has local data \((a,c)=(h,0)\) and \(B\) has \((h-1,0)\). The one-way dual-lattice bound in G41, Part I, Proposition 4 says that \(Z'_*\) on transcendental lattices has image in \(2T_{B,\mathbb Z_2}\). Directly, projection of the full unimodular middle lattices to their transcendental planes gives \(2^{-h}T_{A_h,\mathbb Z_2}\) and \(2^{1-h}T_{B,\mathbb Z_2}\), respectively, by their unit primitive discriminants. A Hodge map must respect these projections, proving the same inclusion. This contradicts (2). Thus the generic pullback is connected for every such \(b\).
+
+\subsection{5. Why genus-one fibre correspondences cannot work}
+
+Fix any elliptic quotient \(A_h\to C_A\) with connected fibres and any genus-one fibration \(X_h\to\mathbb P^1\). Denote the elliptic kernel of the first by \(F\). It is isogenous to \(E_0\), as at least one of its projections to the elliptic factors is nonconstant. Suppose the image of \(Z\) in \(C_A\times\mathbb P^1\) is a curve. By dominance its projections to both bases are nonconstant. Use the Stein factorization of the map from \(\widetilde Z\) to this curve, with smooth base \(C\). On a nonempty smooth open of \(C\), the fibre \(L_s\) of \(\widetilde Z\to C\) has maps \(p_s,q_s\) to the corresponding genus-one fibres \(A_s,X_s\).
+
+The morphism of rational local systems
+\fitmath{(q_s)_*p_s^*:H^1(A_s,\mathbb Q)\longrightarrow
+                                          H^1(X_s,\mathbb Q)                 \qquad(5)}
+ is nonzero. To see this, express each pulled-back holomorphic two-form locally as a base differential wedged with the pullback of a relative differential. Fibre integration of the integrand of (4) is then a base two-form with coefficient given, up to base factors, by the pairing on \(L_s\) of the two pulled-back differentials, the second conjugated. If (5) were zero that pairing would vanish by adjunction on every smooth fibre. The excluded finitely many fibres have measure zero for the smooth top form on the resolution. This contradicts (4). The maps in (5) are flat by functoriality in smooth proper families and fibrewise duality.
+
+The first local system is constant since its fibres are translates of \(F\) and translations act trivially on cohomology. A nonzero rational Hodge map between elliptic first cohomologies is an isomorphism over \(\mathbb Q\), by the two conjugate Hodge lines, and gives an isogeny of the Jacobians after clearing denominators. Therefore every \(X_s\) on the open is isogenous to \(F\). Its \(j\)-invariant is constant, since an isogeny class over \(\mathbb C\) is countable and the base map is nonconstant. This constant cannot be \(0\) or \(1728\), because the corresponding CM fields are respectively inert and ramified at 2, whereas \(K\) is split. Moreover the second local system pulled back to \(C\) is trivial by (5).
+
+By \href{https://arxiv.org/pdf/1406.1233\#page=5}{Sawon, Proposition 1 and Corollary 2}, this fibration on \(X_h\) has four singular fibres of type \(I_0^*\) and monodromy group \(\{I,-I\}\). Pullback by the monodromy double cover of the base, branched at the four points, gives a Kummer presentation after birational modifications. The covering torus is projective here, since it is birational to a projective surface. This construction requires no section on \(X_h\).
+
+Triviality of the pulled-back monodromy on the open of \(C\) splits that double cover there. Equivalently \(C\) lifts generically to the covering curve, so the generic point of \(Z\) lifts to the associated Kummer presentation. This contradicts §4. Thus \(Z\) must dominate the whole product of bases. This proves Theorem C. \(\square\)
+
+In particular, using either projection of \(A_h\), varying the fibres through a finite base correspondence, or translating a fibrewise isogeny cannot give a nonzero residue. A construction with a surface dominating the two-dimensional product of bases would require a different argument.
+
+\clearpage
+\hypertarget{entry3}{}
+\section{Part III · A restriction on quotients of products of curves}
+Use Part II, §§1--2. Put \(A=A_h=E_h\times E_0,\ B=A_{h-1}=E_{h-1}\times E_0,\ X=X_h=\mathrm{Km}(B)\), with \(h\ge1\) and 2 split in \(K\). Write \(b:B\dashrightarrow X\) for the Kummer map and \(I=(1,-1)\) on \(A\times B\).
+
+\subsection{1. Result}
+
+\textbf{Theorem D.} Let \(C_1,C_2\) be smooth connected projective complex curves and \(G\) any finite group acting faithfully by automorphisms of \(C_1\times C_2\). Suppose a rational map
+\fitmath{(C_1\times C_2)/G\dashrightarrow A\times X}
+ has two-dimensional image \(Z\), and its \(X\)-coordinate lifts rationally to \(B\) on \(C_1\times C_2\) before taking the quotient. If the map from the quotient has generic degree \(e\) onto \(Z\), then
+\fitmath{e\,\lambda_h([Z])=0\quad\text{in }\mathbb F_2 .}
+ This includes arbitrary orders of translation groups and the case \(h=1\). In particular a surface with nonzero residue admits no generically Galois cover by a product of curves on which the Kummer map splits. Here the deck group acts by automorphisms of the product. In a generically Galois rational presentation this is automatic when the surface dominates \(A\). Neither input can be rational, since maps from a rational curve to \(A\) are constant, and a product of curves of positive genera is a minimal surface of nonnegative Kodaira dimension. Its birational automorphisms are regular. The statement also holds if that Galois cover is followed by an odd-degree map of surfaces.
+
+The explicit experiment behind the theorem is a curve \(L\) in \(A\times B\), with coordinate maps \(f,p\) on its normalization. Send \((r,s)\) to
+\fitmath{(f(r)+f(s),\, b(p(r)-p(s))).}
+ This descends through the swap. It can descend through additional translations, for example simultaneous translation by a subgroup of the stabilizer of \(L\) whose projection to \(A\) is killed by two. The divisions by the group orders suggest a possible source of the missing odd coefficient. The theorem proves that the quotient cycle obtained with its actual generic degree always has residue zero.
+
+\subsection{2. The lattice estimate}
+
+Let \(\Lambda=H_1(A\times B,\mathbb Z)\). The class of a curve \(L\subset A\times B\) is a bivector \(\gamma\in\bigwedge^2\Lambda\). Equivalently \(\gamma(a,b)\) pairs two first-cohomology classes by integrating their wedge over the normalization of \(L\). Suppose \(L\) is invariant under a finite subgroup \(H\) of translations of order \(m\). The quotient torus has lattice \(\Lambda'\supset\Lambda\) of index \(m\), in the same rational space. The quotient map on \(L\) has degree \(m\), since nonzero translations have no fixed points. Pushing the curve to the quotient gives
+\fitmath{\gamma\in m\bigwedge^2\Lambda',\qquad
+             \gamma^{[2]}=\tfrac12\gamma\wedge\gamma
+                \in m^2\bigwedge^4\Lambda'\subset m\bigwedge^4\Lambda .         \qquad(1)}
+ The divided exterior square is integral on every integral bivector by expanding in a basis. The last inclusion follows from elementary divisors, since the product of any four diagonal denominators divides the full index \(m\).
+
+Use the same local ring \(R\) at 2 as in Part II, §2. On \(A\) use \(x_A^\pm\) for the maximal-order elliptic eigenvectors and \(y_A^\pm\) for the others, with
+\fitmath{y_A^+=y_A^-+2^h v_A .}
+ Similarly denote by \(x_B^\pm,y_B^\pm\) the eigenvectors on \(B\), now with parameter \(2^{h-1}\). In the case \(h=1\) these are simply two maximal-order legs. Put \(t_A^\pm=x_A^\pm\wedge y_A^\pm\), \(t_B^\pm=x_B^\pm\wedge y_B^\pm\). They are primitive eigenvectors, with opposite pairings of valuation \(h\) and \(h-1\) respectively.
+
+For rows \(x_A^+,y_A^+\) and columns \(x_B^-,y_B^-\), let \(M\) be the matrix of \(\gamma\). Then
+\fitmath{\det M\in 2^h m R .                           \qquad(2)}
+ In fact the second row is \(2^h\) times the row for \(v_A\), since the curve pairing vanishes on two negative signs. After removing \(2^h\), the remaining determinant agrees up to sign with \(\gamma^{[2]}(x_A^+,v_A,x_B^-,y_B^-)\) by the four-variable Pfaffian identity. The omitted product in that identity vanishes since \(\gamma(x_B^-,y_B^-)=0\). Now use (1). This is the step retaining the factor \(m\) even when the group has many cyclic directions.
+
+\subsection{3. Reduction to translations and swap}
+
+By Part II, §4 we can assume that both projections of \(Z\) dominate. The lifted maps \(F:C_1\times C_2\to A\) and \(P:C_1\times C_2\to B\) are morphisms. Resolve indeterminacy and use the absence of rational curves in abelian varieties to descend over the exceptional trees. By the Albanese property they split additively, giving
+\fitmath{(F,P)(r,s)=\phi_1(r)+\phi_2(s)}
+ with \(\phi_i:C_i\to A\times B\). Each \(\phi_i\) is nonconstant. Write \(L_i=\phi_i(C_i)\) and let \(n_i\) be its generic degree onto \(L_i\).
+
+There is a character \(\chi:G\to\{1,-1\}\) with \(F g=F,\ P g=\chi(g)P\). Indeed \(P g\) and \(P\) have the same Kummer image and \(P\) is dominant. If \(\chi\) is trivial, the map from the quotient lifts to \(B\). For odd \(e\) this makes the generic Kummer cover on \(Z\) split, as a quadratic field cannot embed in an odd-degree extension. This excludes a nonzero residue by Part II, §4, and even \(e\) is automatic.
+
+Suppose \(\chi\) is nontrivial. Then \(L_1+L_2\) is \(I\)-invariant and projects generically finitely to each of \(A,B\). Its connected translation stabilizer is zero. Otherwise its tangent space would be stable under \(I\), and would contain a nonzero pure \(A\) or pure \(B\) tangent vector. The corresponding infinitesimal translation would give a positive-dimensional generic projection fibre. Neither curve can therefore be elliptic, since its nonconstant image would be a translate of an elliptic subgroup stabilizing the sum. Rational curves cannot map nontrivially to a torus.
+
+Both curves now have genus at least two. Each automorphism preserves the two factors or interchanges them. For a direct proof, restrict each coordinate map to the varying copies of \(C_1\) at fixed second coordinate. Degree is constant. If it is positive, variation in the second coordinate gives sections of a pullback of the target tangent bundle of negative degree and so vanishes identically. If degree is zero the coordinate map already factors through \(C_2\). Invertibility gives the assertion.
+
+Let \(G_0\) preserve both factors. If any such element has sign \(-1\), it takes each \(\phi_i\) to \(I\phi_i\) up to a translation, by fixing the other variable in the sum. Thus on either curve the pairings between an \(A\) and a \(B\) one-form all vanish, by changing variables. It follows that
+\fitmath{\int_{C_1\times C_2} F^*t_A^+\wedge P^*t_B^-=0,}
+ since pulling two positive or two negative forms onto a single curve already gives zero. This implies vanishing of the action on two-forms.
+
+In the remaining case \(G_0=\ker\chi\) has index two. A factor-swapping element identifies \(L_2\) with \(I L_1\) up to translation. Every \(g\in G_0\) translates \(\phi_1\) by an element of \(A\times B\) and \(\phi_2\) by its negative. This gives a homomorphism with image a translation group \(H\) of \(L_1\), of order \(m\). Let \(N\) be its kernel. Since \(N\) acts faithfully on the product over \(L_1\times L_2\), its order divides \(n_1n_2\) by generic degree. Thus
+\fitmath{|G|=2m|N|,\qquad n_1 n_2/|N|\in\mathbb Z .}
+
+
+\subsection{4. Computing the action}
+
+Take \(\gamma=[L_1]\) and \(M\) as in §2. Expanding the four one-forms on the product gives
+\fitmath{\int_{C_1\times C_2}F^*t_A^+\wedge P^*t_B^-
+                                =\pm 2 n_1n_2\det M .                          \qquad(3)}
+ Indeed the mixed matrices on the two curves are \(n_1 M\) and \(-n_2 M\). Only terms pairing one positive and one negative form on each curve survive. Each of the two assignments of the positive forms to the factors gives the same determinant up to a common sign.
+
+Choose \(t_X^\pm=b_* t_B^\pm\). Then \(b^*t_X^\pm=2t_B^\pm\) and \((t_X^+,t_X^-)=2(t_B^+,t_B^-)\) by G41, Part II, §2. The action coefficient of \(e[Z]\) from \(t_A^+\) to \(t_X^+\) is consequently
+\fitmath{\frac{1}{|G|}
+           \frac{\int_{C_1\times C_2}F^*t_A^+\wedge P^*t_B^-}{(t_B^+,t_B^-)}
+                  =\pm\frac{n_1n_2}{|N|}\,
+                             \frac{\det M}{m(t_B^+,t_B^-)} .                  \qquad(4)}
+ These identities on two-forms are unchanged by resolving the graph. The right side lies in \(2R\) by (2) and the valuation \(h-1\) of the denominator pairing. This proves the theorem. \(\square\)
+
+\subsection{5. A condition on the branch locus}
+
+\textbf{Corollary.} Suppose a product of curves maps generically Galois onto an irreducible surface \(Z\subset A\times X\) with both projections dominant, and the group preserves or interchanges the factors. If the generic Kummer double cover pulled back to this product is unramified away from finitely many horizontal and vertical fibres, then \(\lambda_h([Z])=0\). In particular this applies to an étale pullback. The group hypothesis is automatic when both genera are at least two.
+
+\textbf{Proof.} If the generic cover splits, apply Theorem D directly. Otherwise, after removing a finite group-stable union of horizontal and vertical fibres, there is a double étale cover of the open product \(U_1\times U_2\). Indeed a quadratic extension in characteristic zero is locally given by a square root, and on the smooth open, even divisorial valuations allow removal of the square of a local equation, leaving a unit. Its character factors through
+\fitmath{H_1(U_1,\mathbb F_2)\times H_1(U_2,\mathbb F_2).}
+ Take the connected covers corresponding to the respective kernels of the mod-two abelianizations. They are finite étale over the opens and their product splits the double cover. Every factor isomorphism induced by the original group lifts to these characteristic covers. After smooth projective completion these lifts act by automorphisms of the product of the completed curves. The composite map to \(Z\) is generically Galois since the lifts together with the two deck groups have order equal to the full generic degree, by counting all lifts of each original group element. Now apply Theorem D to this new product. \(\square\)
+
+Thus even allowing a double cover before passing to the Kummer surface does not suffice for this construction if its branching is confined to fibres of the two projections. The calculation leaves open covers branched on curves dominating both factors, other kinds of surfaces, and arbitrary algebraic correspondences.
+
+\subsection{6. Verification and remaining problem}
+
+The exact arithmetic replay in the checks folder enumerates the possible signs and valuations of Part I with both isometry constraints and the graph congruences, including equal indices. It checks the two saturated lattice indices and the determinant of the paired map. For Part II it checks the integral basis, including the direction of (3), and exercises the elementary-divisor estimate behind the quotient calculation for elementary and nonelementary translation groups. These are arithmetic checks of the displayed formulas. They do not prove the geometric existence of torsors, the Hodge decomposition or the claims about resolutions. The named geometric inputs and G32, G41, G43 remain prerequisites.
+
+The fourfold question for arbitrary \(h\) is not settled here. The obstruction in Theorem D requires an actual splitting on a product before the indicated quotient and excludes only the classes under that hypothesis. A surface with nonzero test would have to avoid both the fibrewise and quotient restrictions. No counterexample to integral algebraicity follows from failure of those constructions.
+\end{document}

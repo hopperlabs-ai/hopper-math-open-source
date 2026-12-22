@@ -1,0 +1,360 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-16.md for review status.
+\newcommand{\ArticleTitle}{How much transition weight can a spectral window carry?}
+\newcommand{\RunningTitle}{Matching bounds for spectral windows}
+\newcommand{\SeriesLabel}{MATRIX ANALYSIS  /  MATHEMATICAL PHYSICS}
+\newcommand{\ArticleAbstract}{An observer pays for every row of a matrix, but a chosen band of energy differences selects only some of its entries. We determine the largest sum of the selected squared entries at prescribed singular values and decreasing row weights. The answer pairs successive squared singular values with the rows where the maximum matching size increases. A moment constraint on a thermal insertion then gives a sharp power of a Gibbs-weighted matching mass. We treat countably many levels, quantify what a finite list misses, and exhibit a supremum without an optimizer. The optimizing matrices need not represent local fields.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M053 \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\mm}{\mathsf M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\hs}{\mathrm{HS}}
+\section{A constraint that counts destinations}
+
+Suppose a large collection of initial states can all reach the same final state in an energy window. Counting the initial states treats the destination as if it could be used independently many times. A fourth moment of the insertion sees the resulting concentration. The smallest example is one column. Under $\|X\|_4\le1$, its squared length is at most one regardless of how many rows can use it. Two available independent columns can instead support two squared lengths of $1/\sqrt2$. For an arbitrary allowed pattern, exactly how many destinations can contribute, and at what weights?
+
+There are two questions. The matrix problem fixes the singular values and permits all changes of singular vectors. The thermal problem fixes a single moment in which the insertion and the energy need not commute. Both have exact answers in terms of the same bipartite graph. The second question motivates the first, but the first also describes the effect of rank constraints and the equality case.
+
+Index rows by $i=1,2,\ldots$ and columns by $j$ in a finite or countable set. Finite row lists are allowed. Write $\cE$ for any set of allowed pairs. A matching uses each row at most once and each column at most once. The row and column copies are separate, even for a square matrix. Let
+\[
+ d_0=0,\qquad d_n=\max\{|P|: P\text{ a matching in the first }n\text{ rows}\}.
+\]
+The increment $d_n-d_{n-1}$ is zero or one. List the indices of the unit increments as $i_1<i_2<\cdots$, stopping if necessary. Only the order of the rows enters this definition.
+
+\begin{theorem}[Prescribed singular values]\label{th:main}
+Let $a_1\ge a_2\ge\cdots\ge0$ be finite row weights. Prescribe a nonincreasing list of singular values $\sigma_\ell\ge0$ of a compact matrix of the given shape, padding by zeros if needed. Then
+\begin{equation}\label{eq:mask}
+ \sup_{s(X)=\sigma}\ \sum_{(i,j)\in\cE} a_i |X_{ij}|^2
+   =\sum_{\ell}a_{i_\ell}\sigma_\ell^2 .
+\end{equation}
+The sum on the right runs over unit increments. Infinite sums may be $+\infty$. On finite lists a matrix with at most one nonzero in each row and column attains the supremum.
+\end{theorem}
+
+For example, take row weights $(9,7,5,3)$ and allowed column sets $\{1,2\},\{1\},\{2\},\{2,3\}$. The ranks of the successive matchings are $1,2,2,3$. With singular values $3,2,1$ the maximum is $9\cdot9+7\cdot4+3=112$. One realizing choice uses $(1,2),(2,1),(4,3)$. Assigning the first row to column 1 irrevocably would give the wrong weight on the second singular value.
+
+Our proof uses the variational principle for singular values \cite{fan,eckart} and the greedy structure of a transversal matroid \cite{edmonds}. We give the details to separate what relies on the entry pattern from what relies on the matrix norm. In particular the pattern can contain cycles and the row sets need not be intervals.
+
+\section{Optimality on every initial segment}
+
+\begin{lemma}\label{lem:prefix}
+For any compact $X$ and finite $n$ put
+\[
+ A_n=\sum_{i\le n,\ (i,j)\in\cE}|X_{ij}|^2,\qquad
+ S_k=\sum_{\ell\le k}\sigma_\ell^2,\quad \sigma=s(X).
+\]
+Then $A_n\le S_{d_n}$. There is a matching of the first $n$ rows that uses exactly the rows $i_\ell\le n$.
+\end{lemma}
+\begin{proof}
+Erase all entries outside the selected pattern in the first $n$ rows and all rows after $n$. Call the result $Y$. Its rank $k$ is at most $d_n$. Indeed if $k>0$ some $k$ rows are independent and admit a nonsingular coordinate minor of order $k$. This also holds for infinitely many columns since the coordinate functionals separate points on the finite-dimensional row span. A nonzero term in the determinant is a matching.
+
+Let $P$ be the orthogonal projection onto the row space, equivalently the range of $Y^*$. Since $Y=YP$, the Hilbert--Schmidt pairing gives
+\[
+ A_n=\|Y\|_{\hs}^2=\tr(Y^*X)=\tr(Y^*XP)
+   \le\|Y\|_{\hs}\,\|XP\|_{\hs}.
+\]
+Only finite-rank products occur in the traces. Expand $\tr(PX^*XP)$ in an eigenbasis of $X^*X$. The squared singular values receive coefficients between zero and one of sum $k$ when kernel directions are included. Moving mass to the first $k$ places gives $\|XP\|_{\hs}^2\le S_k\le S_{d_n}$.
+
+For the matching statement proceed in order, retaining a maximum matching when the size stays fixed. At an increase compare the old matching with any larger matching on the new prefix. Their symmetric difference has an alternating path with one more new edge than old. Its starting row must be the new one, since an augmenting path avoiding that row would contradict the previous maximum. Interchange the edges along the path. All previously used rows stay matched and the new row joins them. This induction uses only finite matchings.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For any finite $n$ summation by parts gives
+\begin{align*}
+ \sum_{i\le n,\ (i,j)\in\cE}a_i|X_{ij}|^2
+  &= a_n A_n +\sum_{t<n}(a_t-a_{t+1})A_t\\
+  &\le a_n S_{d_n}+\sum_{t<n}(a_t-a_{t+1})S_{d_t}
+   =\sum_{i_\ell\le n}a_{i_\ell}\sigma_\ell^2.
+\end{align*}
+Use the matching of Lemma~\ref{lem:prefix} and put $\sigma_\ell$ at its edge from $i_\ell$. Place any remaining singular values on distinct unused rows and columns. There is room because only finitely many rows and columns have been used and the list was realizable. The resulting weighted partial permutation has the prescribed singular values. It realizes at least the prefix sum. Letting $n$ increase in both bounds proves the formula, including divergent sums. No limiting matrix is required.
+\end{proof}
+
+\subsection{An exact expression for the loss}
+
+On finite lists put $a_{n+1}=0$ at the end and $Y_t,P_t$ as in the lemma. The difference between the right side of \eqref{eq:mask} and the value at $X$ is
+\begin{equation}\label{eq:loss}
+ \sum_{t=1}^n(a_t-a_{t+1})
+ \left[S_{d_t}-\|XP_t\|_{\hs}^2+\|XP_t-Y_t\|_{\hs}^2\right].
+\end{equation}
+Both terms in brackets are nonnegative. Indeed $\tr(Y_t^*XP_t)=\|Y_t\|_{\hs}^2$. Thus a loss of at most $\delta$ at a strict weight drop of size $h$ forces $\|XP_t-Y_t\|_{\hs}\le\sqrt{\delta/h}$, with the same bound if $\delta$ is the total loss. A spectral separation gives additional information. Put $d=d_t>0$ and suppose $\sigma_d^2-\sigma_{d+1}^2=g>0$. For the first $d$ right singular subspace projection $Q_d$,
+\[
+ S_d-\|XP_t\|_{\hs}^2\ \ge\ g\,\tr(Q_d(I-P_t)).
+\]
+Indeed the missing mass on the first $d$ coordinates is at least as large as the mass placed after $d$ because $\operatorname{rank}P_t\le d$. The loss therefore also controls the missing subspace weight by $\delta/(hg)$.
+
+\begin{example}[No countable optimizer]\label{ex:count}
+Give row 1 access to every positive integer column and row $i+1$ access only to column $i$, $i\ge1$. Every $d_n=n$. Take $a_i=2^{-i}$, $\sigma_i=2^{-i}$. Formula \eqref{eq:mask} gives $1/7$. At equality all prefix inequalities must be equalities, by the strict drops and the finite-prefix loss formula. Consequently $P_t=Q_t$ and $Y_t=XQ_t$ for every $t$. The differences $Y_t-Y_{t-1}$ have only row $t$ nonzero, with right directions forming an orthonormal sequence. Rows $i+1$ already require every coordinate direction. There is no nonzero direction left for row 1.
+\end{example}
+
+\begin{example}[Why the weights belong to rows]
+Allow arbitrary weights on individual entries. For the weight array and candidate matrix
+\[
+ W=\begin{pmatrix}4&3\\3&0\end{pmatrix},\qquad
+ X=\tfrac12\begin{pmatrix}3&\sqrt5\\ \sqrt5&-1\end{pmatrix},
+\]
+the eigenvalues of $X$ are $2,-1$. Its weighted sum is $33/2$, while a matrix with singular values $2,1$ supported on a permutation gives at most $16$. Thus the exact permutation principle need not survive entry-dependent weights within the same row.
+\end{example}
+
+\section{Moment budgets and the thermal problem}
+
+Let $p_i>0$ be nonincreasing with $\sum_i p_i=1$. Define the \emph{matching mass}
+\[
+ \mm=\mm(\cE)=\sup_P\sum_{(i,j)\in P}p_i=\sum_\ell p_{i_\ell},
+\]
+where the supremum is over finite matchings. For the equality, the $\ell$th row of any increasing list of matched rows is at least $i_\ell$, and Lemma~\ref{lem:prefix} gives all finite initial segments of the preferred list. Multiplicities of equal weights cause no ambiguity.
+
+For $1<r<\infty$ set $\eta=1-1/r$. The Schatten norm is $\|X\|_{2r}=(\sum_\ell\sigma_\ell^{2r})^{1/(2r)}$. Hölder's inequality and Theorem~\ref{th:main} give
+\begin{equation}\label{eq:budget}
+ \sum_{\cE}p_i^\eta |X_{ij}|^2\ \le\ \mm^\eta\,\|X\|_{2r}^2 .
+\end{equation}
+The constant is optimal. On a finite matching of mass $m>0$ take squared entries $(p_i/m)^{1/r}$ and put zero elsewhere. Its norm is one and the left side is $m^\eta$. At $r=1$ the optimal constant is one for any nonempty pattern and zero otherwise. At $r=\infty$ the right side becomes $\mm\|X\|_{\rm op}^2$. This last bound extends to bounded $X$ by compression to finite rectangles. If the insertion has rank at most $k$, replace $\mm$ throughout \eqref{eq:budget} by $\sum_{\ell\le k}p_{i_\ell}$, retaining sharpness.
+
+\subsection{A thermal insertion}
+
+Let $h$ be a self-adjoint Hamiltonian with a discrete energy list $E_i$ bounded below and ordered with multiplicity. Fix a time $T$ and a slab width $s\ge0$ with $T>2rs$. Suppose $e^{-(T-2rs)h}$ is trace class. Define
+\begin{align*}
+ Z&=\tr e^{-Th}, &p_i&=e^{-TE_i}/Z,\\
+ V&=Z^{-1}e^{-(T-2rs)h},& A&=BB^*,\\
+ \Gamma_r(B)&=\tr(VA^r),&
+ w_{ij}(B)&=Z^{-1}e^{-(T-2s)E_i}|B_{ij}|^2
+\end{align*}
+for a bounded insertion $B$. The constraint is positive even without commutation, by writing the trace with a factor of $V^{1/2}$ on either side. The observable transition mass is $W_{\cE}(B)=\sum_{\cE}w_{ij}(B)$.
+
+\begin{theorem}[Thermal optimum]\label{th:thermal}
+For every pattern and $1<r<\infty$,
+\[
+ \sup_{\Gamma_r(B)\le1}W_{\cE}(B)=\mm^{\,1-1/r}.
+\]
+The same formula holds at rank at most $k$ with the truncated matching mass. A finite matching of mass $m>0$ realizes $m^{1-1/r}$ with moment exactly one.
+\end{theorem}
+
+\begin{proof}
+Take $X=V^{1/(2r)}B$. Then $w_{ij}=p_i^\eta |X_{ij}|^2$. By the trace inequality proved below,
+\[
+ \|X\|_{2r}^{2r}=\tr\big((V^{1/(2r)}A V^{1/(2r)})^r\big)
+ \le\tr(VA^r).
+\]
+Apply \eqref{eq:budget}. Conversely, on the edges of a finite matching set
+\begin{equation}\label{eq:witness}
+ B_{ij}=m^{-1/(2r)}e^{-sE_i}
+\end{equation}
+and set every other entry to zero. Since both coordinates are distinct on the matching, $A$ is diagonal with entry $m^{-1/r}e^{-2sE_i}$ on the matched rows. Evaluation of the traces gives the assertion. The rank restriction is preserved on both sides.
+\end{proof}
+
+For $r=2$ the trace comparison has a useful exact error term. With $v_i=V_{ii}$ one has
+\begin{equation}\label{eq:comm}
+ \Gamma_2(B)-\|X\|_4^4
+ =\tfrac12\sum_{i,j}(\sqrt{v_i}-\sqrt{v_j})^2|A_{ij}|^2
+ =\tfrac12\|[V^{1/2},A]\|_{\hs}^2 .
+\end{equation}
+This follows by expanding and using $A=A^*$. In particular, for $\mm>0$ and $\Gamma_2(B)\le1$ the condition $W_{\cE}(B)\ge(1-\epsilon)\sqrt{\mm}$, $0\le\epsilon\le1$, implies
+\[
+ \|[V^{1/2},A]\|_{\hs}^2\le 4\epsilon-2\epsilon^2 .
+\]
+Together with \eqref{eq:loss}, this separates the cost of noncommutation from the cost of misalignment of the singular vectors.
+
+\begin{lemma}[Trace comparison]\label{lem:araki}
+For positive trace-class $V$, bounded $A\ge0$ and real $r>1$,
+\[
+ \|V^{1/(2r)}A^{1/2}\|_{2r}^{2r}\le\tr(VA^r).
+\]
+\end{lemma}
+\begin{proof}
+This is a form of the Araki--Lieb--Thirring inequality \cite{araki}. For completeness first take positive definite finite matrices and put $F(z)=V^{z/2}A^{rz/2}$ in the closed strip $0\le\Re z\le1$. At the left boundary the operator norm is one. At the right boundary the Hilbert--Schmidt norm is $(\tr(VA^r))^{1/2}$, since imaginary powers are unitary and commute with the real powers of their own factor.
+
+Put $q=2r/(2r-1)$ and pair $F(z)$ under the trace with
+\[
+ D(z)=W\operatorname{diag}(d_j^{\,q(1-z/2)})U^*,
+ \qquad d_j\ge0,\quad \sum_j d_j^q=1,
+\]
+where $U,W$ are unitary and zero entries stay zero. On the two boundaries $D$ has respectively trace norm and Hilbert--Schmidt norm one. The scalar three-lines theorem bounds $|\tr(D(1/r)F(1/r))|$ by $(\tr(VA^r))^{1/(2r)}$. The exponent in $D$ is now one. Schatten duality, or choosing singular vectors and scalar Hölder extremizers, proves the inequality. Adding small positive multiples of the identity and passing to the limit handles kernels.
+
+In infinite dimension take increasing finite projections in an eigenbasis of $V$, including its kernel. Compress both operators. The compressed $A$ converge strongly with uniformly bounded norms, so their positive powers do too by polynomial approximation on a common compact interval. The right sides converge by trace summability. The left products converge in Schatten class $2r$ by approximating $V^{1/(2r)}$ by its finite-rank truncations and using strong convergence of the self-adjoint second factors on these finite spaces.
+\end{proof}
+
+\subsection{What sharpness permits}
+
+For a band $a\le E_j-E_i\le b$ the witness \eqref{eq:witness} has the form $B=e^{-sh/2}Ue^{-sh/2}$, with
+\[
+ \|U\|_{\rm op}\le m^{-1/(2r)}e^{sb/2}.
+\]
+Indeed $U$ is a weighted partial permutation with the indicated maximum entry bound. If $m$ stays bounded below, these insertions have bounded normalized cyclic moments of every fixed length made from $U,U^*$ and heat factors of nonnegative times adding to $T$. Apply trace Hölder with exponents $T/t$ to positive times $t$ and operator norms to the other factors. The heat norms contribute exactly $Z$. Thus mere boundedness of higher cyclic moments need not remove a nonzero band mass. Locality can impose further conditions on $U$. Nothing in this optimization produces a local field or a relativistic limit.
+
+\section{Computing and certifying a band mass}\label{sec:compute}
+
+For the rest of the paper $\cE$ requires $a\le E_j-E_i\le b$, $0<a<b$, possibly together with equality of a sector label. A row in one sector cannot compete with a row in another sector. The same energy may be repeated many times. Keep separate copies of the degeneracy labels even when all their neighbors coincide.
+
+\begin{proposition}[Ordered interval rule]\label{prop:interval}
+Within each sector process rows in increasing energy, assigning the lowest unused column in $[E_i+a,E_i+b]$ if one exists. The result is optimal on finite lists. For countable spectra with finite sublevel sets it realizes every finite-prefix optimum when all columns are available.
+\end{proposition}
+\begin{proof}
+For the first undecided row let $j$ be its lowest available neighbor. If it has none, it must be skipped. Otherwise choose an optimum extending the earlier choices. If the row is skipped, column $j$ is either free or used later. Taking it for the present row cannot decrease weight. If the present row uses a higher column $k$ and $j$ is free, move down to $j$. If $j$ was given to a later row, exchange $j$ and $k$. The later lower endpoint is at most $E_j$ and the later upper endpoint is at least the earlier upper endpoint. Thus $k$ is feasible there. In every case there is an optimum agreeing with the next choice. Iteration proves the finite assertion. In a finite row prefix only finitely many columns below its last upper endpoint are relevant, and the decisions on that prefix are unchanged by adding rows.
+\end{proof}
+
+Once sorted, each column need only be passed once. Discard columns below the current lower endpoint, use the next if it does not exceed the upper endpoint, and otherwise leave it for the next row. The running time is linear after sorting within sectors. The sector condition can be replaced by any decomposition into disjoint ordered subproblems. A further arbitrary momentum restriction may destroy the interval rule. Lemma~\ref{lem:prefix} and the norm bounds remain valid.
+
+\subsection{An error bound when the spectrum is truncated}
+
+Take a row cutoff $R$. Include all rows with $E_i\le R$ and \emph{all} columns through $R+b$. Write $Z_R=\sum_{E_i\le R}e^{-TE_i}>0$ and $m_R$ for the best matching weight on that rectangle computed with probabilities normalized by $Z_R$. Suppose $0\le Z-Z_R\le D$. Then
+\begin{equation}\label{eq:tail}
+ \frac{Z_Rm_R}{Z_R+D}\le\mm\le\frac{Z_Rm_R+D}{Z_R+D}.
+\end{equation}
+Indeed a prefix matching is valid globally, and the rows after $R$ can add at most $Z-Z_R$ in unnormalized mass. The upper ratio increases in the missing mass and the lower ratio decreases. In particular a bound on $Z(T-u)$ for the \emph{same} Hamiltonian gives
+\[
+ D=e^{-uR}Z(T-u),\qquad 0<u<T,
+\]
+by summing over the omitted rows. One may subtract the known prefix from $Z(T-u)$ before multiplying. A square truncation at $R$ can miss the entire mass of the first row. For levels $0,b$ and $R=0$, the sole admissible transition out of the first row uses the omitted column.
+
+If the levels have certified enclosures $[l_i,h_i]$, preserve the multiplicities. An inner pattern keeps pairs with $l_j-h_i\ge a$ and $h_j-l_i\le b$. An outer pattern keeps pairs with $h_j-l_i\ge a$ and $l_j-h_i\le b$. Provided the sector information is exact, the true pattern lies between them. The maximum is monotone in the edge set and in the unnormalized row weights separately. Thus a lower certificate uses $e^{-Th_i}$ on the inner pattern and an upper estimate for the total partition function. An upper certificate uses $e^{-Tl_i}$ on the outer pattern, a tail allowance and a lower estimate for the partition function. If interval endpoints no longer move monotonically, use augmenting paths in order of the corresponding weights.
+
+\subsection{A scalar sufficient condition and its limits}
+
+For independent Gibbs indices $i,j$ let $D_T(d)=\Pr(|E_i-E_j|\ge d)$. By averaging there is a number $c$ for which
+\[
+ p(A)\le D_T(a/2),\qquad A=\{i:|E_i-c|\ge a/2\}.
+\]
+Every admissible edge has an endpoint in $A$. Matched rows in $A$ cost at most $p(A)$. Every remaining matched row has a distinct destination in $A$ and $p_i/p_j\le e^{Tb}$. Consequently
+\begin{align}
+ \mm&\le (1+e^{Tb})D_T(a/2),\label{eq:sufficient}\\
+ (\cosh(ud)-1)D_T(d)&\le
+ \frac{Z(T-u)Z(T+u)}{Z(T)^2}-1 .\label{eq:ratio}
+\end{align}
+The second formula integrates $\cosh(u(E_i-E_j))-1$ under the product law. It requires the same operator $h$ at all three times and finite traces. The first inequality holds separately with conditional probabilities within each sector, followed by weighting by sector probabilities. The factor $e^{Tb}$ converts destination mass to source mass and can be costly.
+
+For example, let the ground level have multiplicity $m=\lceil e^{\gamma T}\rceil$ with $\gamma>0$, and put one excited level at $d>0$. Then $D_T(\delta)=O(e^{-(\gamma+d)T})$ for every fixed $\delta>0$. With $B=\sqrt m\,|1\rangle\langle *|$ from the excited level to one ground state, $\Gamma_2=m^2/(m+e^{-Td})$ and $W_{[a,b]}=m/(m+e^{-Td})$ when $d\in[a,b]$. The growing moment allows a surviving transition at $d$. Conversely, put one level at zero and $\lceil e^{Tc}\rceil$ levels at $c>b$. Now $\mm=0$ but $D_T(a/2)\to1/2$. Thus concentration may give a useful sufficient condition without characterizing matching mass.
+
+\section{What can be inferred from an insertion?}
+
+For $t\ge0$ with all traces finite, the thermal two-point function is
+\begin{align*}
+ C_B(t)&=Z^{-1}\tr(e^{-(T-2s-t)h}B e^{-th}B^*)\\
+       &=\sum_{i,j}w_{ij}(B)e^{-t(E_j-E_i)} .
+\end{align*}
+Although its coefficients are positive, its differences can have either sign. In particular the variable $x=\exp[-(E_j-E_i)]$ can exceed one. Replacing it at finite volume by a contraction would change the moment problem.
+
+Write $l=e^{-b},u=e^{-a}$ and take a real polynomial $g$. Let $P(x)=(x-l)(u-x)g(x)^2=\sum_n P_n x^n$. Assume all transitions with nonzero $B_{ij}$ in the window are allowed, including any sector restrictions. For $T$ large enough to use each of the displayed moments, the sign of $P$ off the window gives
+\begin{equation}\label{eq:witness2}
+ \sum_n P_n C_B(n)
+ \le \max_{[l,u]}P\ \mm^\eta\,\Gamma_r(B)^{1/r}.
+\end{equation}
+A positive left side and a certified upper moment bound therefore give a lower bound on $\mm$. In the opposite direction, small matching mass and bounded moments force all such polynomial witnesses to be asymptotically nonpositive. The companion paper on Wilson transfer uses this sign property before passing to a spectral contraction in the limit.
+
+\plate[Wheat]{\textbf{Scope.} The exact optimization concerns all bounded insertion matrices with the stated moment budget. A small optimum controls every permitted local insertion. A large optimum need not be visible in any chosen local algebra. This distinction matters even at fixed volume. If the local algebra is diagonal in the energy basis, every positive-frequency band is invisible to it regardless of the matching size.}
+
+\appendix
+\section{Finite replication}
+
+Run \texttt{python3 -I -B matching.py} from the evidence directory. The procedure uses integers or rational arithmetic. It first computes all prefix ranks by explicit injections and compares the resulting weighted optimum with a separate enumeration over singular-value permutations and column permutations. All $512$ patterns on a $3$ by $3$ array and all $20$ nonincreasing triples from $\{0,1,2,3\}$ are used, including ties and zero weights. The prescribed list is $(5,3,1)$.
+
+For a second test conjugate the diagonal singular-value matrix on the left and right by independently chosen real Householder reflections from the four vectors $(1,2,3)$, $(2,-1,2)$, $(-1,2,0)$ and $(1,1,1)$. Clear the denominators, carrying the squared scale into the bound. A thermal test then uses these same integer matrices, $E_i=i\log 2$ for $i=0,1,2$, $s=1,T=8$ and $r=2,3$. Multiply every Gibbs numerator and $Z$ by $2^{16}$. In the check of \eqref{eq:comm} the corresponding square roots are $2^{8-2i}$. All sixteen commutators at $r=2$ have positive squared norm.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Comparison & Cases\\
+\midrule
+Prescribed optimum against all permutations & 10\,240\\
+Row-pattern bounds after two rotations or reflections & 163\,840\\
+Thermal bounds against direct traces & 16\,384\\
+Interval rule against subset recursion & 11\,904\\
+Certified tails with known finite continuation & 30\,732\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the interval test take every sorted list of one through six levels in $\{0,1,2,3\}$, color its levels in two sectors up to exchanging the colors, and take each of $[1,2],[1,3],[2,3]$. The Gibbs weights are proportional to $2^{-E_i}$. The subset recursion tries skipping a row and matching it to each available neighbor, remembering the set of used columns. Every distinct row energy also serves as a truncation point with a simple outward tail allowance. These comparisons test the formulas at finite sizes. The countable statements use the prefix and trace arguments in the text.
+
+\begin{thebibliography}{9}
+\bibitem{araki} H. Araki. \href{https://doi.org/10.1007/BF01045887}{On an inequality of Lieb and Thirring}. \emph{Lett. Math. Phys.} 19 (1990), 167--170.
+\bibitem{eckart} C. Eckart and G. Young. \href{https://doi.org/10.1007/BF02288367}{The approximation of one matrix by another of lower rank}. \emph{Psychometrika} 1 (1936), 211--218.
+\bibitem{edmonds} J. Edmonds. \href{https://doi.org/10.1007/BF01584082}{Matroids and the greedy algorithm}. \emph{Math. Programming} 1 (1971), 127--136.
+\bibitem{fan} K. Fan. \href{https://doi.org/10.1073/pnas.35.11.652}{On a theorem of Weyl concerning eigenvalues of linear transformations I}. \emph{Proc. Natl. Acad. Sci. USA} 35 (1949), 652--655.
+\end{thebibliography}
+
+\end{document}

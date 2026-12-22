@@ -1,0 +1,342 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-01.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Order of growth of the Markov degree on complete graphs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Revision \enspace M007}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Markov degree on complete graphs}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\interdisplaylinepenalty=10000
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\articletitle}[3]{%
+\pdfbookmark[0]{Order of growth of the Markov degree on complete graphs}{paper}
+\eyebrow{ALGEBRAIC STATISTICS \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newtheorem{theorem}{Theorem}[section]
+
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\cue}[1]{\par\noindent\textbf{\color{deep}#1}\enspace}
+\newcommand{\case}[2]{\par\noindent\textbf{\color{deep}#1.\;#2}\enspace}
+\newcommand{\checkref}[1]{{\small\ttfamily #1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\colword}[1]{\texttt{#1}}
+\newcommand{\tabhead}[1]{\textcolor{deep}{\sffamily\small\bfseries #1}}
+\newcommand{\fn}[1]{\textnormal{\texttt{\small#1}}}
+\begin{document}
+\color{ink}
+
+\articletitle{The Markov degree of \(K_m\)\\ grows as \texorpdfstring{$2^{\Theta(m^2\log m)}$}{2 to the order m squared log m}}{M007 and M013 \enspace / \enspace Revised from the 19 December preprint}{%
+For the binary edge model on \(m\) vertices we determine the order of the logarithm of the largest move needed to connect every fibre. The lower bound comes from two disjoint integer tables. Their report of single and pair counts rules out every other table. A Hadamard matrix gives one large integer ratio, and alternating two copies of its incidence data multiplies the ratio without paying for a new set of coordinates at every stage. A determinant bound gives the upper estimate. The same construction yields gaps in the possible union sizes and, in two different singleton integer fibres, exact errors of the fractional minimum and maximum.}
+
+\section{The growth law}
+A word \(x\in\bits^m\) records one observation. A table \(D\) assigns a nonnegative integer multiplicity \(D(x)\) to each word. All words are allowed. Its report \(A_mD\) records the sums, with multiplicity, of
+\[
+        1,\qquad x_i\quad(1\le i\le m),\qquad
+        x_i x_j\quad(1\le i<j\le m).
+\]
+These are the mass, singleton counts and edge intersections of the complete graph \(K_m\). A fibre consists of all tables with one report. A move of degree at most \(d\) removes and replaces at most \(d\) rows while preserving the report. The minimum degree of a direct move from \(D\) to \(D'\) is \(\tfrac12\|D-D'\|_1\), by cancelling common rows. The \emph{Markov degree} or \emph{Markov width} \(\mu(K_m)\) is the least \(d\) for which these moves connect every fibre \cite{DS}.
+
+\begin{theorem}\label{th:rate}
+Write \(J(m)\) for the largest difference between successive attainable values of \(n-D(0^m)\) in any one fibre of mass \(n\), over all \(n\), taking zero for a singleton range. For \(m\ge72\), set
+\[
+ B(m)=\frac{m(m-54)}{54}\max\{1,\lfloor\log_2 m\rfloor-6\},
+ \qquad r=1+m+\binom m2 .
+\]
+Then
+\[
+ 2^{B(m)}\le J(m)\le \mu(K_m)
+       \le 2^{m-1}(r+1)r^{r/2}.
+\]
+In particular both logarithms have order \(m^2\log m\). The lower bound also holds for the binary complete bipartite graph \(K_{m,m}\).
+\end{theorem}
+
+\statusbox{\textbf{Proof status.} The finite construction and its consequences have archived Lean proofs. We prove the upper bound in print. We also give the real-exponent form above and identify the weaker, rounded statement in the formal record. The constants in the two exponents differ. Priority and external peer review remain open.}
+
+\begin{theorem}[Finite construction]\label{th:finite}
+Let \(d\ge8\) be a power of two, \(L\ge1\) an integer, and put
+\[
+ b=d/4,\qquad h=b^{d-3},\qquad H=h^L,\qquad m_0=2L+6d-3.
+\]
+On any \(m\ge m_0\) positions there is a report whose entire integer fibre consists of two tables \(X,Y\) of the same mass \(n\), with disjoint supports. Their all-zero multiplicities are \(H\) and \(0\), respectively. In fact there are two distinct positions \(i,j\) and a nonzero word \(q\) such that all \(H\) rows missing both \(i,j\) in \(X\) are zero, and all \(H\) such rows in \(Y\) equal \(q\).
+\end{theorem}
+The last clause will turn a gap between integer tables into exact errors of two separate linear programming bounds in Section~\ref{sec:relax}. The first example uses \(d=8,L=1\) and \(47\) positions. Taking \(L=16\) gives \(m=77\) and \(H=2^{80}\).
+
+\subsection*{What the exponent counts}
+A single matrix of size proportional to \(d\) yields a ratio \((d/4)^{d-3}\). The challenge is to realize its \(L\)-th power inside pair reports on only \(O(L+d)\) bits. A separate set of \(d\) new bits for every stage would use \(O(Ld)\) positions. Here separate labels choose the stage and the column. A single bank of bit tests, shared across stages, reads the column. Pair counts couple each stage to these tests. They also force every competitor to use the intended encoding.
+
+\subsection*{Context and priority}
+Develin and Sullivant \cite{DS} constructed a linear lower bound for this parameter, and Král', Norine and Pangrác \cite{KNP} proved a bound of order at least \(m^{2-\varepsilon}\) for every fixed \(\varepsilon>0\). See also the survey \cite{ADP}. For the cut-ideal formulation it is essential to shift the index by one. Fix a root, give it value zero, and label each other vertex by one bit. Cut totals on root edges are \(a_i=\sum x_i\), and on other edges \(a_i+a_j-2a_{ij}\), with \(a_{ij}=\sum x_ix_j\). Thus with mass fixed the reports determine one another. This is the suspension correspondence of Sturmfels and Sullivant \cite[Theorem~4.1]{SS}. The parameter here is the generating degree of the cut ideal of \(K_{m+1}\).
+
+A large coefficient in a facet inequality concerns a supporting hyperplane. A large primitive dependence concerns a kernel vector. Neither alone rules out a path of smaller moves through other allowed words. Our lower bound uses the forcing argument of Section~\ref{sec:pair} to exclude exactly that possibility. Large coefficients in binary matrices have a substantial literature, including Alon and Vũ \cite{AV}. Another relevant comparison is the universality of three-way tables \cite{DLO}. Partition the positions into three groups and enforce one \(1\) in each by making within-group overlaps zero and each group sum equal to the mass. The cross overlaps then give the three two-way margins exactly. This embeds each such fibre with all move degrees preserved. Quantifying a lower bound in \(m\) requires tracking the sum of the three group sizes. We claim no priority for a first superpolynomial bound.
+
+\clearpage
+\section{A binary matrix with a prescribed ratio}\label{sec:stage}
+
+
+Fix the parameters of Theorem~\ref{th:finite}. Begin with the sign matrix \([1]\) and replace a matrix \(M\) by
+\(\left(\begin{smallmatrix}M&M\\ M&-M\end{smallmatrix}\right)\)
+until it has order \(d\). Induction gives \(MM^{\mathsf T}=dI\) and first row all \(+1\). Thus every remaining row has exactly \(2b\) positive entries. The intersection of two of their positive sets has size \(b\), since orthogonality gives \(2b\) positions of disagreement. Reserve one set as \(A_\star\) and index the others by \(A_0,\ldots,A_{d-3}\). Positions in these sets are labelled \(0,\ldots,d-1\).
+
+Take $2d$ column names $x_0,\dots,x_{d-3}$, $y_0,\dots,y_{d-1}$, $w$, $u$ and use the same letters for integer weights on them. Consider the $2d-2$ equations, each saying that the weights on a set of columns sum to zero. They are
+\begin{align*}
+y_j+\sum_{i\,:\,j\in A_i}x_i&=0 &&(0\le j\le d-1),\\
+w+\sum_{j\in A_\star}y_j&=0,\\
+x_{i+1}+w+\sum_{j\in A_i}y_j&=0 &&(0\le i\le d-4),
+\end{align*}
+together with the equation that all $2d$ weights sum to zero. Each column $c$ thus gets a binary vector $a(c)\in\bits^{2d-2}$ recording the equations it appears in, and the system says $\sum_c v(c)=0$ and $\sum_c v(c)\,a(c)=0$.
+\begin{lemma}\label{le:stage}
+The solutions form a line. With $S=\sum_i x_i$ every solution satisfies
+\[x_{i+1}=b\,x_i,\qquad w=bS,\qquad \sum_j y_j=-2bS,\qquad u=(b-1)S.\]
+The integer solutions are the integer multiples of the solution $v$ with $x_0=1$. It has $x_{d-3}=b^{\,d-3}=h$.
+\end{lemma}
+\begin{proof}
+Sum the first family over $j\in A_\star$. Each $A_i$ meets $A_\star$ in $b$ positions, so $\sum_{A_\star}y_j=-bS$ and $w=bS$. Sum the first family over $j\in A_i$. The set $A_i$ meets itself in $2b$ positions and each other $A_k$ in $b$, so $\sum_{A_i}y_j=-b(S+x_i)$. The third family then reads $x_{i+1}=b\,x_i$. Summing the first family over all $j$ gives $\sum_j y_j=-2bS$, and the total-zero equation gives $u=(b-1)S$. Conversely, choose $x_0$ freely, define the $x_i$ by the recursion and the $y_j$ by the first family. All equations hold. A solution with $x_0=0$ is zero, and an integer solution has integer $x_0$.
+\end{proof}
+
+Call \(x_0\) the input and \(x_{d-3}\) the output. For \(d=8\), the \(x\)-weights of the normalized solution are \(1,2,4,8,16,32\). The next step makes the output of one copy determine the input of its successor, using the same coordinates throughout.
+
+\section{Chaining the stages}\label{sec:chain}
+Let $a'$ be obtained from $a$ by complementing exactly the coordinates in which $a(x_0)$ and $a(x_{d-3})$ differ. A complemented equation says that the total minus the old sum vanishes, and the total is zero. So $a'$ has the same solutions as $a$, while $a'(x_0)=a(x_{d-3})$ and $a'(x_{d-3})=a(x_0)$. Using $a$ and $a'$ alternately, the output column of one stage can serve as the input column of the next with one and the same binary vector.
+
+Use row labels $0,\dots,L-1$ for the stages and one extra row $*$. Take column labels $b_0,\dots,b_L$, called connectors, and two pools of $2d-2$ further names, one pool for even stages and one for odd stages.
+
+Stage $\ell$ admits the connector $b_\ell$ as its input, $b_{\ell+1}$ as its output and the pool of its parity as its other $2d-2$ columns. Give each column the vector $a$ at even stages and $a'$ at odd stages. By the mirror property every column label $j$ receives one well-defined vector $A(j)\in\bits^{2d-2}$. Row $*$ admits every column except the inner connectors $b_1,\dots,b_{L-1}$.
+
+Consider integer arrays $g(r,j)$ on the admitted pairs, zero elsewhere, with
+\begin{equation}\label{eq:net}
+\begin{aligned}
+ \sum_jg(r,j)&=0, & \sum_jg(r,j)A(j)&=0 &&\text{for every row }r,\\
+ \sum_rg(r,j)&=0 &&&&\text{for every column }j .
+\end{aligned}
+\end{equation}
+\begin{lemma}\label{le:chain}
+These arrays are the integer multiples of a single array $G$. It has $G(0,b_0)=1$ and $\lvert G(L-1,b_L)\rvert=h^L$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{le:stage} the row of stage $\ell$ is $\lambda_\ell v$, read in that stage's column order. An inner connector $b_{\ell+1}$ is admitted by stages $\ell$ and $\ell+1$ only. Its column equation is $h\lambda_\ell+\lambda_{\ell+1}=0$, so $\lambda_{\ell+1}=-h\lambda_\ell$. Every other column meets row $*$, whose entry there is forced to be minus the sum of the stage entries. The two row equations for $*$ also hold. Adding the stage equations shows that the inner connectors, which $*$ omits, contribute $h\lambda_\ell+\lambda_{\ell+1}=0$ to each sum, and every other contribution is cancelled by $*$. Conversely each $\lambda_0$ gives a solution. Thus $\lambda_0$ is the only free parameter. The entry at $(L-1,b_L)$ is $\lambda_{L-1}h=\pm h^L\lambda_0$.
+\end{proof}
+For example, the first three normalized stage inputs at \(d=8\) are \(1,-32,1024\). The two pools give the same vectors at later stages of the same parity. They cost \(4d-4\) column labels in total. Only the connectors and the row labels grow with \(L\).
+
+\section{Forcing the support with pair counts}\label{sec:pair}
+Use one position for each row label, one for each column label, one position $T$ and one position $Z_k$ for each of the $2d-2$ vector coordinates. That is
+\[(L+1)+\bigl(L+1+2(2d-2)\bigr)+1+(2d-2)=2L+6d-3\]
+positions. For an admitted pair $(r,j)$ and $t\in\bits$ let $P(r,j,t)$ be the word with a one at row position $r$, a one at column position $j$, $T=t$ and $Z_k=t\,A_k(j)$, zero elsewhere.
+
+Let $D^-$ contain $\lvert G(r,j)\rvert$ copies of $P(r,j,t)$ with $t=0$ where $G(r,j)>0$ and $t=1$ where $G(r,j)<0$. Let $D^+$ be the same with $t$ exchanged. The two tables share no row.
+
+\begin{lemma}\label{le:pair}
+$D^-$ and $D^+$ have the same report, and no other table has that report.
+\end{lemma}
+\begin{proof}
+Counts involving only row and column positions agree because both tables have $\lvert G(r,j)\rvert$ rows at $(r,j)$. Passing from $D^-$ to $D^+$ changes the number of rows at $(r,j)$ with $T=1$ by $G(r,j)$. The count of a row position with $T$ changes by $\sum_j G(r,j)$ and with $Z_k$ by $\sum_j G(r,j)A_k(j)$, both zero. For a fixed column $j$ the bits $T,Z_k$ depend only on $t$, and the change at $(j,t)$ is $\pm\sum_r G(r,j)=0$. So every count involving $T$ or a $Z_k$ and no row position agrees.
+Let \(W\) be a table with this report. We place no restrictions on its possible words.
+\case{1}{One row label, one column label.}Two distinct row positions have reported overlap zero and the row counts sum to the number of rows. So each row of $W$ has exactly one row position on. The same holds for column positions. A pair that is not admitted has reported overlap zero, so each row of $W$ sits at an admitted pair. In particular, the number there is $\card{G(r,j)}$, its recorded row--column intersection.
+
+\case{2}{The $Z$ bits are forced.}Let $V_k$ be the set of rows whose column label $j$ has $A_k(j)=1$. Overlaps with $V_k$ are sums of reported column overlaps. In $D^\pm$ one has $Z_k=T\cdot[\,\text{row in }V_k]$, so the report satisfies
+\[\lvert Z_k\cap T\rvert=\lvert Z_k\rvert,\qquad \lvert Z_k\cap V_k\rvert=\lvert Z_k\rvert,\qquad \lvert T\cap V_k\rvert=\lvert Z_k\rvert.\]
+In $W$ the first two give $Z_k\subseteq T\cap V_k$ and the third gives equality. Every row of $W$ is some $P(r,j,t)$.
+
+\case{3}{One parameter.}Let $g(r,j)$ be the number of rows of $W$ at $(r,j)$ with $t=1$ minus that number in $D^-$. The counts of row positions with $T$ and with $Z_k$, and of column positions with $T$, give exactly system~\eqref{eq:net}. By Lemma~\ref{le:chain}, $g=kG$ for an integer $k$, so $W=D^-+k(D^+-D^-)$. Since $G$ has entries of both signs and $D^\pm$ are disjoint, nonnegativity forces $k\in\{0,1\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+The tables in Lemma~\ref{le:pair} have mass \(n=\sum_{r,j}\card{G(r,j)}\). At the terminal pair \((L-1,b_L)\) there are \(H\) copies of \(P(L-1,b_L,0)\) in one table and \(H\) copies of \(P(L-1,b_L,1)\) in the other. Swap the table names if necessary. Complement the two indicator positions \(i,j\) of this row and this column. A single flip sends its count \(a\) to \(n-a\), and an intersection \(p\) with a bit of count \(u\) to \(u-p\). The operation is its own inverse on reports. Consequently the transformed fibre still has precisely two elements.
+
+In the transformed tables \(X,Y\), the rows missing both positions are exactly those from the terminal pair. These are \(H\) copies of \(0^{m_0}\) in \(X\), and \(H\) copies of a single word \(q\) with \(T=1\) in \(Y\). Padding with \(m-m_0\) identically zero positions preserves the fibre bijectively, since a zero singleton count forces that coordinate in every row.
+\end{proof}
+
+\section{Two exact errors of fractional optimization}\label{sec:relax}
+For a report \(a\) write
+\[
+ {\cal P}(a)=\{z\in\mathbb R_{\ge0}^{\,2^m}:A_mz=a\},
+ \qquad z_\varnothing=z(0^m).
+\]
+Bounds on \(z_\varnothing\) are bounds on the union size with the two endpoints reversed. We use the standard unit histogram \(e_p\) supported on a word \(p\).
+
+\begin{theorem}[Integer and fractional extrema]\label{th:relax}
+For every \(1\le t\le H\), \(t\) integral, there are two reports of mass \(n-t\). Each has a unique integer table. Their extrema for the all-zero multiplicity are as follows.
+\[
+\begin{array}{lccc}
+\toprule
+ \text{Integer table}&\text{Integer value}&\text{Fractional minimum}&\text{Fractional maximum}\\
+\midrule
+ X-t e_{0^m}&H-t&0&H-t\\
+ Y-t e_q&0&0&H-t\\
+\bottomrule
+\end{array}
+\]
+Thus each error from \(0\) to \(H-1\) is attained in each direction, using different reports.
+\end{theorem}
+\begin{proof}
+In the first report add back \(t\) copies of the zero word to any alleged integer solution. This restores the original report. Of \(X,Y\), only \(X\) contains the restored word. The same argument uses \(q\) and \(Y\) for the second report. Here \(t>0\) is essential.
+
+Every point in either relaxation has exactly \(H-t\) units of mass missing both \(i,j\), since that statistic equals mass minus the two singleton counts plus their overlap. This bounds \(z_\varnothing\) from above. Nonnegativity bounds it from below. In the first case the integer table attains the upper bound and
+\[
+       \frac{t}{H}X+\frac{H-t}{H}Y-t e_{0^m}
+\]
+attains zero. In the second case the integer table attains zero and
+\[
+       \frac{t}{H}Y+\frac{H-t}{H}X-t e_q
+\]
+attains \(H-t\). Both combinations are nonnegative because the term of weight \(t/H\) contributes exactly \(t\) copies of the deleted word. Both have the required report by linearity. The two reports differ even at \(t=H\), since \(T\) distinguishes the removed words.
+\end{proof}
+The proof uses two reports. It does not say that both large endpoint errors arise in a single fibre. The denominator \(H\) suffices for the displayed witnesses. No minimality of that denominator is required.
+
+\cue{Example.} When \(d=8,L=1\), the normalized \(x_i\) sum to \(63\). The positive weights \(x_i,w,u\) sum to \(252\), and the \(y_j\) sum to \(-252\). Row \(*\) negates this stage, so \(n=1\,008\) and \(H=32\). Removing one row leaves \(1\,007\) observations and yields error \(31\) at the minimum or the maximum, according to which word was removed.
+
+
+\section{From finite examples to growth}\label{sec:rates}
+\subsection{The lower estimate}
+A move replacing at most \(D\) rows changes the union size by at most \(D\). For consecutive attainable values \(u<v\), follow a path from a table with value \(u\) to one with value \(v\). Its first step reaching at least \(v\) must have come from at most \(u\). This proves \(J(m)\le\mu(K_m)\). The fibre in Theorem~\ref{th:finite} has exactly the two union sizes \(n-H,n\). It therefore gives \(J(m)\ge H\). Its own minimum connecting degree is \(n\), which can exceed \(H\).
+
+For \(m\ge72\), choose \(d\) to be the largest power of two with \(9d\le m\) and set \(L=\lfloor(m-6d+3)/2\rfloor\). Then
+\[
+ d\ge8,\qquad 9d\le m<18d,\qquad L\ge1,\qquad
+ m-6d+2\le 2L\le m-6d+3 .
+\]
+In particular \(m_0\le m\). The concave quadratic \(27(d-3)(m+2-6d)\) takes the values \(m^2-51m-162\) and \(m^2-21m-162\) at \(m/18\) and \(m/9\), respectively. Both are at least \(m(m-54)\) for \(m\ge72\). Hence
+\[
+ 54(d-3)L\ge 27(d-3)(m+2-6d)\ge m(m-54).
+\]
+Since \(m<18d<2^7(d/4)\) and \(d/4\) is a power of two at least two, \(\log_2(d/4)\ge\max\{1,\lfloor\log_2m\rfloor-6\}\). Multiplication gives
+\[
+ \log_2 H=L(d-3)\log_2(d/4)\ \ge\ B(m).
+\]
+The extra \(1\) in the maximum keeps this estimate nontrivial from \(72\) through \(127\).
+
+\subsection{Bipartite transfer}
+Make a left and a right copy of every bit. On each matching edge set both off-diagonal counts to zero, forcing agreement row by row. For distinct indices put the original pair counts on the cross edges. Restricting to the left side is a bijection of fibres, preserving direct move degrees in both directions. Thus the lower bound transfers to \(K_{m,m}\). In particular \(m=77,d=8,L=16\) gives
+\(H=32^{16}=2^{80}>2^{77}\). This violates the proposed bound of Develin and Sullivant \cite[Conjecture~3.8, preprint numbering]{DS}. A much smaller counterexample on \(K_{4,6}\) appears in the companion paper \cite{edges}.
+
+\subsection{The determinant estimate}
+\begin{proposition}\label{pr:upper}
+For every \(m\ge1\),
+\(\mu(K_m)\le 2^{m-1}(r+1)r^{r/2}\).
+\end{proposition}
+\begin{proof}
+The report matrix has \(r\) rows and \(N=2^m\) columns. Fix tables in one fibre, write their difference as \(Su\) where \(u\ge0\) is integral and \(S\) is a diagonal matrix of signs, and put \(B=A_mS\). Split \(u\) into nonzero indecomposable nonnegative integer vectors in \(\ker B\), stopping when no further split is possible. This terminates by induction on the sum of the coordinates. After restoring the signs, each piece changes every affected coordinate toward its target and can be applied without leaving the nonnegative orthant. The mass row forces the positive and negative parts to have equal size. A piece \(z\) therefore costs \(\|z\|_1/2\) rows.
+
+Fix such a piece \(z\). Inside its support choose a nonzero nonnegative real vector in \(\ker B\) of inclusion-minimal support \(J\). The kernel restricted to \(J\) is one-dimensional. Otherwise take a second independent direction on \(J\), orient it to have a negative entry, and move from the strictly positive vector up to the first coordinate reaching zero. The result is still nonzero by independence, contradicting minimality.
+
+Write \(s=|J|-1\le r\). Choose \(s\) independent rows of the restriction. The signed maximal minors give a nonzero generator by cofactor expansion. Divide by the gcd and orient the resulting primitive integer vector \(c\) positively on \(J\). Each entry has magnitude at most \(s^{s/2}\le r^{r/2}\), by the determinant bound from the Euclidean row lengths. The mass row excludes zero columns, so \(s\ge1\). In particular \(\|c\|_1\le(r+1)r^{r/2}\).
+
+Subtract from \(z\) the largest real multiple \(\lambda c\) leaving nonnegative coordinates. At least one coordinate disappears. Repeat on the remainder until zero. This gives at most \(N\) terms \(\lambda_k c_k\) with \(\lambda_k>0\). If any \(\lambda_k\ge1\), the original integer vector \(z\) dominates \(c_k\) coordinatewise. Then \(z-c_k\) is integral, nonnegative and in the kernel, so indecomposability forces \(z=c_k\). In all other cases each multiplier is less than one, whence \(\|z\|_1\le N(r+1)r^{r/2}\). Dividing by two proves the assertion.
+\end{proof}
+
+The upper logarithm is at most \(m-1+\log_2(r+1)+(r/2)\log_2 r\). Since \(r=m^2/2+O(m)\), we have proved Theorem~\ref{th:rate} and, more explicitly,
+\[
+ \frac{1}{54}\le\liminf_{m\to\infty}
+ \frac{\log_2\mu(K_m)}{m^2\log_2m}\le
+ \limsup_{m\to\infty}\frac{\log_2\mu(K_m)}{m^2\log_2m}\le\frac12.
+\]
+The same inequalities hold for \(J(m)\). The argument leaves both the existence and the value of a limiting constant open.
+
+
+\clearpage
+\section{Reading and reproducing the evidence}
+\cue{Formal scope.}
+The archive \fn{Evidence/complete-graph/lean.zip} contains nine Lean source files. In \fn{SurveyBits.lean}, \fn{Pair} describes a common report, two disjoint lists and exhaustiveness up to permutation. The existential \fn{HasStep} supplies names for the bits. In \fn{SurveyAffineChecks.lean}, the namespace \fn{SurveyAffine} contains the following statements.
+\begin{itemize}
+ \item \fn{finite} gives \(\mathrm{HasStep}(2L+6d-3,((d/4)^{d-3})^L)\) under the hypotheses of Theorem~\ref{th:finite}. The padding and bipartite transfer lemmas supply extra bits and the two copies.
+ \item \fn{growth} uses natural-number division in the exponent. For \(m\ge72\) it gives a witness \(H\) with
+ \[
+  H\ \ge\ 2^{\left\lfloor m(m-54)(\lfloor\log_2m\rfloor-6)/54\right\rfloor}.
+ \]
+ The real exponent, the improvement below \(128\) and Proposition~\ref{pr:upper} have written proofs here.
+ \item \fn{relaxation} constructs both reports for each \(1\le t\le H\), with denominator \(H\), using \(d=2^{k+3}\). Its scaled integer witnesses encode fractional solutions. The real optimality arguments are the nonnegativity and two-missing-bits inequalities of Theorem~\ref{th:relax}. The declaration \fn{consequences} includes \(t=1\). The examples \fn{example77} and \fn{square77} certify the \(77\)-position claims.
+\end{itemize}
+
+The archived 21 December rebuild used Lean 4.35.0 and recorded 87 axiom reports, all confined to \fn{propext}, \fn{Classical.choice} and \fn{Quot.sound}. We matched the source digests and checked the record. This revision made no new formal run. The archived log is a compiler rebuild. It contains neither a separate kernel replay nor a rejected formal negative control.
+
+\cue{Exact checks.}
+Run \fn{python3 -IB check.py} in the manuscript directory with Python 3.9 or later. It uses integer counts and rational elimination. Compare the JSON on standard output with \fn{Tests.json}. The checker expands the system on admitted pairs, verifies nullity one, compares every singleton and pair count including zero entries, and tests four offsets in both relaxations per example. A deliberate one-bit change at fixed mass is rejected in every trial.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+\(d\)&\(L\)&\(m_0\)&\tabhead{Chain rank}& \(\log_2 H\)&\tabhead{Rows per table}\\
+\midrule
+8&1&47&45&5&\(1\,008\)\\
+8&2&49&61&10&\(33\,200\)\\
+8&3&51&77&15&\(1\,063\,344\)\\
+8&6&57&125&30&\(34\,844\,654\,000\)\\
+8&12&69&221&60&\(37\,414\,162\,375\,306\,066\,352\)\\
+8&16&77&285&80&\(39\,231\,592\,726\,848\,933\,863\,045\,552\)\\
+16&2&97&125&52&\(192\,153\,586\,114\,407\,072\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The checker samples the parameter inequalities at \(10\,460\) values. It does not enumerate all binary words to exclude third tables. That exclusion is Lemma~\ref{le:pair}. The archived script \fn{growth.py} is the source of the stage and elimination routines. A separate \fn{Evidence/chk\_growth.py} checks the multipliers \(32\) and \(67\,108\,864\) from the stage equations.
+
+\disclosure
+\begin{thebibliography}{9}
+\bibitem{DS} M. Develin and S. Sullivant.
+\emph{Markov bases of binary graph models}.
+Annals of Combinatorics \textbf{7} (2003), 441--466.
+\href{https://arxiv.org/pdf/math/0308280v1}{Preprint, version 1}. The theorem and conjecture numbers here refer to this version.
+
+\bibitem{KNP} D. Král', S. Norine and O. Pangrác.
+\emph{Markov bases of binary graph models of \(K_4\)-minor free graphs}.
+Journal of Combinatorial Theory, Series A \textbf{117} (2010), 759--765.
+\arxiv{0810.1979}.
+
+\bibitem{ADP} F. Almendra-Hernández, J. A. De Loera and S. Petrović.
+\emph{Markov bases: a 25 year update}. Preprint (2023), \arxiv{2306.06270}.
+
+\bibitem{SS} B. Sturmfels and S. Sullivant. \emph{Toric geometry of cuts and splits}.
+Michigan Mathematical Journal \textbf{57} (2008), 689--709.
+\arxiv{math/0606683}.
+
+\bibitem{AV} N. Alon and V. H. Vũ.
+\href{https://doi.org/10.1006/jcta.1997.2780}{\emph{Anti-Hadamard matrices, coin weighing, threshold gates, and indecomposable hypergraphs}}.
+Journal of Combinatorial Theory, Series A \textbf{79} (1997), 133--160.
+
+\bibitem{DLO} J. A. De Loera and S. Onn.
+\href{https://www.math.ucdavis.edu/~deloera/RECENT_WORK/markov3wayhard.pdf}{\emph{Markov bases of three-way tables are arbitrarily complicated}}.
+Journal of Symbolic Computation \textbf{41} (2006), 173--181.
+
+\bibitem{edges} HopperLabs Mathematics. \emph{The Markov degree of \(K_{3,q}\) is six for \(q\ge3\)}. Working referee revision, 21 December 2026. The 24-row construction appeared in \emph{When pair counts force a large move}, 19 December 2026.
+\end{thebibliography}
+\end{document}

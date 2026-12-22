@@ -1,0 +1,830 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-04.md for review status.
+\newcommand{\ArticleTitle}{Growth of Graver complexity on complete bipartite graphs}
+\newcommand{\RunningTitle}{Growth of Graver complexity}
+\newcommand{\SeriesLabel}{INTEGER PROGRAMMING  /  PRIMITIVE RELATIONS}
+\newcommand{\ArticleAbstract}{How many alternating cycles can be needed for a sum that vanishes but has no proper vanishing subsum? For the vertex--edge incidence matrix of \(K_{L,M}\), let \(g_{L,M}\) denote its Graver complexity. We prove \(\log g_{L,M}=\tfrac12 LM\log L+O(LM)\) uniformly for \(M\geq L\) as \(L\) grows. We realize signed partial matchings by simple cycles and use a sequence of invertible integer matrices to force a large coefficient in a primitive relation. The lower bound on \(g_{L,M}^{1/(LM)}\) is \((1-o(1))\sqrt L\), within a factor tending to \(\sqrt2\) of our upper bound. A separate construction for three rows gives \(\liminf_{M\to\infty} g_{3,M}^{1/M}>2.6154365332\). Its finite certificate reduces to a system of 58 equations and is checked in exact arithmetic.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M020 \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{Cycles that cancel}
+
+Give the edges of a simple cycle in a bipartite graph alternating signs.
+Now take several such cycles, with repetition permitted, and require total
+weight zero at \emph{every edge}. We ask for the largest number of cycles that
+can occur before a proper nonempty subcollection already has this property.
+
+Write \(A_{L,M}\) for the vertex--edge incidence matrix of \(K_{L,M}\), with
+a one at both ends of every edge. The number in question is the Graver
+complexity \(g_{L,M}=g(A_{L,M})\). In the language of three-way tables it
+counts the greatest possible number of nonzero layers in a conformally
+indecomposable integer move with all two-way margins zero. A layer can have
+as few as four entries. The difficulty lies in requiring all the layers to
+cancel simultaneously.
+
+\begin{theorem}[Two growing sides]\label{gr:main}
+Let \(M\geq L\). As \(L\) tends to infinity, uniformly in \(M\),
+\[
+ \left(1-o(1)\right)\sqrt L
+ \ \leq\ g_{L,M}^{1/(LM)}
+ \leq\ \left(\sqrt{2}+o(1)\right)\sqrt L .
+\]
+In particular \(\log g_{L,M}=\tfrac12 LM\log L+O(LM)\).
+\end{theorem}
+
+The proof gives a deterministic construction. Almost all grid positions
+are used for linear equations. A sparse set of unused positions lets us
+join prescribed signed edges into a single simple cycle. On each of a
+sequence of matchings, the same system of equations multiplies a
+distinguished coefficient. We use a cyclic matrix for which each
+inverse entry has reduced denominator equal to the absolute determinant.
+Integrality at the last matching then forces a large coefficient at the
+first.
+
+For a fixed number of rows, put
+\[
+ \rho_L=\liminf_{M\to\infty} g_{L,M}^{1/M}.
+\]
+The uniform estimate implies
+\(\log\rho_L=\tfrac12 L\log L+O(L)\) as \(L\) grows. When \(L\) is
+small there is a different way to reuse a relation, by substituting for
+one of its cycles.
+
+\begin{theorem}[Three and nine rows]\label{gr:fixed}
+For these two fixed row counts we have
+\[
+ \rho_3>2.6154365332,\qquad \rho_9>247.4185154616 .
+\]
+More precisely, for each \((d,r)\) in \(\{(3,930),(9,17)\}\) there is an
+integer \(D\) specified in Section~\ref{gr:seeds} such that
+\[
+ g_{d,M}\ \geq\ D^u(d-1)^v,\qquad
+ M=d+ur+v,\quad u\geq1,\quad 0\leq v<r .
+\]
+The two displayed rates round \(D^{1/r}\) down to ten decimal places.
+\end{theorem}
+
+Theorem~\ref{gr:main} uses no finite search. Theorem~\ref{gr:fixed}
+combines a proof for all \(M\) with two finite integer calculations.
+Section~\ref{gr:repro} gives instructions for checking them.
+The bounds say nothing about minimal Markov bases, and neither result
+requires the existence of a limit in the definition of \(\rho_L\).
+
+\paragraph{Context.}
+Santos and Sturmfels~\cite{gr:ss} identified Graver complexity with a
+maximum norm of a relation on the Graver basis. For three rows, Berstein
+and Onn~\cite{gr:bo} proved \(g_{3,M}\geq17\cdot2^{M-3}-7\) for \(M>3\).
+Finhold and Hemmecke~\cite{gr:fh} obtained
+\(24\cdot2^{M-3}-21\) for \(M\geq4\) and further improvements to the
+prefactor. Kudo and Takemura~\cite{gr:kt} gave lower bounds with
+exponential base \(L-1\) for every fixed \(L\geq4\). These constructions
+make systematic use of primitive relations on cycles. Our substitution
+argument belongs to that line of work. The proof with two growing sides
+also draws on the study of matrices with large inverse entries, in
+particular the work of Graham and Sloane~\cite{gr:gs} and Alon and
+V\~u~\cite{gr:av}. We give the required signed matrix construction below.
+
+\section{From an integer relation to a table}
+
+Identify an edge vector with an \(L\)-by-\(M\) array. Membership in
+\(\ker A_{L,M}\) means that all row sums and column sums vanish. Write
+\(v\sqsubseteq w\) when each coordinate of \(v\) lies between zero and
+the corresponding coordinate of \(w\). The Graver basis of an integer
+matrix consists of the minimal nonzero integer kernel vectors for this
+order. A move in a higher Lawrence lifting of \(A_{L,M}\) is a finite
+list of layers in its integer kernel whose sum is zero. Its type is the
+number of nonzero layers. Graver complexity is the maximum type of a
+Graver move over all numbers of layers.
+
+Represent positive entries by arrows from rows to columns and negative
+entries by arrows from columns to rows, using multiplicities. Equal
+indegrees and outdegrees give a decomposition into directed simple
+cycles. Thus the Graver elements of \(A_{L,M}\) are exactly the signed
+simple cycles. Indeed, on a single cycle any conformal submove that uses
+one edge must use every edge.
+
+Let \(C\) have as columns all the signed simple cycles, including both
+orientations. Splitting every layer of a Graver move into conformal
+cycles cannot create a proper nonempty zero-sum subcollection. Regrouping
+such a subcollection by its original layers would give a proper conformal
+submove. Conversely, if a multiset of cycles sums to zero and has no
+proper nonempty zero-sum subcollection, taking one cycle per layer
+gives a Graver move. This proves the interpretation in the opening
+paragraph and gives the special case of~\cite[Theorem~3]{gr:ss} that
+we need.
+
+\begin{lemma}[Primitive relation criterion]\label{gr:primitive}
+Let \(x_1,\ldots,x_s\) be signed simple cycles. Suppose their space of
+rational relations has dimension one, and \(h\) is a nonzero integer
+relation with relatively prime entries. Then
+\(g_{L,M}\geq\sum_i |h_i|\).
+\end{lemma}
+\begin{proof}
+For each \(i\), take \(|h_i|\) copies of
+\(\operatorname{sgn}(h_i)x_i\), omitting zero coefficients. Any
+vanishing subcollection gives a relation conformal to \(h\). It must
+be a rational multiple of \(h\), and B\'ezout's identity makes that
+multiple an integer. The only possibilities are zero and one.
+\end{proof}
+
+We use the classical minor bound here. In the three-row case one
+can count signed cycles more closely. Each uses two or three distinct
+columns, giving \(O(M^3)\) possibilities, since the row set is fixed.
+With rank \(2(M-1)\) the argument below then yields the familiar
+\(O(M^4 6^M)\) bound of Berstein and Onn
+\cite[discussion after Theorem~1.4]{gr:bo}. We retain a uniform
+estimate because both dimensions will grow.
+
+\begin{proposition}\label{gr:upper}
+For \(2\leq L\leq M\), let \(R=(L-1)(M-1)\). Then
+\[
+ g_{L,M}\ \leq\ 2L M^{2L}(R+1)(2L)^{R/2}.
+\]
+\end{proposition}
+\begin{proof}
+The columns of \(C\) span the space of arrays with zero margins.
+Rectangles through one fixed row and column give a basis, so the rank
+is \(R\). There are at most \(N=2LM^{2L}\) columns, by listing the
+ordered row and column vertices for each possible cycle length.
+Each column has Euclidean norm at most \(\sqrt{2L}\).
+
+In the cone \(Cw=0,\ w\geq0\), a ray is extreme only if the columns
+on its support have a one-dimensional space of relations. Otherwise
+a sufficiently small perturbation in both directions splits a point on
+the ray. A primitive integer ray generator with support size \(s\) has
+\(s\leq R+1\). Its entries are signed minors of order \(s-1\) of
+independent rows on that support, divided by a common divisor. Hadamard's
+inequality bounds its norm in \(\ell^1\) by \((R+1)(2L)^{R/2}\).
+
+An indecomposable nonnegative integer relation is a nonnegative real
+combination of at most \(N\) such generators, by conic
+Carath\'eodory. If a coefficient is at least one, subtracting that
+generator leaves a nonnegative integer relation, which must vanish.
+Otherwise the sum of the coefficients is less than \(N\).
+This proves the bound.
+\end{proof}
+
+Taking \(LM\)-th roots proves the upper half of Theorem~\ref{gr:main}.
+In fact \(\log(2LM^{2L}(R+1))/(LM)=o(1)\) uniformly for \(M\geq L\).
+
+\section{Encoding signed matchings by simple cycles}\label{gr:mask}
+
+We will prescribe the restriction of a cycle to a set \(P\) of grid
+positions. Call the other positions free. A signed matching has entries
+in \(\{0,1,-1\}\) with at most one nonzero entry in each row and each
+column.
+
+\begin{lemma}[Completion]\label{gr:complete}
+Suppose columns of a matrix \(Q\) are restrictions to \(P\) of signed
+simple cycles and \(\ker Q\) has dimension one over the rationals.
+If \(w\) is a primitive integer generator, then
+\(g_{L,M}\geq\|w\|_1\).
+\end{lemma}
+\begin{proof}
+Choose a cycle for each column. Their combination with coefficients
+\(w\) has zero margins and uses only free edges. Append one fundamental
+cycle for each edge outside a spanning forest of the graph of free
+edges. These cycles form an integer basis for the circulations on that
+graph. To see this, eliminate the coefficient on each nonforest edge
+using its own cycle. A circulation supported on a forest vanishes by
+leaf removal.
+
+Consequently the relation on \(P\) extends uniquely to a relation on
+the full grid with integer coefficients. Conversely, every full relation
+projects to a multiple of \(w\), and the appended cycles are independent.
+The full relation space has dimension one and its generator retains the
+relatively prime coordinates of \(w\). Apply Lemma~\ref{gr:primitive}.
+\end{proof}
+
+\subsection{Free edges from incidences}
+
+For all sufficiently large \(L\), take a prime \(q\) with
+\(\sqrt{2L+1}<q<2\sqrt{2L+1}\), using Bertrand's postulate
+with \(\lfloor\sqrt{2L+1}\rfloor\). Set
+\[
+ h=\lceil q^{3/2}\rceil,\qquad a=4h+1,\qquad
+ t=L-a-1,\qquad c=M-a.
+\]
+Reserve \(a\) auxiliary rows and \(a\) auxiliary columns, all of whose
+incident edges are free. The remaining grid has ordinary rows
+\(1,\ldots,t\), one extra row \(0\), and \(c\geq t+1\) columns.
+Partition these columns into groups of sizes \(b\) between \(t+1\) and
+\(2t+1\). This is possible by forming groups of size \(t+1\) and
+adding the remainder to one group. Within each group, number columns
+from \(0\) through \(b-1\).
+
+For \(r=qm+y\) and \(j=qx+z\), with \(0\leq y,z<q\), mark the cell
+\((r,j)\) in an ordinary row if
+\[
+                    z\equiv mx+y\pmod q .
+\]
+All marked cells will be free. Since \(t,b<q^2\), distinct rows
+represent distinct affine lines and distinct columns represent distinct
+points over the field of \(q\) elements.
+
+\begin{lemma}\label{gr:inc}
+Every \(h\)-by-\(h\) subrectangle of the ordinary rows and a single
+column group contains a marked cell. For \(0\leq i<b\), the matching
+\[
+ E_i=\{(r,(r+i)\bmod b):1\leq r\leq t\}
+\]
+contains at most \(8q\) marked cells.
+\end{lemma}
+\begin{proof}
+Let \(S\) be a set of the lines and let \(m_P\) count lines of \(S\)
+through a point \(P\) of the full affine plane. Since two distinct
+lines meet at most once,
+\[
+ \sum_P m_P=q|S|,\qquad
+ \sum_P m_P^2\leq q|S|+|S|(|S|-1).
+\]
+Thus \(\sum_P(m_P-|S|/q)^2\leq(q-1)|S|\). If a nonempty set of
+lines misses all points in \(T\), this forces
+\(|S||T|\leq q^2(q-1)<h^2\).
+
+On \(E_i\) write \(j=r+i-wb\) with \(w\in\{0,1\}\).
+For fixed \(w\) write \(i-wb=qA+B\) with \(0\leq B<q\).
+The carry \(\delta=\lfloor(y+B)/q\rfloor\) is zero or one, and
+\(x=m+A+\delta\). For a marked position,
+\[
+                    m(m+A+\delta)\equiv B\pmod q .
+\]
+For each of the four pairs \((w,\delta)\) there are at most two
+choices of \(m\), and for each \(m\) at most \(q\) choices of \(y\).
+\end{proof}
+
+Choose any \(n\) unmarked cells in each matching \(E_i\), where
+\(2\leq n\leq t-8q\). Call the resulting matchings
+\(F_1,\ldots,F_c\), ordered first by group and then by local shift.
+The matchings are disjoint \emph{as sets of edges}. For the matching
+of local shift \(i\) put \(p=(0,i)\) in that same group. This cell
+shares no vertex with the matching, since \(1\leq r\leq t<b\).
+Write \(p_s\) for the cell associated with \(F_s\). Define
+\[
+                 P=\bigcup_{s=1}^{c} F_s
+                    \ \cup\ \{p_1,\ldots,p_{c-1}\}.
+\]
+
+\begin{lemma}[Realization]\label{gr:realize}
+Every nonempty signed matching supported on one \(F_s\), possibly
+augmented by \(p_s\) when \(s<c\), is the restriction to \(P\) of a
+signed simple cycle. The same holds for any matching of one or two
+cells of \(P\).
+\end{lemma}
+\begin{proof}
+Start with the positive edges of \(F_s\) as separate directed paths,
+from rows to columns. Whenever possible, join two different paths by a
+marked edge from the last column of the first to the first row of the
+second. With at least \(2h\) paths left, the last columns of \(h\) of
+them and the first rows of \(h\) others supply such an edge by
+Lemma~\ref{gr:inc}. Thus fewer than \(2h\) paths remain. Temporarily direct each negative edge from row to column and
+repeat the joining procedure for these edges alone. Reverse each of
+the resulting negative paths. The two classes are vertex-disjoint
+because the prescribed edges are a matching.
+
+Include \(p_s\) as a separate directed edge if prescribed. There are
+at most \(4h-1\) paths. Join them cyclically, using fresh auxiliary
+vertices in every gap. Endpoints in the same part require one auxiliary
+vertex in the other part. Endpoints in opposite parts are joined by a
+path of length three using one auxiliary vertex in each part. This
+also closes a single isolated edge into a four-cycle. No vertex is
+repeated and every added edge is free. For a matching of at most two
+edges one can pass directly to this closing step.
+\end{proof}
+
+
+\section{Multiplying a coefficient across the grid}
+
+\begin{proposition}\label{gr:repeat}
+Let \(B\) be an invertible \(n\)-by-\(n\) matrix with entries in
+\(\{0,1,-1\}\) and \(\lambda=(B^{-1})_{j,u}\neq0\).
+With the dimensions of Section~\ref{gr:mask},
+\[
+                         g_{L,M}\geq |\lambda|^c.
+\]
+\end{proposition}
+\begin{proof}
+Number the cells of each \(F_s\) from \(1\) to \(n\). For \(s>1\)
+choose the numbering so that cell \(u\) does not share a column with
+\(p_{s-1}\). At most one cell is forbidden. On the coordinates of
+\(F_s\) take the \(n\) columns of \(B\). When \(s<c\), extend column
+\(j\) by a \(+1\) on \(p_s\). Add an input column supported with
+value \(+1\) on cell \(u\) of \(F_1\). For \(2\leq s\leq c\) add a
+column with \(+1\) on \(p_{s-1}\) and cell \(u\) of \(F_s\).
+All unspecified entries are zero. Every column can be realized by
+Lemma~\ref{gr:realize}.
+
+Let \(x_s\) be the vector of coefficients on copy \(s\) of \(B\)
+and \(w_s\) the coefficient on the input to that copy. The entire
+projected system is
+\[
+ Bx_s+w_s e_u=0\quad(1\leq s\leq c),\qquad
+ (x_s)_j+w_{s+1}=0\quad(1\leq s<c).
+\]
+The first equation gives \((x_s)_j=-\lambda w_s\). The second gives
+\(w_{s+1}=\lambda w_s\). Thus the kernel is one-dimensional, with
+\((x_c)_j=-\lambda^c w_1\). In its primitive integer generator
+\(|w_1|\geq1\). Lemma~\ref{gr:complete} proves the assertion.
+\end{proof}
+
+\subsection{A large denominator from cyclic shifts}
+
+The same argument also amplifies denominators.  Write
+\(\lambda=a/b\ne0\) in lowest terms with \(b>0\).
+Since \(w_1\) and \((x_c)_j=-\lambda^c w_1\) are integers,
+\(b^c\mid w_1\).  Consequently the construction of
+Proposition~\ref{gr:repeat} gives
+\begin{equation}\label{gr:denominator}
+                    g_{L,M}\geq \max\{|a|,b\}^{c}.
+\end{equation}
+The following matrices have a common large denominator in every
+entry of their inverse.
+
+\begin{lemma}\label{gr:character}
+For every odd prime \(p\ge5\) there is a matrix \(B\) of order \(p\)
+with entries in \(\{0,1,-1\}\) such that
+\[
+ D=|\det B|\geq(\sqrt p-1)^{p-1},
+ \qquad \gcd\bigl(D,\operatorname{adj}(B)_{ij}\bigr)=1
+                         \quad\text{for all }i,j .
+\]
+\end{lemma}
+\begin{proof}
+Index rows and columns by residues modulo \(p\).
+Let \(\chi\) be the quadratic character, extended by \(\chi(0)=0\),
+and write \(\sigma=\chi(-1)\).  Define
+\[
+     C_{ij}=\chi(j-i),\qquad T e_j=e_{j+1},\qquad B=CT-I.
+\]
+The diagonal of \(CT\) consists of ones, so the entries of \(B\)
+have the required form.  The matrices \(C,T\) commute, and, writing
+\(J\) for the all-ones matrix,
+\[
+ C^{\mathsf T}=\sigma C,\qquad
+ CC^{\mathsf T}=pI-J,\qquad (CT)^2=\sigma(pI-J)T^2.
+\]
+For the middle identity a row has squared norm \(p-1\).
+For two different rows \(i,j\), omit the zero term at \(k=j\)
+in their inner product.  The other terms are
+\(\chi((k-i)/(k-j))\).  The fractions range once over the field
+with \(1\) omitted, so their characters sum to \(-1\).
+
+The row and column sums of \(C\) vanish.  On the constant line
+\(B\) acts as \(-1\).  On its orthogonal complement \(CT\)
+multiplies lengths by \(\sqrt p\), so \(B\) multiplies lengths
+by at least \(\sqrt p-1\).  The product of singular values gives
+the determinant bound.
+
+Let \(\ell\) be any prime dividing \(D\) and work over
+\(\mathbf F_\ell\).  If \(Bv=0\) then \(\sum_i v_i=0\) by the
+column sums of \(B\).  Squaring \(CTv=v\) gives
+\[
+                           v=\sigma p T^2 v.
+\]
+The shift by two is a single cycle.  In particular \(\ell=p\)
+would force \(v=0\), which is impossible for a singular matrix
+with a nonzero kernel vector.  Otherwise one coordinate determines
+the entire vector and a nonzero solution has no vanishing coordinate.
+Thus the nullity is one.  The transpose argument uses \(T^{-2}\)
+and gives the same conclusion for the left kernel.  The adjugate
+is nonzero modulo \(\ell\), since the rank is \(p-1\).  Its columns
+and rows lie in the respective kernels, so a single nonzero entry
+forces every entry to be nonzero.  This holds for every prime
+dividing \(D\).
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{gr:main}]
+Set \(x=t-8q\) in Section~\ref{gr:mask}.  By
+Baker, Harman and Pintz~\cite[Theorem~1]{gr:bhp}, for all sufficiently
+large \(x\) there is a prime \(p\in[x-x^{0.525},x]\).
+Take \(n=p\) in the matching construction and use
+Lemma~\ref{gr:character}.  Any entry of \(B^{-1}\) has denominator
+\(D\) in lowest terms.  Hence \eqref{gr:denominator} yields
+\[
+ \frac{\log g_{L,M}}{LM}
+   \geq \frac{c}{M}\,\frac{p-1}{L}\log(\sqrt p-1)
+   \geq \tfrac12\log L-O(L^{-1/4}\log L).
+\]
+Indeed \(q=O(L^{1/2})\), \(h=O(L^{3/4})\), and
+\(0\le L-p=O(L^{3/4})\).  Also
+\(0\le1-c/M=O(L^{3/4}/M)=O(L^{-1/4})\), including when \(M=L\).
+Thus \(g_{L,M}^{1/(LM)}\geq(1-o(1))\sqrt L\) uniformly for \(M\ge L\).
+\end{proof}
+
+\section{A reusable relation for a fixed number of rows}\label{gr:replace}
+
+For \(d\geq3\) let \(f_j=e_j-e_{j-1}\) in \(d\) rows numbered modulo
+\(d\). Write \(X(c_0,\ldots,c_{d-1})\) for the array that places
+\(f_j\) in column \(c_j\), where the \(c_j\) are distinct. These are
+signed simple cycles. The only relation among the \(f_j\) up to scale
+is \(\sum_j f_j=0\).
+
+\begin{lemma}[Substitution]\label{gr:sub}
+Fix \(X=X(c_0,\ldots,c_{d-1})\) on old columns. Suppose a list of
+cycles \(Y_b\) on these and \(r\) new columns satisfies
+\[
+                  \sum_b a_bY_b=D X,\qquad D>1,
+\]
+with integer coefficients. Assume that restriction of the \(Y_b\)
+to the new columns has a one-dimensional space of relations, and
+that one of the \(Y_b\) is another cycle of the form \(X(\cdot)\)
+with coefficient \(A\) coprime to \(D\). If \(d-1\) divides \(D\),
+then, for \(u\geq1\) and \(0\leq v<r\), there is a primitive
+relation on \(d+ur+v\) columns containing two distinguished cycles
+with coefficient magnitudes
+\[
+                        D^u(d-1)^v,\qquad |A|^u .
+\]
+\end{lemma}
+\begin{proof}
+At the first step use the relation with coefficients \((-D,a)\).
+Restriction to the new columns forces any relation to be a multiple
+of this one. Its two distinguished coefficients are coprime.
+
+Suppose the current second distinguished cycle has coefficient \(b\).
+Relabel the old columns of a fresh substitution to match that cycle.
+Delete the cycle, multiply all surviving coefficients by \(D\), and
+insert the fresh cycles with coefficients \(ba_j\). This is a relation.
+Restriction to the newest columns forces the fresh coefficients in
+any relation to be proportional to \(a\). Collapsing them back to the
+deleted cycle then recovers a relation on the preceding list. This
+proves uniqueness up to scale. After \(u\) substitutions the first
+coefficient has magnitude \(D^u\) and the current continuation has
+magnitude \(|A|^u\). Their coprimality proves primitivity.
+
+To add one more column \(p\), take the \(d\) cycles that replace
+exactly one \(c_j\) by \(p\). Their sum is \((d-1)X\), and the
+restrictions to \(p\) are the \(f_j\). Any one of the new cycles
+can serve as the continuation with multiplier one. Since \(d-1\)
+divides \(D\), the distinguished coefficients remain coprime through
+all \(v\) such steps.
+\end{proof}
+
+\begin{lemma}[Preparing a substitution]\label{gr:prepare}
+Suppose a list of cycles on \(r\) columns has a one-dimensional space
+of relations with integer generator \(h\). Among them choose a cycle
+\(X(p_0,\ldots,p_{d-1})\) with coefficient \(H\neq0\), and another
+cycle of the form \(X(\cdot)\) whose coefficient \(A\) is coprime
+to \(D=(d-1)|H|\). Then this list yields the substitution in
+Lemma~\ref{gr:sub}.
+\end{lemma}
+\begin{proof}
+Reverse the relation if necessary to make \(H>0\). Regard its \(r\)
+columns as new, and delete the chosen cycle of coefficient \(H\).
+On \(d\) old columns \(c_0,\ldots,c_{d-1}\), put \(X=X(c_0,\ldots,c_{d-1})\).
+For each \(j\) insert a copy of \(X\) with \(c_j\) replaced by \(p_j\),
+giving each copy coefficient \(H\). The unweighted sum of the
+inserted cycles is \((d-1)X+X(p_0,\ldots,p_{d-1})\), giving the
+required identity.
+
+For any dependence restricted to the new columns, sum the column
+vectors there. Every retained cycle contributes zero, and the \(d\)
+inserted cycles contribute the \(f_j\). Their coefficients must
+therefore be equal. Replacing those \(d\) terms by the deleted cycle
+with this common coefficient recovers a dependence on the original
+list, proving the required nullity.
+\end{proof}
+
+The one-column operation is the familiar replacement of a vertex in a
+long cycle used by Kudo and Takemura~\cite{gr:kt}. The gain in the
+first \(r\) columns of Lemma~\ref{gr:sub} instead comes from a
+coefficient inside the auxiliary relation.
+
+
+\section{Exact certificates for two fixed widths}\label{gr:seeds}
+
+\subsection{A torus of columns for three rows}
+
+Let \(n,k\geq3\). Index the \(r=nk\) columns by pairs \((x,y)\)
+with coordinates taken modulo \(n,k\), respectively. For each
+\((x,y)\neq(0,0)\) use the two cycles
+\begin{align*}
+ U_{x,y}&=X\big((x,y),(x+1,y),(x+1,y+1)\big),\\
+ V_{x,y}&=X\big((x,y+1),(x,y),(x+1,y+1)\big).
+\end{align*}
+Add the square \(Z\) that places \(f_0\) at \((0,0)\) and \(-f_0\)
+at \((0,1)\). Denote their coefficients by \(u_{x,y},v_{x,y},z\),
+using \(u_{0,0}=v_{0,0}=0\) for the missing cycles.
+
+\begin{lemma}\label{gr:return}
+The space of relations on this list is the solution space of a
+homogeneous system with \(2(k-1)\) equations and \(2(k-1)+1\)
+unknowns. The following recursion constructs the system over the
+integers.
+\end{lemma}
+\begin{proof}
+At column \((x,y)\) the coefficients of \(f_0,f_1,f_2\) are
+\begin{align*}
+ &u_{x,y}+v_{x,y-1}
+      +z\,\mathbf{1}_{x=0}(\mathbf{1}_{y=0}-\mathbf{1}_{y=1}),\\
+ &u_{x-1,y}+v_{x,y},\\
+ &u_{x-1,y-1}+v_{x-1,y-1}.
+\end{align*}
+They must be equal. Given \(u_y,v_y\) at \(x-1\), the values
+\(u'_y,v'_y\) at \(x\) are therefore
+\begin{align}
+ v'_y&=u_{y-1}+v_{y-1}-u_y,\label{gr:recva}\\
+ u'_y&=u_y+v'_y-v'_{y-1}
+       -z\,\mathbf{1}_{x=0}(\mathbf{1}_{y=0}-\mathbf{1}_{y=1}).
+       \label{gr:recua}
+\end{align}
+Start with \(x=0\), the two omitted coefficients zero, and the
+other \(2(k-1)\) coefficients free. Apply the recursion \(n\)
+times, using the term in \(z\) only on the last step. Require return
+to the initial values for \(y=1,\ldots,k-1\) in both arrays.
+The sums of the \(u\)'s and of the \(v\)'s are separately conserved,
+so the two values at \(y=0\) return as well. Every solution recovers
+all edge equations, and every relation yields one such solution.
+\end{proof}
+
+Write the return equations as \(Tw+zb=0\), where \(w\) comprises
+the initial free coefficients. In the three instances below \(T\)
+is nonsingular. Choose \(z=|\det T|\), solve by exact integer back
+substitution, and set
+\[
+                         D=2|v_{0,k-1}|.
+\]
+The continuation is \(V_{x,y}\) at the indicated coordinates.
+Each row of the table records \(\gcd(v_{x,y},D)=1\) and a strict
+bracket for the base. Both inequalities in each bracket are checked
+after raising to the integer power \(r\) and clearing denominators.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+\((n,k)\)&\(r\)&\(\operatorname{rank}T\)&\((x,y)\)&Interval for \(D^{1/r}\)\\
+\midrule
+\((5,7)\)   &35  &12&\((1,6)\)   &\((2.3505212663,\,2.3505212664)\)\\
+\((13,14)\) &182 &26&\((0,3)\)   &\((2.5559910203,\,2.5559910204)\)\\
+\((31,30)\) &930 &58&\((30,28)\) &\((2.6154365332,\,2.6154365333)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The largest case has \(1{,}859\) cycles before substitution. The
+return calculation requires only 58 columns of \(T\) and the
+additional column \(b\). The verifier also reconstructs all signed
+cycles and checks every edge equation directly. A large determinant
+alone would be insufficient. Common factors removed from a relation
+could reduce its exponential rate.
+
+\subsection{A cyclic example for nine rows}
+
+Here the 17 temporary columns are residues modulo 17. Put
+\[
+               s=(0,1,4,9,10,12,13,14,15).
+\]
+For \(1\leq p\leq16\) and \(0\leq j<8\) take the cycle
+\(W_{p,j}=X(c_0,\ldots,c_8)\) defined by
+\[
+       c_i=p+s_{(i+j)\bmod8}\quad(0\leq i<8),\qquad
+       c_8=p+s_8 .
+\]
+Include the square with \(e_0-e_1\) in column zero and \(e_1-e_0\)
+in column one. Restrict the 128 long cycles to rows \(0,\ldots,7\)
+and columns \(1,\ldots,16\). Order the cells by row then column,
+and the cycles by \(p\) then \(j\), with the second index varying
+fastest in both orders. The determinant of this square matrix is
+\(724\) modulo the prime \(1009\). The long cycles are consequently
+independent over the rationals.
+
+The integer relation supplied in \texttt{verify\_nine.py} has
+coefficient \(H\) on \(W_{8,3}\) and coefficient \(A\) on
+\(W_{1,2}\). They satisfy
+\begin{align*}
+ D=8H&=48791856701014912361385028022677135836544,\\
+ A&=-1892926117273128927496416874487215544505,\\
+ \gcd(A,D)&=1,\qquad
+ 247.4185154616<D^{1/17}<247.4185154617 .
+\end{align*}
+One can also recover the relation by setting the coefficient of the
+square to \(-27077242400166172930699471897154389613623\)
+and solving the indicated nonsingular system. The initial relation
+on 26 columns has norm
+\(328429397592491100153641145688599252726430\).
+
+\begin{proof}[Proof of Theorem~\ref{gr:fixed}]
+For three rows, nonsingularity in Lemma~\ref{gr:return} gives
+nullity one. For nine rows the nonzero minor and the supplied
+relation do the same. The indicated continuation coefficients meet
+the coprimality condition of Lemma~\ref{gr:prepare}. Apply
+Lemma~\ref{gr:sub}, followed by Lemma~\ref{gr:primitive}.
+As \(M\to\infty\) we have \(u/M\to1/r\) and \(v/M\to0\), giving
+\(\rho_d\geq D^{1/r}\) in each case.
+\end{proof}
+
+\subsection{Joining relations along an edge}
+
+We can reuse these two coefficients even when adding rows.
+The two marked cycles play different roles in the next construction.
+
+\begin{proposition}\label{gr:splice}
+Suppose a one-dimensional primitive relation on \(d\) rows and \(M\)
+columns contains two distinct \(2d\)-cycles with coefficient
+magnitudes \(R,S\), where \(\gcd(R,S)=1\) and \(M\geq2d-1\).
+For every integer \(b\geq1\),
+\[
+                         g_{1+b(d-1),M}\geq R^b .
+\]
+\end{proposition}
+\begin{proof}
+We maintain a pair of distinguished cycles with coefficient magnitudes
+\(R^b,S^b\). Add a fresh copy of the original relation, sharing just
+one row with the preceding rows. Choose the common row on the current
+second cycle. Permute the new columns so that this cycle and the first
+distinguished cycle of the new copy also share exactly one column,
+and their common row and column form an edge of each. This is possible
+because each uses \(d\) columns. Orient those cycles \(Y,Z\) oppositely
+on the shared edge, changing coefficient signs as needed. Then \(Y+Z\)
+is a simple cycle. Deleting the common edge from each gives the two
+internally disjoint paths that form it.
+
+If the corresponding signed coefficients are \(s,r\), multiply the
+current relation by \(r\) and the new one by \(s\). Replace their
+two terms \(rsY,rsZ\) by \(rs(Y+Z)\). The zero-margin subspaces on
+the two row sets intersect trivially, since an array on one row with
+zero column sums vanishes. Thus in any relation the term on \(Y+Z\)
+splits uniquely between the two subspaces. Each resulting relation
+is a multiple of the corresponding original one, and the common
+coefficient fixes their relative scale. This proves nullity one.
+The surviving first and last coefficients have magnitudes
+\(R^{b+1},S^{b+1}\), still coprime, completing the induction.
+\end{proof}
+
+Padding by zero rows preserves a primitive relation. Consequently the
+nine-row construction gives, for \(L\geq9\),
+\[
+             \rho_L\ \geq
+             D^{\lfloor(L-1)/8\rfloor/17}
+             \qquad(D\text{ from the nine-row example}).
+\]
+For instance \(\rho_{17}>61215.92\). This construction has small
+fixed building blocks, whereas the block size in
+Theorem~\ref{gr:main} grows with the number of rows.
+
+\section{Reproduction and scope}\label{gr:repro}
+
+The two accompanying programs require only Python 3.10 or later and
+its standard library. From the \texttt{evidence} directory run
+\begin{verbatim}
+python3 -I -B verify_graver.py
+python3 -I -B verify_nine.py
+\end{verbatim}
+Adding \texttt{--full} to the first command prints both complete
+coefficient arrays for each torus. The program builds the return
+map on basis vectors using
+\eqref{gr:recva}--\eqref{gr:recua}, performs fraction-free integer
+elimination, and checks the original and substituted edge balances.
+For \(p=5,7,11,13,17\) it also constructs the shifted character
+matrix of Lemma~\ref{gr:character} and checks all inverse denominators,
+the character inner products and the stated determinant bound.
+These examples exercise the construction. The proof for every prime
+is the argument of the lemma.
+The second program checks the supplied relation on all 153 temporary
+cells and all 234 cells after substitution. It recomputes the modular
+minor. Both programs reject an intentional coefficient change and
+emit their source digests. None of the decimal comparisons needs
+floating-point arithmetic.
+
+The computer-assisted steps establish the finite inputs of
+Theorem~\ref{gr:fixed}. The general constructions and the asymptotic
+estimates are mathematical arguments. The value \(2.6154365332\) is a strict lower bound certified by
+integer arithmetic and the argument of Section~\ref{gr:seeds}.
+It has no accompanying Lean proof. The fixed-width construction is
+independent of earlier formal work on a weaker bound.
+
+For direct comparison, the file \texttt{Torus-certificates.json}
+in the paper directory contains the full output, including all
+coefficients for the \(31\times30\) instance. The digest of that
+coefficient object, computed by the function \texttt{fingerprint}, is
+\begin{center}\small\ttfamily
+dadadf55a4ce745c2245d616fbc03965\allowbreak{}f1a8d7752726482dc57e7310cbb8e7a0
+\end{center}
+The fixed-width lower bounds leave the exact growth rates open.
+For growing \(L\), the two constants in Theorem~\ref{gr:main}
+differ by a factor of \(\sqrt{2}\). Determining the sharp normalization would
+require greater control of cancellations in the cycle matrix or
+a more efficient realization of large integer relations.
+
+\begin{thebibliography}{9}
+\bibitem{gr:av}
+N.~Alon and V.~H. V\~u.
+\href{https://web.math.princeton.edu/~nalon/PDFS/av1.pdf}{Anti-Hadamard
+matrices, coin weighing, threshold gates, and indecomposable hypergraphs}.
+\emph{Journal of Combinatorial Theory, Series A} 79 (1997), 133--160.
+\bibitem{gr:bhp}
+R.~C. Baker, G. Harman and J. Pintz.
+\href{https://doi.org/10.1112/PLMS/83.3.532}{The difference between
+consecutive primes, II}.
+\emph{Proc. London Math. Soc.} (3) 83 (2001), 532--562.
+
+\bibitem{gr:bo}
+Y.~Berstein and S.~Onn.
+\href{https://arxiv.org/abs/0709.1500}{The Graver complexity of
+integer programming}.
+\emph{Annals of Combinatorics} 13 (2009), 289--296.
+\bibitem{gr:fh}
+E.~Finhold and R.~Hemmecke.
+\href{https://arxiv.org/abs/1311.3853}{Lower bounds on the Graver
+complexity of \(M\)-fold matrices}.
+\emph{Annals of Combinatorics} 20 (2016), 73--85.
+\bibitem{gr:gs}
+R.~L. Graham and N.~J.~A. Sloane.
+\href{https://doi.org/10.1016/0024-3795(84)90090-9}{Anti-Hadamard
+matrices}. \emph{Linear Algebra and its Applications} 62 (1984), 113--137.
+\bibitem{gr:kt}
+T.~Kudo and A.~Takemura.
+\href{https://arxiv.org/abs/1102.4674}{A lower bound for the Graver
+complexity of the incidence matrix of a complete bipartite graph}.
+\emph{Journal of Combinatorics} 3 (2012), 695--708.
+\bibitem{gr:ss}
+F.~Santos and B.~Sturmfels.
+\href{https://arxiv.org/abs/math/0209326}{Higher Lawrence configurations}.
+\emph{Journal of Combinatorial Theory, Series A} 103 (2003), 151--164.
+\end{thebibliography}
+
+\end{document}

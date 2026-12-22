@@ -1,0 +1,1167 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-05.md for review status.
+\newcommand{\ArticleTitle}{A degree-four bound for cut ideals beyond clique sums}
+\newcommand{\RunningTitle}{Small vertex covers and cut ideals}
+\newcommand{\SeriesLabel}{ALGEBRAIC STATISTICS  /  CUT IDEALS}
+\newcommand{\ArticleAbstract}{How many cuts of a graph must we replace at once to connect all multisets with given edge counts? We prove that four suffice for every minor of a graph with compressed cut polytope. Our result includes every graph of treewidth at most three, extending the theorem of Kr\'al', Norine and Pangr\'ac for graphs with a universal vertex, and proves the degree-four criterion of Sturmfels and Sullivant for all graphs with a vertex cover of size at most four. We build a completion from tetrahedra and octahedra joined along cliques of size at most three. The unreported counts on the added edges can be moved monotonically toward their target values. Each change of counts replaces just two cuts between suitable representatives. The proof requires no computational classification.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M025 \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{A question about replacing cuts}
+
+A cut of a finite simple graph \(G\) assigns a bit to every vertex,
+with an assignment and its simultaneous complement identified. It
+crosses an edge when its endpoints receive different bits. Suppose
+we know how often each edge was crossed in a list of cuts. Can we
+change the list to any other with the same counts by replacing a
+small number of cuts at a time?
+
+We regard the list as a multiset, or \emph{table}. Its size \(k\)
+and edge counts \(x=(x_e:e\in E(G))\) form its \emph{report}.
+The tables of a given report form a \emph{fibre}. A move of degree
+\(d\) replaces \(d\) rows and preserves the report. Write
+\(\mu_{\mathrm{cut}}(G)\) for the least degree bound connecting
+every fibre. Equivalently this is the generating degree of the
+homogeneous cut ideal. Indeed, mapping a cut variable to a common
+homogenizing variable times the product of its crossed-edge
+variables groups monomials into precisely these fibres. A path of
+moves gives a telescoping sum of monomial multiples of the
+corresponding binomials. Conversely, in any fibre, such multiples
+span only differences whose total coefficient on each move
+component vanishes.
+
+Let \(O=K_{2,2,2}\) be the octahedral graph. A \emph{clique sum}
+here identifies two complete subgraphs of the same size, retaining
+all their edges. We allow deletions afterwards.
+
+\begin{theorem}\label{ct:main}
+Suppose \(H\) is built from copies of \(O\) and complete graphs
+of order at most four by iterated clique sums along at most three
+vertices. Every subgraph \(G\) of \(H\) satisfies
+\(\mu_{\mathrm{cut}}(G)\leq4\).
+\end{theorem}
+
+\begin{corollary}\label{ct:tw}
+Every graph of treewidth at most three has cut ideal generated
+in degree at most four.
+\end{corollary}
+
+\begin{proof}
+In a tree decomposition of width at most three complete each bag
+to a clique. After contracting adjacent contained bags the
+intersections have size at most three. The completed graph is an
+assembly as in Theorem~\ref{ct:main}.
+\end{proof}
+
+\begin{theorem}\label{ct:vc}
+For a graph \(G\) with a vertex cover of size at most four,
+\[
+ \mu_{\mathrm{cut}}(G)\leq4
+ \quad\Longleftrightarrow\quad G\text{ has no }K_5\text{ minor}.
+\]
+\end{theorem}
+
+Sturmfels and Sullivant proposed this equivalence for arbitrary
+graphs~\cite[Conjecture~3.6]{ct:ss}. Their Theorem~2.1 controls
+clique sums retaining the common clique, and their Table~1 already
+includes the degree bound for the octahedron. Engstr\"om proved
+the quadratic criterion for graphs without a \(K_4\)
+minor~\cite{ct:eng}.
+
+The degree-four case was settled earlier for one family of graphs.
+Develin and Sullivant~\cite{ct:ds} studied the binary graph model
+of a graph \(G\), a hierarchical model for \(2\times\cdots\times2\)
+tables with the edges of \(G\) as two-way margins. They wrote
+\(\mu(G)\) for its Markov width, the largest degree of a minimal
+Markov basis element, and computed it for all graphs on at most
+five vertices. Their table in Section~2.3 gives
+\(\mu(K_3)=\mu(C_4)=4\), \(\mu(K_4)=6\) and \(\mu(K_5)=10\). They
+asked~\cite[Problem~2.3]{ct:ds}: ``Characterize those graphs with
+Markov width \(\mu(G)=4\).'' Kr\'al', Norine and Pangr\'ac answered
+this~\cite[Theorem~7]{ct:knp}: \(\mu(G)\leq4\) if and only if
+\(G\) has no \(K_4\) minor. The binary graph model is the cut model
+of the suspension \(\widehat G\), obtained by adding one vertex
+adjacent to all others. Normalizing the new vertex to zero
+identifies the cuts of \(\widehat G\) with arbitrary labellings of
+\(V(G)\), and the counts on the new edges are the one-way margins.
+Thus \(\mu(G)=\mu_{\mathrm{cut}}(\widehat G)\), as~\cite[Section~4,
+Remark~2]{ct:knp} records, and their theorem proves Conjecture~3.6
+of~\cite{ct:ss} for every graph with a universal vertex. Such a graph
+\(\widehat G\) has treewidth at most three exactly when \(G\) has no
+\(K_4\) minor. Indeed, a graph without a \(K_4\) minor has a tree
+decomposition of width at most two, and the universal vertex can be
+added to every bag. Conversely a \(K_4\) minor of \(G\) gives a
+\(K_5\) minor of \(\widehat G\), and \(K_5\) has treewidth four.
+The upper bound in~\cite[Theorem~7]{ct:knp} is therefore the case of
+Corollary~\ref{ct:tw} for graphs with a universal vertex, and
+Corollary~\ref{ct:tw} extends it to all graphs of treewidth at most
+three. The lower bound in~\cite{ct:knp} is the value \(\mu(K_4)=6\)
+computed in~\cite{ct:ds}, that is \(\mu_{\mathrm{cut}}(K_5)=6\). The
+proof of Theorem~\ref{ct:vc} exhibits a fibre on \(K_5\) that shows
+\(\mu_{\mathrm{cut}}(K_5)\geq6\) by hand. The proof in~\cite{ct:knp}
+reduces a two-connected series-parallel graph at a pair of poles.
+Our proof uses clique sums along three vertices and the octahedron
+as a block, and so reaches graphs without a universal vertex.
+
+We give an independent proof of the small block bounds. The main
+issue is that fixing the original report leaves the counts on the
+deleted edges unknown. Connectivity for one choice of these counts
+gives no path between different choices.
+
+Our method is to choose a target table and to move the additional
+counts toward their target values. Each change of counts is
+realized by a quadratic move between two suitable tables. Rearranging
+a table within a fixed completed report can require quartic moves.
+The additional counts never overshoot or move away from the target.
+
+\section{Cycle inequalities and removable cuts}
+
+Write \(\delta(r)_e\) for the crossing bit of a row \(r\).
+Switching any set of vertex bits in every row changes the count on
+each edge of its cut from \(x_e\) to \(k-x_e\), and gives a bijection
+of fibres preserving moves. We use this to change orientations in
+local arguments.
+
+On a cycle \(C\) every row has even parity. For each odd binary
+word \(f\) on its edges define
+\[
+ m_e(f,x)=
+ \begin{cases} x_e & f_e=0,\\ k-x_e & f_e=1,\end{cases}
+ \qquad
+ s_{C,f}(k,x)=
+ \frac{\sum_{e\in C}m_e(f,x)-k}{2}.
+\]
+The first quantity counts mismatches with \(f_e\). Every row has an
+odd number of mismatches with \(f\), at least one. Thus \(s_{C,f}\)
+is a nonnegative integer on a table. On a triangle or a square it
+is either zero or one on a single row.
+
+We use the cycle description of the cut polytope for graphs with
+no \(K_5\) minor due to Barahona and Mahjoub~\cite{ct:bm}, in the
+form of~\cite[Theorem~3.6]{ct:sul}. At positive size \(k\), a real
+vector \(x/k\) belongs to that polytope precisely when
+\(0\leq x_e\leq k\) and all the displayed slacks are nonnegative
+on induced cycles. The octahedron is planar, and its induced cycles
+are the eight triangles and the three squares on two of its three
+parts. For the complete graphs of order three or four there are
+only triangles. In all these blocks the edge bounds are implied by
+the triangles. On a triangle the four slacks are just the
+multiplicities of the four possible row patterns, since a row
+mismatches an odd word in three places exactly when it is its
+complement.
+
+\begin{lemma}\label{ct:peel}
+For any of these blocks, an integral vector with nonnegative
+slacks and even sum on each cycle is a table report at size
+\(k\geq0\). At positive size any row having zero contribution to
+every zero slack can be removed, leaving a feasible report.
+\end{lemma}
+
+\begin{proof}
+At size zero the triangle bounds force \(x=0\). Otherwise a
+convex representation of \(x/k\) by cuts gives a cut on every tight
+inequality simultaneously, by taking any term of positive weight.
+Subtracting such a row preserves parity. Each positive slack was
+an integer and decreases by at most one. Induction proves both
+statements. This is the unit-height property behind the compressed
+cut polytopes in~\cite[Theorem~3.2]{ct:sul}.
+\end{proof}
+
+The cases of a single vertex and a single edge just require the
+obvious size and edge bounds. When two tables of size \(k\) share a
+row we can remove that row from both, use connectivity at size
+\(k-1\), and restore it. In particular, to prove the degree-four
+bound inductively at \(k\geq5\), it suffices to connect the tables
+by steps sharing at least one row.
+
+\section{The small blocks}
+
+We record a gluing observation. A graph assembled by the stated
+clique sums has a tree of blocks. The blocks containing any given
+vertex form a connected subtree, and adjacent blocks meet in a
+clique of at most three vertices. Indeed a clique in a sum lies
+in one of the summands, so each new join can be placed between
+blocks containing the identified clique. The edge counts and size
+determine the whole multiset of restricted rows on such a clique.
+For three vertices this is the triangle calculation above.
+
+\begin{lemma}\label{ct:glue}
+Tables on the blocks agreeing in size and edge counts on adjacent
+intersections can be joined to a table of the whole graph.
+If all block fibres are connected in degree at most \(D\), the
+whole fibre is connected in degree at most \(\max(D,2)\).
+\end{lemma}
+
+\begin{proof}
+Pair rows with the same restricted cut at each tree edge, starting
+from a root. Complement a row on the attached block if needed so
+the common vertex bits agree. The connectedness of the occurrences
+of each vertex gives a global row. At an empty intersection either
+orientation may be chosen.
+
+A move in one block preserves the restricted multiset of the
+replaced rows on every incident intersection. For each incident
+subtree, reattach the old portions of just those rows by matching
+their restricted cuts to the new ones. This lifts the move in the
+same degree while preserving all other block tables. Thus we can
+obtain the desired local tables one at a time. With the local
+tables fixed, two matchings at any one tree edge differ by
+permutations among rows with a common restricted cut. Transpositions
+exchange whole attached subtrees on two rows. They preserve the
+other matchings when row occurrences are labelled locally. At an
+empty intersection a single subtree row can also be complemented.
+These operations suffice to realize all joins.
+\end{proof}
+
+For \(K_4\), normalize one vertex to zero. The report fixes every
+two-bit margin of the other three bits. The difference of any two
+tables therefore sums to zero on each two-cell line of the binary
+cube. Its entries alternate in sign with a common magnitude.
+A unit step in this alternating direction replaces four rows and
+can be repeated toward the target without violating nonnegativity.
+Smaller complete graphs have a unique table per report. Contracting
+one edge of \(O\) gives \(K_5\) with one edge missing, two copies of
+\(K_4\) sharing a triangle. Thus by Lemma~\ref{ct:glue}, if any
+octahedral edge is constant in the report, switching and contracting
+it gives the desired bound. In lifting back, the two endpoints are
+equal in every row.
+
+\begin{proposition}\label{ct:oct}
+The octahedron satisfies \(\mu_{\mathrm{cut}}(O)\leq4\).
+\end{proposition}
+
+\begin{proof}
+Two tables of the same report and size \(k\leq4\) differ by a single
+move, which replaces all \(k\) rows at once and so has degree at most
+four. Let \(k\geq5\), assume that every fibre of size less than \(k\)
+is connected by moves of degree at most four, and suppose that two
+tables \(A,B\) of size \(k\) lie in distinct components of their
+fibre. By the preceding paragraph
+all edge counts lie strictly between zero and \(k\). For every
+pair of row occurrences \(a\in A,b\in B\), the residual report
+after subtracting both is infeasible. Otherwise a completion with
+both rows would connect the tables by induction. Each of \(a,b\)
+is individually removable. By Lemma~\ref{ct:peel}, some slack
+equal to one must therefore receive contribution one from both
+rows. Such a slack singles out just one occurrence in each table.
+Consequently there must be at least \(k^2\) slacks equal to one.
+
+A triangle has at most three singleton slacks at \(k\geq5\).
+A square has at most four, since the slacks of complementary odd
+words sum to \(k\). The resulting upper bound
+\(8\cdot3+3\cdot4=36\) excludes \(k\geq7\).
+Equality at \(k=6\) would force all triangle multiplicities to
+be \(3,1,1,1\) in some order. Every edge then has minority count
+\(\min(x_e,k-x_e)=2\). A square would need mismatch sum \(8\)
+for a singleton slack, attainable only by taking the unique
+nearest bit on every edge. This gives at most one, contradicting
+equality.
+
+It remains to consider \(k=5\). Call an edge \emph{thin} if its
+minority count is one. A triangle with \(t\) thin edges contributes
+at most \(3-t/2\) singleton slacks. Indeed \(t\leq2\), since we can
+switch two thin edges to counts one, making the third count zero or
+two. Three singleton slacks force multiplicities \(2,1,1,1\), with
+no thin edges.
+
+On a square with \(t\) thin edges the sum of the nearest mismatch
+counts is \(8-t\). To reach \(7\), we must change bits from their
+nearest choices at total cost \(t-1\), with cost three per thin
+edge and one per other edge. For \(t=0,1,2,3,4\) the numbers of
+subsets of that cost are respectively \(0,1,2,0,4\). Thus at most
+\(t\) singleton slacks occur. Every edge belongs to two triangles
+and one square, so these square contributions are covered by the
+losses from the triangle bound. The total is at most \(24<25\),
+the final contradiction.
+\end{proof}
+
+\section{Changing one edge of a block}
+
+We next show that two feasible reports differing on just one edge
+by two units have representatives agreeing on all but two rows.
+The existence of suitable representatives is enough, because a
+fixed report is already connected.
+
+\begin{lemma}\label{ct:cliquebridge}
+In a complete graph on at most four vertices, suppose the count
+on \(uv\) is to increase by two and the new report satisfies the
+edge bounds and triangle inequalities, with all other counts
+fixed. Starting from a feasible table, two rows suffice to achieve
+the increase.
+\end{lemma}
+
+\begin{proof}
+Among the rows with \(u=v\), normalize both to zero. There are at
+least two such rows. Each other vertex must have both bit values
+among them. Indeed the patterns \(000\) and \(001\) on \(u,v,w\)
+each lose one occurrence when \(x_{uv}\) increases by two.
+With at most two other vertices we can choose a pair of rows
+opposite at every one of them. For two bits a subset of the
+square with no opposite pair lies in a single edge. With no
+other vertices choose any two of the agreeing rows.
+Flip \(v\) in the selected rows. This changes just \(x_{uv}\)
+as required.
+\end{proof}
+
+\begin{lemma}\label{ct:octbridge}
+In \(O\), if two feasible reports differ just by two units on
+\(e=uv\), there are tables realizing them with \(k-2\) common rows.
+\end{lemma}
+
+\begin{proof}
+Take the change to be \(x_e\mapsto x_e+2\). For \(k\geq4\) we
+find one common removable row and use induction. Take any table
+for the old report. We count its rows excluded by zero slacks
+of the new report. Only the two triangles and the one square
+containing \(e\) can exclude any.
+
+If \(x_e+2<k\), in each affected triangle the two decreasing
+pattern counts have positive sum at the new report, so at most
+one can become zero. This excludes at most one old row per
+triangle. If \(x_e+2=k\), both triangles together can exclude
+only the two old rows with \(u=v\).
+
+A newly zero square slack has an odd word \(f\) with \(f_e=1\).
+It excludes just one old row, since its old slack was one. If
+two distinct such words occur, every new row has distance one
+from both. They differ on precisely two edges, neither equal to
+\(e\). Hence all new rows agree with both words at \(e\) and at
+the fourth edge. The fourth edge is unchanged and constant, so
+every old row with crossing bit one at \(e\) matches both fixed
+bits. Its mismatch count with either word is odd and at most
+two, hence one. The same argument applied to any pair of newly
+tight words shows that all square exclusions in this case are
+among the two rows already counted with \(u=v\).
+Thus at most three old rows are excluded. Lemma~\ref{ct:peel}
+removes a surviving row on both sides.
+
+At \(k=2\) the assertion is immediate. For \(k=3\), by switching
+and reversing the pair of reports when necessary take \(x_e=0\)
+and \(x'_e=2\). Normalize \(u=v=0\) in the old table. Write
+\(u',v'\) for the vertices opposite \(u,v\) respectively, and
+\(w,w'\) for the two common neighbours of \(u,v\). Both \(w,w'\)
+vary by the triangle condition, and we may switch them to have
+one occurrence of one each. At least one of \(u',v'\) varies,
+since otherwise the path \(u,v',u',v\) has three constant edge
+bits and fixes the bit on \(e\).
+
+We need two rows opposite on \(w,w'\) and on at least one of
+\(u',v'\). If the ones of \(w,w'\) coincide, use their row and
+another differing in the variable bit. If the ones are on
+distinct rows, use these rows unless they agree on both
+\(u',v'\). In that event swap the entries of \(w'\) between the
+two rows. Its four neighbours have identical values there, so
+the old report is preserved and the ones now coincide. Finally,
+if the chosen rows differ on \(u'\), flip \(v\) in both. Its
+neighbours other than \(u\) are precisely \(u',w,w'\). If they
+differ on \(v'\), one can instead flip \(u\). This proves the
+claim.
+\end{proof}
+
+\section{Moving the unreported counts}
+
+\subsection{The choice of a step}
+
+First let \(G\) be connected and spanning in \(H\). Fix a fibre
+on \(G\) and complete the report by reading all edge counts of
+\(H\) on a current table and on a target table. Write the two
+vectors as \(x\) and \(z\). For every edge \(uv\) of \(H\), the
+parity of its count equals the parity of the sum of counts on
+any \(u,v\)-path in \(G\). Hence \(x_e\equiv z_e\pmod2\) even on
+the unreported edges. For a changing edge \(e\), meaning one with
+\(x_e\ne z_e\), define its \emph{capacity}
+\[
+ b_e=\begin{cases}
+ k-x_e & z_e>x_e,\\
+ x_e & z_e<x_e .
+ \end{cases}
+\]
+This counts the rows whose bit on \(e\) is opposite to the
+desired direction. It is invariant under switching.
+
+We will use the following consequence of a tight cycle inequality.
+If changing \(e\) alone by two units toward its target would
+violate the inequality, then the current slack is zero and the
+change decreases \(m_e(f,x)\). Thus \(m_e(f,x)=b_e\).
+Since the target satisfies the inequality, some other changing
+edge \(h\) of the cycle increases its mismatch. Then
+\[
+ b_h=k-m_h(f,x)
+     = b_e+\sum_{i\in C\setminus\{e,h\}}m_i(f,x).
+ \tag{1}\label{ct:capacity}
+\]
+For \(e\) of maximum capacity, all the edges other than \(e,h\)
+on that cycle must therefore have constant crossing bits in the
+current table.
+
+Call the connected components of the spanning subgraph of \(H\)
+on edges with \(x_e=0\) or \(k\) the \emph{constant components}.
+After switching by any current row all such edges have count
+zero. The vertices in each such component are equal in every
+current row. At a nontrivial step there are at least two rows,
+by the parity observation. We choose disjoint connected vertex
+sets \(U,V\), with all edges between them to increase by two.
+
+\paragraph{Splitting a component.}
+If some currently constant edge changes, let \(C\) be its
+constant component. Inside \(C\), contract the edges still
+constant with the same bit in the target. The resulting connected
+graph has at least two vertices. Remove one edge of a spanning
+tree and lift its two parts to \(U,V\). Both parts are connected,
+their union is \(C\), and every edge between them goes from zero
+toward a target of at least two.
+
+\paragraph{Moving two components.}
+Otherwise all members of each constant component remain equal
+in the target. Take a changing edge of maximum capacity. Let
+\(U,V\) be the two constant components containing its endpoints.
+Switch the entire component \(V\) if necessary to orient the
+change as an increase. All edges between \(U,V\) have identical
+current counts and identical target counts, so all are changing
+with maximum capacity.
+
+In both cases the proposed step affects exactly the edges between
+\(U\) and \(V\), and none belongs to \(G\). A vertex outside
+\(U\cup V\) joined to either set by an edge has a nonconstant
+bit relative to that set. Every edge internal to either set has
+count zero in the current report and stays zero in the proposed
+step.
+
+\subsection{Constructing the local pairs}
+
+Call a block \emph{affected} if it contains a changed edge of the
+proposed step, that is, an edge between \(U\) and \(V\). We use
+the tree of blocks \(\mathcal T\) of the gluing observation. Every
+edge of \(H\) lies in a block, since a clique sum retains the edges
+of both summands. For a vertex \(p\) write \(\mathcal T_p\) for the
+subtree of blocks containing \(p\). For adjacent blocks
+\(\gamma,\gamma'\) the separator \(\Sigma=V(\gamma)\cap V(\gamma')\)
+is a clique whose edges lie in both blocks. Removing the tree edge
+\(\gamma\gamma'\) splits \(\mathcal T\) into two subtrees. A subtree
+\(\mathcal T_p\) containing blocks on both sides contains \(\gamma\)
+and \(\gamma'\), so that \(p\in\Sigma\).
+
+First, each block \(\beta\) is an induced subgraph of \(H\). If
+\(p,q\in V(\beta)\) are adjacent, the edge \(pq\) lies in some block
+\(\beta'\). If \(\beta'\neq\beta\), both \(p\) and \(q\) lie in every
+block on the tree path from \(\beta\) to \(\beta'\), hence in the
+separator next to \(\beta\) on that path, and \(pq\) is an edge of
+that clique in \(\beta\).
+
+Second, let \(W\) be a vertex set connected in \(H\), such as \(U\)
+or \(V\), and let \(p_0p_1\cdots p_m\) be a path in \(H[W]\) from a
+vertex of a block \(\beta_1\) to a vertex of a block \(\beta_2\).
+Then every separator on the tree path from \(\beta_1\) to
+\(\beta_2\) contains some \(p_i\). Indeed, consecutive subtrees
+\(\mathcal T_{p_i}\) and \(\mathcal T_{p_{i+1}}\) share the block
+containing the edge \(p_ip_{i+1}\). If no \(p_i\) lay in the
+separator of a tree edge on that path, each \(\mathcal T_{p_i}\)
+would lie on one side of that edge. The first lies on the side of
+\(\beta_1\), the last on the side of \(\beta_2\), and consecutive
+ones meet, which is impossible.
+
+Third, for every block \(\beta\) the set \(W\cap V(\beta)\) is
+connected in \(\beta\) whenever it is nonempty. Take \(a,b\in
+W\cap V(\beta)\) and a path from \(a\) to \(b\) in \(H[W]\).
+Consider a subpath \(p_i\cdots p_j\) with \(j\geq i+2\) whose ends
+lie in \(\beta\) and whose interior vertices do not. The union of
+the subtrees of the interior vertices is connected and avoids
+\(\beta\), so it lies in one component of \(\mathcal T-\beta\).
+Let \(\gamma\) be the neighbour of \(\beta\) in that component,
+with separator \(\Sigma\). The block containing \(p_ip_{i+1}\) is
+not \(\beta\), as it contains \(p_{i+1}\). It lies in
+\(\mathcal T_{p_{i+1}}\), hence in that component. The subtree
+\(\mathcal T_{p_i}\) contains this block and \(\beta\), hence
+\(\gamma\), and so \(p_i\in\Sigma\). Likewise \(p_j\in\Sigma\).
+As \(\Sigma\) is a clique in \(\beta\), we may replace the subpath
+by the edge \(p_ip_j\), or delete it if \(p_i=p_j\). After all
+such replacements the path visits only vertices of
+\(W\cap V(\beta)\), and its edges lie in \(\beta\) by the first
+fact.
+
+The affected blocks form a connected subtree. Let \(\beta_1\) and
+\(\beta_2\) be affected, containing changed edges \(u_1v_1\) and
+\(u_2v_2\) with \(u_i\in U\) and \(v_i\in V\). Let \(\Sigma\) be a
+separator on the tree path between them. The second fact, applied
+to a path from \(u_1\) to \(u_2\) in \(H[U]\) and to a path from
+\(v_1\) to \(v_2\) in \(H[V]\), shows that \(\Sigma\) meets both
+\(U\) and \(V\). Since \(\Sigma\) is a clique, it contains an edge
+between \(U\) and \(V\), and this edge is changed. It lies in both
+blocks next to \(\Sigma\). Hence every block on the tree path
+between \(\beta_1\) and \(\beta_2\) is affected. The same argument
+shows that every separator between two adjacent affected blocks
+contains a changed edge. The conclusion concerns blocks containing
+an actual changed edge. An octahedron can contain a vertex of each
+set with no edge between those two vertices.
+
+\begin{lemma}\label{ct:local}
+In each affected block the proposed step is feasible and has
+representatives with \(k-2\) rows in common.
+\end{lemma}
+
+\begin{proof}
+Let \(\beta\) be an affected block. By the third fact above the sets
+\(U\cap V(\beta)\) and \(V\cap V(\beta)\) are connected in \(\beta\).
+Contract them to single vertices \(u\) and \(v\) respectively, and
+write \(Q\) for the resulting simple graph. All vertices of \(U\)
+carry equal bits in every current row, and so do all vertices of
+\(V\). Hence a current table of \(\beta\) is a table of \(Q\) with
+bits duplicated on the contracted sets, and every table of \(Q\)
+lifts to \(\beta\) by duplication. Edges that become parallel have
+equal current counts, and they undergo identical changes, since
+every edge between \(U\) and \(V\) increases by two and every other
+edge is unchanged. So the step is the report change
+\(x_{uv}\mapsto x_{uv}+2\) on \(Q\), with all other counts fixed.
+Tables of \(Q\) for the old and new reports sharing \(k-2\) rows
+lift to tables of \(\beta\) sharing \(k-2\) rows. The quotient is a clique
+of order at most four, an unchanged octahedron, or a union of two
+cliques along a common clique. Indeed a first contraction of an octahedron gives the
+last graph, and further contractions give subgraphs of a complete
+graph on four vertices with at most one missing edge. Such graphs
+are also unions of two cliques of order at most four along a
+clique. We treat all these two-clique cases in the same way.
+
+Consider any triangle \(u,v,w\) in the quotient. In the splitting
+case the other two counts have the same value \(d\), with
+\(1\leq d\leq k-1\), so the new counts \(2,d,d\) satisfy the
+triangle inequalities. In the moving case the target also
+descends to the quotient, with the same capacities as on its
+original edges. Formula~\eqref{ct:capacity} rules out a violated
+triangle inequality, since both other edges are nonconstant.
+The edge bounds hold by construction. Thus for a clique we may
+apply Lemma~\ref{ct:cliquebridge}.
+
+For two cliques write \(Q=Q_1\cup Q_2\), where \(Q_1\) and \(Q_2\)
+are complete of order at most four, and let \(K=V(Q_1)\cap V(Q_2)\).
+No edge of \(Q\) joins \(Q_1-K\) to \(Q_2-K\). Hence a table
+\(T_1\) of \(Q_1\) and a table \(T_2\) of \(Q_2\) whose rows have
+the same multiset of restrictions to \(K\) glue to a table of
+\(Q\). Pair the rows with equal restrictions, complement the second
+row of each pair where needed so that the bits on \(K\) agree, and
+take the union of the two assignments. The multiset of restrictions
+of a table to the clique \(K\), of order at most three, is
+determined by its size and its counts on the edges of \(K\). The
+proof of Lemma~\ref{ct:cliquebridge} selects two rows with \(u=v\)
+that are opposite at every other vertex of the clique, and flips
+\(v\) in both. By the symmetry of these conditions, flipping \(u\)
+in both rows instead has the same effect on the report.
+
+Suppose first that \(u\) and \(v\) are not both in \(K\). As \(uv\)
+is an edge, it lies in one of the cliques, say \(Q_1\), and we
+may assume \(v\notin K\), exchanging the roles of \(u\) and \(v\)
+in the flip otherwise. Apply Lemma~\ref{ct:cliquebridge} to a table
+\(T_1\) of the old report on \(Q_1\). It gives rows \(r_1,r_2\) of
+\(T_1\) and rows \(r_1',r_2'\) obtained by flipping \(v\), such
+that \(T_1-\{r_1,r_2\}+\{r_1',r_2'\}\) realizes the new report on
+\(Q_1\). Since \(v\notin K\), each \(r_i'\) has the same
+restriction to \(K\) as \(r_i\). Take any table \(T_2\) of the
+report on \(Q_2\), which does not change. It has the same
+restricted multiset on \(K\) as \(T_1\), so it contains two rows
+\(s_1,s_2\) restricting as \(r_1,r_2\) do. Glue
+\(T_1-\{r_1,r_2\}\) to \(T_2-\{s_1,s_2\}\), and glue each of the
+pairs \(\{r_1,r_2\}\) and \(\{r_1',r_2'\}\) to \(\{s_1,s_2\}\).
+The \(k-2\) glued rows, together with the first or the second glued
+pair, form tables of \(Q\) for the old and the new report.
+
+Suppose next that \(u,v\in K\), so that both cliques contain
+\(uv\). Apply Lemma~\ref{ct:cliquebridge} in each of them, to tables
+\(T_1\) and \(T_2\) of the old reports. It gives pairs
+\(r_1,r_2\in T_1\) and \(s_1,s_2\in T_2\) with \(u=v\), opposite at
+every other vertex of their clique, and their flipped pairs
+\(r_1',r_2'\) and \(s_1',s_2'\). Normalize \(u=0\) in each row. If
+\(K=\{u,v\}\), both old pairs restrict to two copies of
+\((u,v)=(0,0)\) and both new pairs to two copies of \((0,1)\). If
+\(K=\{u,v,w\}\), the vertex \(w\) belongs to both cliques. Both old
+pairs restrict to \((u,v,w)=(0,0,0)\) and \((0,0,1)\), and both new
+pairs to \((0,1,0)\) and \((0,1,1)\). In every case the old pairs
+have equal restricted multisets on \(K\), and so do the new pairs.
+Since \(T_1\) and \(T_2\) have equal restricted multisets, so do
+\(T_1-\{r_1,r_2\}\) and \(T_2-\{s_1,s_2\}\). Glue these \(k-2\)
+rows, glue \(\{r_1,r_2\}\) to \(\{s_1,s_2\}\), and glue
+\(\{r_1',r_2'\}\) to \(\{s_1',s_2'\}\). This gives tables of \(Q\)
+for the old and new reports with \(k-2\) common rows.
+
+In an unchanged octahedron there is only one vertex of each of
+\(U,V\) in the block. A square containing \(uv\) has two other
+vertices, both outside \(U\cup V\). In particular its two edges
+incident with just one of \(u,v\) are nonconstant. The target
+on this uncontracted block exists even in the splitting case.
+In that case \(b_{uv}=k\), also a maximum. Thus
+\eqref{ct:capacity} rules out a violated square inequality,
+as at least one of those two nonconstant edges would be among
+the remaining edges of the cycle. The proposed change preserves
+parity. Lemma~\ref{ct:peel} gives feasibility and
+Lemma~\ref{ct:octbridge} supplies the pair.
+\end{proof}
+
+\subsection{Matching the pairs across the tree}
+
+\begin{proof}[Proof of Theorem~\ref{ct:main}]
+Write \(x'\) for the completed report after the proposed step, so
+that \(x'\) exceeds \(x\) by two on the edges between \(U\) and
+\(V\) and agrees with \(x\) elsewhere. Let \(\mathcal A\) be the
+subtree of affected blocks. For each \(\beta\in\mathcal A\),
+Lemma~\ref{ct:local} gives a table \(A_\beta\) of \(x\) on
+\(\beta\) and a table \(A'_\beta\) of \(x'\) on \(\beta\) sharing
+\(k-2\) rows. Mark the two remaining rows: \(M_\beta\) in
+\(A_\beta\) and \(M'_\beta\) in \(A'_\beta\). Both tables are
+lifted from the quotient \(Q\), so the vertices of \(U\) carry
+equal bits in each of their rows, as do those of \(V\). For a
+separator \(\Sigma\) and a set of rows \(R\) write \(R|_\Sigma\) for
+the multiset of restrictions to \(\Sigma\). Since \(|\Sigma|\leq3\),
+this multiset is determined by the number of rows and their counts
+on the edges of \(\Sigma\).
+
+Let \(\beta,\gamma\in\mathcal A\) be adjacent, with separator
+\(\Sigma\). We claim that \(M_\beta|_\Sigma=M_\gamma|_\Sigma\) and
+\(M'_\beta|_\Sigma=M'_\gamma|_\Sigma\). By the preceding subsection
+\(\Sigma\) contains a vertex \(u\in U\) and a vertex \(v\in V\).
+Since \(|\Sigma|\leq3\), at most one vertex \(w\) of \(\Sigma\)
+lies outside \(U\cup V\). On each row the bits of \(\Sigma\cap U\)
+equal the bit of \(u\), and the bits of \(\Sigma\cap V\) equal the
+bit of \(v\). It therefore suffices to show that the restrictions
+of \(M_\beta\) and \(M'_\beta\) to \(\{u,v\}\), or to
+\(\{u,v,w\}\), are determined by \(x\) alone. The two marked pairs
+of \(\beta\) carry the whole change of the report on \(\beta\).
+On the edge \(uv\) the new pair has two more crossings than the old
+one, so both old rows have \(u=v\) and both new rows have \(u\neq
+v\). Normalize \(u=0\). If \(w\) is present, the counts on \(uw\)
+and \(vw\) do not change, so the old and new pairs have equal
+crossing counts on \(uw\), and equal crossing counts on \(vw\). Each
+old row crosses both or neither of these edges, as \(u=v\) there.
+Each new row crosses exactly one of them. The two new rows thus
+give two crossings in total on \(uw\) and \(vw\), and the old rows
+give twice their number of crossings on \(uw\). So exactly one old
+row crosses \(uw\), and exactly one new row crosses each of \(uw\)
+and \(vw\). The old pair restricts to \((u,v,w)=(0,0,0),(0,0,1)\),
+and the new pair to \((0,1,1),(0,1,0)\). The same holds in
+\(\gamma\), which proves the claim.
+
+Each component \(\mathcal K\) of \(\mathcal T-\mathcal A\) is
+joined to \(\mathcal A\) by a single tree edge \(\beta\gamma\) with
+\(\beta\in\mathcal A\) and \(\gamma\in\mathcal K\). Its separator
+\(\Sigma\) contains no changed edge, since \(\gamma\) is not
+affected. Hence \(A_\beta\) and \(A'_\beta\) have the same counts
+on the edges of \(\Sigma\), so \(A_\beta|_\Sigma=A'_\beta|_\Sigma\).
+Removing the \(k-2\) common rows gives
+\(M_\beta|_\Sigma=M'_\beta|_\Sigma\). Take any table \(T_\gamma\) of
+\(x\) on \(\gamma\). As \(T_\gamma|_\Sigma=A_\beta|_\Sigma\), it
+contains two rows \(N_\gamma\) with
+\(N_\gamma|_\Sigma=M_\beta|_\Sigma\). Proceed outwards in
+\(\mathcal K\). For a block \(\delta\) whose neighbour \(\delta'\)
+towards \(\gamma\) is already treated, with separator \(\Sigma'\),
+take any table \(T_\delta\) of \(x\) on \(\delta\). It satisfies
+\(T_\delta|_{\Sigma'}=T_{\delta'}|_{\Sigma'}\), so it contains two
+rows \(N_\delta\) with \(N_\delta|_{\Sigma'}=N_{\delta'}|_{\Sigma'}\).
+Unaffected blocks have the same report under \(x\) and \(x'\).
+
+We now have three families of tables on the blocks. The first
+consists of the \(k-2\) common rows \(A_\beta-M_\beta\) for
+\(\beta\in\mathcal A\) and of \(T_\delta-N_\delta\) for
+\(\delta\notin\mathcal A\). The second consists of the pairs
+\(M_\beta\) and \(N_\delta\), and the third of the pairs
+\(M'_\beta\) and \(N_\delta\). Within each family adjacent blocks
+have equal restricted multisets on their separator. For the second
+and third families this was shown above, case by case. For the
+first family it follows by subtraction, because the full tables
+\(A_\beta\) and \(T_\delta\) of adjacent blocks all realize \(x\)
+and so have equal restricted multisets. By Lemma~\ref{ct:glue} each
+family glues to a table of \(H\). Let \(R\), \(P\) and \(P'\) be the
+glued tables, of sizes \(k-2\), \(2\) and \(2\). Every edge of \(H\)
+lies in a block, so \(R+P\) realizes \(x\) and \(R+P'\) realizes
+\(x'\). The step changes no edge of \(G\), so both tables lie in the
+given fibre on \(G\). They differ by the quadratic move replacing
+\(P\) by \(P'\).
+
+Before this move the current table can be brought to the needed
+representative by moves of degree at most four fixing all counts
+on \(H\), by the block bounds and Lemma~\ref{ct:glue}. Each change of the completed report
+decreases \(\sum_{e\in E(H)}|x_e-z_e|/2\) by at least one.
+Switches are only changes of notation and are undone after each
+step. Eventually the completed counts agree, so one final use of
+the fixed-report bound connects to the target.
+
+For a connected subgraph not spanning its component of \(H\),
+attach the remaining vertices by a forest rooted at the subgraph,
+using edges of \(H\). Extend any table by requiring zero counts
+on that forest. The resulting spanning case projects back to
+the given fibre. Finally, apply the connected result separately
+to the components of a disconnected graph and use the empty
+intersection case of Lemma~\ref{ct:glue}.
+\end{proof}
+
+The argument also applies when any additional edge counts are
+restricted to intervals, provided their parities are fixed by the
+connected observed graph. The monotone path remains in every
+interval containing its two endpoints.
+
+\section{Minors of graphs with compressed cut polytopes}
+
+A lattice polytope is \emph{compressed} if every pulling
+triangulation is unimodular in its affine lattice. For a cut
+polytope we use the lattice generated by cuts. Sullivant's
+characterization~\cite[Theorem~3.2]{ct:sul} says that a graph
+has compressed cut polytope exactly when it has no \(K_5\)
+minor and no induced cycle of length greater than four.
+We show how the assembly theorem applies to this entire class,
+even after taking minors.
+
+\begin{theorem}\label{ct:compressed}
+If \(G\) is any minor of a graph with compressed cut polytope,
+then \(\mu_{\mathrm{cut}}(G)\leq4\).
+\end{theorem}
+
+\begin{proof}
+We first prove the following structural assertion. Every
+\(K_5\)-minor-free graph with no induced cycle longer than four
+is a subgraph of an assembly as in Theorem~\ref{ct:main}.
+Suppose otherwise, and take a counterexample \(F\) of minimum
+order. It has at least six vertices, since a graph on at most five
+vertices without a \(K_5\) minor is a subgraph of \(K_5\) minus an
+edge, which is two copies of \(K_4\) sharing a triangle. It is
+connected and has
+no cut vertex, since smaller pieces can be joined at a vertex
+or along the empty clique.
+
+\paragraph{Completing a separator.}
+For a separating set \(S\) of size two or three, consider the
+graphs on \(S\cup D\), one for each component \(D\) of \(F-S\),
+adding all missing edges within \(S\). We use this operation
+only when each component is adjacent to every vertex of \(S\).
+A completed piece still has no induced cycle longer than four.
+Indeed, an induced cycle of length at least five using a new
+edge \(xy\) uses no other vertex of the clique \(S\). Replacing
+\(xy\) by a shortest \(x,y\)-path with interior in another
+component gives a longer induced cycle of \(F\).
+
+If all the completed pieces are \(K_5\)-minor-free, minimality
+gives assemblies for them. Each contains the full clique \(S\).
+Gluing along that clique contradicts the choice of \(F\).
+For \(|S|=2\) all components meet both vertices by
+two-connectivity, and contracting a path through any other
+component supplies the missing edge. Hence \(F\) is
+three-connected.
+
+Now take a separating triple \(S\). Each component meets all
+three vertices. If two members of \(S\) are adjacent, contract
+another component onto the third member to supply the other two
+edges. If there are at least three components, two components
+outside each piece can be contracted onto two distinct members
+of \(S\), again filling the clique. In either case all completed
+pieces are minors, which is impossible.
+
+It remains to consider independent \(S\) with exactly two
+components. We claim that any component \(D\) of size at least
+two can supply all three edges on \(S\) for the opposite piece.
+Every pair in \(S\) has a common neighbour in \(D\), since
+shortest paths through the two components together form an
+induced cycle and each has length at least two. If no vertex
+of \(D\) sees all three, take a distinct common neighbour for
+each pair and contract the three paths of length two to edges.
+Otherwise let \(w\in D\) see all three. Each component of
+\(D-\{w\}\) sees at least two members of \(S\), since deleting
+\(w\) and at most one other vertex cannot disconnect \(F\).
+Use one such component to supply a pair, and contract \(w\)
+onto the third member. This proves the claim.
+
+Consequently, for every separating triple \(S\) of \(F\), the set
+\(S\) is independent and \(F-S\) has exactly two components, one of
+them a single vertex.
+
+\paragraph{Planarity.}
+We use Wagner's theorem~\cite{ct:wag}, in the form
+of~\cite[Theorem~7.3.4]{ct:die}. An edge-maximal graph without a
+\(K_5\) minor on at least four vertices can be constructed
+recursively, by pasting along triangles and edges, from plane
+triangulations and copies of the Wagner graph \(V_8\), the
+eight-cycle with its four opposite chords. Pasting forms the union
+of two graphs whose intersection is complete. If neither graph is
+contained in the other, each has a vertex outside the intersection,
+and no edge joins two such vertices. So the intersection separates
+the union. Hence an edge-maximal graph without a \(K_5\) minor, on
+at least four vertices and with no separating complete subgraph of
+order at most three, is a plane triangulation or \(V_8\). We also
+use a standard fact. If \(Q\) has no \(K_5\) minor and a new vertex
+\(x\) is joined to the vertices of a triangle \(S\) of \(Q\), the
+enlarged graph has no \(K_5\) minor. Indeed, in a model of \(K_5\)
+a branch set equal to \(\{x\}\) would touch only three others. A
+larger branch set containing \(x\) meets \(S\), and deleting \(x\)
+from it keeps it connected and keeps its contacts with the other
+branch sets, because \(S\) is complete.
+
+Let \(F'\) be an edge-maximal graph without a \(K_5\) minor that
+has the vertex set of \(F\) and contains \(F\). Every separating
+set of \(F'\) separates \(F\). Let \(S\) be a separating complete
+subgraph of \(F'\) of order at most three. As \(F\) is
+three-connected, \(S\) is a separating triple of \(F\). So \(F-S\)
+consists of a single vertex \(x_S\) and a connected set \(R_S\) of
+\(|F|-4\geq2\) vertices. The components of \(F'-S\) are unions of
+these, and there are at least two of them, so they are \(\{x_S\}\)
+and \(R_S\). Hence \(x_S\) has all its neighbours in \(S\), in
+\(F'\) and in \(F\). As \(F\) has minimum degree at least three,
+the neighbourhood of \(x_S\) is exactly \(S\) in both graphs. Let
+\(X\) be the set of all these vertices \(x_S\). Distinct triangles
+give distinct vertices, as \(S\) is the neighbourhood of \(x_S\).
+
+No two vertices of \(X\) are adjacent. Suppose \(x_{S'}\in S\), and
+let \(a,b\) be the other two members of \(S\). Then \(x_{S'}\) is
+adjacent in \(F'\) to \(x_S\), \(a\) and \(b\), so
+\(S'=\{x_S,a,b\}\). In \(F\) the vertices \(x_S\) and \(x_{S'}\)
+have all their neighbours in \(\{x_S,x_{S'},a,b\}\), so \(\{a,b\}\)
+separates them from \(R_S\), contradicting three-connectivity.
+Hence every triangle \(S\) lies in \(P=F'-X\).
+
+The graph \(P\) has no separating complete subgraph \(K\) of order
+at most three. Otherwise let \(C_1,C_2\) be two components of
+\(P-K\). The neighbourhood of each \(x\in X\) is complete, so it
+meets at most one of \(C_1,C_2\). Hence \(C_1\) and \(C_2\) lie in
+different components of \(F'-K\), and \(K\) separates \(F'\). Then
+\(K\) is one of the triangles \(S\), and \(x_K\) is a third
+component of \(F'-K\), contradicting the above.
+
+The graph \(P\) is edge-maximal without a \(K_5\) minor. If
+\(P+e\) had no \(K_5\) minor, then adding back the vertices of
+\(X\), each joined to a triangle, would give \(F'+e\) without a
+\(K_5\) minor, by the standard fact. Finally \(P\) has at least four
+vertices. Otherwise every triangle \(S\) would be all of \(P\), so
+\(|X|\leq1\) and \(F\) would have at most four vertices.
+
+By Wagner's theorem \(P\) is a plane triangulation or \(V_8\). The
+graph \(V_8\) has no triangle. In that case \(X\) is empty and
+\(F'=V_8\). Then \(F=V_8\), because deleting an edge of a cubic
+graph leaves a vertex of degree two, which \(F\) does not have. But
+\(V_8\) has an induced pentagon on five consecutive vertices of its
+eight-cycle, so this case does not occur. Thus
+\(P\) is a plane triangulation, and we fix a plane embedding. A
+triangle \(S\) of \(P\) bounds two open regions of the plane. One
+of them contains no vertex, since \(S\) does not separate \(P\). It
+contains no edge either, as such an edge would join two vertices of
+\(S\), which are already adjacent. So every triangle \(S\) bounds a
+face of \(P\), and distinct triangles bound distinct faces. Placing
+each \(x_S\) inside the face bounded by \(S\) and joining it to the
+three corners embeds \(F'\) in the plane. Thus \(F\) has a plane
+embedding.
+
+For any vertex \(v\), the graph \(F-v\) is two-connected. The
+face opened by deleting \(v\) has a simple boundary cycle \(C_v\)
+containing all neighbours of \(v\). This cycle has no chord.
+A chord \(xy\) lies in the disk on the other side of the face,
+separating the interiors of the two boundary arcs. Then
+\(\{v,x,y\}\) would be a separating triple with an edge.
+It follows that \(|C_v|\leq4\). A vertex of degree three would
+have independent neighbours, since its neighbours separate it
+from the remaining graph. Three independent vertices on
+\(C_v\) require length at least six. Hence every vertex has
+degree four, and its four neighbours exhaust \(C_v\). Every
+incident face is therefore triangular. Euler's formula for this
+four-regular triangulation gives six vertices. Its complement
+is a perfect matching, so it is \(O\), contradicting the choice
+of \(F\). This proves the structural assertion.
+
+Finally we may perform a minor construction by first contracting
+the edges of trees within the branch sets, then passing to a
+subgraph. Contraction preserves the absence of induced cycles
+longer than four~\cite[Lemma~3.3]{ct:sul}. A chordless cycle through a contracted vertex
+lifts to one of the same length if its two neighbours meet the
+same endpoint, and to one longer by one otherwise. No other
+cycle vertex is adjacent to either endpoint. The absence of
+a \(K_5\) minor is also preserved. Thus the graph after the
+contractions satisfies the structural assertion, and
+Theorem~\ref{ct:main} handles the final subgraph.
+\end{proof}
+
+\section{Graphs with a four-vertex cover}
+
+\begin{lemma}\label{ct:cover}
+If \(G\) has a vertex cover of size at most four and no \(K_5\)
+minor, then \(G\) is a subgraph of an assembly in
+Theorem~\ref{ct:main}.
+\end{lemma}
+
+\begin{proof}
+A cover of at most three vertices gives a completion immediately.
+Make it a clique and attach each remaining vertex to it. For a
+four-vertex cover \(C=\{0,1,2,3\}\), the other vertices form an
+independent set. Temporarily discard isolated vertices and leaves.
+Suppress each outside vertex of degree two, recording an edge
+between its two neighbours. Coalesce repeated edges. This is a
+minor, and after finding an assembly we can put back each
+suppressed vertex by attaching a triangle on its recorded edge.
+Isolated vertices and leaves pose no difficulty.
+
+Let \(P\) be the set of pairs now present on \(C\). Call an
+outside vertex adjacent to all four cover vertices a \emph{hub},
+and call an outside vertex of degree three a \emph{triple
+vertex}, specified by its neighbourhood. Write \(r\) for the
+number of hubs. We use the following simple test. Reserve one hub
+as the fifth branch set. Contracting any other outside vertex
+onto one of its neighbours supplies the edges from that neighbour
+to all the others in its neighbourhood. If these choices, together
+with \(P\), fill all six pairs of \(C\), we obtain a forbidden
+\(K_5\) minor.
+
+\paragraph{No hubs, or at least three.}
+With no hubs, complete \(C\) to \(K_4\) and attach each triple
+vertex on its triangle. Four hubs are impossible by the test,
+using three stars with distinct centres. With three hubs any
+additional available pair, from \(P\) or a triple vertex, would
+suffice, since the two unreserved hubs can supply stars at the
+other two cover vertices. Thus complete the three hubs to a
+triangle and attach the four cover vertices there.
+
+\paragraph{Two hubs \(a,b\).}
+Two triple vertices are impossible. Label their neighbourhoods
+\(123\) and either \(123\) or \(023\), writing a string of digits
+for a vertex set. Contract the first onto 1, the second onto 2,
+and \(b\) onto 0. These choices fill the six pairs. With just
+one triple vertex \(j\) on \(023\), a pair within \(023\) is
+impossible, since \(b\) can supply the star at 1 and \(j\) the
+other two pairs of \(023\). Two pairs incident with 1, say
+\(01,12\), would also suffice by assigning \(b\) to 3 and
+\(j\) to 2. Thus up to permutation \(P\subseteq\{01\}\).
+Complete \(0,a,b,j\) to a clique and attach 1 on \(0,a,b\)
+and each of 2 and 3 on \(a,b,j\).
+
+With no triple vertices, \(P\) has no triangle, since \(b\)
+could supply the complementary star. A triangle-free graph on
+four vertices is contained in a star or a four-cycle. For the
+star, make its centre and \(a,b\) a triangle and attach the other
+cover vertices there. For the four-cycle, the graph is a
+subgraph of \(O\) with \(a,b\) opposite.
+
+\paragraph{One hub \(a\).}
+If a pair of \(C\) lies neither in \(P\) nor in any triple, use
+the completion \(K_5\) minus that pair on \(C\cup\{a\}\).
+Every triple vertex attaches to a triangle of this completion.
+Assume therefore that every pair is available. Three different
+triple neighbourhoods \(123,023,013\) are impossible, by
+assigning their vertices to \(1,2,0\) respectively. With no
+triple vertices \(P\) itself would be complete.
+
+For one neighbourhood \(123\), all pairs incident with 0
+are in \(P\). Two vertices of this type, or one together with
+any further pair of \(123\), would fill the triangle. Hence
+there is a single such vertex \(j\), and \(P\) is the star at
+0. Complete \(0,a,j\) to a triangle and attach \(1,2,3\) there.
+
+For two neighbourhoods \(123,023\), the pair \(01\) is in
+\(P\). If one type occurs twice, its two vertices can fill
+their triangle while the other supplies the two remaining
+pairs. An additional pair in \(P\) is also impossible. Up to
+symmetry it is \(23\) or \(02\), for which assigning the two
+triple vertices respectively to \(1,0\) or to \(1,3\) fills
+all pairs. Thus there is one vertex \(j_0\) on \(123\) and
+one \(j_1\) on \(023\), and \(P=\{01\}\). Set
+\(T=\{a,j_0,j_1\}\). Complete \(T\cup\{0,1\}\) to \(K_5\)
+minus the edge \(1j_1\), and attach 2 and 3 on \(T\).
+Every stated completion uses only the permitted blocks.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ct:vc}]
+The upper bound follows from Lemma~\ref{ct:cover} and
+Theorem~\ref{ct:main}. For the reverse direction we give a
+witness, also illustrating the obstruction behind
+\cite[Corollary~3.3 and Table~1]{ct:ss}.
+
+Normalize one vertex of \(K_5\) to zero and identify each cut
+with a subset of the remaining four vertices. Take six rows in
+which every vertex among the four occurs three times and every
+pair twice. These data and the size are equivalent to the edge
+counts. One table consists of two empty sets and the four
+triples. Another consists of two full sets and the four
+singletons.
+
+To see that there are no others, write \(n_i\) for the number
+of sets of size \(i\). Then
+\[
+ \sum n_i=6,\qquad \sum i n_i=12,\qquad
+ \sum \binom{i}{2} n_i=12.
+\]
+We have \(0\leq n_4\leq2\). For \(n_4=0\) or \(2\) the
+equations and nonnegativity force respectively the two size
+distributions above, and the vertex counts determine the sets.
+For \(n_4=1\) they force two triples. These would share a pair,
+which already occurs in the full set. Thus the fibre has two
+disjoint tables of size six.
+
+In a connected graph with a \(K_5\) minor enlarge the five
+branch sets to cover the component while preserving connectivity,
+by attaching unused vertices along paths. Lift the two tables
+by making each branch set constant internally. The lifted edge
+counts agree. Every table of this report has each branch set
+constant in each row, so projecting a path of moves gives a
+path on \(K_5\) without increasing degree. This proves the
+lower bound six. Extra components can be kept constant and
+then projected away.
+\end{proof}
+
+\section{Reproducibility and scope}
+
+No solver output or enumerated classification is needed for the
+proof. For a separate finite check, work in the \texttt{evidence/} directory and run
+\texttt{node check-cut.mjs} and compare its JSON output with
+\texttt{cut-checks.json}. The checker builds the cycle inequalities
+from the graph and counts singleton slacks over every distinct
+five- or six-row table containing the zero cut. That restriction
+is sufficient as a diagnostic for the counting argument.
+Switching sends a chosen row to zero, and a repeated row cannot
+be singled out by a slack equal to one. The maxima are both 24.
+The checker also tests the small case of the octahedral
+two-row assertion by finding common removable rows at sizes
+three and four, and checks the \(K_5\) witness. Its independent
+branch-set test compares the cover cases on \(25{,}920\) profiles
+with zero through four hubs, all 64 cover edge sets, and triple
+counts truncated at two. Two copies of one triple suffice to
+supply all three edges on that triple. A \(K_5\) model must have
+one branch set disjoint from the cover, necessarily a single
+hub, and one cover vertex in each other branch set. Thus assigning
+the other outside vertices to neighbouring cover vertices tests
+exactly the required branch sets.
+
+The conclusion concerns the specified graph classes. The
+argument uses two special features of the blocks. Adjacent
+separators carry at most three vertices, and in each block
+changing a single count by two has representatives with just
+two rows changed. A bound on the generating degree of a larger
+block by itself would not supply the latter property. We make
+no assertion here for all graphs without a \(K_5\) minor.
+The analytic proof and finite checks received independent internal
+review with AI assistance. No external review is claimed.
+
+\begin{thebibliography}{9}
+
+\bibitem{ct:bm}
+F.~Barahona and A.~R.~Mahjoub.
+\href{https://doi.org/10.1007/BF02592023}{On the cut polytope}.
+\emph{Mathematical Programming} 36 (1986), 157--173.
+
+\bibitem{ct:ds}
+M.~Develin and S.~Sullivant.
+\href{https://doi.org/10.1007/s00026-003-0196-9}{Markov bases of
+binary graph models}.
+\emph{Annals of Combinatorics} 7 (2003), 441--466.
+\href{https://arxiv.org/abs/math/0308280}{arXiv:math/0308280}.
+
+\bibitem{ct:die}
+R.~Diestel.
+\href{https://doi.org/10.1007/978-3-662-70107-2}{\emph{Graph Theory}},
+6th edition.
+Graduate Texts in Mathematics 173, Springer, 2025.
+
+\bibitem{ct:eng}
+A.~Engstr\"om.
+\href{https://arxiv.org/abs/0805.1762}{Cut ideals of \(K_4\)-minor
+free graphs are generated by quadrics}.
+\emph{Michigan Mathematical Journal} 60 (2011), 705--714.
+
+\bibitem{ct:knp}
+D.~Kr\'al', S.~Norine and O.~Pangr\'ac.
+\href{https://doi.org/10.1016/j.jcta.2009.07.007}{Markov bases of
+binary graph models of \(K_4\)-minor free graphs}.
+\emph{Journal of Combinatorial Theory, Series~A} 117 (2010),
+759--765.
+\href{https://arxiv.org/abs/0810.1979}{arXiv:0810.1979}.
+
+\bibitem{ct:ss}
+B.~Sturmfels and S.~Sullivant.
+\href{https://arxiv.org/abs/math/0606683}{Toric geometry of cuts and splits}.
+\emph{Michigan Mathematical Journal} 57 (2008), 689--709.
+
+\bibitem{ct:sul}
+S.~Sullivant.
+\href{https://arxiv.org/abs/math/0412535}{Compressed polytopes and
+statistical disclosure limitation}.
+\emph{Tohoku Mathematical Journal} 58 (2006), 433--445.
+
+\bibitem{ct:wag}
+K.~Wagner.
+\href{https://doi.org/10.1007/BF01594196}{\"Uber eine Eigenschaft
+der ebenen Komplexe}.
+\emph{Mathematische Annalen} 114 (1937), 570--590.
+
+\end{thebibliography}
+
+\end{document}

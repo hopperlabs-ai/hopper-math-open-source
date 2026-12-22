@@ -1,0 +1,240 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-06.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Prescribed interactions in binary orthogonal arrays}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D13}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Prescribed interactions}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Prescribed interactions in binary orthogonal arrays}{paper}
+\eyebrow{ALGEBRAIC STATISTICS \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newsavebox{\discwide}
+\newenvironment{disctable}{%
+\begin{center}\small\setlength{\tabcolsep}{4.8pt}\renewcommand{\arraystretch}{1.16}\begin{lrbox}{\discwide}}{%
+\end{lrbox}\ifdim\wd\discwide>\linewidth\typeout{TABLE fitted \the\wd\discwide\space on line \the\inputlineno}\resizebox{\linewidth}{!}{\usebox{\discwide}}\else\usebox{\discwide}\fi\end{center}}
+\newcommand{\fitdisplay}[2]{%
+\begingroup\setbox0=\hbox{\small#2}\dimen0=\dimexpr\linewidth-2\wd0-6pt\relax
+\setbox2=\hbox{\ensuremath{\displaystyle #1}}%
+\par\addvspace{6pt}\noindent\makebox[\linewidth][c]{%
+\ifdim\wd2>\dimen0\typeout{FORMULA fitted \the\wd2\space on line \the\inputlineno}\resizebox{\dimen0}{!}{\box2}\else\box2\fi}%
+\ifdim\wd0>0pt\hspace*{-\wd0}\box0\fi\par\addvspace{6pt}\endgroup}
+\hypersetup{hypertexnames=false}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\color{ink}
+\discoverytitle{Prescribed interactions in\\ binary orthogonal arrays}{Counting formulas and proofs of period loss}{Consider a two-level orthogonal array on \(m\ge5\) labelled columns of strength \(m-2\). Fix some high-order interactions and count integer multiplicity tables in the resulting slice. We compute the denominator in the lattice of tables and the least quasiperiod under simultaneous dilation. With at least three unprescribed coordinates in the constrained block, period loss has exactly two exceptional patterns. We also give explicit counts when the prescribed values are held fixed and the index varies, treat low-dimensional slices, and determine the effect of sampling the unrestricted count along arithmetic progressions.}
+
+\statusbox{The distinction between simultaneous dilation and fixed prescribed values is essential. D02 treats the unrestricted labelled arrays and factorization. All results here concern multiplicity tables before taking any integer hull.}
+
+\section*{1. Setting and the principal conclusion}
+
+Let \(m\ge5\), \(\delta=m\bmod 2\), and \(p=m+1-\delta\). For a binary word \(x\), put \(h_x=\prod_i x_i\). Use the interaction signs \(h_x x_i\) and \(h_x\). When \(m\) is even all \(p\) signs form a block of product \(+1\). When \(m\) is odd the first \(p\) signs form this block, and \(h_x\) is an independent sign. In the resulting notation the table is
+
+\fitdisplay{4f(x)=q+u(x)\cdot k+v(x)z.}{}
+
+Here \(u\) ranges over the signs of product \(+1\) and \(v\) ranges independently over both signs when present. Otherwise omit \(vz\) and set \(z=0\). The index \(q\) means that every projection onto \(m-2\) columns has every cell sum equal to \(q\).
+
+Write \fitdisplay{\pi(k)=\sum_i |k_i|-2\mu(k),\qquad
+ \mu(k)=
+ \begin{cases}
+ \min_i |k_i|&\prod_i k_i>0,\\
+ 0&\text{otherwise}.
+ \end{cases}}{} For real coordinates, nonnegativity is exactly \(q\ge\pi(k)+|z|\). For integral multiplicities the coordinates are integers, all \(k_i\equiv q\bmod2\), and \(z\) is even. Equivalently, with homogeneous parity in \(k\) and even \(z\), the permitted grades are \fitdisplay{q=\pi(k)+|z|+4j,\qquad j\in\mathbb Z_{\ge0}.}{(1)} These facts follow from the interaction expansion, sign minimization, pair flips of the constrained signs and a flip of the optional free sign. Formula (1) is the input to the counting argument.
+
+Prescribe \(d\ge1\) entries of the block at the integer vector \(\lambda\). If the independent coordinate exists, either prescribe it at the integer \(Z\) or leave it free. Use \(Z=0\) in the latter case and when absent. Put \(\epsilon=1\) precisely when this coordinate remains free. Let \fitdisplay{n=p-d,\quad M=n+\epsilon,\quad C=\sum_i|\lambda_i|+|Z|,
+ \quad r=\min_i|\lambda_i|.}{} Let \(P\) denote the real slice at an integer index \(Q\). Assume it is nonempty. Its dilate \(NP\) prescribes \(N\lambda\), \(NZ\) when fixed, and index \(NQ\). Let \(E(N)\) be the number of integer \textbf{tables} in this dilate. The denominator of \(P\) is the least positive integer making every vertex an integer \textbf{table} upon scaling. Coordinate integrality alone would give the wrong denominator.
+
+\textbf{Theorem 1.} Suppose \(n\ge3\). First set \(\eta=1\) if every pinned block entry has the parity of \(Q\) and \(Z\) is even. Otherwise set \(\eta=2\). Replace \(Q,\lambda,Z\) by their \(\eta\)-fold multiples for the following calculation and recompute \(C,r\). Put \fitdisplay{\sigma=Q\bmod2,\qquad L=Q-C,\qquad h=n-2,\qquad
+ a=(L-h\sigma)/2.}{} Here \(a\) is integral because \(p\) is odd. Nonemptiness is equivalent to \(L\ge0\). Define \fitdisplay{U=\begin{cases}2&\sigma=1\text{ and }M\ge4,\\1&\text{otherwise},\end{cases}
+ \qquad
+ D=\begin{cases}
+ h/\gcd(h,a)&0<L<hr,\\
+ 1&\text{otherwise}.
+ \end{cases}}{}
+
+The denominator is \(\eta\,\mathrm{lcm}(U,D)\). The least quasiperiod is the same \textbf{except} when \fitdisplay{\sigma=0,\qquad D=2,\qquad (n,\epsilon)\in\{(4,1),(6,0)\}.}{(2)} In (2) the denominator is \(2\eta\) and the least quasiperiod is \(\eta\).
+
+When \(L>0\) the degree is \(M\). On the admissible subsequence \(E(\eta N)\), the coefficient of \(N^M\) equals \fitdisplay{\frac{(h+1)L^M-(L-hr)_+^M}{2hM!}.}{(3)} The nonconstant Fourier modes on this subsequence affect only the constant coefficient, except for a possible alternating polynomial of degree \(M-4\). For \(\sigma=1,\ M\ge4\), the alternating contribution from the pole at one in the two parity series has leading coefficient \fitdisplay{\frac{n(n-1)(n-2)L^{M-4}}{96(M-4)!}}{(4)} multiplying \((-1)^N N^{M-4}\). At \(M=4\) a constant-order root term may add to it.
+
+The parameter \(\eta\) can be removed throughout the proof. If it is two, odd dilations have no integer tables by the necessary parities. Every integral dilation of a vertex must be even. A quasiperiod cannot be odd, since every residue class modulo an odd period contains infinitely many odd arguments, which would force every constituent to vanish and contradict \(E(0)=1\). For an even trial period the even subsequence has half that trial period. Conversely, interleaving zeros doubles a period of the even subsequence. Hence both invariants scale by \(\eta\). Below we work with the compatible data, writing \(N\) for the reduced dilation parameter.
+
+\section*{2. Counting at fixed prescribed values}
+
+Hold the prescribed entries fixed while varying the index \(q\). If the block pins have different parities, or a fixed \(Z\) is odd, the count is zero. Otherwise let \(e\) be the common parity of the block pins, \(R=(r-e)/2\), \(y=t^2\), and \fitdisplay{B_0(y)=(1+y)^{n-1},\qquad B_1(y)=2^{n-1}.}{} For \(n\ge2\) set \(h=n-2\). The exact generating series in \(q\) is \fitdisplay{\boxed{\displaystyle
+ F(t)=\frac{t^{C+eh}(1+y)^\epsilon}{(1-y)^{M+1}}
+  \left(B_e(y)+2^{n-1}(1-y)\sum_{j=1}^{R} y^{hj}\right).}}{(5)}
+
+To prove this, start by ignoring the discount in \(\pi\). Each free block entry contributes \((1+t^2)/(1-t^2)\) for even parity and \(2t/(1-t^2)\) for odd parity. The free scalar, when present, uses the even factor. Include \(t^C\) and the slack factor \((1-t^4)^{-1}\).
+
+For a positive minimum \(s\), exactly \(2^{n-1}\) of the free sign choices receive the discount, independently of the prescribed signs. Write \fitdisplay{t^{-2s}-1=(1-t^2)\sum_{j=1}^s t^{-2j}.}{} At threshold \(j\le r\) each free block magnitude is at least \(b_j=j+((j-e)\bmod2)\). Before multiplying by \(t^C\), the free scalar factor and slack factor, the correction is therefore \fitdisplay{\frac{2^{n-1}(1-t^2)}{(1-t^2)^n}
+  \sum_{j=1}^r t^{n b_j-2j}.}{} For even parity pair thresholds \(2j-1,2j\) to obtain \((1+y)y^{hj}\). For odd parity the first term is \(t^h\), and thresholds \(2j,2j+1\) contribute \(t^h(1+y)y^{hj}\). The first term combines with the odd baseline using \(2y+(1-y)=1+y\). Cancelling the factor \(1+y\) from \(1-t^4\) proves (5).
+
+\textbf{Corollary 2.} For \(n\ge2\) the eventual least period at fixed compatible pins is two. The sharp first index from which the eventual quasipolynomial holds at every subsequent integer is \fitdisplay{\max\left(0,\begin{cases}
+ C-3&r=0,\\
+ C-n-3&r=1,\\
+ C+(n-2)r-2n+1&r\ge2 .
+ \end{cases}\right)}{(6)} Indeed the numerator of (5) does not vanish at \(t=\pm1\). Its degree in \(t\) is \(C+eh+2b\), with \(b=M-1\) for \(r=0\), \(b=\epsilon\) for \(r=1\), and \(b=\epsilon+1+hR\) otherwise. At a tie the leading coefficient is nonzero, including \(n=2\), where the bracket is \((1+y)+r(1-y)\) and the tie cancels only for \(r=1\). Polynomial division leaves a polynomial part of degree numerator degree minus \(2(M+1)\) when this difference is nonnegative. Its leading coefficient is the last error from the eventual quasipolynomial. Uniqueness follows by comparing any two eventual extensions on infinitely many arguments of each common residue class. This proves sharpness.
+
+\section*{3. Geometry and the actual denominator}
+
+Assume \(n\ge3\). Use \(w\in\mathbb R^M\) for the free coordinates, with \(w_1,\ldots,w_n\) in the block. If no prescribed block entry vanishes, let \(S\) consist of the \(n\)-sign vectors whose product equals the product of the prescribed signs. Append a zero in the independent position if necessary. When \(r=0\), choose either product convention. Put \(B=\{w:\|w\|_1\le1\}\).
+
+The price beyond \(C\) equals \(\|w\|_1\) unless the free block signs match some \(s\in S\). In that case it equals \fitdisplay{\|w\|_1-2\min(r,|w_1|,\ldots,|w_n|).}{} Zeros make the convention immaterial. This price is nonnegative because \(n\ge3\), and zero is attained at the zero vector. It is 1-Lipschitz in the \(\ell_1\) norm since it is a maximum of affine functions whose coefficients have magnitude at most one. Consequently \(L\ge0\) is necessary and sufficient for feasibility. Put \(A=\min(r,L/h)\), \(\rho=L-hA\). In free coordinates the slice is \fitdisplay{\operatorname{conv}\left(LB\ \cup\ \bigcup_{s\in S}(A s+\rho B)\right).}{(7)} For the inclusion into the slice, the price at \(A s\) is \(hA\). Use the Lipschitz property and convexity. Conversely, a point with no discount belongs to \(LB\). In a discounted orthant take \(\alpha=\min(r,|w_1|,\ldots,|w_n|)\). Then \(h\alpha\le L\) and \(\|w-\alpha s\|_1\le L-h\alpha\). The latter ball interpolates between \(LB\) and \(As+\rho B\), with interpolation parameter \(\alpha/A\) when \(A>0\). This proves (7), including \(A=0\). Equivalently the slice is the Minkowski sum \fitdisplay{A\,\operatorname{conv}(hB\cup S)+\rho B.}{} For \(L>0\) the dimension is \(M\). The inverse interaction map at fixed grade is affine and injective, so it preserves vertices.
+
+Consider first \(0<L<hr\). The shifted pieces in (7) are just the points \((L/h)s\), each uniquely maximizing \(s\cdot w\), since \(nL/h>L\). At dilation \(N\), such a vertex gives an integer table exactly when \(NL/h\) is an integer of parity \(N\sigma\). Necessity follows from the coordinate lattice. For sufficiency the price is attained with zero slack in (1). Equivalently, \fitdisplay{h\mid N(L-h\sigma)/2=Na.}{} Thus the common denominator of these vertices is \(D\).
+
+For \(L\ge hr\) the shifted candidates are \(rs+\rho b\), with \(b\) a signed coordinate vector. The base \(rs\) is integral in table coordinates at its own grade \(C+hr\) by (1), since \(r\equiv \sigma\bmod2\). The displacement \(\rho b\) is an even number of coordinate units at grade \(\rho\), giving an integer table by the grade-two axis generator. This is valid also at \(\rho=0\). Hence these candidates require no extra denominator. At \(r=0\) all prescribed block entries are even.
+
+For the remaining candidates \(Lb\), at least one unpinned block entry is zero. At a dilation these candidates are integral exactly when \(N\sigma\) is even, again by (1) with zero slack. When \(L>0\) and \(M\ge4\), at least one such axis point is exposed. For \(n\ge4\) a block axis works because \(L>A+\rho\) if \(A>0\), and the hull is \(LB\) if \(A=0\). For \(n=3,\epsilon=1\) take the independent axis. For \(n=3,\epsilon=0\) and \(A>0\), the point \(Lb\) is the midpoint of the two shifted points \(As+\rho b\) with the prescribed sign at the axis. Here \(h=1\). If \(\sigma=1\) and \(n=3\) then \(L\) is odd, so \(A>0\). Thus no extra factor two is required for \(M=3\).
+
+At \(L=0\) the slice is a singleton and requires exactly the parity condition \(N\sigma=0\bmod2\). The case \(\sigma=1\) then requires even \(n\), so \(M\ge4\). This completes the denominator calculation.
+
+\section*{4. Poles of the two parity series}
+
+For \(n\ge3\) define \fitdisplay{W(y)=\frac{2^{n-1}(1+y)^\epsilon y^h}{(1-y)^M(1-y^h)},
+ \qquad
+ F_e(y)=\frac{(1+y)^\epsilon B_e(y)}{(1-y)^{M+1}}+W(y).}{} In the reduced dilation problem put \fitdisplay{e=\sigma N\bmod2,\quad R=(rN-e)/2,\quad
+ k=(LN-he)/2,\quad K=k-hR=(L-hr)N/2.}{} Finite summation in (5) gives the exact count \fitdisplay{E(\eta N)=[y^k]F_e(y)-[y^K]W(y),}{(8)} where a negative coefficient index gives zero. In particular the second coefficient vanishes for \(L<hr\) and \(N>0\). When \(L=hr\) it is zero as well because \(W(0)=0\).
+
+To determine periods it suffices to work for all large \(N\). Ehrhart\textquotesingle s theorem gives a quasipolynomial from dilation zero onwards, and a quasipolynomial is determined by any tail. The case \(L=0\) follows directly from the singleton calculation, so take \(L>0\).
+
+Let \(P_e(X)\) denote the polynomial contribution at \(y=1\) to \([y^{(X-he)/2}]F_e(y)\). More explicitly it is the residue at \(u=0\) of \fitdisplay{e^{Xu/2}e^{-ehu/2} F_e(e^{-u})\,du .}{} Define \(J(X)\) in the same way using \(W\) with no parity shift. Both have degree \(M\). The leading coefficients of \(P_e,J\) are \((h+1)/(2hM!)\) and \(1/(2hM!)\), respectively, by the Laurent term of order \(M+1\) at \(y=1\). Formula (3) follows immediately.
+
+The difference of the two parity terms is especially small. Write \(y=e^{-u}\) and \(t=e^{-u/2}\). Before extracting the residue, the difference of the two factors multiplying \(e^{Xu/2}\) is \fitdisplay{F_0(y)-t^h F_1(y)=
+ \frac{(1+y)^\epsilon}{(1-y)^{M+1}}
+ \left((1+y)^{n-1}-2^{n-1}t^h\frac{1+t^n}{1+t^h}\right).}{(9)} After multiplication by \(1+t^h\), the parenthesis is \fitdisplay{2^n e^{-(3n-4)u/4}
+ \left(\cosh(u/2)^{n-1}\cosh(hu/4)-\cosh(nu/4)\right).}{} The constant and quadratic terms cancel. Using \(\log\cosh s=s^2/2-s^4/12+O(s^6)\), the leading coefficient inside the hyperbolic parenthesis is \(n(n-1)(n-2)u^4/384\). Hence (9) begins with \fitdisplay{\frac{2^{M-1} n(n-1)(n-2)}{384}\,u^{3-M}.}{} For \(M=3\), \(P_0=P_1\). Otherwise \(P_0-P_1\) has exact degree \(M-4\) with leading coefficient \(n(n-1)(n-2)/(48(M-4)!)\). Since \(P_e\) is the mean plus \((-1)^e\) times half the difference, this gives (4).
+
+At every nonidentity \(h\)-th root \(\zeta_j=\exp(2\pi i j/h)\), \(1\le j<h\), the possible pole is simple and comes from \(W\). Its contribution to the coefficient with exponent \(k\) is \fitdisplay{w_j \zeta_j^{-k},\qquad
+ w_j=\frac{2^{n-1}}{h}\frac{(1+\zeta_j)^\epsilon}{(1-\zeta_j)^M}.}{(10)} A zero numerator means zero contribution. If \(L\ge hr\) these terms cancel exactly in (8) since \(k-K=hR\). At equality, the decomposition of the proper function \(W\) into its polynomial and root contributions holds at index zero, so the same cancellation applies. Thus in this region the only possible variation between constituents is the parity term. It has the period \(U\) by (9).
+
+If \(0<L<hr\), the extra variation is precisely \fitdisplay{\Psi(N)=\sum_{j=1}^{h-1}w_j\zeta_j^{-aN},}{(11)} since \(k\equiv aN\bmod h\). Its period divides \(D\). To decide equality one must check the sums of coefficients whose frequencies agree after taking the progression.
+
+\section*{5. Why only two period losses occur}
+
+Suppose first \(D\ge3\). In the group of terms giving frequency \(\zeta_1^{-a}\) the term \(w_1\) occurs and its conjugate \(w_{h-1}\) does not. When \(h=3\) this settles the claim. For \(h\ge4\), all other potential terms in the group satisfy \fitdisplay{\frac{|w_j|}{|w_1|}
+ =\left(\frac{|\cos(\pi j/h)|}{\cos(\pi/h)}\right)^\epsilon
+  \left(\frac{\sin(\pi/h)}{\sin(\pi j/h)}\right)^M
+ \le (2\cos(\pi/h))^{-M}\le 2^{-M/2},
+ \quad 2\le j\le h-2.}{} The total relative magnitude is at most \((h-3)2^{-(h+2)/2}<1\). The inequality follows at \(h=4,5,6\) and then by increments of two. Thus a frequency of exact order \(D\) survives.
+
+Now suppose \(D=2\), so \(h\) is even. The coefficient of \((-1)^N\) in (11) is the sum of the \(w_j\) over odd \(j\). For \(h=2\) the only term vanishes precisely for \(\epsilon=1\). For \(h\ge4\), \fitdisplay{\overline{w_1}=(-1)^M\zeta_1^2 w_1,
+ \qquad
+ \frac{|w_1+\overline{w_1}|}{|w_1|}
+ =\begin{cases}
+ 2|\cos(2\pi/h)|&\epsilon=0,\\
+ 2|\sin(2\pi/h)|&\epsilon=1 .
+ \end{cases}}{} For \(h=4\) the conjugate pair is the entire odd sum, and it vanishes exactly for \(\epsilon=0\). For even \(h\ge6\) the displayed ratios are at least \(1\) and \(8/h\), respectively. Both exceed the bound \((h-3)2^{-(h+2)/2}\) for the remaining terms. For the second comparison check \(h=6,8\), then use \((h+2)(h-1)\le2h(h-3)\) for \(h\ge8\). This proves that (11) has exact period \(D\) except for the two shapes with \(D=2\). For \(D=1\) it is constant by definition.
+
+It remains to combine (9) and (11). A nonconstant alternating polynomial cannot be cancelled by a bounded root sum. For \(M=4,\sigma=1\), the parity term is a nonzero alternating constant. The case \(n=3\) has \(h=1\) and no extra root. For \(n=4,\epsilon=0\), the only possible additional alternating coefficient is \(+1/4\) from (10), which adds to \(+1/4\) from (9). Thus the combined least period is the stated least common multiple, except when a missing order-two mode has no parity term to replace it. This is exactly (2). The proof of Theorem 1 is complete.
+
+\section*{6. Explicit polynomial slices in every column count}
+
+For every odd \(m\ge5\), prescribe \(p-4\) constrained entries at \(2N\), leave the free scalar unrestricted, and use \(q=(2p-6)N\). Then \(n=4,\epsilon=1,L=2,r=2\). The series in dilation \(N\) is \fitdisplay{\frac{1+4t+14t^2+4t^3+t^4}{(1-t)^6}.}{} Indeed \(k=N\) and \(F_0(y)=((1+y)^4+8y^2)/(1-y)^6\). The first counts are \(1,10,59,228,669\). The 18 vertices in (7) consist of ten integral axes and eight vertices with denominator two. The adjacent slice with the independent scalar fixed at zero has least period two.
+
+For every \(m\ge6\), prescribe \(p-6\) constrained entries at \(2N\), set the independent scalar to zero if present, and use \(q=(2p-8)N\). Now \(n=6,\epsilon=0,L=4,r=2\). Its series in dilation \(N\) is \fitdisplay{\frac{1+66t+527t^2+1372t^3+527t^4+66t^5+t^6}{(1-t)^7}.}{} This follows by taking the even part of \(F_0(y)\) and setting \(t=y^2\). After multiplication by \((1-y^2)^7\), the numerator before taking even terms is \fitdisplay{(1+y)^{12}+32y^4(1+y)^6/(1+y^2).}{} The even part of \((1+y)^6\) is \((1+t)(1+14t+t^2)\). This gives the displayed cancellation. The first counts are \(1,73,1017,6993,30641\). The 44 vertices are twelve integral axes and 32 vertices with denominator two.
+
+The same two cases can also halve a denominator of four to period two. For \(m=5,Q=3,\lambda=(2)\) with the scalar free, the vertices have denominators two and four. The counts start \(1,0,10,0,59\). For \(m=7,Q=5,\lambda=(2),Z=1\) the counts start \(1,0,73\). In both cases odd dilations are impossible and the even subsequence has the respective polynomial above.
+
+These are two residual geometries realized at arbitrarily large column counts. Their dimensions are five and six. More explicitly, when \(\sigma=0\) write the free coordinates as \(2u\). The raw lattice requires \(u\in\mathbb Z^M\) and \(\sum u_i\equiv (L/2)N\bmod2\), by the all-plus test and homogeneous parity. Translating by \((L/2)Ne_1\) identifies this coset with the even-sum lattice. In the second family no translation is needed. There the polytope in the lattice \(D_6=\{u\in\mathbb Z^6:\sum u_i\text{ even}\}\) is \fitdisplay{\operatorname{conv}\bigl(\{\pm2e_i\}_{i=1}^6
+  \ \cup\ \{s/2:s\in\{\pm1\}^6,\ \prod s_i=1\}\bigr).}{} It is centrally symmetric. Its polar is the convex hull of \(\tau/2\) for signs \(\tau\) of negative product, a scaled demicube in \(D_6^*\). Indeed the maximum of \(\tau\cdot u\) over these signs equals the unrestricted block price of \(u\), so the inequalities \(\tau\cdot u\le2\) give exactly the displayed hull by (7) without the cutoff. This provides a separate geometric formulation of the six-dimensional cancellation.
+
+\section*{7. Remaining numbers of prescribed coordinates}
+
+Continue to assume nonempty real slices. In the next three cases take at least one block pin and use the same parity reduction \(\eta\). Recompute all grades after this reduction.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Two free block coordinates.} Here \(L=Q-C\ge0\). Formula (5) reduces to \fitdisplay{E(\eta N)=[y^{LN/2}]
+   \frac{(1+y)^\epsilon\big((1+y)+rN(1-y)\big)}{(1-y)^{3+\epsilon}}.}{} The denominator and least period before reduction are both \(\eta\). To see integrality after reduction, the real hull is the sum of \(LB\) and the segment between the opposite matched sign vectors of magnitude \(r\). For \(r=0\) the segment is zero. This follows by the same minimum subtraction as (7), with \(h=0\). Each endpoint is integral at grade \(C\), and \(L\) is even, so the shifted axis candidates are integral.
+\item
+  \textbf{One free block coordinate.} Choose its matched sign \(s\), arbitrary when \(r=0\). Its price with the pins is \(C-r+|w-sr|\) plus the absolute value of the optional free scalar. Write \(K=Q-C+r\ge0\), which is even after parity reduction. Then \fitdisplay{E(\eta N)=[y^{KN/2}]\frac{(1+y)^\epsilon}{(1-y)^{2+\epsilon}}.}{} The center is integral at grade \(C-r\), and the translated axes are integral at grade \(Q\). Thus both invariants are \(\eta\). At fixed compatible pins the index series is \(t^{C-r}(1+t^2)^\epsilon/(1-t^2)^{2+\epsilon}\), with onset \(\max(0,C-r-3)\) and least eventual period two.
+\item
+  \textbf{No free block coordinate.} Write \(K=Q-\pi(\lambda)-|Z|\ge0\), even after reduction. When \(\epsilon=1\) the free even coordinate ranges between \(\pm KN\) in steps of four by (1). The count is \(KN/2+1\), and both invariants are \(\eta\). When \(\epsilon=0\) the slice is a singleton and its count equals the indicator of \(4\mid KN\) after reduction. Both invariants are \(\eta\,4/\gcd(4,K)\). At fixed compatible pins the corresponding index series are \(t^{\pi(\lambda)}/(1-t^2)^2\) and \(t^{\pi(\lambda)+|Z|}/(1-t^4)\), respectively.
+\end{itemize}
+
+\section*{8. Unrestricted block and arithmetic subsequences}
+
+If no block coordinate is prescribed, a fixed scalar \(Z\) must be even for integer tables. The same parity reduction applies with \(\eta=2\) for odd \(Z\), otherwise \(\eta=1\). Use \(L=Q-|Z|\) after this reduction. For \(L=0\) the slice is a singleton integral in the reduced problem. For \(L>0\), use \(h=p-2\) and \(\epsilon\) as above. The raw denominator and least period are both \fitdisplay{\eta\,\frac{2h}{\gcd(2h,L)}.}{} The following stronger progression statement includes the proof of the period claim.
+
+\textbf{Corollary 3.} Let \(A_{p,\epsilon}(q)\) count with an unrestricted block and either an unrestricted extra sign or no extra sign according to \(\epsilon\). For all integers \(b\ge0,L>0\), the least quasiperiod of \(A_{p,\epsilon}(b+LN)\) equals \(2h/\gcd(2h,L)\).
+
+The unrestricted generating series is \fitdisplay{\frac{(1+t^2)^\epsilon}{(1-t^2)^{p+\epsilon+1}}
+ \left((1+t^2)^{p-1}
+  +2^{p-1}t^h\frac{1-t^p}{1-t^h}\right).}{} One can recover it as \(F_0(t^2)+t^hF_1(t^2)\) with \(n=p\), by using every threshold in the discount calculation and allowing both block parities. At \(-1\) the pole order is \(p+\epsilon-3\) by the expansion in (9). This yields a nonzero alternating polynomial on the progression if \(L\) is odd and a polynomial if \(L\) is even. At the nonidentity \(h\)-th roots \(\xi\), the simple-root weights are (10) with \(\zeta_j=\xi^2\). Squaring permutes these roots since \(h\) is odd. An offset \(b\) only multiplies each weight by \(\xi^{-b}\), preserving its absolute value. If \(h/\gcd(h,L)>1\), that order is at least three. The dominant-term estimate in Section 5 still applies because the square root of a primitive \(h\)-th root among the \(h\)-th roots is itself primitive. This retains the full odd part of the period. The even and odd parts cannot cancel each other.
+
+For the dilation interpretation the unrestricted real hull is the convex hull of the axis points \(\pm Le_i\) and the points \((L/h)s\) of allowed signs, with scalar entry zero in the latter. This follows by minimum subtraction without a cutoff. The axis vertices require \(NL\) even. The sign vertices require \(h\mid NL\), which also ensures the right parity since \(h\) is odd. A compatible fixed scalar contributes its own integral array at grade \(|Z|\). This gives the denominator claimed above. For a fixed even \(Z\) and variable index \(q\), the series is the unrestricted block series with \(\epsilon=0\), shifted by \(t^{|Z|}\) by (1). Polynomial division gives sharp onset \(\max(0,|Z|-3)\) and eventual period \(2h\).
+
+\section*{9. Literature and scope}
+
+The interaction parametrization belongs to the established theory of two-level arrays. Stufken and Tang, \href{https://arxiv.org/pdf/0708.1908}{Complete enumeration of two-Level orthogonal arrays of strength d with d+2 constraints}, Lemmas 1--6 and particularly Lemma 6, supply the high-order interaction coordinates and the exact sign constraint in the two parities. Their principal enumeration chooses representatives under extra level and column symmetries. Here the prescribed entries are attached to specific labelled interactions.
+
+The row reconstruction used by the independent search has an earlier general antecedent. See Rosenberg, \href{https://www.sciencedirect.com/science/article/pii/0012365X9591428S}{A large index theorem for orthogonal arrays, with bounds}, and its explicit restatement in Geyer, Bulutoglu and Rosenberg, \href{https://arxiv.org/pdf/1503.03910}{The LP Relaxation Orthogonal Array Polytope and its Permutation Symmetries}, Lemma 1 and Theorem 1, pp. 2--3. At strength \(m-2\), taking their reference word all negative leaves the all-positive word and its one-bit neighbours as the unevaluated variables. Their Definition 1 and Theorems 2--3 also describe the broader relaxation and its facets. We use intersections of the real relaxation with prescribed interactions. The denominator must be measured before taking any integer hull.
+
+The half-cube face structure is classical. See Green, \href{https://arxiv.org/pdf/0806.1503}{Homology representations arising from the half cube}, Theorem 2.3.6, for the faces that give the two vertex types under polarity. The proof here derives the needed hull directly. The counting lattice in Section 6 is important when comparing with work on a standard integer lattice.
+
+Period collapse for general rational polytopes is established. McAllister and Woods, \href{https://www2.oberlin.edu/faculty/kwoods/research/ep.pdf}{The minimum period of the Ehrhart quasi-polynomial of a rational polytope}, Theorem 2.2, construct prescribed period and denominator pairs. For the use of generating-function poles see Beck, Sam and Woods, \href{https://arxiv.org/pdf/math/0702242}{Maximal periods of (Ehrhart) quasi-polynomials}, Lemmas 9--10. The additional step here is to rule out cancellations when several simple-root frequencies coincide after sampling.
+
+Targeted searches covered two-level array counts, prescribed J-characteristics, orthogonal array polytopes, demicubes and their polars, spin weight polytopes, even-sum lattices, and rational Ehrhart period collapse. I did not locate the above prescribed-coordinate period classification in the works examined. This observation is not a priority determination. The threshold sum, residual hull, and progression argument are suitable points for independent mathematical review.
+
+\section*{10. Computational evidence}
+
+The pure Python program uses exact integer arithmetic. It reconstructs tables from one vertex and its neighbours, discards negative entries, checks every projection obtained by summing over a pair of bits and the total run count, and compares 71 counts for five, six and seven columns against the formula. It accepted 3,406 table occurrences across the trials. The geometry audit in 33 parameter choices evaluates raw row denominators on the proposed hull list and uses the rank of the active row constraints to identify extreme points. Completeness of the proposed list comes from the proof in Section 3.
+
+The algebraic audit checks 1,062 compatible slice sequences for \(3\le n\le20\), 154 fixed-coordinate onset examples and 2,280 arithmetic subsequences for unrestricted block lengths \(5,7,9,11,13\). The period audit forms coefficients by a derivative recurrence and takes integer finite differences. For a trial divisor \(b\) of the upper period \(2h\), it checks the \((M+1)\)-st \(b\)-step difference on \(2h(M+1)\) consecutive arguments. With the upper degree and period bounds this checks each residue polynomial at enough points to determine vanishing. The coefficient audit tests the consequences of the derived series. Only the raw table search bypasses that series altogether. The evidence also verifies both short numerators in Section 6.
+
+The accompanying files \texttt{check.py} and \texttt{evidence.json} give the algorithm and the saved exact arithmetic results. The numerical comparisons are internal consistency checks. The proofs of the period classification and the vertex denominators are independent of their outcome.
+
+\subsection*{Reproduction and scope of the checks}
+The source digest and original output are in \texttt{evidence}. Compare a run of \texttt{python3 check.py} in a separate copy with the integer fields in \texttt{evidence.json}. Timing fields may vary. The archived result is retained as evidence of that computation, independently of the arguments above.
+\begin{thebibliography}{99}
+\bibitem{st} J. Stufken and B. Tang. \href{https://arxiv.org/abs/0708.1908}{\emph{Complete enumeration of two-level orthogonal arrays of strength \(d\) with \(d+2\) constraints}}. arXiv:0708.1908.
+\bibitem{gbr} A. J. Geyer, D. A. Bulutoglu and S. J. Rosenberg. \href{https://arxiv.org/abs/1503.03910}{\emph{The LP relaxation orthogonal array polytope and its permutation symmetries}}. arXiv:1503.03910.
+\bibitem{green} R. M. Green. \href{https://arxiv.org/abs/0806.1503}{\emph{Homology representations arising from the half cube}}. arXiv:0806.1503.
+\bibitem{mw} T. B. McAllister and K. Woods. \href{https://arxiv.org/abs/math/0310255}{\emph{The minimum period of the Ehrhart quasi-polynomial of a rational polytope}}. arXiv:math/0310255.
+\bibitem{bsw} M. Beck, S. Sam and K. Woods. \href{https://arxiv.org/abs/math/0702242}{\emph{Maximal periods of (Ehrhart) quasi-polynomials}}. arXiv:math/0702242.
+\end{thebibliography}
+
+\disclosure
+\end{document}

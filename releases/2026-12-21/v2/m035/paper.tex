@@ -1,0 +1,503 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-08.md for review status.
+\newcommand{\ArticleTitle}{Eventual rounding for seven landmarks in the binary cube}
+\newcommand{\RunningTitle}{Seven landmarks in the binary cube}
+\newcommand{\SeriesLabel}{EXTREMAL COMBINATORICS  /  DISTANCE PROFILES}
+\newcommand{\ArticleStatus}{Working companion paper. The finite arithmetic is reproducible. The onset dimension and priority remain open.}
+\newcommand{\ArticleAbstract}{Choose seven words of length \(m\) to maximize the number of different vectors of Hamming distances to them. Translate the first word to zero. For every sufficiently large \(m\), each of the \(64\) possible columns of the six remaining words occurs either \(\lfloor m/64\rfloor\) or \(\lceil m/64\rceil\) times in every optimum. We prove an asymptotic gap of order \(m^5\) from all other column counts. An eventual multiaffine polynomial reduces the question to a quadratic form on a lattice. Congruences for its Fourier coefficients force rounding. In seventeen residue classes we also determine the optimal patterns up to symmetry.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{AI-ASSISTED DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad Working referee edition, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip
+ \noindent{\sffamily\small\color{Dim}\textbf{Status.} \ArticleStatus\par}
+ \ruleline}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\wh}{\widehat w}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ds}{\displaystyle}
+
+\section{Statement}
+
+For \(L=(L_0,\ldots,L_6)\) in the binary cube \(Q_m=\{0,1\}^m\), let
+\[
+        H(L)=\big|\{(d_H(Y,L_i))_{i=0}^6:Y\in Q_m\}\big|.
+\]
+Here \(d_H\) counts unequal positions. All words may be queried, including the landmarks, and distances are exact. Maximizing \(H\) over seven distinct words gives the profile complexity at the diameter of \(Q_m\) in the terminology of Beaudou et al.\ \cite[Definitions 2--3]{profiles}.
+
+Translate all words by bitwise addition of \(L_0\) modulo two. For \(z\in\{0,1\}^6\) let \(u_z\) count columns of the translated \(L_1,\ldots,L_6\) with pattern \(z\). Write \(m=64t+r\) with \(0\le r<64\). Call \(u\) \emph{rounded} when \(r\) entries equal \(t+1\) and the others equal \(t\).
+
+\begin{theorem}\label{main}
+Let \(M(m)\) be the maximum of \(H\), and \(M_{\rm out}(m)\) its maximum over histograms that are not rounded. For all sufficiently large \(m\), every maximizer has a rounded histogram. More precisely,
+\[
+      \liminf_{m\to\infty}
+      \frac{M(m)-M_{\rm out}(m)}{\lfloor m/64\rfloor^5}
+       \ \ge\ 76\,536.
+\]
+The assertions hold both for distinct landmarks and with repetitions allowed.
+\end{theorem}
+
+At \(r=0\) the optimizing histogram is eventually unique. At a general residue the theorem reduces the search to \(\binom{64}{r}\) choices and makes the optimal value eventually polynomial in \(t\) on each residue. It does not say that every such choice is optimal. We give no explicit dimension beyond which rounding holds.
+
+The proof has two steps. A volume maximization and an exact Hessian calculation put optimal histograms within bounded distance of uniformity. This leaves a discrete problem. A negative term in its objective rewards large column sums, so minimizing Euclidean distance from uniformity alone does not justify rounding. We show that any competing integer point would violate one of a small number of parity, rank and divisibility tests.
+
+\section{From profiles to a polynomial}
+
+View \(L_1,\ldots,L_6,Y\) as subsets of the coordinates after translation. Their distances determine \(|Y|\) and all six numbers \(|Y\cap L_i|\), and conversely, since
+\[
+ d_H(Y,L_i)=|Y|+|L_i|-2|Y\cap L_i|.
+\]
+One can choose independently how many ones of \(Y\) occur in each column type. With \(a_z=(1,z)\), the desired count is therefore
+\begin{equation}\label{box}
+       H(u)=\left|\left\{\sum_z y_z a_z:
+                            y_z\in\Z,\ 0\le y_z\le u_z\right\}\right|.
+\end{equation}
+Any nonnegative histogram of total \(m\) gives a list of landmarks. Positive histograms give distinct landmarks.
+
+\begin{lemma}\label{polynomial}
+When every \(u_z\) is sufficiently large, \(H(u)\) agrees with a multiaffine polynomial \(Q\) of degree seven. Its top part is
+\[
+             V(u)=\sum_{|I|=7}|\det(a_z:z\in I)|\prod_{z\in I}u_z.
+\]
+Uniformly for nonnegative integer \(u\) of sum \(m\),
+\[
+                    H(u)\le V(u)+O((m+1)^6).
+\]
+\end{lemma}
+\begin{proof}
+We give the two-point specialization of eventual polynomial growth of sumsets \cite{nr}. For a list \(b_i\) in a finitely generated abelian group \(G\), encode a choice by nonnegative pairs \((s_i,t_i)\). Retain only the lexicographically first representative at each fixed list of capacities \(s_i+t_i\) and value \(\sum_i t_i b_i\). Adding the same nonnegative list to a discarded choice and its smaller competitor shows that the discarded set is upward closed. It has finitely many minimal elements, since every infinite sequence of nonnegative tuples has a coordinatewise nondecreasing subsequence by successively extracting one in each coordinate. The intersection of any collection of the resulting orthants has thresholds \((S_i,T_i)\) given by coordinatewise maxima. At fixed capacities \(u_i\) its size is
+\[
+                \prod_i\max(0,1+u_i-S_i-T_i).
+\]
+Inclusion-exclusion yields the multiaffine polynomial once all capacities are large.
+
+For \(b_i\) of infinite order, differentiation in \(u_i\) gives the counting polynomial of the remaining list modulo \(\Z b_i\). Indeed, with the other capacities fixed, extending sufficiently far along \(b_i\) joins the occupied positions of each represented coset into a single interval. Its next increment contributes one. A multiaffine polynomial has forward difference equal to its partial derivative and independent of \(u_i\). The other capacities may be arbitrarily large, proving the polynomial identity. Finite-order directions instead saturate and have zero derivative.
+
+Iterating shows that dependent sublists give zero mixed derivative. Contracting seven independent \(a_z\) leaves a finite quotient of \(\Z^7\). The remaining columns generate it because the full list contains \(a_0\) and all \(a_{e_i}\). Sufficiently large capacities fill that quotient, of size the absolute determinant. This proves the formula for \(V\).
+
+The zonotope \(Z(u)=\sum_z[0,u_z a_z]\) has volume \(V(u)\). Adding a segment increases volume by its length times the projected volume perpendicular to it, by integration along parallel lines. Iteration gives precisely the determinant expansion. Put disjoint half-open unit cubes at the attainable points of \eqref{box}. Their union lies in \(Z(u)+[0,1]^7\). Since the coordinate directions are \(a_0\) and \(a_{e_i}-a_0\), a translate of \(Z(u)\) with seven extra units on \(a_0\) and one on each \(a_{e_i}\) covers this sum. Expanding the resulting volume proves the uniform bound, including histograms on the boundary.
+\end{proof}
+
+\section{The Hessian in three numbers}
+
+An invertible linear transformation sends \(a_z\) to \((1,\one-2z)\). Reversing an individual generator translates its set of bounded sums. We may thus regard the \(64\) types as antipodal sign pairs. Choose the unique representative with an even number of minus signs. The resulting set
+\[
+            X=\{x\in\{-1,1\}^7:\prod_i x_i=1\}
+\]
+is a group under componentwise multiplication. Signed coordinate permutations act transitively on the pairs, preserving \(H\), hence \(Q\) by polynomial identity and each homogeneous part of \(Q\). At a uniform point their derivatives along vectors of sum zero vanish.
+
+Let \(B=D^2V(\one)\). Its diagonal vanishes. The value \(B_j\) at two distinct pairs depends only on their folded distance \(j\), the lesser of their Hamming distance and its complement to seven. To compute it, fix the first column at \(a_0\) and the second at \(a_b\), where \(b\) has its first \(j\) bits equal to one. Subtracting \(a_0\) from the other columns reduces the determinant to order six. We need the absolute determinants with first column \(b\) and five additional unordered binary words distinct from \(0,b\).
+
+\begin{table}[htbp]\centering
+\begin{tabular}{@{}r r r r@{}}
+\toprule
+Absolute determinant & \(j=1\) & \(j=2\) & \(j=3\)\\ \midrule
+0 & 3\,133\,850 & 2\,708\,146 & 2\,530\,286\\
+1 & 2\,587\,392 & 2\,452\,870 & 2\,410\,824\\
+2 & 647\,424 & 992\,560 & 1\,117\,200\\
+3 & 77\,184 & 198\,410 & 231\,576\\
+4 & 23\,232 & 94\,240 & 138\,192\\
+5 & 1\,920 & 14\,046 & 21\,480\\
+6 & 0 & 9\,040 & 16\,752\\
+7 & 0 & 1\,110 & 2\,400\\
+8 & 0 & 520 & 2\,076\\
+9 & 0 & 60 & 216\\
+\midrule
+\(B_j\) & \(4\,216\,320\) & \(5\,547\,120\) & \(6\,135\,984\)\\
+\bottomrule
+\end{tabular}
+\caption{Unordered completions of two fixed columns. The final line is the sum of magnitudes with multiplicity.}\label{dettable}
+\end{table}
+
+Here is the finite recurrence underlying Table~\ref{dettable}. Start at rank one with \(v=b\) of multiplicity one. For each vector \(v\) of maximal minors of rank \(h\) and each nonzero binary word \(y\), calculate the new minors
+\[
+ v'_{i_1\cdots i_{h+1}}=
+       \sum_{a=1}^{h+1}(-1)^{h+1-a}
+       v_{\{i_1,\ldots,i_{h+1}\}\setminus\{i_a\}}\, y_{i_a},
+       \qquad i_1<\cdots<i_{h+1}.
+\]
+This is expansion in the appended column. Discard zero vectors, which can no longer reach full rank. Orient each remaining vector by making its first nonzero entry positive and aggregate multiplicities. Subsequent steps are linear up to sign. The numbers of states at ranks two to five are respectively
+\[
+ \begin{array}{c|rrrr}
+ j=1&31&285&910&700\\
+ j=2&46&625&2820&3143\\
+ j=3&52&784&3803&4365 .
+ \end{array}
+\]
+At rank six divide the counts by \(5!\) and obtain the zero bin by subtraction from \(\binom{62}{5}\). Repeated columns have zero determinant.
+
+Two checks are useful. Reduction modulo two gives \(\prod_{i=1}^5(64-2^i)/5!\) odd determinants for each \(j\). Also \(M=\sum_{y\in\{0,1\}^6} yy^{\mathsf T}=16(I+J)\), where \(J\) is the all-ones matrix. Cauchy--Binet identifies the sum of squares of the determinants with the coefficient of \(s\) in \(\det(M+sbb^{\mathsf T})\). This coefficient equals \(16^5 j(7-j)\).
+
+The characters of \(X\) are \(\chi_S(x)=\prod_{i\in S}x_i\), indexed without duplication by even subsets of \([7]\). With \(A_i\) denoting adjacency at folded distance \(i\), Table~\ref{dettable} gives
+\[
+             B=6\,135\,984(J-I)-1\,919\,664 A_1-588\,864 A_2 .
+\]
+On a character of size \(h\), the eigenvalues of \(A_1,A_2\) are \(7-2h\) and \(((7-2h)^2-7)/2\), by flipping one or two signs. Global reversal preserves each even character. On the subspace of sum zero we obtain
+\begin{equation}\label{eigen}
+    \begin{array}{c|rrr}
+           h&2&4&6\\\hline
+           \text{eigenvalue of }-B&12\,483\,840&2\,449\,728&1\,837\,440\\
+           \text{multiplicity}&21&35&7 .
+     \end{array}
+\end{equation}
+
+\section{A bounded integer problem}
+
+Put \(p=\one/64\). On the simplex of histograms of total one, \(V^{1/7}\) is concave by Brunn--Minkowski \cite{klain}, since a convex combination of capacities gives the corresponding Minkowski combination of zonotopes. Averaging over the transitive group puts a maximum at \(p\). By \eqref{eigen} and homogeneity the tangent Hessian of \(V\) is negative definite there. This maximum is locally strict and hence unique, since a second maximizer would give a constant segment for \(V^{1/7}\).
+
+\begin{lemma}\label{proximity}
+Histograms giving \(M(m)\) or \(M_{\rm out}(m)\) satisfy \(\|u-mp\|=O(1)\).
+\end{lemma}
+\begin{proof}
+Each problem has comparison points \(mp+O(1)\). For the first use any rounded choice. For the second use \(t\one+w\) with the first two entries of \(w\) equal to \(r+1,-1\) and the rest zero. Both have full support for large \(t\). Their counts are \(m^7 V(p)+O(m^6)\). The uniform bound of Lemma~\ref{polynomial}, compactness and uniqueness force \(u/m\to p\) in either problem. In particular all maximizers eventually lie in the polynomial region.
+
+The Hessians of \(m^{-7}Q(mz)\) converge uniformly to \(D^2V(z)\) near \(p\). All tangent first derivatives at \(p\) vanish by transitivity. Taylor's theorem gives constants \(C_1,C_2>0\) with
+\[
+  C_1 m^5\|u-mp\|^2\le Q(mp)-Q(u)
+              \le C_2 m^5\|u-mp\|^2
+\]
+whenever \(u/m\) is sufficiently close to \(p\) and \(m\) is large. Comparing to the indicated points gives the result.
+\end{proof}
+
+Write \(u=t\one+w\) and \(\sum_x w_x=r\). By Lemma~\ref{proximity}, only finitely many offsets need be considered. At each residue the first possibly varying coefficient of \(Q(t\one+w)\) is that of \(t^5\), with variable part \(\tfrac12 w^{\mathsf T}B w\). Indeed first derivatives of every homogeneous part at \(\one\) are constant vectors. The only second derivative at that order comes from \(V\).
+
+Define
+\[
+ \begin{aligned}
+    L&=\sum_x w_x^2, &\wh_S&=\sum_x w_x\chi_S(x),\\
+    c_{ij}&=\wh_{\{i,j\}}, &d_S&=\wh_S\quad(|S|=4),\\
+    p_i&=\wh_{[7]\setminus\{i\}}=\sum_x w_x x_i .
+ \end{aligned}
+\]
+The \(p_i\) are column sums, separate from the uniform point \(p\). Put \(U=\sum_{i<j}c_{ij}^2\), \(T=\sum_{|S|=4}d_S^2\) and \(P=\sum_i p_i^2\). Parseval gives
+\begin{equation}\label{parseval}
+                 64L=r^2+U+T+P.
+\end{equation}
+Substitution into \eqref{eigen} gives, up to a constant depending on \(r\),
+\[
+             -64 w^{\mathsf T}B w=192\E(w)+\mathrm{const}(r),
+       \qquad \E(w)=aL+bU-cP,
+\]
+where
+\begin{equation}\label{abc}
+           (a,b,c)=(816\,576,52\,261,3\,189).
+\end{equation}
+
+\begin{theorem}[Integer gap]\label{gap}
+For each \(0\le r<64\) there is a zero-one vector \(w_*\) of sum \(r\) such that every integer vector \(w\) of that sum with at least one entry outside \(\{0,1\}\) satisfies
+\[
+                 \E(w)-\E(w_*)\ge16c=51\,024.
+\]
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+The coefficient of \(t^5\) in the difference of the witness and any such competitor is at least \((192/128)\cdot16c=76\,536\). All relevant offsets form a finite set, so the lower-order remainder is uniformly \(O(t^4)\). This proves the bound for both optimization problems. The maximum of finitely many polynomials eventually equals one of them on each residue, proving the polynomial assertion as well.
+\end{proof}
+
+\section{The witnesses and a bound for the fourth level}
+
+We now prove Theorem~\ref{gap}. Replacing \(w\) by \(\one-w\) negates its nonconstant Fourier coefficients and changes \(L\) by \(64-2r\), so differences of energies are unchanged. We may take \(0\le r\le32\), using complementary witnesses at other residues. If \(w\) is not zero-one then
+\[
+        L=r+2s,\qquad s\ge1,
+\]
+since every integer \(w_x(w_x-1)\) is even and nonnegative.
+
+We give the witnesses explicitly. Represent \(x\) by the integer in \([0,127]\) whose bit \(i-1\) is set exactly when \(x_i=-1\). Each mask in Table~\ref{base} has even weight. All the displayed sets have \(U=0\), verified by summing the products of the seven signs in pairs.
+
+\begin{table}[htbp]\centering
+\small
+\begin{tabular}{@{}r p{.877\linewidth}@{}}
+\toprule
+\(n\) & Masks of \(A_n\)\\\midrule
+8 & 0, 85, 102, 51, 120, 45, 30, 75\\
+12 & 68, 9, 18, 90, 75, 23, 46, 92, 71, 113, 29, 0\\
+16 & 0, 24, 40, 48, 3, 27, 43, 51, 5, 29, 45, 53, 6, 30, 46, 54\\
+20 & 0, 10, 20, 33, 39, 46, 48, 51, 54, 60, 66, 85, 86, 96, 101, 102, 108, 114, 120, 123\\
+24 & 9, 10, 12, 17, 18, 20, 34, 36, 40, 48, 58, 60, 66, 68, 72, 80, 90, 92, 96, 102, 105, 113, 120, 126\\
+28 & 0, 5, 6, 9, 15, 17, 29, 36, 39, 40, 46, 53, 58, 60, 68, 72, 77, 78, 83, 86, 92, 96, 99, 101, 105, 111, 116, 125\\
+32 & All even-weight masks below 64.\\\bottomrule
+\end{tabular}
+\caption{Base sets for the rounded witnesses. The order matters only for \(A_8\).}\label{base}
+\end{table}
+
+Take the first \(r\) entries of \(A_8\) for \(0\le r\le8\), and \(A_r\) whenever available thereafter. At other residues use the set \(A_n\triangle D\) in the following list, with \(\triangle\) denoting symmetric difference. The witness \(w_*\) is its indicator.
+\[
+\begin{array}{rrl@{\qquad}rrl@{\qquad}rrl}
+ r&n&D&r&n&D&r&n&D\\\hline
+9&8&\{3\}&17&16&\{9\}&25&24&\{0\}\\
+10&12&\{68,46\}&18&16&\{9,18\}&26&24&\{0,106\}\\
+11&12&\{46\}&19&20&\{10\}&27&28&\{58\}\\
+13&12&\{3\}&21&20&\{34\}&29&32&\{0,15,51\}\\
+14&16&\{0,27\}&22&24&\{9,113\}&30&32&\{0,15\}\\
+15&16&\{0\}&23&24&\{9\}&31&32&\{0\}
+\end{array}
+\]
+
+For arbitrary integer \(w\) put \(n_i=\sum_{x_i=-1}w_x\). Then
+\begin{equation}\label{mod4}
+                 c_{ij}\equiv r-2(n_i+n_j)\pmod4.
+\end{equation}
+Consequently \(U\ge U_0\), where \(U_0\) is \(21\) for odd \(r\), \(36\) for \(r\equiv2\pmod4\), and zero otherwise. In the middle case the two parity classes of the \(n_i\) contain at least nine same-class pairs altogether, each contributing at least four.
+
+Suppose, toward a contradiction, that \(\E(w)-\E(w_*)<16c\). Let \(U_*,P_*\) denote the values on the chosen witness. Define
+\[
+ H_r=16+\left\lfloor 64(r+2)-r^2-U_0-P_*
+                         -\frac{2a+b(U_0-U_*)}{c}\right\rfloor .
+\]
+Substitute \eqref{parseval} into the energy difference, and use
+\(2a/c-128>384\) and \(1+b/c>52/3\). We obtain
+\begin{equation}\label{budget}
+        T\le H_r-384(s-1)-\left\lfloor\frac{52}{3}(U-U_0)\right\rfloor .
+\end{equation}
+The floor gives a valid weak bound even when the right side before taking integer parts is integral.
+
+\begin{table}[htbp]\centering
+\setlength{\tabcolsep}{5pt}\small
+\begin{tabular}{@{}rrrr@{\qquad}rrrr@{\qquad}rrrr@{}}
+\toprule
+\(r\)&\(U_*\)&\(P_*\)&\(H_r\)&\(r\)&\(U_*\)&\(P_*\)&\(H_r\)&\(r\)&\(U_*\)&\(P_*\)&\(H_r\)\\\midrule
+0&0&0&\(-369\)&11&21&87&106&22&36&396&123\\
+1&21&7&\(-334\)&12&0&64&191&23&21&391&162\\
+2&36&12&\(-293\)&13&21&87&186&24&0&384&207\\
+3&45&15&172&14&36&204&91&25&21&455&130\\
+4&48&16&642&15&21&231&114&26&36&492&91\\
+5&45&15&284&16&0&256&143&27&21&247&362\\
+6&36&12&\(-69\)&17&21&295&114&28&0&192&447\\
+7&21&7&2&18&36&332&91&29&45&847&172\\
+8&0&0&79&19&21&215&250&30&36&908&\(-293\)\\
+9&21&7&98&20&0&192&319&31&21&967&\(-334\)\\
+10&36&76&59&21&21&247&266&32&0&1024&\(-369\)\\
+\bottomrule
+\end{tabular}
+\caption{The witness statistics and the upper bound for \(T\) at \(s=1,U=U_0\).}\label{budgettable}
+\end{table}
+
+Negative entries in Table~\ref{budgettable} immediately exclude \(0,1,2,6,30,31,32\). At odd \(r\), all \(35\) coefficients \(d_S\) are odd, so \(T\ge35\), excluding \(7\) as well. Only \(4,28\) permit \(s=2\). No case permits \(s\ge3\).
+
+\section{Integrality and pair coverage}
+
+A single test supplies all needed congruences. Extend Fourier inversion from even rows to the full cube by using the odd-degree polynomial
+\[
+            F(x)=\sum_{S\ \rm even}\wh_S\,\chi_{[7]\setminus S}(x).
+\]
+On even rows \(F(x)=64w_x\). On the remaining rows it is \(-64w_{-x}\). Write \(x_i=1-2y_i\). The coefficient of \(\prod_{i\in I}y_i\) is \((-2)^{|I|}\sum_{S\cap I=\varnothing}\wh_S\) over even \(S\). Every coefficient is a signed sum of values at zero-one vectors, by finite differences. Hence
+\begin{equation}\label{criterion}
+    \sum_{\substack{S\ {\rm even}\\S\cap I=\varnothing}}\wh_S
+             \equiv0\pmod{2^{6-|I|}}\qquad (|I|\le5).
+\end{equation}
+These conditions are sufficient as well for integer Fourier data to invert to integers, because terms of degrees six and seven already have coefficients divisible by \(64\). Taking \(I\) to be the complement of a four-set gives
+\begin{equation}\label{four}
+               d_S\equiv-r-\sum_{\{i,j\}\subset S}c_{ij}\pmod8.
+\end{equation}
+
+\begin{lemma}\label{coverage}
+Suppose an integer function \(f\) on \(X\) has sum \(n\in\{8,16,24\}\) and all its pair correlations vanish. Its degree-four coefficients are multiples of eight. If at most three of these multiples are odd after division by eight, then \(n=16\) and every multiple is even. If all degree-four coefficients vanish, then each column sum is \(16\) modulo \(32\).
+\end{lemma}
+\begin{proof}
+The divisibility is \eqref{four}. Take the complementary triples of the four-sets on which the quotient by eight is odd. For a pair \(I\), \eqref{criterion} modulo \(16\) says that the number of these triples covering it has parity \(n/8\). Odd coverage of all \(21\) pairs requires at least seven triples. Nonempty even coverage requires at least four, since each of the three pairs in a first triple needs a different second triple. Thus the stated hypothesis leaves \(n=16\) and no selected triples. If all degree-four coefficients vanish, the singleton condition in \eqref{criterion} gives \(p_i(f)\equiv-n\pmod{32}\).
+\end{proof}
+
+\section{Exclusion of the remaining residues}
+
+We apply \eqref{budget} in four cases. Except at \(r=3\) it suffices to replace \(52/3\) by \(17\). A coordinate sign switch of product one preserves \(X\), the total, and every squared sum in the objective. For odd \(r\), switching with signs \((-1)^{n_i}\) makes all \(n_i\) even, since their sum was even and each switched total becomes \(r-n_i\). By \eqref{mod4} all resulting \(c_{ij}\) are \(r\) modulo four.
+
+\subsection{The small residues 3, 4 and 5}
+
+The signed Gram matrix \(G=\sum_x w_x xx^{\mathsf T}\) has diagonal \(r\) and off-diagonal \(c_{ij}\). Its number of positive eigenvalues is at most \(r+s\). Indeed \(\sum_x|w_x|\le L=r+2s\), so the positive weight is at most \(r+s\), and the form is nonpositive on the orthogonal complement of the positively weighted rows.
+
+At \(r=3\), \(U\ge29\) gives \(T\le172-\lfloor416/3\rfloor=34\), impossible. Thus \(U=21\), since odd squares increase from one to at least nine. After switching, \(G=4I-J\) has six positive eigenvalues, exceeding four. At \(r=5\) only \(U=21,29\) remain. The former gives \(G=4I+J\). The latter changes one symmetric pair from \(1\) to \(-3\). This matrix is still positive definite, since \(4I-4(e_i e_j^{\mathsf T}+e_j e_i^{\mathsf T})\) is positive semidefinite with kernel spanned by \(e_i+e_j\), where \(J\) is positive. Both have seven positive eigenvalues, exceeding six.
+
+For \(4\mid r\), the possibilities \(U<32\) are \(0,16,24\). If all parity labels agree, the correlations are multiples of four. If they differ, each opposite-label pair contributes at least four. Only a one-six split has fewer than eight such pairs, giving \(U=24\) below the cutoff. At \(r=4,s=2\) equation \eqref{budget} leaves only \(U=0\), giving seven positive eigenvalues, exceeding six. At \(s=1\), the three possibilities give \(7,6,6\) positive eigenvalues, all exceeding five. For \(U=16\) there is one pair of magnitude four. For \(U=24\) the off-diagonal part is a signed star with six edges of magnitude two and nonzero eigenvalues \(\pm2\sqrt6\).
+
+Finally at \(r=4,s=1,U\ge32\), all \(|p_i|\) are even and at most six. Equality for all seven would force every row with nonzero weight to agree up to sign with the sign vector of the column sums. Only one of these two opposite rows belongs to \(X\), inconsistent with \(r=4,L=6\). Hence \(P\le6\cdot36+16=232\), and
+\[
+       \E(w)-\E(w_*)\ge2a-16b-c(232-16)=108\,152>16c.
+\]
+
+\subsection{Multiples of four from 8 onward}
+
+At \(r=8,16,24\), the bound \(H_r\le207\) excludes \(U\ge16\). With \(U=0\), \eqref{four} makes the \(d_S\) multiples of eight. At most three are nonzero and each has magnitude eight. Lemma~\ref{coverage} forces \(r=16\), all \(d_S=0\), and \(P\ge7\cdot16^2>64L\), contradicting \eqref{parseval}.
+
+At \(r=12,20,28\), the bound is at most \(447\). For \(U=0\), equation \eqref{four} makes all \(35\) coefficients four modulo eight, requiring \(T\ge560\). For \(U=16\) this still holds on the \(25\) sets missing at least one endpoint of the exceptional pair, so \(T\ge400\) while \eqref{budget} gives \(T\le175\). For \(U=24\), each of the \(20\) four-sets containing the centre of the star has three incident correlations of magnitude two. Its coefficient is two modulo four. Thus \(T\ge80\), whereas \eqref{budget} gives \(T\le39\). Larger \(U\) starts at \(32\), giving a negative bound.
+
+\subsection{Residues two modulo four}
+
+Here \(H_r\le123\), so \(U\ge44\) is impossible. A three-four parity split gives nine same-class pairs. Every other split gives at least eleven. Increasing a squared correlation above its minimum at a three-four split costs at least \(16\). Hence \(U=36\), with within-class correlations \(\pm2\) and zero across classes.
+
+There are \(19\) four-sets with zero or two members of the three-element class. Each has an even number of within-class pairs, so its coefficient is two modulo four by \eqref{four}. The other \(16\) coefficients are multiples of four. Thus \(T\ge76\), excluding \(r=10\).
+
+In any triangle within one class, the sum of its correlations is six modulo eight when the product of their signs is positive, and two otherwise. Add a vertex of the other class. By \eqref{four}, a positive product at \(r=14,22\), or a negative product at \(r=18,26\), would force a coefficient four modulo eight. At least three choices of the extra vertex give a cost of \(48\) beyond \(76\), exceeding \(123\). Set \(\epsilon=1\) at \(14,22\), and \(\epsilon=-1\) at \(18,26\). By sign switches all edges within each class can be made \(-2\epsilon\). First fix the edges incident to a chosen vertex, then use the triangle products on the remaining edges. Negating all switches if necessary gives product one.
+
+Add weight \(\epsilon\) at the all-plus row and at the row negative precisely on the four-element class. The resulting \(f\) has zero pair correlations and sum \(16\) or \(24\). Each \(d_S\) changes by at most two and becomes divisible by eight. At \(14,18,26\) the bound \(T\le91\) forces \(T=76\), since the next increment costs at least \(16\). All new coefficients vanish. At \(22\), the bound of \(123\) permits at most one old coefficient of magnitude at least six, each such occurrence costing at least \(32\) extra. Any new nonzero coefficient therefore stands alone and has magnitude eight. Lemma~\ref{coverage} excludes sum \(24\). At sum \(16\) the vanishing implies \(|p_i(w)|\ge14\), contradicting \(7\cdot14^2>64\cdot20\ge64L\).
+
+\subsection{Odd residues from 9 onward}
+
+Write \(r=4q+\delta\) with \(\delta=\pm1\) and apply the parity switch. All correlations equal \(\delta\) modulo four. Since \(35\le T\le362\), equation \eqref{budget} permits at most two exceptions to \(c_{ij}=\delta\). Every exception is \(-3\delta\). If there are \(j\) such pairs then \(U=21+8j\).
+
+For even \(q\) the bound is at most \(162\), so \(j=0\) because \(162-136<35\). Equation \eqref{four} gives \(d_S=\delta\bmod8\). A deviation from \(\delta\) costs at least \(48\) above the baseline of one. At most two deviations are possible, each by eight. Subtract weight \(\delta\) at the all-plus row. The result has zero pair correlations and sum \(8,16\) or \(24\). Lemma~\ref{coverage} forces sum \(16\) and all new degree-four coefficients zero. Thus \(|p_i(w)|\ge15\), incompatible with \(7\cdot15^2>64\cdot19\ge64L\).
+
+For odd \(q\), \eqref{four} gives \(d_S\equiv\delta+4\pmod8\) on every four-set avoiding the exceptional pairs. Each pair is contained in ten four-sets. Hence
+\[
+                   T\ge35+8(35-10j).
+\]
+For \(j=1,2\), the lower bounds \(235,155\) exceed the respective upper bounds \(226,90\). At \(j=0\), only \(r=27\) permits \(T\ge315\).
+
+In this last case \(s=1\), all \(c_{ij}=-1\), and \(d_S=3\bmod8\). Since \(T\le362\), at most two coefficients can differ from \(3\), each changing to \(-5\). For every pair the left side of \eqref{criterion} before any deviations is \(27-10+5\cdot3=32\). The complementary triples of the deviations must therefore cover every pair an even number of times. As in Lemma~\ref{coverage}, there can be none. For each singleton, \eqref{criterion} now gives
+\[
+             p_i\equiv-27+15-15\cdot3=7\pmod{32}.
+\]
+As \(|p_i|\le L=29\), the only possibilities are \(7,-25\). This gives \(P=343+576k\) for an integer \(k\), incompatible with
+\[
+             P=64\cdot29-27^2-21-315=791 .
+\]
+This exhausts the residues and proves Theorem~\ref{gap}.\hfill\qedsymbol
+
+\section{The optimizing patterns in seventeen residues}\label{patterns}
+
+When the number of exceptional columns is small, the same calculation resolves the choice among rounded patterns. For a rounded histogram put \(k=\min(r,64-r)\). The \emph{exceptional set} \(C\subset X\) consists of the \(k\) types with larger multiplicity when \(r\le32\), and of the \(k\) with smaller multiplicity otherwise. The symmetry group acts by permuting the seven sign coordinates and multiplying by an even sign vector, or equivalently by permuting the seven mask positions and adding an even mask modulo two.
+
+\begin{theorem}\label{sharp}
+For all sufficiently large \(m\) with \(0\le r\le8\) or \(56\le r<64\), the optimal histograms form one orbit. Up to the above symmetries their exceptional sets are precisely the \(k\)-subsets of \(A_8\) in Table~\ref{base}, with one condition at \(k=4\). In that case the bitwise sum modulo two of the four masks must be nonzero.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{main} we need only compare rounded patterns. For a sum or difference of \(k\) unit masses at a uniform point, the variable term of degree five is
+\[
+                 \sum_{\{x,y\}\subset C} B_{\operatorname{dist}(x,y)} ,
+\]
+where distance is folded. The strict inequalities \(B_3>B_2>B_1\) show that every pair should have folded distance three whenever possible. The set \(A_8\) achieves this simultaneously for all pairs. For even masks it is equivalent to ordinary Hamming distance four.
+
+We show that every such set is contained in a symmetric copy of \(A_8\). For a nonempty set, translate one member to zero. The others have weight four, and the complements of their supports are triples on seven points meeting pairwise in exactly one point. If three of these triples pass through a common point, the three pairs outside it partition the other six points. Every further triple must choose one point from each pair. Such choices are three-bit strings, and a pair of them must differ in two bits. All strings of one parity give a completion to four such choices, unique up to swaps within the pairs once one choice is present.
+
+If there is no point on three triples, each triple meets the others in different points, so there are at most four. With four, the six pairwise intersections are distinct. Add the seventh point together with the intersection of the first two triples and the intersection of the last two. This new triple meets each old one once and creates a concurrent triple of triples. With three nonconcurrent triples, take the three points lying on just one each to make a fourth. With only two, add the common point together with the two unused points. Zero or one triple extends immediately. This proves extendibility and uniqueness of the completed configuration up to a permutation. The seven nonzero masks of \(A_8\) exhibit one completion.
+
+As binary vectors the eight masks form a three-dimensional subspace with basis \(85,102,120\). The seven coordinate columns in this basis are all the nonzero vectors of \(\mathbf F_2^3\). Every invertible linear transformation therefore acts by permuting the columns, and translations by members of \(A_8\) supply its affine group. This group acts transitively on ordered triples of distinct points, since two distinct nonzero differences are independent over \(\mathbf F_2\). Taking complements within \(A_8\) handles \(5\le k\le8\). At \(k=4\) there are two orbits, affine planes and affine bases, distinguished by the sum of the four masks.
+
+To decide between the two, write \(u=z\one+\sigma\one_C\) with \((z,\sigma)=(t,1)\) for the smaller residues and \((t+1,-1)\) for the larger. By multiaffinity,
+\[
+                Q(u)=\sum_{I\subseteq C}\sigma^{|I|}
+                          (\partial_I Q)(z\one).
+\]
+Terms with fewer than four indices agree between the two orbits by transitivity. The fourth mixed derivative has leading term \(z^3(\partial_C V)(\one)\) and sign \(\sigma^4=1\). The relevant sums are
+\[
+  \begin{array}{llr}
+  \text{Type}& C &(\partial_C V)(\one)\\\hline
+  \text{affine plane}&0,85,102,51 &44\,544\\
+  \text{affine basis}&0,85,102,120&48\,848 .
+  \end{array}
+\]
+For completeness, append three further distinct masks outside \(C\) in increasing order. For each nonzero mask \(v\), its six-bit column has entry in position \(i\) equal to the exclusive-or of bits \(0\) and \(i\), \(1\le i\le6\). Subtract the zero column of the lifted configuration from the other six and expand as in Table~\ref{dettable}. The counts for absolute determinant \(0,\ldots,9\) on the \(\binom{60}{3}\) choices are
+\[
+ \begin{array}{c|rrrrr}
+ &0&1&2&3&4\\\hline
+ \text{plane}&16428&0&13952&0&3328\\
+ \text{basis}&8836&11756&8500&2196&2040\\\hline
+ &5&6&7&8&9\\\hline
+ \text{plane}&0&384&0&128&0\\
+ \text{basis}&316&396&60&112&8
+ \end{array}
+\]
+The affine basis thus gives \(4\,304 z^3+O(z^2)\) more profiles. This proves the stated choice at both residues.
+\end{proof}
+
+\section{Independent arithmetic checks}
+
+Run \texttt{python3 -IB check.py} to reproduce \texttt{check.json}. The program uses only integer arithmetic and the Python standard library. It constructs Table~\ref{dettable} from the recurrence without a determinant cutoff, checks both independent moments, computes the character spectrum, and constructs the \(33\) witnesses and Table~\ref{budgettable} from the masks. It tests \eqref{criterion} on point masses and the numerical inequalities separating the cases above. For Theorem~\ref{sharp} it expands determinants in three prescribed columns, independently of the exterior recurrence. It also verifies that all sets at mutual distance four through zero extend to size eight. The numbers at sizes one through eight are \(1,35,315,945,1050,630,210,30\). The analytic reduction, rank arguments and exhaustion of the cases are proofs in the text. The finite checks use no assumption that the search for a good witness was exhaustive.
+
+\begin{thebibliography}{9}
+\bibitem{profiles}
+L.~Beaudou, J.~Bok, F.~Foucaud, D.~A.~Quiroz and J.-F.~Raymond,
+\href{https://arxiv.org/abs/2501.08895}{Profile and neighbourhood complexity of graphs excluding a minor and tree-structured graphs}, arXiv:2501.08895, Definitions 2--3.
+\bibitem{klain}
+D.~A.~Klain, \href{https://arxiv.org/abs/1005.1409}{On the equality conditions of the Brunn--Minkowski theorem}, arXiv:1005.1409, equation (1).
+\bibitem{nr}
+M.~B.~Nathanson and I.~Z.~Ruzsa,
+\href{https://doi.org/10.5802/jtnb.374}{Polynomial growth of sumsets in abelian semigroups},
+\emph{Journal de Théorie des Nombres de Bordeaux} \textbf{14} (2002), 553--560, Theorem 2.
+\end{thebibliography}
+
+\end{document}

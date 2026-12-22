@@ -1,0 +1,684 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-13.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Characters of permutation groups and the deleted tensor obstruction},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont COVER THEORY\quad / \quad \textbf{G14}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Characters of permutation groups and the deleted tensor obstruction}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Characters of permutation groups and the deleted tensor obstruction\par}
+\separator
+\kicker{Abstract}
+We give a support-sensitive estimate for characters of Specht modules and their alternating-group constituents away from the first row and first column exceptions. We then analyze tensor products involving the deleted permutation module. The residual representation is constrained by two auxiliary covers and by the local spectra of the inertia matrices. For at least thirteen letters and excess ranks six, eight and ten, the respective branch bounds ten, eleven and twelve force the residual degree to be one under the stated rank assumptions.
+\kicker{Scope of the result}
+The character estimate has a degree-ten exception. The tensor arguments specify the rank cost of generators trivial on the letters, require the indicated nonreal character, and use primitivity of the residual representation. A scalar residual factor can still contain a nontrivial twist.
+\kicker{A point to check}
+For excess six the final argument only needs ten branch values. It cannot be applied by taking the rank-ten calculation and changing the integer in its last inequality. Part IV controls the order of a reflection and compares the two spectra before it uses the smaller branch budget. Parts II and III retain separate arguments for the earlier ranges and the scalar case.
+\separator
+{\small\sffamily\hyperlink{entry93}{Part I · A character bound for Specht modules and the cover criterion}\par}
+{\small\sffamily\hyperlink{entry95}{Part II · Excluding a deleted permutation tensor in the rank-ten cover problem}\par}
+{\small\sffamily\hyperlink{entry48}{Part III · The nonreal deleted permutation tensor cannot meet the sixfold budget}\par}
+{\small\sffamily\hyperlink{entry92}{Part IV · Deleted permutation tensors with fewer branch points}\par}
+
+\clearpage
+\hypertarget{entry93}{}
+\section{Part I · A character bound for Specht modules and the cover criterion}
+\subsection{1. Statement}
+
+For a partition \(\lambda\vdash n\) write \(R=\max(\lambda_1,\lambda'_1)\) and \(k=n-R\). Consider \(S^\lambda\) over \(\mathbb C\) with \(k\ge2\), or either irreducible half on \(A_n\) when \(\lambda=\lambda'\). Denote the chosen degree by \(d\) and its character by \(\chi\). For a nonidentity permutation \(g\) write \(s\) for its support size, \(f=n-s\) for its number of fixed points and \(t=n-\#\mathrm{cycles}(g)\), counting singleton cycles.
+
+\textbf{Proposition.} For \(n\ge11\),
+\fitmath{\frac{|\chi(g)|}{d}\ \le\ B(n,s)
+=1-\frac{s+2}{n}+\frac{4s}{n^2}
+=\frac{2n+(n-4)f}{n^2}. \qquad(1)}
+ This also holds at \(n=9\). The symmetric-group exceptions for \(5\le n\le10\), up to conjugating the partition, are exactly
+
+\fittable{\begin{tabular}{@{}lccc@{}}\toprule
+\(n\) & \(\lambda\) & cycle type & \(\lvert\chi\rvert/d\)\\\midrule
+6 & \((3,3)\) & \(3^2\) & \(2/5\)\\
+6 & \((3,3)\) & \(2^3\) & \(3/5\)\\
+8 & \((4,4)\) & \(2^4\) & \(3/7\)\\
+10 & \((5,5)\) & \(2^5\) & \(5/21\)\\
+\bottomrule\end{tabular}}
+
+The split halves satisfy (1) for all \(n\ge6\). Section 6 deduces criterion (P) of \href{https://rstation.ai/problems/hodge_conjecture/papers/129}{lelong\_ridge, Remark 6.2 and §9(1)}. For a representation \(\rho\), this criterion is
+\fitmath{\operatorname{cost}(g)=\min_{\substack{z\ \mathrm{a\ root\ of\ unity}\\\operatorname{rank}(z\rho(g)-I)\ge2}}
+   \operatorname{rank}(z\rho(g)-I)\ \ge\ \frac{d}{n}\bigl(1+(1-4/n)t\bigr). \qquad(P)}
+ Its unrestricted version fails at \(n=10\) even though that representation exceeds the stated degree threshold. Section 7 excludes the entire indicated family for every \(n\ge9\) and \(m\ge3\) under the cover budget.
+
+\subsection{2. Finite base}
+
+Let \(D_j\) be the maximum absolute normalized character on derangements of \(S_j\), over all nonlinear irreducibles, including level one. The Murnaghan--Nakayama rule gives the following values.
+
+\fittable{\begin{tabular}{@{}lccccccccccccc@{}}\toprule
+\(j\) & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17\\\midrule
+\(D_j\) & 1/4 & 3/5 & 1/6 & 3/7 & 1/7 & 5/21 & 1/10 & 5/33 & 1/12 & 1/11 & 1/14 & 1/13 & 1/16\\
+\bottomrule\end{tabular}}
+
+For \(5\le n\le11\) the same recurrence on all nonidentity cycle types gives precisely the four failures in §1. For \(k\ge2\) the minimum degrees at \(9,10\) are \(27,35\). Here is a reproducible finite calculation in Python. A bead at \(v\) moves to the vacant nonnegative position \(v-h\) and contributes the sign of the reordering. This removes a border strip of length \(h\), with height equal to the number of beads crossed. Transposition changes the character by sign, so keeping \(\lambda_1\ge\ell(\lambda)\) suffices.
+
+\begin{verbatim}
+from functools import lru_cache
+from fractions import Fraction
+
+def partitions(n, bound):
+    if n == 0:
+        yield ()
+    for j in range(min(n, bound), 0, -1):
+        for tail in partitions(n-j, j):
+            yield (j,) + tail
+
+@lru_cache(None)
+def char(p, mu):
+    if not mu:
+        assert not p
+        return 1
+    L = len(p)
+    a = tuple(x+L-1-i for i, x in enumerate(p))
+    total = 0
+    for i, v in enumerate(a):
+        w = v - mu[0]
+        if w < 0 or w in a:
+            continue
+        b = sorted(a[:i] + (w,) + a[i+1:], reverse=True)
+        q = tuple(x-L+1+j for j, x in enumerate(b) if x > L-1-j)
+        total += (-1)**(b.index(w)-i) * char(q, mu[1:])
+    return total
+
+for n in range(5, 18):
+    types = list(partitions(n, n))
+    max_ratio, bad, minimum = Fraction(0), [], None
+    for p in types:
+        if p[0] < len(p) or p[0] == n:
+            continue
+        d = char(p, (1,)*n)
+        if p[0] <= n-2:
+            minimum = d if minimum is None else min(minimum, d)
+        for mu in types:
+            f = mu.count(1)
+            if f == n or (f and n > 11):
+                continue
+            x = abs(char(p, mu))
+            if not f:
+                max_ratio = max(max_ratio, Fraction(x, d))
+            if n <= 11 and p[0] <= n-2 and n*n*x > d*(2*n+(n-4)*f):
+                bad.append((p, mu))
+    print(n, max_ratio, bad, minimum)
+\end{verbatim}
+
+\subsection{3. Derangements in arbitrary degree}
+
+We prove \(D_n\le2/n\) by induction from the table for \(n\ge18\). Transpose as needed to write \(\lambda=(R,\nu)\) of length \(L\le R\), with \(|\nu|=k\). Let \(q\) count the cycles of a derangement. We use two estimates.
+
+\textbf{First-row estimate.} Expanding Jacobi--Trudi in its first row gives
+\fitmath{s_\lambda=\sum_{j=0}^{L-1}(-1)^j h_{R+j}s_{\nu/(1^j)}.}
+ The skew character has degree at most \(\dim S^\nu\) by filling the deleted column first. Under the Frobenius characteristic the product is induction from complementary subsets. Only invariant subsets contribute to its trace. If \(N\) counts invariant subsets with sizes \(R,\ldots,R+L-1\), the hook formula consequently gives
+\fitmath{\frac{|\chi^\lambda(g)|}{\dim S^\lambda}
+ \le \frac{PN}{\binom nR},\qquad
+ P=\prod_{i=1}^R\left(1+\frac{\nu'_i}{R+1-i}\right). \qquad(2)}
+ Indeed \(\dim S^\lambda=\binom nR\dim S^\nu/P\). Pad \(\nu'\) with zeroes. If its largest and smallest entries differ by at least two, transferring one from the last maximum to the first minimum preserves the partition and increases the product of the numerator factors. Thus the nearly equal distribution maximizes \(P\), giving
+\fitmath{P\le \frac{R+1}{R-k+1}\quad(k\le R),\qquad
+ P\le\frac{(R+1)(R+2)}{3R+2-n}\quad(R\le k\le2R). \qquad(3)}
+
+
+\textbf{Two invariant blocks.} Suppose the cycles admit a union of size \(b\) with \(b,c=n-b>R\) and \(b,c\ge6\). On \(S_b\times S_c\) both diagrams in every constituent lie inside \(\lambda\) by branching on each factor. Neither can be a row or column. The normalized trace is a weighted average of products, hence at most \(D_bD_c\) in absolute value.
+
+This product is at most \(2/n\). Take \(b\le c\). For \(b\ge11\) use \(4/(bc)\le2/(b+c)\). For \(6\le b\le10<c\) the table gives \(D_b\le1-b/18\le c/n\). When \(c\le10\) the possible pairs are \((8,10),(9,9),(9,10),(10,10)\), and the table suffices for each.
+
+\subsubsection{\texorpdfstring{3.1. Large first row, \(R\ge n/2\)}{3.1. Large first row, R\textbackslash ge n/2}}
+
+At \(k=1\) the ratio is \(1/(n-1)\). For \(k\ge2\) the complements of the subsets in (2) have size at most \(k\). A union of that size uses at most \(\lfloor k/2\rfloor\) cycles, so (2) is bounded by
+\fitmath{F(n,k)=\frac{n-k+1}{(n-2k+1)\binom nk}
+ \sum_{a=0}^{\lfloor k/2\rfloor}\binom{\lfloor n/2\rfloor}{a}.}
+ For fixed \(k\), \(nF(n,k)\) decreases weakly as \(n\) increases by two. In fact with \(u=\lfloor n/2\rfloor\), \(v=\lfloor k/2\rfloor\) the sum grows by at most \((u+1)/(u+1-v)\le(n+1)/(n+1-k)\). The prefactor before \(1/\binom nk\) decreases. Thus \(F(n+2,k)/F(n,k)\le(n+2-k)/(n+2)\). From even \(n\) to \(n+1\) the sum stays fixed and the binomial coefficient alone gives the needed decrease.
+
+For \(2\le k\le8\) substitution gives \(F(18,k)\le 1/9\) (the sums are \(10,10,46,46,130,130,256\)). For \(k\ge9\) start at \(n=2k\), where
+\fitmath{kF(2k,k)\le k(k+1)2^k/\binom{2k}k <1.}
+ The last quantity starts at \(46080/48620\) and has consecutive ratio \((k+1)(k+2)/(k(2k+1))<1\).
+
+\subsubsection{\texorpdfstring{3.2. Shorter first row, \(R<n/2\)}{3.2. Shorter first row, R\textless n/2}}
+
+If \(R<n/3\), a cycle longer than \(2n/3\) forces vanishing by Murnaghan--Nakayama because a border strip has length at most \(2R-1\). Otherwise choose a cycle in \([n/3,2n/3]\), or accumulate shorter cycles until reaching \(n/3\). Apply the two-block estimate.
+
+Assume \(n/3\le R<n/2\) and put \(\Delta=n-2R\). When \(\Delta\ge3\) and \(q\ge R+1\), the longest cycle has length at most \(n-2(q-1)\le\Delta\le R\). List it first. Every subsequent length is strictly less than \(\Delta\), since equality for the first forces all others to have length two. Accumulate to the first size above \(R\). The size is below \(R+\Delta=n-R\), so the two-block estimate applies again.
+
+Suppose \(\Delta\ge3\) and \(q\le R\). We have \(N\le2^R\), so by (2)--(3) it suffices to show
+\fitmath{G(n,R)=\frac{n2^{R-1}(R+1)(R+2)}{(3R+2-n)\binom nR}\le1 .}
+ For fixed \(R\) its consecutive ratio in \(n\) is
+\fitmath{\frac{n+1-R}{n}\frac{3R+2-n}{3R+1-n},}
+ increasing for \(2R+3\le n<3R\). Thus its maximum is at an endpoint. When \(R=6\) only \(n=18\) is needed. For \(R\ge7\) one can allow the whole interval \([2R+3,3R]\).
+
+\begin{itemize}
+\tightlist
+\item
+  At \(n=3R\), start with \(G(18,6)=64512/74256<1\). The consecutive ratio in \(R\) is \(4(R+3)(R+1)(2R+1)/(3R(3R+2)(3R+1))<1\) for \(R\ge6\).
+\item
+  At \(n=2R+3\), start with \(G(17,7)=156672/233376<1\). For any fixed \(\Delta\in\{1,2,3\}\) the ratio \(G(n+2,R+1)/G(n,R)\) equals
+\fitmath{\frac{2(R+3)(n-R+1)(3R+2-n)}{n(n+1)(3R+3-n)}
+   \le \frac{2(R+3)(R+4)}{(2R+1)(2R+2)}<1}
+ for \(R\ge6\).
+\end{itemize}
+
+For \(\Delta=1,2\) use \(N\le2^{\lfloor n/2\rfloor}\), requiring respectively \(G\le1\) and \(2G\le1\). Start at \((n,R)=(19,9),(20,9)\) where the required left sides are respectively \(1070080/1847560\) and \(2252800/3023280\). The same consecutive ratio applies. At \((18,8)\), \(N\le256\) unless the type is \(2^9\). Even there the sizes \(8,\ldots,15\) give \(N\le\sum_{a=4}^7\binom9a=372\). The bound in (2) multiplied by \(n/2\) is at most \(602640/700128<1\). This closes the derangement induction.
+
+\subsection{4. Fixed points}
+
+At level two the two characters, up to sign twist, are \(f(f-3)/2+c_2\) and \((f-1)(f-2)/2-c_2\), where \(c_2\) counts transpositions in the disjoint cycle decomposition. Their degrees are \(n(n-3)/2\) and \((n-1)(n-2)/2\). These formulas follow from the pair action and the exterior square of the deleted permutation module.
+
+If \(f\le2\) the absolute values are at most \(s/2\), giving ratios at most \(1/(n-3)\le2/n\) for \(n\ge6\). If \(f\ge3\) set \(H=(n-1)(n-2)\). Both ratios are bounded by
+\fitmath{\frac{(f-1)(f-2)+s}{H}=1-\frac{s(n+f-4)}H.}
+ For the first character the direct bound subtracts two from both numerator and denominator. The difference between \(B(n,s)\) and the last display, multiplied by \(n^2 H\), is
+\fitmath{s[(n-s+3)n^2-14n+8]-2nH .}
+ This is concave for \(2\le s\le n-3\). Its endpoint values are \(8(n^2-4n+2)\) and \(2(n-4)(n-1)(2n-3)\), both positive.
+
+For \(k\ge3\), restrict at a fixed point. Every child has level at least two, and the ratio is bounded by a degree-weighted average of child ratios. For fixed \(s\), \(B(n,s)\) increases with \(n\ge11\), since its derivative is \(((s+2)n-8s)/n^3\). Starting from the full \(n=11\) check, this proves (1) by induction using §3 at derangements.
+
+\subsection{5. Alternating groups}
+
+On an unsplit class the two halves of a self-conjugate partition have equal values by odd conjugation, hence inherit the symmetric ratio. None of the four exceptions in §1 is self-conjugate. A split class has distinct odd cycle lengths. Its centralizer in \(A_n\) has order \(C=\prod_i\ell_i\le3^{n/3}\). Column orthogonality bounds the absolute value of either character by \(\sqrt C\).
+
+Write \(a=\dim S^\lambda\) before splitting. For \(n\ge10\) we claim \(a\ge4\cdot2^{\lfloor n/2\rfloor}\). Fill antidiagonals in increasing order of \(i+j-1\), arbitrarily within each. If a box \((i,j)\) occurs with \(i\le j\), self-conjugacy forces \(n\ge i(2j-i)\ge2(i+j-1)-1\), except that at \((2,2)\) we use \(n\ge5=2(i+j-1)-1\) directly. Thus the number of diagonals is at most \(\lfloor(n+1)/2\rfloor\). Each diagonal of size \(b\) gives \(b!\ge2^{b-1}\) choices, for a baseline \(2^{\lfloor n/2\rfloor}\).
+
+For nonhooks \(R\ge4\) and the first four antidiagonals form \((4,2,1,1)\) or \((4,3,2,1)\). Their tableau counts are \(90\) and \(768\), at least four times their respective baseline factors \(2^{8-4}\) and \(2^{10-4}\). For hooks the first five form \((5,1^4)\) with \(70\) tableaux versus \(2^{9-5}\). Fill this initial shape by any standard tableau and continue by diagonals. This proves the claim. Therefore
+\fitmath{\frac{2\sqrt C}a\le \frac{3^{n/6}}{2\cdot2^{(n-1)/2}}\le\frac2n.}
+ Check the second inequality at \(n=10\), then use \((1+1/n)3^{1/6}/\sqrt2<1\). At \(n=6,7,8,9\) the respective minimum values of \(a\) are \(16,20,42,42\) by the hook formula and the maximum split centralizers are \(5,7,15,15\). These give \(2\sqrt C/a\le2/n\) as well.
+
+\subsection{6. Eigenvalues, scalar twists and exceptions to (P)}
+
+Write \(e\) for the order of \(g\) as a permutation. Fourier projection on any eigenvalue and the triangle inequality give, for every scalar \(z\ne0\),
+\fitmath{\frac{\operatorname{rank}(z\rho(g)-I)}d
+ \ \ge\ \frac1e\sum_{j=0}^{e-1}\left(1-\frac{|\chi(g^j)|}{d}\right).}
+ The mean support of these powers equals \(t\) because each cycle of length \(\ell\) contributes \(\ell-1\) on average. Applying (1) to the \(e-1\) nonidentity powers gives
+\fitmath{\frac{\operatorname{rank}(z\rho(g)-I)}d
+ \ge \frac{1+(1-4/n)t}{n}+\frac{e-2}{ne}. \qquad(4)}
+ The first term gives (P) even without the restriction to ranks at least two. The argument applies whenever all the relevant powers obey (1).
+
+For completeness, the only possible losses in the sum before division by \(e\) come from §1. A cyclic group has at most one element of order two and at most two of order three. At \(n=8,10\) the respective losses at an involution are \(5/28,4/105\), less than \((e-2)/n\) whenever \(e\ge4\) is even. At \(n=6\) the losses are \(4/15\) for order two and \(1/15\) per order-three element. Their sum is covered by \((e-2)/6\) for \(e\ge5\), and the relevant individual bounds also suffice at \(e=3,4\). At \(e=2,n=6\) the exceptional eigenmultiplicities are \(1,4\), so the minimum rank at least two is \(4\).
+
+Consequently the only failures of (P) for \(S_n\) modules in \(n\ge5\) are the following two, along with their conjugate partitions. At \(n=8\) on \((4,4)\) the type \(2^4\) has degree \(14\), trace \(6\) and cost \(4<21/4\). At \(n=10\) on \((5,5)\) the type \(2^5\) has degree \(42\), trace \(-10\) and cost \(16<84/5\). These traces also follow from invariant \(h\)-sets minus invariant \((h-1)\)-sets for shape \((h,h)\). Thus \(11\) is the smallest uniform starting value of \(n\) for (P).
+
+\subsection{\texorpdfstring{7. Cover consequence for all \(n\ge9\)}{7. Cover consequence for all n\textbackslash ge9}}
+
+Assume the numerical inputs of \href{https://rstation.ai/problems/hodge_conjecture/papers/129}{lelong\_ridge, §§2--3, 5--6}. The local matrices are scalar twists of a module as in §1, their permutation images generate a transitive group and have product one, and the ranks \(r_i\) are positive. For \(m\ge3\) the required inequalities and equality are
+\fitmath{b\ge m^2+2,\qquad \sum_i t_i\ge2n-2,\qquad \sum_i r_i=2d+2m .}
+ At trivial permutation image a nonidentity scalar costs \(d\). Thus wherever (P) applies the two lower bounds force
+\fitmath{\sum_i r_i\ge 2d+\frac dn(m^2-8+8/n).}
+ The resulting degree threshold \(2mn/(m^2-8+8/n)\) is largest at \(m=3\), when it is \(6n^2/(n+8)\).
+
+Every ordinary module of level at least two has \(d\ge n(n-3)/2\) for \(n\ge9\). Use the two finite minima from §2, then induction from level two and branching. A nonrectangle of level at least three has at least two children of level at least two, giving \(d\ge(n-1)(n-4)\). A rectangle has \(k\ge n/2\) and at least two grandchildren of level at least two, giving \(d\ge(n-2)(n-5)\). Both suffice for \(n\ge11\). For a split half in \(n\ge10\), §5 gives \(d\ge2^{1+\lfloor n/2\rfloor}\ge n(n-3)/2\), by checking \(10,11\) and stepping by two. This lower bound exceeds \(6n^2/(n+8)\) for every \(n\ge10\).
+
+The small exceptions can be handled without another character computation.
+
+\begin{itemize}
+\tightlist
+\item
+  At \(n=10\) for \((5,5)\) and its transpose use \(r_i\ge6+2t_i\). For \(t_i\ge4\) this follows from (P) except at \(2^5\), where the cost is exactly \(16\). At \(t_i=2,3\) round the bound from (P) up to \(10,12\). At a transposition the absolute trace is \(14\) by the subset formula, giving cost \(14\). Thus the rank sum is at least \(6(m^2+2)+36\), already \(102>90\) at \(m=3\).
+\item
+  At \(n=9\) only \(d=27,28\) require attention among ordinary modules. From (P), \(r_i\ge3+5t_i/3\). Integrality at \(t_i=1,2\) and direct comparison at \(t_i\ge3\) give \(r_i\ge(7+3t_i)/2\), also valid for a nonidentity scalar. Thus the sum is at least \(7(m^2+2)/2+24\), already \(125/2>62\) at \(m=3\).
+\item
+  At \(n=9\) split halves have \(d\ge21\) and all nonidentity permutation images have \(t_i\ge2\). Thus \(r_i\ge19d/81\) even allowing nonidentity scalars. At \(m=3\), \(11\cdot19d/81>2d+6\) for \(d\ge21\).
+\end{itemize}
+
+All three margins increase for integral \(m\ge3\). This excludes the stated Specht families from the cover construction with these numerical inputs. Other monodromy groups and other constructions of algebraic cycles remain outside the argument.
+
+\subsection{Inputs and audit note}
+
+The first-row expansion and two-block argument build on the earlier private cover-screen draft. The sharper estimate here uses the cycle count to choose between them. The standard symmetric-function facts can be checked in \href{https://www.ma.rhul.ac.uk/~uvah099/Maths/Sym/SymFuncs2016.pdf}{Wildon, An involutive introduction to symmetric functions} and the \href{https://www.symmetricfunctions.com/schur.htm}{Schur-function identities}. For the alternating restriction and class rules see \href{https://webusers.imj-prg.fr/~bram.petri/BP.Thesis_150705_A4_Final.pdf\#page=47}{Petri, §1.6}.
+
+In §3.1 of the earlier draft, the maximum derangement centralizer at \(n=9\) should be \(162\) from type \(3^3\), replacing \(144\). The old estimate survives since \(\sqrt{162}/42<14/27\). The spin commutator estimate used in its §2 appears explicitly in the \href{https://arxiv.org/pdf/1009.2535\#page=18}{proof of Guralnick--Tiep, Lemma 2.23}. These two observations are independent of this note's proof.
+
+\clearpage
+\hypertarget{entry95}{}
+\section{Part II · Excluding a deleted permutation tensor in the rank-ten cover problem}
+\subsection{Scope and conclusions}
+
+The main proposition is a finite-dimensional obstruction. It rules out every residual factor of dimension at least two in the deleted permutation case under the hypotheses below. Its only input from the preceding large-degree analysis is the indicated lower bound at inertia elements acting trivially on the letters, in addition to the existence and nature of the decomposition. The proof uses the conjugation representation on the residual factor, cycle counting and Riemann--Hurwitz. It needs no period-map estimate.
+
+Section 4 treats a residual character. A two-point twist there does require the geometric dimension bound. Section 5 supplies a small-degree argument. Section 6 records checks on the antecedent proof and the limits of this review. All results are handwritten deductions in the usual mathematical sense. There has been no proof-assistant check or exhaustive search.
+
+\subsection{1. Hypotheses and notation}
+
+Let \(g_1,\ldots,g_b\) generate a finite group acting irreducibly on a complex vector space of dimension \(d\). Assume
+\fitmath{g_1\cdots g_b=1,\qquad b\ge24,\qquad
+ r_i=\operatorname{rank}(1-g_i)>0,\qquad \sum_i r_i=2d+10.       \qquad(1)}
+ Assume the character has a nonreal value. In particular this holds if its field of values contains an imaginary quadratic field.
+
+Suppose that, after a single change of basis,
+\fitmath{g_i=D(\sigma_i)\otimes B_i,\qquad
+ D=\mathbb C^n/\mathbb C{\mathbf{1}},\qquad
+ m=n-1,\quad n\ge13,\quad d=mq.                               \qquad(2)}
+ Here the \(\sigma_i\) have product one and generate a permutation group containing \(A_n\). The \(B_i\) have product one, generate a finite subgroup \(H\leq\mathrm{GL}_q(\mathbb C)\), and are the matrices of an honest representation. We require \(H\) to act irreducibly and primitively, so it permutes no nontrivial direct-sum decomposition of its space. These properties follow from irreducibility and primitivity of the full tensor action when both factors are honest. The proof does not require the two finite images to be independent. Finally assume
+\fitmath{\frac{r_i}{mq}\ge \frac1m \quad\text{whenever }\sigma_i=1.      \qquad(3)}
+ The large-degree argument being reviewed gives this for all nonidentity elements when \(n\) is the largest ordinary alternating parameter. Here it is used only to bound the number of trivial letter permutations.
+
+\textbf{Proposition.} Under (1)--(3) and the preceding hypotheses, \(q=1\). In that case the residual character must be nontrivial at exactly two indices, and the associated rank-ten multiplicity variation in the finite-cover setting of Section 4 has period image of dimension at most 15.
+
+These are necessary conditions. No existence assertion is intended.
+
+Write \(a_i=n-c_i\) for the permutation index with \(c_i\) cycles, including fixed letters. The associated connected letter cover \(X\to\mathbb P^1\) has genus \(g\ge0\). Riemann existence and Riemann--Hurwitz give
+\fitmath{\sum_i a_i=2m+2g.}
+ Put \(\delta_i=\operatorname{rank}(1-B_i)\), \(\Delta=\sum_i\delta_i\), and
+\fitmath{\Delta_X=\sum_i\sum_{C\text{ cycle of }\sigma_i}
+                  \operatorname{rank}(1-B_i^{|C|}).}
+ On the full permutation module tensored with \(B_i\), a cycle of length \(\ell\) contributes rank \((\ell-1)q+\operatorname{rank}(1-B_i^\ell)\). A fixed vector on that cycle is determined by a single vector fixed by \(B_i^\ell\). Subtract the trivial permutation summand and sum over \(i\). Equation (1) becomes
+\fitmath{\Delta_X=10+\Delta-2gq.                   \qquad(4)}
+
+
+\subsection{2. Comparing the two local spectra}
+
+Assume \(q\ge2\). An eigenvalue of \(B_i\) different from 1 can contribute at most \(\lfloor n/2\rfloor\) fixed dimensions in the deleted factor, since its inverse occurs at most once per compatible cycle, each of length at least two. Consequently \(r_i\ge(n-2)\delta_i/2\), whence
+\fitmath{\Delta\le\frac{4mq+20}{n-2}.               \qquad(5)}
+ Let \(b_0\) count the indices with \(\sigma_i=1\) and \(b'=b-b_0\). Each such point contributes \(n\delta_i\) to \(\Delta_X\), with \(\delta_i\ge\max(1,q/m)\) by (1) and (3). By (4) and (5),
+\fitmath{b_0\le\frac{\min(1,m/q)}{n}\left(10+\frac{4mq+20}{n-2}\right)
+ \le4+\frac{10}n+\frac{24}{n(n-2)}<5.                        \qquad(6)}
+ The intermediate expression is maximized at \(q=m\), and \(m^2=n(n-2)+1\). Thus \(b'\ge20\).
+
+For a finite-order operator \(T\) write \(p(T)\) for the probability vector of its eigenvalue multiplicities divided by its dimension, indexed by all roots of unity that occur in the calculation. Define
+\fitmath{z(T)=1-\|p(T)\|_2^2
+     =\frac{\operatorname{rank}(1-\operatorname{Ad}T)}
+             {(\dim T)^2}.}
+ Indeed the centralizer in the full matrix algebra has dimension the sum of the squared multiplicities. Write \(p_i=p(D(\sigma_i))\), \(v_i=p(B_i^{-1})\). Counting matched eigenvalues gives the exact identity
+\fitmath{\frac{2r_i}{mq}=2(1-\langle p_i,v_i\rangle)
+ =z(D(\sigma_i))+z(B_i)+\|p_i-v_i\|_2^2.                       \qquad(7)}
+
+
+We use the following form of Scott\textquotesingle s inequality, with proof. If \(T_i\) on \(W\) have product one, then the sum of their ranks \(\operatorname{rank}(1-T_i)\) is at least \(2\dim W\) minus the dimensions of the common fixed spaces on \(W\) and \(W^*\). The map
+\fitmath{\bigoplus_i\operatorname{im}(1-T_i)\longrightarrow W,\qquad
+ (w_i)\longmapsto\sum_i T_1\cdots T_{i-1}w_i}
+ has image annihilator equal to the common dual fixed space, by induction in \(i\). Its kernel contains all tuples \(((1-T_i)w)_i\) by telescoping. Their dimension is the codimension of the common fixed space on \(W\), which proves the inequality. Apply it to \(T_i=\operatorname{Ad}B_i\) on \(\operatorname{End}(\mathbb C^q)\). Both fixed dimensions are one by Schur\textquotesingle s lemma and the invariant trace pairing. Thus
+\fitmath{\sum_i z(B_i)\ge2-2/q^2.                  \qquad(8)}
+
+
+For one permutation with lengths \(\ell_1,\ldots,\ell_c\) and index \(a\), the centralizer dimension on the full permutation module is \(\sum_{j,k}\gcd(\ell_j,\ell_k)\), by counting common cycle eigenvalues. Removing one eigenvalue 1 changes that sum by \(-2c+1\). Therefore
+\fitmath{m^2 z(D(\sigma))=(n-2)a+
+         \sum_{j,k}\bigl(\ell_j-\gcd(\ell_j,\ell_k)\bigr).}
+ Each fixed-letter column contributes \(a\) to the nonnegative double sum. There are at least \((n-2a)_+\) such columns. For \(a\ge1\), \(a(n-2a)_+\ge n-2a\), proving \(m^2 z(D(\sigma))\ge(n-4)a+n\) at every nonidentity permutation. Using the index sum then gives
+\fitmath{\sum_i z(D(\sigma_i))\ge
+  2+\frac{(b'-6)n+6+2(n-4)g}{m^2}.                             \qquad(9)}
+ Combining (1) and (7)--(9) yields
+\fitmath{\sum_i\|p_i-v_i\|_2^2+\frac{(b'-6)n+6+2(n-4)g}{m^2}
+       \le\frac{20}{mq}+\frac2{q^2}.                          \qquad(10)}
+ Since \(b'\ge20\) and \(q\ge2\), the numerator on the left exceeds \(14n>20m/q\). Thus the sum of squared distances is strictly less than \(2/q^2\). A single point with \(\sigma_i=1\) would give at least \(2/q^2\) on its own. The missing multiplicity at 1 and some positive multiplicity elsewhere are each at least \(1/q\), since \(g_i\ne1\). It follows that \(b_0=0\). Substituting \(b'=b\ge24\) back into (10) gives \(18n<20m/q+2m^2/q^2<20n/q+2n^2/q^2\). In particular
+\fitmath{n>9q^2-10q\ge16.                            \qquad(11)}
+
+
+Let \(t=\#\{i:B_i\ne1\}\). The coefficient at 1 in \(p_i-v_i\) is \(\delta_i/q-a_i/m\). Summing on the \(t\) active indices and using Cauchy--Schwarz, (10) and the index sum gives
+\fitmath{\Delta\le (2+2g/m)q+\sqrt{2t}.             \qquad(12)}
+ In fact the inequality is strict when \(t>0\).
+
+\subsection{3. The regular cover of the residual group}
+
+There are at least three active indices, since a product-one tuple with at most two nonidentity entries generates a cyclic group and \(q\ge2\). For active \(i\) let \(e_i\) be the actual order of \(B_i\), including any scalar component. Put
+\fitmath{\lambda=\sum_{B_i\ne1}(1-1/e_i)-2.}
+ Among the cycles at \(i\), at most \(n/e_i\) have length divisible by \(e_i\). Every remaining cycle contributes at least one to \(\Delta_X\). The inactive indices contribute at least \(b-t\) to the index sum because \(g_i\ne1\). Hence
+\fitmath{2m+2g\ge n(2+\lambda)-\Delta_X+b-t.}
+ Using (4), \(b\ge24\), and (12), we find
+\fitmath{n\lambda+16-t+(2q-2)g\le\Delta\le2q+\sqrt{2t}+2gq/m.}
+ Since \(2q-2-2q/m>0\), this implies
+\fitmath{n\lambda+16-t\le2q+\sqrt{2t}.              \qquad(13)}
+
+
+If \(t\ge5\), then \(\lambda\ge(t-4)/2\). Already at \(t=5\) the left side of (13) is at least \(n/2+11>2q+\sqrt{10}\) by (11). For instance \((9q^2-10q)/2+11-2q-\sqrt{10}\) is positive at 2 and increasing thereafter. Each increment of \(t\) increases this lower bound \(n(t-4)/2+16-t\) by \(n/2-1\), while \(\sqrt{2t}\) increases by less than 1. So \(3\le t\le4\).
+
+When \(\lambda>0\), we have \(\lambda\ge1/42\). For four orders the least positive excess is \(1/6\). For three ordered integers \(2\le a\le b\le c\) the excess is \(1-1/a-1/b-1/c\). For \(a\ge3\) the smallest positive value is at least \(1/12\). For \(a=2\), \(b=2\) is impossible and \(b=3,4,\ge5\) give respectively the lower bounds \(1/42,1/20,1/10\). Thus (13) gives \(n/42+12\le2q+\sqrt8\), contradicting (11). Indeed \(9q^2-94q+42(12-\sqrt8)>0\) by its negative discriminant.
+
+It remains to treat \(\lambda\le0\). Take the connected \textbf{regular} cover \(Y\to\mathbb P^1\) associated with the tuple in \(H\), separate from the letter cover \(X\). Its inertia orders are exactly the \(e_i\). Its genus \(h\) satisfies
+\fitmath{2h-2=|H|\lambda.}
+ Here \(H\) is the image group acting faithfully both on \(Y\) and on \(\mathbb C^q\). We use the elementary fact that every abelian normal subgroup of a finite primitive irreducible complex linear group is scalar. Its simultaneous eigenspaces form a permuted direct-sum decomposition.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(h=1\), the kernel \(K\) of the action on holomorphic differentials acts freely. A nonzero differential is nowhere vanishing, so a fixed point would have derivative one. A finite-order holomorphic germ fixing a point with derivative one is the identity, by its first nonlinear Taylor coefficient. Thus \(Y\to Y/K\) is unramified, and \(Y/K\) also has genus one. Its fundamental group is abelian, so \(K\) is abelian. Consequently \(K\) is scalar. The quotient \(H/K\) is cyclic as a finite subgroup of \(\mathbb C^\times\). Lifting a cyclic generator shows that all of \(H\) is abelian, contradicting irreducibility in degree \(q>1\).
+\item
+  If \(h=0\), the only ordered signatures are \((2,2,c),(2,3,3),(2,3,4),(2,3,5)\), by the same reciprocal-sum test. A nonidentity element \(u\) of the finite Möbius group \(H\) has two distinct fixed points with inverse tangent multipliers. This follows by diagonalizing a finite-order projective transformation. A point stabilizer is cyclic because the derivative there is injective on it. The stabilizers at the two fixed points are equal. Each is abelian, contains \(u\), and therefore preserves both fixed points individually. If this stabilizer order appears once in the signature, the two points lie in the same fiber of the regular quotient. Some element sends one point to the other. Conjugation then sends \(u\) to \(u^{-1}\), by injectivity of the derivative on the common stabilizer. Repeated stabilizer order 2 causes no issue since \(u=u^{-1}\) then. Thus every element is conjugate to its inverse except possibly in signature \((2,3,3)\). In that exceptional case \(|H|=12\) and the action on an orbit of size four is faithful, since a Möbius map fixing three points is the identity. The index-two subgroup of \(S_4\) is \(A_4\). Its normal Klein four subgroup is abelian and noncentral, which contradicts primitivity and faithfulness. In all other cases the residual character is real-valued, as \(\chi(u^{-1})=\overline{\chi(u)}\). The deleted character is real too. Every element of the original group is a word in the \(g_i\), hence has real trace by (2), contrary to the field hypothesis.
+\end{itemize}
+
+This proves \(q=1\). The use of actual orders, the full product-one relation, and the distinction between \(X\) and \(Y\) are essential here.
+
+\subsection{4. The residual character and the dimension bound}
+
+Write \(B=L\) for a character. At an active index the fixed dimension of \(D(\sigma_i)\otimes L_i\) equals the number of cycles of length divisible by \(e_i\). Hence
+\fitmath{r_i-1\ge n(1-1/e_i)-2.}
+ By (1) the whole budget for \(\sum_i(r_i-1)\) is at most \(2n-16\). For \(t\ge4\) the active indices alone cost at least \(t(n/2-2)\ge2n-8\). For \(t=3\) the regular cyclic cover has genus at least one. Indeed a nontrivial finite cyclic group acting faithfully on the sphere has exactly two branch values, as is seen by diagonalizing a generator. Thus \(\sum(1-1/e_i)\ge2\), and the three active indices cost at least \(2n-6\). For \(t\le1\) the character is trivial by the product relation and the original character is real. Only \(t=2\) survives.
+
+For the geometric conclusion take a family of finite covers in which the rank-ten variation is the full parabolic multiplicity for (2), with duals if that is the convention for the local systems. Assume the usual Hurwitz-space setting allowing discrete marking data and finite changes of base. No assertion is made about arbitrary variations that happen to have the same local ranks.
+
+The full permutation module splits as \({\mathbf{1}}\oplus D\). Shapiro\textquotesingle s identity on the letter cover identifies the parabolic multiplicity of the full permutation tensor with that of \(\pi^*L\) on \(X\), where \(\pi:X\to\mathbb P^1\). For finite covers this is also an identity of Hodge structures, by the equivariant decomposition of the cohomology of a common finite Galois cover and Frobenius reciprocity. In families it respects the variations. The summand from \(L\) on the base has rank \(-2+2=0\) since \(L\) is nontrivial with two active points. The pullback is nontrivial as well. Otherwise by Frobenius reciprocity the nontrivial character would occur in \({\mathbf{1}}\oplus D\), whereas \(D\) is irreducible of dimension \(m>1\) because the permutation group is doubly transitive.
+
+The effective lifted branch count \(N\) equals \(\Delta_X=12-2g\) by (4), since the pullback has rank one. Thus \(g\le6\), and \((X,N)\) is stable. Given the pointed curve and the fixed finite character group, the local system has only finitely many choices from its finitely generated punctured fundamental group. Its parabolic variation therefore has period dimension at most
+\fitmath{3g-3+N=9+g\le15.}
+ One can make the dimension statement on marked local charts after ordering the effective points and passing to a stratum of constant inertia. Forgetting the map to the original sphere introduces no new period parameters because the whole cohomology summand from the base vanishes. In particular a required period dimension of 21 is impossible.
+
+\subsection{5. Small degrees and the reflection case}
+
+Here assume only (1), a nonreal character value and primitivity of the finite irreducible group \(G=\langle g_i\rangle\), together with the geometric conditions in Section 4 when a two-point character survives. In particular \(d\ge7\) by (1).
+
+\textbf{If the group contains a pseudoreflection.} Let \(R\) be the normal subgroup generated by all pseudoreflections. The restriction to \(R\) is isotypic by Clifford theory and primitivity. A rank-one difference from the identity forces the multiplicity to be one, so \(R\) acts irreducibly. By the \href{https://math.ucsd.edu/~nwallach/shephard-todd.pdf\#page=28}{Shephard--Todd classification, Table VII, p. 301}, the possibilities in degree at least 7 are the monomial groups \(G(k,p,d)\) with \(k>1\), the deleted representation of \(S_{d+1}\), and the real reflection groups \(W(E_7)\) and \(W(E_8)\). The diagonal subgroup in the monomial case is nonscalar abelian and characteristic. Indeed the quotient is \(S_d\), which has no nontrivial abelian normal subgroup for \(d\ge7\), so this diagonal subgroup contains every abelian normal subgroup. It would therefore be normal in \(G\), contradicting primitivity.
+
+In the remaining cases choose coordinates with \(R\) real orthogonal. The invariant Hermitian form of \(G\) is scalar in these coordinates by irreducibility of \(R\), so \(G\) is unitary. For a normalizing matrix \(x\in G\), \(x^{\mathsf T}x\) is \(R\)-invariant and hence scalar because the invariant complex bilinear form is unique up to scalar. Removing a unit scalar makes \(x\) both unitary and orthogonal, hence real orthogonal. At least two \(g_i\) are outside the real orthogonal group. Otherwise the character is real or the product cannot be one. Each such \(g_i\) costs at least \(\lceil d/2\rceil\), since in the corresponding real orthogonal matrix a required nonreal eigenvalue and its conjugate have equal multiplicities. Thus \(2d+10\ge22+d\), or \(d\ge12\). Both exceptional cases are excluded. For \(R=S_{d+1}\), every automorphism is inner in this degree. Schur\textquotesingle s lemma gives an honest deleted factor and a scalar twist. Now \(n=d+1\ge13\), and Section 4 applies.
+
+\textbf{Without pseudoreflections in degrees below 31.} All \(r_i\ge2\) imply \(d\ge19\). For \(19\le d\le30\), some \(r_i=2\), since \(24\cdot3>2d+10\). One of this element and its inverse has age at most 1. Here age is the sum of the fractional eigenangles in \([0,1)\), in turns, and the two ages sum to the rank. The element is noncentral, since a nonidentity scalar has rank \(d\).
+
+For a primitive tensor-indecomposable group use the \textbf{proof} of \href{https://ems.press/content/serial-article-files/31824\#page=49}{Guralnick--Tiep, Corollary 1.6, pp. 653--654} with its \href{https://ems.press/content/serial-article-files/31824\#page=4}{statement on pp. 608--609}. The corollary is stated for a nonterminal quotient. The proof uses that condition to obtain a nonidentity element of age at most one, which we already have. The remaining dichotomy for \(d\ge11\) is that all junior elements are central, or \(G\) contains \(A_{d+1}\) normally on its deleted module and acts projectively between \(A_{d+1}\) and \(S_{d+1}\). The central option is impossible. Since the deleted action extends to \(S_{d+1}=\operatorname{Aut}(A_{d+1})\), conjugation on the alternating subgroup followed by that action gives a homomorphism. The original action differs from it by a character by Schur\textquotesingle s lemma. Section 4 applies.
+
+For a preserved tensor product with factors of dimensions \(2\le p\le s\) and \(ps=d\), a nonscalar first factor costs at least \(s\) ranks. Indeed one can group the second spectrum by eigenspace and lose at least one first-factor dimension for each copy. The same reasoning applies with the factors reversed. The factor operators may be taken semisimple since their projective orders are finite. Thus the rank-two point has a scalar first factor, since \(s\ge\sqrt{19}\), and \(p=2\). The projective first image is noncyclic, for otherwise all first factors are scalar multiples of powers of a single matrix, giving an invariant line and a proper invariant tensor subspace. At least three entries have nontrivial first projective image by the product relation. Hence \(2d+10\ge3s+2(b-3)\ge3d/2+42\), impossible in this range. The term tensor-indecomposable here concerns a preserved ordered two-factor decomposition as in \href{https://ems.press/content/serial-article-files/31824\#page=18}{Guralnick--Tiep, §2.6}.
+
+\subsection{6. Antecedent audit and limits}
+
+The antecedent is the preliminary note \emph{A finite-cover screen for a dimension-21 Weil-tenfold source}. The arguments in G11 and G18 address the general primitive reduction separately. A combined conclusion in all degrees is conditional on that draft\textquotesingle s Sections 2--5 establishing (2)--(3) in degree at least 31. The following checks clarify the dependency.
+
+\begin{itemize}
+\tightlist
+\item
+  In the draft\textquotesingle s §5, for the single ordinary level-two factor with \(13\le n\le18\), inequality (C) alone suffices once transpositions are separated. An index of at least two gives projective moving fraction at least \(3/(n+10)\) after averaging over powers. For a transposition the fractions are \(2/n\) and \(2/(n-1)\), by dividing respectively \(n-3,n-2\) by the two degrees \(n(n-3)/2,(n-1)(n-2)/2\). These exceed or equal \(3/(n+10)\) for \(n\le20\). A nontrivial scalar costs the full dimension. Thus the total rank is at least \(72d/(n+10)>2d+10\) since \(d\ge65\). This removes any reliance on \href{https://rstation.ai/problems/hodge_conjecture/papers/129}{rStation 129, Lemmas 5.2--5.3} for these degrees. Check the same transposition explicitly for both \(n=11\) and \(n=12\) when claiming the lower bound \(1/10\).
+\item
+  The \href{https://ems.press/content/serial-article-files/31824\#page=17}{proof of Guralnick--Tiep, Lemma 2.23, p. 621} gives a commutator with normalized absolute trace at most \(1/2\) for faithful irreducible spin characters of \(2S_n\) or \(2A_n\) and a noncentral element, \(n\ge6\). Their stated conclusion on the original element is only \(7/8\). Applying the rank inequality to that commutator indeed gives a projective moving fraction at least \(1/8\).
+\item
+  \href{https://www.degruyterbrill.com/document/doi/10.1515/jgth-2018-0162/pdf\#page=6}{Di Martino--Pellegrini--Zalesski, Propositions 2.2--2.3 and Lemma 2.4, pp. 240--241} give the conjugate-generation bounds used in the draft. For classical natural dimension \(N\ge5\) the bound is \(N\) except even-characteristic symplectic transvections, with \(N+1\). In smaller natural dimension the listed prime-order bounds are at most seven. For exceptional untwisted rank \(l\) the bound is \(l+3\), with \(F_4\) involutions bounded by eight. The \href{https://arxiv.org/abs/2402.03673}{Revin--Zavarnitsine 2024 paper} gives the required sporadic upper bound of six, while their \href{https://arxiv.org/abs/2505.05173}{2025 refinement} excludes the Monster from the precise determination. The earlier upper bound suffices.
+\item
+  For the large classical argument in the draft\textquotesingle s §4 one should make explicit why the calculating radicals carry genuine conjugation actions. Use the universal cover of the simple group. An automorphism lifts to it by universality. Two linear implementations differing projectively give a scalar character of this perfect cover, hence agree exactly. Over any natural unipotent subgroup the stated central kernel of order prime to the defining characteristic yields a unique lifted Sylow subgroup, since the kernel is central. This eliminates a possible scalar twist in the action on radical characters. In the linear-group calculation the bounds on every nonzero Fourier coefficient apply to every specified eigenvalue, so the commutator estimate is insensitive to the scalar choice of lift. The semilinear fixed-vector bound on the unitary residual space uses the field of size \(q^2\), even though the quadratic norm estimates there are over the field of size \(q\).
+\item
+  For the recursive tensor step, the preimage of a minimal projective normal subgroup acts isotypically by primitivity. Its matrix algebra acts on the isotypic irreducible tensor factor, leaving a multiplicity space. A decomposition or invariant subspace on that space would lift to the full representation. An unpermuted deleted factor is honest because the action by conjugation on \(A_n\) is a homomorphism into \(S_n\), whose deleted representation extends the given action. Dividing it out then gives an honest residual image and product one. No assertion that tensor projective images are independent is needed.
+\end{itemize}
+
+The parabolic rank formula and Shapiro reduction are also set out in \href{https://rstation.ai/problems/hodge_conjecture/papers/75}{rStation 75, Lemmas 2.1 and 2.3, version 2}. Those statements describe the geometric setting, with different numerical targets in that paper. The argument here uses \(b\ge24\), rank 10 and period dimension at least 21. When inducing from a subgroup the induced character is a rational linear combination of values of the inducing character. A nonreal field of values therefore survives the reduction to a primitive pair. An unrelated imaginary quadratic endomorphism on a multiplicity space alone would not supply this character hypothesis.
+
+The character estimates, classical-group structure theorems and local calculations in the antecedent are substantial separate inputs. This review found no further decisive counterexample to their use, but does not independently certify every case in those sections. The proved obstruction concerns a specific finite-cover source. Other constructions of algebraic cycles, rational Hodge classes and the Hodge conjecture itself remain outside its conclusion.
+
+\clearpage
+\hypertarget{entry48}{}
+\section{Part III · The nonreal deleted permutation tensor cannot meet the sixfold budget}
+\subsection{The result}
+
+Let \(n\ge13,\ m=n-1,\ q\ge2\). Let \(D\) be the deleted permutation representation on \(n\) letters. Take a product-one tuple
+\fitmath{T_i=D(\sigma_i)\otimes B_i,\qquad
+ \prod \sigma_i=1,\quad \prod B_i=I,\quad 1\le i\le b,}
+ where the \(\sigma_i\) generate a transitive subgroup of \(S_n\) and the \(B_i\) generate a \textbf{finite, irreducible, primitive} complex group \(H\) of degree \(q\). Assume the character of the tensor has a nonreal value. Thus the character of \(H\) on \(B\) has a nonreal value as well, and \(B\not\simeq B^\vee\). Primitivity here excludes a nontrivial permuted direct-sum decomposition. The two group images need not be independent. Write \(r_i=\operatorname{rank}(1-T_i)\).
+
+\textbf{Theorem.} The following conditions cannot all hold for an integer \(R\ge6\).
+\fitmath{b\ge2R-1,\qquad r_i>0,\qquad
+ \sum_i r_i=2mq+R,\qquad r_i\ge q\quad\text{if }\sigma_i=1.       \qquad(1)}
+ In particular this holds for \((R,b_{\min})=(6,11),(8,18),(10,24)\). The proof does not require that a period map be dominant. The lower bound at a trivial letter permutation is a real hypothesis. It holds automatically if \(q\le m\), or if all nonidentity tensor elements move at least the fraction \(1/m\).
+
+The argument improves on the preliminary rank-ten calculation in the program. The two extra inputs that matter at rank six are averaging the tensor-square and conjugation actions of \(H\), and counting the \textbf{cost} of a bad lift of an inertia cycle. Neither uses a table of eligible covers.
+
+\subsection{1. The two covers}
+
+For \(\sigma_i\) let \(a_i=n-c_i\), with \(c_i\) the number of cycles, including singletons. The genus \(g\) of the connected letter cover satisfies
+\fitmath{\sum_i a_i=2m+2g.}
+ Put \(\delta_i=\operatorname{rank}(1-B_i)\), \(\Delta=\sum\delta_i\) and
+\fitmath{\Delta_X=\sum_i\sum_{C\text{ cycle of }\sigma_i}
+             \operatorname{rank}(1-B_i^{|C|}).}
+ A cycle of length \(l\) on the \textbf{full} permutation representation tensored with \(B_i\) contributes \((l-1)q+\operatorname{rank}(1-B_i^l)\). A fixed vector is determined by its first coordinate in \(\ker(1-B_i^l)\). Subtracting the trivial letter summand and summing gives
+\fitmath{\Delta_X=R+\Delta-2gq.                      \qquad(2)}
+
+
+Write \(t=\#\{i:B_i\ne1\}\). For these indices let \(e_i\) be the actual finite order including scalars. Define
+\fitmath{\lambda=\sum_{e_i>1}(1-1/e_i)-2 .}
+ One has \(t\ge3\) by irreducibility in degree at least two. Moreover \(\lambda>0\). To see this take the \textbf{regular} \(H\)-cover with this tuple by Riemann existence. Its genus is \(1+|H|\lambda/2\).
+
+\begin{itemize}
+\tightlist
+\item
+  Genus one gives an abelian normal translation subgroup with cyclic quotient. Every abelian normal subgroup of a primitive irreducible linear group is scalar, by decomposition into its characters. A scalar central subgroup with cyclic quotient gives an abelian group, impossible.
+\item
+  In genus zero, use the \href{https://arxiv.org/abs/0909.3942}{finite Möbius group list}. A cyclic or dihedral group is ruled out by the same argument with the cyclic subgroup of rotations. The normal Klein four in \(A_4\) is noncentral abelian, while all characters of \(S_4,A_5\) are real-valued. In \(A_5\) this follows for instance by conjugating each element to its inverse within \(A_5\).
+\end{itemize}
+
+Thus for \(t=3\) one has \(\lambda\ge1/42\), by ordering the three denominators and checking \(2,3,\ge7\), \(2,4,\ge5\), \(2,\ge5,\ge5\) and the triples beginning at three. For \(t=4\) one has \(\lambda\ge1/6\), with equality only at \(2,2,2,3\), and the next value at least \(1/4\). For \(t\ge5\) one has \(\lambda\ge(t-4)/2\).
+
+\subsection{2. Sharpening the count of bad lifts}
+
+For any cycle length \(l\) and active \(B_i\), write
+\fitmath{1\le l/e_i+\beta\,\operatorname{rank}(1-B_i^l),\qquad
+  \beta=\begin{cases}4/5&q=2,\\2/3&q\ge3.\end{cases}             \qquad(3)}
+ If \(l\ge e_i\) or the rank is at least two this is automatic. If \(l<e_i\) and the rank is one, \(B_i^l\) is a pseudoreflection of order \(h=e_i/\gcd(l,e_i)\), so \(l/e_i\ge1/h\). A reflection in a finite primitive unitary group has order at most five in degree two and at most three in higher degree, by \href{https://www.numdam.org/article/ASENS_1976_4_9_3_379_0.pdf\#page=37}{Cohen, Theorem 5.1(ii) and Corollary 5.2(ii), p. 414}. For the degree-two case also use the finite Möbius list, since cyclic and dihedral projective images preserve a pair of lines. Unitarize by averaging before applying the result.
+
+Summing (3) bounds \(c_i\) above by \(n/e_i\) plus the weighted lifted ranks at \(i\). Inactive \(B_i=1\) require \(a_i\ge1\). The letter index sum and (2) give
+\fitmath{n\lambda+b+2-t\le \beta(R+\Delta-2gq)+2g.                    \qquad(4)}
+
+
+For \(q=2\) use \(\Delta\le2t\) and omit the nonpositive net genus term on the right. The weakest comparison in (1) is \(R=6,\ b=11\), since the required branch count grows faster than \(\beta R\). Thus
+\fitmath{n\lambda+13-t\le(4/5)(6+2t).}
+ For \(t=3\) the left exceeds ten, the right is \(48/5\). For \(t=4,\ \lambda\ge1/4\), the left is at least \(13/4+9>56/5\). At \(\lambda=1/6\) the lower bound is \(13/6+9\), requiring \(\Delta=8\). Then each of the three involutions has no fixed vector and is \(-I\), contradicting irreducibility. At \(t=5\) the left is at least \(13/2+8>64/5\), and the lower bound increases faster thereafter. Henceforth \(q\ge3\).
+
+\subsection{3. The eigenvalue distributions}
+
+Let \(p_i,v_i\) be the probability distributions of eigenvalues, with multiplicities divided by dimension, for \(D(\sigma_i),B_i^{-1}\), respectively. View them in a Euclidean space indexed by all roots of unity appearing and their inverses. Put \(z(w)=1-\|w\|^2\), and write \(\bar w\) for inversion of labels. The letter distribution is invariant by inversion. Counting tensor fixed vectors gives
+\fitmath{\frac{2r_i}{mq}=z(p_i)+z(v_i)+\|p_i-v_i\|^2.                  \qquad(5)}
+
+
+For completeness recall Scott\textquotesingle s inequality. For a product-one tuple on \(W\), the sum of ranks of \(1-g_i\) is at least \(2\dim W-\dim W^G-\dim(W^*)^G\). The prefix-weighted sum on \(\bigoplus (1-g_i)W\) has image annihilator exactly the common dual fixed space. Its kernel contains the tuples \(((1-g_i)w)\), by telescoping. Comparing dimensions proves the inequality. Apply it to conjugation on \(\operatorname{End}(B)\) and to the tensor square \(B\otimes B\). Schur\textquotesingle s lemma gives one invariant in the former and none in the latter by non-self-duality. The same holds in the duals. Hence
+\fitmath{\sum z(v_i)\ge2-2/q^2,\qquad
+ \sum(1-\langle v_i,\bar v_i\rangle)\ge2 .}
+ Put \(w_i=(v_i+\bar v_i)/2\). Averaging gives \(\sum z(w_i)\ge2-1/q^2\). Equation (5) holds unchanged with \(w_i\) in place of \(v_i\), since \(\langle p_i,v_i\rangle=\langle p_i,w_i\rangle\).
+
+For lengths \(l_1,\ldots,l_c\) in a letter permutation of index \(a=n-c\), its centralizer dimension on the full permutation module is \(\sum_{j,k}\gcd(l_j,l_k)\) by matching cycle eigenvalues. Removing one eigenvalue 1 subtracts \(2c-1\). Thus
+\fitmath{m^2 z(p)=(n-2)a+\sum_{j,k}(l_j-\gcd(l_j,l_k)).}
+ Every fixed-letter column contributes \(a\) to the sum. If \(a\ge1\), there are at least \((n-2a)_+\) such columns and \(a(n-2a)_+\ge n-2a\). With \(k=\#\{i:\sigma_i=1\}\), this yields
+\fitmath{\sum z(p_i)\ge2+\frac{(b-k-6)n+6+2(n-4)g}{m^2}.}
+ Consequently for \(x=m/q\) and either \((u_i,c)=(v_i,2)\) or \((w_i,1)\),
+\fitmath{x^2 q^2\sum\|p_i-u_i\|^2+(b-k-6)n+6+2(n-4)g\le2Rx+c x^2 .       \qquad(6)}
+
+
+\subsection{4. Every generator moves letters}
+
+A nonidentity eigenvalue of \(B_i\) can pair with at most \(\lfloor n/2\rfloor\) eigenvalues of \(D(\sigma_i)\), since a cycle supplying its inverse uses at least two letters. Thus \(r_i\ge(n-2)\delta_i/2\) and \(\Delta\le(4mq+2R)/(n-2)\). At \(\sigma_i=1\) one has \(r_i=m\delta_i\), hence \(\delta_i\ge\max(1,q/m)\) by (1). Using (2) gives
+\fitmath{k\le\frac{\min(1,m/q)}n\left(R+\frac{4mq+2R}{n-2}\right)
+   \le4+\frac{R+4/n}{n-2}.}
+ The middle bound is largest at \(q=m\). For \(6\le R\le10\) this gives \(k\le4\) since \(n\ge13\).
+
+Suppose \(k\ge1\). At each trivial letter index the \textbf{unsymmetrized} distribution \(v_i\) has \(q^2\|p_i-v_i\|^2\ge2\), from a missing unit at eigenvalue one and a unit elsewhere. Use (6) before symmetrizing. It requires
+\fitmath{2(k-1)x^2-2Rx+(2R-7-k)n+6\le0 .                              \qquad(7)}
+ For \(R\ge11\), since \(x\le(n-1)/3\), the coefficient estimate \(4R/3-11-(R+4/13)/11>0\) alone contradicts (7). For \(6\le R\le10\) the left increases with \(R\) for fixed \(k\le4\), so take \(R=6\). For \(k=1\) it is at least \(4n+6-4m>0\). For \(k=2,3,4\) it is at least \((5-k)n+6-18/(k-1)>0\) by completing the square. Thus \(k=0\).
+
+\subsection{5. Final inequalities}
+
+Apply (6) with \(u_i=w_i,c=1\) and \(k=0\). Dropping positive terms, using \(b\ge2R-1,\ R\ge6,\ q\ge3,\ m=n-1\), gives
+\fitmath{q^2\sum\|p_i-w_i\|^2+\frac{5q^2-12q}{n}<1.                  \qquad(8)}
+ Indeed the contribution \(((2R-7)n+6)q^2/m^2-2Rq/m\) increases with \(R\) and strictly exceeds the displayed fraction at \(R=6\).
+
+The eigenvalue-one coordinate of \(p_i-w_i\) is \(\delta_i/q-a_i/m\). Put \(s=\Delta-2q-(2q-3)g\in\mathbb Z\). Summing those coordinates times \(q\) over the \(t\) active indices gives at least \(\Delta-2q-2gq/m\ge s\). Cauchy--Schwarz and (4) now force simultaneously
+\fitmath{\frac{(s_+)^2}{t}+\frac{5q^2-12q}{n}<1,\qquad
+     n\lambda+13-t\le\frac23(6+2q+s).                          \qquad(9)}
+ For the second inequality \(\beta=2/3\) absorbs the genus correction exactly, and the least restrictive \(R\) is six.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(t=3\), \(s\le1\). If \(s\le0\), the lower bound \(n>5q^2-12q\) and \(\lambda\ge1/42\) contradict the second inequality since \(5q^2-68q+252>0\). If \(s=1\), use \(n>\tfrac32(5q^2-12q)\) instead and \(\tfrac{15}2q^2-74q+224>0\). Both quadratics have negative discriminant.
+\item
+  For \(t=4\), \(s\le1\), so \(n/6+9\le(14+4q)/3\), contrary to \(5q^2-20q+26>0\).
+\item
+  For \(t\ge5\), (9) would give \(n(t-4)/2+13-t<(2/3)(6+2q+\sqrt t)\). At \(t=5\) the lower bound using \(5q^2-12q\) already exceeds the right for \(q=3\) and the difference increases with \(q\). At fixed \(n\ge13\) the left increases by at least \(11/2\) per step, the right by less than one.
+\end{itemize}
+
+This completes the proof. Symmetrizing too early would lose the simple integer estimate at the trivial-letter points. Ignoring the reflection orders would leave several small hyperbolic signatures in this argument.
+
+\subsection{Scope}
+
+The theorem concerns tensor factors with a nonreal character and finite primitive residual action. The rank-one residual character has different geometry and is treated in the accompanying finiteness argument. An exclusion under (1) says nothing about cycles constructed in other ways. The proof is on paper. The reduction to (1) in applications has separate assumptions and is not a consequence of the inequalities alone.
+
+\clearpage
+\hypertarget{entry92}{}
+\section{Part IV · Deleted permutation tensors with fewer branch points}
+\subsection{Statement}
+
+Let \(m=n-1\), \(n\ge13\), and let \(D\) be the deleted permutation representation on \(\mathbb C^n/\mathbb C{\mathbf{1}}\). Suppose
+\fitmath{T_i=D(\sigma_i)\otimes B_i,\qquad
+ \prod_{i=1}^b\sigma_i=1,\qquad\prod_{i=1}^b B_i=1 .}
+ Assume the permutations generate a transitive group, and the \(B_i\) generate a finite irreducible primitive group \(H\) on \(V=\mathbb C^q\). Primitivity means there is no nontrivial direct sum decomposition permuted by \(H\). Assume some word in the \(T_i\) has nonreal trace. Write
+\fitmath{r_i=\operatorname{rank}(1-T_i)>0,\qquad
+ \sum_i r_i=2mq+R,\qquad
+ r_i\ge q\quad\text{if }\sigma_i=1 .}
+
+
+\textbf{Claim.} For \(R\in\{6,8,10\}\), the bound \(b\ge L=7+R/2\) forces \(q=1\). Thus the three sufficient branch counts are \(10,11,12\), respectively. The proof uses only transitivity on the letters and does not require independence of the images.
+
+Assume \(q\ge2\). The character of \(V\) has a nonreal value because every deleted permutation character value is real. In particular \(V\not\simeq V^*\).
+
+\subsection{1. Reflection orders}
+
+A reflection here is a finite-order transformation \(u\) with \(\operatorname{rank}(1-u)=1\). In any finite irreducible primitive complex group of dimension \(q\ge2\), its order is at most 5, and at most 3 if \(q\ge3\). A direct reference is \href{https://www.numdam.org/article/ASENS_1976_4_9_3_379_0.pdf\#page=37}{A. M. Cohen, \emph{Finite complex reflection groups}, p. 414, Theorem (5.1)(ii) and Corollary (5.2)(ii)}. For the first bound apply the theorem to a power with exceptional eigenvalue \(\exp(2\pi i/d)\) if the order \(d\) is at least 6. It would be central, hence scalar. The corollary applies to arbitrary finite primitive unitary groups. Here is an independent proof of both bounds.
+
+Average a Hermitian form. We use the elementary sphere count for a nontrivial finite projective group \(F\) acting on \(\mathbb P^1\). A point stabilizer is cyclic since the derivative embeds it in \(\mathbb C^\times\) by diagonalization of finite-order maps. Each nonidentity element fixes two points by diagonalization. Counting all pairs of such an element and a fixed point gives
+\fitmath{\sum_j(1-1/d_j)=2-2/|F|,}
+ where the \(d_j>1\) are the stabilizer orders of the exceptional orbits. There are two or three exceptional orbits. Two force both orders to equal \(|F|\), so \(F\) is cyclic. For three, the reciprocal sum exceeds one, giving \((2,2,c),(2,3,3),(2,3,4),(2,3,5)\).
+
+Suppose \(d\ge4\) and take the group orbit \(\mathcal L\) of the exceptional eigenline of \(u\). It spans by irreducibility. The graph joining distinct nonorthogonal lines is connected since otherwise the component spans form a permuted orthogonal direct sum. Each edge spans a plane \(U\) on which the two conjugate reflections generate a finite projective group with distinct pairs of fixed points and projective orders \(d\). The cyclic case and \((2,2,c)\) are impossible since there are at most two points with stabilizer order at least 4 in those cases. Thus \(d=4\) or \(5\). The orbit of points with stabilizer order \(d\) in \(U\) has 6 or 12 members, respectively, all in \(\mathcal L\). It is closed under orthogonal complementation in \(U\), since a unitary transformation stabilizing a line stabilizes its complement.
+
+Use unit representatives and write \(h(x,y)=|\langle x,y\rangle|^2\). Fix one orbit line \(x\). Its order-\(d\) reflection cycles the other lines apart from \(x,x^\perp\) in orbits of size \(d\). For \(d=4\) there is one such orbit, so complementation gives \(h=1/2\) on every edge. For \(d=5\) there are two, exchanged by complementation since their sizes are odd. The possible values are \(a,1-a\). In fact \(a(1-a)=1/5\). For a line \(y\) with \(h(x,y)=a\), the two values \(h(y,u_x^j y)\), \(j=1,2\), for a reflection \(u_x\) at \(x\), are
+\fitmath{a^2+(1-a)^2+2a(1-a)\cos(2\pi k j/5)}
+ with \(5\nmid k\). They are distinct and strictly between 0 and 1, so sum to 1. The cosines sum to \(-1/2\), giving the asserted equation. Thus the same two values apply to every edge, with \(a<1/2\) chosen.
+
+If \(q>2\), connectedness supplies a line outside \(U\) with unit representative \(z\) whose projection \(w\) to \(U\) is nonzero. Choose an orbit pair \(x,x^\perp\) with \(w\) parallel to neither. The overlaps with \(z\) are both positive and sum to \(\|w\|^2<1\). This excludes \(d=4\). For \(d=5\) they must both equal \(a\), for every pair oblique to \(w\). In particular \(\|w\|^2=2a\), so \(w\) cannot be parallel to an orbit line, which would require an overlap \(2a\in\{a,1-a\}\), contrary to \(a(1-a)=1/5\). Thus every orbit line has overlap \(a\) with \(z\). This is impossible on the five lines \(u_x^j y\) with \(y\) oblique to \(x\). In the basis \(x,x^\perp\), both coordinates of \(w\) and of \(y\) are nonzero, so the overlaps are a constant plus a nonzero multiple of \(\cos(\theta+2\pi kj/5)\). This proves the bounds.
+
+\subsection{2. Two covers and the cycle estimate}
+
+Write \(a_i=n-\#\{\text{cycles of }\sigma_i\}\), including fixed letters. The connected letter cover has genus \(g\) with \(\sum a_i=2m+2g\). Put \(\delta_i=\operatorname{rank}(1-B_i)\), \(\Delta=\sum_i\delta_i\), and
+\fitmath{\Delta_X=\sum_i\sum_{C\text{ cycle of }\sigma_i}
+                 \operatorname{rank}(1-B_i^{|C|})
+          =R+\Delta-2gq.                                      \qquad(1)}
+ Indeed, on the full permutation tensor, each cycle of length \(\ell\) has a fixed space isomorphic to \(\ker(1-B_i^\ell)\). Subtracting the trivial permutation summand gives (1).
+
+Let \(t\) count the active indices \(B_i\ne1\) and \(e_i\) be their actual orders. Then \(t\ge3\), as otherwise \(H\) is cyclic. Set \(\lambda=\sum_{\rm active}(1-1/e_i)-2\). The product-one tuples give the covers here by taking the corresponding coverings of the punctured sphere and filling cycles of length \(e\) by \(z\mapsto z^e\). For the connected regular \(H\)-cover its genus \(h\) satisfies \(2h-2=|H|\lambda\) by Riemann--Hurwitz.
+
+We have \(\lambda>0\). Indeed every abelian normal subgroup of \(H\) is scalar by simultaneous diagonalization and primitivity. For \(h=1\) write the cover as a complex torus. Each deck transformation lifts to an affine map of \(\mathbb C\), since its derivative is periodic and entire. The translations form an abelian normal subgroup with cyclic quotient given by the linear parts. A central subgroup with cyclic quotient forces \(H\) abelian. For \(h=0\) the sphere count above applies and the signature is the tuple of orders. In \((2,3,3)\) the action on four points with stabilizer 3 in one orbit is faithful, since fixing three points forces identity. The group has order 12 and hence is \(A_4\), which has a noncentral abelian normal Klein four subgroup. In the other cases each element of order \(>2\) is conjugate to its inverse. Its two fixed points have the same cyclic stabilizer, as each stabilizer commutes with the element and fixes the other point. This stabilizer order occurs only once, so the points are in one orbit. Any group element carrying one to the other normalizes their common stabilizer, hence interchanges them. In coordinates with these points at zero and infinity, it conjugates the element to its inverse. The character would be real, a contradiction.
+
+For each active index the excess of the cycle count above \(n/e_i\) is \(\sum_C(1-|C|/e_i)\). A cycle with \(B_i^{|C|}=1\) contributes at most zero. Otherwise set \(\ell=|C|\) and \(d=e_i/\gcd(e_i,\ell)\). Its contribution is at most \(1-1/d\), hence at most \(\beta\operatorname{rank}(1-B_i^\ell)\) with
+\fitmath{\beta=2/3\quad(q\ge3),\qquad \beta=4/5\quad(q=2)}
+ by Section 1. Rank at least two always permits \(1/2\) in place of \(\beta\). Each inactive index has \(a_i\ge1\). Summing and using (1) gives
+\fitmath{n\lambda+L+2-t\ \le\ \beta(R+\Delta-2gq)+2g.                 \qquad(2)}
+
+
+\subsection{\texorpdfstring{3. The case \(q=2\)}{3. The case q=2}}
+
+Here the right side of (2) is at most \(\beta(R+2t)\) for \(\beta\ge1/2\). Use \(2/3\) unless a reflection power of order 4 or 5 occurs, and \(3/4\) if order 4 occurs without order 5. A reflection power of order \(d=4,5\) has determinant of order \(d\). The product of determinants forces at least two of the \(e_i\) to be divisible by \(d\), since \(d\) is a prime power. The following are lower bounds for \(\lambda\).
+
+\fittable{\begin{tabular}{@{}lccc@{}}\toprule
+Coefficient & \(t=3\) & \(t=4\) & \(t\ge5\)\\\midrule
+\(2/3\) & \(1/42\) & \(1/6\) & \((t-4)/2\)\\
+\(3/4\) & \(1/8\) & \(1/2\) & \((t-4)/2+1/2\)\\
+\(4/5\) & \(1/10\) & \(3/5\) & \((t-4)/2+3/5\)\\
+\bottomrule\end{tabular}}
+
+The first row follows by ordering the integers \(e_i\) and using \(\lambda>0\). For a triple beginning \(2,3\) the last order is at least 7. Other positive triples have excess at least \(1/20\). Four orders cannot all be 2. The other rows follow from the two divisibilities, with \((2,4,4)\) excluded by positivity.
+
+For each coefficient, comparison is hardest at \(R=10,L=12,n=13\). For \(t=4,5\) substitution gives a strict contradiction in every row. Beyond 5 the lower bound on the left grows by at least \(11/2\) per step, against at most \(8/5\) on the right. At \(t=3\) the first two rows give left sides at least \(11+13/42,11+13/8\), exceeding \(32/3,12\), respectively. In the last row, if an order is 2 then \(\Delta\le5\), since a scalar in a product-one triple would make the group abelian. Thus \(11+13/10>4(10+5)/5\). Otherwise \(\lambda\ge4/15\), and \(11+13(4/15)>4(10+6)/5\).
+
+\subsection{\texorpdfstring{4. A comparison of spectra for \(q\ge3\)}{4. A comparison of spectra for q\textbackslash ge3}}
+
+Let \(p_i,v_i\) be the normalized eigenvalue multiplicities of \(D(\sigma_i),B_i^{-1}\), indexed by roots of unity. Let \(J\) invert the eigenvalue labels and put \(w_i=(v_i+Jv_i)/2\). We have \(Jp_i=p_i\). Matching eigenvalues gives
+\fitmath{\frac{2r_i}{mq}=(1-\|p_i\|^2)+(1-\|w_i\|^2)+\|p_i-w_i\|^2.}
+ For a product-one tuple \((U_i)\) on \(W\), \href{https://doi.org/10.2307/1970920}{Scott\textquotesingle s rank inequality} bounds the rank sum below by \(2\dim W\) minus the two common fixed dimensions on \(W,W^*\). Indeed the map from \(\bigoplus_i\operatorname{im}(1-U_i)\) to \(W\) sending \((x_i)\) to \(\sum_i U_1\cdots U_{i-1}x_i\) has image annihilator the common dual fixed space, by induction. Its kernel contains all \(((1-U_i)x)_i\) by telescoping.
+
+Apply this to \(\operatorname{End}V\) and \(V\otimes V\). The fixed dimensions are \(1,1\) and \(0,0\) by Schur\textquotesingle s lemma and non-self-duality. The corresponding normalized local ranks are \(1-\|v_i\|^2\) and \(1-\langle v_i,Jv_i\rangle\). Averaging gives \(\sum_i(1-\|w_i\|^2)\ge2-1/q^2\).
+
+For a permutation with cycle lengths \(\ell_j\) and index \(a>0\), the full permutation centralizer dimension is \(\sum_{j,k}\gcd(\ell_j,\ell_k)\), by matching common eigenvalues. Removing one trivial dimension subtracts twice the cycle count minus one. Consequently
+\fitmath{m^2(1-\|p\|^2)
+ =(n-2)a+\sum_{j,k}(\ell_j-\gcd(\ell_j,\ell_k))
+ \ge(n-4)a+n .}
+ Indeed each fixed-letter column adds \(a\), and there are at least \((n-2a)_+\) such columns. Here \(x_+=\max(x,0)\).
+
+With \(k=\#\{i:\sigma_i=1\}\), summing gives
+\fitmath{E:=q^2\sum_i\|p_i-w_i\|^2
+ \le 1+\frac{2Rq}{m}
+ -\big((b-k-6)n+6+2(n-4)g\big)\frac{q^2}{m^2}.               \qquad(3)}
+ At a trivial permutation the missing multiplicity at 1 is \(\delta_i\ge1\) in units of \(1/q\). At least one unit elsewhere contributes squared norm at least \(1/2\) even when split between two inverse labels. Thus \(E\ge3k/2\). The coefficient at 1 in \(q(p_i-w_i)\) is \(\delta_i-qa_i/m\). Summing over the active indices, Cauchy--Schwarz and the inactive indices give
+\fitmath{\Delta-2q-2gq/m+q(b-t)/m\le\sqrt{tE}.                       \qquad(4)}
+
+
+\subsubsection{Controlling trivial permutations}
+
+Each nontrivial eigenvalue of \(B_i\) matches at most \(n/2\) fixed dimensions in the deleted tensor, since each compatible cycle has length at least two. Therefore \(r_i\ge(n-2)\delta_i/2\) and \(\Delta\le(4mq+2R)/(n-2)\). At a trivial permutation \(r_i=m\delta_i\ge q\). By (1),
+\fitmath{k\le\frac{\min(1,m/q)}n\left(R+\frac{4mq+2R}{n-2}\right)
+ \le4+\frac Rn+\frac{4+2R}{n(n-2)}<5 .}
+ The first upper bound is maximized at \(q=m\).
+
+If \(k=4\), then (3) gives \(6\le E\le1+R^2/((b-10)n+6)\) by completing the square. Only \(R=6,b=10\) survives, with \(E\le7\). But (1) and (4) imply
+\fitmath{4n\max(1,q/m)\le\Delta_X\le6+2q+\sqrt{70},}
+ impossible on dividing by \(\max(1,q/m)\).
+
+For \(1\le k\le3\) put \(x=m/q\), so \(n\ge3x+1\). From \(E\ge3k/2\) and (3) we get
+\fitmath{(3k/2-1)x^2-(R/2+3k-3)x+L-k\le0 .}
+ For \(k=1,2,3\) the discriminants in order are \((-9,-28,-17)\) at \(R=6\), \((-4,-23,-12)\) at \(R=8\), and \((3,-16,-5)\) at \(R=10\). In the sole remaining case \(k=1,R=10\), if \(q\ge4\), using \(n\ge4x+1\) instead gives \(x^2/2+11\le0\). Thus the only possible exception to \(k=0\) is \(q=3,R=10,k=1\).
+
+It follows from (3) that
+\fitmath{\begin{array}{ll}
+ q=3:& E\le1+15/m\le9/4,\\
+ q\ge4:& E\le1-A/m-Lq^2/m^2<1,\qquad
+ A=(L-6)q^2-2Rq\ge4q^2-12q .
+ \end{array}                                                  \qquad(5)}
+ In particular \(m>A\) for \(q\ge4\).
+
+\subsection{5. Finishing the comparison}
+
+Take the integer \(s=\Delta-2q-(2q-4)g\). For \(q\ge3,m\ge12\) we have \(2q-4\ge2q/m\). Equations (2) and (4), whenever \(1/2\le\beta\le2/3\) is admissible, imply
+\fitmath{n\lambda+L+2-t\le\beta(R+2q+s),\qquad
+ s+q(L-t)/m\le\sqrt{tE}.                                     \qquad(6)}
+ For \(t=3,4\) this forces \(s\le1\). For \(q\ge4\) use \(E<1\), and for \(q=3\) use \((2+18/m)^2>4(1+15/m)\).
+
+If \(t\ge5\), use \(s\le\sqrt{tE}\) directly from (4), since \(b\ge t\). At \(t=5\) the lower bound \(n/2+L-3\) exceeds \(2(R+2q+\sqrt{5E})/3\). For \(q=3\) compare \(13.5\) with \(2(16+\sqrt{45/4})/3\). For \(q\ge4\) compare \(2q^2-6q+7\) with \(2(10+2q+\sqrt5)/3\), starting at 4. Each additional active index increases \(n(t-4)/2+L+2-t\) by at least \(11/2\), while the square-root term increases by less than one. For \(t=4\), (6) gives \(n\le8q+R-26\), contradicting \(n\ge13\) when \(q=3\), or \(n>4q^2-12q\ge8q-16\) when \(q\ge4\).
+
+For \(t=3\) the only positive signatures with \(\lambda<1/18\) are \((2,3,7),(2,3,8),(2,4,5)\), by ordering the three integers. For all three one can use \(\beta=1/2\). Indeed the only possible reflection power of order 3 would come from an order-3 generator, whose determinant is 1 since the two other orders are prime to 3. Its powers therefore cannot be such reflections. With \(\lambda\ge1/42\) and \(s\le1\), (6) now gives \(n\le42q-231\). This is negative for \(q=3\), and \(4q^2-54q+231>0\) excludes all \(q\ge4\).
+
+In all remaining triples,
+\fitmath{n\le24q+3R-108+12s\le24q+3R-96.                             \qquad(7)}
+ For \(q=3\) this is at most 6. For \(q\ge6\) it contradicts \(n>A\), since \(A-24q-3R+96\) is positive at \(q=6,R=6\) and increasing in either variable on this range.
+
+For \(q=4,5\), (7) gives \(m\le24q+3R-97\), whence \(q(L-3)/m\ge4/5\) by substitution. Thus \(s\le0\) by (6) since \(1+4/5>\sqrt3\). For \(q=5\) this yields \(n\le12+3R\), below \(A=25+5R/2\). For \(q=4\) it gives \(n\le3R-12\le18\). Only \(R=10\) could meet \(n\ge13\), but then \(m\le17\) and \(q(L-3)/m\ge36/17>\sqrt3\). Hence \(s\le-1\) and (7) gives \(n\le6\). This proves the claim.
+
+\subsection{Scope}
+
+This is a conditional obstruction for an honest tensor decomposition. The rank lower bound at trivial permutations was used to control their number. The argument establishes neither the existence of such a decomposition nor a bound for a residual character. It does not assert that the branch thresholds are optimal, or settle the underlying geometric problem. The calculations above are by hand and have not been checked in a proof assistant.
+\end{document}

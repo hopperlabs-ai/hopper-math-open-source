@@ -1,0 +1,277 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-12.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Binary Prym determinant classes after odd abelian base change},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont INTEGRAL CYCLES\quad / \quad \textbf{G35}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Binary Prym determinant classes after odd abelian base change}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Binary Prym determinant classes after odd abelian base change\par}
+\separator
+\kicker{Abstract}
+Start with an elementary abelian two-cover of a hyperelliptic curve and pull it back along a nontrivial odd abelian cover. For genus two downstairs we construct the entire integral determinant lattice on the connected Prym of the pullback, without a bound on the odd degree. We obtain the same conclusion in genera three and four for elementary abelian three-groups. The new base is nonhyperelliptic.
+\kicker{Scope of the result}
+The construction treats sums of top exterior classes of the nontrivial binary characters on the specified Prym. It uses the earlier binary index calculation and the hyperelliptic construction in G05. For larger genera a separate criterion reduces the required divided powers on each reference factor to a single curve class on an odd-degree principally polarized quotient.
+\kicker{A point to check}
+The odd rational character orbits split integrally at two, whereas averaging over the binary group would introduce denominators. Check the fixed graph of the lifted hyperelliptic involution, the division of the induced polarization by twice the binary order, and the descent of the difference divisor in Part I, §4.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · Integral half-differences on the Prym}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · A test by the minimal curve index}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · Integral half-differences on the Prym}
+\subsection{1. Two families with nonhyperelliptic base}
+
+Let \(B_0\) be a smooth complex hyperelliptic curve of genus \(h+1\ge2\). Take two connected étale Galois covers
+\fitmath{C_0\longrightarrow B_0,\qquad B\longrightarrow B_0}
+ with respective groups \(\Gamma=\mathbb F_2^r\), \(r\ge2\), and a nontrivial finite abelian group \(L\) of odd order. Put \(C=C_0\times_{B_0}B\). The degrees are coprime, so the image of monodromy in \(\Gamma\times L\) projects onto both groups and has order divisible by both orders. It is the full product and \(C\) is connected. Write
+\fitmath{q:C\longrightarrow B,\quad D=|\Gamma|,\quad m=g(B)-1=h|L|,
+  \quad J=J(C),\quad P=\ker(\operatorname{Nm}_q)^0 .}
+ The character group \(V=\Gamma^\vee\) gives signs \(\rho_\chi(s)=(-1)^{\chi(s)}\) and displacement classes on both bases. Its cup pairing is unchanged by pullback since \(|L|\) is odd.
+
+\textbf{Theorem.} Every class in
+\fitmath{H_{2m}(P,\mathbb Z)\ \cap\
+       \bigoplus_{\chi\ne0}\bigwedge^{2m} H_1(J,\mathbb Q)_\chi}
+ is represented by an integral algebraic cycle on \(P\) in either of the following cases.
+
+\begin{itemize}
+\tightlist
+\item
+  \(g(B_0)=2\) and \(L\) is any nontrivial finite abelian group of odd order.
+\item
+  \(g(B_0)=3\) or \(4\) and \(L\) is an elementary abelian three-group.
+\end{itemize}
+
+Here the eigenspaces refer to the action of \(\Gamma\). The same conclusion holds in arbitrary genus under the divided power condition of §4 or the single-curve hypothesis of Part II. We prove the first case in unbounded dimension by splitting a polarization with the odd group action.
+
+In every case above \(B\) is nonhyperelliptic. Indeed a nonidentity deck transformation of odd prime order acts freely. On a hyperelliptic curve it would preserve the unique degree-two pencil. Its action on the projective line has a fixed point, and the fiber there has at most two points. An odd-order permutation of that fiber fixes each point, a contradiction.
+
+For example take \(B_0\) to be the smooth completion of \(y^2=x^5-1\), and take \(C_0\) from the full quotient \(H_1(B_0,\mathbb Z)\to H_1(B_0,\mathbb F_2)\). For \(B\) use the cyclic quotient given by one primitive homology coordinate modulo any odd \(l\ge3\). These surjections give the covers by the correspondence between finite topological and algebraic covers of a complex projective curve. Then \(g(B)=l+1\) and the displacement space has dimension four and pairing rank four. In particular \(l=3\) gives a nonhyperelliptic genus-four base. This family has the nonzero index-two residue of the binary index theorem (G05, Part II).
+
+\subsection{2. Splitting each binary character at the prime two}
+
+For \(\chi\ne0\) let \(P_\chi\) be the image in \(J\) of the connected Prym of \(C/\ker\chi\to B\). Its rational first homology is exactly the \(\chi\)-space, by transfer to the double quotient and removal of the invariant part. Write \(P_\chi^0\subset P_\chi\) for the image under \(J(C_0)\to J\) of the corresponding subvariety for \(C_0/B_0\). This is the \(L\)-invariant part up to connected components.
+
+Let \(\alpha\) lift the hyperelliptic involution of \(B_0\) and fix a chosen point over a Weierstrass point. The involution acts by \(-1\) on base homology, so it preserves the kernel of the abelian displacement map. The lift therefore exists. Its square is a deck transformation fixing a point, hence the identity. The lift conjugates every deck element to its inverse. In particular it commutes with \(\Gamma\) and exchanges opposite characters of \(L\).
+
+Let \(e\) be the exponent of \(L\), and use the coefficient ring
+\fitmath{E=\mathbb Z_{(2)}[\zeta_e]}
+ for a primitive \(e\)-th root of unity. This is finite free and faithfully flat over \(\mathbb Z_{(2)}\), the rationals with odd denominator. All nontrivial \(e\)-th roots \(u\) have \(1-u\) a unit in \(E\). Indeed the product of \(1-v\) over all nonidentity roots of order dividing \(\operatorname{ord}(u)\) is \(\operatorname{ord}(u)\), an odd unit.
+
+Write \(M=H_1(C,\mathbb Z)\otimes E\). For a character \(\tau:L\to\mu_e\) put
+\fitmath{e_\tau=|L|^{-1}\sum_{a\in L}\tau(a)^{-1}a,\qquad
+        M_\tau=e_\tau M,\qquad
+        N_\chi=\sum_{s\in\Gamma}\rho_\chi(s)s .}
+ Use \(\mathcal O\) for a nontrivial rational orbit of characters of \(L\), meaning all conjugates over \(\mathbb Q\) of a single nontrivial character. Let \(e_{\mathcal O}=\sum_{\tau\in\mathcal O}e_\tau\). It has rational coefficients with odd denominators. Define
+\fitmath{W_{\chi,\mathcal O}
+       =\operatorname{im}\!\left(N_\chi e_{\mathcal O}(1+\alpha):J\to J\right),
+                     \qquad \chi\ne0 .                               \qquad(1)}
+ Clear denominators before taking the image. A further nonzero integer multiple has the same connected image. The variety lies in \(P_\chi\) by its rational first homology.
+
+\textbf{Lattice calculation.} For every \(\tau\ne1\), \(M_\tau\) is free of rank \(2h\) over \(E[\Gamma]\). In fact the usual one-vertex surface complex of \(B_0\), lifted to \(C\) and projected by \(e_\tau\), has the form
+\fitmath{E[\Gamma]\xrightarrow{J_0 w} E[\Gamma]^{2h+2}
+                       \xrightarrow{w^{\mathsf T}} E[\Gamma] .}
+ Here \(J_0\) has the standard alternating two-by-two blocks and \(w_i=\tau(a_i)s_i-1\) for the displacement \((s_i,a_i)\) of the \(i\)-th loop. The formula follows by tracing the product of commutators, as in the surface calculation, §3 (G04). Some \(\tau(a_i)\ne1\), and then \(w_i\) is a unit because its product with \(\tau(a_i)s_i+1\) is \(\tau(a_i)^2-1\). Eliminate coordinate \(i\) using the boundary equation and its paired coordinate using the face, whose entry there is \(\pm w_i\). This proves freeness.
+
+Choose such a free basis \(u_1,\ldots,u_{2h}\) for \(M_\tau\), independently of \(\chi\). Comparing group-ring coefficients gives
+\fitmath{(M_\tau)_\chi=\bigoplus_{i=1}^{2h} E N_\chi u_i .           \qquad(2)}
+ This is an \(E\)-module direct summand since the coefficient of the group identity in each \(N_\chi\) is one. All these submodules have the same image modulo two because the signs in \(N_\chi\) disappear.
+
+For any abelian subvariety \(A\subset J\), \(H_1(A,\mathbb Z)\) is the intersection of its rational span with \(H_1(J,\mathbb Z)\). This follows from the exact sequence of lattices for the quotient torus \(J/A\). The sublattice is primitive, and so are its exterior powers by extension of an integral basis. In particular, after the flat extension to \(E\) we can compute the lattice of (1) by imposing its rational eigenspace equations on \(M\). Choose one \(\tau\) in each inverse pair in \(\mathcal O\). We get
+\fitmath{H_1(W_{\chi,\mathcal O},\mathbb Z)\otimes E
+    =\bigoplus_{\{\tau,\tau^{-1}\}\subset\mathcal O}
+             \{x+\alpha x:x\in(M_\tau)_\chi\}.                       \qquad(3)}
+ Indeed the components for \(\tau,\tau^{-1}\) are exchanged by \(\alpha\), so the fixed submodule is the indicated graph even at two. Thus \(W_{\chi,\mathcal O}\) has dimension \(d_{\mathcal O}=h|\mathcal O|/2\). For a fixed orbit all these subvarieties have the same two-torsion in \(J\). To see this, (2)--(3) give equal images in \(M/2M\). Equality descends to \(\mathbb F_2\) since \(E/2E\) is a nonzero free \(\mathbb F_2\)-module. The map \(v\bmod 2\mapsto v/2\) modulo periods identifies these images with the two-torsion subgroups. Primitivity gives injectivity on the reduced lattices.
+
+Choose \(a_{\mathcal O}\in L\) with \(\tau(a_{\mathcal O})\) of full order \(\operatorname{ord}(\tau)\), which then holds throughout the orbit. Addition gives an isogeny
+\fitmath{P_\chi^0\times\prod_{\mathcal O}
+         \left(W_{\chi,\mathcal O}\times a_{\mathcal O} W_{\chi,\mathcal O}\right)
+                 \longrightarrow P_\chi                              \qquad(4)}
+ of odd degree. In each pair of (3), using \(\alpha\) to identify the two summands, the two graph maps have matrix
+\fitmath{\begin{pmatrix}1&u\\1&u^{-1}\end{pmatrix},
+                     \qquad u=\tau(a_{\mathcal O}).}
+ The determinant \(u^{-1}-u\) is a unit in \(E\). The trivial character summand is the full lattice of \(P_\chi^0\) after scalar extension by primitivity. Together the maps give an isomorphism of lattices over \(E\). The integral lattice map has full rank and odd index, which is exactly the degree assertion.
+
+\subsection{3. The polarizations agree modulo two}
+
+Let \(\Theta_C\) denote the principal polarization class on \(J\) and \(\mathcal E\) its perfect alternating form on the first homology lattice. For \(W=W_{\chi,\mathcal O}\) put
+\fitmath{\theta_W=\frac{\Theta_C|_W}{2D}.}
+ We prove that this is an integral polarization and its top divided power has odd degree. For a fixed orbit the forms \(\theta_W\) agree modulo two under the two-torsion identifications above.
+
+The pairing \(\mathcal E\) pairs \(M_\tau\) perfectly with \(M_{\tau^{-1}}\) and annihilates the other summands by invariance and the unit calculation of §2. Consequently
+\fitmath{b_\tau(x,y)=\mathcal E(x,\alpha y)}
+ is a perfect alternating \(E\)-bilinear form on \(M_\tau\). Alternation follows from invariance under the involution \(\alpha\) and torsion-freeness. The form is \(\Gamma\)-invariant. The graph form on (3) equals \(2b_\tau\) because the two same-character pairings vanish and the two cross pairings agree. Different inverse pairs are orthogonal. In the basis of (2), the matrix after division by \(2D\) on the graph is therefore
+\fitmath{\frac{b_\tau(N_\chi u_i,N_\chi u_j)}{D}
+                         = b_\tau(u_i,N_\chi u_j).                   \qquad(5)}
+ Here \(N_\chi\) is self-adjoint for \(b_\tau\) and \(N_\chi^2=DN_\chi\).
+
+The matrix on the right is invertible over \(E\). In fact the restriction map from \(M_\tau\) to the \(E\)-dual of \((M_\tau)_\chi\) given by \(b_\tau\) is surjective by perfection and the direct summand assertion in (2). It factors through the quotient imposing \(s=\rho_\chi(s)\) for every \(s\in\Gamma\). This quotient is free over \(E\) on the images of the \(u_i\), so the square matrix of the induced surjection is invertible. Formula (5) also gives the same matrix modulo two for every \(\chi\), in the bases identified by (3). These conclusions descend by faithful flatness.
+
+The only denominator in \(\theta_W\) is a power of two. Its integrality at two proves integral periods everywhere. It is positive of type \((1,1)\), so it is a polarization by integral Lefschetz. Its alternating matrix is invertible at two, hence the Pfaffian \(\int_W\theta_W^{d_{\mathcal O}}/d_{\mathcal O}!\) is odd.
+
+\subsection{4. A half-difference on the sum of two factors}
+
+Fix \(\mathcal O\) and distinct nonzero \(\chi,\psi\). Abbreviate \(A=W_{\chi,\mathcal O}\), \(A'=W_{\psi,\mathcal O}\), \(d=d_{\mathcal O}\), \(T=A+A'\), and let \(f:A\times A'\to T\) be addition. A deck element with opposite signs on these two factors acts by opposite scalar endomorphisms, so their intersection is killed by two. By §2 it is exactly the full two-torsion of each factor. The kernel of \(f\) is the graph of this identification and has order \(2^{2d}\).
+
+We use cohomology on \(T\) in this section, denoting a subvariety also by the Poincaré dual of its fundamental class. There is a divisor class \(Z\) on \(T\) with
+\fitmath{f^*Z=2\theta_A-2\theta_{A'}                  \qquad(6)}
+ where the projections on the product are implicit. Indeed, identify rational lattices by \(f\). The lattice of \(T\) enlarges the direct sum lattice by the half-periods \((x/2,y/2)\) giving the graph of the identified two-torsion. The form on the right of (6) pairs an old period and a half-period integrally. On two half-periods it gives
+\fitmath{\tfrac12\big(\theta_A(x,x')-\theta_{A'}(y,y')\big),}
+ an integer by §3. Thus the descended rational class is integral, and it is of type \((1,1)\) since \(f\) is an isogeny. Integral Lefschetz gives \(Z\).
+
+Write \(\pi_A:T\to A\) for the homomorphism \(x+y\mapsto2x\), well-defined by the description of the kernel of \(f\). Put \(U=\pi_A^*\theta_A\), so \(f^*U=4\theta_A\) and \(f^*(U-2Z)=4\theta_{A'}\). For a divisor class \(F\) write \(F^{[k]}=F^k/k!\) in rational cohomology, with \(F^{[0]}=1\). Its periods are integral if \(F\) is integral, by expansion of an alternating form in an integral lattice basis. Set \(a=\int_A\theta_A^{[d]}\), \(a'=\int_{A'}\theta_{A'}^{[d]}\), both odd. Pullback by \(f\) gives
+\fitmath{\begin{aligned}
+      \frac{a[A']-a'[A]}{2}
+       &=\frac{U^{[d]}-(U-2Z)^{[d]}}{2}\\
+       &=\sum_{j=1}^d(-1)^{j+1}\frac{2^{j-1}}{j!}\,
+                    \pi_A^*\theta_A^{[d-j]}\, Z^j .
+ \end{aligned} \qquad(7)}
+ For the first equality \(f^*[A']\) is \(2^{2d}\) times the point class on \(A\) pulled back to the product, since the inverse image is \(A[2]\times A'\). The other factor works identically, and \(f^*\) is injective over \(\mathbb Q\). The second equality is the binomial expansion.
+
+Call a rational class \textbf{algebraic at two} if it is a combination of algebraic cycle classes with coefficients in \(\mathbb Z_{(2)}\). Write \(s_2(j)\) for the number of ones in the binary expansion of \(j\). A sufficient condition for the half-difference is that every product
+\fitmath{2^{s_2(j)-1}\ \pi_A^*\theta_A^{[d-j]}\, Z^j ,
+                       \qquad 1\le j\le d,                          \qquad(8)}
+ be algebraic at two on \(T\). Indeed \(v_2(j!)=\sum_{b\ge1}\lfloor j/2^b\rfloor=j-s_2(j)\), so the coefficients of (7) have exactly the powers of two in (8). This condition only concerns the indicated products. For example a term is automatic if \(v_2((d-j)!)\le s_2(j)-1\).
+
+Under (8) the class \(([A']-[A])/2\) is algebraic at two by (7) and oddness of \(a,a'\). It is then integral algebraic. Some odd multiple is integral algebraic by clearing denominators, and twice the class is integral algebraic by definition. Bézout gives an integral representative of the class itself. One can also see integrality before proving algebraicity by taking the top exterior powers of the equal subspaces modulo two in §2. A one-dimensional space over \(\mathbb F_2\) has a unique nonzero element, and the lattice inclusion for \(T\subset J\) is primitive.
+
+For the general sufficient condition in §1, in each orbit fix one nonzero reference character \(\chi\), allowed to depend on the orbit. Impose (8) with this \(A=W_{\chi,\mathcal O}\) and each other nonzero character \(\psi\) in the support of the half-sum of §6. This gives integral algebraic half-differences between any two factors from that support by subtraction.
+
+\subsection{5. Verifying the divided powers}
+
+It suffices for (8) to have the divided powers \(\theta_A^{[k]}\) algebraic at two on the reference factor for \(0\le k<d\). There are two ways to do so here.
+
+\textbf{Dimension at most three.} If \(d\le2\) only the unit and possibly a divisor are needed. For \(d=3\) choose a basis for the polarization in alternating blocks with positive elementary divisors \(b_i\). Enlarge the period lattice by dividing the first basis vector in each block by \(b_i\). The same form on the enlarged lattice is positive and unimodular. Thus the isogeny to the new principally polarized abelian variety pulls its polarization back to \(\theta_A\).
+
+By \href{https://ir.cwi.nl/pub/27912/27912.pdf\#page=2}{Oort and Ueno, \emph{Principally polarized abelian varieties of dimension two or three are Jacobian varieties}}, every complex principally polarized abelian threefold is a Jacobian or a product of Jacobians as a polarized variety. The second divided power of its polarization is the class of the sum of the Abel curves of the factors, putting points in the other factors. In an adapted symplectic basis the Abel bivector is the sum of the handle pairs, which is the homology dual of this divided power. Pulling back proves the assertion for \(A\). In particular for \(L\) elementary abelian of exponent three, each nontrivial orbit consists of an inverse pair, so \(d=h\) and this covers \(h\le3\).
+
+\textbf{Genus two downstairs, with arbitrary odd \(L\).} Here \(h=1\). The following construction supplies all the divided powers on \(W=W_{\chi,\mathcal O}\) at two, even when \(d\) is large. For an inverse pair \(i=\{\tau,\tau^{-1}\}\) in \(\mathcal O\), write
+\fitmath{p_i=e_\tau+e_{\tau^{-1}}
+             =\frac1{|L|}\sum_{a\in L}\tau(a)^{-1}(a+a^{-1}) .}
+ Each endomorphism \(a+a^{-1}\) preserves \(W\) since it commutes with the operator in (1). Thus \(p_i\) on \(W\) is an \(E\)-linear combination of actual endomorphisms. These \(p_i\) are orthogonal idempotents summing to one on \(H_1(W)\otimes E\). They are self-adjoint for \(\theta_W\) since the adjoint of a deck automorphism for the Jacobian form is its inverse.
+
+Define \(\theta_i\) by the alternating form
+\fitmath{(v,w)\longmapsto\theta_W(p_i v,p_i w).}
+ This is a divisor class with coefficients in \(E\), in the sense of an \(E\)-linear combination of integral divisor classes. To see this, expand the expression in the actual endomorphisms appearing in \(p_i\). A square term gives an ordinary pullback. The two cross terms from endomorphisms \(b,c\) give the pullback under \(b+c\) minus the pullbacks under \(b\) and \(c\). This construction requires no division by two.
+
+Orthogonality gives \(\theta_W=\sum_i\theta_i\). By (3) each image of \(p_i\) has rank \(2h=2\) over \(E\), so \(\theta_i^2=0\). Consequently
+\fitmath{\theta_W^{[k]}=\sum_{|I|=k}\prod_{i\in I}\theta_i . \qquad(9)}
+ The right side is algebraic with coefficients in \(E\). Equality can first be read over the fraction field, then over \(E\) since cohomology is torsion-free. Projecting coefficients onto \(1\) in the power basis \(1,\zeta_e,\ldots,\zeta_e^{\varphi(e)-1}\) gives a \(\mathbb Z_{(2)}\)-linear combination of algebraic classes equal to the left side. This proves (8) for every orbit in the genus-two case.
+
+For larger \(h\) this last splitting gives blocks of rank \(2h\). The proof that each square vanishes used rank two. In higher rank the hyperelliptic involution still gives (3) and (5), while algebraicity of the products (8) outside the cases just proved remains a separate condition.
+
+\subsection{6. Reassembling the determinant class}
+
+Let \(R\) be the radical of the restricted cup pairing on \(V\). Choose a quadratic refinement \(Q\) pulled back from \(V/R\) and set
+\fitmath{S=\{\chi\in V\setminus R:Q(\chi)=0\}.}
+ By the binary index theorem (G05, Part II), it suffices to represent \(Z_Q=\tfrac12\sum_{\chi\in S}[P_\chi]\) by an integral algebraic cycle on \(P\). The other generators are sheet differences and fundamental classes already algebraic there. If \(S\) is empty the result is immediate.
+
+The hyperelliptic result of the three quotient curves argument (G05, Part IV) gives the corresponding class on the Prym of \(C_0/B_0\). The pullback \(J(C_0)\to J(C)\) has kernel killed by \(|L|\) by the norm identity. It takes the lower Prym into \(P\) since the nontrivial \(\Gamma\)-spaces remain nontrivial. Its degree on each lower character factor is odd. Pushing the lower half-sum and subtracting integral multiples of the individual image classes gives an integral algebraic representative on \(P\) of
+\fitmath{\frac12\sum_{\chi\in S}[P_\chi^0].}
+
+
+Use Pontryagin products on \(P\), denoted by \(*\). Write
+\fitmath{F_\chi=\mathop{*}_{\mathcal O}
+                    \big([W_{\chi,\mathcal O}]*
+                         [a_{\mathcal O}W_{\chi,\mathcal O}]\big).}
+ By (4) there is an odd positive integer \(n_\chi\) with \([P_\chi^0]*F_\chi=n_\chi[P_\chi]\). For \(\chi,\psi\in S\) each corresponding factor of \(F_\chi\) and \(F_\psi\) has an integral algebraic half-difference by §§4--5. This also holds after applying \(a_{\mathcal O}\) since deck transformations preserve \(P\). Telescoping one factor at a time shows that \((F_\chi-F_\psi)/2\) is integral algebraic on \(P\).
+
+Fix \(\psi\in S\). Then
+\fitmath{\boxed{\displaystyle
+  Z_Q=
+    \left(\frac12\sum_{\chi\in S}[P_\chi^0]\right)*F_\psi
+    +\sum_{\chi\in S}[P_\chi^0]*\frac{F_\chi-F_\psi}{2}
+    -\sum_{\chi\in S}\frac{n_\chi-1}{2}[P_\chi].}                     \qquad(10)}
+ All terms are realized on \(P\) by integral cycles and addition. This proves the theorem, including its conditional form. The hypotheses concern a binary cover pulled back from the hyperelliptic curve. The argument gives no general assertion for an arbitrary binary cover of the nonhyperelliptic curve \(B\).
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · A test by the minimal curve index}
+\subsection{1. One curve class on each reference factor}
+
+The sufficient condition (8) in Part I involves several divided powers. Here is a criterion for the stronger hypothesis at the start of its §5. For an orbit \(\mathcal O\) keep the chosen reference factor \(A=W_{\chi,\mathcal O}\), write \(d=\dim A\), and let \(\theta=\theta_A\) and \(a=\int_A\theta^{[d]}\). Let \(c_\theta\in H_2(A,\mathbb Z)\) be Poincaré dual to \(\theta^{[d-1]}\). Let \(N_\theta\) be the least positive integer with \(N_\theta c_\theta\) represented by an integral curve cycle. It exists since \((d-1)!\) works. Curve cycles here may be signed.
+
+\textbf{Proposition.} The following conditions are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(N_\theta\) is odd.
+\item
+  All \(\theta^{[k]}\), \(0\le k<d\), are algebraic at two.
+\item
+  For a principally polarized quotient \(u:A\to A_0\) with \(u^*\theta_0=\theta\), an odd multiple of the minimal curve class \(\operatorname{PD}(\theta_0^{[d-1]})\) is algebraic integrally.
+\end{enumerate}
+
+Such quotients exist. In an alternating block basis for \(\theta\), with positive elementary divisors \(b_i\), enlarge the period lattice by dividing one member of each pair by \(b_i\). The complex vector space stays the same and the integral alternating form on the enlarged lattice is positive and unimodular. This gives \(A_0\) with \(\deg u=\prod_i b_i=a\), odd by Part I, §3. The class \(c_\theta\), identified in cohomology, is the pullback of the minimal class. The push-pull identity thus gives the equivalence of 1 and 3 for every such quotient.
+
+For 1 implies 2, let \(e_i,f_i\) denote the oriented handle basis. In the exterior description of homology one has
+\fitmath{c_\theta=\sum_i (a/b_i)e_i\wedge f_i,\qquad
+       \frac{c_\theta^{*j}}{j!}
+             =a^{j-1}\operatorname{PD}\big(\theta^{[d-j]}\big)
+             \quad(1\le j\le d).}
+ The coefficient on any set of \(j\) chosen pairs is \(a^j\) divided by the product of their \(b_i\), proving the formula. If \(z\) is the class of an irreducible curve in \(A\), \(z^{*j}/j!\) is algebraic integrally. Normalize the curve, take its symmetric power and push its fundamental class forward by addition. The ordered product maps to the symmetric power with degree \(j!\). The divided binomial identity gives the result for every integral linear combination, since \(\gamma_j(-z)=(-1)^j\gamma_j(z)\). Torsion-freeness of the homology identifies the resulting integral class with the indicated rational expression.
+
+Applying this to \(N_\theta c_\theta\) proves algebraicity of
+\fitmath{N_\theta^j a^{j-1}\theta^{[d-j]} .}
+ The multiplier is odd, so all required classes are algebraic at two. Conversely 2 includes the case \(k=d-1\), giving 1 by clearing odd denominators.
+
+\subsection{2. Consequence and limitation}
+
+The binary determinant theorem therefore holds in any genus if for each nontrivial odd orbit one reference factor admits such a quotient with odd minimal curve index. One can choose the reference character separately for each orbit. This condition holds, for instance, when the relevant principally polarized quotients are products of Jacobians with product polarizations. The pushforwards of their Abel curves, based at the origins of the other factors, then give the minimal class itself. One need not decompose the original Jacobian by isogenies of degree divisible by two.
+
+When \(N_\theta\) is even, the same argument gives a power of two in place of an odd denominator. With \(t=v_2(N_\theta)\), the term in (8) becomes algebraic at two after multiplication by
+\fitmath{2^{\max(0,jt-s_2(j)+1)}.}
+ In particular the argument has no room to lose a factor of two at \(j=1\). This explains why it does not on its own extend the theorem to all genera. Algebraicity of a product with \(Z^j\) could require a smaller multiplier than algebraicity of the indicated divided power alone.
+\end{document}

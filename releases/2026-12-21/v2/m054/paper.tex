@@ -1,0 +1,271 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-09.md for review status.
+\newcommand{\ArticleTitle}{A decision procedure for positive set expressions}
+\newcommand{\RunningTitle}{Positive set expressions}
+\newcommand{\SeriesLabel}{FORMAL METHODS  /  DECISION PROCEDURE}
+\newcommand{\ArticleAbstract}{For finite expressions built from variables, union and intersection, an ordered scan of sufficient membership sets decides equality under every assignment. When equality fails it returns a one-point witness. Collecting every failed inclusion in the two scans gives all inclusion-minimal separators. We distinguish the Lean proof of the first-witness contract from the further minimality argument. A replay on 480 pairs matches the archived answers and tests all minimal separators against complete truth tables.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M054 \quad / \quad Formal methods note, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{A counterexample with one point}
+
+Suppose \(a,b,c\) are arbitrary sets. The identities
+\[
+        a\cap(b\cup c)=(a\cap b)\cup(a\cap c)
+       \quad\hbox{and}\quad
+        a\cap(b\cup c)=(a\cap b)\cup c
+\]
+differ by one occurrence of \(a\). The first holds universally.
+For the second take one point in \(c\) alone. This example captures
+the output contract of the procedure below. It certifies equality
+for all assignments, or returns a sufficient list of true variables
+for a concrete one-point counterexample.
+
+A formula is an atom \(i\in\mathbb N\), a binary join \(f\vee g\)
+or a binary meet \(f\wedge g\). For an assignment \(X\) of sets
+and a point \(x\), put \(S=\{i:x\in X_i\}\). Evaluate an atom by
+membership in \(S\), a join by disjunction and a meet by conjunction.
+Write \(f(S)\) for the result. The valuation is monotone under
+inclusion of \(S\), by induction. For equality it suffices to
+test sets of names appearing in the two formulas. Every such
+valuation is realized on one point by making precisely those
+sets contain it.
+
+The construction is a finite version of the familiar correspondence
+between monotone functions and antichains, also used in counting
+free distributive lattices~\cite{oeis}. We focus on the exact
+decision and witness contract in the supplied formalization.
+
+\section{Building a family of sufficient sets}
+
+A clause is a finite list interpreted as the set of its entries.
+A family \(A\) is satisfied at \(S\) if some \(c\in A\) is a
+subset of \(S\). Write \(\min A\) for the distinct inclusion-minimal
+sets in \(A\). Define recursively
+\[
+\begin{aligned}
+ E(i)&=\{\{i\}\},\\
+ E(f\vee g)&=\min(E(f)\cup E(g)),\\
+ E(f\wedge g)&=\min\{c\cup d:c\in E(f),\ d\in E(g)\}.
+\end{aligned}
+\]
+The implementation represents unions of clauses by concatenation.
+It can retain repeated variable names inside a clause. Equality
+of sets, rather than equality of lists, governs inclusion.
+
+\begin{lemma}\label{set:insert}
+Process a finite family from right to left. Discard an incoming
+clause \(c\) if a retained clause is contained in it. Otherwise
+insert \(c\) and erase every retained clause containing \(c\).
+The result represents \(\min A\) and has the same satisfaction
+predicate as \(A\).
+\end{lemma}
+\begin{proof}
+Assume the processed suffix is represented by its distinct minimal
+clauses. If \(d\subseteq c\) was retained, any valuation meeting
+\(c\) already meets \(d\). Otherwise the incoming clause is minimal.
+It subsumes precisely the retained supersets, and every removed
+clause implies it. In either case the induction invariant and the
+predicate are preserved. The empty suffix starts the induction.
+\end{proof}
+
+\begin{proposition}
+For every formula \(f\), \(E(f)\) consists exactly of the
+inclusion-minimal sets making \(f\) true.
+\end{proposition}
+\begin{proof}
+The atomic case is immediate. At a join a clause of either family
+suffices. At a meet there must be a satisfied clause on each side,
+which is equivalent to satisfying their union. Lemma~\ref{set:insert}
+preserves these tests. Thus \(f(S)\) holds exactly when \(S\)
+contains some member of \(E(f)\). Distinct retained sets are
+incomparable, so they are precisely the minimal ones.
+\end{proof}
+
+\section{What the two scans prove}
+
+Write \(A\preceq B\) if every \(c\in A\) contains a clause \(d\in B\).
+This direction matters. A smaller clause imposes fewer conditions.
+The procedure scans \(E(f)\) for a clause not covered by \(E(g)\).
+If it finds none it scans the other way. It returns the first
+uncovered clause or reports equality.
+
+\begin{theorem}\label{set:solver}
+The procedure reports equality if and only if \(f(S)=g(S)\)
+for all valuations. In the other case the returned list, interpreted
+as a set \(C\), satisfies \(f(C)\ne g(C)\).
+\end{theorem}
+\begin{proof}
+Coverage \(E(f)\preceq E(g)\) implies that every clause making
+\(f\) true forces \(g\). Conversely, if \(f\) implies \(g\), test
+the valuation \(S=c\) for each \(c\in E(f)\). It must contain
+some \(d\in E(g)\). Failure of the inclusion test therefore
+provides a separating valuation in that direction. Apply the
+same argument in reverse.
+\end{proof}
+
+\begin{corollary}\label{set:all}
+Collect every uncovered clause in both scans. As sets these are
+exactly the inclusion-minimal separating valuations.
+\end{corollary}
+\begin{proof}
+For an uncovered \(c\in E(f)\), \(g(c)\) is false and remains
+false on every subset by monotonicity. On every proper subset
+\(f\) is false too. Conversely, if \(f(S)\) is true and \(g(S)\)
+false, a clause \(c\in E(f)\) lies in \(S\). It must be uncovered
+since \(g(S)\) is false. Minimality forces \(S=c\). Interchange
+the formulas for the other direction.
+\end{proof}
+
+Inclusion-minimal need not mean smallest cardinality. For
+\(f=(a\wedge b)\vee c\), \(g=a\wedge b\wedge c\), both
+\(\{a,b\}\) and \(\{c\}\) are minimal separators. The first answer
+can depend on traversal order.
+
+\section{Formal and executable checks}
+
+In \texttt{Principles.lean}, the namespace
+\texttt{PositiveSupports} defines \texttt{Formula}, \texttt{truth},
+\texttt{expand}, \texttt{miss} and \texttt{compare}.
+The statements \texttt{erase\_ok}, \texttt{add\_ok} and
+\texttt{trim\_ok} justify pruning. The statements
+\texttt{expansion}, \texttt{coverage} and \texttt{scan\_ok}
+give the steps of Theorem~\ref{set:solver}. Finally
+\texttt{solver\_ok} proves the output contract for arbitrary
+propositional valuations in the equality case and a particular
+list-membership valuation in the separating case.
+Corollary~\ref{set:all} is a further mathematical observation.
+The formal contract only requires one correct witness.
+
+The archived Lean 4.33.0 study reported no axiom dependencies in
+25 audited declarations, including a separate order argument.
+The sole import is \texttt{Init}. The present replay checks the
+input and output digests without recompiling the proof.
+From the evidence directory run \texttt{python3 -I -B direct.py}
+with Python 3.11. This reconstructs the two panels, simulates the
+ordered list operations, compares the exact ordered answers with
+the archived digests and evaluates every Boolean assignment.
+\[
+\begin{array}{lrrrr}
+\toprule
+\text{panel}&\text{pairs}&\text{equal}&\text{separated}&
+     \text{assignments}\\\midrule
+8\text{ names}&288&48&240&73\,728\\
+9\text{--}12\text{ names}&192&96&96&368\,640\\\midrule
+\text{total}&480&144&336&442\,368\\
+\bottomrule
+\end{array}
+\]
+The independent pass orders valuations by size and discards those
+containing an already found separator. Its exact list of minimal
+sets agrees with the two exhaustive scans. The program also rejects
+four deliberately damaged answers. They include an incorrect equality
+claim, an identifier outside the formula, an empty witness and a
+witness asserting every variable. The latter makes both positive
+formulas true.
+
+\section{Limits of the method}
+
+The formula \(\bigwedge_{i=1}^r(a_i\vee b_i)\) with all \(2r\)
+names distinct has \(2^r\) minimal sufficient sets. Each picks
+one variable in each pair. No choice of insertion order avoids
+this output size for a complete family. A size-limited implementation
+must distinguish an exhausted budget from a proof of equality.
+
+There are no complements, quantifiers, side conditions or numerical
+constraints on membership in this grammar. For instance, if
+\(a\subseteq b\) is assumed, \(a\cap b=a\) is forced, whereas
+the unrestricted test correctly separates the expressions at
+\(\{a\}\). The proof applies to the function in the supplied source.
+Each translation into another implementation needs its own check.
+
+\begin{thebibliography}{1}
+\bibitem{oeis} OEIS Foundation,
+\href{https://oeis.org/A007153}{A007153, Dedekind numbers},
+for the antichain and free distributive lattice interpretation.
+\end{thebibliography}
+
+\end{document}

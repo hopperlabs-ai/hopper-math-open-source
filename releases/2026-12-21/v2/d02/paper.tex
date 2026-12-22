@@ -1,0 +1,300 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-06.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Counting and factoring labelled binary orthogonal arrays}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D02}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Labelled orthogonal arrays}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Counting and factoring labelled binary orthogonal arrays}{paper}
+\eyebrow{ALGEBRAIC STATISTICS \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{d_2}
+\newcommand{\ds}{d_0}
+\newcommand{\pair}[2]{\left(#1,#2\right)}
+\newcommand{\ct}[1]{\left[#1\right]}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\word}[1]{\texttt{#1}}
+
+\begin{document}
+\color{ink}
+\discoverytitle{Counting and factoring labelled\\ binary orthogonal arrays}{Selected formal results and written proofs}{In a two-level orthogonal array of strength \(m-2\) on \(m\ge4\) columns, only the interactions of the highest two orders can vary. We keep the levels and columns labelled and forget the order of runs. Using the coordinates of Stufken and Tang, we obtain a rational generating function and the least quasiperiod \(2(p-2)\), where \(p\) is the odd number among \(m,m+1\). The same sign structure determines the indecomposable arrays, their minimal relations and all possible factorization lengths. For four columns we recover the \(26\) known generators, find \(188\) relations in a minimal presentation and identify \(80\) indispensable ones.}
+
+\section{The question and the coordinates}
+
+A run is a sign word $x\in\{-1,1\}^m$. A table is a nonnegative integer multiplicity $f(x)$ for each word. Choose an integer $q\ge0$. We require every projection onto $m-2$ columns to have all its cells equal to $q$. There are $2^{m-2}q$ runs. In particular the empty table is included at $q=0$. Addition of tables adds indices.
+
+Write $a_m(q)$ for the number of tables. Column labels and level labels are fixed. For example, at $m=4$ the values starting at $q=0$ are
+\[
+ 1,\quad 0,\quad 10,\quad 16,\quad 51,\quad 96,\quad 196,\quad 336,\quad 581.
+\]
+The first missing index is familiar. Four balanced binary columns, each pair orthogonal on four runs, would be four mutually orthogonal nonzero vectors in the three-dimensional complement of the constant column. At index two there are ten tables but only two isomorphism types under the additional symmetries of \cite{st}.
+
+\subsection{A sign convention}
+Put $\delta=0$ for $m$ even and $\delta=1$ for $m$ odd, and put
+\[
+                 p=m+1-\delta,\qquad a=p+\delta=m+1.
+\]
+The constrained block has odd length $p\ge5$. For $h=\prod_i x_i$, introduce the $m+1$ signs
+\[
+                  (h x_1,\ldots,h x_m,h).
+\]
+If $m$ is even their product is one. If $m$ is odd the first $m$ signs have product one and $h$ is free. In both cases the signs recover $x$, so by counting they take every indicated value exactly once. Denote the constrained signs by $u_1,\ldots,u_p$. Use $v$ for the optional free sign.
+
+The following coordinate description restates the interaction method in \cite[Lemmas 1--6]{st}. We give the elementary derivation to fix the lattice and the labelling convention.
+
+\begin{lemma}[Integer coordinates]\label{coordinates}
+The tables at index $q$ correspond bijectively to vectors $k\in\mathbb Z^p$ and an optional integer $z$ by
+\begin{equation}\label{inverse}
+             f(x)=\frac{q+\sum_i k_i u_i+zv}{4}.
+\end{equation}
+Omit the free term and set $z=0$ when $\delta=0$. The conditions are
+\[
+ k_i\equiv q\pmod 2,\qquad z\equiv0\pmod 2,\qquad
+ q+\sum_i k_i+z\equiv0\pmod4
+\]
+and
+\begin{equation}\label{minimum}
+ q\ge L-2r,\qquad L=\sum_i |k_i|+|z|,\qquad
+ r=\begin{cases}\min_i |k_i|&\prod_i k_i>0,\\0&\text{otherwise}.\end{cases}
+\end{equation}
+For fixed coordinates of the allowed parities, all possible indices are $L-2r+4j$ with $j\ge0$.
+\end{lemma}
+\begin{proof}
+Products of subsets of coordinates are an orthogonal basis on the binary cube. Uniformity forces the nonconstant coefficients of orders up to $m-2$ to vanish. Conversely, projection sums kill all higher products. The constant term is $q/4$ and the only remaining products have orders $m-1$ and $m$, giving \eqref{inverse} with real coefficients at first.
+
+Flipping two signs $u_i,u_j$ in an allowed vector shows that $k_i+k_j$ and $k_i-k_j$ are even integers. Both choices of relative sign are available. Consequently the $k_i$ are integers of common parity. Flipping the free sign shows that $z$ is even. Evaluation at all plus signs gives the congruence modulo four and, since $p$ is odd, the asserted common parity. These tests suffice since pair flips and the free sign flip generate the allowed changes.
+
+To minimize the numerator choose signs opposite the coefficients. If any constrained coefficient vanishes its sign can restore the product condition at no cost. With all coefficients nonzero the opposite signs have product $-1$ exactly when $\prod k_i>0$. Correcting the least expensive sign then costs $2r$. The free sign minimizes its term independently. All resulting numerators have the same residue modulo four, so the minimum is zero at the first admissible index and increases by four each time. This proves the claim.
+\end{proof}
+
+\section{The labelled series}
+
+\begin{theorem}[Count and least period]\label{count}
+For $m\ge4$ the ordinary generating series is
+\begin{equation}\label{series}
+\begin{aligned}
+ \sum_{q\ge0}a_m(q)t^q
+  &= \left(\frac{1+t^2}{1-t^2}\right)^\delta H_p(t),\\
+ H_p(t)&=\frac{(1+t^2)^{p-1}(1-t^{p-2})+
+                 2^{p-1}t^{p-2}(1-t^p)}
+                  {(1-t^2)^{p+1}(1-t^{p-2})}.
+\end{aligned}
+\end{equation}
+The count is a quasipolynomial of degree $p+\delta$ for all $q\ge0$ with least quasiperiod $2(p-2)$. Its leading term is
+\[
+             \frac{p-1}{2(p-2)}\frac{q^{p+\delta}}{(p+\delta)!}.
+\]
+\end{theorem}
+\begin{proof}
+The free even coordinate contributes $\sum_{z\in 2\mathbb Z}t^{|z|}=(1+t^2)/(1-t^2)$. Work first without it. Count every vector of common parity with weight $t^{\sum |k_i|}$. The even and odd cases contribute
+\[
+            \frac{(1+t^2)^p+(2t)^p}{(1-t^2)^p}.
+\]
+The only correction concerns nonzero coordinates with positive sign product. Fix their minimum magnitude $j\ge1$ and write the magnitudes as $j+2b_i$ with $b_i\ge0$ and $\min b_i=0$. There are $2^{p-1}$ sign choices. Removing the cases with every $b_i\ge1$ gives the correction
+\[
+ \frac{2^{p-1}(1-t^{2p})}{(1-t^2)^p}
+     \left(\frac{t^{p-2}}{1-t^{p-2}}-\frac{t^p}{1-t^p}\right).
+\]
+Add the two expressions, divide by $1-t^4$ for the possible slack, and cancel $1+t^2$. This gives \eqref{series}.
+
+The pole at one has order $p+1+\delta$. Multiplication by $(1-t)^{p+1+\delta}$ and taking the limit gives $(p-1)/(2(p-2))$. At a nonidentity $(p-2)$nd root $\zeta$, the numerator of $H_p$ equals $2^{p-1}(1-\zeta^2)$, which is nonzero. The optional multiplier neither vanishes nor has a pole there.
+
+At $t=-e^s$ write the numerator of $H_p$ as
+\[
+2^p e^{(3p-4)s/2}
+\left(\cosh(s)^{p-1}\cosh((p-2)s/2)-\cosh(ps/2)\right).
+\]
+The constant and quadratic terms in parentheses cancel. The leading term is $p(p-1)(p-2)s^4/24$, as follows by using $\log\cosh(s)=s^2/2-s^4/12+O(s^6)$ in each product. Thus $-1$ has pole order $p-3+\delta$.
+
+The rational function is proper. Partial fractions therefore apply from index zero. Each pole supplies a periodic factor times a polynomial of degree one less than the pole order. Conversely any quasiperiod must include the order of every pole as a divisor, since a quasipolynomial of period $b$ has generating series with poles only among $b$th roots of unity. The odd number $p-2$ and the surviving order two give the exact period.
+\end{proof}
+
+For four columns one obtains
+\[
+ H_5(t)=\frac{1-3t+11t^2-10t^3+11t^4-3t^5+t^6}
+                 {(1-t)^3(1-t^2)^2(1-t^3)}.
+\]
+For five columns the same expression acquires just the free-coordinate factor. In general $a_{2l+1}(q)=a_{2l}(q)+2\sum_{j=1}^{\lfloor q/2\rfloor}a_{2l}(q-2j)$ for $l\ge2$. This identity compares two different strengths and two different run counts at a common index.
+
+\section{Indecomposable arrays}
+
+Use the additive coordinates $(q,k,z)$ of Lemma~\ref{coordinates}. We call a nonempty table an atom when it is not the sum of two nonempty tables. Write $e_i$ for the unit vectors in the $a$ coordinates following $q$. Let $\mathcal S$ be the set of sign vectors of length $p$ with product one, and put $b=|\mathcal S|=2^{p-1}$. The proposed atoms are
+\[
+ A_i^\pm=(2,\pm2e_i)\quad (1\le i\le a),\qquad
+ B_s=(p-2,s,0)\quad(s\in\mathcal S),
+\]
+with the last zero omitted if the free coordinate is absent.
+
+\begin{theorem}[Hilbert basis]\label{atoms}
+The $2a+b$ displayed arrays are exactly the atoms and generate every table.
+\end{theorem}
+\begin{proof}
+They satisfy the coordinate conditions. An index-two table cannot split because the smallest positive even index is two and every odd index is at least $p-2\ge3$. The latter bound follows from \eqref{minimum} since for odd $k_i$ we have $\sum|k_i|\ge p\min |k_i|$. An index-$p-2$ table must include an odd summand in any decomposition, proving its irreducibility as well.
+
+Work at minimum index first. The free coordinate uses $|z|/2$ axes with the appropriate sign. For positive constrained sign product, take $r$ copies of $B_s$ with $s_i=\operatorname{sign}(k_i)$. The remaining coordinates are even and use axes. Their total index together with the sign atoms is $\sum |k_i|-2r$. If $r=0$ and all coordinates are even, axes alone suffice. The remaining case has odd coordinates and negative sign product. Reverse one sign of the sign vector to obtain an allowed $s$. After subtracting $B_s$ the residual magnitudes sum to $\sum |k_i|-p+2$, since one magnitude increases by one and the others decrease by one. Again the residual is filled by axes and the cost is minimal. Finally each four units of slack is a pair of opposite axes. This is an explicit factorization in every case.
+\end{proof}
+
+The index spectrum follows at once. Every even index is possible and the odd indices begin at $p-2$. At $m=4$ and $5$ the basis specializes to the lists of \cite{sgz} and \cite{cp}, respectively.
+
+\section{When two factorizations give the same array}
+
+Here a product of symbols denotes addition of the corresponding tables. The length of a product counts its factors, whereas its index is their total index. Write $Z=A_1^+ A_1^-$, of index four. For a sign vector $w$ write $w^{(i)}$ for the vector obtained by switching sign $i$. Superscripts on $A$ denote signs.
+
+\begin{theorem}[A minimal presentation]\label{moves}
+The following replacements and their reverses connect all factorizations of each table.
+\begin{enumerate}
+\item Equate each $A_i^+ A_i^-$ for $i>1$ with $Z$.
+\item For each sign vector $w$ of length $p$ with negative product, equate the $p$ words $B_{w^{(i)}}A_i^{w_i}$ along any spanning tree on their indices.
+\item For each pair of distinct sign vectors $s,t\in\mathcal S$ at Hamming distance $h$, use
+\begin{equation}\label{mixed}
+           B_sB_t=Z^{h/2-1}\prod_{i:s_i=t_i} A_i^{s_i}.
+\end{equation}
+\end{enumerate}
+Every minimal binomial generating set of the resulting toric ideal has
+\[
+             (a-1)+b(p-1)+\binom b2
+\]
+elements. Their indices are $4,p,2p-4$ with the respective multiplicities just displayed.
+\end{theorem}
+
+\begin{proof}
+The replacements preserve both index and vector. In particular $h$ in \eqref{mixed} is even and at least two. Two useful consequences, for $\sigma=s_i$, are
+\begin{equation}\label{derived}
+     B_s^2 A_i^{-\sigma}=\prod_{j\ne i} A_j^{s_j},
+ \qquad
+     \prod_{j=1}^{p} A_j^{s_j}=B_s^2 Z .
+\end{equation}
+All products over $j$ here use only the constrained block. Choose $j\ne i$ and put $t=s^{(i)(j)}$, switching both indicated signs. The second family replaces $B_s A_i^{-s_i}$ by $B_t A_j^{s_j}$. Apply \eqref{mixed} with $h=2$ to $B_sB_t$ to obtain the first identity. Multiplication by $A_i^{s_i}$ gives the second.
+
+We give reductions to a common representative. First replace pairs of distinct sign atoms by axes until only copies of one $B_s$ remain. Set aside opposite axis pairs as copies of $Z$. If two or more copies of $B_s$ remain and an axis opposes their sign in a constrained coordinate, use the first identity in \eqref{derived}. Repeat the cancellations. These steps terminate since each use of that identity removes two sign atoms. Set the unpaired free axes aside.
+
+With one sign atom, two different opposing coordinates $i,j$ can be removed together. Use the sign switch above on $i$ and cancel the resulting pair at $j$. This flips the sign atom at both coordinates. The number of opposing axes falls by at least two. Continue until at most one opposing coordinate remains. If such a coordinate remains, the signs of the resulting vector $k$ have negative product. Its magnitudes are odd. The remaining sign atom differs from the signs of $k$ at exactly that one coordinate. The second family moves the discrepancy to coordinate 1 by changing the sign atom and one opposing axis. The other axes are now prescribed by the residual vector.
+
+In the cases with no opposing axes, if the constrained vector has positive sign product, convert full collections of matching axes to $B_s^2 Z$ by the second identity in \eqref{derived}. Stop once some coordinate has no axis left. This works also when starting with axes alone. Now exactly $r$ sign atoms appear, where $r$ is the minimum in \eqref{minimum}, and the remaining axes are prescribed. If there were no sign atoms and a zero coordinate or a negative sign product, the residual axes already give the canonical choice. In all cases the free axes and the final power of $Z$ are fixed by the vector and the index. The reduction proves connectivity.
+
+For clarity, group words by table. At a fixed table join words sharing a common factor. Such words are connected by lower-index relations after factoring out the common symbol, and every application of a lower-index relation leaves a common symbol. Thus a minimal presentation must connect the resulting components by a tree. This is the fibre criterion of \cite[Theorems 2.6--2.7]{ckt}. Equivalently, the difference of any two words telescopes along a path, and a disconnected graph cannot span a difference across components.
+
+At index four the zero vector has $a$ disjoint axis pairs. At index $p$ each negative sign vector has exactly the $p$ disjoint words of the second family. Indeed it requires one sign atom, leaving index two, and all remaining choices are forced by the coordinate that disagrees. At index $2p-4$ any factorization of the table in \eqref{mixed} contains zero or two sign atoms. In the latter case it is just that pair or a different pair with the same sum. Each such pair is isolated, since knowing one sign atom and the sum determines the other. The zero-sign-atom words form a single component using axis cancellations. Thus every distinct sign pair contributes one to the required number of links, even when several pairs give the same table. The three families supply precisely the stated lower bounds and already connect every fibre.
+\end{proof}
+
+\subsection{Choices of minimal relations}
+A binomial is called indispensable if, up to a nonzero scalar, it belongs to every minimal binomial generating set. Here and below count distinct sets up to the order of generators and multiplication of each by a nonzero scalar.
+
+\begin{corollary}[Indispensability and enumeration]\label{trees}
+Exactly $\binom p2 2^{p-2}$ binomials are indispensable. For even $h$ from 2 to $p-1$ put
+\[
+ N_h=\binom ph 2^{p-h},\qquad
+ M_h=2^{h-2},\qquad
+ T_h=\binom{a+h/2-2}{h/2-1}.
+\]
+The number of minimal binomial generating sets is
+\[
+ a^{a-2}p^{(p-2)b}
+ \prod_{\substack{2\le h<p\\h\text{ even}}}
+       \left[T_h(T_h+M_h)^{M_h-1}\right]^{N_h}.
+\]
+\end{corollary}
+\begin{proof}
+For a table of the third family, fix the $h$ disagreement positions and a sign on every other coordinate. These are the $N_h$ possible tables. Among assignments of signs on the disagreement positions half meet the product condition. Dividing by two for interchanging the sign atoms gives $M_h$ isolated words. The axis component has $T_h$ words, since $h/2-1$ opposite pairs can be distributed among $a$ coordinate directions. Only $h=2$ gives two singleton components with a unique possible link. The other two families have at least five singleton components apiece at each contributing table.
+
+For components of sizes $n_1,\ldots,n_l$ the number of choices is $(\sum n_i)^{l-2}\prod n_i$. Indeed, a tree contributes the product of the endpoint choices along its edges, and its Pr\"ufer word contributes one symbol per incident edge beyond the first at each vertex. Apply this weighted tree count to the components above, or use \cite[Theorem 2.9 and Corollary 2.10]{ckt}.
+\end{proof}
+
+\section{Lengths of decompositions}
+
+\begin{corollary}[Lengths and the largest necessary exchange]\label{length}
+Fix a nonempty table. Its possible factorization lengths are a singleton or a full arithmetic progression with difference $p-4$. The largest length is
+\[
+      \frac{q-(p-4)j_{\min}}{2},\qquad
+      j_{\min}=\max\left(q\bmod2,\frac{L-q}{2}\right).
+\]
+The largest possible ratio of longest to shortest length over all nonempty tables is $(p-2)/2$. Connecting all tables requires, and is possible with, exchanges of at most $p-2$ factors on each side after removing common factors.
+\end{corollary}
+\begin{proof}
+A factorization with $j$ sign atoms has length $(q-(p-4)j)/2$. Its index has parity $j$ and the triangle inequality gives $L\le q+2j$. To attain the two lower bounds on $j$, start with the proof of Theorem~\ref{atoms}. In the positive-product case it gives $r$ sign atoms and $(q-L+2r)/4$ copies of $Z$. Use \eqref{derived} to trade two identical sign atoms and one $Z$ for axes until one resource runs out or only one sign atom remains. The number left is $j_{\min}$. In the other cases the construction starts with just zero or one sign atom and already realizes the bound.
+
+All connecting replacements in Theorem~\ref{moves} preserve length or change it by $p-4$. Walking between shortest and longest therefore realizes every intermediate length in the progression. No ratio exceeds $(p-2)/2$ by the two indices of the atoms. The indispensable relation with $h=2$ attains the ratio and forces an exchange with $p-2$ factors on one side. Every listed relation satisfies this bound.
+\end{proof}
+
+\paragraph{What changes under additional constraints?}
+The labels in our count are fixed, but all the high-order interaction
+coordinates are allowed to vary. Prescribing even one such coordinate
+changes the period problem. The companion study D13 treats the denominator
+in the lattice of tables and isolates the cancellations that can arise in those slices.
+
+\section{Finite checks and scope}
+
+The accompanying program checks the coordinate formulas for $m=4,5,6,7$ through index $2p-4$. It inverts each proposed atom on every sign word, tests every deletion of two columns, and enumerates the unordered products by index. A second enumeration traverses integer coordinates, using $\sum |k_i|+|z|\le q+2\lfloor q/(p-2)\rfloor$. This follows from $q\ge(p-2)r$ and \eqref{minimum}. The two sets agree with each other and their sizes agree with \eqref{series}. The program groups products by table, computes components under sharing a factor, and sums the number of necessary links.
+\[
+\begin{array}{c|r|r|r|r}
+m & \text{last index} & \text{atoms} & a_m(\text{last index}) & \text{links}\\ \hline
+4&6&26&196&188\\
+5&6&28&320&189\\
+6&10&78&5482&2406\\
+7&10&80&10192&2407
+\end{array}
+\]
+At $m=4$ the 188 links split as $4+64+120$. Of these, 80 are indispensable. The tree formula gives $5^{51}(5\cdot9^3)^{10}$ minimal sets.
+
+The analytic classification of these arrays by interactions precedes this note \cite{st}. The low-dimensional bases have also been computed \cite{cp,sgz}, and the spanning-tree principle is general toric-ideal theory \cite{ckt}. The results requiring further prior-art review are the labelled series with its exact period and the uniform description of generators, relations and lengths. A column permutation or a level switch can change a labelled table. The formulas here cannot be compared directly with counts under those additional symmetries. They describe addition of whole arrays. They do not decide which arrays can be embedded in a square Hadamard matrix.
+
+\subsection{Formal scope}
+A Lean 4.35.0 development covers the passage from the raw arrays to the generators for all $m\ge4$. The theorem \texttt{ArrayBridge.labelledArrays} starts with nonnegative multiplicities on the binary cube and the sums on fibres obtained by forgetting two positions. It checks the two inverse laws, additivity, the number of runs, indecomposability and finite assembly by atoms. For even $m$ the development puts the full product first in the block, a fixed permutation of the coordinates here. The theorems \texttt{SignAtoms.legalIffPrice} and \texttt{ArrayBridge.indicesAt} give the minimum and its progression. The two files contain 47 and 71 audited theorems. Only the standard axioms of propositional extensionality, choice and quotient soundness occur. A joint export containing the main correspondence, the progression and the generator theorem passed the default Lean kernel and an independent replay with the Rust checker Nanoda. Enumeration, the least period, minimal presentations and lengths rely on the written proofs.
+
+\subsection*{Reproduction}
+In \texttt{evidence} run \texttt{python3 enumerate.py} and compare the JSON output with \texttt{checked.json}. This finite enumeration was repeated for the present edition. The formal source and joint export are in \texttt{Verification/D01-D03} at the collection level.
+
+\disclosure
+\begin{thebibliography}{99}
+\bibitem{st} J. Stufken and B. Tang. \href{https://arxiv.org/pdf/0708.1908}{\emph{Complete enumeration of two-level orthogonal arrays of strength $d$ with $d+2$ constraints}}. Lemmas 1--6 and Theorems 1--4.
+
+\bibitem{cp} E. Carlini and G. Pistone. \href{https://arxiv.org/pdf/math/0611276\#page=7}{\emph{Hilbert bases for orthogonal arrays}}. Section 4.1 and Table 2.
+
+\bibitem{sgz} L. Seveso, D. Goyeneche and K. Życzkowski. \href{https://arxiv.org/pdf/1709.05916\#page=33}{\emph{Coarse-grained entanglement classification through orthogonal arrays}}. Appendix A, equation (A6) and the displayed arrays.
+
+\bibitem{ckt} H. Charalambous, A. Katsabekis and A. Thoma. \href{https://arxiv.org/pdf/math/0607249\#page=3}{\emph{Minimal systems of binomial generators and the indispensable complex of a toric ideal}}. Theorems 2.6--2.9 and Corollary 2.10.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1331 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-03.md for review status.
+\newcommand{\ArticleTitle}{One borrowed row on a planar doubling chain}
+\newcommand{\RunningTitle}{Returned rows and triangle counts}
+\newcommand{\SeriesLabel}{ALGEBRAIC STATISTICS  /  FIBRE CONNECTIVITY}
+\newcommand{\ArticleAbstract}{On a planar graph of treewidth three, two binary tables require a move changing all \(2^{L+1}\) rows. Add a single zero row to both endpoints. For every \(L\ge2\), moves of degree at most four now suffice, and exactly \(2^{L-1}\) quartic moves are necessary and sufficient. A binary counter on the unused tail coordinates attains both minima. Restricting the quartics to parity switches on triangles changes both answers. The minimum number of quartics becomes \(2^L-1\), and the minimum number of borrowed rows is two, four and then three for all remaining lengths. We give the full scaling law, prove an integral degree filtration for binary hierarchical models and distinguish the support of a loan from its multiplicities. The classification of the planar chains uses finite enumeration only for the lower bound at length two and scale one. Two separate applications classify small loans for complete bipartite examples.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M014-B \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tA}{\mathcal A}
+\newcommand{\tB}{\mathcal B}
+\newcommand{\Deg}{\mathop{\rm deg}}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\cl}{\mathop{\rm cl}}
+\newcommand{\pow}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\Cat}{\mathop{\rm Cat}}
+\newcommand{\rank}{\mathop{\rm rank}}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\CC}{\mathsf C}
+\newcommand{\DD}{\mathsf D}
+
+\section{Three costs of the same transformation}
+
+A binary record on a graph is a bit at every vertex. A table is a
+multiset of records. Its report specifies the number of records, the
+number with a one at each vertex, and the number with joint ones at
+each edge. The fibre consists of all nonnegative integer tables with
+that report. A move of degree \(d\) takes out \(d\) records and puts
+back \(d\) with the same report. We cancel common records when
+counting the degree. A \emph{loan} is a table \(W\) for which the
+required moves join \(A+W\) to \(B+W\). Only the initial and final
+multiplicities of the loan are prescribed. Its records may change
+along the path.
+
+Three quantities distinguish the paths in this paper. The usual
+Markov problem asks for the largest degree needed along a path
+without a loan. If a degree limit is imposed, we can ask for the
+smallest loan or for the fewest moves of the largest allowed degree.
+There may be many moves of lower degree. On the family below the two
+constrained minima can always be attained on the same path.
+
+\subsection{The graph and the two endpoints}
+
+For \(L\ge1\) the graph \(S_L\) has vertices
+\[
+ t,\quad x_0,\ldots,x_L,\quad a_i,b_i,w_i\quad (0\le i<L).
+\]
+For each \(i\) make \(\{x_i,a_i,b_i,w_i\}\) complete and join
+both \(a_i,b_i\) to both \(t,x_{i+1}\). These are all the edges.
+In particular \(tx_i\) is missing for every \(i\).
+Adding the missing \(tx_i\) makes each block the join of the edge
+\(a_ib_i\) with the path \(w_i,x_i,t,x_{i+1}\). Draw a tetrahedron
+on \(a_i,b_i,x_i,t\) and insert \(w_i,x_{i+1}\) into its two faces on
+\(a_ib_i\). Consecutive blocks glue along \(tx_i\), which preserves
+planarity. The consecutive bags
+\(\{t,a_i,b_i,x_i\},\{t,a_i,b_i,x_{i+1}\}\), with
+\(\{w_i,a_i,b_i,x_i\}\) attached to the first, have size four.
+A four-clique gives the matching treewidth lower bound.
+
+Write \(p_i=(a_i,b_i)\). We will use the following four letters.
+\[
+  \EE=00,\qquad \FF=11,\qquad \CC=10,\qquad \DD=01 .
+\]
+Let \(R_k,S_k^\circ\) denote patterns on the vertices other than \(t\),
+for \(0\le k\le L\). We use the circle to distinguish a record from
+the graph. In \(R_k\), take \(x_i=\pow{i\le k}\) and
+\(w_i=x_{i+1}\). In \(S_k^\circ\), put every \(x_i,w_i\) equal to zero.
+The remaining coordinates are
+\[
+\begin{array}{c|ccc}
+ & i<k&i=k&i>k\\\hline
+ R_k&\FF&\EE&\DD\\
+ S_k^\circ&\CC&\DD&\DD
+\end{array}
+\]
+with no middle entry when \(k=L\). A superscript in brackets will
+specify \(t\). Put
+\[
+ m_k=2^{L-1-k}\quad(k<L),\qquad m_L=1,\qquad M=2^L .
+\]
+Our endpoints are
+\[
+ \tA=\sum_{k=0}^L m_k(R_k^{[0]}+(S_k^\circ)^{[1]}),\qquad
+ \tB=\sum_{k=0}^L m_k(R_k^{[1]}+(S_k^\circ)^{[0]}).
+\]
+Each table has \(2M\) records. For \(i<L\) we have
+\(\sum_{k>i}m_k=m_i\), so the counts of \(a_i,b_i\) in the
+\(R\)-group are \(m_i,M-m_i\), as they are in the other group.
+This checks the margins at \(t\). All other bits are unchanged.
+
+\subsection{The classification}
+
+Call a degree-four move a \emph{frozen triangle switch} if it replaces
+the four even words on a triangle by the four odd words, or the
+reverse, and fixes every other bit to a common value on all eight
+records. All degree-two moves are allowed in either of the following
+systems. The restricted system adds frozen triangle switches on
+\emph{every} triangle. The unrestricted system allows every move of
+degree at most four.
+
+\begin{theorem}\label{main}
+Fix an integer scale \(n\ge1\) and consider \(n\tA,n\tB\).
+Without any loan, the smallest possible maximum degree is \(2^{L+1}\).
+Put \(Q=n2^{L-1}\). The two systems have the following minima.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+System & Case & Borrowed rows & Quartics\\
+\midrule
+Unrestricted & \(L=1\)&0&\(Q\)\\
+ & \(L\ge2\)&1&\(Q\)\\
+\midrule
+Frozen & \(L=1\)&2&\(2Q-n\)\\
+ & \((L,n)=(2,1)\)&4&3\\
+ & All other \(L\ge2\)&3&\(2Q-n\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The quartic minimum allows an arbitrary loan. Every line admits a
+single path attaining both minima.
+\end{theorem}
+
+If repetitions and extra copies of the endpoint records are free,
+one can instead count the number of \emph{new distinct} records in a
+loan. We will prove that this number for the frozen system is one
+at \(L=1\) and two at all greater lengths. In particular it does not
+grow with the number of triangles.
+
+The family comes from the companion paper \cite[\S3]{planar}.
+Sections~2--5 give independent proofs of the statements about this
+family. Section~6 identifies the degree filtration behind its lower
+bounds. Sections~7--8 describe what can be deduced about returned
+rows in more general systems. The number of quartics in the table
+does not measure total path length.
+
+\section{What a move must change}
+
+For any set \(T\) of vertices write \(c_T\) for the number of records
+equal to one throughout \(T\), and write \(c(f)\) for the sum of a
+function \(f\) over a table. Subscripts denoting a list of vertices
+will omit braces.
+
+\begin{lemma}\label{no}
+On the whole fibre of \(n\tA\), if \(h_i=c(tx_i)\), then
+\(h_i=2h_{i+1}\) for every \(i<L\). A step changing \(h_L\) has
+degree at least \(2^{L+1}\).
+\end{lemma}
+\begin{proof}
+In block \(i\) abbreviate \(x_i,x_{i+1},a_i,b_i,w_i\) to \(x,y,a,b,w\).
+Every record of either endpoint makes
+\[
+ (a+b+x-1-2w)^2+ab+3y-2ay-2by
+\]
+zero. Each summand, grouping the final four terms, is nonnegative
+on bits. The unsquared expression vanishes precisely when \(y=ab\).
+All products are reported after replacing squares of bits by the
+bits themselves. Thus every record in every table in the fibre has
+\(y=ab=w\) and \(a+b=1-x+2y\). Multiply the latter identity by \(t\)
+and sum, using \(c(ta)+c(tb)=c(t)\). This gives the recurrence.
+If \(h_L\) changes, integrality forces a change of absolute size at
+least \(2^L\) in \(h_0\). In the two-by-two margin on \(t,x_0\), the
+four changes are equal up to alternating signs. Two cells therefore
+lose at least \(2^L\) records each.
+\end{proof}
+
+The endpoints have \(h_L=0,n\). Replacing one copy of \(\tA\) at a time
+by \(\tB\) proves the sharp upper bound. At \(n=1\) even the entire
+fibre splits into two nonempty parts with no common row across the
+parts. Indeed \(h_0=0,M\) distinguish \(x_0=1-t\) and \(x_0=t\)
+throughout the table.
+
+\begin{lemma}\label{cost}
+For the triangles \(T_i=\{t,a_i,b_i\}\), the required increments are
+\[
+ \delta_i=c_{T_i}(n\tB)-c_{T_i}(n\tA)=nm_i .
+\]
+Every path in the unrestricted system uses at least \(Q\) quartics.
+Every path in the frozen system uses at least \(\sum_{i<L}\delta_i
+=n(2^L-1)\).
+\end{lemma}
+\begin{proof}
+Exactly the \(R_k\) with \(k>i\) have \(p_i=\FF\).
+Project a move to any triangle. All its two-way margins vanish,
+so the signed counts on the eight patterns alternate with a common
+absolute value \(r\), by changing one bit at a time. Its degree is
+at least \(4r\). A move of degree below four has no effect. A quartic
+changes each triangle count by at most one. This proves the first
+lower bound from \(T_0\) alone. A frozen switch on a different
+triangle sums to zero under projection since at least one switched
+bit is forgotten. Hence the second lower bound adds the costs.
+Every common loan cancels in these increments.
+\end{proof}
+
+\section{An optimal path with a single returned row}
+
+First take \(n=1\) and put \(q=2^{L-1}\). For \(L=1\) the two
+endpoints constitute a quartic move themselves. Suppose \(L\ge2\).
+The \(q\) copies each of \(R_0,S_0^\circ\) will store a counter.
+Write \(R_0[z]\) or \(S_0^\circ[z]\) for a pattern in which the bits
+\(b_i\), \(1\le i<L\), are replaced by the binary digits of
+\(z\in\{0,\ldots,q-1\}\), least significant first. The original
+value is \(q-1\) for both patterns. All neighbors of these bits
+apart from \(t\) are zero in both patterns and in the zero record.
+In particular two such records with equal \(t\) may exchange their
+entire words of digits by a quadratic move.
+
+For \(0\le j<q\) put
+\[
+ z_j=(-j)\bmod q,\qquad
+ k(j)=\begin{cases}L&j=0,\\ 1+\nu_2(j)&j>0,\end{cases}
+ \qquad z_q=0,
+\]
+where \(\nu_2(j)\) is the exponent of two in \(j\). Write
+\(\overline z=q-1-z\). The multiplicity of \(k\) in the list
+\(k(0),\ldots,k(q-1)\) is \(m_k\) for every \(1\le k\le L\).
+Decrementing the word \(z_j\) cyclically turns the first \(k(j)-1\)
+digits from zero to one, then turns digit \(k(j)\) from one to zero
+if that digit exists. The transition out of zero turns every digit
+to one. Thus for \(1\le i<L\),
+\begin{equation}\label{digits}
+ (z_{j+1})_i-(z_j)_i
+   =\pow{i< k(j)}-\pow{i=k(j)}
+   = b_i(R_{k(j)})-b_i(S_{k(j)}^\circ).
+\end{equation}
+
+\begin{proposition}\label{word}
+Let \(L\ge2\). With the single loan \(R_0[0]^{[0]}\), one can join
+\(n\tA\) to \(n\tB\) in \(nq\) quartics and \(2n(q-1)\) quadratics.
+The all-zero loan costs just one more quadratic in this construction,
+regardless of \(n\).
+\end{proposition}
+\begin{proof}
+Start with the loan \(R_0[0]^{[0]}\) and one copy of the table.
+At step \(j\) take \(k=k(j)\), \(z=z_j\),
+\(y=z_{j+1}\). Make the following single replacement.
+\[
+\begin{array}{c|cc}
+ &\text{remove}&\text{insert}\\\hline
+ &R_k^{[0]}&R_k^{[1]}\\
+ &(S_k^\circ)^{[1]}&(S_k^\circ)^{[0]}\\
+ &R_0[z]^{[0]}&R_0[\overline y]^{[1]}\\
+ &S_0^\circ[\overline z]^{[1]}&S_0^\circ[y]^{[0]}
+\end{array}
+\]
+The two words are complementary on either side. On the two word
+records every neighbor of a digit, apart from \(t\), is zero.
+Consequently every margin away from \(t\) agrees. The counts at
+\(ta_i\) agree because the \(a_i\)'s coincide within each of the
+two pairs. At \(tb_0\) the change from the first pair is \(+1\)
+and from the second \(-1\). For \(tb_i\) with \(i>0\), equation
+\eqref{digits} shows cancellation. The count of \(t\) remains two.
+This proves legality, including the case \(k=L\).
+
+After every step except the last, transfer the word \(y\) from the
+new \(S_0^\circ\) to a fresh \(R_0\) with \(t=0\), and transfer
+\(\overline y\) from the new \(R_0\) to a fresh \(S_0^\circ\) with
+\(t=1\). The processed records regain their all-one words.
+One exchange is vacuous, when \(y=q-1\). The last step leaves
+the zero word on \(S_0^\circ\) with \(t=0\). Exchange it with the
+all-one word on the one remaining \(R_0^{[0]}\). This restores the
+loan and gives precisely \(\tB\) after \(2(q-1)-1+1\) exchanges.
+Reuse the returned loan on every successive copy.
+
+For the all-zero loan, first exchange its zero word with the all-one
+word of one \(R_0^{[0]}\), keeping the resulting all-one word on
+the borrowed record. Reserve that record for the last exchange of
+the last copy, in place of the remaining \(R_0^{[0]}\) there.
+That exchange restores the original loan. All preceding copies use
+the first construction unchanged.
+\end{proof}
+
+Lemmas~\ref{no} and~\ref{cost} prove both optimality assertions.
+We make no optimality claim for the number of quadratics.
+
+\begin{figure}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}rcccl@{}}
+\toprule
+\(j\)&\(z_j\)&\(z_{j+1}\)&\(k(j)\)&Triangle counts raised\\
+\midrule
+0 & \texttt{000}&\texttt{111}&4&\(T_0,T_1,T_2,T_3\)\\
+1 & \texttt{111}&\texttt{110}&1&\(T_0\)\\
+2 & \texttt{110}&\texttt{101}&2&\(T_0,T_1\)\\
+3 & \texttt{101}&\texttt{100}&1&\(T_0\)\\
+4 & \texttt{100}&\texttt{011}&3&\(T_0,T_1,T_2\)\\
+5 & \texttt{011}&\texttt{010}&1&\(T_0\)\\
+6 & \texttt{010}&\texttt{001}&2&\(T_0,T_1\)\\
+7 & \texttt{001}&\texttt{000}&1&\(T_0\)\\
+\bottomrule
+\end{tabular}
+\caption{The counter for \(L=4\), displayed in ordinary binary order
+with \(b_1\) at the right. Eight quartics supply fifteen individual
+triangle increments. A single frozen switch supplies only one.}
+\label{counter}
+\end{figure}
+
+\section{An optimal schedule for frozen switches}
+
+Call a record \emph{blank} if all \(x_i,w_i\) vanish. Its \(t\) and
+its letters \(p_i\) can be arbitrary. For a letter \(p\) write
+\(H(p)\) for the blank with \(t=0\) and every letter equal to \(p\).
+Borrow \(H(\EE)\) and \(H(\FF)\). In addition borrow
+\[
+ \begin{cases}
+  \text{nothing}&L=1,\\
+  \text{two copies of }H(\DD)&(L,n)=(2,1),\\
+  \text{one copy of }H(\DD)&\text{otherwise}.
+ \end{cases}
+\]
+The last record already occurs in \(n\tB\). Exactly two new types
+are used in every case.
+
+\paragraph{Permuting letters.}
+Within either fixed \(t\)-class of blank records, arbitrary
+permutations of the letters at any given index can be carried out by
+quadratics. To exchange \(p_i\), its two bits travel together and
+its outside neighbors are \(x_i,w_i,x_{i+1},t\), identical on the
+two records. For \(i\ge1\) these exchanges may also use the
+\(R_0\) records in that \(t\)-class, since only their \(x_0\)
+is nonzero among the \(x,w\). Any exchanges that merely relabel
+identical multisets can be omitted.
+
+\paragraph{Two operations.}
+A switch at \(i\) consumes \(\EE,\FF\) among the \(t=0\) blanks
+and \(\CC,\DD\) among the \(t=1\) blanks, replacing each pair by
+the opposite pair. We will arrange two blank records from each
+class with those letters and with \(\DD\) at \emph{every other}
+index. The step is then a single frozen parity move on \(T_i\).
+Exchanges used to prepare the other indices can be undone
+immediately, including any temporary use of \(R_0\). Indeed the
+four new records may be assigned to the same four positions
+within their respective \(t\)-classes, with every other index
+unchanged.
+
+To transfer an unprocessed \(R_k\), first assemble a \(t=1\)
+blank with all the same letters by permuting within the blank
+records. Exchange their \(t\) bits. This is a quadratic because
+\(t\) sees just the letters. The \(R_k\) has reached its final
+state. A blank has passed from class one to class zero carrying
+that same word of letters.
+
+\begin{proposition}\label{schedule}
+The indicated loan suffices to join \(n\tA,n\tB\) by quadratics
+and \(n(2^L-1)\) frozen triangle switches.
+\end{proposition}
+\begin{proof}
+Use \(Q\) rounds numbered \(j=0,\ldots,Q-1\). The values \(k\) of
+the rounds are \(n\) repetitions of the list \(k(0),\ldots,k(q-1)\)
+of Section~3, with \(q=2^{L-1}\). In every round switch \(T_0\)
+once and also \(T_i\) for \(1\le i<k\). Perform the positive indices
+first, except in the very first round when \(L\ge3\) or \(L=2,n\ge2\).
+In that round switch \(T_0\) first. After these switches transfer
+\(R_k\) and one \(R_0\).
+
+We check the required letters. For index zero, the blanks in
+class zero start each round with one \(\EE\) and one \(\FF\).
+They are consumed in the switch and restored by the transfers.
+Class one initially has \(Q\) copies each of \(\CC,\DD\), and
+uses one of each per round.
+
+Fix now \(i>0\). In the subsequence of rounds with \(k\ge i\),
+the comparisons \(k>i\) and \(k=i\) alternate, starting with
+\(k>i\). In one copy of the list these are the multiples of
+\(2^{i-1}\) in the round index, which alternate between even
+and odd multiples. The number of such rounds in one copy is
+even. A switch at \(i\) therefore occurs on the first round
+of each such pair. It creates \(\EE,\FF\) in class one. The
+transfer of \(R_k\) uses \(\FF\) now and \(\EE\) on the second
+round of the pair, restoring both to class zero before the next
+switch. No other transfer at this index requires either letter.
+The number of \(\CC\)'s initially in class one is \(nm_i\),
+exactly the number of switches. The other demands there are for
+\(\DD\), one per switch and one per transfer whose pattern has
+that letter. There are \(2Q-2nm_i\) such transfers, so total
+demand equals the initial \(2Q-nm_i\). Each letter can be
+arranged independently of the others. This proves availability
+at target indices and for the transfers.
+
+It remains to justify the common outside words for frozen moves.
+At any positive index, if \(Q\ge2\), there are always at least
+\(Q\) copies of \(\DD\) in \emph{each} class when blanks and
+\(R_0\) are counted together, just before preparing any switch.
+Indeed in class zero, each transferred \(R_0\) replaces its
+contribution by that of its blank partner. In class one the
+outstanding demand of the untransferred \(R_0\)'s plus the
+contribution of the already transferred \(R_0\)'s is \(Q\).
+There are at least two blanks in each class before a switch,
+since class one starts with \(2Q\) and loses two per completed
+round. Hence one may place two of these letters on any selected
+pair of blanks.
+
+For a switch at \(i>0\), we also need two \(\DD\)'s at index
+zero in each blank class. In the exceptional case \(Q=2,L=2\)
+the only positive switch precedes the first \(T_0\). The loan
+includes two \(\DD\)'s. In all other cases with \(L\ge2\) we have
+\(Q\ge4\). In the first round the switch at zero increases the
+class-zero stock from one to two and leaves \(Q-1\) in class one.
+In every later round with a positive switch, at most \(Q-2\)
+switches at zero have occurred, since the last round has \(k=1\).
+So class one retains at least two and class zero has at least two.
+This completes the preparation argument.
+
+At termination all blanks are in class zero. Their marginal letter
+counts equal those of the required \(n\) copies of the group of
+\(S_k^\circ\)'s together with the loan. Indeed all \(R_k\)'s are
+in place, and the full two-bit margin of each \(p_i\) was preserved.
+Independent permutations in class zero finish the transformation.
+The switch count follows by summing \(nm_i\) over \(0\le i<L\).
+\end{proof}
+
+\section{Why the frozen loans cannot be smaller}
+
+The following proof uses the first two blocks even when the chain
+is very long. Put \(u_i=(x_i,w_i)\). A quadratic preserves the
+entire margin on any clique. Indeed on the positions where its
+two old records differ, the two inserted records must partition
+the same two values at each position. An edge between two of
+those positions forces their partition to respect the original
+pairing. Within a clique all differing positions therefore move
+together. A frozen switch changes the margin on a set only if that
+set contains every switched bit. In particular the \(p_i,u_i\)
+margin can change only by a triangle of its four-clique, the
+\(t,p_i\) margin only by \(T_i\), and the \(x_{i+1},p_i\) margin
+only by the corresponding triangle.
+
+\subsection{Counting distinct additional records}
+
+\begin{proposition}\label{support}
+For any positive scale, the least number of distinct loan records
+outside the union of the endpoint supports is one for \(L=1\)
+and two for \(L\ge2\).
+\end{proposition}
+\begin{proof}
+In any one block suppress the index and put \(y=x_{i+1}\).
+The projection of the union of the endpoint supports has
+\[
+\begin{array}{c|cccc}
+p&\EE&\FF&\CC&\DD\\\hline
+u&10&11&00&00\\
+y&0&1&0&0
+\end{array}
+\tag{5.1}\label{local}
+\]
+with both \(t\)-values for each column. Suppose at most one
+extra projected type is available, with unrestricted multiplicity.
+Some \(T_i\) switch must occur by Lemma~\ref{cost}. Such a switch
+requires all four letters at a common \(u\). The original types
+together with one extra type cannot supply these. The same applies
+to a switch on \(y,a_i,b_i\).
+
+Consider the first switch changing the four-clique margin.
+Switching both bits of \(u\) and one bit of \(p\) would require
+two distinct \(u\)'s for each of two different letters, impossible
+with a single additional type. Switching one bit of \(u\) and
+both bits of \(p\) needs \(\EE,\FF\) at the same \(u\) and
+\(\CC,\DD\) at a common \(u\) differing from the first in one
+bit. The only way is to supply \(\FF\) at \(u=10\). The switch
+also fixes \(y\) across the four inputs, so it needs \(y=0\)
+there. Since \eqref{local} has no \(\FF\) at \(y=0\), the extra
+type must have
+\[
+             x_i=1,\qquad x_{i+1}=0,\qquad
+             p_i=\FF,\qquad w_i=0 .
+\]
+One record cannot meet this condition in consecutive blocks.
+This proves the lower bounds and Proposition~\ref{schedule}
+provides the upper bound for \(L\ge2\).
+
+For \(L=1\) supply the displayed extra record with \(t=0\).
+Together with copies of the endpoint records having \(t=0\)
+and letters \(\EE,\CC,\DD\), it permits the switch on
+\(x_0,a_0,b_0\) at \(w_0=x_1=0\). Its output includes
+\(H(\EE),H(\FF)\). Use those two records for
+Proposition~\ref{schedule} and undo the preliminary switch.
+The other borrowed records all came from the endpoint supports.
+\end{proof}
+
+\subsection{The first switch in the first block}
+
+\begin{lemma}\label{two}
+In the frozen system at least two rows must be lent at any
+length. If two rows suffice, their projections at the first block
+have \(p_0=\EE,\FF\) respectively, both with \(u_0=00\).
+The \(\FF\) row has \(x_1=0\).
+\end{lemma}
+\begin{proof}
+At block zero, in \(n\tA\) the four columns of~\eqref{local}
+have \(t=0,0,1,1\) respectively and size \(Q\) each.
+We may reverse a path and complement \(t\) throughout, since this
+interchanges the endpoints and preserves the system. For the
+purpose of analyzing a putative loan of size at most two, choose
+the orientation with at most one loan record at \(t=1\).
+
+Before the first switch on \(T_0\) or inside the four-clique,
+the two margins \(t,p_0\) and \(u_0,p_0\) are still fixed.
+To switch one bit of \(u_0\) and both bits of \(p_0\), all four
+letters must occur at the same \(t\). Class one lacks at least one
+of \(\EE,\FF\). In class zero this would take both loans to add
+\(\CC,\DD\), leaving the original, unequal \(u_0\)'s at
+\(\EE,\FF\). To switch both bits of \(u_0\) and one bit of \(p_0\)
+requires two letters differing at just one bit. Each needs two
+distinct \(u_0\)'s in a single \(t\)-class. One of the two letters
+was absent from that class, so both loans would be needed for it.
+The other letter would then have only one \(u_0\). Thus the
+first of these switches is on \(T_0\).
+
+This requires all four letters with the same \(u_0\). Only \(00\)
+occurs for two of them in~\eqref{local}. Both loans are necessary
+and must supply \(\EE,\FF\) there. With these loans no class had
+all four letters before the first \(T_0\), so the \(x_1,p_0\)
+margin has also stayed fixed. Both \(\CC,\DD\) require \(x_1=0\).
+A matching \(\FF\) requires that value on its loan record.
+\end{proof}
+
+\subsection{Two borrowed rows cannot cover two blocks}
+
+\begin{proposition}\label{three}
+At every scale, \(L\ge2\) requires at least three borrowed rows
+in the frozen system.
+\end{proposition}
+\begin{proof}
+Suppose the two records of Lemma~\ref{two} suffice. Choose the
+orientation, anew if necessary, with the \(\EE\) loan at \(t=0\).
+Let \(\tau\in\{0,1\}\) be the \(t\)-value of the \(\FF\) loan.
+Write \(\epsilon\) for \(x_1\) on the \(\EE\) loan. We must allow
+\(\epsilon=1\). The first-block argument fixed this bit only on
+the \(\FF\) loan.
+
+Throughout the path the two margins \(x_1,p_0\) and \(x_1,p_1\)
+are fixed. To see this, consider the first switch changing either
+one. To change \(x_1,p_1\) requires the triangle \(x_1,a_1,b_1\).
+It would use two inputs at each value of \(x_1\) with one fixed
+\(p_0\). This is impossible in the initial \(x_1,p_0\) margin.
+Only \(\FF\) occurs at \(x_1=1\) more than once, and it occurs
+at \(x_1=0\) just once. To change \(x_1,p_0\) requires the reverse
+condition at a fixed \(p_1\). For letters \(\CC,\DD\), at most
+one record has \(x_1=1\). For \(\EE,\FF\), at most two records
+have \(x_1=0\). If there are two with the \emph{same} letter,
+they must be the two loans, giving \(\epsilon=0\). Then no
+\(\EE\) has \(x_1=1\) at \(p_0\), and \(\FF\) is the only
+letter of \(p_0\) present at \(x_1=1\). A triangle switch needs
+two different letters there. This also excludes the reverse
+change.
+
+The first switch on \(T_1\) needs all four \(p_1\) letters at
+the same \(x_1\). At \(x_1=1\) there is at most one record with
+\(p_1\) in \(\{\CC,\DD\}\), so \(x_1=0\) is necessary. It needs
+both \(\EE,\FF\) at \(x_1=0\), forcing both loans to have
+\(x_1=0\). Thus \(\epsilon=0\) after all.
+
+Just before this first \(T_1\), the count at \(t=1\) with
+\(p_1\) in \(\{\EE,\FF\}\) is at most \(\tau\), since the
+\(t,p_1\) margin has not changed. All records with \(x_1=1\)
+have one of these two letters. Hence at most \(\tau\) records
+of class one have \(x_1=1\). Write \(h\) for the net number of
+forward switches at \(T_0\), where a forward switch increases
+the \(t=1\) count of \(\FF\). This latter count is \(\tau+h\).
+Only one \(\FF\) at index zero has \(x_1=0\). It follows that
+\(\tau+h\le\tau+1\).
+
+The proposed \(T_1\) requires two records in each \(t\)-class
+with the same \(p_0\) and with \(x_1=0\). Letter \(\FF\) is
+excluded by its single occurrence there. Letter \(\EE\) has
+class-one count \(h\le1\). Each of \(\CC,\DD\) has class-zero
+count \(h\le1\). No letter remains.
+\end{proof}
+
+\subsection{Why the smallest two-block instance costs four}
+
+The last lower bound uses only a five-position projection.
+For \(L=2,n=1\), forget every position except
+\(t,a_0,b_0,x_0,w_0\). Any path still projects to permitted
+moves or to null steps. At a switch on \(T_1\), its four input
+records project to two copies of each \(t\)-value, all with the
+same \(p_0,u_0\).
+
+\begin{lemma}\label{finite}
+No three-record loan on the five positions admits both a projected
+path between the endpoints and such a quartet in their component.
+\end{lemma}
+\begin{proof}[Finite proof]
+For each letter \(p_0\) store four counts for the values of \(u_0\)
+and two counts for \(t\). The 24 counts suffice. A quadratic
+preserves them by the clique observation. To represent a frozen
+switch, choose one of the four triangles in the four-clique or
+\(T_0\), fix the other two bits, and use either parity as the input.
+This gives forty directed rules. Subtract its input counts whenever
+they are available and add its output counts. Every true move
+appears under these rules. Even if the rules had permitted extra
+moves, a negative conclusion would be valid.
+
+Use both endpoints of~\eqref{local} at multiplicity two, with the
+\(t\)-values of Lemma~\ref{two} and their opposites. For each of the
+\(\binom{34}3=5984\) multisets of three projected records, add the
+same multiset to both and explore the directed rules from the first.
+The quartet test at a letter is that one of its four \(u_0\) counts
+is at least four and both \(t\) counts are at least two. The
+complete loop is \texttt{short\_chain()} in the companion check.
+\[
+\begin{array}{lr}
+\text{Distinct count states traversed across all trials}&6606\\
+\text{Loans whose second endpoint is reached}&140\\
+\text{Of these, loans passing the quartet test somewhere}&0
+\end{array}
+\]
+The queue closes because each count is between zero and eleven.
+The full enumeration uses only integer addition, comparison and
+set membership. A true path needs a switch on \(T_1\) by
+Lemma~\ref{cost}, so the zero is decisive.
+\end{proof}
+
+Together with Proposition~\ref{schedule} these lower bounds prove
+Theorem~\ref{main}.
+
+\section{Degree and the integer lattice of moves}
+
+Here is a general explanation for the difference between a
+quadratic move and a quartic. We allow arbitrary finite alphabets
+in this section.
+
+\subsection{A loan and a signed walk}
+
+Write a table as \(u\in\N^s\), where \(\N\) includes zero, and
+its report as \(Au\). The matrix \(A\) has integer entries and
+records the total. Let \(B\) be a finite family of integer kernel
+vectors, usable in either direction. A step \(b\) consumes its
+negative part \(b^-\) and creates its positive part \(b^+\).
+In particular no extra common input is required. Put
+\[
+  \Cat_B(u,v)=\{w\in\N^s:u+w\text{ is joined to }v+w\},\qquad
+  \kappa_B(u,v)=\min_{w\in\Cat_B(u,v)}\sum_e w_e ,
+\]
+taking the empty minimum to be infinite. A signed walk permits
+negative counts. For such a walk \(z_0=u,\ldots,z_m=v\) define
+\(d_e=\max(0,-\min_j z_{j,e})\). Its translates are legal precisely
+when \(w\ge d\). This follows from disjointness of \(b^+,b^-\) at
+each step. Consequently
+\[
+ \Cat_B(u,v)\ne\varnothing\quad\Longleftrightarrow\quad
+                 v-u\in\Z B .
+\]
+In particular, to connect every pair after some loan, we must and
+need only generate the entire integer kernel. This uses the pairs
+\(b^-,b^+\) for the converse. If all such signed differences are
+allowed, the smallest possible degree limit \(\mu_{\rm loan}\)
+is the first degree in which the generated lattice is the full
+kernel. A uniform bound on the needed loan will follow in Section~7.
+
+\subsection{The filtration for a hierarchical model}
+
+Let \(\Delta\) be a simplicial complex on a finite coordinate
+set \(V\), including the empty face. A table is indexed by the
+words in \(\prod_{i\in V}\{0,\ldots,r_i-1\}\), with \(r_i\ge2\).
+All margins on faces of \(\Delta\) are observed.
+Write \(e_j\) for a unit vector in the relevant coordinate.
+For \(T\subseteq V\) and a choice \(z_i\ne0\) at each \(i\in T\), set
+\[
+ f_{T,z}=\bigotimes_{i\in T}(e_{z_i}-e_0)
+              \bigotimes_{i\notin T}e_0 ,
+\]
+where factors retain their original coordinate order. These are an
+integral basis, since each coordinate change is unimodular. The
+coefficient of \(f_{T,z}\) in a table counts records agreeing with
+\(z\) throughout \(T\). Projection onto a margin deletes exactly
+the terms with \(T\) outside that margin. Hence the integer kernel
+is the direct sum of the lines indexed by nonfaces.
+
+\begin{theorem}\label{filter}
+For \(D\ge1\), the lattice generated by the moves of degree at most
+\(D\) is
+\[
+ \bigoplus_{\substack{T,z:\ \exists U\subseteq T,\ U\notin\Delta\\
+                       2^{|U|-1}\le D}} \Z f_{T,z}.
+\]
+If the model has a nonface, \(\mu_{\rm loan}=2^{d-1}\), where
+\(d\) is the largest cardinality of an inclusion-minimal nonface.
+For the full simplex the value is zero.
+\end{theorem}
+\begin{proof}
+For any indicated \(U\), expand the differences on \(T\setminus U\)
+to obtain a signed sum of parity moves on \(U\) with every other
+coordinate fixed. Each has degree \(2^{|U|-1}\) and vanishes on all
+observed margins, since every face omits at least one of its
+difference factors.
+
+For the reverse inclusion put \(k=1+\lfloor\log_2 D\rfloor\).
+A nonzero integral array of total zero with vanishing margins on
+all sets of at most \(k\) positions has positive mass at least
+\(2^k\). For \(k=0\) this follows by integrality. Otherwise choose
+a coordinate taking at least two values on the support. Every
+nonzero slice has vanishing margins through size \(k-1\), so the
+claim follows by adding the lower bounds for two slices.
+This is the margin bound related to the smallest-nonface estimate
+in \cite[Theorem 5]{kahle}. The induction here suffices.
+
+If \(T\) has no such \(U\), every subset of \(T\) of size at most
+\(k\) is observed. The projection onto \(T\) of a move of degree
+at most \(D\) must vanish, since its positive mass is at most
+\(D<2^k\). This rules out the entire coefficient line in question.
+Testing a largest minimal nonface proves the last assertion.
+\end{proof}
+
+For the binary edge model the minimal nonfaces are nonedges and
+triangles. Thus the value is four in the presence of a triangle,
+two for a triangle-free graph with a nonedge, and zero when the
+report already specifies the table. Writing \(\mathcal L\) for
+the integer kernel and \(\mathcal L_2\) for its quadratic sublattice,
+the theorem gives
+\[
+  \mathcal L/\mathcal L_2\ \simeq\
+  \bigoplus_{\substack{T\text{ a clique}\\ |T|\ge3}}\Z,\qquad
+  b\longmapsto (c_T(b))_T .
+\]
+Consequently the two tables can be joined by quadratics after some
+loan precisely when they agree on all clique margins. In our chain,
+the nonzero entries of the endpoint difference in this quotient
+occur just at the triangles \(T_i\), since the only changed bit is
+\(t\). The quotient detects the cost of the frozen switches.
+Adding absolute values of the coordinates for unrestricted quartics
+would count some moves several times, as Figure~\ref{counter}
+demonstrates.
+
+\section{A uniform loan and the role of support}
+
+\begin{proposition}\label{steinitz}
+Let \(r=\rank(\Z B)\), \(D_\infty=\max_{b\in B}\|b\|_\infty\),
+with value zero for an empty family. If \(v-u\in\Z B\), there is
+a signed walk using \(B\) with
+\[
+ \min(u_e,v_e)-rD_\infty\ \le z_e\le\
+ \max(u_e,v_e)+rD_\infty
+\]
+at every step. In particular
+\[
+ \kappa_B(u,v)\le
+     \sum_e \max\{0,rD_\infty-\min(u_e,v_e)\}.
+\]
+\end{proposition}
+\begin{proof}
+Write \(v-u=g_1+\cdots+g_m\) with \(g_i\in\pm B\). If \(m=0\)
+there is nothing to show. Append \(m\) copies of \((u-v)/m\).
+The resulting sequence has sum zero in an \(r\)-dimensional normed
+space, and each term has norm at most \(D_\infty\). The
+Grinberg--Sevastyanov form of the Steinitz lemma
+\cite[Theorem 1]{steinitz} gives an order in which every partial
+sum has norm at most \(rD_\infty\). Delete the appended terms,
+retaining the new order of the actual moves. A partial walk in
+that order differs from the corresponding bounded partial sum
+by \(u+j(v-u)/m\), where \(j\) counts deleted terms in the prefix.
+This point is on the segment from \(u\) to \(v\), proving both bounds.
+\end{proof}
+
+The same generators give a useful feasibility estimate. Let
+\(\Z B=\ker_{\Z} A\), \(b\in A\Z^s\), and suppose \(Ay=b\)
+with \(y_e\ge rD_\infty/2\) for every \(e\). Take any integral
+solution \(z\). Express \(y-z\) on a real basis of \(r\) moves
+from \(B\) and round each coefficient to its nearest integer.
+The new solution differs from \(y\) by at most \(rD_\infty/2\)
+in each coordinate, hence is a nonnegative integer table.
+
+A different relaxation needs care. Even if each step may be taken
+in an arbitrary positive fraction, a missing input can prevent
+the first step. For instance the endpoints without a loan in
+Section~2 at \(L\ge2\) admit no continuous sequence of moves of
+degree at most four between their integer tables. Indeed every
+fractional intermediate table still lies on the same zero-cost
+face. On the support of that face, a permissible direction of
+integer degree at most four cannot change \(h_L\), by the
+projection argument of Lemma~\ref{no} applied to the direction
+before scaling. Taking simultaneous linear combinations of moves
+would allow different paths.
+
+\subsection{Closure and sufficient multiplicity}
+
+Given a set \(S\) of record types, close it under the following
+rule. If the input support of a move in either orientation is
+contained in the current set, include its output support.
+Write \(\cl(S)\) for the result. For a closed set \(\sigma\)
+let \(\Lambda_\sigma\) be the integer span of moves supported
+in \(\sigma\). A path starting in that set never leaves it.
+
+\begin{theorem}\label{closure}
+Suppose \(\supp u\cup\supp v\subseteq\cl(S)=\sigma\).
+A loan supported in \(S\) exists if and only if
+\(v-u\in\Lambda_\sigma\). If the closure takes \(a\) strict
+single-rule additions, it suffices to borrow
+\[
+  \rank(\Lambda_\sigma)D_\infty(1+D_\infty)^a
+\]
+copies of each type of \(S\).
+\end{theorem}
+\begin{proof}
+Confinement to \(\sigma\) proves necessity. Starting with
+\(H(1+D_\infty)^a\) copies at each type of \(S\), we can obtain
+at least \(H\) copies at every point of \(\sigma\). Indeed, at
+a closure step with \((1+D_\infty)h\) copies of each current
+type, apply the rule \(h\) times. Every old type retains at least
+\(h\), and each new type receives at least \(h\). Iterate with
+decreasing \(h\). Taking \(H=\rank(\Lambda_\sigma)D_\infty\)
+opens the walk of Proposition~\ref{steinitz} in that set.
+Reverse the preparatory path afterward to return the original loan.
+For \(H=0\) the membership condition already forces \(u=v\).
+\end{proof}
+
+Taking \(S\) to consist of the two endpoint supports and a chosen
+list of additional types gives an exact test when copies of the
+endpoint types are free. To ask whether it works at \emph{some}
+positive integer scale, use rational span instead of integer span, since one can clear denominators. This replacement would lose an
+integrality condition in the fixed-scale question. The theorem
+does not license arbitrary copies of the endpoints when the
+permitted support excludes them.
+
+\subsection{When one copy of each type suffices}
+
+Over \(\mathbb C\), set
+\(J_B=(X^{b^+}-X^{b^-}: b\in B)\) in the polynomial ring on the
+record types. A difference \(X^u-X^v\) belongs to \(J_B\)
+precisely when \(u,v\) are joined. One direction telescopes along
+a path. For the converse, sum coefficients separately in every
+component of the graph on monomials. All monomial multiples of
+the generators have zero such sums. Thus the successful loans
+are the monomials in the ideal quotient
+\(J_B:(X^u-X^v)\). Quotient ideals are a standard tool for
+connectivity with additional counts \cite[Chapter 5]{cdy}.
+
+Call a closed set \(\sigma\) separating for \(u,v\) when it
+contains just one of their supports, or when it contains both
+and \(v-u\notin\Lambda_\sigma\).
+\begin{proposition}\label{radical}
+Every successful loan has support meeting the complement of each
+separating set. If \(J_B\) is radical this is also sufficient.
+In that case minimal loans have no repeated records.
+\end{proposition}
+\begin{proof}
+Necessity follows from confinement, starting from the endpoint
+whose support is included. For sufficiency, consider a complex
+zero of \(J_B\) and let \(\sigma\) be its nonzero coordinates.
+The equations force \(\sigma\) to be closed. On this set, monomial
+ratios with difference in \(\Lambda_\sigma\) equal one. Thus
+\(X^u-X^v\) vanishes unless \(\sigma\) separates the two supports.
+In that event \(X^w\) vanishes by hypothesis. The product vanishes
+on the zero set, hence belongs to \(J_B\) by the Nullstellensatz
+and radicality. Its membership depends only on \(\supp w\).
+\end{proof}
+
+In particular if the full lattice is generated and the ideal is
+radical, lending one copy of every record suffices. This applies
+to quadratic moves on binary cycles of length at least four and
+on \(K_{2,m}\) for \(m\ge2\), by the radicality theorems in
+\cite[Theorems 5.6 and 6.5]{krs}. To identify the ideal there,
+notice that a binary quadratic exchanges a union of components
+of the graph induced on the coordinates where the two words
+differ. The remaining, common coordinates separate the exchanged
+components from the others. This is exactly a global Markov
+quadratic. Conversely each such separation gives an exchange.
+Both families are triangle-free, so Theorem~\ref{filter} applies.
+
+\section{Two examples from rectangle counts}
+
+For a complete bipartite graph a record is a pair of binary
+words \(X\mid Y\). Think of the rectangle formed by their
+supports, retaining both supports even if one is empty. Its
+report contributes \((1,X,Y,XY^{\mathsf T})\). The lattice
+generated by these columns is the whole integer lattice in these
+coordinates. Indeed one obtains the total, singleton and edge
+unit vectors by successive differences using records with at most
+one one on either side.
+
+A \emph{hole} here is an integer report with a nonnegative real
+table and no nonnegative integer table. Its height is the total
+mass. Sullivant's normality theorem \cite[Theorem 1.2]{normal}
+places the first possible complete bipartite example at
+\(K_{3,3}\). We give an elementary count at the first failing
+height. A second question at a larger height asks for a common
+loan. The distinction is that adding one record to fill a hole
+changes the target report permanently.
+
+\subsection{All the height-four holes on three by three}
+
+\begin{theorem}\label{holes}
+On \(K_{3,3}\) there are no holes of height less than four.
+The holes of height four are precisely the following 72 reports.
+Every singleton count is two. Choose two disjoint cross edges
+and give each joint count zero or two, independently. All other
+joint counts are one. They form one symmetry orbit. Doubling
+the report or adding a single all-zero record always gives an
+integral report.
+\end{theorem}
+\begin{proof}
+Realize a fractionally feasible report by sets on a measure space
+of total mass \(N\). A vertex bit specifies a set and a joint
+count the measure of its intersection. Work up to null sets.
+Complementing any one bit changes reported counts by invertible
+integer formulas. Delete constant bits temporarily, and complement
+as needed so each set has measure at most \(N/2\).
+
+For \(N\le3\) only sets of measure one can remain. Two such
+sets on opposite sides are identical or disjoint since the
+intersection is integral. Combine identical sets across sides.
+Each resulting class meeting both sides is disjoint from every
+other class. Any remaining left and right sets are disjoint
+across sides. A representative of each mixed class and one
+representative from each nonempty remaining side are therefore
+pairwise disjoint. Use one slot for each representative,
+put all remaining sets of a given side on its slot, and leave
+any unused slots empty. This realizes the report.
+
+At \(N=4\) call the sets of measure one singletons and those
+of measure two balanced. If singletons coincide across the
+two sides, every vertex is constant on that common set,
+because it has integer intersection with one of the two
+singletons. Remove this record, apply the height-three result
+and restore it. Otherwise all singletons on one side are
+disjoint from those on the other. Each singleton prescribes
+a complete word on the opposite balanced sets, again because
+their intersections are integral.
+
+Two balanced sets on opposite sides with intersection zero
+or two are complementary or identical. Link such pairs and
+propagate the signs in each connected component. The signs
+are consistent by real feasibility. All balanced sets of a
+component are copies or complements of one representative.
+Distinct components meeting both sides must have intersection
+one between representatives, as must any two components
+represented on opposite sides. These statements are invariant
+under changing the signs of the representatives.
+
+First suppose there is at most one singleton on each side.
+Give each mixed balanced component its own color, all remaining
+balanced sets on the left one further color and all remaining
+ones on the right another, omitting empty groups. Three colors
+can be realized on four slots by the balanced sets
+\(\{1,2\},\{1,3\},\{1,4\}\). Distinct colors meet in one,
+even with arbitrary individual complements. If only one singleton
+exists, choose a slot for it and orient signs to meet its
+prescription. With two singletons there are at most two mixed
+components. For zero or one, each prescription on mixed colors
+has at least two possible slots, so we may choose distinct slots.
+For two mixed colors each of their four joint patterns has
+measure one. The disjoint singletons cannot demand the same
+pattern, and again receive different slots. In each case the
+remaining signs on private colors can be chosen independently
+to meet the applicable prescription.
+
+For completeness, suppose there are at least two singletons
+on the left, interchanging sides if necessary. There is at
+most one left balanced set \(P\). Singletons on the left
+prescribing the same word on the right may be placed together.
+Distinct words require disjoint slots, all disjoint from right
+singletons. If \(P\) is absent, fill one slot per distinct word,
+keep one spare for right singletons if present, and complete
+each right column independently to two. The required space
+and the coordinate bounds follow from the real realization.
+
+If \(P\) is present, split the four slots into two pairs
+according to \(P\). Right balanced sets are either determined
+by \(P\), or take one slot in each pair. If any are determined,
+each left word specifies its pair. Within either pair,
+distinct left words require disjoint mass one. Each right
+column can again be filled to its prescribed count in that
+pair, and real feasibility leaves room for right singletons
+there if required. If none are determined, there are at most
+two left words. Put them in different pairs, one per pair
+when both occur, and use the complementary word on the second
+slot. Unused pairs are filled by any complementary words.
+In either construction, right singletons with the same value
+of \(P\) share a spare slot in the corresponding pair.
+
+We are left with the case requiring four colors. It can occur
+only with all six sets balanced, two disjoint mixed pairs
+and one private vertex on each side. Three mixed components
+would leave no private vertices. These are exactly the stated
+reports. The four colors cannot occur integrally since four
+balanced sets on four slots with pairwise intersections one
+would give four nonzero mutually orthogonal centered vectors
+perpendicular to the constant vector. They do occur on eight
+slots, by using three independent bits and their parity,
+with complements as needed. This proves fractional feasibility
+and the doubling assertion.
+
+There are \(\binom32^2\,2!\,2^2=72\) choices. Vertex
+permutations and individual complements make them equivalent.
+To check addition of an empty record one must keep the signs,
+since a complement need not preserve that record. Place the
+two exceptional edges in the first two diagonal positions.
+Use the following sets on five slots, writing \(ij\) for
+\(\{i,j\}\).
+\[
+\begin{array}{c|ccc|ccc}
+\text{Exceptional counts}& X_1&X_2&X_3&Y_1&Y_2&Y_3\\\hline
+2,2&12&13&14&12&13&15\\
+0,2&12&13&35&34&13&15\\
+0,0&12&13&45&34&24&14
+\end{array}
+\]
+Swapping the first two indices handles the remaining order.
+Each column has size two and direct intersection gives the
+required joint counts.
+\end{proof}
+
+\subsection{A bound for loans of a single record type}
+
+When copies of just one type \(c\) may be borrowed, an elementary
+bound removes the unknown multiplicity from the search. For
+equal-report tables \(U,V\) of size \(N\) with singleton margins
+observed, let
+\[
+ H_c=\sum_{x\in U}d_{\rm Ham}(x,c),\qquad
+ K_c=\max(0,H_c-N).
+\]
+Multiplicities are included in this sum.
+\begin{lemma}\label{sat}
+If some number of copies of \(c\) suffices, \(K_c\) copies suffice.
+\end{lemma}
+\begin{proof}
+The sum of Hamming distances is fixed by the singleton margins
+and does not change on adding \(c\). Every table on a path
+with \(k>K_c\) copies lent must therefore contain at least
+\(N+k-H_c\ge1\) copies of \(c\), since each other row costs
+at least one in that sum. Subtract one \(c\) throughout.
+All counts stay nonnegative, and the step differences are unchanged.
+Disjointness of the cancelling move parts proves legality.
+Iterate down to \(K_c\), or add unused copies if fewer suffice.
+\end{proof}
+
+\subsection{A sextic two rows above these holes}
+
+Lift a four-bit word \(a b c d\) to \(abc\mid abd\). Take
+the lifts of the following two lists, with each repeated record included.
+\begin{align*}
+ U&=(1100,\ 1010,\ 0110,\ 0001,\ 1111,\ 1111),\\
+ V&=(0000,\ 1110,\ 1110,\ 1101,\ 1011,\ 0111).
+\end{align*}
+Their reports coincide. Subtract the reports of one copy each
+of the repeated records \(1111\) and \(1110\). The resulting
+report has height four, all singleton counts two, and exceptional
+counts \(2,2\) on the first two diagonal edges. Thus it is a
+hole in Theorem~\ref{holes}.
+
+For quadratic moves a pair must coincide on an entire side,
+since otherwise the differing-coordinate graph is connected.
+If one side coincides, any subset of differences on the other
+may be exchanged. In particular both original tables here are
+isolated. The following additional records give a different
+outcome. The numbers are shortest quadratic distances with
+the indicated record repeated \(k\) times.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Record type & Least \(k\)& Distance\\
+\midrule
+\(00{*}\mid11{*}\)&1&7\\
+\(111\mid00{*}\)&2&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+A star is an independently chosen bit. No other single type works at any multiplicity. To check this, for each of 64 types
+run breadth-first search from the augmented \(U\), using the
+exchange rule just given. Try two copies if one fails. The queue
+stores sorted words with repetitions and is exhausted on every
+unsuccessful test. The function \texttt{rectangles()} implements
+this test and records a shortest path for each successful type.
+
+To rule out larger multiplicities, closure of the two supports
+after adjoining the candidate type must agree, by confinement
+in each direction. The same exchange rule, now applied to sets
+until stable, leaves just two unclassified types
+\(110\mid000\) and \(110\mid001\). For each, \(H_c=19\) and
+\(N=6\). The searches at \(K_c=13\) both close without reaching
+the other endpoint. Lemma~\ref{sat} gives the full exclusion.
+
+Kahle, Rauh and Sullivant \cite[Example 4.9]{krs} had already
+established nonradicality for this graph using a different pair.
+Here the loan \(111\mid000\) supplies a one-variable witness.
+Indeed, if \(f=X^U-X^V\) and \(x\) is that record variable, then
+\(xf\notin J_B\) and \(x^2f\in J_B\). Thus \((xf)^2\in J_B\).
+
+\subsection{Which single type can be used on \texorpdfstring{\(K_{4,6}\)}{K4,6}?}
+
+We give the full multiplicity test for a larger pair.
+Use the following eight records with the displayed multiplicities
+for \(U\), and reverse the fourth bit on the left for \(V\).
+This is the 24-row example from \cite[\S2]{bipartite}.
+\[
+\begin{array}{ccc@{\qquad}ccc}
+X&Y&\text{Count}&X&Y&\text{Count}\\\hline
+0000&000000&1&0010&000011&6\\
+1001&010001&4&1011&001011&5\\
+0101&110010&1&0111&100111&2\\
+1100&111001&3&1110&011111&2
+\end{array}
+\]
+Summation verifies \(R(U)=R(V)\) for the bipartite report \(R\).
+The distinct records of either table have distinct words on each
+side, so every quadratic is blocked. We need only this isolation
+property of the original pair.
+
+\begin{proposition}\label{big}
+For each type \(c\), consider a loan of \(k\) copies of \(c\) only.
+Exactly twelve types work at some multiplicity. The least \(k\) and
+a certified quadratic path length are as follows. The last bit of
+\(X\) may be chosen either way.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\(X\)&\(Y\)&Least \(k\)&Path length\\
+\midrule
+\(001{*}\)&111001&1&57\\
+\(111{*}\)&000000&2&228\\
+\(011{*}\)&010001&2&197\\
+\(110{*}\)&000011&2&140\\
+\(010{*}\)&001011&2&112\\
+\(000{*}\)&011111&2&142\\
+\bottomrule
+\end{tabular}
+\end{center}
+The distance 57 is shortest for either one-record loan.
+If arbitrary extra copies of the endpoint records are also permitted,
+exactly 56 of the 1,008 other types work at some multiplicity.
+\end{proposition}
+
+\begin{proof}[Finite proof]
+For fixed \(X\), closure under quadratic exchanges fills the
+smallest subcube containing the observed \(Y\)'s. Indeed one can
+copy a bit from any available word while fixing all the others.
+For a singleton difference this just selects the other word.
+The same applies with the sides exchanged. Iterate both operations
+until no type is added. The two closures starting with
+\(\supp U\cup\{c\}\) and \(\supp V\cup\{c\}\) must agree for any
+positive multiplicity of \(c\), by confinement in both directions.
+Testing all 1,024 types leaves exactly the twelve listed.
+
+For each surviving type test one copy by bidirectional breadth-first
+search on sorted multisets. Generate every pair differing on just
+one side. For each such pair exchange every nonempty subset of the
+differing positions that avoids the first one. This selects one
+representative per complementary pair of subsets. Expand one
+complete distance layer at a time until the first intersection
+or exhaustion of a search. Immediately before an intersection
+the explored balls are disjoint. Thus the distance exceeds the sum
+of their radii, and the new intersection realizes that sum plus
+one. This proves the two claimed shortest distances, and excludes
+one copy for the other ten types. For those ten, the file
+\texttt{large-paths.json} gives explicit paths with two copies.
+Each step lists the two words removed and the two added, in
+concatenated order. The bit flip and path reversal supply the
+other choice of the star. The check replays both orientations
+against the full report. No minimality of the double-loan path
+lengths is required.
+
+For the last count apply Theorem~\ref{closure} with the union of
+the endpoint supports and the candidate type. There are 862
+distinct closures. Within each subcube with one side fixed, use
+the alternating signed vectors of its square faces. These span
+the full quadratic lattice there. Indeed a swap of several bits
+splits into single-bit exchanges, and a single-bit exchange is
+the difference of two parallel edge vectors. Walk between those
+edges by changing one other bit at a time. The successive differences
+are square faces.
+
+Eliminate these signed columns using integer pivots of absolute
+value one. Any reduction of \(U-V\) to zero certifies membership.
+If every column reduces or gives a unit pivot, a nonzero remainder
+certifies exclusion. Otherwise exclusion is accepted only on a
+failed membership test modulo a prime, retaining all columns.
+An inconclusive elimination stops the checker with an error.
+The program \texttt{large.py} records the 56 surviving types
+in \texttt{large.json}. The union of the endpoint supports alone
+is closed and has no nonzero quadratic move, so the extra type
+really is needed.
+\end{proof}
+
+\section{Reproducibility and scope}
+
+For the formulas on the planar family, the small enumeration of
+Lemma~\ref{finite} is the only finite dependency. The independent
+integer tests in Section~8 concern the two specific rectangle
+pairs. The height-four classification is proved without a search.
+Use Python 3.9 or newer with its standard library in this directory.
+\begin{verbatim}
+python3 -IB check.py | cmp - check.json
+python3 -IB large.py | cmp - large.json
+python3 -IB check.py general 2
+python3 -IB check.py word 2
+python3 -IB check.py frozen 3
+\end{verbatim}
+The last three commands print changed rows in order \(t,x_0,\ldots,x_L\),
+then \(a_i,b_i,w_i\) by increasing \(i\). The checks reconstruct the
+endpoints from prefix indicators and test nonnegativity, margins, loan
+return and all frozen contexts. Path digests cover both unrestricted
+loans through length ten, frozen paths through length eight and scales
+two and three through length four.
+
+These are preliminary written proofs and finite certificates.
+They make no claim of priority. The computed classification on
+\(K_{4,6}\) concerns the stated pair only. It does not bound
+the multiplicities needed by other pairs on the same graph.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{cdy}
+Y. Chen, I. Dinwoodie and R. Yoshida.
+\href{https://doi.org/10.1017/CBO9780511642401.006}{Markov chains,
+quotient ideals and connectivity with positive margins}.
+In \emph{Algebraic and Geometric Methods in Statistics},
+Cambridge University Press, Chapter 5.
+
+\bibitem{kahle}
+T. Kahle. \href{https://arxiv.org/pdf/0809.0786\#page=3}{Neighborliness
+of marginal polytopes}. \emph{Beiträge zur Algebra und Geometrie}
+51 (2010), 45--56. See also the
+\href{https://doi.org/10.1007/s13366-011-0020-3}{erratum}.
+We use a separate induction.
+
+\bibitem{krs}
+T. Kahle, J. Rauh and S. Sullivant.
+\href{https://arxiv.org/abs/1201.2591}{Positive margins and primary
+decomposition}. \emph{Journal of Commutative Algebra} 6 (2014), 173--208.
+Numbering follows arXiv:1201.2591, Example 4.9 and Theorems 5.6, 6.5.
+
+\bibitem{steinitz}
+T. Oertel, J. Paat and R. Weismantel.
+\href{https://arxiv.org/pdf/2201.05874\#page=2}{A colorful Steinitz
+lemma with applications to block integer programs}.
+Theorem 1, the normed-space form due to Grinberg and Sevastyanov.
+
+\bibitem{normal}
+S. Sullivant.
+\href{https://arxiv.org/pdf/0906.1784\#page=2}{Normal binary graph
+models}. Theorem 1.2.
+
+\bibitem{planar}
+HopperLabs Mathematics. \emph{How graph structure controls Markov
+width}. Working companion M014, 21 December 2026.
+
+\bibitem{bipartite}
+HopperLabs Mathematics. \emph{The Markov degree of \(K_{3,q}\)
+is six for every \(q\ge3\)}. Working revision M005--006,
+21 December 2026, of the 19 December preprint.
+\end{thebibliography}
+
+\end{document}

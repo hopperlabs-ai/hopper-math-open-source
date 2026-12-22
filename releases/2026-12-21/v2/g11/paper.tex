@@ -1,0 +1,394 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-13.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Primitive covers, a branch bound and two sharp twists},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont PERIOD MAPS\quad / \quad \textbf{G11}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Primitive covers, a branch bound and two sharp twists}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Primitive covers, a branch bound and two sharp twists\par}
+\separator
+\kicker{Abstract}
+We study finite primitive matrix tuples of degree \(d\), product one and nonreal character when the sum of the ranks of \(1-T_i\) is \(2d+R\). At sufficiently many branch values, finiteness up to simultaneous conjugacy has a single potential source of unbounded degree. It is a deleted permutation representation twisted at exactly two entries. For even \(R\ge6\) we obtain a separate branch ceiling of \(\max(19,R+12)\) away from that case. Explicit families explain why the twists must be retained.
+\kicker{Scope of the result}
+The argument uses finite simple group classification and the stated projective support estimates. It constrains the primitive cover construction of polarized variations. A branch ceiling is a necessary condition and does not classify all tuples below it.
+\kicker{A point to check}
+In rank six, examples over each of the two fields \(\mathbb Q(i)\) and \(\mathbb Q(\sqrt{-3})\) have period dimension nine. The degree of the representation can grow while the underlying variation is unchanged. Finiteness of the fields or period data and finiteness of matrix tuples must therefore be tested separately.
+\separator
+{\small\sffamily\hyperlink{entry55}{Part I · Finite primitive monodromy in a range of large period dimension}\par}
+{\small\sffamily\hyperlink{entry43}{Part II · A branch ceiling and the tenfold obstruction}\par}
+{\small\sffamily\hyperlink{entry91}{Part III · Sharp examples for the two scalar twists}\par}
+
+\clearpage
+\hypertarget{entry55}{}
+\section{Part I · Finite primitive monodromy in a range of large period dimension}
+\subsection{Scope and statements}
+
+An obstruction to one construction of algebraic classes cannot prove a Hodge class nonalgebraic. We study the finite curve-cover construction of \href{https://rstation.ai/problems/hodge_conjecture/papers/75}{rStation 75, §§1--2}. Its open reflection-free case is also discussed in \href{https://rstation.ai/problems/hodge_conjecture/papers/129}{rStation 129, §9}. We give a finiteness reduction. No completeness of a character table library, list of reflection groups or computation over all covers is assumed. The proof does use the classification of finite simple groups and strong published character estimates. There is no priority or formal verification claim.
+
+Let \(T_1,\dots,T_b\) be nonidentity complex matrices of degree \(d\) with product one generating a \textbf{finite irreducible primitive} group. Primitivity forbids a nontrivial direct-sum decomposition permuted by the group. Assume the character takes a nonreal value on the group. Write
+\fitmath{r_i=\operatorname{rank}(I-T_i),\qquad \sum_i r_i=2d+R,\qquad
+ R\ge6,\qquad b\ge2R-1.                                      \qquad(1)}
+
+
+\textbf{Theorem 1.} Across all these integers there are only finitely many ordered tuples up to simultaneous linear conjugacy, with the following possible exception. The matrices are
+\fitmath{T_i=L_i D(\sigma_i),\qquad A_n\le\langle\sigma_i\rangle\le S_n,
+ \qquad n=d+1\ge13 ,}
+ where \(D\) is the deleted permutation module, the scalars \(L_i\) are roots of unity, both tuples have product one, and \textbf{exactly two} \(L_i\) differ from one. The theorem does not say every such exception satisfies (1).
+
+For the geometric conclusion, take a Hurwitz family of finite connected Galois covers of smooth projective complex curves with group \(G\), and an irreducible complex \(V\) realized over its imaginary quadratic character field \(K\). Use the variation \(\operatorname{Hom}_G(V,H^1(C,\mathbb C))\), at the chosen embedding, of rank \(R\) and period rank \(P\). Period rank refers to the dimension of the period image, equivalently the generic rank in local period coordinates. A fixed algebraic subfamily is allowed. Pass to a primitive pair by iterating induction in reverse and forget marks with trivial action on that pair.
+
+\textbf{Theorem 2.} Suppose \(R\ge6,\ P\ge2R-4\), and \(K\ne\mathbb Q(i),\mathbb Q(\sqrt{-3})\). Then the primitive base is a sphere. Only finitely many primitive image tuples occur, across all such fields, \(R\), families and choices of a primitive reduction. In particular only finitely many \textbf{fields} \(K\) occur. For \(P>3R/2\) the same conclusion holds without the two field exclusions, retaining \(P\ge2R-4\).
+
+For balanced \(R=2m\) this covers \(P\ge m^2-1\) for \(m\ge3\), and \(R=10,\ P\ge21\) as used in the tenfold transfer. The field restriction is relevant to sixfolds. We have imposed no condition on the ramification exponent furnishing cycles. Requiring one can only restrict the list.
+
+The finite objects are the faithful image on the primitive multiplicity problem and its ordered local matrices. No bound on invisible kernels, the initial induction index, or the number of covers or points of their moduli spaces follows just from this statement. A bound on possible Hermitian forms after descent is a separate question. This is also not a classification of all candidates in the finite list.
+
+\subsection{1. Projective factors and a bounded-alphabet lemma}
+
+For a unitary matrix \(A\) write \(\tau(A)=\operatorname{tr}(A)/\dim A\) and \(u(A)=1-\max_z\dim\ker(A-zI)/\dim A\). Unitarize all finite groups. If \(A\) is one projective tensor factor, then \(u(A)\) is a lower bound for the moved fraction of the full matrix, by matching against each eigenvalue of the complement. We also use
+\fitmath{u(A)\ge(1-|\tau(A)|)/2,\qquad u([A,B])\le2u(A).}
+ The first follows by separating a largest eigenspace, the second by rescaling \(A\) and rank subadditivity.
+
+We detail the reduction because primitivity of a finite complex linear action does not imply that its projective image is almost simple. In the projective image choose a minimal normal subgroup \(J\). Its preimage in a finite linear lift acts isotypically by Clifford theory, since the isotypic spaces would otherwise form a forbidden block decomposition. Write the space as \(W\otimes E\), with \(W\) an irreducible constituent and \(E\) the multiplicity space. The action on \(W\) gives a faithful \textbf{projective} action of \(J\). A scalar on \(W\) would also act scalarly on the full space. Ordinary Schur uniqueness of the intertwiners for the full linear preimage of \(J\) gives projective actions of the whole group on both \(W\) and \(E\). The latter is again finite irreducible primitive projectively, since any invariant subspace or imprimitivity system lifts. If \(\dim E>1\) repeat with its determinant-one lifts. Each extracted factor has dimension at least two. The total projective action embeds in the product of the extracted ones.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(J\) is elementary abelian, the commutator pairing on it is nondegenerate. Its lifts form an eigenbasis for \(\operatorname{End}W\) under conjugation, by the distinct characters and the spanning theorem for irreducible matrix algebras. Thus for an automorphism \(x\) implemented by \(A\), \(|\tau(A)|^2\le|\operatorname{Fix}_J(x)|/|J|\). For \(x=1\) a nonidentity projective action has trace zero, since the phases on the basis are a nontrivial character. The kernel on \(J\) is \(J\) itself by nondegeneracy. The conjugation action on \(J\) is irreducible over its prime field.
+\item
+  Otherwise \(J=S^k\) for a nonabelian finite simple group with its \(k\) factors permuted transitively. Use their universal covers. Lifts of different perfect factors commute since scalar commutators give characters. On \(W\) we have a tensor of \(k\) irreducibles of equal dimension \(a\ge2\). The projective centralizer is trivial by perfectness and Schur\textquotesingle s lemma. The action embeds in \(\operatorname{Aut}(S)\wr S_k\). If the permutation of factors is \(\pi\), the absolute normalized trace is at most \(a^{-\operatorname{ind}\pi}\), where the index is the degree minus the number of cycles. Indeed each cycle contributes one trace of a product of maps. See also \href{https://ems.press/content/serial-article-files/31824\#page=18}{Guralnick--Tiep, Lemmas 2.24--2.25}.
+\end{itemize}
+
+Call \(S=A_n\), \(n\ge8\), \textbf{ordinary} when its constituent descends to \(A_n\), as opposed to a genuine spin representation. Only unbounded \(n\) make this convention relevant.
+
+\textbf{Lemma 3.} If the ordinary \(n\)\textquotesingle s are bounded by \(M\) in this construction, every nonidentity matrix in the group has moved fraction at least \(c=c(M)>0\), with \(c\le1/2\). Moreover for fixed \(b\ge5\), along any such sequence of tuples with \(d\to\infty\),
+\fitmath{\liminf\sum_i r_i/d\ge 2+(b-4)c .                            \qquad(2)}
+ The lower bound on nonordinary factors can be chosen independent of \(M\).
+
+Here are details of the qualitative version. See the projective eigenspace paper (G18, Part I), §§4--8, for the support arguments and a sharper floor. In particular its numerical bounds in low Lie rank are unnecessary for this lemma.
+
+A nonidentity global scalar costs one. A permutation of two or more components has trace ratio at most \(1/2\). At fixed simple group there are only finitely many projective constituents of the simple group, and the implementing projective normalizers inject into its finite automorphism group. For the elementary abelian case use the trace estimate above. For spin actions, a commutator of any nontrivial permutation with a suitable three-cycle is nontrivial on at most five letters. The double cover of this \(A_5\) is perfect, its central involution acting by minus one, so a noncentral element has its largest eigenvalue fraction uniformly below one even on a sum of constituents. The commutator bound suffices. For Lie type, choose a noncentral commutator with an element of the simple factor. On the universal cover \(\widetilde S\), both the conjugacy class size of that commutator and the constituent degree are at least the least nontrivial projective degree \(a_0\) of \(S\), using the permutation action on the class. The cross-characteristic degree bounds and order formulas give \((\log a_0)^2/\log|\widetilde S|\) bounded below by a positive absolute constant. Apply \href{https://arxiv.org/pdf/2403.09046\#page=2}{Larsen--Tiep, Theorem A} to bound this commutator\textquotesingle s absolute trace ratio away from one. This proves the floor.
+
+For (2), pass to a sequence approaching the liminf. One extracted block has order tending to infinity after selection and passage to a subsequence. Indeed bounded orders would give only finitely many kernels of maps from the fixed free group on the \(b\) generators. The intersection of those kernels bounds the order of the full projective image, whose lifts must span all \(d^2\) matrix dimensions. In a growing block take a diagonal subsequence so that for each word all integer size tests below stabilize or tend to infinity, and any real size tests converge in the compactified half-line. Define a normal subgroup of small words, as follows.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(k\to\infty\), use bounded permutation support in \(S_k\). Other words have trace tending to zero by the cycle estimate.
+\item
+  For elementary abelian \(J\) in growing characteristic, take eventual projective identity. In bounded characteristic take bounded rank of \(x-I\) on \(J\). The trace estimate gives decay outside this subgroup.
+\item
+  In the remaining case \(k\) is fixed and \(|S|\to\infty\), so \(a\to\infty\). Require eventual trivial permutation on the components. In each component for spin use bounded support on letters, for bounded Lie rank use eventual identity, and for growing classical natural dimension \(N\) over the natural field of size \(Q\) require bounded \((\log_Q |x^S|)/N\), with \(x\in\operatorname{Aut}(S)\) possibly outer. All tests are conjugation invariant and subadditive, using \(|(xy)^S|\le|x^S||y^S|\). Decay outside these tests follows from §§4--5 of the companion. For spin, disjoint five-letter blocks disjoint from their images give decay by character orthogonality on their binary covers. For Lie type, Schur averaging expresses \(|\tau(A)|^2\) as an average of trace ratios at commutators, uniformly distributed downstairs on a set of size \(|x^S|\). For bounded rank use Theorem A above. In growing rank the number of elements of natural support at most \(j\) is at most \(Q^{2Nj+1}\) for \(N>2j\). All other terms have trace ratio decaying uniformly as \(j\) grows by \href{https://arxiv.org/pdf/2403.09046\#page=26}{Larsen--Tiep, Corollary 5.6}.
+\end{enumerate}
+
+The quotient \(\Gamma\) of the free group by these small words is infinite. Otherwise the small subgroup would be finitely generated, normal and of bounded index. In case 1 those generators eventually have a common fixed letter, hence fix all letters by normality and transitivity. In case 2 in bounded characteristic they have a common nonzero fixed vector and hence fix all of \(J\), impossible since then an orbit spanning \(J\) has bounded size. In growing characteristic the generators eventually act trivially on the block. In case 3 their common centralizer in \(J\) is nontrivial. For spin use the Alt group on unused letters. For growing classical dimension the centralizer index is \(Q^{O(N)}\) whereas \(|J|\ge Q^{\Omega(N^2)}\). In bounded Lie rank the centralizer is eventually \(J\). It is normal in the block, hence all of \(J\) by minimality. Its projective centralizer is trivial, contradicting growth of the block. Each contradiction follows since the residual action would factor through the same finite \(\Gamma\).
+
+Let \(e_i\) be the orders of the generators of \(\Gamma\), allowing infinity. Their product is identity. For fixed \(h\le e_i\) the first \(h-1\) powers of \(T_i\) have normalized trace tending to zero. The average of \(|1+z+\cdots+z^{h-1}|^2/h^2\) over their eigenvalues therefore tends to \(1/h\) and bounds the fraction at eigenvalue one. Thus each \(e_i>1\) contributes at least \(1-1/e_i\) in the liminf, with \(1/\infty=0\). The sum of these bounds is at least two. Otherwise \(\Gamma\) is finite cyclic or a quotient of a finite spherical triangle group. For \(t\) nonidentity generators of \(\Gamma\) the total is at least \(\max(2,t/2)+(b-t)c\ge2+(b-4)c\), proving (2).
+
+\subsection{2. The largest ordinary alternating component}
+
+Assume for contradiction a sequence of tuples outside the exception with \(d\to\infty\). If the ordinary alphabets stay bounded, (1) forces \(c(2R-1)\le2+R/d\). Hence \(R,b\) stay bounded. Fix \(b\) on a subsequence to contradict (2).
+
+Pass therefore to a largest ordinary \(n\to\infty\). Select one extracted block on which it occurs with \(k\) components. All components in this orbit have the same multiplier type and are either all deleted or all nondeleted, since the changes of labels are automorphisms of \(A_n\). For sufficiently large such \(n\), \textbf{every nonidentity element of the full group moves fraction at least \(1/(n-1)\)}. For other types use the absolute floor in Lemma 3, and for ordinary \(A_j,\ j\le n\) use the following. For \(j\ge11\), apart from the deleted module the Specht bound (G14, Part I), §§1--5, gives
+\fitmath{|\tau|\le 1-\frac{2+(1-4/j)s}{j}                            \qquad(3)}
+ on nonidentity permutations of support \(s\). This includes the split halves on \(A_j\). It gives \(u\ge1/(j-1)\) by \(s\ge2\). For the deleted action the integral codimension of every eigenspace is at least one. Permuting components costs at least one quarter. The smaller alphabets are a fixed finite list. These estimates apply to implementing operators since \(\operatorname{Aut}(A_j)=S_j\) for \(j\ge8\). For a nonsplit constituent the Specht extension implements the action up to scalar. A split constituent cannot admit an odd stabilizer because odd conjugation exchanges the halves.
+
+Use the permutation image of the chosen block on \(kn\) letters. It contains \(A_n^k\) and is transitive. Write \(\sigma_i\) for the images and \(a_i=\operatorname{ind}(\sigma_i)\). Product one and the permutation rank inequality give \(\sum a_i\ge2kn-2\). At a power let \(s\) denote the number of moved letters. The mean of \(s\) over powers is \(a_i\). For nonidentity \(\sigma_i\) at least half the powers are nonidentity. Averaging \(1-|\tau|\) over powers of \(T_i\) is a lower bound on \(r_i/d\). Powers can be averaged over the full order since the projected orders divide it.
+
+\subsubsection{Nondeleted factors}
+
+For a nonidentity permutation in the block,
+\fitmath{1-|\tau|\ge\frac{2+(1-4/n)s/k}{n}.}
+ If components move, the left side is at least \(1-1/a\) with \(a\ge n(n-3)/2\) by the degree argument (G14, Part I), §7, so even \(s=kn\) works. Otherwise take a component moving at least \(s/k\) letters and apply (3). A larger tensor does not increase the absolute trace ratio. For trivial projections use the full group floor. It follows that
+\fitmath{\sum_i\frac{r_i}{d}\ \ge\
+ \frac bn+\frac{1-4/n}{kn}(2kn-2)
+ \ \ge\ 2+\frac{b-10}n+\frac8{n^2}>2+\frac R d.}
+ Indeed \(b\ge2R-1,\ d\ge n(n-3)/2\), and \((2R-11)+8/n>2R/(n-3)\) for \(n\ge13,\ R\ge6\). This contradicts (1).
+
+\subsubsection{At least two deleted factors in this orbit}
+
+Now the constituent degree is \(m=n-1\) and \(k\ge2\). Put \(C=(n+2)/m^2\) and \(D_0=(n-4)/m^2\). We claim the following at a nonidentity block permutation.
+\fitmath{1-|\tau|\ \ge\ C+D_0 s/k .                      \qquad(4)}
+ At \(s/k=n\) the right side is \(1-1/m\), so the cycle trace estimate handles every permutation of components. Within a component of support \(j\ge2\), the trace deficit is \(1-|n-j-1|/m\). It is at least the linear interpolation \(L(j)\) of \(2/m\) at 2 and \(1-2/n\) at \(n\), by concavity. With just one active component use \(s/k\le j/2\) and \(L(j)\ge C+D_0j/2\), checked at the two endpoints. With at least two active components, use the arithmetic-geometric mean on their absolute trace ratios. Writing \(J\) for their mean support, the deficit is at least \(1-(1-L(J))^2\). This concave function dominates \(C+D_0J\) by the endpoint comparisons \(4/m-4/m^2\ge C+2D_0\) and \(1-4/n^2\ge C+nD_0\). Since \(J\ge s/k\), (4) follows.
+
+Including the trivial projections using \(1/m\ge C/2\), averaging gives
+\fitmath{\sum_i\frac{r_i}{d}\ge bC/2+D_0(2n-2/k)
+ \ge 2+\frac{(b/2-5)n+b+2}{m^2}>2+\frac R d}
+ as \(b\ge2R-1\ge11,\ d\ge m^2\). This is the second contradiction.
+
+\subsubsection{A single deleted factor}
+
+The ordinary action of \(S_n\) on the deleted module \(D\) implements all relevant automorphisms. Removing that \textbf{honest} action leaves
+\fitmath{T_i=D(\sigma_i)\otimes B_i,\qquad
+                 \prod_i B_i=I .}
+ The residual matrices give a homomorphism from the finite original group, since their tensor products with a fixed honest factor give the original homomorphism. Their action is irreducible and primitive. An imprimitivity system would lift, even if additional tensor factors occurred in the recursive decomposition. Write \(q=\dim B\). If \(\sigma_i=1\), the full group floor gives \(r_i\ge d/(n-1)=q\). For \(q\ge2\) all hypotheses of the deleted tensor theorem (G14, Part III) are met, giving a contradiction. In particular the rank floor is used here only after selecting a \textbf{largest} ordinary alphabet. No independence of group projections is assumed.
+
+\subsection{3. A scalar and a finite list}
+
+If \(q=1\) let \(t\) count the nonidentity scalar entries. At such an entry of order \(e_i\), at most \(n/e_i\) cycles can supply the required nontrivial inverse eigenvalue, so
+\fitmath{r_i-1\ge n(1-1/e_i)-2,\qquad
+ \sum (r_i-1)\le2n-1-R\le2n-7.}
+ Five such entries would already cost \(5(n/2-2)>2n-7\). For three entries their cyclic tuple defines a connected cyclic regular cover of the sphere with genus at least one. A nontrivial cyclic action on a sphere has exactly two branch values. Riemann--Hurwitz therefore gives \(\sum(1-1/e_i)\ge2\), costing at least \(2n-6\). For four entries at least one order exceeds two by the nonreal character, giving cost at least \(13n/6-8>2n-7\). Product one and nonreality leave exactly two. This is the exceptional shape.
+
+We have excluded unbounded degree outside it. For bounded \(d\), (1) and \(r_i\ge1\) give \(R\le2d+1\) and bounded \(b\). The projective orders are bounded by Jordan\textquotesingle s theorem for finite linear groups and primitivity, since an abelian normal subgroup must act by scalars. Equivalently the factor bounds in §1 and bounded \(d\) give the same assertion for the full projective image. Its determinant-one lift then has bounded order and only finitely many representations in bounded dimension. At most one \(T_i\) can have no eigenvalue one, since two would cost at least \(2d+b-2>2d+R\). Each other matrix has only finitely many possible scalings within its projective class. Their product fixes the last matrix. This proves Theorem 1.
+
+\subsection{4. What the exception means for the period map}
+
+At an imprimitive step choose a block, its stabilizer and its representation. Irreducibility implies the original representation is induced from that block, which is irreducible. Iteration terminates by degree. Write \(H,U\) for the resulting subgroup and primitive module. Frobenius reciprocity identifies the variations as local systems with Hodge filtration. The induced character formula gives \(K\subset F=\mathbb Q(\chi_U)\). In fact \(U\) is realized over \(F\). It occurs once in \(V|_H\) by Frobenius reciprocity, and projection with the central primitive idempotent of \(\chi_U\) in \(F[H]\) exhibits it inside \(V_F|_H\).
+
+Let \(h\) be the genus of \(C/H\), \(d=\dim U\), \(b\) its number of effective marks. Since \(K\) is nonreal the system is nontrivial. The parabolic Euler characteristic and the dimension of marked curve moduli give
+\fitmath{R=(2h-2)d+\sum_i r_i,\qquad P\le 3h-3+b.               \qquad(5)}
+ The exceptional unmarked genera zero and one cannot contribute positive \(R\). The Euler characteristic follows by adding the local invariant dimensions to the compact-support Euler characteristic and using vanishing of global invariants and coinvariants. Finite local systems for a fixed group and a fixed marked curve have finitely many topological types. This gives the period bound, including after forgetting ineffective marks. See \href{https://rstation.ai/problems/hodge_conjecture/papers/75}{rStation 75, Lemmas 2.1 and 2.3}.
+
+For \(h\ge1,\ d\ge2\), (5) gives \(P\le R+1-h\le R\), impossible. For \(h=0,\ d=1\), \(P\le R-1\). For \(h=0,\ d\ge2\), (5) gives (1). Thus we only need the rank-one case in positive genus and the exceptional shape of Theorem 1.
+
+For that shape let \(L\) be the character on the base sphere, and \(X\) the completed degree-\(n\) letter cover. The deleted action is projectively faithful, so the pair \((\sigma,L)\) is well defined as a homomorphism on the image. If \(H_1\) denotes the inverse image in \(H\) of a letter stabilizer, then \(X=C/H_1\) and \(C/\ker(L|_{H_1})\) gives the completed cyclic cover of \(X\). The image on the pair of letter and scalar actions contains \(A_n\times1\), by taking commutators. Thus the character on the letter stabilizer has the full order \(l\) of \(L\). Also \(F=\mathbb Q(\zeta_l)\). For each scalar occurring, we can multiply by an alternating permutation to obtain a letter identity or a transposition, each having nonzero deleted trace. This recovers the scalar from the character. The full permutation representation tensored with \(L\) is \(\operatorname{Ind}_{H_1}^H(L|_{H_1})\), the sum of \(U\) and \(L\). The latter has zero parabolic cohomology on the sphere since exactly two entries are active. Shapiro therefore identifies the entire variation with the cyclic Prym variation for the pullback \(\chi\) of \(L\) to \(X\). All these identifications hold simultaneously for field conjugates, by ordinary representation isomorphisms on the fixed finite cover.
+
+In the remaining case of primitive degree one simply use its own character \(\chi\) on \(X=C/H\), again with \(F=\mathbb Q(\zeta_l)\). In either case, if \(g\) is the genus and \(v\) the effective branch count of \(\chi\), then
+\fitmath{R=2g-2+v,\qquad P\le R+g-1\le3R/2.}
+ So \(P>3R/2\) excludes this directly. Otherwise \(P\ge2R-4\) forces \(g\ge R-3\ge3\). A cyclic character cannot have exactly one ramified point.
+
+For a field \(K\) outside the two exclusions, a cyclotomic \(F\supset K\) must strictly contain \(K\). Take a nonidentity automorphism of \(F\) fixing \(K\). It acts by a unit \(a\not\equiv\pm1\bmod l\), since complex conjugation is nontrivial on \(K\). Extend it to the finite representation data. The conjugate of \(V\) is isomorphic to \(V\), so the two multiplicity variations for \(\chi,\chi^a\) are isomorphic with their Hodge filtrations. This uses the constant group intertwiners on cohomology, after finite markings as needed. It does not presume that a field automorphism preserves an analytic period matrix.
+
+Apply the cyclic Prym theorem (G10, Part I) to obtain \(P\le2g-2=R\) when \(v=0\), and \(P\le2g-3+v=R-1\) otherwise. This contradicts \(P\ge2R-4>R\). Theorem 1 now gives a finite set of tuples and hence a finite set of character fields \(F\), each with finitely many quadratic subfields. This proves Theorem 2.
+
+\subsection{5. Boundaries of the conclusion}
+
+The key uses of the large period dimension were conversion to (1) on a sphere, and exclusion of the rank-one geometry. The finite-list conclusion for (1) except for the two-point family is purely group theoretic. No inference runs from meeting a rank budget to the existence of a family, a full period rank, a rational determinant class, an algebraic correspondence, or a Hodge conjecture solution. Conversely, constructions from other geometric sources lie outside the argument.
+
+The hardest independent inputs to audit are character estimates for growing simple groups, the Specht proof (G14, Part I) including its finite base, the residual-tensor inequalities (G14, Part III), and the Prym codimension argument (G10, Part I). An explicit cutoff, when available, is far larger than an enumeration practical by the methods here. The numerical criterion in \href{https://rstation.ai/problems/hodge_conjecture/papers/129}{rStation 129, Remark 6.2} has a degree-ten exception. The proof used (3) only for \(n\ge11\).
+
+\clearpage
+\hypertarget{entry43}{}
+\section{Part II · A branch ceiling and the tenfold obstruction}
+Let \(T_i\ne I\), \(1\le i\le b\), be complex matrices of degree \(d\) with product one. Suppose they generate a finite irreducible primitive linear group whose character has a nonreal value. Let \(R\ge6\) be even and put
+\fitmath{r_i=\operatorname{rank}(1-T_i),\qquad \sum r_i=2d+R.}
+
+
+\textbf{Theorem.} One has
+\fitmath{b\le\max(19,R+12)                   \qquad(1)}
+ unless the tuple is a deleted permutation action \(D(\sigma_i)\) on \(n=d+1\ge11\) letters, multiplied by a character nontrivial at exactly two entries. In that exception the permutation image contains \(A_n\). This is a necessary bound, with no assertion of attainment for each \(R\).
+
+\textbf{Geometric corollary.} For the finite curve sources of the finiteness theorem (Part I), with ranks \(R=2m\) and \(P\) denoting the period dimension, one has
+\fitmath{P\le
+ \begin{cases}
+ \max(16,R+9),&K\ne\mathbb Q(i),\mathbb Q(\sqrt{-3}),\\
+ \max(16,R+9,3R/2),&\text{without a field restriction}.
+ \end{cases}                                                \qquad(2)}
+ In particular a tenfold source of period dimension at least \textbf{21} is impossible in this class. For \(m\ge5\) no such source has period dimension \(m^2-m+1\) or higher. The proof does not use the existence of a cycle on the source, so also applies before imposing any ramification constraint to supply cycles. The codimension-four transfer (G12, Part III) remains a valid conditional route from other sources.
+
+The assertion concerns single irreducible multiplicity spaces with imaginary quadratic character field. It places no such bound on arbitrary families of cycles or arbitrary factors of Jacobians with varying correspondences.
+
+\subsection{1. A projective rank estimate}
+
+Use the recursive factorization of the finiteness paper (Part I), §1, and write \(u\) for the normalized codimension of the largest eigenspace. For each nonidentity projective operator on a component, including an implementing automorphism, we use the following lower bounds.
+
+\begin{itemize}
+\tightlist
+\item
+  Elementary abelian minimal normal groups, permutations of components and genuine spin actions of \(A_j,\ j\ge8\) have \(u\ge1/4\). See the projective eigenspace paper (G18, Part I), §§4 and 6.
+\item
+  For an ordinary alternating component with \(j\ge11\) letters one has \(u\ge1/(j-1)\). This follows from the Specht bound (G14, Part I), §§1--5, and integrality on the deleted action. These components are treated separately in §2.
+\item
+  All other nonabelian simple components have \(u\ge1/9\). For component degree at most 27 the estimate improves to \(1/8\), \textbf{except} for the ordinary deleted action of \(A_{10}\), of degree nine.
+\end{itemize}
+
+Here are the details of the last assertion. If \(\alpha(x)\) conjugates of the automorphism \(x\) by the simple group \(S\) suffice to generate \(\langle S,x\rangle\), their corresponding largest eigenspaces have zero intersection. A common line would give an invariant line for the projective action of \(S\). Thus \(u(x)\ge1/\alpha(x)\), and passing to a nontrivial prime-order power only decreases \(u\). Use \href{https://arxiv.org/pdf/1806.07885\#page=5}{Di Martino--Pellegrini--Zalesski, Propositions 2.2--2.3 and Lemma 2.4}, recording the relevant \href{https://doi.org/10.1016/S0021-8693(03)00182-0}{Guralnick--Saxl bounds}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  In classical natural dimension \(N\le9\) the bound \(\alpha\le9\) suffices. The only instances in this range needing more than eight in that estimate are \(N=9\) and symplectic transvections in even characteristic at \(N=8\). They have degree greater than 27 by \href{https://arxiv.org/pdf/1806.07885\#page=6}{Lemma 2.8} with the following direct check at \(\operatorname{Sp}_8(2)\), which is excluded by the printed parameter exception in part (5). Its multiplier is trivial. The elementary abelian line radical in §3.3 of the classical paper has residual dimension six. The nonzero ordinary dual orbit has size 63, and the two quadratic refinement orbits have sizes \((64\pm8)/2=28,36\). The radical acts nontrivially, so the representation contains every character of at least one such orbit. Odd-dimensional orthogonal groups in even characteristic use their symplectic model.
+\item
+  In classical dimension \(N\ge10\) use \(u\ge9/80>1/9\) by the classical argument (G18, Part I), §3. The extension from its printed \(N\ge11\) to \(N=10\) in the remaining types works as follows. There is no extra multiplier for \(A_9,{}^2 A_9,C_5,D_5,{}^2D_5\) by the \href{https://www.math.colostate.edu/~hulpke/lectures/m601/ATLASClip.pdf\#page=7}{ATLAS tables}. In the linear calculation \(N-j\ge8\), with ample space for the two perpendicular directions and determinant correction. For the line calculation the norm-space dimension \(m\) over the ground field is now at least eight. The error ratio in §3.3 is at most \(2^{-4}+2^{-7}=9/128\) before dividing by the complement, giving \(9/119<1/10\) afterwards and a field fixed proportion at most \(16/119\). The even symplectic proof already uses the range \(N-2\ge8\). The residual space for the plane in §3.4 has dimension at least six. All degree lower bounds here exceed 27 by the same Lemma 2.8.
+\item
+  For exceptional type use \(\alpha\le\text{untwisted rank}+3\), with at most eight in the stated \(F_4\) exception. For large Ree groups and the Tits group see also \href{https://arxiv.org/abs/2212.13785}{Revin--Zavarnitsine}. Only \(E_6,{}^2E_6\) need nine in ranks through six, and \(E_7,E_8\) have \(u\ge3/26\) by the exceptional-group proof (G15, Part III). The projective cross-characteristic degree bounds for all four \(E\)-types are greater than 27, see \href{https://arxiv.org/pdf/1102.4427\#page=4}{Kleidman--Liebeck Table 5.3.A as tabulated by Tong-Viet} and \href{https://arxiv.org/pdf/1806.07885\#page=30}{Di Martino--Pellegrini--Zalesski, §8}.
+\item
+  Sporadic groups have \(\alpha\le6\) by \href{https://arxiv.org/pdf/2402.03673\#page=3}{Revin--Zavarnitsine}. In alternating degree at most seven use the strict subgroup chain bound of eight from the prime factors with multiplicity of \(7!\) or \(|\operatorname{Aut}(A_6)|=1440\). At \(8\le j\le10\) use \(\alpha\le j-1\) from Guralnick--Saxl, Lemma 6.1. In degree ten the nondeleted ordinary modules have dimension at least 35, including split halves by the Specht argument (G14, Part I), §§2, 5 and 7.
+\end{enumerate}
+
+Tensoring with another factor cannot decrease \(u\), by considering each eigenvalue of that factor separately. For a nonidentity scalar, use the actual moved fraction one. These observations also show why a numerical bound for an individual component can be used in the presence of a projective residual action.
+
+\subsection{2. Large ordinary alphabets}
+
+Suppose \(b\ge\max(20,R+13)\). In the presence of an ordinary component with at least eleven letters choose a largest such \(n\), with \(k\) components in its orbit. Every nonidentity group element moves a fraction at least \(1/(n-1)\) by §1. The inequalities from the finiteness paper (Part I), §2, now apply already at \(n\ge11\).
+
+For nondeleted type we get \(\sum r_i/d\ge2+(b-10)/n+8/n^2\), which is too large since \(d\ge n(n-3)/2\) and \(b-10\ge R+3>2R/(n-3)\). For \(k\ge2\) in deleted type the excess over two is at least \(((b/2-5)n+b+2)/(n-1)^2>R/d\). The trace interpolations there need only \(n\ge11\).
+
+For a single deleted factor write \(T_i=D(\sigma_i)\otimes B_i\) and \(q=\dim B\). The action of \(B\) is honest, finite, irreducible and primitive. At trivial letter permutations \(r_i\ge q\). We record explicitly how to apply the residual tensor argument (G14, Part III) with the new parameters, since the old bound \(b\ge2R-1\) is no longer assumed.
+
+Let \(t\) count active residual entries and \(\lambda=\sum_{e_i>1}(1-1/e_i)-2\) for their orders \(e_i\). For \(q\ge2\) one has \(\lambda>0\) and \(\lambda\ge(t-4)/2\) by the regular-cover argument there. For \(q=2\) inequality (4) there would require
+\fitmath{n\lambda+R/5+15\le 13t/5 .}
+ This is impossible for \(t\le5\) and stays impossible for \(t\ge6\) by the second bound with \(n\ge11\).
+
+For \(q\ge3\) put \(x=(n-1)/q\) and let \(j\) count trivial letter permutations. The cycle and spectrum arguments of §§1--4 there give
+\fitmath{j\le4+(R+4/n)/(n-2),\qquad
+ 2(j-1)x^2-2Rx+(b-j-6)n+6\le0\quad(j\ge1).}
+ For \(j\ge1\), \(b-j-6\ge R+3-(R+1)/9>2R/3\), contradicting \(x\le(n-1)/3\). Hence \(j=0\). The symmetrized spectrum inequality (6) and its proof of (8) there give
+\fitmath{q^2\sum\|p_i-w_i\|^2+(5q^2-12q)/n<1 .}
+ Indeed \(((b-6)n+6)q^2/(n-1)^2-2Rq/(n-1)\) with \(b=R+13\) increases in \(R\) and dominates the quoted fraction at six. With the integer \(s\) of §5 there one obtains
+\fitmath{\frac{(s_+)^2}t+\frac{5q^2-12q}n<1,\qquad
+ n\lambda+13-t\le\tfrac23(6+2q+s).}
+ For the second inequality, \(b-2R/3\ge R/3+13\) is more than needed. The contradictions for \(t=3,4,\ge5\) in that section still apply, since the last comparison uses only \(n/2-1>1\). This removes \(q\ge2\).
+
+Thus \(q=1\). The scalar count of §3 of the finiteness paper applies since \(\sum(r_i-1)\le2n-15\) and \(n\ge11\). It forces exactly two nonidentity scalars, which gives the theorem\textquotesingle s exception.
+
+\subsection{3. No ordinary alphabet of size at least eleven}
+
+There is now a uniform moved fraction of at least \(1/9\). From \(b\ge\max(20,R+13)\) we have \(d\ge7\). First suppose the group contains a pseudoreflection. The normal group generated by the reflections acts isotypically. The multiplicity must be one, since otherwise no element of that normal group could move just one dimension. By the \href{https://math.ucsd.edu/~nwallach/shephard-todd.pdf\#page=28}{Shephard--Todd classification, Table VII} in degree at least seven the irreducible possibilities are monomial \(G(k,p,d)\), \(k>1\), the deleted action of \(S_{d+1}\), and \(W(E_7),W(E_8)\). The diagonal subgroup in the monomial case is characteristic since every abelian normal subgroup projects trivially to \(S_d\). Its being abelian normal nonscalar in the full group contradicts primitivity.
+
+In the remaining cases take real orthogonal coordinates on the reflection group. The full group preserves a Hermitian form, scalar in these coordinates. A normalizer \(x\) also has \(x^{\mathsf T}x\) scalar by uniqueness of the invariant bilinear form. Thus \(x\) is real orthogonal up to a unit scalar. At least two entries are outside the real orthogonal group by product one and nonreality. Each has rank cost at least \(d/2\) since the needed nonreal eigenvalue of a real matrix has the same multiplicity as its conjugate. Hence
+\fitmath{2d+R\ge d+b-2,\qquad d\ge11 .}
+ Only the deleted action remains. In this range all automorphisms of \(S_{d+1}\) are inner, so the full action is the honest deleted action times scalars. The two-entry conclusion follows as before.
+
+We can now assume every \(r_i\ge2\). This gives \(d\ge b-R/2\ge17\). For \(d\ge28\) the inequality \(b/9>2+R/d\) is already a contradiction. Check \(20/9>2+6/28\) at six, and \((R+13)/9>2+R/28\) for \(R\ge8\).
+
+Suppose \(17\le d\le27\). Without an ordinary deleted \(A_{10}\) we have \(r_i\ge\lceil d/8\rceil\ge3\). At \(R\ge8\), \(3b\ge3R+39>54+R\). At \(R=6\), \(3b\ge60\) forces \(d=27\), where the individual bound is four, again impossible.
+
+With a deleted \(A_{10}\), there is just one component in its orbit since \(9^2>27\). Removing the honest factor as before leaves a residual irreducible action of dimension two or three, with \(d=18\) or 27. At least one generator is nonscalar on that residual space, costing at least nine ranks. Thus at \(d=18\) one has \(\sum r_i\ge2b+7>36+R\), and at \(d=27\) one has \(\sum r_i\ge3b+6>54+R\). This completes the proof. No inference about the age of a rank-two operator is needed.
+
+\subsection{4. Period dimension}
+
+Use the primitive induction and parabolic Euler characteristic argument of the finiteness paper (Part I), §4. In positive genus with primitive degree at least two one has \(P\le R\). Genus zero gives \(P\le b-3\), hence (2) when (1) holds. For primitive degree one or the deleted exception the period variation is a rank-one cyclic Prym on a curve, so \(P\le3R/2\). Outside the two small fields its character twists by a nonidentity unit different from inversion while preserving the variation, and the Prym codimension argument (G10, Part I) gives \(P\le R\). For genus zero or one this last inequality follows directly from moduli dimension. Finally at \(m=5\), (2) gives \(P\le19<21\). For larger \(m\), \(m^2-m+1\) increases faster than every expression on the right of (2).
+
+\subsection{5. What is sharp here}
+
+For the group problem the slope-one term in (1) cannot be decreased in general. Take the irreducible primitive rank-six reflection group \(G_{34}\) in its nonreal reflection representation. Give a finite generating reflection set, place each element next to its inverse and add as many further inverse pairs as desired. Each entry costs one, the product is one, and \(R=b-12\) ranges over all sufficiently large even integers. This is a group-theoretic example. It does not verify any prescribed period dimension, determinant or cycle construction. For the field and two-entry exceptions see the separate sharpness examples (Part III).
+
+The strongest inputs go beyond the numerical examples in \href{https://rstation.ai/problems/hodge_conjecture/papers/129}{rStation 129}. They include the component estimates, the use of a largest alphabet, and the deleted tensor inequalities (G14, Part III). This argument is a proof on paper subject to checking those inputs.
+
+\clearpage
+\hypertarget{entry91}{}
+\section{Part III · Sharp examples for the two scalar twists}
+For a finite connected Galois cover of complex curves with deck group \(G\), write \(R\) for the rank of the variation \(\operatorname{Hom}_G(V,H^1(C,\mathbb C))\) and \(P\) for the generic rank of its period map. Here \(C\) is the covering curve and \(V\) is a fixed irreducible complex representation. A primitive representation admits no nontrivial direct sum decomposition permuted by its group. We work over smooth open parameter spaces and allow finite choices of markings.
+
+\textbf{Proposition.} For each of \(K=\mathbb Q(\sqrt{-3})\) and \(K=\mathbb Q(i)\), the following examples have \(R=6\) and \(P=9=3R/2\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A primitive character of degree one occurs on a base of genus four.
+\item
+  Primitive representations of unbounded degree occur on a base of genus zero. Their character field is \(K\) and they have models over \(K\). Their product-one matrix tuples have exactly two nontrivial scalar twists of the deleted permutation representation.
+\end{enumerate}
+
+Consequently, even under \(P\ge 2R-4\), either field by itself gives examples where the primitive base has positive genus and other examples where the primitive sphere tuples form an infinite list. The strict inequality \(P>3R/2\) in a field-independent finiteness statement cannot be replaced by weak inequality.
+
+\subsection{1. An explicit infinite list of matrix tuples}
+
+Let \(e\ge3,\ m\ge5,\ n=em\), and let \(D\) be the degree \(n-1\) deleted permutation representation of \(S_n\) on the sum-zero hyperplane. Put \(\zeta=\exp(2\pi i/e)\) and let \(\sigma\) be the product of the forward \(e\)-cycles on the \(m\) consecutive intervals. Start the tuple with
+\fitmath{\zeta D(\sigma),\qquad \zeta^{-1}D(\sigma^{-1}).}
+ Next insert \(D((je,je+1))\) twice consecutively for each \(1\le j<m\), and finish with four pairs of \(D((1,2))\). The product is the identity. Conjugating the transpositions by powers of the first matrix gives the matrices of all edges of a connected graph. Indeed the first interval is connected internally and the edges between each two neighboring intervals give a matching covering both. Thus the group contains \(D(S_n)\) and is exactly \(\langle\zeta I\rangle D(S_n)\).
+
+The restriction of \(D\) to \(A_n\) is irreducible by double transitivity. In a system with \(2\le t\le n-1\) summands, \(A_n\) would act trivially on them since it is simple and \(t!<n!/2\). Each would be invariant, which is impossible. This proves primitivity. The first trace is \(-\zeta\), so the character field is \(\mathbb Q(\zeta)\) and the matrices are realizable there.
+
+Each initial entry has fixed dimension \(m\), one from each cycle. Each subsequent entry moves one dimension. With \(b\) the tuple length, \(d=n-1\), and \(T_i\) its entries,
+\fitmath{b=2m+8\ge11,\qquad
+ \sum_i\operatorname{rank}(I-T_i)=2(n-1-m)+2m+6=2d+6.}
+ This proves that the group-theoretic exception is necessary. For the period claim below we construct families with these local cycle types. We need no assertion about which Hurwitz component contains the displayed ordered tuple.
+
+\subsection{2. Rank nine on the genus-four base}
+
+Fix \(e=3\) or \(4\). For a smooth curve \(X\) of genus four and a line bundle \(M\) of exact order \(e\), a trivialization \(M^e\simeq\mathcal O_X\) gives a connected étale cyclic cover. The primitive character and its inverse have opposite spaces of differentials
+\fitmath{H^0(\omega_X M),\qquad H^0(\omega_X M^{-1}),}
+ both of dimension three by Riemann--Roch. The corresponding complex variation for one character has rank six. On the local moduli of pairs \((X,M)\), the dual of its period differential is multiplication
+\fitmath{H^0(\omega_X M)\otimes H^0(\omega_X M^{-1})
+ \longrightarrow H^0(\omega_X^2).                                      \qquad(1)}
+ Indeed the torsion choice is locally discrete, the tangent space is \(H^1(T_X)\), and pairing the Kodaira--Spencer action on the first space with the second by Serre duality pairs the deformation with the product. See \href{https://arxiv.org/pdf/2401.13906\#page=12}{Landesman--Litt--Sawin, Proposition 3.6}. The target of (1) has dimension nine.
+
+Full rank in these cases is known. See \href{https://msp.org/ant/2016/10-4/ant-v10-n4-s.pdf\#page=80}{Lange--Ortega, p. 772} for order three and \href{https://arxiv.org/pdf/math/0211304\#page=2}{Koike, Theorem 2.1} for order four. Here is one direct check treating both orders.
+
+Identify four pairs of points on a projective line with affine coordinate \(z\), in order
+\fitmath{(a_i,b_i)=(0,1),\ (2,5),\ (3,4),\ (6,7).}
+ The resulting irreducible nodal curve has arithmetic genus four. Glue the trivial bundle on the normalization by \(\zeta\) from \(a_i\) to \(b_i\) at every node. This gives a line bundle of exact order \(e\) since a unit on the normalization is constant. The residue rule for the twisted dualizing sheaf says \(r_{b_i}=-\zeta r_{a_i}\). Set
+\fitmath{f_i(z,u)=(z-a_i)^{-1}-u(z-b_i)^{-1},\qquad
+ h_i(z,u)=f_i(z,u)-f_4(z,u)\quad(1\le i\le3).}
+ The forms \(h_i(z,\zeta)\,dz\) are a basis. The only additional constraint on the four residues at the \(a_i\) is that their sum vanish, by the residue theorem on the normalization. The inverse bundle uses \(\zeta^{-1}\).
+
+Evaluate the nine products in the frame \(dz^2\) at \(z=8,\ldots,16\). In increasing row order and lexicographic column order \((i,j)\), the matrix is
+\fitmath{A(u)_{z,(i,j)}=h_i(z,u)h_j(z,u^{-1}).}
+ All denominators are units modulo 37. The following reductions suffice.
+
+\fittable{\begin{tabular}{@{}lccc@{}}\toprule
+\(e\) & image of \(\zeta\) in \(\mathbb F_{37}\) & image of \(\zeta^{-1}\) & \(\det A\) in \(\mathbb F_{37}\)\\\midrule
+3 & 10 & 26 & 3\\
+4 & 6 & 31 & 33\\
+\bottomrule\end{tabular}}
+
+For a reproducible determinant calculation, for \(j=1,\ldots,9\) swap row \(j\) with the first row at or below it having nonzero entry in column \(j\), recording a sign for a genuine swap. From each lower row \(k\) subtract \(A_{kj}/A_{jj}\) times row \(j\). Multiply the diagonal entries and the recorded signs. A nonzero reduction proves independence over the cyclotomic field and hence over \(\mathbb C\).
+
+Smooth the four nodes, extending the torsion bundle. For example in local plumbings \(xy=t\), take a trivial bundle on each neck and on the exterior, with constant transition functions on the two overlaps chosen to give the specified gluing ratio. Their \(e\)-th powers are one. On nearby smooth fibers the order stays exact by upper semicontinuity of \(h^0(M^j)\) for \(1\le j<e\), which vanishes on the central fiber. The two twisted differential spaces have constant dimension three and the squared dualizing space has constant dimension nine, by duality and Riemann--Roch. Thus (1) stays invertible near the central fiber by cohomology and base change. A smooth pair so obtained lies in the algebraic moduli of curves with this finite torsion choice, where invertibility holds on an open neighborhood. This proves the first assertion.
+
+\subsection{3. Realizing the same variation in unbounded degree}
+
+On these smooth pairs let \(m\ge11\), take a line bundle \(A\) of degree \(m\), and choose general sections \(s\) of \(AM\) and \(t\) of \(A\). Via \(M^e\simeq\mathcal O_X\) the expression
+\fitmath{F=(s/t)^e:X\longrightarrow\mathbb P^1}
+ is a function of degree \(n=em\). The divisors \(B=(s)_0\) and \(D_0=(t)_0\) are reduced and disjoint, so the fibers over \(0,\infty\) are \(eB,eD_0\). The order-\(e\) character on the twice punctured sphere pulls back to the unramified character of \(M\) up to inversion, since \(\mathcal O_X(B-D_0)=M\).
+
+Every other branch value is simple for general choices. In fact each bundle separates jets on every subscheme of length at most four, since \(m-4>2g-2=6\). Fix a general \(t\). Near a point outside the two special fibers use a frame of \(M\) whose \(e\)-th power is one. A critical point of multiplicity at least two imposes vanishing of the first two derivatives of \(s/t\), two independent conditions at a variable point. Equal critical values at distinct points impose two first derivative conditions and one value relation up to an \(e\)-th root of unity, three independent conditions at two variable points. Both incidence sets have smaller dimension than the section space. Riemann--Hurwitz leaves \(2m+6\) simple branch values.
+
+The monodromy group on the \(n\) sheets is \(S_n\). Indeed let \(N\) be the normal subgroup generated by the simple branch transpositions. On its orbits only the two special inertia elements act, inversely to each other. If there were \(d'>1\) orbits, the resulting connected cover of the sphere would be a power map of degree \(d'\mid e\) branched at \(0,\infty\). Then \(F\) would factor through this map and \((e/d')(B-D_0)\) would be principal, contradicting the exact order of \(M\). Hence \(N\) is transitive, and a transitive group generated by transpositions is the full symmetric group.
+
+Take the connected Galois cover \(C\) defined by the joint image \(G\) of the sheet permutation \(\rho\) and the order-\(e\) character \(L\) at \(0,\infty\). Set \(V=L\otimes D(\rho)\). Scalar multiplication preserves invariant subspaces and systems of imprimitivity, so §1 proves that \(V\) is irreducible and primitive. Its character field and field of realization are \(\mathbb Q(\zeta)\), by the same trace at zero. The displayed local types give rank sum \(2(n-1)+6\).
+
+Let \(H\le G\) stabilize one sheet. Then \(C/H=X\), and
+\fitmath{\operatorname{Ind}_H^G(L|_H)=L\otimes\mathbb C^n=L\oplus V .}
+ The \(L\) multiplicity in \(H^1(C,\mathbb C)\) vanishes because \(C/\ker L\) is the two-point cyclic cover of the sphere and has genus zero. Frobenius reciprocity therefore identifies the \(V\) multiplicity with the \(L|_H\) multiplicity. The latter is the cyclic variation of §2 since its quotient cover is \(C/\ker(L|_H)\to X\). These identifications come from the marked finite group and commute with parallel transport and Hodge filtration.
+
+Finally the construction varies algebraically over the smooth pairs. One can mark a point \(p\) and use \(A=\mathcal O_X(mp)\). The section spaces form vector bundles by vanishing of first cohomology, and the generality conditions cut out a nonempty open in each fiber. Ordering branch values and marking the joint Galois cover involve finite choices over a smooth open. A component therefore dominates the pairs, and generic smoothness preserves the period rank nine. As \(m\) grows the matrix degrees \(em-1\) are distinct. This proves the second assertion.
+
+The examples establish sharpness for the primitive base and for finiteness of tuples. They use two fixed fields and give no obstruction to finiteness of the set of fields.
+\end{document}

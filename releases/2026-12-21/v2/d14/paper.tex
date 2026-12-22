@@ -1,0 +1,569 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-11.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Transitive counterexamples and sharp size bounds for a common failing rank}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D14}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Transitivity and size bounds}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Transitive counterexamples and sharp size bounds for a common failing rank}{paper}
+\eyebrow{EXTREMAL SET THEORY \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\omits}{\mathcal L}
+\newcommand{\unionfam}{\mathcal F}
+\newcommand{\lowrows}{\mathcal B}
+\newcommand{\toprows}{\mathcal H}
+\newcommand{\closureFn}{\operatorname{cl}}
+\newcommand{\minsize}{N_{\min}}
+\begin{document}
+\color{ink}
+\discoverytitle{Transitive counterexamples and sharp size bounds for a common failing rank}{Projective planes, optimal orders and a fixed-distance restriction}{%
+A union-closed family can have a strict majority at every point while failing the strict rank comparison at a single cutoff for every point. We construct point-transitive examples on \(84\) and \(112\) points using the Fano plane. For cutoff \(r=n-d\), we show that the least family size subject to the stated closure and singleton conditions is of order \((n/d)^3+n^2/d\) throughout a range from a constant times \(n^{1/3}\) to a fixed fraction of \(n\). We determine the leading constant on both sides of the transition at \(d\asymp\sqrt n\). We also show that \(d\) must tend to infinity with \(n\) without a prescribed construction. The proof derives equal parts within almost every top row and controls the cost of rows that do not respect the resulting partition.}
+
+\statusbox{\textbf{Scope.} The numerical counterexamples are point-transitive and abundant. The size minimization imposes no abundance or symmetry condition. At \(d\asymp\sqrt n\) the order is determined but the best constant remains open. The divergence theorem gives no logarithmic rate. No result here disproves Frankl's union-closed sets conjecture.}
+
+\section{The comparison and the size problem}
+
+Let \(U\) have \(n\) points and let \(\unionfam\subseteq 2^U\) be closed under unions. For an integer \(0\le r\le n\) put
+\begin{equation}\label{eq:score}
+ \Delta_r(x)=
+ |\{A\in\unionfam:x\in A,\ |A|>r\}|-
+ |\{A\in\unionfam:x\notin A,\ |A|\ge r\}|.
+\end{equation}
+Gowers asked whether for each \(r\) there is some \(x\) with \(\Delta_r(x)\ge0\) \cite{Gowers}. The point may depend on \(r\). The distinction between \(>r\) and \(\ge r\) is important. If the first inequality in \eqref{eq:score} also used \(\ge r\), the comparison would concern the ordinary frequencies in a truncated union-closed family.
+
+The companion manuscript D12 gives several constructions and a logarithmic analysis for families formed from downward closed layers \cite{D12}. Here we focus on transitivity and the cost in the number of sets at a prescribed distance \(d=n-r\). An equivalent notation simplifies both questions. The family of omissions
+\[
+              \omits=\{U\setminus A:A\in\unionfam\}
+\]
+is intersection-closed. Write \(\lowrows\) for its members of size below \(d\), and \(\toprows\) for its members of size exactly \(d\). Call the former lower rows and the latter top rows, even if \(\omits\) contains larger members. Put
+\[
+ b=|\lowrows|,\quad H=|\toprows|,\quad
+ b_x=|\{I\in\lowrows:x\in I\}|,\quad h_x=|\{I\in\toprows:x\in I\}|.
+\]
+Taking complements changes \eqref{eq:score} into the deficit
+\begin{equation}\label{eq:deficit}
+                    E_d(x)=-\Delta_{n-d}(x)=h_x+2b_x-b .
+\end{equation}
+Indeed the two counts in \eqref{eq:score} become \(b-b_x\) and \(h_x+b_x\). A common failure means \(E_d(x)>0\) at every point.
+
+Throughout the size problem we require \(\varnothing,U\) and every singleton to belong to \(\omits\), equivalently the original family contains the empty set, the ground set and every co-singleton. Define \(\minsize(n,d)\) to be the minimum of \(|\omits|\) under these conditions and strict failure everywhere, taking the value \(+\infty\) when no such family exists.
+
+\begin{theorem}\label{th:size}
+Fix \(\varepsilon>0\) and \(0<\delta<1\). Uniformly for sufficiently large \(n\) and all integers in the range
+\begin{equation}\label{eq:range}
+             (2+\varepsilon)^{2/3} n^{1/3}
+                \le d\le(1-\delta)n,
+\end{equation}
+writing \(B=n/d\), one has
+\[
+      \minsize(n,d)=\Theta_{\varepsilon,\delta}(B^3+nB).
+\]
+If also \(d=o(n)\), then
+\begin{equation}\label{eq:interp}
+\begin{aligned}
+ (1-o(1)) B\bigl(n+2B^2\bigr)
+   &\le \minsize(n,d)\\
+   &\le (1+o(1)) B\bigl(n+B^2+B\sqrt{B^2+2n}\bigr).
+\end{aligned}
+\end{equation}
+In particular
+\[
+ \minsize(n,d)\sim
+ \begin{cases}
+   2(n/d)^3,& d=o(\sqrt n),\\
+   n^2/d,& \sqrt n=o(d),\ d=o(n)
+ \end{cases}
+\]
+within \eqref{eq:range}.
+\end{theorem}
+
+The endpoint on the left of \eqref{eq:range} is a sufficient fitting condition for the construction. Section~\ref{sec:frames} reaches smaller distances along other scales. Sections~\ref{sec:missing}--\ref{sec:exclude} address fixed \(d\) without a model for the rows.
+
+\section{Seven lines and two transitive examples}\label{sec:fano}
+
+Let \(U\) be the disjoint union of seven blocks \(C_i\) of size \(\ell\), indexed modulo seven. Use the seven lines \(P_i=\{i,i+1,i+3\}\). The six nonzero ordered differences of \(0,1,3\) are distinct modulo seven, so every two different translates meet at exactly one index. Assign \(P_i\) to its point \(i\).
+
+\begin{center}
+\begin{minipage}[c]{.42\linewidth}
+\centering\setlength{\unitlength}{.84pt}
+\begin{picture}(184,170)
+\color{quiet}\linethickness{.9pt}
+\Line(92,154)(10,12)\Line(92,154)(174,12)\Line(10,12)(174,12)
+\Line(92,154)(92,12)\Line(10,12)(133,83)\Line(174,12)(51,83)
+\put(92,59.33){\circle{94.66}}
+\color{deep}\linethickness{2.5pt}
+\Line(92,154)(10,12)
+\newcommand{\fpoint}[3]{\put(#1,#2){\color{deep}\circle*{18}}\put(#1,#2){\makebox(0,0){\sffamily\small\color{white}\bfseries #3}}}
+\fpoint{92}{154}{0}\fpoint{10}{12}{1}\fpoint{174}{12}{2}
+\fpoint{51}{83}{3}\fpoint{92}{12}{4}\fpoint{92}{59.33}{5}\fpoint{133}{83}{6}
+\end{picture}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{.53\linewidth}\small\sffamily
+\textbf{\color{deep}The Fano plane.}\enspace
+The three sides, three medians and circle are its seven lines. On the highlighted line \(P_0\), every large omission contains all of \(C_0\). It can also use a limited number of labels from \(C_1\) and \(C_3\). The same rule on the other six lines is obtained by cyclic translation.
+\end{minipage}
+\end{center}
+
+Choose \(1\le k<\ell\), \(1\le h\le 2k\) and \(d=\ell+h\). Include in \(\omits\) the empty set and the ground set, every nonempty subset of a single block of size at most \(k\), and every set
+\begin{equation}\label{eq:lines}
+   C_i\cup S,\quad S\subseteq C_{i+1}\cup C_{i+3},\quad
+   |S|\le h,\quad |S\cap C_{i+j}|\le k\quad(j=1,3).
+\end{equation}
+The choices at a fixed \(i\) are downward closed in the optional labels. For distinct \(i\) the lines meet in one block. That block is optional for at least one of the two rows, so the intersection has size at most \(k\) and lies in one block. Intersections involving the smaller rows satisfy the same restriction. This proves closure. Rotation of the indices and permutations within every block act transitively on \(U\).
+
+Let \(L_j\) count omissions of size \(j\). Besides \(L_0=L_n=1\), the counts are
+\[
+ L_u=7\binom{\ell}{u}\quad(1\le u\le k),\qquad
+ L_{\ell+v}=7\sum_{\substack{w+z=v\\0\le w,z\le k}}
+                  \binom{\ell}{w}\binom{\ell}{z}\quad(0\le v\le h).
+\]
+By transitivity the number of size-\(j\) omissions containing a given point is \(jL_j/n\). Let \(f_x\) denote the number of original sets containing it and let \(Y_x,N_x\) be the two counts in \eqref{eq:score}. Thus
+\[
+ f_x=|\omits|-\sum_j jL_j/n,\qquad
+ Y_x=\sum_{j<d}(1-j/n)L_j,\qquad N_x=\sum_{j\le d}jL_j/n .
+\]
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrr@{}}\toprule
+ \((\ell,h,k)\)&\(n\)&\(r\)&\(|\unionfam|\)&\(f_x\)&\(Y_x\)&\(N_x\)&\(E_d(x)\)\\\midrule
+ \((12,3,2)\)&84&69&13,743&11,401&2,293&2,341&48\\
+ \((16,2,1)\)&112&94&2,137&1,812&308&324&16\\\bottomrule
+\end{tabular}
+\end{center}
+In both cases every point belongs to strictly more than half the family and every point fails the same comparison. For \(h=2,k=1\), one has \(b=8+21\ell\), \(b_x=2\ell+4\), \(h_x=\ell^2+2\ell\). Hence
+\[
+                          E_d(x)=\ell(\ell-15).
+\]
+The tie at fifteen and failure at sixteen are exact thresholds for these parameters. Neither the number of points nor the number of sets in the table is asserted to be minimal.
+
+\section{A lower bound without a model for the rows}\label{sec:lower}
+
+Assume \(d\ge2\) and strict failure everywhere. Remove the empty row and the singletons from the lower count, writing \(m=b-n-1\) and \(f_x=b_x-1\) for the rest of this section.
+
+\begin{lemma}\label{lem:trace}
+For every point \(x\),
+\[
+ h_x\le n-1+\binom{f_x}{2},\qquad
+                 2m<f_x^2+3f_x .
+\]
+Consequently \(m>0\) and
+\begin{equation}\label{eq:lower}
+              m>\frac{2n^2}{(d-1)^2}-\frac{3n}{d-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A top row \(I\) through \(x\) might contain a pair \(\{x,y\}\) lying in no lower row. No other top row can then contain that pair since the intersection would be lower. Such an \(I\) can be assigned a distinct \(y\), giving at most \(n-1\) possibilities.
+
+For every remaining \(I\), its maximal proper closed subsets containing \(x\) cover \(I\). Indeed, intersect a lower row through \(x,y\) with \(I\) and extend inside \(I\) to a maximal such subset. At least two distinct nonsingleton subsets occur. Any two determine \(I\), since a distinct top row containing them would intersect \(I\) in a proper closed subset larger than either one. This gives the binomial bound. Substitution in \eqref{eq:deficit} gives the strict inequality and rules out \(m=0\). Choose \(x\) with \(f_x\le(d-1)m/n\) by counting incidences. Substitution and division by \(m\) prove \eqref{eq:lower}.
+\end{proof}
+
+Summing \eqref{eq:deficit} gives
+\begin{equation}\label{eq:sum}
+           d H > \sum_{I\in\lowrows}(n-2|I|)\ge (n-2(d-1)) b .
+\end{equation}
+For \(d\le n/4\), the singleton contribution and \eqref{eq:lower} give \(b\gg n+(n/d)^2\), hence \(|\omits|\gg B(n+B^2)\). For \(d>n/4\) the singleton count alone gives the required order. If \(d\to\infty\) and \(d=o(n)\), \eqref{eq:lower} gives \(b\ge(1-o(1))(n+2B^2)\). Equation \eqref{eq:sum} gives the lower estimate in \eqref{eq:interp}.
+
+
+\section{A rounded projective plane}\label{sec:plane}
+
+We construct families for all large \(n\) in \eqref{eq:range}. The number \(b\) of lower rows and the ratio \(B=n/d\) will retain their preceding meanings. Write \(p\) for the number of projective points.
+
+\subsection{An exact parameter test}
+Put \(a=d-2\). Let \(q\ge3\) be a prime power, \(p=q^2+q+1\) and assume \(pa\ge n\). Write
+\[
+     u=\left\lfloor\frac{n-a}{p-1}\right\rfloor,\qquad
+     k=a-u,\qquad v=n-a-(p-1)u.
+\]
+Then \(0\le v\le p-2,\ k\ge0\), and \(k=0\) implies \(v=0\). Take \(p\) disjoint ordinary blocks, \(v\) of size \(u+1\) and all others of size \(u\), and \(k\) separate ordered padding labels. This uses exactly \(n\) labels. Enlarge each short block by the full padding set and each long block by its prefix of length \(k-1\), so the resulting compulsory sets all have size \(a\). There is at least one short block.
+
+Use the projective plane over \(\mathbb F_q\). Its \(p\) points and \(p\) lines are the one- and two-dimensional subspaces of \(\mathbb F_q^3\). Each line has \(q+1\) points and each point lies on \(q+1\) lines. Two lines meet at exactly one point by dimension. Assign each point \(i\) a different incident line \(P_i\). Hall's condition holds since the \((q+1)|X|\) incidences out of a set of points \(X\) meet at least \(|X|\) lines.
+
+Take \(2\le t\le u\) and designate \(t\) ordinary labels as available in each block. Set \(S=qt\). The rows of class \(i\) consist of its compulsory set together with zero, one or two available labels from distinct other blocks on \(P_i\). Include \(U,\varnothing\), all singletons and, for each of the prefix lengths \(k,\max(0,k-1)\), that prefix with either zero or one \emph{available} label. Count duplicates once.
+
+\begin{lemma}\label{lem:rounded}
+This family is intersection-closed. It fails the comparison at every point if
+\begin{equation}\label{eq:fit}
+          (1-1/q)S^2/2 > p(1+S)+n+3+2pt .
+\end{equation}
+Its size is at most
+\begin{equation}\label{eq:upper}
+    p\bigl(1+S+(1-1/q)S^2/2\bigr)+n+4+2pt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Within a class, intersections retain the compulsory set and meet the optional restrictions. Distinct lines meet in one block, optional in at least one class. A cross intersection therefore consists of the shorter prefix plus at most one available label. Intersecting any such extra row with a class or another extra row preserves the prefix rule. Intersections with a singleton are immediate.
+
+The compulsory sets have at least two ordinary labels, whereas any other class uses at most one label from their block. Classes are disjoint and their top rows have exactly two optional labels. All the extra rows other than \(U\) are lower because \(k+1\le a-1\). Every point is compulsory somewhere, hence \(h_x\ge\binom q2 t^2=(1-1/q)S^2/2\). Each class has \(1+S\) lower rows. The empty set, singletons and two prefix types give at most \(n+3+2pt\) more. Therefore \eqref{eq:fit} implies \(h_x>b\) for every point, which is stronger than needed in \eqref{eq:deficit}. Counting top and lower rows and adding \(U\) gives \eqref{eq:upper}.
+\end{proof}
+
+It was important to include only available labels in the nonempty prefix rows. Including every ordinary label would retain the order of the estimate but might increase the coefficient of \(n\) in \eqref{eq:fit}. A padding label can be present in many compulsory sets. No claim about the ordinary frequency of every point is made for this rounding.
+
+\subsection{Uniform choice of parameters}
+
+Take \(q\) to be the least prime at least \(\max(3,\sqrt{n/a})\). Define
+\begin{equation}\label{eq:choice}
+ Y=p+\sqrt{p^2+2n},\qquad
+ t=\left\lceil \frac{(1+8/\sqrt q)Y}{q}\right\rceil .
+\end{equation}
+For \(q\ge3\), direct simplification gives
+\[
+ (1-1/q)(1+8/\sqrt q)\ge1+2/q+3/\sqrt q .
+\]
+Using \(Y^2/2=pY+n\) and \(S\ge(1+8/\sqrt q)Y\) gives
+\[
+ \frac{1-1/q}{2}S^2
+ \ge(1-1/q)(1+8/\sqrt q)
+                   \bigl(p S+(1+8/\sqrt q)n\bigr).
+\]
+The surplus \(3pS/\sqrt q\) is larger than \(p+3\) because \(S\ge2p\) and \(p=q^2+q+1\). The term \(2pS/q\) covers \(2pt\). This proves \eqref{eq:fit}.
+
+We now check the available room \(t\le u\). Along a sequence with \(n/a\to\infty\) the prime number theorem gives \(q\sim\sqrt{n/a}\) and \(p\sim n/a\). In particular \(u\sim a\), since \(a=o(n)\) and \(a\to\infty\). From \(Y\le2p+\sqrt{2n}\) we obtain
+\[
+       t\le (2+o(1))\sqrt{n/a}+O(\sqrt a),\qquad
+       \frac{a}{\sqrt{n/a}}\ge2+\varepsilon-o(1).
+\]
+The strict margin gives \(t\le u\) eventually. Along any sequence with \(n/a\) bounded, \(q,p\) are bounded, \(n-a\ge\delta n\) and hence \(u=\Omega(n)\) while \(t=O(\sqrt n)\). Every sequence has a subsequence of one of these two kinds, so there cannot be arbitrarily large violations within the stated range. The lower bound \(t\ge2\) follows directly from \(Y\ge2p\).
+
+The least-prime rule gives \(p=O(n/a)=O(B)\) with an absolute implied constant, since consecutive primes have bounded ratio. Thus \(S=O(B+\sqrt n)\) and \eqref{eq:upper} gives the upper order asserted in Theorem~\ref{th:size}.
+
+Finally let \(d=o(n)\). Then \(p\sim B\), \(q\to\infty\) and \(S\sim Y\), because rounding adds at most \(q=o(Y)\). The terms of \eqref{eq:upper} other than \(p(1-1/q)S^2/2\) total \(o(pY^2)\), using \(p\to\infty\) and \(Y^2\ge2n\). But
+\[
+                \frac{pY^2}{2}=p\bigl(n+p^2+p\sqrt{p^2+2n}\bigr).
+\]
+This proves the upper estimate in \eqref{eq:interp}. When \(B/\sqrt n\to\infty\) its leading term is \(2B^3\), and when \(B/\sqrt n\to0\) its leading term is \(nB\). These match the lower bounds from Section~\ref{sec:lower} and complete the proof of Theorem~\ref{th:size}. \(\square\)
+
+\section{Higher-dimensional frames}\label{sec:frames}
+
+\begin{proposition}\label{prop:frames}
+For each fixed \(h\ge2\) there are examples at all large ground sizes \(n\) with
+\[
+          d=\Theta_h(n^{1/(h+1)}),\qquad |\omits|=\Theta_h(n^h).
+\]
+On an infinite sequence the families can be taken point-transitive with all original frequencies tending to one.
+\end{proposition}
+\begin{proof}
+In the projective space of dimension \(h\) over \(\mathbb F_q\) there are \(p=(q^{h+1}-1)/(q-1)\) points. Assign them distinct incident hyperplanes equivariantly using the cyclic action of the multiplicative group of \(\mathbb F_{q^{h+1}}\) modulo scalars, as in the Singer construction \cite{Singer}. To verify this directly choose a vector hyperplane \(D\) containing \(1\) in that extension field. For the point represented by \(x\ne0\), assign \(xD\). If \(vD=D\), then \(D\) is a vector space over the subfield generated by \(v\), since multiplication by \(v\) preserves it. The degree of that field divides both \(h\) and \(h+1\), hence is one. Thus the assignments are distinct and equivariant.
+
+Take disjoint blocks of size \(a=\lceil 2hq\rceil\), one per point. In class \(i\) take its block and at most \(h\) labels from distinct other blocks in its assigned hyperplane. Require every subset of at most \(h\) points among the compulsory and chosen indices to be linearly independent in their vector representation. These allowed choices are downward closed. Two different hyperplanes meet in vector dimension \(h-1\). Thus their rows meet in at most \(h-1\) blocks and at most one label per shared block. Include all sets of size at most \(h-1\) and the ground set. This proves intersection closure. Multiplication on the projective indices and permutations inside blocks act transitively on the ground set.
+
+Each hyperplane has \((1+o(1))q^{h-1}\) points. At any of the at most \(h\) steps of choosing more points, avoid the spans of all subsets of at most \(h-1\) previously used points. Their union has \(O_h(q^{h-2})\) projective points. The count of top rows with a fixed compulsory block at \(d=a+h\) is therefore
+\[
+            (1+o(1))\frac{(a q^{h-1})^h}{h!}.
+\]
+All lower rows together number at most
+\[
+     (1+o(1))\,p\,\frac{(a q^{h-1})^{h-1}}{(h-1)!}
+                       +O_h(n^{h-1}).
+\]
+The first term divided by the top count per block tends to \(1/2\), while the second is negligible since \(n=ap=\Theta_h(q^{h+1})\) and \((h+1)(h-1)<h^2\). Thus \(h_x>b\) holds throughout. The size is of order \(q^{h(h+1)}=\Theta_h(n^h)\). By transitivity the absence fraction at each point in the original family equals the mean omission size divided by \(n\), bounded above by \(d/n+1/|\omits|\).
+
+For arbitrary large \(n\) choose the largest power of two \(q\) with \(2h q p\le n-1\), and put \(a=\lfloor(n-1)/p\rfloor+1\). Then \(q=\Theta_h(n^{1/(h+1)})\), \(2h q\le a=O_h(q)\). Distribute \(n-1\) labels among the \(p\) blocks with sizes \(a\) or \(a-1\). Add one distinguished label to each short block as a compulsory label only. At least one such block exists. All choices of optional labels are ordinary. For closure include sets of at most \(h-1\) ordinary labels, with or without the distinguished one. These still contribute \(O_h(n^{h-1})\) rows. Since the ordinary block sizes are uniformly \((1+o(1))a\), the ratio of lower rows to top rows per compulsory block is at most \(1/2+o(1)\). Every point is compulsory somewhere. This proves the rounded claim without transitivity.
+\end{proof}
+
+For \(h>2\) this construction gives an upper bound on the least size at those distances. It gives no matching lower exponent there.
+
+
+\section{A fixed distance would force near completeness}\label{sec:missing}
+
+The next result has no prescribed block structure, projective incidence hypothesis or frequency assumption. We use the empty, singleton and full rows throughout.
+
+\begin{theorem}\label{th:diverge}
+If \(n\to\infty\) and \(E_d(x)>0\) at every point, then \(d\to\infty\).
+\end{theorem}
+
+We argue by contradiction at a fixed \(d\), after passing to a subsequence if necessary. All implicit constants in the remainder can depend on \(d\). We first obtain an approximate partition of most of the ground set. At the end the leading counts of entire groups cancel. It will therefore be essential to bound the exceptional rows relative to their own lower counts, even if there are very few such rows.
+
+\subsection{The score of a nearly full layer}
+
+Let \(\mathcal A\) be any intersection-closed family, possibly empty, on an \(N\)-point ground. Write \(\mathcal A_j\) for the rows of size \(j\) and \(M_j=\binom Nj-|\mathcal A_j|\). For fixed \(k\ge2\), put
+\[
+ S_k(\mathcal A)=k|\mathcal A_k|-\sum_{j<k}(N-2j)|\mathcal A_j|,
+ \quad V=\binom N{k-1},\quad u=M_{k-1}.
+\]
+The full power set has score zero by telescoping binomial coefficients. A missing \(j\)-set lies in at most one present \((j+1)\)-set, since otherwise two present supersets would intersect in the missing set. Thus
+\begin{equation}\label{eq:missing}
+            (N-j-1)M_j\le(j+1)M_{j+1}.
+\end{equation}
+Let \(\Lambda\) count incidences of present \((k-1)\)-sets with missing \(k\)-sets. Then \(kM_k\ge (N-k)u+\Lambda\), so
+\begin{equation}\label{eq:penalty}
+        S_k\le -(k-2)u-\Lambda+\sum_{j\le k-2}(N-2j)M_j
+                   \le O_k(u)-\Lambda .
+\end{equation}
+For the last step iterate \eqref{eq:missing}; for fixed \(k\) the earlier missing counts are at most \(O_k(u/N)\).
+
+Two \((k-1)\)-sets are adjacent if one exchange takes one to the other. Choose independent uniform endpoints and a uniformly random shortest path between them. Each directed step, conditional on its existence, is uniform by permutation symmetry. There are at most \(k-1\) steps. Endpoints of different colors force at least one color change, so for any coloring,
+\begin{equation}\label{eq:path}
+  \Pr(\text{different endpoint colors})\le
+            (k-1)\Pr(\text{different colors on a random step}).
+\end{equation}
+For the colors present and missing, the left side is \(2u(V-u)/V^2\). The exchange graph is regular of degree \((k-1)(N-k+1)\), hence the number of crossing edges is at least \((N-k+1)u(1-u/V)\). Grouping edges by their union gives
+\begin{equation}\label{eq:boundary}
+              (N-k+1)u(1-u/V)\le(k-1)(u+\Lambda).
+\end{equation}
+Indeed a present union provides at most \(k-1\) crossings per missing facet, and each such facet has at most one present extension. A missing union provides at most \(k-1\) crossings per incidence counted by \(\Lambda\).
+
+If \(S_k>0\), then \(u>0\) and \eqref{eq:penalty}--\eqref{eq:boundary} give \(|\mathcal A_{k-1}|=O_k(N^{k-2})\). Conversely, if \(u=o(V)\), then \(S_k\le-c_kNu\) for large \(N\), with \(c_k>0\), also when \(u=0\).
+
+For \(\omits\), the cases \(d=0,1\) fail by \eqref{eq:deficit}. For \(d=2,3\) the sum through \(k-2\) in \eqref{eq:penalty} is zero by the required rows, contradicting \(S_d(\omits)>0\). For fixed \(d\ge4\), the conclusions just proved, Lemma~\ref{lem:trace} and \eqref{eq:sum} give
+\begin{equation}\label{eq:bsize}
+             \Omega(n^2)\le b=O(n^{d-2}),\qquad H=\Omega(nb).
+\end{equation}
+
+\subsection{Minimum generators and the projection estimate}
+
+The closure \(\closureFn(T)\) of \(T\subseteq U\) is the intersection of all members of \(\omits\) containing it. It is defined because \(U\in\omits\) and belongs to \(\omits\) by intersection closure. A minimum generator of \(I\) is a smallest set \(T\subseteq I\) with \(\closureFn(T)=I\). Choose one per top row. Write \(H_j\) for the number chosen of size \(j\), where \(2\le j\le d\).
+
+We will repeatedly use the following deletion estimate, a special case of the projection or entropy inequality \cite{LW,Shearer}. For \(M\) distinct ordered \(j\)-tuples, let \(P_i\) be the number of distinct projections deleting position \(i\). Then \(M^{j-1}\le\prod_i P_i\). In fact sample a uniform tuple and expand the entropy of each projection by the chain rule, retaining the original order. Conditioning on fewer than all preceding variables can only increase each conditional entropy. Every contribution to the full entropy is retained \(j-1\) times. The entropy of each projection is at most \(\log P_i\), proving the estimate.
+
+Order every chosen generator by the same total order. Deleting a point leaves a tuple contained in its proper lower closure, giving at most \(2^d b\) distinct projections per position. Consequently
+\begin{equation}\label{eq:generator}
+               H_j\le\min\{n^j,(2^d b)^{j/(j-1)}\}.
+\end{equation}
+Along a subsequence one \(t\) has \(H_t=\Omega(nb)\). The two bounds force \(b=\Theta(n^{t-1})\) and \eqref{eq:bsize} gives \(3\le t\le d-1\). For \(j<t\) the first bound is \(o(n^t)\) and for \(j>t\) the second is \(o(n^t)\). Hence \(H=\Theta(n^t)\).
+
+\section{Recovering equal parts from the strict inequality}\label{sec:parts}
+
+\subsection{Almost all extensions have one preimage}
+
+For a lower row \(F\) and \(x\notin F\), call \((F,x)\) an extension and \(\closureFn(F\cup\{x\})\) its image. A point \(x\in I\) is visible in a top row \(I\) if some extension at \(x\) has image \(I\). Otherwise call it hidden. A hidden point belongs to every maximal proper closed subset of \(I\). Otherwise such a subset omitting \(x\) would yield an extension to \(I\).
+
+Put \(Z=\{x:b_x>b/\sqrt n\}\). Since \(\sum b_x\le db\), its size is at most \(d\sqrt n\). For a fixed \(x\), the number of rows with minimum generator size \(t\) hiding \(x\) is at most \((2^d b_x)^{t/(t-1)}\). Indeed each deleted generator tuple extends within the row to a maximal proper closed subset, which must contain \(x\). The projection estimate therefore uses only the \(b_x\) possibilities. Summing over \(x\notin Z\) gives
+\[
+               O_d\bigl((b/\sqrt n)^{1/(t-1)} b\bigr)=o(n^t).
+\]
+Other generator sizes give \(o(n^t)\) incidences in total. At points of \(Z\), visible incidences number at most \(|Z|b=o(n^t)\).
+
+For \(x\notin Z\), let \(v_x\) count visible top rows and put \(D_x=b-b_x-v_x\). This is nonnegative since there are \(b-b_x\) extensions at \(x\). By \eqref{eq:deficit},
+\[
+              D_x<b_x+(h_x-v_x).
+\]
+Hence \(\sum_{x\notin Z}D_x=o(n^t)\). An image with \(k\ge2\) preimages at \(x\) contributes \(k-1\) to \(D_x\). Thus the number of extensions lying in repeated images at \(x\) is at most \(2D_x\). Extensions missing the top are also counted in \(D_x\).
+
+Call a top row regular if its minimum generator size is \(t\), each of its points outside \(Z\) has exactly one extension to it, and none in \(Z\) is visible. The preceding estimates show that all but \(o(n^t)\) top rows are regular. Also all but \(o(n^t)\) extensions reach regular rows. Indeed extensions at points of \(Z\) are negligible, as are missed or repeated images elsewhere. Each exceptional top row uses at most \(d\) remaining extensions.
+
+\subsection{The partition of a regular row}
+
+Let \(T\) be \emph{any} minimum generator of a regular row \(I\). For \(x\in T\) put \(F_x=\closureFn(T\setminus\{x\})\). This row omits \(x\), and \((F_x,x)\) reaches \(I\). Thus \(T\) avoids \(Z\). A larger proper closed subset of \(I\) containing \(F_x\) would still omit \(x\) and give another extension at \(x\). Hence \(F_x\) is maximal proper. Conversely every maximal proper closed subset omits some point of \(T\), so it is one of the \(F_x\) by uniqueness. They are distinct, since \(F_x\) contains \(T\setminus\{x\}\). Their complements \(I\setminus F_x\) partition \(I\setminus Z\). To see coverage, a visible point has a lower extension row missing it, which extends to a maximal proper subset still missing it. Disjointness follows from uniqueness. Hidden points in \(Z\) lie in all the \(F_x\).
+
+Call a \((t-1)\)-set good if it arises by deleting a point from a minimum generator of a regular row. There are \(\Omega(n^{t-1})\) good sets by counting extensions of the chosen generators. For all but \(o(n^t)\) pairs \((R,x)\) of a good set and another point, \(R\cup\{x\}\) is a minimum generator of a regular top row. Indeed \(x\in\closureFn(R)\) costs only \(O(n^{t-1})\) exceptions. Otherwise use \((\closureFn(R),x)\), which has at most \(2^d\) preimages of this kind. Its regular image has minimum generator size \(t\), so the \(t\)-set generates minimally and every deletion is good.
+
+Every exchange edge between a good and a nongood set arises from an exceptional pair, with at most \(t-1\) edges per pair. By \eqref{eq:path} and the positive density of good sets, their density tends to one. Thus almost every \(t\)-set generates a regular row. Color each good \(R\) by \(\closureFn(R)\cap Z\), with a new color for nongood sets. All deletions from a regular minimum generator have the same color \(I\cap Z\). Again \eqref{eq:path} implies that two independent colors agree with probability \(1-o(1)\). This agreement probability is at most the largest color probability. Thus one set \(S_0\subseteq Z\) occurs on almost all faces.
+
+For a good \(R\) put \(f(R)=d-|\closureFn(R)|\), and set \(f=0\) otherwise, including on tuples with repetitions. Sample \(t\) independent uniform points. The sum of \(f\) over their one-deletion tuples is \(d-|S_0|\) with probability \(1-o(1)\), by the partition. The sum therefore has variance \(o(1)\) since it is bounded. Any two summands have nonnegative covariance. Conditional on their shared coordinates the two are independent with identical conditional expectations, so their covariance is the variance of that expectation. Thus a single summand has variance \(o(1)\). Being integer valued and bounded, it equals some integer \(\ell\ge1\) with probability \(1-o(1)\), after passing to a subsequence. Consequently
+\begin{equation}\label{eq:parts}
+                d=s+t\ell,\qquad s=|S_0|.
+\end{equation}
+For almost every ordered tuple of distinct points the \(t\) parts in its generated row have size \(\ell\) and the shared core is \(S_0\). The set \(S_0\) may vary with the ground set. We will treat \(\ell=1\) and \(\ell\ge2\) together.
+
+
+\section{From local parts to a partition of almost all points}\label{sec:groups}
+
+\subsection{Consistency across rows}
+
+For a typical ordered \(t\)-tuple, denote its parts by \(G_i=I\setminus F_{x_i}\). Each contains its point \(x_i\), avoids \(Z\), and has size \(\ell\). We show that the part at a point usually does not depend on its companions. All random coordinates below are independent and uniform. Repetitions and failures of the typical properties cost \(o(1)\).
+
+For \(x,y\notin Z\) let \(p_{xy}\) be the probability that \(\closureFn(\{x\}\cup R)\) is a lower row containing \(y\), where \(R\) is sampled as \(t-2\) independent coordinates. Then
+\[
+           \sum_y p_{xy}\le d,\qquad
+           \sum_x p_{xy}=O_d(\sqrt n).
+\]
+For the second inequality the \((t-1)\)-tuples in question lie among at most \(b_y\le b/\sqrt n\) lower rows, each of bounded size. Divide their count by \(n^{t-2}\).
+
+Let \(A(x)=\{y\notin Z:p_{xy}\ge n^{-1/8}\}\), setting \(A(x)=\varnothing\) on \(Z\). If \(y\in G_i\), deleting \emph{any} companion of \(x_i\) leaves a tuple with lower closure containing \(y\). At fixed \(x_i=x\) and \(y\), the projection inequality on the \(t-1\) companions bounds the probability of all these events by \(p_{xy}^{(t-1)/(t-2)}\). Indeed each one-deletion projection has at most \(p_{xy}n^{t-2}\) possibilities. Summing over \(y\notin A(x)\) outside \(Z\) costs at most \(d n^{-1/(8(t-2))}\). Thus \(G_i\subseteq A(x_i)\) with probability \(1-o(1)\). Also \(|A(x)|\le d n^{1/8}\) and each \(y\) belongs to \(O_d(n^{5/8})\) sets \(A(x)\). Two independent such sets meet with probability \(O_d(n^{-1/4})\), by summing squared membership counts and dividing by \(n^2\).
+
+Consequently, with probability \(1-o(1)\), for every \(j\ne i\) one has
+\begin{equation}\label{eq:resample}
+                          G_i=F_{x_j}\cap A(x_i).
+\end{equation}
+Here the shared core lies in \(Z\) while the other parts lie in pairwise disjoint \(A(x_k)\). The right side of \eqref{eq:resample} is independent of the choice of the deleted companion \(x_j\) when all other entries are fixed. Resampling that companion preserves \(G_i\) except with probability \(o(1)\). Resample all companions in turn, keeping \(x_i\) fixed. The two endpoint values are conditionally independent given \(x_i\) and agree with probability \(1-o(1)\) on average. For each \(x_i\), choose a most probable value \(G(x_i)\), using a null value on exceptional tuples. The conditional agreement probability is bounded by the largest conditional mass. Hence \(G_i=G(x_i)\) with probability \(1-o(1)\). Symmetry of the slots gives one function \(G\) for all \(i\).
+
+Every \(y\in G_i\) may replace \(x_i\) in a typical tuple. The new set meets all parts and thus lies in no maximal proper closed subset of \(I\). It still generates \(I\) minimally, and the part in that slot stays \(G_i\). For a fixed slot a replacement tuple has at most \(d\) possible original tuples, since the replacement determines \(I\). Therefore almost every tuple and all its one-slot replacements satisfy the conclusion about \(G\). It follows that for all but \(o(n)\) points \(x\), the set \(G(x)\) contains \(x\), avoids \(Z\), has size \(\ell\), and \(G(y)=G(x)\) for every \(y\in G(x)\). Distinct such sets are disjoint, giving \(m_0\sim n/\ell\) original groups.
+
+Almost all choices of \(t\) original groups, together with \(S_0\), are top rows. Almost every \((t-1)\)-tuple of points has closure exactly the core with its distinct groups, by randomly completing it to a typical \(t\)-tuple. Almost all lower rows are the core with \(t-1\) entire groups. For this last assertion, all but \(o(n^t)\) top rows have a typical tuple, since rows of other generator sizes are negligible and the remaining atypical rows require exceptional tuples. At each ordinary point of a typical top row its unique extension comes from the maximal closed subset missing its part. Every lower row supplies \(n-O_d(1)\) extensions, and all but \(o(n^t)\) extensions are of this regular kind. Thus at most \(o(n^{t-1})\) lower rows lack the asserted form.
+
+These counts give a useful check on the scale of cancellation. A typical top row has exactly \(\ell^t\) minimum generating \(t\)-sets, one choice per part, since missing a part leaves the set in a proper closed subset. A typical row has \(t\ell\) ordinary visible points. Counting tuples and extensions now gives
+\begin{equation}\label{eq:scale}
+               H\sim\frac{\binom nt}{\ell^t},
+       \qquad b\sim\frac{t\ell H}{n}
+                  \sim\frac{\binom n{t-1}}{\ell^{t-1}} .
+\end{equation}
+Neither estimate controls a deficit of one, which is why a separate count follows.
+
+\subsection{Retaining all groups of high coverage}
+
+Fix a sufficiently small constant \(0<\alpha<1/10\), depending only on \(d\). For a set of group indices \(F\) write \(W(F)\) for the union of those groups. For \emph{every} \(\ell\)-set \(D\) outside \(S_0\), test the fraction of \((t-1)\)-sets \(F\) of the original groups for which
+\[
+                    S_0\cup W(F)\cup D\in\toprows .
+\]
+Retain every \(D\) with success fraction at least \(1-\alpha\). Almost every original group qualifies by the density of pure \(t\)-group top rows just proved. Distinct qualifying sets cannot overlap. If \(D,D'\) were overlapping and distinct, a positive fraction of \(F\) would succeed for both. The two top rows intersect in the core, those exact groups and \(D\cap D'\). The common extra part is nonempty of size less than \(\ell\), so the intersections are \(\Omega(n^{t-1})\) distinct lower rows larger than \(s+(t-1)\ell\), a contradiction.
+
+Let the retained groups number \(m\sim n/\ell\), with union \(W\). Put \(X=U\setminus(W\cup S_0)\), \(q=|X|=o(n)\), \(N=n-s=\ell m+q\), and \(V=\binom m{t-1}\). The notation \(q\) here counts unmatched points and is independent of the field size in the constructions. The two group lists differ in \(o(n)\) entries. A uniform \((t-1)\)-set of groups includes a changed entry with probability \(o(1)\), so every success proportion changes by \(o(1)\), uniformly over all candidate \(D\). Each retained group now succeeds with probability at least \(1-2\alpha\). No \(\ell\)-subset of \(X\) succeeds with probability greater than \(1-\alpha/2\), since it would have qualified originally. All density-one conclusions are unchanged.
+
+\section{The cost of exceptional rows}\label{sec:exclude}
+
+Sum the deficits over \(U\setminus S_0\). A top row contributes its number of points outside \(S_0\). A lower row \(I\) contributes \(2|I\setminus S_0|-N\). Larger rows are irrelevant. Divide the rows of size at most \(d\) into four disjoint classes in order.
+\begin{enumerate}
+ \item A row contains some but not all of at least one retained group.
+ \item It contains no partial group and meets \(X\).
+ \item It contains no partial group, avoids \(X\) and misses a point of \(S_0\).
+ \item It is pure, of the form \(S_0\cup W(F)\).
+\end{enumerate}
+Write \(b_i\) for the number of lower rows in class \(i\). We have \(b_1+b_2+b_3=o(n^{t-1})\). The pure rows correspond to an intersection-closed family on \(m\) group indices with cutoff \(t\), missing only \(o(V)\) of its \((t-1)\)-sets. Its score on the group indices is nonpositive by \eqref{eq:penalty}--\eqref{eq:boundary}. The contribution on \(U\setminus S_0\) is \(\ell\) times that score minus \(q b_4\). Thus class 4 contributes at most
+\begin{equation}\label{eq:pure}
+                              -q(V-o(V)).
+\end{equation}
+
+\subsection{Generators in restricted families}
+
+In an intersection-closed subfamily, the closure of a set lying in a top row is defined by intersection within the subfamily. When every row contains a fixed point \(z\), count a minimum generator by the number \(j\) of additional points besides \(z\). If \(M_j\) chosen top rows have that minimum size and the subfamily has \(B_0\) lower rows, the proof of \eqref{eq:generator} gives
+\begin{equation}\label{eq:relative}
+              M_j^{(j-1)/j}\le 2^d B_0 \qquad(j\ge2).
+\end{equation}
+The same statement holds without a fixed point for ordinary generators. For \(j=1\) the inequality \(1\le2^d B_0\) is automatic in the cases below. We will use two consequences. If \(M_j\le\eta n^j\), then
+\[
+                       M_j\le 2^d\eta^{1/j}n B_0 .
+\]
+If \(j\ge t\) and \(B_0=o(n^{t-1})\), then \(M_j=o(n)B_0\) by \eqref{eq:relative}. Both bounds apply to a selected subcollection, with errors uniform whenever the initial estimates are uniform.
+
+\paragraph{Class 1.}
+When \(\ell=1\) this class is empty. Otherwise fix \(z\) in a group \(G\) and retain all rows containing \(z\) but missing at least one point of \(G\). This subfamily is intersection-closed and contains \(\{z\}\), so a generator for a top row needs at least one additional point. Write \(B_z\) for its lower count. For \(1\le j\le t-1\), sample \(j\) points. With probability \(1-o(1)\) these represent distinct other groups. Complete them to a uniform choice of \(t-1\) other groups. With probability at least \(1-2\alpha-o(1)\) they give a pure top row with \(G\) and the core. Any partial top row in the restricted family containing the sampled points would intersect the pure row in a smaller row of the restricted family containing \(z\) and those points. The sampled points cannot then generate such a partial row. This proves \(M_j\le(2\alpha+o(1))n^j\), uniformly in \(z\).
+
+For \(j\ge t\), use \(B_z\le b_1=o(n^{t-1})\). Every class-1 top row occurs for some \(z\), and \(\sum_z B_z\le d b_1\). Choose \(\alpha\) so that
+\[
+              d^2 2^d\sum_{j=1}^{d}(3\alpha)^{1/j}<1/4.
+\]
+The preceding estimates give an upper bound \(n b_1/3\) on the total positive score from class 1 for large \(n\). Its lower rows cost at least \((N-2d)b_1\). The net contribution is at most \(-nb_1/2\).
+
+\paragraph{Class 3.}
+This class is intersection-closed. If nonempty then \(S_0\ne\varnothing\) and it contains the empty row. No top row has a generator of size zero. For \(1\le j\le t\), almost every \(j\)-tuple extends to a pure top row by completing its distinct groups to \(t\) groups, using their density-one property. If the tuple also lay in a class-3 top row, the intersection would be a smaller member of class 3. Thus \(M_j=o(n^j)\). Use \eqref{eq:relative} and \(b_3=o(n^{t-1})\) for larger \(j\). The entire top count is \(o(n)b_3\), giving a net contribution at most \(-nb_3/2\).
+
+There is a strict loss even when \(q=0\). If \(\ell\ge2\), the \(\ell m\) singletons of \(W\) are partial rows in class 1. If \(\ell=1\), then \(s=d-t\ge1\) and those singletons lie in class 3. In either case
+\begin{equation}\label{eq:loss}
+                            b_1+b_3\ge \ell m .
+\end{equation}
+
+\subsection{Class 2 and unmatched points}
+
+If \(q=0\) we are done by \eqref{eq:pure} and \eqref{eq:loss}. Pass to a subsequence with \(q>0\). Let \(H_*\) count the class-2 top rows of the following special form:
+\begin{equation}\label{eq:unmatched}
+         S_0\cup W(F)\cup D,\qquad |F|=t-1,\quad
+                                D\subseteq X,\quad |D|=\ell .
+\end{equation}
+The number of all other class-2 top rows is at most
+\begin{equation}\label{eq:other}
+                         o(qV)+o(n)b_2 .
+\end{equation}
+To see this, fix \(y\in X\) and use the intersection-closed class-2 subfamily containing \(y\). Generators of size at most \(t-2\) besides \(y\) give \(O_d(n^{t-2})\) possibilities. For \(j=t-1\), almost every tuple has closure in the \emph{original} family equal to its entire groups and the core. A class-2 top row containing that tuple must contain this closure. Since it contains \(y\) and no partial group, the remaining \(\ell\) points all lie in \(X\). This is \eqref{eq:unmatched}. The exceptional tuples cost \(o(V)\) independently of \(y\). For \(j\ge t\) apply \eqref{eq:relative}, with the lower counts summing over \(y\) to at most \(d b_2\). This proves \eqref{eq:other}.
+
+For each \(y\in X\) let \(\mathcal R_y\) consist of the \((t-1)\)-sets \(F\) admitting a row \eqref{eq:unmatched} with \(y\in D\). Color each such \(F\) by one choice of \(D\) containing \(y\). Multiple choices satisfy
+\begin{equation}\label{eq:duplicates}
+                \ell H_*\le\sum_y|\mathcal R_y|+O_d(q b_2).
+\end{equation}
+Indeed if \(F,y\) have two choices, intersect the two rows to obtain a lower row with the same groups, the core and \(y\). For each choice extend such an intersection within that top row to a maximal proper closed row \(B'\). Specify \(B'\), \(y\) and one additional unmatched point of the chosen row outside \(B'\). These data determine the top row by maximality, since intersecting two possible answers would give a larger proper closed row. The lower row lies in class 2, determines \(F\), and permits at most \(d\) choices of \(y\). The extra point has at most \(q\) choices. This proves the estimate even when the number of repeated choices is large.
+
+Let \(\mathcal P_y\) consist of the \((t-2)\)-sets contained in at least two members of \(\mathcal R_y\). Let \(\mathcal P'_y\) consist of those with two extensions of different colors. Counting immediate faces gives
+\begin{equation}\label{eq:faces}
+          (t-1)|\mathcal R_y|\le m|\mathcal P_y|+\binom m{t-2}.
+\end{equation}
+For each \(y\) and each face in \(\mathcal P_y\), choose the intersection of two witnessing top rows, preferring different colors when possible. The result is a class-2 lower row with that exact group face, the core and at most \(\ell\) unmatched points including \(y\). A different-color intersection uses at most \(\ell-1\) unmatched points. Therefore
+\begin{equation}\label{eq:weighted}
+              \sum_y|\mathcal P_y|+\frac1\ell\sum_y|\mathcal P'_y|
+                             \le \ell b_2 .
+\end{equation}
+To verify the coefficient, a lower row determines the group face. If it has \(v\) unmatched points, there are at most \(v\) assignments to it, one per \(y\). For \(v=\ell\) none is a different-color assignment. For \(v\le\ell-1\), even charging \(1+1/\ell\) for each costs at most \((\ell-1)(1+1/\ell)\le\ell\). In particular \eqref{eq:weighted} also covers \(\ell=1\), when differently colored choices through the same \(y\) cannot occur.
+
+\begin{lemma}\label{lem:colors}
+There is \(c>0\) depending only on \(d,\alpha\) such that, for every \(y\in X\) and large \(n\),
+\[
+               |\mathcal R_y|-\frac m\ell|\mathcal P'_y|
+                                  \le (1-c)V .
+\]
+\end{lemma}
+\begin{proof}
+If the missing fraction of \(\mathcal R_y\) is at least \(\alpha/(16t)\), this holds directly. Otherwise give all missing sets one null color. Every nonnull color has density at most \(1-\alpha/2\) by the retention test, since the color is an \(\ell\)-subset of \(X\). This upper bound also holds for the null color. Independent vertices have disagreement probability at least \(\alpha/2\). Apply \eqref{eq:path} with \(k=t\) on the \(m\) group indices. The probability of a change across a random directed exchange is at least \(\alpha/(2(t-1))\). Removing steps touching the null color leaves probability at least \(\alpha/(4(t-1))\). The shared \((t-2)\)-face of a random exchange is uniform, so this fraction of all faces belongs to \(\mathcal P'_y\). Since \(m\binom m{t-2}/V=m(t-1)/(m-t+2)\), this proves the bound uniformly.
+\end{proof}
+
+Each special row contributes \(t\ell\) to the score on \(U\setminus S_0\). Using \eqref{eq:duplicates}--\eqref{eq:weighted} and Lemma~\ref{lem:colors} gives
+\begin{align*}
+ t\ell H_* &\le t\sum_y|\mathcal R_y|+O_d(q b_2)\\
+ &\le \ell m b_2+
+       \sum_y\left(|\mathcal R_y|-\frac{m}{\ell}|\mathcal P'_y|\right)
+         +q\binom m{t-2}+O_d(q b_2)\\
+ &\le \ell m b_2+(1-c)qV+o(qV)+o(n)b_2 .
+\end{align*}
+Including \eqref{eq:other} and charging at least \(N-2d\) for each lower row leaves at most
+\[
+                        (1-c)qV+o(qV)+o(n)b_2
+\]
+from class 2. If \(n b_2=O(qV)\), this is strictly less than the loss in \eqref{eq:pure}. If \(n b_2/(qV)\to\infty\), use the simpler estimate \(\ell H_*\le qV+O_d(q b_2)\) from \eqref{eq:duplicates}. In this case \eqref{eq:other} and \(q=o(n)\) show that all class-2 positive contributions are \(o(n)b_2\), so class 2 itself has negative score. These cases exhaust subsequences. Together with the losses from classes 1 and 3 this contradicts positivity of every deficit. Thus no fixed \(d\) can occur on an unbounded sequence. A bounded sequence of distances has a constant subsequence, completing Theorem~\ref{th:diverge}. \(\square\)
+
+
+\section{Verification and open bounds}
+
+The direct calculation in Section~\ref{sec:fano} is independent of a finite enumeration. The accompanying program \texttt{verify.py} constructs the complements as integer masks, checks every point in \eqref{eq:score} and tests the union of every unordered pair, including the diagonal. The numbers of pairs are
+\[
+      \binom{13\,744}{2}=94\,441\,896,\qquad
+      \binom{2\,138}{2}=2\,284\,453.
+\]
+The total is \(96\,726\,349\). The archived independent implementation in \texttt{evidence/lines.mjs} works on omission intersections. The counts agree with both recorded complete outputs. The archive's faster orbit check is separate.
+
+The new program also enumerates all intersection-closed families containing the compulsory rows for \(2\le n\le5\), testing all distances. Process the remaining rows in order of decreasing size. When adding a row \(I\), also add its intersections with previously chosen rows. This restores closure since intersections of previous rows were already present, and every new forced row is contained in \(I\). Earlier decisions about larger rows cannot be overturned. Each final family occurs once by making its prescribed decisions on the rows not forced earlier. The numbers of families are respectively \(1,8,545,702\,525\). For each distance the largest minimum deficit is zero. This small check exercises the strict boundary condition. It is not a proof of Theorem~\ref{th:diverge}.
+
+The asymptotic arguments are paper proofs. The sharp order in Theorem~\ref{th:size} allows a transition constant at \(d\sim c\sqrt n\) which the two bounds in \eqref{eq:interp} do not determine. The higher-dimensional constructions do not imply a sharp bound on the least possible \(d\). In particular the divergence argument, which fixes \(d\) throughout and uses constants depending on \(d\), gives no logarithmic rate.
+
+\disclosure
+\begin{thebibliography}{9}
+\bibitem{Gowers}
+W. T. Gowers, \href{https://gowers.wordpress.com/2016/02/13/func3-further-strengthenings-and-variants/}{\emph{FUNC3: Further strengthenings and variants}}, 13 February 2016, reply of 15 February 2016 at 9:43 am, final question on interchanging the quantifiers.
+\bibitem{D12}
+HopperLabs Mathematics, \emph{A common failing rank in union-closed families}, companion manuscript D12, 21 December 2026, especially §§2 and 7--13. Working preliminary edition.
+\bibitem{Singer}
+J. Singer, \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{\emph{A theorem in finite projective geometry and some applications to number theory}}, Transactions of the American Mathematical Society \textbf{43} (1938), 377--385.
+\bibitem{LW}
+L. H. Loomis and H. Whitney, \href{https://doi.org/10.1090/S0002-9904-1949-09320-5}{\emph{An inequality related to the isoperimetric inequality}}, Bulletin of the American Mathematical Society \textbf{55} (1949), 961--962.
+\bibitem{Shearer}
+F. R. K. Chung, R. L. Graham, P. Frankl and J. B. Shearer, \href{https://doi.org/10.1016/0097-3165(86)90019-1}{\emph{Some intersection theorems for ordered sets and graphs}}, Journal of Combinatorial Theory, Series A \textbf{43} (1986), 23--37.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,933 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-11.md for review status.
+\newcommand{\ArticleTitle}{The logarithmic distance to a common failing cutoff}
+\newcommand{\RunningTitle}{One cutoff for all points}
+\newcommand{\SeriesLabel}{EXTREMAL COMBINATORICS  /  UNION-CLOSED FAMILIES}
+\newcommand{\ArticleAbstract}{Consider a union-closed family on $N$ points. At a positive cutoff $r$, compare the sets of size strictly above $r$ that contain each point with the sets omitting it of size at least $r$. If every point loses this comparison, then the limit inferior of $(N-r)/\log N$ is greater than $0.31225$. At any distance $O(\log N)$ the family must have size $\exp(\Omega((\log N)^2))$. Both orders are attained. The main step is a conditional projection count on canonical generators. Fixing a largest sparse subset leads to a weight equal to the number of remaining coordinates. We pay for that weight by finding repeated extensions, except when a short trace already restricts the choice of the missing label.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad D21 \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\bn}[2]{\binom{#1}{#2}}
+\newcommand{\rt}{\mathcal R}
+\newcommand{\ppp}{\mathcal P}
+\newcommand{\rr}{\mathcal A}
+\begin{document}
+\firstpage
+\section{How close can the cutoff be?}
+
+Let $\F\subseteq 2^{U_0}$ be closed under unions, with $|U_0|=N$. For an integer $1\le r<N$ write $D=N-r$. Suppose that for every $x\in U_0$,
+\begin{equation}\label{eq:question}
+ |\{A\in\F:x\in A,\ |A|>r\}|
+   <|\{A\in\F:x\notin A,\ |A|\ge r\}| .
+\end{equation}
+These are the two distinct size tests in a question of Gowers~\cite{gowers}. The quantifier on the cutoff is important. A single $r$ must work simultaneously for the whole ground set.
+
+\begin{theorem}\label{th:lower}
+For every sufficiently large $N$, every family satisfying \eqref{eq:question} obeys
+\begin{equation}\label{eq:dist}
+ D>\frac{\log N}{1200}.
+\end{equation}
+Section~\ref{sec:constant} strengthens this distance bound. At every such distance the size satisfies
+\begin{equation}\label{eq:size}
+ \log|\F|>\frac{\log N\cdot\log(N/D)}{65536\log(2+D/\log N)}.
+\end{equation}
+\end{theorem}
+Logarithms are natural. In particular if $D\le N^{1-\epsilon}$ the numerator in \eqref{eq:size} is at least $\epsilon(\log N)^2$. No symmetry, co-singleton hypothesis or frequency assumption is needed. The constants are explicit and conservative. We leave the threshold for sufficiently large $N$ unspecified.
+
+The accompanying construction in \cite[Sections 8--9]{d15} has $D=\ee\log N+O(1)$ and $\log|\F|\sim(\log N)^2$ at every sufficiently large prescribed cutoff. Thus \eqref{eq:dist} determines the order of the least possible distance. For any fixed bound on $D/\log N$, \eqref{eq:size} requires $\log|\F|=\Omega((\log N)^2)$. In particular even a very large fixed bound on this ratio cannot reduce the logarithmic order of the size. A smaller fixed ratio need not admit examples.
+
+\subsection{Why a conditional projection is needed}
+The previous unrestricted argument \cite{d15} gives $D\log(2D)>\log N/2000$. At logarithmic distances it loses the same factor of order $\log\log N$ in the lower estimate for $\log|\F|$. This paper retains its initial rank estimate and stationary reconstruction, reproducing both below. The change is in how many incidences one can discard before reconstructing the family.
+
+An omission is the complement of an original member. In the relevant intersection-closed system, let $p$ be the generator size selected by Lemma~\ref{lem:p}, $n$ the reduced ground size and $d$ the reduced distance. A direct projection count can yield a factor $n^{-c/p}$, for a fixed $c>0$, followed by a power of $d$. For $p$ proportional to $\log n$ this gives no saving. We will instead obtain the factor
+\[
+ \max_{1\le s\le 2p}\left(\frac ds\right)^2 n^{-1/(2s)}
+\]
+against a count of repeated or lost extensions. When $s$ is small the power of $n$ is decisive. When $s$ is large the cost ratio $d/s$ replaces the whole factor $d$.
+
+\plate{\textbf{Proof in four steps.}
+First select $p$ and suppose $p\log(\ee d/p)$ is small. A conditional projection in Section~\ref{sec:charge} forces almost every extension to be unique. Sections~\ref{sec:recover}--\ref{sec:sample} turn those extensions into a common set of interchangeable groups. Sections~\ref{sec:retention}--\ref{sec:cost} bound the remaining exceptional rows, including the case of just one unmatched point. Section~\ref{sec:return} returns to the original ground.}
+
+
+\section{Omissions and canonical generators}\label{sec:normal}
+
+Replace each set by its complement in $U_0$ and retain only omissions of size at most $D$. The remaining family is nonempty and closed under intersections. Delete its common intersection from every row and from the ground, reducing $N,D$ by the same amount. Write $U,n,d$ for the reduced ground, its size and the reduced distance, and $\G$ for the reduced family. The cutoff $r=n-d$ is unchanged, $n\ge N-D$, and $\varnothing\in\G$. Removing common omitted points leaves \eqref{eq:question} unchanged at the remaining points. A reduced distance of zero would leave only the empty omission and contradict strict failure.
+
+Call the rows of $\G$ of size $d$ top rows, denoted by $\HH$, and all smaller rows lower rows, denoted by $\B$. Set
+\[
+ b=|\B|,\quad b_x=|\{B\in\B:x\in B\}|,\qquad
+ h_x=|\{A\in\HH:x\in A\}|.
+\]
+The two counts in \eqref{eq:question} become $b-b_x$ and $h_x+b_x$. Thus our hypothesis is
+\begin{equation}\label{eq:score}
+                  E(x):=h_x+2b_x-b>0\qquad(x\in U).
+\end{equation}
+For any subset of a row its closure $\cl(T)$ is the intersection of all rows containing $T$. A generator of $A$ is a set $T\subseteq A$ with $\cl(T)=A$. The least generator size is called the rank of the row. This differs from the rank cutoff $r$.
+
+\subsection{The lower rows without co-singletons}
+\begin{lemma}\label{lem:many}
+Every point lies in at least two lower rows. If $d=o(n)$, then
+\[
+                          b=\Omega((n/d)^{3/2}).
+\]
+\end{lemma}
+\begin{proof}
+If $b_x=0$, then $h_x\le1$ by intersection closure. Since $b\ge1$, this contradicts \eqref{eq:score}. In particular $d\ge2$ and the closure of each singleton is lower. Call these closures principal.
+
+Fix $x$. A top row through $x$ is distant if it contains a point $y$ for which no lower row contains both $x$ and $y$. Assign it the principal row of one such $y$. That principal row is contained in the top row and misses $x$. Two distinct distant rows cannot receive the same principal row, since their lower intersection would contain $x$ and the chosen $y$. If $b_x=1$, every top through $x$ is distant, because it is larger than the only lower row through $x$. Its assigned principal row is neither that row nor the empty row. Then $h_x\le b-2$, again impossible.
+
+Consequently no maximal lower row is principal. Indeed if $\cl(\{y\})$ were maximal lower, every lower row through $y$ would equal it. There are at least $n/(d-1)$ maximal lower rows, since they cover the ground. For a nondistant top through $x$, the maximal proper closed subsets \emph{within that top} containing $x$ cover it. Intersect with the lower rows certifying nondistance to see this. At least two such subsets are needed. Any two determine the top uniquely, since a second top containing both would produce a larger proper intersection. Hence
+\[
+ h_x\le b-\frac{n}{d-1}+\bn{b_x}{2},\qquad
+ \frac{n}{d-1}<\bn{b_x}{2}+2b_x .
+\]
+Use a point with $b_x\le(d-1)b/n$ and $n/d\to\infty$ to conclude.
+\end{proof}
+
+\subsection{Deletions cost no multiplicity}
+
+In any finite nonempty intersection-closed family, fix an order of its points. Choose the lexicographically first minimum generator of each row, writing each generator in increasing order. Call these choices canonical.
+
+\begin{lemma}\label{lem:shadow}
+The canonical generators form a downward closed family. For any selection of $f_j>0$ canonical generators of size $j\ge1$, let $D_j$ be the number of distinct sets obtained by deleting one point from those generators. Then
+\begin{equation}\label{eq:projection}
+  D_j\ge \frac{j f_j}{(j! f_j)^{1/j}},\qquad
+  f_j\le\frac{D_j}j\big((j-1)!D_j\big)^{1/(j-1)}\quad(j\ge2).
+\end{equation}
+Each deletion generates a proper lower subrow of its original row.
+\end{lemma}
+\begin{proof}
+If a subset of a chosen generator could be replaced by a smaller or equally large lexicographically earlier generator of its own closure, replace it inside the original generator. The closure remains unchanged because the two subsets belong to exactly the same closed rows. An overlap with the untouched part makes the new generator shorter. Otherwise adjoining the same untouched part preserves the lexicographic improvement. This proves canonicity of every subset. A proper subset of a minimum generator cannot generate the whole original row.
+
+For $j\ge2$ use all $j!f_j$ orderings and delete one coordinate. Each of the $j$ projections has at most $(j-1)!D_j$ possible values. For a uniform ordered list the sum of the projected entropies is at least $j-1$ times its entropy. In each projected chain rule a coordinate is conditioned on at most its original predecessors, and each coordinate occurs in $j-1$ projections. This proves
+\[
+        (j!f_j)^{j-1}\le ((j-1)!D_j)^j ,
+\]
+the projection inequality of \cite{lw,shearer} in this setting. Rearranging gives \eqref{eq:projection}. At $j=1$ the only deletion is the empty set.
+\end{proof}
+
+The key point is that distinct deletions have distinct closures by canonicity. Counting possible subsets of a lower row instead would introduce a factor exponential in $d$.
+
+\subsection{Choosing a rank in a link}
+
+The link at $x$ consists of all rows through $x$, with $x$ removed. It is intersection-closed, has $b_x$ lower rows, and its size threshold is $d-1$. We identify each link row with its original row after returning $x$.
+
+\begin{lemma}\label{lem:p}
+If $d\le n^{1/10}$ and $n$ is sufficiently large, there is an integer $2\le p\le d-1$ with
+\begin{equation}\label{eq:balance}
+                 (p/d)^p\bn np\le b\le2d^2\bn np .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $x$ minimizing $b_x$. Then $b_x\le(d-1)b/n$. The link has $b_x+h_x>b-b_x$ rows. Let $f_j$ count all its canonical generators of size $j$. The deletion sets at distinct positive levels are disjoint, and all have lower closure in the link. Thus $\sum_{j\ge1}D_j\le b_x$.
+
+Retain the positive levels with $f_j\ge b/(2d^2)$. They contain in total at least $b-b_x-1-b/(2d)\ge(1-1/d)b$ generators, by Lemma~\ref{lem:many} and the range of $d$. Dividing the first inequality of \eqref{eq:projection} by $f_j$ and averaging with weights $f_j$ shows that some retained $p$ satisfies
+$p/(p!f_p)^{1/p}\le d/n$. In particular $f_p\ge(np/d)^p/p!$, and retention implies the upper bound of \eqref{eq:balance}. Another use of \eqref{eq:projection} gives
+\[
+ b\ge\frac{n}{d-1}D_p
+     \ge\frac n{d-1}\frac p{p!}(p!f_p)^{(p-1)/p}
+     \ge\frac d{d-1}\frac{(np/d)^p}{p!}.
+\]
+This gives the lower bound. At $p=1$ the upper bound would give $b\le 2d^2n\le2n^{6/5}$, contradicting $b=\Omega(n^{27/20})$ from Lemma~\ref{lem:many}.
+\end{proof}
+
+\subsection{A quantitative rank target}
+Set $\xi=1/1024$ and $H=\log n$. We prove that, for sufficiently large $n$ with $d\le n^{1/10}$, every $p$ as in Lemma~\ref{lem:p} satisfies
+\begin{equation}\label{eq:target}
+                         p\log(\ee d/p)>\xi H.
+\end{equation}
+For the rest of the proof until Section~\ref{sec:return}, suppose the reverse inequality holds. We use uniform estimates under this assumption. Since $v\log(\ee d/v)$ increases on $[1,d]$, we have
+\begin{equation}\label{eq:slack}
+ p\le\xi H,\quad d\le n^\xi,\quad
+ (d/p)^p\le n^\xi,\quad
+ \sum_{i\le 2p}\bn di\le n^{2\xi}.
+\end{equation}
+For the last bound use $\sum_{i\le a}\binom di\le(\ee d/a)^a$ at $a=2p\le d$, by multiplying each term by $(a/d)^{i-a}\ge1$. If $2p>d$, use $2^d\le\exp(2p)$.
+
+Two uniform bounds will be useful. If $1\le s\le2p$, then $s\log(d/s)\le 2\xi H$. For $s\le p$ use monotonicity of $s\log(\ee d/s)$, and for larger $s$ use $s\le2p$ and $\log(d/s)\le\log(d/p)$ when the latter comparison is needed. Hence
+\begin{equation}\label{eq:rho}
+ \rho:=\max_{1\le s\le2p}(d/s)^2 n^{-1/(2s)}
+     \le \exp\left(-\frac{1/2-4\xi}{2\xi}\right)<\frac1{100}.
+\end{equation}
+For $1\le j\le p$ we also have
+\begin{equation}\label{eq:smallfactor}
+ \frac dj n^{-1/(17j)}
+ \le \exp\left(-\frac{1/17-\xi}{\xi}\right)<\frac1{100}.
+\end{equation}
+These inequalities require small constants only. Neither factor must tend to zero.
+
+For later use, when $p\le q\le d$, the upper bound in \eqref{eq:balance} gives
+\begin{equation}\label{eq:qfactor}
+              \frac{q!\,b}{n^q}\le 2d^2(d/n)^{q-p}.
+\end{equation}
+The lower bound gives $\sum_{i\le p}\binom ni\le 2\binom np\le 2n^\xi b$. Counting full subsets of a row by $2^d$ in place of the last estimate in \eqref{eq:slack} could be far more expensive.
+
+
+\section{A conditional count of invisible points}\label{sec:charge}
+
+\subsection{What a repeated extension costs}
+For a lower row $B$ and a point $z$ assign an image $(A,z)$ if $z\notin B$, $B\cup\{z\}$ is contained in some row, and $\cl(B\cup\{z\})=A$ is a top row. All $nb$ input pairs are counted, including those without any image. Call a point $z$ on $A$ \emph{visible} if $(A,z)$ has a preimage. A \emph{coatom} of $A$ is a maximal proper closed subrow of $A$. Visibility means exactly that some coatom misses $z$. Any preimage extends inside $A$ to such a coatom, and any such coatom is itself a preimage. Thus a unique preimage is a coatom.
+
+Let $E$ be $nb$ minus the number of visible top incidences. It counts pairs with no image plus the excess multiplicities over one at visible incidences. At most $E$ top incidences have multiple preimages, and at most $2E$ input pairs fail to be unique preimages. Set
+\[
+ Z=\{y:b_y>b n^{-3/4}\},\qquad |Z|\le d n^{3/4}.
+\]
+Call a point outside $Z$ ordinary, and let $J$ count invisible ordinary top incidences. Summing \eqref{eq:score} over ordinary points gives
+\begin{equation}\label{eq:E}
+                          E\le J+|Z|b+2db.
+\end{equation}
+An invisible ordinary point leaves no input pair to count. Bounding $J$ is the principal obstacle.
+
+\begin{lemma}[Conditional projection]\label{lem:charge}
+Under \eqref{eq:balance} and the assumed failure of \eqref{eq:target},
+\begin{equation}\label{eq:J}
+ J\le O\!\left(n^{-1/4+5\xi}\right)nb+\rho(3E+J).
+\end{equation}
+In particular $E+J\le n^{-6/25}nb$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+For an invisible incidence $(A,y)$ a generator of $A$ in the link at $y$ also generates $A$ in the original system. Otherwise its original closure lies in a coatom of $A$. Every coatom contains $y$, contradicting generation after adjoining $y$. Choose canonical generators separately in each link. Denote the generator of $A$ there by $W$ and its size by $j$.
+
+\smallskip
+\noindent\textbf{Discarding the extreme ranks.}
+For $j\le p$ there are at most $d\sum_{i\le p}\binom ni\le2dn^\xi b$ incidences, using generation in the original system. For a fixed $y$ and $j\ge2p+1$, let $D_{y,j}$ count the distinct one-point deletions from the relevant $W$'s. They are canonical lower generators in that link, so $\sum_jD_{y,j}\le b_y$. Write $q=j-1\ge2p$. By \eqref{eq:projection} and \eqref{eq:qfactor}, the count at this $y,j$ is at most
+\[
+ \frac{nD_{y,j}}j
+       \left(\frac{q!\, b}{n^q}\right)^{1/q}
+ \le 2d^2(d/n)^{1/2} n D_{y,j}.
+\]
+Summing uses $\sum_y b_y\le db$. Both extreme ranks are covered by the error term of \eqref{eq:J}. We are left with
+\begin{equation}\label{eq:middle}
+                         p\le q=j-1\le2p-1 .
+\end{equation}
+
+\smallskip
+\noindent\textbf{Restricting multiplicity across links.}
+For any $q$-set $R$ in the indicated size range let $L_R$ be the number of ordinary $y$ for which $R$ is the canonical generator of a lower row in the link at $y$. There is at most one such row for each pair $(R,y)$, and $\sum_R L_R\le db$ across all these sizes. Retain $R$ if $L_R\le n^{1/4}$. Omit from the top count every incidence whose $W$ has a nonretained deletion. Each of at most $db n^{-1/4}$ nonretained sets extends to at most $n$ possible $W$. Invisibility implies that $W$ determines $A$ globally. Then $A$ gives at most $d$ choices for $y$. The cost is at most
+\begin{equation}\label{eq:discard}
+                           d^2 n^{3/4} b.
+\end{equation}
+This argument uses global generation only for the top. The lower link generator $R$ might fail to generate its row without $y$.
+
+\smallskip
+\noindent\textbf{Conditioning on a largest sparse subset.}
+Fix $y,q$. Let $\rt_{y,q}$ be the retained canonical $q$-element generators of lower link rows. For any set $T$ with $|T|\le q$, put $s=q-|T|$ and
+\[
+       D_{y,q}(T)=s!\,|\{R\in\rt_{y,q}:T\subseteq R\}|.
+\]
+The factorial counts ordered completions. Call $T$ sparse for $(y,q)$ if
+\begin{equation}\label{eq:sparse}
+                        D_{y,q}(T)\le n^{s-1/2}.
+\end{equation}
+For ordinary $y$ the empty set is sparse. Indeed $q!\,b_y/n^q\le2d^2 n^{-3/4}$ by \eqref{eq:qfactor}. No retained $R$ itself is sparse. On the other hand for fixed $T,q$,
+\begin{equation}\label{eq:nonsparse}
+     \sum_{y\ \mathrm{ordinary}} D_{y,q}(T)\le n^{s+1/4}.
+\end{equation}
+There are at most $n^s$ ordered completions, each retained $R$ being present in at most $n^{1/4}$ links. It follows that at most $n^{3/4}$ ordinary labels $y$ can fail the sparse test for this $T,q$.
+
+For every retained lower incidence $(B,y)$ in the range \eqref{eq:middle}, choose a largest sparse subset $T$ of its canonical link generator $R$, breaking ties by a common fixed ordering of subsets. Give it weight $s(B,y)=q-|T|$, lying between $1$ and $q$. Make the same choice among subsets of size at most $q$ of each remaining $W$ of size $q+1$. All its $q$-subsets are retained canonical generators, so the chosen sparse subset again has size less than $q$.
+
+The decisive consistency is that \emph{every deletion from $W$ outside $T$ chooses exactly $T$}. It remains available, and every competitor in that deletion was already compared inside $W$. Both the sparse predicate and the tie order are unchanged.
+
+Group the surviving $W$'s by $y,q,T$ and remove $T$ from each. The resulting $(s+1)$-sets have, say, $D'$ distinct one-point deletions. Restoring $T$ to those deletions gives lower generators all choosing $T$. Thus $s!D'\le n^{s-1/2}$, and \eqref{eq:projection} on the smaller sets bounds the number of $W$'s in this group by
+\[
+       \frac{D'}{s+1}(s!D')^{1/s}
+           \le \frac{D'}{s+1}n^{1-1/(2s)} .
+\]
+The projection estimate itself works for every collection of distinct sets, by the same ordered-list proof. For fixed $y$ no lower row is counted in distinct groups, since it has a unique canonical link generator, size and chosen sparse subset. Summing gives a bound for the surviving incidences.
+\begin{equation}\label{eq:conditioned}
+   \sum_{B,y}\frac{n}{s(B,y)+1} n^{-1/(2s(B,y))}
+       \le \frac{\rho n}{d^2}\sum_{B,y}s(B,y).
+\end{equation}
+The sums run over all retained lower incidences used to define the weights. Even an unused lower generator can be included on the right.
+
+\smallskip
+\noindent\textbf{Paying for the weights.}
+We claim
+\begin{equation}\label{eq:pay}
+       n\sum_{B,y}s(B,y)
+           \le 3d^2 E+d^2J+d^3 n^{3/4} b\sum_{i\le2p}\bn di.
+\end{equation}
+Consider all triples $(B,y,z)$ in the sum, allowing each of the $n$ possible $z$ and attaching weight $s=s(B,y)$. We count them by their image at $z$.
+
+\begin{enumerate}
+\item If $(B,z)$ fails to be a unique preimage, charge at most $d$ labels $y$ and weight at most $d$ to each of at most $2E$ pairs. The cost is at most $2d^2E$.
+\item Otherwise let $A=\cl(B\cup\{z\})$ be the top. If $y$ is invisible on $A$, charge $(A,y)$ in $J$. There are at most $d$ possible $z$, each determining $B$ by uniqueness. This costs at most $d^2J$.
+\item Assume $y$ is visible. Pick a coatom $B'$ of $A$ missing $y$ by a fixed rule. It differs from $B$ since $y\in B$. It contains $z$ since $B$ is the only coatom missing $z$. Let $R$ denote the canonical generator at $(B,y)$.
+
+Every $w\in R\setminus B'$ gives a repeated incidence $(A,w)$. One preimage is $B'$. For another, put
+\[
+               C=\cl\big((R\setminus\{w\})\cup\{y\}\big).
+\]
+Minimum generation in the link implies $C\subsetneq B$. Now $\cl(C\cup\{z\})$ is proper in $A$, since otherwise $(C,z)$ is a second preimage at $z$. Extend this closure to a coatom of $A$. The coatom contains $y$, hence differs from $B'$. It misses $w$, because $R\cup\{y,z\}$ generates $A$. This supplies the second preimage.
+
+If $|R\setminus B'|\ge s$, charge the weight to $s$ different repeated labels on $A$. Each repeated incidence receives at most $d^2$ charges, since $y,z$ are on $A$ and $z$ determines $B$ once $A$ is fixed. The cost is at most $d^2E$.
+\item In the remaining case $T'=R\cap B'$ has size larger than the largest sparse subset of $R$. Therefore $T'$ fails \eqref{eq:sparse}. Record the lower row $B'$, the generator size $q$, the subset $T'\subseteq B'$ of size at most $2p$, and an ordinary label $y$ for which the test fails. By \eqref{eq:nonsparse} the last choice costs at most $n^{3/4}$. The top is recovered as $\cl(B'\cup\{y\})$, since $B'$ is a coatom missing $y$. There are at most $d$ choices for $z$ and then $B$ is unique. Counting the at most $d$ choices for $q$ and the weight at most $d$ gives the final term of \eqref{eq:pay}.
+\end{enumerate}
+
+Combining \eqref{eq:conditioned} and \eqref{eq:pay}, and restoring \eqref{eq:discard} and the extreme ranks, gives \eqref{eq:J} by \eqref{eq:slack}. For example the last term of \eqref{eq:pay} is bounded by $n^{3/4+5\xi}b$ even before multiplication by $\rho/d^2$. With \eqref{eq:E}, $\rho<1/100$ permits absorption of both unknown incidence counts. Finally $1/4-5\xi>6/25$, giving the stated bound.
+\end{proof}
+
+
+\section{Most extensions have the same rank}\label{sec:recover}
+Call a top row clean if it contains an ordinary point, each of its ordinary points has a unique preimage, and each point on it from $Z$ is invisible. A clean top of global rank $t=p+1$ will be called regular.
+
+\begin{lemma}\label{lem:regular}
+At least $(1-\lambda)nb$ input pairs point uniquely to ordinary incidences on regular tops, where $\lambda=n^{-1/5}$.
+\end{lemma}
+\begin{proof}
+First require only clean tops. At most $|Z|b$ inputs use a point in $Z$, and at most $2E$ fail uniqueness or have no image. Every other input landing on a nonclean row witnesses a row with an invisible ordinary point, a repeated label or a visible point in $Z$. The number of such rows is at most $J+E+|Z|b$, each receiving at most $d$ unique inputs. The resulting exceptional fraction is at most $n^{-23/100}$ by Lemma~\ref{lem:charge} and \eqref{eq:slack} for large $n$.
+
+The complements in a clean top of its coatoms partition its ordinary points into nonempty parts. Indeed an ordinary point is missed by exactly one coatom and a heavy point by none. A subset generates the top precisely when it meets every part. A lower row obtained by deleting a part of a clean top of rank $j$ has rank $j-1$. Any generator must meet the remaining parts since it would otherwise lie inside a different coatom. Conversely a transversal of those parts, with one representative of the deleted part, generates the top. Its closure before that last addition must be the designated coatom by uniqueness of the preimage.
+
+The tops of rank at most $p$ account for at most $2dn^\xi b$ incidences by \eqref{eq:slack} and the bound following \eqref{eq:qfactor}. For the higher ranks let $b_+$ count lower rows of rank at least $p+1$ and let $H_+$ count tops of rank at least $p+2$. The preceding paragraph implies
+\[
+                   nb_+\le dH_++n^{-23/100}nb.
+\]
+Apply \eqref{eq:projection} separately to each canonical top rank $j\ge p+2$. The numbers of distinct deletions sum to at most $b_+$. Thus
+\[
+ \frac{dH_+}{n}\le b_+
+     \max_{p+2\le j\le d}
+       \frac dj\left(\frac{(j-1)!\,b}{n^{j-1}}\right)^{1/(j-1)} .
+\]
+An empty maximum means zero. Write $q=j-1\ge p+1$. By \eqref{eq:qfactor} the expression under the root is at most $2d^2(d/n)^{q-p}\le n^{-(1-4\xi)(q-p)}$ for large $n$. Since $(q-p)/q\ge1/(p+1)$, the maximum is bounded by
+\[
+ (d/p)n^{-(1-4\xi)/(p+1)}\le (d/p)n^{-1/(17p)}<1/100
+\]
+by \eqref{eq:smallfactor}. Hence $b_+\le2 n^{-23/100}b$. Adding back the exceptional inputs to clean tops and both excluded rank ranges costs less than $\lambda nb$ for large $n$.
+\end{proof}
+
+For convenience let $L=4d$ in the next section. The losses in reconstructing the partition will satisfy
+\begin{equation}\label{eq:smallerr}
+                       L^9\lambda=O(n^{9\xi-1/5})=o(n^{-3/16}).
+\end{equation}
+
+\section{A stationary law recovers the groups}\label{sec:sample}
+
+\subsection{A lower row remembers its parts}
+
+Let $A$ be regular. The unique preimage $B_x$ of $(A,x)$ at an ordinary point is maximal proper in $A$. A larger proper subrow containing $B_x$ must still omit $x$ and would give a second preimage. Conversely any maximal proper subrow missing $x$ gives a preimage. The complements within $A$ of all maximal proper subrows thus partition $A\setminus Z$ into nonempty parts, leaving $K_A=A\cap Z$ in every maximal subrow. A subset generates $A$ precisely when it meets every part, since every proper closed subrow is contained in a maximal one. Global rank $t$ implies exactly $t$ parts.
+
+If $B=A\setminus P_0$ deletes one part, its minimum generators are exactly the transversals of the other $p$ parts. Each generator must meet each such part, since otherwise it lies in the corresponding maximal subrow of $A$ missing that part. Conversely for a transversal $R$ and $x\in P_0$, $R\cup\{x\}$ generates $A$, and $\cl(R)\subseteq B$ is a preimage at $x$. Uniqueness implies $\cl(R)=B$.
+
+Consequently the parts of $B$ are intrinsic. The points in no minimum generator form $K_B=K_A$. Two remaining distinct points are in the same part if and only if no minimum generator contains both. These tests do not depend on a choice of regular completion.
+
+\subsection{Why reciprocal weights are necessary}
+
+Let $\CC$ be the lower rows obtained by deleting a part of some regular row. Since every lower row supplies at most $n$ pairs, $|\CC|\ge(1-\lambda)b$. For $B\in\CC$ put $g(B)=d-|B|$. A state consists of $B$ and a uniform ordering $P_1,\ldots,P_p$ of its intrinsic parts. Give each state probability
+\begin{equation}\label{eq:stationary}
+         \frac{1}{p!\,g(B)\,\sum_{C\in\CC}1/g(C)} .
+\end{equation}
+Sample a fresh independent uniform point $x$. If $(B,x)$ is a pair with an ordinary label and a unique preimage on a regular top, let $A=B\sqcup P_0$ be its regular completion and replace the state by
+\begin{equation}\label{eq:update}
+                       (A\setminus P_1,\ P_2,\ldots,P_p,P_0).
+\end{equation}
+Otherwise leave it unchanged. Call the former outcome successful.
+
+\begin{lemma}\label{lem:rotate}
+The state law \eqref{eq:stationary} is stationary. The probability of a failed step is at most $L\lambda$. There are a set $S\subseteq Z$ and an integer $\ell\ge1$ with
+\begin{equation}\label{eq:equality}
+                    d=|S|+t\ell
+\end{equation}
+such that, with probability at least $1-L^2\lambda$ under \eqref{eq:stationary},
+\[
+            (K_B,g(B),|P_1|,\ldots,|P_p|)=(S,\ell,\ell,\ldots,\ell).
+\]
+At most $L^4\lambda b$ lower rows fail to have these data.
+\end{lemma}
+\begin{proof}
+For each regular $A$ and fixed ordering $(P_0,\ldots,P_p)$ of all its parts, every $x\in P_0$ gives the same update. There are $g(B)=|P_0|$ such points. Consequently the total probability of that ordered successful outcome is
+\[
+                  \frac1{n p!\sum_{C\in\CC}1/g(C)} ,
+\]
+independent of the part sizes. Cyclic rotation of the ordered parts bijects successful outcomes and changes their old state into their new state. The incoming and outgoing success masses at each state agree. Failures stay in place. This proves stationarity. At most $\lambda nb$ pairs are unsuccessful, and $\sum_{C\in\CC}1/g(C)\ge(1-\lambda)b/d$, proving the failure bound $d\lambda/(1-\lambda)\le L\lambda$.
+
+On success the numerical entries of the displayed data rotate one position to the left, and the residual set stays the same. Run $p$ updates using independent fresh points. By stationarity and a union bound all steps succeed except with probability at most $pL\lambda\le L^2\lambda$. On that event the ordered terminal parts contain the sampled points in their original order. The terminal lower row is the closure of the points by the transversal property. Its intrinsic parts are recovered and ordered by those points. Undoing the numerical rotations recovers the initial data.
+
+The predictor just described uses only fresh points, independently of the initial state. Give it an arbitrary value where reconstruction fails. Its probability of correctness is at most the mass of the largest atom of the initial data, proving concentration at a single value. By \eqref{eq:smallerr}, there is a successful single step whose initial and terminal data both take this value. The numerical tuple is invariant under one rotation, so all its entries equal an integer $\ell\ge1$. This gives \eqref{eq:equality}. Finally the uniform law on $\CC$ has density at most $d$ relative to the reciprocal-weight law, and at most $\lambda b$ lower rows lie outside $\CC$. This gives the asserted uniform count.
+\end{proof}
+
+\subsection{Local parts coincide across rows}
+
+Call the data in Lemma~\ref{lem:rotate} prevalent. Starting in the stationary law, run $t=p+1$ updates. With probability at least $1-L^3\lambda$ the data start prevalent and all steps succeed. The first $p$ fresh points generate a prevalent lower row. The last point completes them to a transversal of a regular top with core $S$ and equal part sizes. Call a $t$-tuple \emph{successful} if it is a transversal of some regular top with $K_A=S$ and every part of size $\ell$. This definition requires no compatibility with an initial state. The successful run just constructed implies this event on the fresh points alone, so the same lower probability bound holds for independent uniform samples.
+
+If one entry of a successful tuple changes and the new tuple succeeds too, every unchanged entry keeps its part. Indeed the two top rows have the same intrinsic lower row obtained as the closure of the common entries. Its partition was recovered above.
+
+For each $x$ and $\ell$-set $P'$ containing $x$, let $q_x(P')$ be the conditional probability of success with first part $P'$ given the first point $x$. Resample the other $p$ entries one at a time, keeping the first. Each intermediate tuple is uniform before conditioning on $x$. A union bound over the $p+1$ tuples gives probability at least $1-L^4\lambda$ that all succeed. The two endpoint lists of companions are independent conditional on $x$ and have the same first part on this event. Thus
+\begin{equation}\label{eq:agreement}
+    \frac1n\sum_x\max_{P'}q_x(P')\ge
+    \frac1n\sum_x\sum_{P'}q_x(P')^2\ge1-L^4\lambda .
+\end{equation}
+For any $x,y\in P'$, one has $q_x(P')=q_y(P')$. Either representative completes the same transversal with the same ordered list of companions. Consequently the sets $P'$ with $q_x(P')>1/2$ for some $x\in P'$ are disjoint. Call these the initial groups. They avoid $Z$ and leave at most $2L^4\lambda n$ points uncovered by \eqref{eq:agreement}.
+
+The chance of success with a first part of conditional mass at most $1/2$ is bounded by
+$2\E_x\sum_{P'}q_x(P')(1-q_x(P'))\le2L^4\lambda$. By symmetry and a union bound, a random $t$-tuple succeeds with all parts among the initial groups except with probability at most $L^6\lambda$. Deleting its last coordinate gives the corresponding assertion for $p$ entries. Conditioning on meeting distinct initial groups gives uniform subsets of groups by equal size. This conditioning costs at most a factor two in error probability, since the successful event already forces distinct groups. Thus all but a fraction $2L^6\lambda$ of the $t$-subsets give top rows on adjoining $S$, and the same holds for $p$-subsets giving lower rows.
+
+Write $\B_*$ for the prevalent lower rows whose parts are initial groups, and $R=b-|\B_*|$. Each prevalent lower row has exactly $\ell^p$ minimum generators. Two different rows never share a generator. Conditioning $p$ independent points on distinctness costs at most a factor two on error probabilities. Hence
+\[
+ (1-2L^6\lambda)\bn np\le\ell^p|\B_*|\le\bn np .
+\]
+The other prevalent rows account for at most $2L^6\lambda\binom np$ generators. Together with Lemma~\ref{lem:rotate} these estimates imply
+\begin{equation}\label{eq:R}
+        R\le L^9\lambda b,\qquad
+        \left|\frac{b\ell^p}{\binom np}-1\right|\le L^9\lambda
+\end{equation}
+for all sufficiently large $n$. To see the upper estimate on $b$, count all prevalent rows, using $(1-L^4\lambda)b\ell^p\le\binom np$.
+
+
+\section{Retesting candidate groups}\label{sec:retention}
+
+Put $\delta=n^{-1/16}$. For every $\ell$-set $D'$ outside $S$, test the proportion of $p$-sets $F$ of the initial groups satisfying
+\begin{equation}\label{eq:test}
+                    S\cup\bigcup F\cup D'\in\HH.
+\end{equation}
+Retain every candidate with success proportion at least $1-\delta$, including candidates outside the initial list.
+
+Write $m_0$ for the number of initial groups. Equations~\eqref{eq:smallerr} and \eqref{eq:agreement} imply $m_0\ell/n=1-o(n^{-3/16})$. For a uniform initial group $D'$, independent of $F$, failure occurs with probability $o(n^{-3/16})$. Indeed $F$ includes $D'$ with probability $p/m_0$, which is negligible by \eqref{eq:slack}. Otherwise their union is a uniform $t$-selection to which the estimate after \eqref{eq:agreement} applies. Thus all but a fraction $o(n^{-1/8})$ of the initial groups qualify.
+
+Distinct qualifying sets cannot overlap. If two did, a proportion at least $1-2\delta$ of the $F$ would succeed for both. Both candidates are disjoint from those selected groups by size. Intersecting the two top rows gives a lower row consisting of $S$, the selected groups and the fixed nonempty proper intersection of the two candidates. Distinct selections yield distinct lower rows, since we can remove the same fixed intersection and $S$ to recover the selected groups. These lower rows have size larger than $|S|+p\ell$. Yet there are $(1+o(1))b$ choices of $F$, by \eqref{eq:R} and
+\[
+ \bn{m_0}p=(1+o(1))\bn np/\ell^p .
+\]
+The latter estimate uses the coverage and $p^2/m_0=o(1)$. All but $o(b)$ lower rows have size $|S|+p\ell$ by Lemma~\ref{lem:rotate}. This is a contradiction.
+
+Let $m$ be the number of retained groups, $W$ their union, and put
+\[
+ X=U\setminus(S\cup W),\qquad q=|X|,\qquad
+ V=\bn mp,\qquad N'=n-|S|=\ell m+q.
+\]
+Here $q$ denotes the unmatched count for the remainder of the proof. The comparisons we need are
+\begin{equation}\label{eq:retained}
+ \begin{gathered}
+ q\le n^{7/8},\qquad m\sim n/\ell,\qquad
+       |b/V-1|\le n^{-1/9},\\
+ b_{\rm other}\le n^{-1/9}V,\qquad
+ \text{fraction missing among pure $p$- or $t$-selections}\ \le n^{-1/9}.
+ \end{gathered}
+\end{equation}
+A pure selection gives a row consisting of $S$ and the selected groups. Here $b_{\rm other}$ counts lower rows which are not pure $p$-selections.
+
+Indeed the two lists differ by a fraction $o(n^{-1/8})$ because a new group can use only points outside the retained initial groups. This gives $q=o(n^{7/8})$. Uniform selection from either list, conditioned on selecting common groups, is uniform on that common list. Conditioning fails with probability $o(t n^{-1/8})$ for either set of $t$ choices, and the same holds for $p$ choices. This transfers both densities as well as every coverage test \eqref{eq:test} to the new list, with error $o(n^{-1/9})$, since $t\le1+\xi H$. The product formula gives
+\[
+ \frac{\binom mp}{\binom np/\ell^p}
+      =1+O\!\left(\frac{p(q+|S|)}n+\frac{p^2}m\right)
+      =1+o(n^{-1/9}).
+\]
+Combine this with \eqref{eq:R} for the estimates involving $b$ and $b_{\rm other}$. Each retained group now succeeds on at least a fraction $1-2\delta$ of the new $p$-selections. Every $\ell$-subset of $X$ succeeds on at most $1-\delta/2$, since it did not qualify on the initial list.
+
+\section{The score of the exceptional rows}\label{sec:cost}
+
+Sum the deficits \eqref{eq:score} over all points outside $S$. A top row $A$ contributes $|A\setminus S|$, and a lower row $B$ contributes $2|B\setminus S|-N'$. Call a group partial in a row if that row meets the group without containing it. Split the rows in this order.
+\begin{enumerate}
+ \item A \emph{partial} row has at least one partial group.
+ \item A \emph{missing} row has no partial group and misses a point of $S$. It may meet $X$.
+ \item An \emph{unmatched} row has no partial group, contains $S$ and meets $X$.
+ \item A \emph{pure} row consists of $S$ and whole groups only.
+\end{enumerate}
+Let $b_{\rm P},b_{\rm M},b_{\rm X},b_0$ be their respective lower counts. Each of the first three is at most $n^{-1/9}V$ by \eqref{eq:retained}, and $b_0\ge(1-n^{-1/9})V$ by the density of pure $p$-sets.
+
+\subsection{Partial and missing rows}
+
+Split the partial class by its first partial group $G$ in a fixed order and the least point $z$ of that group present. Each restriction is closed under intersections. Earlier groups are full or absent, and $z$ persists while at least one point of $G$ remains missing. For every top row in the restriction there is a smaller row there. Indeed intersect it with any pure top containing $G$, available by the coverage test. The intersection still belongs to the restriction and is proper because the two tops have equal size and are distinct. Thus a top never has an empty generator in this restriction, even without any singleton requirement.
+
+Within a given restriction let $f_j$ count the tops of canonical rank $j$. For $1\le j\le p$ sample $j$ independent uniform points. Except with probability
+$O(j(q+|S|+\ell)/n+j^2/m)\le n^{-1/10}$, the points represent distinct groups other than $G$. Conditional on this, complete these groups uniformly to $p$ groups other than $G$. The completed set is uniform by symmetry. Averaging over both the initial sample satisfying this condition and its completion, with probability at least $1-3\delta$ the result together with $G$ and $S$ is a pure top. If any partial top in the restriction contained the sampled points, its intersection with this pure top would be a proper lower row in the restriction still containing the sample. Thus the sample cannot generate that partial top there. All $j!$ permutations of any canonical size-$j$ generator are excluded on success. Hence $j! f_j\le4\delta n^j$.
+
+The missing class is itself closed under intersections. It is empty for $S=\varnothing$ and otherwise contains the empty row. For $j\le p$ the same argument completes the sampled groups to any $t$ distinct groups, with no prescribed group. Density gives the same bound $j! f_j\le4\delta n^j$. The intersection of a missing top with the pure completion is a smaller row still missing a point of $S$ and containing every sampled point.
+
+Take canonical generators within each restriction separately. If it has $B_0$ lower rows, let $D_j$ count the distinct deletions at top rank $j$, so $\sum_j D_j\le B_0$. For $1\le j\le p$, since $4\delta\le n^{-1/17}$ for large $n$, \eqref{eq:projection} and \eqref{eq:smallfactor} give
+\[
+                  d f_j\le nD_j(d/j)(4\delta)^{1/j}
+                           \le nD_j/100.
+\]
+For $j\ge p+1$ put $v=j-1\ge p$. Here $D_j\le B_0\le n^{-1/9}V\le n^{-1/9}\binom np$. Using the other projection estimate yields
+\[
+ d f_j\le nD_j\frac dj
+       \left(n^{-1/9}(d/n)^{v-p}\right)^{1/v}
+       \le nD_j(d/p)n^{-1/(9p)}
+       \le nD_j/100 .
+\]
+Indeed $\big(1/9+(1-\xi)(v-p)\big)/v\ge1/(9p)$ for $v\ge p$. Sum the estimates against $D_j$. The cost is at most $nB_0/100$ including every rank. This avoids a separate factor for the number of ranks. Each lower row contributes at most $-(N'-2d)$, where $N'-2d\sim n$. Summing the disjoint restrictions proves that the partial and missing classes each contribute nonpositively.
+
+\subsection{The pure rows pay for unmatched points}
+
+Project the pure rows to an intersection-closed family $\rr$ of subsets of the $m$ group indices of size at most $t$. Set $\rr_i=\{A\in\rr:|A|=i\}$, $M_i=\binom mi-|\rr_i|$, $u_0=M_p=o(V)$ and
+\[
+               S_t=t|\rr_t|-\sum_{i<t}(m-2i)|\rr_i| .
+\]
+We show $S_t\le0$ uniformly as $t$ grows. A missing $i$-set lies in at most one present immediate extension. Therefore
+$(m-i-1)M_i\le(i+1)M_{i+1}$. Let $\Lambda$ count incidences of present $p$-sets in missing $t$-sets. Then $tM_t\ge(m-t)u_0+\Lambda$. The complete family through size $t$ has zero score by toggling one point. Subtracting that score gives
+\begin{equation}\label{eq:puremissing}
+ S_t\le-(t-2)u_0-\Lambda+\sum_{i\le t-2}(m-2i)M_i
+                         \le O(t)u_0-\Lambda .
+\end{equation}
+Indeed each step to a lower missing count costs at most a factor $t/(m-t)$, so the sum is bounded by a geometric series.
+
+Join two $p$-sets by an edge if they differ by one exchange. Choose independent uniform endpoints and a uniformly random shortest path between them. Each step, conditional on its existence, is a uniform directed edge by symmetry. There are at most $p$ steps. Thus for any coloring,
+\begin{equation}\label{eq:path}
+  \Pr(\text{different endpoint colors})\le
+                   p\,\Pr(\text{a uniform directed edge changes color}).
+\end{equation}
+For the colors present and missing, the endpoint disagreement is $2u_0(V-u_0)/V^2$. The graph has degree $p(m-p)$, giving at least $(m-p)u_0(1-u_0/V)$ undirected crossing edges. Grouping them by the union of the two vertices gives at most $p(u_0+\Lambda)$ edges. For a present union use the unique possible present extension of a missing facet. For a missing union use the incidence with a present facet counted by $\Lambda$. Either incidence yields at most $p$ crossings. Since $p^2=o(m)$ and $u_0=o(V)$, \eqref{eq:puremissing} gives $S_t\le0$, including when $u_0=0$.
+
+The contribution on the actual points outside $S$ is
+\begin{equation}\label{eq:pure}
+                 \ell S_t-q b_0\le-(1-n^{-1/9})qV .
+\end{equation}
+If $q=0$, the three classes considered already contradict the positive sum. Assume henceforth $q\ge1$.
+
+\subsection{Unmatched tops and duplicate extensions}
+
+The special unmatched tops have the form
+\begin{equation}\label{eq:special}
+                  S\cup\bigcup F\cup D',\qquad
+            |F|=p,\quad D'\subseteq X,\quad |D'|=\ell .
+\end{equation}
+Here and below $F$ consists of retained groups. Let $H_*$ count these special tops. The number of remaining unmatched tops is at most
+\begin{equation}\label{eq:other}
+                     dq b_{\rm X}+2q\bn m{p-1}.
+\end{equation}
+To see this fix $y\in X$ and take the unmatched rows containing $y$. This is an intersection-closed family with, say, $B_y$ lower rows. A minimum generator uses no point of $S$ or $y$, and at most one representative of any group. If it uses another unmatched point, remove that point. The remaining generator has lower closure, and the lower row plus the removed point determine the top by closure. This gives at most $qB_y$ tops. Otherwise the generator uses only group representatives. A top containing $S$ and $y$ has room for at most $p$ groups. A generator meeting $p$ groups forces \eqref{eq:special}, and generators of size at most $p-1$ give at most $\sum_{j<p}\binom mj\le2\binom m{p-1}$ tops, since all representatives of a fixed group impose exactly the same closure condition in the restriction. Summing over $y$, with $\sum B_y\le d b_{\rm X}$, proves \eqref{eq:other}.
+
+For each $y\in X$ let $\rt_y$ consist of the $p$-sets $F$ admitting \eqref{eq:special} with $y\in D'$. Color each such $F$ by one choice of $D'$ through $y$. Then
+\begin{equation}\label{eq:dup}
+              \ell H_*\le\sum_y|\rt_y|+d q b_{\rm X}.
+\end{equation}
+Indeed when $F,y$ have multiple choices, for each duplicate intersect its top with a different choice and extend that intersection inside the chosen top to a maximal proper closed row. It contains the core, exactly the specified groups and $y$. It is unmatched and lower. Adjoin one further unmatched point of the chosen top outside it. These two data determine the top, since two different answers would have a larger proper closed intersection. The lower row determines $F$ and allows at most $d$ choices of $y$. The extra point has at most $q$ choices. This proves the bound even for large multiplicities.
+
+\subsection{A smaller intersection pays for a color change}
+
+Let $\ppp_y$ consist of the $(p-1)$-sets contained in two or more members of $\rt_y$. Write $\ppp'_y$ for those with two extensions of different colors. Counting immediate faces with multiplicity gives
+\begin{equation}\label{eq:faces}
+                    p|\rt_y|\le m|\ppp_y|+\bn m{p-1}.
+\end{equation}
+For every such repeated face and $y$ choose the intersection of two witnessing special tops, using different colors when possible. The resulting lower row has exactly that face of groups and contains $y$. It has at most $\ell$ unmatched points, and at most $\ell-1$ for a different-color choice. Therefore
+\begin{equation}\label{eq:weighted}
+              \sum_y|\ppp_y|+\frac1\ell\sum_y|\ppp'_y|\le\ell b_{\rm X}.
+\end{equation}
+The row determines its group face and can be assigned only once for each of its $v$ unmatched points. If $v=\ell$ none of its assignments has different colors. Otherwise the cost is at most
+$v(1+1/\ell)\le(\ell-1)(1+1/\ell)<\ell$.
+For $\ell=1$ every color through $y$ is $\{y\}$, so the primed sets are empty.
+
+\begin{lemma}\label{lem:color}
+For every $y\in X$, with $\kappa=\delta/(16d)$,
+\[
+               |\rt_y|-\frac m\ell|\ppp'_y|\le(1-\kappa)V .
+\]
+\end{lemma}
+\begin{proof}
+This holds directly if $\rt_y$ misses a fraction at least $\kappa$, which must occur for $\ell=1$ by the failed coverage test of $\{y\}$. Otherwise color all missing vertices by a single null color. Every nonnull color is an $\ell$-subset of $X$ and has frequency at most $1-\delta/2$ by Section~\ref{sec:retention}. The same bound holds for the null color. Independent vertices thus disagree with probability at least $\delta/2$, since the agreement probability is at most the largest color proportion. By \eqref{eq:path}, a uniform exchange changes color with probability at least $\delta/(2p)$. Removing steps incident to the null color costs at most $2\kappa$, leaving different nonnull colors with probability at least $\delta/(4p)$. The face of a uniform exchange is uniform, so
+\[
+        \frac m\ell|\ppp'_y|\ge
+        \frac{m\delta}{4p\ell}\bn m{p-1}
+                     \ge\frac{\delta}{4\ell}V\ge\kappa V .
+\]
+\end{proof}
+
+Each special top contributes $t\ell$ to the score on $U\setminus S$. Use \eqref{eq:faces} for $p$ of the $t=p+1$ copies of the face count, keeping the last copy for Lemma~\ref{lem:color}. Equations~\eqref{eq:dup}--\eqref{eq:weighted} yield
+\begin{align*}
+ t\ell H_*&\le(p+1)\sum_y|\rt_y|+tdq b_{\rm X}\\
+ &\le\ell m b_{\rm X}+
+       \sum_y\left(|\rt_y|-\frac m\ell|\ppp'_y|\right)
+                         +q\bn m{p-1}+td q b_{\rm X}\\
+ &\le\ell m b_{\rm X}+(1-\kappa)qV+q\bn m{p-1}+td q b_{\rm X}.
+\end{align*}
+Add at most $d$ times \eqref{eq:other} for the remaining unmatched tops, then subtract at least $(N'-2d)b_{\rm X}$ for the lower rows. Because $N'=\ell m+q$, the leading term cancels. The remaining error is at most
+\[
+ O\left(d^2 q b_{\rm X}+d q\bn m{p-1}\right)
+                           \le n^{-1/10}qV
+\]
+for large $n$. After division by $qV$ the first term is $O(d^2n^{-1/9})$ by \eqref{eq:retained}, and the second is $O(dp/(m-p+1))$. Both are $o(n^{-1/10})$ by \eqref{eq:slack}. Meanwhile $\kappa=\delta/(16d)\ge n^{-1/14}$ eventually. Consequently the unmatched contribution is at most $(1-\kappa+n^{-1/10})qV$, strictly less than the loss in \eqref{eq:pure}. The two remaining classes are nonpositive. This contradicts the strictly positive sum in \eqref{eq:score} on the nonempty set $U\setminus S$ and proves \eqref{eq:target}.
+
+
+\section{Returning to the original ground}\label{sec:return}
+\begin{proof}[Proof of Theorem~\ref{th:lower}]
+First take $D\le N^{1/12}$. Reduction gives $n\ge N-D$, $d\le D\le n^{1/10}$ for large $N$. Use $p$ from Lemma~\ref{lem:p} and $H=\log n$. Monotonicity up to $d$ and \eqref{eq:target} give
+\[
+         D\ge d\ge p\log(\ee d/p)>\frac{H}{1024}
+             \ge \frac{9\log N}{10240}>\frac{\log N}{1200}.
+\]
+Put $Q=\log(2+d/H)$ and $v=H/(32768Q)$. Then $Q\ge\log 2$ and $v<d$. We have
+\[
+ \frac{v\log(\ee d/v)}H
+  =\frac{1+\log 32768+\log(d/H)+\log Q}{32768Q}
+  \le \frac{1+\log 32768+2Q}{32768Q}
+  <\frac1{1024}.
+\]
+Hence $p>v$. Using \eqref{eq:balance} and $\binom np\ge(n/p)^p$ gives
+\begin{equation}\label{eq:reduced}
+       \log|\F|\ge\log b\ge p\log(n/d)>
+         \frac{H\log(n/d)}{32768Q}.
+\end{equation}
+Now $H\ge0.9\log N$ and $\log(n/d)\ge0.9\log(N/D)$ for large $N$. Also $Q\le1.2\log(2+D/\log N)$, by $d\le D$ and $\log(10/9)<0.2\log 2$. These inequalities prove \eqref{eq:size}.
+
+If $D>N^{1/12}$ the distance bound is immediate. The reduced lower rows cover their ground by Lemma~\ref{lem:many}, and $\F$ contains at least two members. Consequently $|\F|\ge\max\{2,(N-D)/D\}$. Splitting at $D=N/4$ gives $\log|\F|\ge\tfrac12\log(N/D)$. Since $\log(2+D/\log N)\ge(\log N)/13$ for sufficiently large $N$ in this range, \eqref{eq:size} follows here as well.
+\end{proof}
+
+\subsection{An absence estimate}
+Include all original omissions, even those above $D$. Sum the containing count minus the omitting count in \eqref{eq:question} over all $N$ points. A row of size $v$ contributes $N-2v$ if $v<D$, $-D$ if $v=D$ and zero if $v>D$. In all cases its contribution is at least
+\[
+                        N-(1+N/D)v .
+\]
+Since the total is negative, the mean omission size exceeds $ND/(N+D)$. Thus some point is absent from more than a fraction $D/(N+D)$ of all members. This estimate uses the direct count in \cite{sharp}.
+
+In particular some point is absent from more than $(\log N)/(2400N)$ of all members for large $N$. The order is attained in the transitive construction of \cite[Section 9.2]{d15}. Indeed its principal omission rows have size $O(\log N)$. The only additional omission of size above $D$ is the full ground, accounting for a negligible fraction. Transitivity gives equal omission frequencies. The statement concerns the strict cutoff test. Frankl's conjecture asks for a point of frequency at least one half in the whole family.
+
+\section{A larger constant at logarithmic distance}\label{sec:constant}
+
+The explicit distance in Theorem~\ref{th:lower} comes from a single argument over a wide range of $D$. At $D=O(\log N)$ a separate choice of parameters gives a substantially stronger estimate. We include the dependence of the exceptional counts, since changing just the projection estimate would not suffice.
+
+\begin{theorem}\label{th:liminf}
+For every sequence satisfying \eqref{eq:question} with $N\to\infty$,
+\[
+             \liminf\frac{D}{\log N}
+                \ge c_*:=\frac1{\log 2+8/\ee}>0.275 .
+\]
+In particular the maximum fraction of members omitting a point is at least
+$(c_*-o(1))(\log N)/N$.
+\end{theorem}
+
+\begin{proof}
+It suffices to rule out an infinite sequence with $d\le\alpha H$, $H=\log n$, for any fixed $0<\alpha<c_*$. Indeed a sequence with $D/\log N$ bounded strictly below $c_*$ has $n\sim N$ and $d\le D$, so it has such an $\alpha$ after deleting a finite prefix. The assertion on omission frequencies then follows by the sum in Section~\ref{sec:return}, since $D/(N+D)$ increases in $D$.
+
+Choose constants $h$ and $\sigma$ with
+\[
+ \alpha/\ee<h,\qquad 8h+\alpha\log2<1,\qquad
+               2h<\sigma<1-6h-\alpha\log2.
+\]
+Such choices exist by the definition of $c_*$. Write
+\[
+ \gamma=\min\{\sigma,1-\sigma-4h-\alpha\log 2\},\qquad
+               h<\beta<\gamma-h,\qquad h+\beta<\gamma_0<\gamma.
+\]
+In particular $\gamma>2h$ and $\gamma<1/2$. For a concrete admissible triple one can take $\alpha=1/4$, $h=1/10$, $\sigma=21/100$. We repeat the argument with these exponents in place of the assumption that \eqref{eq:target} fails. All polynomial factors in $d$ are $n^{o(1)}$.
+
+\subsection*{The projection and the clean ranks}
+Lemma~\ref{lem:p} and \eqref{eq:qfactor} still apply. The low-rank count, relative to $nb$, is at most
+\[
+ \frac{2d}{n}(d/p)^p\le n^{-1+\alpha/\ee+o(1)}
+\]
+by maximizing $u\log(d/u)$. Use $b_y>b n^{-1/2}$ to define $Z$, so $|Z|\le d n^{1/2}$. Retain $L_R\le n^\sigma$, and replace the sparse threshold \eqref{eq:sparse} by $D_{y,q}(T)\le n^{s-4h}$. The empty set passes by \eqref{eq:qfactor} and $4h<1/2$. At most $n^{\sigma+4h}$ ordinary labels fail for any fixed $q,T$ by the ordered-completion count.
+
+The ranks $j\ge2p+1$ discarded in Lemma~\ref{lem:charge} cost at most $n^{-1/2+o(1)}nb$. Nonretained deletions cost at most $d^2 n^{-\sigma}nb$. For the short trace in \eqref{eq:pay} use the bound $2^d\le n^{\alpha\log2}$ for the number of possible subsets of $B'$. In units of $nb$ its cost before projection is at most $d^3 n^{-1+\sigma+4h+\alpha\log2}$. The factor in \eqref{eq:conditioned} now uses
+\[
+ \rho_h=\max_{1\le s\le 2p}(d/s)^2 n^{-4h/s}
+   \le \sup_{x>0}(\alpha/x)^2\exp(-4h/x)
+   =\left(\frac{\alpha}{2\ee h}\right)^2<1/4 .
+\]
+The maximum on the right occurs at $x=2h$. Thus
+\[
+ J\le n^{-\gamma+o(1)}nb+\rho_h(3E+J),\qquad
+ E\le J+n^{-1/2+o(1)}nb .
+\]
+Since $4\rho_h<1$ by a fixed margin, $E+J\le n^{-\gamma+o(1)}nb$. This is the reason for retaining the coefficients of the two error counts separately.
+
+The exceptional fraction for clean rows is $n^{-\gamma+o(1)}$ or smaller. The contraction for higher ranks in Lemma~\ref{lem:regular}, now with $v=j-1\ge p+1$, is at most
+\[
+ \max_{v\ge p+1}\frac d{v+1}
+             \left(2d^2(d/n)^{v-p}\right)^{1/v}
+ \le\sup_{x>0}\frac\alpha x \exp(-(1-o(1))/x)
+ =\alpha/\ee+o(1)<1 .
+\]
+Indeed $2d^2(d/n)^{v-p}\le n^{-1+o(1)}$ uniformly and $x=v/H$. Absorb this factor and use the low-rank estimate again. The exception fraction for regular rows is thus at most $n^{-\gamma+o(1)}$. The same bound applies to the errors after the stationary reconstruction, since the loss in \eqref{eq:R} is polynomial in $d$. In particular all these errors are $o(n^{-\gamma_0})$.
+
+\subsection*{Retesting and charging exceptional rows}
+Use $\delta=n^{-h}$. The proportion of initial groups failing the new test is $o(n^{h-\gamma_0})$. This includes the probability of selecting the prescribed group in the sample, which is $n^{-1+o(1)}$ before division by $\delta$. Since $\gamma_0-h>\beta$, the transfer argument of Section~\ref{sec:retention} gives
+\[
+ q=o(n^{1-\beta}),\quad m\sim n/\ell,\quad
+ |b/V-1|+b_{\rm other}/V=o(n^{-\beta}).
+\]
+The two missing proportions for pure selections and the change in any individual test are also $o(n^{-\beta})$. Thus the conclusions involving $1-2\delta$ and $1-\delta/2$ continue to hold.
+
+In the partial and missing restrictions the failure to sample distinct suitable groups costs $n^{-\beta+o(1)}=o(\delta)$. For $j\le p$, the upper bound on $d f_j/(nD_j)$ at nonempty levels is
+\[
+       \frac dj(4\delta)^{1/j}
+       \le\sup_{x>0}\frac\alpha x\exp(-(h-o(1))/x)
+       =\frac{\alpha}{\ee h}+o(1)<1 .
+\]
+For $v=j-1\ge p$, replace $n^{-1/9}$ in the estimate on $D_j$ by $n^{-\beta}$. The corresponding bound is
+\[
+ \frac d{v+1}\left(n^{-\beta}(d/n)^{v-p}\right)^{1/v}
+                       \le\frac{\alpha}{\ee\beta}<1 .
+\]
+The fixed maximum of the two limiting constants is strictly below one. Summing against disjoint deletion counts and using $(N'-2d)/n\to1$ proves the two nonpositivity claims.
+
+For pure rows, the only size conditions used for $S_t\le0$ are $p^2=o(m)$ and $u_0=o(V)$, which persist. Thus the pure loss is at least $(1-o(n^{-\beta}))qV$. As before, $q=0$ is already impossible. For $q\ge1$ the remaining unmatched error divided by $qV$ is
+\[
+ O\left(d^2 b_{\rm X}/V+dp/(m-p+1)\right)
+        \le n^{-\beta+o(1)}=o\big(\delta/(16d)\big).
+\]
+The color loss in Lemma~\ref{lem:color} therefore still pays for this error, even at $q=1$. This contradicts the sum of the strict deficits and proves the theorem.
+\end{proof}
+
+\subsection{Two prices for repeated extensions}
+
+The two uses of a weight in \eqref{eq:pay} have different costs. In the first two cases one needs to bound the whole weight. In the repeated case the weight is split among $s$ labels. We set the sparse threshold to meet both requirements, using a separate price for each. A second saving comes from the size of the coatom in the repeated case.
+
+\begin{theorem}\label{th:improve}
+In Theorem~\ref{th:liminf}, one may replace $c_*$ throughout by
+\[
+                c_1=\frac1{4/\ee+1.731}>0.31225 .
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $0<\alpha<c_1$ and assume $d\le\alpha H$. Let $a_1=0.291$, $a_2=0.507$, $G=1.731$ and
+\[
+              f(x)=\min\{a_1 x,a_2 x^2\}\qquad(0<x\le1).
+\]
+Choose $h>\alpha/\ee$ with $4h+\alpha G<1$, and choose
+\[
+      2h<\sigma<1-2h-\alpha G,\qquad
+      \gamma=\min\{\sigma,1-\sigma-\alpha G\}.
+\]
+Thus $2h<\gamma<1/2$. Keep the ordinary threshold $b n^{-1/2}$ and retention threshold $n^\sigma$. For $s=q-|T|\ge1$ call $T$ sparse if
+\begin{equation}\label{eq:adapt}
+                    D_{y,q}(T)\le\big(n f(s/d)\big)^s .
+\end{equation}
+At $s=0$ call a set sparse only when the count vanishes. The empty trace passes because
+\[
+ \max_{0<x\le1}(-x\log f(x))
+        =\max\{-\log a_1,\,2/(\ee\sqrt{a_2})\}<1.35 .
+\]
+Indeed maximize $-x\log(a_i x^i)$ separately for $i=1,2$. Thus $f(q/d)^q\ge n^{-1.35\alpha}$ and $1.35\alpha<1/2$, enough by \eqref{eq:qfactor}. Every retained generator fails at $s=0$. The tie rule and inheritance apply unchanged.
+
+\paragraph{The cost of listing traces.}
+Define $\mathfrak h(u)=-u\log u-(1-u)\log(1-u)$ with the continuous endpoint values. We need
+\begin{equation}\label{eq:entcost}
+ \mathfrak h(\min\{1/2,1-x\})-x\log f(x)\le G
+                                         \qquad(0<x\le1).
+\end{equation}
+For each branch $i=1,2$ replace $f(x)$ by $a_i x^i$ and call the resulting function $F_i$. Both are increasing up to $1/2$ because $a_i/2^i<\ee^{-i}$. On $[1/2,1)$, using right derivatives at $1/2$,
+\[
+  F_i'(x)=\log\frac{1-x}{a_i x^{i+1}}-i,\qquad
+  F_i''(x)=-\frac1{1-x}-\frac{i+1}x\le-4 .
+\]
+At $r_1=2/3$, $r_2=1/2$ we have
+\[
+  F_1(r_1)<1.730,\qquad F_2(r_2)<1.726,\qquad
+  |F_i'(r_i)|<0.07 .
+\]
+For instance each log of a positive rational $v$ here is bounded using $w=(v-1)/(v+1)$ and
+\[
+ \left|\log v-2\sum_{j=0}^{79}\frac{w^{2j+1}}{2j+1}\right|
+                    \le\frac{2|w|^{161}}{161(1-w^2)} .
+\]
+By the curvature bound, each value can increase by at most $0.07^2/8$ on the right half of the interval. This proves \eqref{eq:entcost}.
+
+In the short trace case of \eqref{eq:pay}, let $k=|T'|$ and $s'=q-k$. The subset $T'$ fails the sparse test, with the same $y,q$ as the chosen trace. If $s'\ge1$, put $x=s'/d$. For each fixed $T',q$, at most $n^\sigma f(x)^{-s'}$ labels fail, by summing ordered completions over retained generators. There are at most $\binom dk$ choices of $T'$ inside $B'$. Since $k\le d-s'$,
+\[
+ \binom dk\le\exp(d\mathfrak h(k/d))
+       \le\exp\big(d\mathfrak h(\min\{1/2,1-x\})\big).
+\]
+The first inequality follows from the binomial law with success probability $k/d$. By \eqref{eq:entcost} the joint number of traces and labels is at most $n^{\sigma+\alpha G}$. If $s'=0$, at most $n^\sigma$ labels retain $T'$ and $\binom dk\le2^d$ suffices. The factors for $k,q,z$ are polynomial in $d$. Thus all short traces together cost at most $n^{-\gamma+o(1)}nb$, using the same recovery from $B',q,T',y,z$ as before.
+
+\paragraph{The two prices.}
+In the conditioned shadow count the coefficient assigned to each triple $(B,y,z)$ is now
+\[
+             w_s=\frac{f(s/d)}{s+1},
+             \qquad w_s\le a_1/d,\qquad w_s/s\le a_2/d^2 .
+\]
+Indeed \eqref{eq:adapt} bounds the ordered shadow count before taking its $s$th root. Summing over $z$ restores the factor $n$. The first two payment cases cost at most $2a_1 E$ and $a_1 J$. The short trace bound just proved applies since $w_s<1$.
+
+In the repeated case pay $w_s/s$ to each of $s$ different repeated labels. Fix one incidence $(A,w)$ receiving such a charge. Let $I_w$ be the intersection of \emph{all} coatoms of $A$ missing $w$. In a charging triple we have $w\in R\subseteq B$, so none of these coatoms is $B$. The preimage at $z$ is unique. Thus every coatom other than $B$ contains $z$, and $z\in I_w$. On the other hand $B'$ misses both $y$ and $w$, so $y\notin I_w$.
+
+Counting all possible choices of $B'$ together, there are at most
+\[
+                 |I_w|(d-|I_w|)\le d^2/4
+\]
+pairs $(y,z)$. Each pair specifies $B$ uniquely at $z$ and contributes at most once to this incidence. The total charge here is at most $a_2/4$. There are at most $E$ repeated incidences, so their total cost is at most $a_2 E/4$.
+
+The extreme ranks, heavy points and nonretained deletions have the same estimates as in Theorem~\ref{th:liminf}. In consequence
+\[
+ J\le n^{-\gamma+o(1)}nb+(2a_1+a_2/4)E+a_1J .
+\]
+Now $E\le J+n^{-1/2+o(1)}nb$ and $3a_1+a_2/4=0.99975<1$. This gives the required absorption. The fixed margin is small, which affects how large $n$ must be. All subsequent estimates of Theorem~\ref{th:liminf} use only $\gamma>2h$, $\gamma<1/2$ and $\alpha/\ee<h$ together with $d\le\alpha H$ and the clean-rank bounds. These still hold. In particular one can again choose $h<\beta<\gamma-h$ and $h+\beta<\gamma_0<\gamma$.
+\end{proof}
+
+\subsection{The size profile for subpolynomial distances}
+
+A different use of the sparse trace yields a stronger size bound when $\log D=o(\log N)$. For $u\ge1/4$ let $z(u)$ be the unique number in $(0,1/16)$ with
+\begin{equation}\label{eq:inverse}
+                       z(u)\log\frac{\ee u}{z(u)}=\frac18.
+\end{equation}
+Existence and uniqueness follow by monotonicity, the limit at zero and $(1+\log4)/16>1/8$.
+
+\begin{theorem}\label{th:profile}
+If $D=N^{o(1)}$ along a sequence satisfying \eqref{eq:question}, then
+\[
+          \log|\F|\ge (1-o(1))\,z(D/\log N)(\log N)^2.
+\]
+In particular along any such sequence with $D/\log N\to\infty$,
+\[
+          \log|\F|\ge(1/8-o(1))
+                 \frac{(\log N)^2}{\log(D/\log N)} .
+\]
+\end{theorem}
+\begin{proof}
+In the reduced system, $d=n^{o(1)}$. We show
+\begin{equation}\label{eq:ranklim}
+     \liminf\frac{p\log(\ee d/p)}{H}\ge\frac18
+\end{equation}
+for any choice of $p$ from Lemma~\ref{lem:p}. Suppose that $p\log(\ee d/p)\le cH$ on a subsequence, for some $0<c<1/8$. Now $p\le cH$. Use the original ordinary threshold $b_y\le b n^{-3/4}$ and $L_R\le n^{1/4}$, but the sparse threshold $n^{s-1/4}$. For every $q$ in \eqref{eq:middle}, every subset $T$ of size $q-p$ is sparse. Indeed
+\[
+     D_{y,q}(T)\le p!\,b_y\le2d^2 n^{p-3/4}\le n^{p-1/4}.
+\]
+Hence every chosen weight satisfies $1\le s\le p$, including those on the conditioned shadows. Because $s\log(\ee d/s)\le cH$,
+\[
+                 (d/s)^2 n^{-1/(4s)}
+             \le \ee^{-2}\exp((2c-1/4)H/s)\le \ee^{-2}<1/4.
+\]
+The sets in the short trace count still cost at most $n^{2c}$ by the argument for \eqref{eq:slack}. There are at most $n^{1/2}$ failing labels for each trace. Thus the short trace term relative to $nb$ is at most $n^{-1/2+2c+o(1)}$. The discarded low- and high-rank fractions are at most $n^{-1+c+o(1)}$ and $n^{-1/2+o(1)}$ respectively. All remaining losses, including the heavy labels and nonretained deletions, are at most $n^{-1/4+o(1)}$. We have $4\ee^{-2}<1$, so Lemma~\ref{lem:charge} with these replacements gives
+$E+J\le n^{-1/4+o(1)}nb$.
+
+For higher clean ranks write $v=j-1\ge p+1$. Uniformly, the contraction factor is at most
+\[
+ \frac dp\,n^{-(1-o(1))/(p+1)}
+ \le \ee^{-1}\exp\!\left(\left(c-(1-o(1))\frac p{p+1}\right)\frac Hp\right)
+ \le \ee^{-1}.
+\]
+Here we used \eqref{eq:qfactor} and $(v-p)/v\ge1/(p+1)$. Therefore the stationary estimates cost at most $n^{-1/4+o(1)}$ after all polynomial factors in $d$. Choose $c<h<1/8$, $h<\beta<1/4-h$ and $\delta=n^{-h}$. The retesting and transfer bounds of Theorem~\ref{th:liminf} hold with $\gamma=1/4$. In particular the sampling failures before the completion test are $o(\delta)$ and $b_{\rm other}=o(n^{-\beta}V)$.
+
+In the partial and missing restrictions for $j\le p$ we have
+\[
+        \frac dj(4\delta)^{1/j}
+             \le\ee^{-1}\exp\!\left((c-h+o(1))H/j\right)
+             \le\ee^{-1}.
+\]
+For $v=j-1\ge p$ the corresponding expression is at most
+\[
+       (d/p)n^{-\beta/p}\le\ee^{-1}.
+\]
+Indeed $(\beta+(1-o(1))(v-p))/v\ge\beta/p$. This again gives nonpositivity. Finally $p^2=o(m)$, and the unmatched error $n^{-\beta+o(1)}$ remains $o(\delta/(16d))$ since $d=n^{o(1)}$. The same contradiction on $U\setminus S$ gives \eqref{eq:ranklim}.
+
+Put $u=D/\log N$ and $w=p/\log N$. By Theorem~\ref{th:improve}, eventually $u\ge1/4$. Since $d\le D$ and $H\sim\log N$, \eqref{eq:ranklim} gives $w\log(\ee u/w)\ge1/8-o(1)$. For $0<\eta<1$, substituting $w=(1-\eta)z(u)$ into the left side gives at most
+\[
+     (1-\eta)/8+\eta z(u)\le 1/8-\eta/16
+\]
+by $-(1-\eta)\log(1-\eta)\le\eta$. Monotonicity up to $u$ therefore gives $w\ge(1-o(1))z(u)$. Now $\log|\F|\ge p\log(n/d)$ by \eqref{eq:balance}, with $\log(n/d)\sim\log N$. Finally $z(u)\sim1/(8\log u)$ as $u\to\infty$, by substituting $(1\pm\eta)/(8\log u)$ into \eqref{eq:inverse} for each fixed $\eta>0$.
+\end{proof}
+
+
+\section{Scope and reproducibility}
+
+The conclusion is an order theorem for a strict failure shared by every point. The conditional projection argument does not establish a sharp leading constant or optimal size exponent. In particular the distance constants $c_1$ and $\ee$ still differ. The proof gives no effective threshold for the asymptotic inequalities. The upper comparisons and the transitive frequency example use the companion construction \cite{d15}. All lower bounds are proved here.
+
+The projection proof draws on the private notes \cite{notes,scale}. The quantitative inversion in Section~\ref{sec:return} and the parameter choices in Section~\ref{sec:constant} are given explicitly so their scope can be assessed independently. These are preliminary, AI-assisted mathematical arguments. Their validity and priority remain open to external review.
+
+\paragraph{Finite checks.}
+Run \texttt{python3 -IB check.py} in this directory and compare the printed JSON with \texttt{Tests.json}. The check enumerates every intersection-closed system containing the empty set on four labelled points. It checks closure, canonical generators, the cutoff comparison and the projection counts. Small padded examples exercise the sparse-subset tie rule, the disjointness of conditioned shadows and all four payment cases. An unequal-part system tests the reciprocal law against uniform weighting, and all four-color assignments on the two-subsets of a four-set test the exchange count. The exponent checks use rational inequalities. These calculations detect finite errors. The asymptotic estimates depend on the proofs, and no claim of formal verification of the theorems is made.
+
+\begin{thebibliography}{9}
+\bibitem{gowers} W. T. Gowers.
+\href{https://gowers.wordpress.com/2016/02/13/func3-further-strengthenings-and-variants/}{\emph{FUNC3: Further strengthenings and variants}}, 13 February 2016. See the reply of 15 February 2016 at 9:43 am, final comparison with reversed quantifiers.
+\bibitem{lw} L. H. Loomis and H. Whitney.
+\href{https://doi.org/10.1090/S0002-9904-1949-09320-5}{An inequality related to the isoperimetric inequality}.
+\emph{Bulletin of the American Mathematical Society} 55 (1949), 961--962.
+\bibitem{shearer} F. R. K. Chung, R. L. Graham, P. Frankl and J. B. Shearer.
+\href{https://doi.org/10.1016/0097-3165(86)90019-1}{Some intersection theorems for ordered sets and graphs}.
+\emph{Journal of Combinatorial Theory, Series A} 43 (1986), 23--37.
+\bibitem{d15} HopperLabs Mathematics.
+\emph{How near the top can every point fail the same rank test?}
+Private manuscript D15, 21 December 2026, Sections 2--9.
+\bibitem{notes} HopperLabs Independent Discovery Lab and Research Publications.
+\emph{An unrestricted lower bound for the common cutoff}.
+Private notes, 21 December 2026. The chapters on bounds, partitions and exceptional rows are included with this manuscript.
+\bibitem{scale} HopperLabs Independent Discovery Lab.
+\emph{A logarithmic lower bound without structural assumptions}.
+Early working notes on scaling, projection and the final contradiction, with subsequent review proposals on the constant, 21 December 2026.
+\bibitem{sharp} HopperLabs Independent Discovery Lab.
+\emph{How close to the full set can every point fail?} Private notes, 21 December 2026, Section 5. Cited here for the elementary omission count.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,585 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-01.md for review status.
+% Copyright 2026 HopperLabs. Text and figures licensed CC BY 4.0.
+% Compile with XeLaTeX or Tectonic. The drawings use only the picture environment.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=1.03in,right=1.03in,top=0.99in,bottom=1.02in,headheight=16pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bold.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}
+% Keep a consistent set of optical sizes, including in fractional subscripts.
+\DeclareFontShape{OT1}{cmr}{m}{n}{<-7>cmr7<7-9>cmr8<9->cmr10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<-7>cmmi6<7-9>cmmi8<9->cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-7>cmsy6<7-9>cmsy8<9->cmsy10}{}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{13273A}
+\definecolor{ocean}{HTML}{006E70}
+\definecolor{rust}{HTML}{9F480D}
+\definecolor{grayblue}{HTML}{435E70}
+\definecolor{hair}{HTML}{C6D9DE}
+\definecolor{ice}{HTML}{EDF6F6}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,citecolor=ocean,
+pdftitle={The exact three-cell entropy game under a maximal correlation cap},
+pdfauthor={HopperLabs},pdfsubject={Probability, information theory and combinatorics}}
+\linespread{1.055}\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\headrulewidth}{0.45pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{ocean}HOPPERLABS \hspace{5pt}/\hspace{5pt} MATH}
+\rhead{\sffamily\small\color{grayblue}Probability \quad\textperiodcentered\quad Information theory}
+\lfoot{\sffamily\footnotesize\color{grayblue}Three-cell entropy \quad/\quad 21 December 2026 \quad/\quad CC BY 4.0}
+\rfoot{\sffamily\small\bfseries\color{ocean}\thepage}
+\newcommand{\head}[1]{\vspace{3pt}\par{\sffamily\large\bfseries\color{ocean}#1\par}\nobreak}
+\newcommand{\topic}[2]{\newpage\pdfbookmark[1]{#2}{topic#1}%
+{\sffamily\small\bfseries\color{ocean}#1\par}\vspace{-2pt}%
+{\sffamily\bfseries\fontsize{21}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\note}[1]{\par\begingroup\small\color{grayblue}#1\par\endgroup}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\capr}{\rho_{\mathrm{max}}}
+\newcommand{\dee}{\mathrm{d}}
+\newcommand{\hgr}{Hirschfeld--Gebelein--R\'enyi}
+\newcommand{\pin}[1]{\texttt{\small #1}}
+\newcommand{\xqed}{\hfill$\square$}
+\begin{document}
+\color{ink}
+\raggedbottom
+\pdfbookmark[1]{The three-cell game}{front}
+{\sffamily\bfseries\fontsize{28}{32}\selectfont The exact three-cell entropy game\\
+under a maximal correlation cap\par}
+\vspace{4pt}
+{\sffamily\color{ocean}\bfseries HopperLabs \quad\textnormal{Working preliminary revision}\hfill 21 December 2026 \textperiodcentered\ UTC\par}
+\vspace{4pt}
+\textbf{Abstract.}
+A random probability vector governs conditionally independent draws of symbols
+from $\{0,\tfrac12,1\}$. The symbols prescribe the probabilities that corresponding
+bits are zero. How much conditional entropy can a designer guarantee for the
+union of the bits if an adversary controls the random vector? We give the
+exact value for every positive three-cell marginal, every integer $k\ge 2$
+and every cap $0\le r\le1$ on the maximal correlation between two draws.
+The value is a minimum in one real variable. Two settings of the random vector
+suffice. The key step treats small variances by a supporting inequality on the
+whole probability triangle. For three draws with masses $(3/4,1/8,1/8)$
+on $(\tfrac12,1,0)$, \emph{every} interior cap admits realizable moments
+for which the tilted bound strictly underestimates the optimum.
+
+\head{Why three symbols suffice to see the difficulty}
+Imagine a lamp with $k$ inputs. An input can be always on, always off or
+controlled by a fair switch. Once the input types are visible, the lamp still
+carries one bit of uncertainty precisely when there is a fair switch and no
+always-on input, provided the fair switches share one coin. A hidden setting
+controls the proportions of input types. It can change between rounds. It
+cannot change in the middle of a round.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(410,100)
+\put(0,83){\sffamily\small\bfseries Three visible inputs}
+\put(251,83){\sffamily\small\bfseries Lamp uncertainty}
+\color{hair}\linethickness{0.55pt}
+\multiput(0,74)(0,-24){4}{\line(1,0){410}}
+\color{ink}\small\sffamily
+\put(4,58){Always on}\put(81,58){Fair}\put(155,58){Always off}\put(253,58){0 bits \quad always on}
+\put(4,34){Always off}\put(81,34){Always off}\put(155,34){Always off}\put(253,34){0 bits \quad always off}
+\color{ocean}\bfseries
+\put(4,10){Fair}\put(81,10){Fair}\put(155,10){Always off}\put(253,10){1 bit \quad shared coin}
+\end{picture}
+\end{center}
+\vspace{-5pt}
+\callout{\textbf{An exact example.}
+Make the chances of fair, off and on equal to $3/4,1/8,1/8$ on average.
+With three inputs and a correlation cap of $1/2$, the worst setting mixture
+leaves exactly $30411/50176\approx 0.606087$ bits per round. The mixture
+itself appears on page~5.}
+
+\note{This is a single-coordinate game motivated by entropy methods for
+union-closed sets. It gives no improved element-frequency bound. The two main
+statements have Lean proofs. Priority is open and the paper has not been peer
+reviewed. \href{https://math.hopperlabs.ai/results/entropy/}{Explore the experiment and source.}}
+
+\topic{01 \quad THE RESULT}{From distributions to one interval}
+Fix $p,q,s>0$ with $p+q+s=1$, $r\in[0,1]$ and an integer $k\ge2$.
+The adversary chooses a probability law $\mu$ for a pair $(X,Y)$ in the closed
+triangle $\Delta=\{(x,y)\in\R^2:x,y\ge0,\ x+y\le1\}$, with $\E X=p$ and
+$\E Y=q$. Conditional on this pair, the $k$ letters $Z_i$ are independent with
+\[
+ \Prob(Z_i=\tfrac12\mid X,Y)=X,\qquad
+ \Prob(Z_i=1\mid X,Y)=Y,\qquad
+ \Prob(Z_i=0\mid X,Y)=1-X-Y .
+\]
+A law is admissible if $\capr(Z_1,Z_2)\le r$, where $\capr$ is the supremum
+of the absolute correlation over pairs of nonconstant real functions of the
+two letters separately. This is a constraint on two individual draws.
+
+For each word $z=(z_1,\ldots,z_k)$, the designer chooses a joint law of bits
+$B_i$ satisfying $\Prob(B_i=0\mid Z=z)=z_i$. Write $\Pi$ for this protocol.
+We measure the entropy in bits of $B_1\lor\cdots\lor B_k$ conditional on the
+word, averaged over words. With $h_2$ denoting binary entropy, this score is
+\[
+ S(\Pi,\mu)=\E_\mu h_2\!\left(\Prob_\Pi(B_1=\cdots=B_k=0\mid Z)\right).
+\]
+A zero letter forces the union to be one. A word of ones forces it to be zero.
+Otherwise, use one shared fair bit for every half-letter. This attains the
+one-bit ceiling for every remaining word. Thus \emph{the same} protocol wins
+pointwise, and its conditional score averaged at $(X,Y)$ is
+$G_k(X,Y)=(X+Y)^k-Y^k$. No minimax interchange theorem is needed.
+
+\head{Theorem 1 \quad Exact value and attainment}
+Use the following constants, functions and closed interval.
+\begin{align*}
+ \alpha&=\frac q{1-p},& L&=\frac{1-q}p,&
+ \gamma&=\alpha(L-\alpha)=\frac{qs}{p(1-p)^2},\\
+ U&=rp(1-p),& v_0&=\frac{rp^2q}{1-q},&
+ D(v)&=\alpha v+\sqrt{\gamma v(U-v)},\\
+ a(v)&=p+v/p,& b(v)&=\max\{0,q-D(v)/p\},&
+ F(a,b)&=\frac{(a+b)^k-b^k}{a}.
+\end{align*}
+\callout{\centering
+$\displaystyle
+ \sup_{\Pi}\inf_{\mu} S(\Pi,\mu)
+ =\inf_{\mu}\sup_{\Pi}S(\Pi,\mu)
+ =\min_{\mu}\E_\mu G_k(X,Y)
+ =\min_{v_0\le v\le U} pF(a(v),b(v)).
+$\par\smallskip
+\raggedright The common value $V_k(p,q,r)$ is attained by an admissible
+$\mu$ supported on at most two points.}
+Here all optimizations over $\mu$ range over admissible laws. If $r=0$, the only
+law is constant by the covariance argument on page~3, giving
+$V_k=(p+q)^k-q^k$. We prove the remaining cases for $r>0$.
+
+\topic{02 \quad LOWER BOUND}{How the correlation cap controls a tilt}
+\head{The covariance envelope}
+A test function of a letter is, up to a constant, a linear combination of the
+indicators of the half-letter and the one-letter. Let $B$ denote the
+single-draw covariance matrix of these indicators, and $C$ their cross
+covariance between two draws. Conditional independence gives
+\[
+ B=\begin{pmatrix}p(1-p)&-pq\\-pq&q(1-q)\end{pmatrix},
+ \qquad C=\Cov\binom{X}{Y}=\begin{pmatrix}v&c\\c&\Var Y\end{pmatrix}.
+\]
+The \hgr{} cap is equivalent to $0\preceq C\preceq rB$ in positive
+semidefinite order. Indeed, taking the same test twice yields the upper
+inequality. Conversely Cauchy--Schwarz for $C$ bounds each cross term by
+the geometric mean of the two quadratic forms, which are bounded by those
+for $rB$. Here $C\succeq0$ follows from its covariance representation.
+
+In particular $0\le v\le U$. Replace the second coordinate by $Y+\alpha X$,
+and put $w=\Var(Y+\alpha X)$. The upper matrix becomes
+$\mathrm{diag}(U,\gamma U)$ and the cross term of the lower one becomes
+$c+\alpha v$. The two determinants give
+\begin{equation}
+ (c+\alpha v)^2\le\min\{vw,(U-v)(\gamma U-w)\}
+ \le\gamma v(U-v).\label{eq:cov}
+\end{equation}
+The last inequality follows by splitting at $w=\gamma(U-v)$. In particular,
+$c\ge-D(v)$. This is where conditional independence enters the optimization.
+
+\head{A weighted view of the triangle}
+Weight $\mu$ by $X/p$ to obtain a probability measure $\nu$. A point of
+zero $X$ contributes nothing to $G_k$. Under $\nu$ the two means are
+$a(v)$ and $q+c/p\ge b(v)$. The integral identity
+\[
+ F(a,b)=k\int_0^1(b+za)^{k-1}\,\dee z
+\]
+extends $F$ to the closed nonnegative quadrant and shows joint convexity and
+monotonicity in both variables. Jensen's inequality gives
+\begin{equation}
+ \E_\mu G_k=p\,\E_\nu F(X,Y)
+ \ \ge\ pF(a(v),q+c/p)\ \ge\ \Phi(v):=pF(a(v),b(v)).
+ \label{eq:jensen}
+\end{equation}
+Thus every law with $v\ge v_0$ pays at least the claimed minimum. The
+remaining issue is subtle. Admissible laws can have $v<v_0$, and
+their right-hand side in \eqref{eq:jensen} can lie below the answer. We
+need a lower bound on their \emph{actual} score.
+
+\callout{\textbf{Reading the tilt.} Imagine keeping a round only when its first
+input is fair. The hidden setting then has law $\nu$, since a setting with
+fair mass $x$ enters the retained sample with probability $x$. The tilted
+mean of $X$ is $\E X^2/p$, and the tilted mean of $Y$ is $\E[XY]/p$.
+These are conditional probabilities for a second draw.}
+
+
+\topic{03 \quad THE ENDPOINT}{A support valid on the whole triangle}
+Put $a_0=a(v_0)$, $b_0=b(v_0)$, $A=\partial_a F(a_0,b_0)$,
+$B_1=\partial_b F(a_0,b_0)$. Substitution gives
+\[
+ D(v_0)=rpq,\qquad D'(v_0)=L/2,\qquad b_0=q(1-r),\qquad 1-b_0=L a_0.
+\]
+The positive third mass implies $0<\alpha<1<L$. The integral formula gives
+$0<A<B_1$ since the integrand for $A$ carries an extra factor $z$.
+
+\textbf{First case.} If $2A\le L B_1$, concavity of $D$ on $[0,U]$ gives
+$b(v)-b_0\ge L(v_0-v)/(2p)$ for $v\le v_0$. A supporting plane to $F$
+therefore gives $\Phi(v)-\Phi(v_0)\ge (L B_1/2-A)(v_0-v)\ge0$. Now
+\eqref{eq:jensen} suffices.
+
+\textbf{Second case.} Suppose $2A\ge L B_1$. We construct a lower support
+for $G_k$ itself. Set $g(z)=z^k$, $w=a_0+b_0<1$, $d=g'(w)$ and
+\begin{align*}
+ N(y)&=g(w)-g(y)-d(w-y),\\
+ \ell&=\frac{N(b_0)}{1-b_0},\qquad
+ m=\frac{N(b_0)+(1-b_0)N'(b_0)}{(1-b_0)^2},\qquad P(y)=\ell+m(y-b_0).
+\end{align*}
+Since $N(b_0)=-a_0^2 A$ and $N'(b_0)=a_0 B_1$, we have
+$m=(L B_1-A)/L^2>0$ and
+$(1-b_0)P(1)=a_0^2(L B_1-2A)\le0$. We claim
+\begin{equation}
+ G_k(x,y)\ge d x+(1-y)P(y)\qquad ((x,y)\in\Delta).
+ \label{eq:support}
+\end{equation}
+At fixed $y$, the minimum of $G_k(x,y)-dx$ over $0\le x\le1-y$
+is attained at $\max(0,w-y)$. For $y\ge w$ the minimum is zero, which
+suffices since $P(y)\le0$. Otherwise the minimum is $N(y)$.
+Write $J(y)=N(y)-(1-y)P(y)$. By construction $J(b_0)=J'(b_0)=0$ and
+$J'''=-g'''\le0$ on $[0,w]$. Hence
+\[
+ \frac{J(y)}{(y-b_0)^2}
+   =\int_0^1(1-z)J''(b_0+z(y-b_0))\,\dee z
+\]
+is nonincreasing, with the continuous interpretation at $b_0$. At $w$ it is
+positive since $P(w)<0$. This proves \eqref{eq:support}.
+
+Finally $\E[(1-Y)(Y-b_0)]=rq(1-q)-\Var Y\ge0$. Averaging the support
+gives $\E G_k\ge dp+(1-q)\ell=p F(a_0,b_0)$ since $d+L\ell=F(a_0,b_0)$.
+Both cases now give the required lower bound for every law.
+
+\callout{\textbf{Why this helps.} The second case uses the variance of $Y$
+directly. It avoids collapsing both variables to a tilted mean. The support
+touches $G_k$ at $(a_0,b_0)$ and $(0,1)$, exactly the two points that the
+construction on the next page selects at $v_0$.}
+
+\topic{04 \quad ATTAINMENT}{Constructing two hidden settings}
+For $r>0$ and any $v\in[v_0,U]$, let
+\[
+ t=\frac{D(v)}v=\alpha+\sqrt{\gamma(U-v)/v},\qquad
+ u=\min\{v,pq/t\},\quad a=p+u/p,\quad b=q-tu/p.
+\]
+The slope $t$ decreases from $L$ to $\alpha$, so $q+tp\le1$.
+By construction $b=b(v)\ge0$ and $a\le a(v)$. If $t\ge1$, then
+$a+b\le p+q$. Otherwise $u/p\le1-p$ and $t\ge\alpha$ imply
+$a+b\le p+q+(1-\alpha)(1-p)=1$. Both settings below belong to $\Delta$.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textsf{Setting}&\textsf{Weight}&\textsf{Fair}&\textsf{Off}&\textsf{On}\\
+\midrule
+First & $p/a$ & $a$ & $b$ & $1-a-b$\\
+Second & $1-p/a$ & $0$ & $q+tp$ & $1-q-tp$\\
+\bottomrule
+\end{tabular}
+\end{center}
+They give $\E X=p$, $Y-q=-t(X-p)$ and $\Var X=u$. Thus
+$C=u h h^{\mathsf T}$ for $h=(1,-t)^{\mathsf T}$. Since $B$ is positive
+definite with determinant $pqs$, the largest eigenvalue of
+$B^{-1/2} C B^{-1/2}$ is
+\[
+ u h^{\mathsf T}B^{-1}h
+ =u\!\left(\frac1p+\frac{t^2}q+\frac{(1-t)^2}s\right)
+ =\frac{u((t-\alpha)^2+\gamma)}{p(1-p)\gamma}
+ =\frac uv r\le r .
+\]
+This verifies the cap. Only the first setting earns any entropy, so the
+score is $pF(a,b)\le\Phi(v)$. The continuous function $\Phi$ attains
+its minimum on the compact interval. Apply this construction there and
+combine it with the lower bound. The shared coin and these two settings
+form a saddle point, proving Theorem~1. \xqed
+
+At $r=1$ the lower endpoint has $a_0=p/(1-q)$ and $b_0=0$.
+Both arguments of $F$ are then minimal, giving
+$V_k(p,q,1)=p^k/(1-q)^{k-1}$.
+
+\head{The lamp at half cap}
+For $(p,q,r,k)=(3/4,1/8,1/2,3)$ the optimum is at $v_0$ as proved
+on page~6. Use the setting $(45/56,1/16,15/112)$ with probability
+$14/15$ and the setting $(0,1,0)$ otherwise. The second setting
+guarantees a dark lamp. The first leaves the lamp uncertain often enough to give
+\[
+ \frac{14}{15}\left[\left(\frac{45}{56}+\frac1{16}\right)^3
+                       -\left(\frac1{16}\right)^3\right]
+ =\frac{30411}{50176}\quad\text{bits per round}.
+\]
+
+\topic{05 \quad COUNTEREXAMPLE}{Why feasible moments can mislead}
+\textbf{Theorem 2.}
+Take $p=3/4$, $q=1/8$, $k=3$. Put
+$H(u,z)=u^2+3uz+3z^2$, $a_0=3/4+3r/28$, $b_0=(1-r)/8$.
+Then $V_3=pH(a_0,b_0)$ for $0\le r\le1$. For each $0<r<1$ an
+admissible two-point law satisfies
+\begin{equation}
+ pH\!\left(\E X^2/p,\E[XY]/p\right)<V_3\le\E G_3(X,Y).
+ \label{eq:gap}
+\end{equation}
+The moment pair in this inequality comes from an actual law. Restricting the
+tilted Jensen estimate to realizable moments still leaves a strict gap.
+
+\textbf{Proof.}
+Here $F=H$, $L=7/6$ and $2A-LB_1=a_0/2-b_0>0$. The second case
+on page~4 proves the lower bound globally, and the witness at $v_0$ gives
+equality. For the strict gap set
+\[
+ d=\frac{1-r}{30},\quad t=\frac76+d,\quad M=\frac{28}3+16d+12d^2,
+ \qquad \xi=\frac1{8t},\quad\eta=\frac{6rt}{M}.
+\]
+Take $(p+\xi,q-t\xi)$ and $(p-\eta,q+t\eta)$ with respective weights
+$\eta/(\xi+\eta)$ and $\xi/(\xi+\eta)$. The first point has second
+coordinate zero and $\xi<1/8$. The identity
+\[
+ M-48rt(t-1)=232d+1884d^2+1440d^3>0
+\]
+gives $8\eta(t-1)<1$ and hence $\eta<3/4$, verifying the second point.
+The means are $p,q$ and $Y-q=-t(X-p)$. The variance is
+$v=\xi\eta=3r/(4M)<v_0$. Since $v(t-\alpha)^2=\gamma(U-v)$,
+the rank-one calculation on page~5 gives maximal correlation $r$.
+
+The tilted means are $u=p+r/M$ and $z=q-tr/M$. Write
+$\delta=a_0-u>0$ and $\epsilon=z-b_0$. Since $M>8t$ and $u>3z$,
+$z\ge0$ and the following identity bounds the displacement.
+\[
+ \frac{M}r(3\delta-5\epsilon)=
+ 3\left(\frac{3M}{28}-1\right)-5\left(\frac M8-t\right)
+ =\frac d7\left(1-\frac{51}2 d\right)>0 .
+\]
+Convexity gives
+\[
+ H(a_0,b_0)-H(u,z)\ge(2u+3z)\delta-(3u+6z)\epsilon
+ \ge \tfrac15(u-3z)\delta>0.
+\]
+This proves the strict part of \eqref{eq:gap}. The other inequality is
+Theorem~1 applied to this law. \xqed
+
+\head{Where the missing entropy went}
+In the minimizing construction of page~5 the second setting has $X=0$,
+so the tilt removes it entirely. In the present trial both settings have
+positive $X$ and survive the tilt. Their conditional values cannot be
+replaced by a single value at the tilted mean without loss. For this cubic
+example $H$ is strictly convex and the two settings are distinct.
+
+
+\topic{06 \quad REPRODUCTION}{Measuring the gap}
+At half cap the trial law of Theorem~2 has true score $0.633889032$ bits,
+well above the optimum $0.606086575$. Its tilted estimate is
+$0.605918071$, below what \emph{any} admissible law can achieve.
+The gap is small. Rounding the displayed results to three decimal places
+would hide it.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(400,128)
+\color{grayblue}\sffamily\footnotesize
+\put(38,115){Optimum minus tilted estimate \textperiodcentered\ millionths of a bit}
+\color{hair}\linethickness{0.45pt}
+\multiput(38,18)(0,44){3}{\line(1,0){338}}
+\color{grayblue}
+\put(31,18){\makebox(0,0)[r]{0}}\put(31,62){\makebox(0,0)[r]{100}}
+\put(31,106){\makebox(0,0)[r]{200}}
+\put(38,6){\makebox(0,0){0}}\put(207,6){\makebox(0,0){0.5}}
+\put(376,6){\makebox(0,0){1}}
+\put(285,6){\makebox(0,0){Correlation cap $r$}}
+\color{ocean}\linethickness{1.65pt}
+\polyline(38.00,18.000)%
+(46.45,22.090)%
+(54.90,26.291)%
+(63.35,30.578)%
+(71.80,34.926)%
+(80.25,39.309)%
+(88.70,43.703)%
+(97.15,48.082)%
+(105.60,52.421)%
+(114.05,56.695)%
+(122.50,60.878)%
+(130.95,64.945)%
+(139.40,68.870)%
+(147.85,72.629)%
+(156.30,76.196)%
+(164.75,79.546)%
+(173.20,82.653)%
+(181.65,85.491)%
+(190.10,88.036)%
+(198.55,90.261)%
+(207.00,92.142)%
+(215.45,93.652)%
+(223.90,94.767)%
+(232.35,95.461)%
+(240.80,95.708)%
+(249.25,95.483)%
+(257.70,94.759)%
+(266.15,93.512)%
+(274.60,91.717)%
+(283.05,89.346)%
+(291.50,86.375)%
+(299.95,82.778)%
+(308.40,78.529)%
+(316.85,73.604)%
+(325.30,67.975)%
+(333.75,61.617)%
+(342.20,54.505)%
+(350.65,46.613)%
+(359.10,37.916)%
+(367.55,28.386)%
+(376.00,18.000)
+\color{rust}\linethickness{0.6pt}
+\put(207,18){\line(0,1){74.14}}\put(207,92.14){\circle*{5}}
+\put(214,73){\bfseries $168.50$}
+\end{picture}
+\end{center}
+\note{Values from \eqref{eq:gap} at increments of $1/40$, joined for display.
+The two endpoints are limiting values. The proof covers every interior cap.}
+
+\head{A certificate for rational inputs}
+The script accepts rational positive masses, a rational cap $0\le r\le1$
+and $2\le k\le64$. For $r=0$ it evaluates the constant setting.
+For $r>0$ change variables to the decreasing parameter $t$. Then
+\[
+ v(t)=\frac{U\gamma}{(t-\alpha)^2+\gamma},\quad D(v)=tv,\quad
+ D'(v)=\frac{t^2-\alpha L}{2(t-\alpha)}\qquad(\alpha<t\le L).
+\]
+The function $\Phi$ is convex since $b(v)$ is convex and $F$ is convex and
+increasing. If $q-tv/p>0$ its derivative in $v$ is $F_a-D'(v)F_b$.
+For $q-tv/p<0$ use $F_a$. At equality the interval between the two
+slopes consists of subgradients.
+
+The script \pin{check.py} bisects in $t$ using these signs. Over the resulting
+variance bracket $[v_-,v_+]$, a subgradient $m$ at $v_-$ certifies the lower
+bound $\Phi(v_-)+\min\{0,m(v_+-v_-)\}$. Page~5 supplies an upper witness.
+The script checks its means, simplex constraints, score and both diagonal
+entries and the determinant of $rB-C$. All decisions use rational arithmetic.
+
+\callout{\small\ttfamily python3 check.py 3/4 1/8 1/2 3 --fractions\\
+python3 check.py 1/5 2/5 1/4 4 --bits 48\\
+python3 check.py}
+\note{With no arguments the script checks a parameter grid, enumerates short
+words, tests the gap, compares three-point laws and rejects invalid inputs.
+These finite tests complement the proof.}
+
+\topic{07 \quad CONTEXT}{Scope, formal record and prior work}
+\head{What the claim covers}
+The adversary chooses a \emph{mixture of product laws} for the letters. The
+designer chooses the joint bits after seeing their probabilities. Altering
+either choice can change the game. Theorem~1 is a full positive-marginal,
+finite-parameter formula for this choice of roles. Theorem~2 shows why an
+unrestricted search over tilted moments fails. The result leaves the general
+union-closed sets conjecture and its frequency bounds unchanged.
+
+\head{Related work and attribution}
+Yu~\cite{yu} uses maximal correlation in entropy bounds for union-closed
+families. Liu~\cite{liu} studies conditionally independent sampling and gives
+a two-product reduction in Theorem~9 for a different optimization. Moffat's
+component-hiding argument~\cite{moffat} includes a related conditional-product
+example at the unrestricted cap. Eriksson~\cite{eriksson} uses a three-point
+probe in Lemma~3.2. Blue's two-copy obstruction~\cite{blue} already uses our alphabet.
+His \href{https://github.com/EmbarkBlue/math/blob/v1.0.0/frankl-union-closed/Lean/FranklUniversalBarrier.lean\#L835-L901}{separated construction}
+places the fair and always-off symbols in different settings.
+We claim no priority for this witness. Our cap concerns sampled letters.
+Given two fair letters, the shared bits can be perfectly correlated.
+
+Our literature check through 21 December 2026 UTC found no prior proof
+of the full formula with its restricted interval or the all-interior-cap
+counterexample in this form. This is a provisional assessment. We welcome
+earlier references and corrections through the
+\href{https://math.hopperlabs.ai/about#contact}{Hopper Math corrections page}.
+
+\head{What was checked}
+The dated Lean 4.35.0 record of 21 December 2026 UTC covers
+\pin{Entropy.lean} and \pin{Interior.lean}. The principal declarations are
+\pin{CellGame.Bit.exact\_game}, \pin{CellGame.Bit.Interior.exact\_cubic}
+and \pin{CellGame.Bit.Interior.feasible\_moment\_gap}. The formal law is a
+positive normalized linear expectation on continuous observables. Every
+Borel probability law induces one, and the attaining laws are explicit
+mixtures. The code and formal proofs are available under MIT. This
+AI-assisted paper and its figures are available under CC BY 4.0.
+
+\begingroup\small\enlargethispage{2\baselineskip}
+\renewcommand{\refname}{\sffamily\large\color{ocean}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\raggedright
+\bibitem{yu} L. Yu. \href{https://arxiv.org/abs/2212.00658}{Dimension-Free Bounds for the Union-Closed Sets Conjecture}. Entropy 25 (2023), 767. doi:10.3390/e25050767.
+\bibitem{liu} J. Liu. \href{https://arxiv.org/abs/2306.08824}{Improving the Lower Bound for the Union-Closed Sets Conjecture via Conditionally IID Coupling}. arXiv:2306.08824, cited by its numbering; CISS 2024, doi:10.1109/CISS59072.2024.10480167.
+\bibitem{moffat} A. Moffat. \href{https://github.com/moffatstudio/union-closed-constant/blob/6387746b7bede2bf8e46dd18ac5a082360c2e895/paper/paper.tex}{The ceiling of the single-letter entropy method for the union-closed sets conjecture, and a protocol that reaches it}. Manuscript, September 2026. \href{https://github.com/moffatstudio/union-closed-constant/blob/6387746b7bede2bf8e46dd18ac5a082360c2e895/paper/paper.tex}{\texttt{github.com/moffatstudio/union-closed-constant}} at commit \texttt{6387746}.
+\bibitem{eriksson} L. Eriksson. \href{https://airr.science/papers/ARR-2026-2BGYGXV08Q9WW940/versions/v1/ARR-2026-2BGYGXV08Q9WW940-v1.pdf}{The Exact Universal C3 Barrier, All-$k$-Copy Symmetric-Marginal Wall, and Non-Degeneracy Escape Phase Transition for Frankl's Union-Closed Sets Conjecture}. AIRR \href{https://airr.science/papers/ARR-2026-2BGYGXV08Q9WW940}{ARR-2026-2BGYGXV08Q9WW940} v1, 6 Dec.\ 2026.
+\bibitem{blue} J. Blue. \href{https://airr.science/papers/ARR-2026-5KT2RC118R933SCX/versions/v1/ARR-2026-5KT2RC118R933SCX-v1.pdf}{The Exact Single-Letter Entropy Limit for Frankl's Union-Closed Sets Conjecture: Zero-Slack Attainment and Universal Two-Copy Impossibility in Lean 4}. AIRR \href{https://airr.science/papers/ARR-2026-5KT2RC118R933SCX}{ARR-2026-5KT2RC118R933SCX} v1, 9 Dec.\ 2026; Lean files \href{https://doi.org/10.5281/zenodo.24991673}{doi:10.5281/zenodo.24991673}.
+\end{thebibliography}
+\endgroup
+\topic{A \quad STABILITY}{What near-optimal laws must look like}
+Keep the parameters of Theorem 2. Put $a=a_0$, $b=b_0$, $A=(a,b)$, $B_*=(0,1)$ and $u=a+b$. The exact optimizer in Section 4 puts mass $p/a$ on $A$ and the rest on $B_*$. Denote it by $\mu_*$. For $z=(x,y)$ set
+\[
+ H_r(z)=\min\{\|z-A\|^2,\|z-B_*\|^2\},\qquad
+ T_r(\mu)=7r/64-\Var_\mu Y .
+\]
+Both terms are nonnegative for admissible laws. Write $\epsilon=\E_\mu G_3-V_3$.
+
+\callout{\textbf{Proposition.} For every cap and every admissible law,
+\[
+  \epsilon\ \ge\ \frac1{32}\E H_r+\frac9{10}T_r .
+\]
+The optimizing law is unique. With Euclidean transport cost it satisfies
+$W_1(\mu,\mu_*)\le(1+\sqrt{85}/6)\sqrt{32\epsilon}$.}
+
+\head{An exact decomposition}
+Set $\ell=1-(1+2u)/49$, $w=\ell+2b$ and
+$h=w(1+b)-3u^2-2b\ell-b^2$. Define
+\[
+ R(x,y)=G_3(x,y)-3u^2x-h(1-y)-w(y-b)(1-y).
+\]
+Using $a=6(1-b)/7$ and expanding yields
+\[
+ R=(x+y-u)^2(x+y+2u)+(y-b)^2(\ell-y).
+\]
+The two support points make $R=0$. Moreover
+$\E[(Y-b)(1-Y)]=(q-b)(1-q)-\Var Y=T_r$. This vanishes for $\mu_*$ because its second coordinate takes only $b$ and $1$. Subtracting its expected score therefore gives
+$\epsilon=\E R+wT_r$. Direct substitution gives $6/7\le u\le7/8$, $\ell\ge185/196$ and $w\ge9/10$.
+
+When $y\le7/8$, let $i=x+y-u$ and $j=y-b$. Then
+\[
+ 32R\ge50i^2+(2+1/49)j^2
+      =(i-j)^2+j^2+(7i+j/7)^2\ge H_r .
+\]
+The large-$y$ case needs a separate argument because the second term of $R$ can be negative.
+
+\topic{B \quad TRANSPORT}{Uniqueness and the scale of the error}
+When $y\ge7/8$, $G_3(x,y)-3u^2x=x^3+3x^2y+3x(y^2-u^2)\ge0$. Also
+\[
+ -h-w(1-b)=\frac9{56}+\frac{27r}{196}+\frac{45r^2}{2744}.
+\]
+Since $x\le1-y$,
+\[
+ 32R\ge32(9/56)(1-y)\ge2(1-y)^2\ge H_r.
+\]
+Integration proves the first estimate. At equality of the score with the optimum, $H_r=0$ almost surely. The first-coordinate mean then fixes the two weights. This proves uniqueness among Borel laws, including both end caps. Uniqueness of a designer's protocol is a different question.
+
+\head{Moving a nearly optimal law}
+Here $W_1$ is the infimum of expected Euclidean distance over all couplings. Send each point to a nearest atom, breaking ties toward $A$. This costs at most $\sqrt{\E H_r}$ by Cauchy--Schwarz. If the new mass at $A$ is $\theta$, its first-coordinate mean is $a\theta$, so $|a\theta-p|\le\sqrt{\E H_r}$. Transfer the surplus weight between the two atoms. Since $\|A-B_*\|/a=\sqrt{85}/6$, the second transport costs at most $(\sqrt{85}/6)\sqrt{\E H_r}$. Composing the transports proves the stated bound.
+
+\head{A cap-independent consequence}
+For any $\tau>0$, the probability of distance at least $\tau$ from both atoms is at most $32\epsilon/\tau^2$. The variance allowance left unused is at most $10\epsilon/9$. The estimates remain meaningful when the second atom has very small mass. They say little about the relative error in that mass, which vanishes at cap zero. The companion paper on cubic stability determines the admissible coefficients for this same squared distance and variance slack.
+
+\note{Proof scope. The pointwise splitting argument is adapted from the retained stability development. The explicit transport and probability estimates here are mathematical consequences in this appendix. They are not included in the two original formal statements.}
+
+\topic{C \quad EVIDENCE}{Three records and their different scopes}
+\head{The value of the game}
+In \pin{Entropy.lean} the theorem \pin{CellGame.Bit.exact\_game} is stated with $k=n+2$. It proves equality of the two game orders, the least value of the displayed one-variable image, and existence of an admissible two-atom law attaining it against the shared protocol. The definition allows a zero weight. The law in that proof is a normalized positive linear functional on continuous functions. For the lower bound every probability measure supplies such a functional. For attainment the explicit mixture is already a probability measure. These two implications suffice without any representation theorem. The two units of the original record contain 262 named results, including five in \pin{Interior.lean}.
+
+\head{The selected stability statement}
+The paired check selected \pin{admissible\_coefficients}. Its full namespace is \\ \pin{CellGame.Bit.CubicStability}. For $c\ge0$ it classifies when
+\[
+   c\,\E H_r + d\,T_r \le \epsilon
+\]
+holds for all caps simultaneously. The conditions are $c\le\text{\pin{sharpDistance}}$ and $d\le324/343$. This choice of root matters. The value theorem above and the every-interior-cap gap have their own statements. The paired record for stability reports 23,132 declarations including dependencies, Lean and Nanoda checks, a same-host repeat and rejected alterations.
+
+\head{The later endpoint classification}
+The expanded archive reports 508 named declarations in 28 overlapping units. It includes a cap-by-cap description for real prices of either sign. In particular the price tradeoff changes at cap one, while at cap zero every admissible law is constant. The companion manuscript states the classification and the limits of the algebraic decision theorem.
+
+\head{Finite reproduction}
+Run the Section 6 commands from \pin{evidence/}. The no-argument replay checks 216 enclosures, 99 strict gaps, 295 three-atom comparisons, three invalid inputs and word enumeration through four draws. The half-cap witness gives exactly $30411/50176$. This edition compared the archived sources and records and reran the finite tests. There was no new kernel run. Declaration counts overlap and include supporting statements.
+\end{document}

@@ -1,0 +1,538 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-07.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={How late can four-bit table counts first differ?}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D20}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}First differences beyond seven}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{How late can four-bit table counts first differ?}{paper}
+\eyebrow{LATTICE POINTS \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ttw}[1]{\texttt{#1}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\color{ink}
+\discoverytitle{How late can four-bit table\\counts first differ?}{Recovery from an initial segment}{Fix the six labelled pair margins of a four-bit table and count nonnegative integer tables after each dilation. A first discrepancy after seven positive dilations would force both reports to contain two uniform reports plus integral witnesses. We derive two integer parameters governing every later discrepancy and all differences of strictly positive counts. A bound using the number of strictly positive tables gives finite representatives for unbounded populations. We show that seven positive counts are sufficient through population 24 and necessary at population 24. We give an unconditional rigidity result for weighted graphs with matching incident data, and a reduction to quadratic expressions for the remaining thin sections.}
+\statusbox{\textbf{Proof status.} Working preliminary edition. The general restrictions and bounded comparison use the written wave formula and the integral congruences of D05 and D16. The new reduction by positive counts uses a known Markov basis and the cell theorem in D18. The unrestricted existence of a first discrepancy at eight or nine remains open here.}
+
+\section{The recovery problem}
+
+A report \(X\) specifies the six pair histograms of four labelled binary variables. We assume integral consistent margins and at least one nonnegative real table. The population is \(N_X\). A table records the sixteen cell multiplicities and is counted once. Define
+\[
+\begin{aligned}
+ L_X(n)&=\#\{\text{nonnegative integer tables for }nX\},\\
+ I_X(n)&=\#\{\text{strictly positive integer tables for }nX\}.
+\end{aligned}
+\]
+Write \(U\) for the report of population four with each pair cell one, and \(\delta_t\) for the report of one occurrence of word \(t\). The all-ones table has report \(4U\), so \(I_X(n)\) counts the nonnegative tables for \(nX-4U\).
+
+For arbitrary signed sums of sequences, nine positive counts can be necessary \cite{D16}. For two \emph{individual} reports the known example in D18 \cite[Section 7]{D18} first differs at seven. We ask whether a discrepancy can occur later. All comparisons below allow different populations unless a common one is specified. Say an ordered pair \(R,S\) is \emph{late} if \(L_R,L_S\) coincide for \(0\le n\le7\) but differ somewhere.
+
+\section{Inputs from the four-bit geometry}\label{sec:input}
+
+A word is the digit \(A+2B+4C+8D\) in hexadecimal. Index five flips \(F_i\) by \(0,\ldots,4\), using bitwise exclusive-or with the masks \(\ttw{1},\ttw{2},\ttw{4},\ttw{8},\ttw{f}\). Set \(T_{ij}=F_iF_j\). Let \(b\) be a signed integral reference table for the report, obtained by setting moments above order two to zero and applying Boolean inversion. At centre \(t\) put
+\[
+ P_t=3b_t+\sum_i b_{F_it},\qquad
+ Q_{tij}=b_t+b_{F_it}+b_{F_jt}+b_{T_{ij}t}.
+\]
+These expressions are invariant, and real feasibility is their joint nonnegativity \cite[Section 2]{D19}. We abbreviate the forty distinct four-cell sums to \(Q\) when the centre is immaterial. Strict positivity gives dimension five. At fixed \(t\), every table at dilation \(n\) is described by six entries \(x,y_i\) at \(t,F_it\) with
+\begin{equation}\label{eq:chart}
+ 3x+\sum_i y_i=nP_t,\qquad X_{T_{ij}t}=nQ_{tij}-x-y_i-y_j.
+\end{equation}
+The only real-feasible integral report with no integer table is \(U\) \cite[Lemma 2.6 and proof]{sul}.
+
+\paragraph{Signals.}
+For \(r=1,2\) let \(V_r\) count centres with \(P_t\equiv r\bmod3\) and \(0<P_t<3\min_{ij}Q_{tij}\). Write \(E\) for the number of edges whose lines avoid the integer table lattice and \(H\) for the sum of twice their lengths in primitive lattice units. We recall the exact test of D05 \cite[Section 1]{D05} for use in the finite calculation.
+
+Assign the row \(g=\epsilon(\epsilon_0,\epsilon_1,\epsilon_2,\epsilon_3,1)\) to a word with \(\epsilon_i=(-1)^{\text{bit }i}\), \(\epsilon=\prod\epsilon_i\). The affine fibres have entries \(b_g+g\cdot u\) for \(u\in\R^5\). At each choice of positions \(i<j\) and two signs take the four labels \(C\) having those signs in those positions. Put
+\[
+ B_C=\sum_{s\in C}b_s,\quad
+ u_i=\min_{s\in C}(b_s+b_{F_is}),\quad
+ u_j=\min_{s\in C}(b_s+b_{F_js}),\quad
+ d_C=2u_i+2u_j-B_C .
+\]
+Record \(C\) exactly when \(B_C\) is odd, \(d_C>0\), and \(2(b_{T_{ij}s}-b_s)+B_C>0\) for every \(s\in C\). Then \(E\) counts the recorded slices and \(H\) sums their positive odd \(d_C\)'s. Each such edge has the four entries in \(C\) zero. If the two prescribed signs are \(\sigma,\tau\), its primitive step has entries \((\sigma g_i-\tau g_j)/2\). All four signals vanish on the feasibility boundary.
+
+\paragraph{Series input.}
+Put \(D(z)=(1-z)^3(1-z^2)^2(1-z^3)\), and let \(F(s)=[z^s]D(z)^{-1}\), with \(F(s)=0\) for \(s<0\). This scalar \(F\) is distinct from the flips. The results of D05 and D16 \cite{D05,D16} imply the identities
+\begin{align}
+ h_X(z)&=D(z)\sum_{n\ge0}L_X(n)z^n\in\Z[z],\qquad\deg h_X\le9,\label{eq:num}\\
+ H&=h_X(-1),\quad 2E=h'_X(-1)+5H,\quad
+ h_X\bmod(1+z+z^2)=V_1z-V_2,\label{eq:signal}\\
+ h_0+h_4+h_8&\equiv h_2+h_6\pmod4,\qquad h_1+h_5+h_9\equiv0\pmod2.\label{eq:cong}
+\end{align}
+Here \(h_i=[z^i]h_X\). The first two sixth forward differences of \(L_X\) are
+\begin{equation}\label{eq:diff}
+ d_0=2E+3H+V_1+V_2,\qquad d_1=-2E-4H-V_1.
+\end{equation}
+The direct parity proof in D19 \cite{D19} addresses a congruence needed in the lattice argument. The general wave identity is a separate input.
+
+\section{Two integers control a late discrepancy}\label{sec:late}
+
+Write \(\delta f=f(R)-f(S)\). If a pair is late, triangular multiplication by \(D\) and \eqref{eq:cong} yield
+\begin{align}
+ \delta h&=az^8+bz^9,\qquad a\in4\Z,\qquad b\in2\Z,\label{eq:ab}\\
+ \delta L(n)&=aF(n-8)+bF(n-9).\label{eq:latecounts}
+\end{align}
+Orient so \(a>0\) or \(a=0,\ b>0\). Substitution in \eqref{eq:signal} gives
+\begin{equation}\label{eq:wave}
+ (\delta E,\delta H,\delta V_1,\delta V_2)
+ =(-3a/2+2b,\ a-b,\ -a,\ a-b).
+\end{equation}
+There are only sixteen possible centres and each can contribute at most once. The differences in \(V_1,V_2\) and their sum give
+\begin{equation}\label{eq:bounds}
+ 0\le a\le16,\qquad |a-b|\le16,\qquad |b|\le16 .
+\end{equation}
+
+Both reports are interior. Indeed if one were on the boundary, equality of \(d_0\) in \eqref{eq:diff} would force every signal of the other to vanish as well. Equation \eqref{eq:wave} would give \(a=b=0\). Thus both fibres have dimension five, and relative interior means all entries are positive. By rational Ehrhart--Macdonald reciprocity \cite[Section 1]{ehr} the positive-count series is \(z^{10}h_X(1/z)/D(z)\). It follows that
+\begin{equation}\label{eq:I}
+ \delta I(n)=bF(n-1)+aF(n-2)\qquad(n\ge1).
+\end{equation}
+In particular \(\delta I(1)=b,\ \delta I(2)=a+3b\).
+
+\begin{theorem}[Two uniform copies]\label{thm:two}
+For every late pair, each report has the form \(2U+Z\) with \(Z\) realized by a nonnegative integer table. If \(b\ne0\), at least one report has the form \(4U+Y\) where \(Y\) has at least two distinct integer tables. Its population is at least twenty.
+\end{theorem}
+
+\begin{proof}
+Suppose \(a>0\). Then \(V_1(S)\ge a\ge4\). For any residue-one mark at \(t\) there is a unique nonnegative integer table for \(S-2U+\delta_t\) vanishing at the five \(F_it\), with centre entry \((P_t-1)/3\) \cite[Section 3]{D19}. If this entry were zero then \(P_t=1\), excluding any other residue-one mark, since the offset \(2U-\delta_s\) has \(P_t\ge3\) for \(s\ne t\). We may remove one occurrence at \(t\), realizing \(S-2U\).
+
+If \(b\ge0\), equation \eqref{eq:I} now gives \(I_R(2)>0\). If \(b<0\), then \(S-4U\) has an integer table. Adding twice that table to each table for \(4U\) injects them into the tables for \(2S-4U\). Direct enumeration by \eqref{eq:chart} gives \(L_U(4)=51\). Therefore
+\[
+ I_R(2)=I_S(2)+a+3b\ge51-48>0.
+\]
+In either case \(R-2U\) is real feasible. The single-hole exception would force \(R=3U\), whose two \(V\)-values vanish. Then \(\delta V_2=a-b\le0\) gives \(b\ge a>0\), impossible since \(I_R(1)=0\).
+
+If \(a=0,\ b>0\), the same injection gives \(I_R(2)\ge51\), hence \(I_S(2)\ge51-3b>0\). The report \(R-2U\) has a witness by adding a table for \(2U\) to one for \(R-4U\). The exceptional \(S=3U\) is impossible by \(V_2(S)\ge b\). This proves the first assertion.
+
+For \(b\ne0\) we have \(|b|\ge2\) and \(\delta I(1)=b\). Hence one of the two residuals after subtracting \(4U\) has at least two tables. Populations through three have at most one table. Indeed each binary column can be complemented to be constant or to mark just one observation. All coincidences of marked observations are determined by the pair margins, so the table is fixed. This proves the last assertion.
+\end{proof}
+
+\section{A population bound from one positive count}\label{sec:small}
+
+The positive count can control population even when the total count is very large. For a report \(Z\), let \(m_g(Z)\) be its minimum at cell \(g\) over real tables. When \(Z\) has an integer table, let \(q_g(Z)\) be the corresponding integer minimum. They are separate minima, without any assertion of simultaneous attainment.
+
+D18 \cite[Sections 3 and 4]{D18} gives three facts used here. First, each real minimum is integral. The vector of all real minima can therefore be subtracted, translating the fibre integrally at every dilation. We call the resulting population the \emph{reduced population}. Second,
+\begin{equation}\label{eq:offset}
+ m_g(kU+Z)=\max(0,m_g(Z)-k),\qquad k\ge0 .
+\end{equation}
+Indeed the real minimum is the maximum of zero and the linear forms \(2P_g-\sum_{ij\in M}Q_{gij}\) over the five-edge multisets \(M\) of degree two at every index. Each of these forms takes value \(-1\) at \(U\).
+
+Third, if \(q_g(Z)>m_g(Z)\) then \(m_g(Z)=0,\ q_g(Z)=1\) and
+\begin{equation}\label{eq:special}
+ Z=U+\sum_{i=0}^4 u_i\delta_{F_i g}
+\end{equation}
+for nonnegative integers \(u_i\), at least one positive. At every dilation from two on, the scaled real minima are attained by integer tables. These statements follow from the one-cell projection theorem and its dilation corollary.
+
+\begin{lemma}[Common positive cells]\label{lem:support}
+At most ten of the real minima are positive. For a realized report at most ten integer minima are positive, and if the real and integer minima differ anywhere, at most six integer minima are positive.
+\end{lemma}
+
+\begin{proof}
+At any vertex five independent rows in the five-dimensional affine parametrization must be tight, even for a lower-dimensional fibre. If only five coordinates ever reached zero, a direction increasing all five would exist by independence. The ray from the vertex in this direction must hit a different coordinate inequality, by boundedness. Thus at least six distinct coordinates have zero real minimum.
+
+For unequal minima use \eqref{eq:special}. For each index \(i\) with \(u_i>0\) replace \(U+\delta_{F_i g}\) by its five-word witness, consisting of \(g\) and \(T_{ij}g\) for all \(j\ne i\). The remaining words are the indicated singles with one occurrence at \(F_i g\) removed. If just one \(u_i\) is positive, this witness has support at most six. If two are positive, the two supports intersect in at most two singles, the centre and the double on that pair. If three or more are positive, no double remains common to all the chosen witnesses. The common support is then contained in the centre and five singles. Every cell of positive integer minimum belongs to that common support.
+\end{proof}
+
+\begin{theorem}[Positive count cutoff]\label{thm:cut}
+For \(k\ge1\) and a report \(Z\) with \(t=L_Z(1)\ge1\), the reduced population of \(kU+Z\) is at most
+\begin{equation}\label{eq:cut}
+ 14k+6(t-1).
+\end{equation}
+The value \(14k\) is attained by this reduction at \(t=1\). For a real-feasible \(Z\), whether or not realized at scale one, a second upper bound is
+\begin{equation}\label{eq:cut2}
+ 14k+3\big(L_Z(2)-1\big).
+\end{equation}
+Consequently a report with \(I_X(1)=t\ge1\) reduces to population at most \(56+6(t-1)\). Each member of a late pair reduces to population at most \(28+3(I_X(2)-1)\).
+\end{theorem}
+
+\begin{proof}
+The known Markov basis of this binary model connects all integer tables at fixed margins by steps of positive and negative mass at most six \cite[Section 2.1]{ds}. Take a rooted spanning tree on the \(t\) tables. For each cell, its drop from the root to the minimum is bounded by the sum of all its downward changes on the oriented tree. Hence
+\[
+ N_Z-\sum_g q_g(Z)\le6(t-1).
+\]
+At every cell with \(q_g>0\) the difference \(q_g(Z)-m_g(kU+Z)\) is at most \(k\), by \eqref{eq:offset} or the unequal-minimum case \(q_g=1\). At most ten terms contribute by Lemma~\ref{lem:support}. Adding the population \(4k\) proves \eqref{eq:cut}.
+
+For attainment take \(Z\) with zero centre and singles and \(k\) at each of the ten doubles. Since \(P=0\) this is the only real table of its report. All its minima are at most \(k\), so \eqref{eq:offset} removes nothing from \(kU+Z\), whose population is \(14k\). This is attainment for the specified translation procedure, without a claim that no smaller inequivalent fibre has the same counts.
+
+For the second bound the integer minima of \(2Z\) equal twice the real minima of \(Z\). Applying the same tree estimate there and dividing by two gives \(N_Z-\sum_g m_g(Z)\le3(L_Z(2)-1)\). Use \eqref{eq:offset} and the first assertion of Lemma~\ref{lem:support}. The applications take \(k=4\) and \(k=2\), respectively, using Theorem~\ref{thm:two} for the latter.
+\end{proof}
+
+\paragraph{Preserving positive counts.}
+Subtracting the vector of minima also preserves all strictly positive counts on an interior fibre. Indeed the translation maps relative interiors onto relative interiors. The original dimension is five and translations preserve it. At this dimension the relative interior is exactly the set with every coordinate positive, because each Gale row is nonzero. Thus either population bound can be used while retaining the positive counts of an interior report.
+
+\begin{corollary}[Finite comparison with one bounded positive count]
+Suppose at least one member of a late pair has \(1\le I(1)\le T\). Set \(M=56+6(T-1)\). The two count sequences then admit representatives of population at most \(M\) and \(28+3\big(\binom{M-3}{5}+63\big)\), respectively.
+\end{corollary}
+
+\begin{proof}
+Reduce the indicated report to population \(N\le M\). Its positive count at two counts tables for \(2X-4U\), whose population is \(2N-16\). The mean \(P\)-value is half the population, by summing its definition. Choose a centre with \(P\le N-8\). Ignoring all upper bounds in \eqref{eq:chart} gives at most \(\binom{P+5}{5}\) possibilities, by embedding \(3x+\sum y_i=P\) into compositions into six parts with first part \(3x\). The other report's \(I(2)\) differs by at most \(64\) by \eqref{eq:I} and \eqref{eq:bounds}. Apply the second cutoff.
+\end{proof}
+
+\section{A bounded-population decision}\label{sec:finite}
+
+\begin{theorem}[Exact recovery at population 24]\label{thm:finite}
+For any two reports whose populations are each at most 24, equality of the first seven positive counts implies equality at every dilation. Seven is optimal, both on that union of populations and at population exactly 24.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:two} it suffices to exclude late pairs among the reports \(2U+Z\) with an integer witness for \(Z\) of population at most sixteen. We give a finite integer certificate with the complete enumeration rule, filters and tallies.
+
+\paragraph{Labels and completeness.}
+A residual report is specified by the sixteen \(P\)-values \(p_w\). Indeed \(\sum p_w=8N_Z\) and \(\sum_{w\in C}p_w=N_Z+4Q_C\) on each square \(C=\{t,F_it,F_jt,T_{ij}t\}\). Each single-flip translation either preserves this square or takes it to a complementary coset, proving the latter identity. Thus all chart coordinates are recovered.
+
+The sixteen translations of words and the 120 permutations of flips preserve table counts. They permute the signs and their coordinate positions in the fibre parametrization, and preserve \(U\). For each possible centre read the \(P\)-values in the order centre, five singles, then ten doubles in lexicographic index-pair order. Take the lexicographically least tuple over all centres and flip permutations. In computing this key it suffices to try minimum centres and sorted singles, keeping all permutations within ties for the doubles. This gives a canonical report key, since the permutations used preserve the full incidence rule and the \(P\)-tuple determines its report.
+
+Start with the empty witness. From one witness per key at a given population, add one copy of each possible word, retaining one witness at each new key. Adding word \(w\) increases \(p_w\) by three and each of its five single neighbours by one. This generates every orbit by induction. Removing one word from any nonempty witness gives a report of the preceding size. Sending that report to its retained representative sends the removed word to one of the sixteen possible additions. It is immaterial whether the retained table is the particular relabelled witness, since only the sum of the reports is used.
+
+The orbit counts for residual populations zero through sixteen are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Population range&\multicolumn{6}{c}{Orbits in successive layers}\\
+\midrule
+0--5&1&1&3&6&18&38\\
+6--11&97&206&476&977&2,056&4,016\\
+12--16&7,825&14,430&26,260&45,905&78,897&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Filtering.}
+For each retained witness add a signed reference for \(2U\), with entry \(-2\) at zero and two at each of its five singles. Compute \((E,H,V_1,V_2)\) by the forty slice and sixteen centre tests of Section~\ref{sec:input}. There are 181,212 orbits and 5,263 distinct signal tuples. Partition by the two values in \eqref{eq:diff}. Within each group keep all reports if it contains at least one pair of distinct signal tuples whose difference has form \eqref{eq:wave}, using both orientations, \(|a|,|b|\le16,\ 4\mid a,\ 2\mid b\). Otherwise discard the group. These are necessary tests. Distinct signals are mandatory for a late pair by \eqref{eq:wave}.
+
+Refine each retained group by direct equality at the next positive dilation and repeat that same filter. The counts are obtained from \eqref{eq:chart} by looping over \(x,y_0,y_1\), leaving three singles of prescribed sum. Each unused pair gives a lower bound on the complementary single and pairs involving the two fixed singles give upper bounds. Inclusion and exclusion on the three upper bounds counts these integer triples \cite[Section 8]{D18}. The arithmetic certificate gives
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Dilation & Direct counts & Groups left after refinement\\
+\midrule
+1&50,333&74\\
+2&894&2\\
+3&298&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular no pair compatible with the necessary tests shares even the first three counts in the final partition. Every late pair would survive every stage. This proves sufficiency at all populations stated, including comparisons across sizes.
+
+For sharpness take the common twelve words \ttw{1248f3569acf}. Augment them by one of the following two lists to obtain tables at population 24.
+\[
+ \ttw{0001112256ac}\qquad\text{or}\qquad\ttw{0001112255bc}.
+\]
+The first six counts agree at \(82,975,5048,17399,46862,107129\). The respective seventh counts are \(217733\) and \(217732\). D18 gives a direct check, and we give a second calculation below by the box formula.
+\end{proof}
+
+\section{When only triangle terms can change}\label{sec:triangle}
+
+There is a rigidity result independent of the general wave calculation. At a centre with \(P=P_t\), put \(c_{ij}=\max(0,P-Q_{tij})\). Regard these caps as edge weights on the complete graph on five vertices. The graph region is the constraint \(c_e+c_f\le P\) for distinct edges. By D18 \cite[Section 6]{D18}, its count is a sum of an unrestricted term depending only on \(P\), individual edge terms, vertex terms depending only on the four incident weights as a multiset, and ten terms
+\[
+ -F(sn-3),\qquad s=\sum_{e\in\triangle}c_e-P .
+\]
+Nonpositive \(s\) give zero. The formula follows from inclusion and exclusion, since disjoint failed edge constraints are impossible.
+
+\begin{theorem}[Triangle rigidity]\label{thm:tri}
+Suppose two such graphs have the same \(P\) and the same collection of five incident weight multisets. If their counts agree through dilation seven, they agree everywhere. More generally this conclusion holds if the difference is any difference of two sums of at most 113 terms \(F(sn-3)\) apiece, for positive integer slopes \(s\).
+\end{theorem}
+
+\begin{proof}
+The incident multisets also determine the edge multiset by counting twice, so the graph assertion follows from the second assertion. Write the difference as \(\sum_s c_s F(sn-3)\). The base sequence \(F(n-3)\) has numerator \(z^3\) over \(D\). Partial fractions show that replacing \(n\) by \(sn\) preserves the common denominator and the degree bound on the numerator. Indeed the polynomial, alternating and third-root terms keep degree bounds five, one and zero, with collisions absorbed at one. Agreement through seven leaves a numerator \(az^8+bz^9\) for integers \(a,b\). No congruences from Section~\ref{sec:input} are needed.
+
+The numerator of a slope term modulo \(1+z+z^2\) is \(0,1,-z\) for \(s\equiv0,1,2\bmod3\), respectively. Only the primitive third-root modes contribute to this remainder. They depend on \(s\bmod3\) and become constant when \(3\mid s\). The case \(s=1\) is immediate. For \(s=2\) multiplication from the first ten values gives numerator
+\[
+ 3z^2+8z^3+10z^4+8z^5+3z^6 .
+\]
+Since the remainder of \(az^8+bz^9\) is \(-az+b-a\), the sums of \(c_s\) over residues one and two are \(b-a\) and \(a\), respectively. Their sum is \(b\), so the two term budgets imply \(|a|,|b|,|a-b|\le113\).
+
+Put \(m_j=\sum_s c_ss^j\). On nonnegative multiples of six the three functions \(1440F(x-i)\) are degree-five polynomials in \(x\) with zero constant. The following table gives every coefficient.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+\(i\)&\(x^5\)&\(x^4\)&\(x^3\)&\(x^2\)&\(x\)\\
+\midrule
+3&1&10&\(70/3\)&$-20$&$-96$\\
+8&1&$-15$&\(220/3\)&$-120$&24\\
+9&1&$-20$&\(430/3\)&$-440$&504\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a short check, at \(x=0,6,\ldots,30\) the unscaled values are
+\[
+\begin{array}{c|rrrrrr}
+ 3&0&17&342&2130&8048&22923\\
+ 8&0&0&33&489&2730&9738\\
+ 9&0&0&17&342&2130&8048
+\end{array}
+\]
+by coefficient extraction from \(1/D\). Six values suffice by the same partial fractions. Comparing the left side at \(x=sn\) with the right side at \(x=n\) gives
+\begin{align*}
+ m_5&=a+b,&m_4&=-3a/2-2b,&m_3&=(22a+43b)/7,\\
+ m_2&=6a+22b,&m_1&=-(a+21b)/4 .
+\end{align*}
+For every integer \(s\), \(12\mid s^4-s^2\) and \(30\mid s^5-s\). The first divisibility gives \(8\mid a\) from \(m_4-m_2\). The second gives \(24\mid a+5b\) from \(m_5-m_1\). Thus \(8\mid b\) and \(24\mid a-b\). For the ten graph triangles this already forces \(a=b\), then \(7\mid a\) by \(m_3\), and \(a=b=0\) since \(56\mid a\).
+
+To handle the larger budget, put \(O_i=\sum_{s\ {\rm odd}}c_s s^i\) for \(i=0,1\). For any series \(h/D\) of this form its alternating part is
+\[
+ \frac{(-1)^n}{64}\big(h'(-1)+5h(-1)+nh(-1)\big),
+\]
+by expanding at \(-1\) using \(D/(1+z)^2=(1-z)^5(1-z^3)\). The term with numerator \(z^3\) therefore contributes \((-1)^n(-2-n)/64\). At slope \(s\) only odd \(s\) retain this alternating mode. Comparing gives \(O_0=3a/2-2b,\ O_1=b-a\).
+
+The integer \(3[s\ {\rm odd}]-2s^3-3s^4+2s^5\) is divisible by 96. Divisibility by three is immediate. At \(s=2t\) the expression is \(16t^3(4t^2-3t-1)\), and at odd \(s\) it is \((s^2-1)(2s^3-3s^2-3)\), both divisible by 32. Summing with coefficients \(c_s\) gives
+\[
+ 96\mid 3O_0-2m_3-3m_4+2m_5=3(11a-24b)/7.
+\]
+Hence \(224\mid11a-24b\) and \(32\mid a\). The fourth falling factorial gives
+\[
+ 24\mid m_4-6m_3+11m_2-6m_1=(660a+3285b)/14,
+\]
+so \(16\mid b\).
+
+Take \(a\ge0\) by reversing the difference if necessary. Set \(A=a/16,\ B=b/16\). Then \(A=0,2,4,6\), \(|B|,|A-B|\le7\), \(3\mid A-B\), and \(7\mid A+B\). Testing these four choices of \(A\) leaves only \((0,0),(2,5)\). The latter gives \(O_0=-112\) and \(O_1=48\). At least one positive odd term is necessary, hence at least 113 negative odd terms. Since \(m_1-O_1=-476\), a negative even term is necessary as well, exceeding the budget. This leaves only the zero difference.
+\end{proof}
+
+\section{When neither report admits a positive table}\label{sec:thin}
+
+Suppose \(I_R(1)=I_S(1)=0\) for a late pair. Then \(b=0\), \(a\ge4\), \(V_2(R)\ge a\) and \(V_1(S)\ge a\). For either report \(X\) consider
+\[
+ k=\max\{j\ge0:X-jU\text{ feasible}\}
+   =\min\left(\min_t\lfloor P_t/2\rfloor,\ \min Q\right).
+\]
+Theorem~\ref{thm:two} gives \(k\ge2\). If \(k\ge4\), absence of positive tables and the single hole force \(X=5U\). We first exclude this isolated possibility.
+
+\begin{lemma}[The exceptional report]
+Neither member can be \(5U\).
+\end{lemma}
+
+\begin{proof}
+Its signals are \((E,H,V_1,V_2)=(40,200,16,0)\), directly from the tests of Section~\ref{sec:input}. It cannot be \(R\). If it were \(S\), then \(R\) would satisfy \(H=200+a\) and all sixteen third-centre tests would pass, in one of the two residues.
+
+For every realized report of population \(N\), use a nonnegative witness \(b\) in the edge test. Each minimum is at most the mean of its four arguments, so \(d_C\le (B_{F_iC}+B_{F_jC})/2\). Summing this nonnegative upper bound over the four sign choices gives \(N\) for each of ten pairs. Hence \(H\le10N\). When all third tests pass, every four-cell group of value \(Q\) has
+\[
+ N+4Q=\sum_{s\ \mathrm{in\ group}}P_s\le4(3Q-1).
+\]
+The equality follows by counting each internal label five times and each other label once. A \(Q\le3\) would therefore give \(N\le20\), impossible here.
+
+Thus all \(Q\ge4\), and a \(P\le7\) must occur since \(R\ne5U\) and \(I_R(1)=0\). Use its centre as all plus in \eqref{eq:chart}. For each pair \(i,j\) let \(A\) be the complementary triple. The following bounds use the primitive step stated in Section~\ref{sec:input}.
+\begin{itemize}\tightlist
+\item At signs \(++\), the zero entries are \(x\) and the three doubles in \(A\). Thus \(d_C\le2(y_i+y_j)=2P-\sum_{a<b\in A}Q_{ab}\le2\), since the two singles vary oppositely at unit speed. Oddness reduces the bound to one.
+\item At signs \(--\), the singles in \(A\) and the double \(ij\) vanish. Thus \(x=(P-Q_{ij})/2\). The parity of the signed sum \(B_C\) equals that of \(P-Q_{ij}\) by \eqref{eq:chart}. Hence \(x\ge1/2\), giving \(d_C\le2(y_i+y_j)=2P-6x\le11\).
+\item At \(+-\), the zero entries are \(y_i\) and the three doubles \(ja\) for \(a\in A\). Thus \(2y_j=\sum_{a\in A}Q_{ja}-P\). The variable \(x\) changes at unit speed and lies between zero and \(\min_{a\in A}Q_{ja}-y_j\), so \(d_C\le P-\min_{a\in A}Q_{ja}\le3\). The other mixed pair exchanges \(i,j\).
+\end{itemize}
+Together \(H\le10(1+11+3+3)=180\), a contradiction.
+\end{proof}
+
+We are left with \(k=2,3\). Write \(Z=X-kU\). It is realized, since the sole hole \(U\) would allow another subtraction. By maximality, \(Z\) has a \(P\) equal to zero or one, or a zero \(Q\). If all its \(Q\)'s are positive, the chart for \(X\) has \(P=2k\) or \(2k+1\) and every \(Q\ge k+1\). The caps are at most \(k-1\) or \(k\), respectively, and satisfy the graph inequality. These are finitely many graphs for each \(k\), with the rigidity criterion of Section~\ref{sec:triangle}. The zero-\(Q\) case requires a different representation.
+
+\section{A section of a three-dimensional box}\label{sec:box}
+
+Assume \(X=kU+Z\), where \(k\ge1\) and \(Z\) has a vanishing four-cell sum. By translation of words and permutation of the five masks, the zero square can be taken to be the group \(AB=00\). These permutations preserve the full real kernel by the sign parametrization, act by relabelling integral tables, and preserve \(U\). They do not divide any count by a symmetry factor.
+
+Write an integer witness of \(Z\) as four \(CD\)-blocks according to \(A+2B=0,1,2,3\). Its first block is zero. In block \(i=1,2,3\), order the diagonal positions as \(00,11\), the other pair as \(10,01\), reversing both lists in block 3. Write the two pairs as
+\[
+ (u_i+(-d_i)_+,u_i+(d_i)_+),\qquad
+ (v_i+(-e_i)_+,v_i+(e_i)_+),\quad h_+=\max(0,h).
+\]
+Set \(w_i=u_i+v_i,\ r=\sum_i u_i,\ W=\sum_iw_i\). Given nonnegative widths and \(0\le r\le W\), any allocation \(0\le u_i\le w_i\) of sum \(r\) gives the same report for fixed gaps. Indeed differences among these allocations are diagonal exchanges summing to zero across blocks.
+
+At scale \(n\) put \(M=kn\). Choose the formerly zero block as a \(2\times2\) table \(m\) with diagonal entries \(a,d\), other entries \(b,c\), and sum \(M\). Write \(D_0=a+d\), and let \(\mathcal D,\mathcal A\) be the two indicator matrices of the diagonal and its complement. One signed integral completion is
+\[
+ nZ_1+M\mathcal D-m,\qquad
+ nZ_2+M\mathcal A-m,\qquad
+ nZ_3+m.
+\]
+The block totals have each increased by \(M\), the paired row and column margins have the required increments, and adding all four blocks increases every \(CD\) entry by \(M\). For fixed \(m\), differences of completions have zero row and column sums in each other block by the four cross margins. They sum to zero across blocks by \(CD\). Thus all completions are obtained uniquely by adding \(t_i(\mathcal D-\mathcal A)\) with \(\sum t_i=0\).
+
+Define
+\[
+ B_f(p,q)=\max\{p-n(-f)_+,q-n(f)_+\},\qquad
+ U_i=B_{d_i}(a,d),\quad W_i=B_{e_i}(b,c).
+\]
+These local symbols depend on \(n,m\). They satisfy \(0\le U_i\le D_0\) and \(0\le W_i\le M-D_0\). Before the exchanges, the three changes to the minimum diagonal entry relative to \(nu_i\) are \(M-U_1,-U_2,D_0-U_3\). Those for the other pairs relative to \(nv_i\) are \(-W_1,M-W_2,M-D_0-W_3\). The reversed ordering in block 3 makes both maxima use the same convention.
+
+Shift each \(t_i\) by subtracting its lower endpoint. The resulting integers \(z_i\) satisfy precisely
+\begin{equation}\label{eq:interval}
+ 0\le z_i\le nw_i+M-U_i-W_i,\qquad
+ \sum_i z_i=nr+M+D_0-\sum_i U_i .
+\end{equation}
+The widths are nonnegative. Clipping any \(d_i,e_i\) to \([-k,k]\) leaves every maximum unchanged at every dilation, since the arguments in either pair differ by at most \(kn\).
+
+\subsection{Eight local terms}
+
+For \(J\subseteq\{1,2,3\}\) put \(j=|J|\), \(s_J=r-\sum_{i\in J}w_i\), and
+\[
+ S_J=(1-j)M+D_0-\sum_{i\notin J}U_i+\sum_{i\in J} W_i .
+\]
+Write \(\binom u2_+=0\) when \(u<2\) and \(\binom u2_+=\binom u2\) otherwise. Inclusion and exclusion on the three upper endpoints gives
+\begin{equation}\label{eq:local}
+ T_J(s;n)=(-1)^j\sum_{a+b+c+d=M}\binom{ns+S_J+2-j}{2}_{+},
+ \qquad
+ L_X(n)=\sum_J T_J(s_J;n).
+\end{equation}
+All four composition variables are nonnegative. Each local term uses only \(d_i\) for \(i\notin J\) and \(e_i\) for \(i\in J\). Each of those two lists can be permuted or have all signs reversed, since the sum allows exchanging \(a,d\) or \(b,c\).
+
+For \(j=0\) one has \(S_J\ge-M,\ s_J\ge0\). For \(j=1,2\) one has \(-M\le S_J\le M\). For \(j=3\) one has \(S_J\le M,\ s_J\le0\). These follow by bounding each maximum by the corresponding two-entry sum. In the allowed ranges \(s\le-k\) gives zero, while \(s\ge k\) makes the binomial's top argument nonnegative, so the ordinary polynomial binomial applies, including at zero or one. The second difference in \(s\) is then constant, giving for \(h\ge0\)
+\begin{align}
+ T_J(k+h;n)&=T_J(k;n)+h\big(T_J(k+1;n)-T_J(k;n)\big)\notag\\
+            &\qquad+(-1)^j\binom h2 C_k(n),
+ & C_k(n)&=n^2\binom{kn+3}{3}.\label{eq:quadratic}
+\end{align}
+This is an exact identity before any extraction of signals, valid on the positive tail whenever that tail occurs.
+
+\section{Finitely many width patterns}\label{sec:patterns}
+
+Permute blocks and their gaps together to make \(w_1\le w_2\le w_3\), which is allowed by \eqref{eq:local}. Swapping the two gap triples and \(r\) with \(W-r\) reflects the three intervals in \eqref{eq:interval} about their midpoints, after interchanging the diagonal and the other pair of \(m\). Thus we may use \(r\le W/2\). Put
+\[
+ \chi_J=\max(-k,\min(k,s_J)).
+\]
+
+\begin{lemma}[Clipped widths]
+Every pattern \((\chi_J)_J\) has a representative in one of the following two rows with \(0\le u,v,z\le2k\) and integral \(0\le r\le W/2\). The last column lists the successive gaps of the eight sorted subset sums.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Widths & Gaps\\
+\midrule
+\((u,u+v,2u+v+z)\)&\(u,v,u,z,u,v,u\)\\
+\((u+z,u+v+z,2u+v+z)\)&\(u+z,v,u,z,u,v,u+z\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+The rows apply according as \(w_3\) lies above or below \(w_1+w_2\), allowing equality in either. In the second row \(z=w_1+w_2-w_3,\ u=w_3-w_2,\ v=w_2-w_1\), all nonnegative. Direct ordering gives the gap lists.
+
+Clip \(u,v,z\) individually at \(2k\). Every altered gap was at least \(2k\) and remains so. For the gap containing \(r\), preserve the offset from an endpoint if it is less than \(k\). If both offsets are at least \(k\), place \(r\) at least \(k\) from both new endpoints. In the central gap keep \(r\) in the left half by retaining its short left offset or using \(k\). Unchanged gaps may retain the original offset. All distances crossing any other changed gap remain saturated. Tied endpoints have identical offsets. Consequently every signed distance to a subset sum is unchanged after clipping at \(\pm k\).
+\end{proof}
+
+\subsection{An exact finite filter}
+
+For any ten values at \(n=0,\ldots,9\), form \(h\) by multiplying their generating polynomial by \(D\) modulo \(z^{10}\). Write \(h\bmod(1+z+z^2)=vz-w\) and apply the integer linear map
+\[
+ h\longmapsto (h'(-1)+5h(-1),v,w).
+\]
+By \eqref{eq:signal} it gives \(2E,V_1,V_2\) on actual sequences. We apply it to local contribution vectors merely as a linear operation. No local contribution is assumed to be a polytope count.
+
+The following table is the complete finite check for \(k=2,3\). Each list of three signed gaps is identified with its simultaneous negative. For a local type, the sublists of lengths \(3-j,j\) are also sorted separately and each is identified with its simultaneous negative.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(k\)&Patterns&Gap triples&Local types&Tests&Retained patterns\\
+\midrule
+2&100&63&92&512&81\\
+3&321&172&216&1,592&293\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each local type evaluate \eqref{eq:local} for \(-k\le s\le k+2\), omitting \(s<0\) when \(j=0\) and \(s>0\) when \(j=3\). The observed pairs of last coordinates are
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(k\)&\((0,0)\)&\((1,0)\)&\((0,1)\)&\((1,1)\)&\((2,0)\)&\((0,2)\)\\
+\midrule
+2&438&24&50&4&4&10\\
+3&1,300&86&158&14&10&24\\
+\bottomrule
+\end{tabular}
+\end{center}
+They vanish for \(|s|\ge k\). All three coordinates of the map agree at \(k,k+1,k+2\) when permitted, and hence throughout the positive tail by \eqref{eq:quadratic}. For an explicit way to evaluate each local type, fix \(D_0=0,\ldots,M\). Tabulate the sums of the required \(U_i\)'s as \(a\) varies from zero to \(D_0\), and the required \(W_i\)'s as \(b\) varies from zero to \(M-D_0\). Multiply their frequencies and use the resulting \(S_J\)'s in \eqref{eq:local}. This is the full four-part sum collected by equal arguments.
+
+Because one mark count in each member of the pair is at least four, at least two indices \(J\) must have \(|s_J|<k\). Keeping precisely these patterns gives the final column. At \(k=2\) the counts by zero, one, two or three positive saturated positions are \(26,26,23,6\), and at \(k=3\) they are \(99,107,72,15\).
+
+For fixed pattern and gaps let \(A\) be the sum of the clipped local vectors at scales one through five. For each \(\chi_J=k\) put \(K_J=T_J(k+1)-T_J(k)\) on those scales and \(t_J=s_J-k\). Then the exact vector of the first five positive counts lies in the family
+\begin{equation}\label{eq:family}
+ A+\sum_{\chi_J=k} t_J K_J+
+ \left(\sum_{\chi_J=k}(-1)^{|J|}\binom{t_J}{2}\right)C_k .
+\end{equation}
+The parameters are nonnegative integers arising from the same \(w,r\). A necessary test for agreement is membership of the base difference in the integer span of the two families' directions \(K_J,C_k\), after enforcing the required changes to \(E,V_1,V_2\). Allowing arbitrary integer coefficients relaxes the problem. A surviving span test alone gives no pair. The finite number of base patterns likewise gives no population bound on the unrestricted parameters.
+
+\paragraph{A concrete comparison.}
+For the size-24 tables in Section~\ref{sec:finite}, the common twelve words give \(3U\). For the first residual flip bits \(A,B\). For the second first reorder the bits as \(B,C,A,D\), then flip the first two. Both residuals now vanish on the square \(AB=00\). At \(k=3\) the box data before any width sorting are
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Report & \(w\) & \(r\) & \(d\) & \(e\)\\
+\midrule
+\(R\)&\((1,0,1)\)&1&\((-2,-3,2)\)&\((0,-1,0)\)\\
+\(S\)&\((1,1,0)\)&1&\((0,-1,3)\)&\((-1,0,3)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution in \eqref{eq:local} gives the first difference \(217733-217732=1\) at seven. At eight and nine the differences are three and eight.
+
+\clearpage
+\section{What the calculation certifies}
+
+The finite conclusion in Theorem~\ref{thm:finite} uses the written signal and recurrence results in D05 and D16. Within that framework its enumeration is exact. The independent argument in Theorem~\ref{thm:tri} requires only the separately proved graph formula and elementary coefficient arithmetic. The cutoffs in Section~\ref{sec:small} apply regardless of a late discrepancy.
+
+Run \ttw{python3 -IB check.py} in this directory and compare its JSON output with \ttw{Tests.json}. Also compare \ttw{python3 -IB Triangle.py} with \ttw{Triangle.json} for the larger slope budget. Both checks use only integer and rational arithmetic. Besides the full orbit comparison and local pattern tables, the program checks the signal extraction at eleven direct prefixes, the value 51 at \(4U\), the extremal reduction at population 56 and the polynomial samples in the triangle proof. Twelve box instances test both the signed signal map and the counts at scales zero through three against the original-cell constraints. The size-24 pair is relabelled into a zero square after removal of \(3U\), and both box calculations are compared with all ten direct counts.
+
+The finite-population theorem says nothing about a possible smaller first-difference example at seven. Nor does it exclude an eight- or nine-step discrepancy when one of the populations exceeds 24. A universal exclusion by the last section would need control of the unbounded parameters in \eqref{eq:family} and a treatment of the unbounded positive-count regime. Those are separate questions.
+
+\begin{thebibliography}{9}
+\bibitem{sul} S. Sullivant. \href{https://arxiv.org/pdf/0906.1784\#page=5}{\emph{Normal binary graph models}}, Lemma 2.6 and proof, 2009.
+\bibitem{ehr} M. Beck and R. Ehrenborg. \href{https://arxiv.org/pdf/math/0504230\#page=2}{\emph{Ehrhart--Macdonald reciprocity extended}}, Section 1, 2005.
+\bibitem{ds} M. Develin and S. Sullivant. \href{https://arxiv.org/pdf/math/0308280\#page=6}{\emph{Markov bases of binary graph models}}, Section 2.1, complete graph on four vertices, 2003.
+\bibitem{D05} HopperLabs. \emph{Exact periods for six binary pair margins}. Working companion D05, Section 1, 21 December 2026.
+\bibitem{D16} HopperLabs. \emph{The integer span of four-bit table counts}. Working companion D16, Sections 1 and 2, 21 December 2026.
+\bibitem{D18} HopperLabs. \emph{Realization and first differences of four-bit counts}. Working companion D18, Sections 3--8, 21 December 2026.
+\bibitem{D19} HopperLabs. \emph{A direct parity law for four-bit tables}. Working companion D19, Sections 2, 3 and 6, 21 December 2026.
+\end{thebibliography}
+\disclosure
+\end{document}

@@ -1,0 +1,304 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-13.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Six Fermat curves and a 216-dimensional test for a cycle index},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont FERMAT CHARACTERS\quad / \quad \textbf{G40}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Six Fermat curves and a 216-dimensional test for a cycle index}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Six Fermat curves and a 216-dimensional test for a cycle index\par}
+\separator
+\kicker{Abstract}
+At level 420 there are four simultaneous-unit orbits of balanced systems of six character triples with odd order-15 parity. They require at least 1,083 in total genus among their primitive triangle covers. A repeated character type lowers the minimum dimension of a supporting product of the corresponding abelian factors to 216.
+\kicker{Scope of the result}
+On the indicated product \(B\), the first Hodge classes negated by a specified factor involution occur in degree six. On \(B^s\) that space has dimension \(96s^6\). Its rational cycle image is either zero or the whole space. Independently of the global four-prime reduction, a single scalar ideal controls its integral cycle image away from 420.
+\kicker{A point to check}
+The computation of the minus part uses one orbit of 96 distinct exterior labels and the arithmetic action on their étale realizations. The stronger global cokernel statement invokes G37. OpenAI's rational CM theorem implies nonvanishing of the ideal. Its generator remains undetermined.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · The census of six-curve systems}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · The first negative Hodge space on an abelian product}\par}
+{\small\sffamily\hyperlink{entry3}{Part III · The scalar cycle image and the four-prime comparison}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · The census of six-curve systems}
+\subsection{1. A short certificate and a complete finite count}
+
+Write \(U=(\mathbb Z/420)^\times\). A triple is an unordered multiset of three nonzero residues modulo 420 summing to zero. A system is an unordered multiset of six triples. Its letters are its eighteen entries, with multiplicity. Set
+\fitmath{\nu=\#\{x:\operatorname{ord}(x)=15\}\pmod 2,\qquad
+ \sigma_u(v)=3-\frac{\sum_{x\in v}[ux]_{420}}{210}.}
+ Here the representatives are least positive, and \(\sigma_u(v)\) is \(+1\) or \(-1\). Balance means that \(\sum_v\sigma_u(v)=0\) for every \(u\in U\).
+
+\textbf{Theorem 1 (finite).} There are exactly four \(U\)-orbits of balanced systems with \(\nu=1\). Each contains 96 unordered systems. Representatives, without division by 420, are
+
+\fittable{\begin{tabular}{@{}lc@{}}\toprule
+Row & Triples\\\midrule
+1 & (1,52,367), (48,56,316), (87,146,187), (121,307,412), (176,303,361), (183,301,356)\\
+2 & (1,19,400), (11,37,372), (18,170,232), (159,337,344), (213,284,343), (224,277,339)\\
+3 & (1,23,396), (27,92,301), (68,89,263), (87,361,392), (128,318,394), (214,303,323)\\
+4 & (1,27,392), (17,191,212), (23,128,269), (182,262,396), (214,303,323), (244,267,329)\\
+\bottomrule\end{tabular}}
+
+All twenty sign vectors with three positive and three negative entries occur in each row as \(u\) runs through the units. Consequently the full lattice of integral relations among the six sign functions in each row is generated by \((1,1,1,1,1,1)\). Indeed subtracting two of the twenty vectors that differ by exchanging a positive and negative position forces the corresponding coefficients equal. In particular, no nonempty proper sublist is balanced.
+
+For existence alone one can use the direct evaluation in checks/six/six\_certificate.py on a system in the fourth orbit. The triples are
+\fitmath{(1,187,232),\ (11,297,112),\ (193,393,254),\
+ (19,253,148),\ (417,259,164),\ (156,322,362).}
+ The only order-15 entry is 112. The three low sums are 420 and the three high sums 840 for each of the 96 units. Retain the same fractions at any multiple of 420. Reduction of the unit group onto \(U\) preserves the test and the fractional orders remain unchanged. In the levels supported on 2, 3, 5 and 7 this also preserves the parity counting all orders \(3^i5^j\) with \(i,j>0\).
+
+With the uniform length bound of G31, Part II, six therefore attains the minimum number of Fermat curve slots for this parity throughout the stated family of multiples. Five give at most fifteen letters. The four-orbit classification is asserted at \textbf{420 only}. The assertion at multiples assumes that the prime support is still \(2,3,5,7\) for the minimality argument. The displayed certificate itself is valid after raising to any multiple. These are combinatorial results, independent of any conclusion on the existence of algebraic cycles.
+
+\subsection{2. Proof of exhaustiveness}
+
+The finite calculation in checks/six, its row verifier and the transcript use only integers. The following gives the complete argument for the search reduction, including its finite checks.
+
+\subsubsection{2.1. Count constraints without auxiliary character theory}
+
+For \(d\mid420\) let \(n_d\) count letters of order \(d\). For a unit \(x\) let its box be
+\fitmath{b(x)=(\min(x\bmod 5,-x\bmod5),\min(x\bmod7,-x\bmod7)).}
+ There are six boxes. For \(x\) of order \(d\), put \(y=x/(420/d)\) in least representatives. Use the nonprincipal characters \(\chi_3,\chi_4\) modulo 3 and 4 and the quadratic character \(\epsilon_5\) modulo 5. A sum indexed by \(d\) below is over letters of order \(d\), with these reduced numerators. The following elementary consequences hold for every balanced word at 420.
+\fitmath{\begin{aligned}
+ n_{35}\equiv n_{105}\equiv n_{140}\equiv n_{60}
+ &\equiv n_{15}\pmod2,\\
+ \#\{\text{unit letters in box }b\}&\equiv n_{15}\pmod2
+          &&\text{for every }b,\\
+ \sum_{140} \chi_4(y)\epsilon_5(y)&\equiv0\pmod3,\\
+ 3\sum_{15}\chi_3(y)\epsilon_5(y)+\sum_{105}\chi_3(y)\epsilon_5(y)&=0.
+\end{aligned}                                                        \qquad(1)}
+
+
+Here is one direct verification requiring no theorems on distributions. Take the \(48\times419\) integer matrix with row \(u\equiv1\bmod4\) in \(U\), column \(x=1,\ldots,419\), entry \([ux]_{420}-210\). Every row annihilates the multiplicity column of a balanced word over the integers. For \(p=2,3\) independently, eliminate the earlier pivots of each new row using integer cross-multiplication and divide out the gcd of the resulting entries after each step when nonzero. Such division is legitimate since the dot product is \textbf{zero over the integers}. For each nonzero normalized row choose the first entry nonzero modulo \(p\) as pivot. These rows again annihilate the multiplicity column. There are 48 pivots in each run. Reducing the ten difference rows for the parities in (1) modulo 2 and the indicated order-140 row modulo 3 against these respective echelon systems gives zero. The last row in (1) reduces to zero over the rationals, with the same cross-multiplication and gcd procedure. The program checks every entry of all these remainders. This proves (1).
+
+For odd \(n_{15}\), (1) implies
+\fitmath{n_{140}\ge3,\quad n_{60}\ge1,\quad n_{105}\ge3,\quad
+ n_{15},n_{35}\ge1,\quad n_{420}\ge6.}
+ Indeed a single order-140 letter gives \(\pm1\) modulo 3, and the final exact identity forces at least three 105 letters. The unit letters have odd counts in each of the six boxes.
+
+A zero-sum triple has zero or two odd numerators. The orders of odd numerators are exactly \(4,12,20,28,60,84,140,420\). Thus the number of odd entries is ten or twelve. Ten forces one unit in each box, three letters of order 140 and one of order 60. Twelve requires the same core, with two additional entries. By (1) they both have order 140, both have order 60, are both units in one box, or are both in the complementary list of orders \(4,12,20,28,84\).
+
+\subsubsection{2.2. Odd entries and their orientations}
+
+Let \(H=\{u\in U:u\equiv1\bmod12\}\). This is a set of 24 elements, and \(U\) is the disjoint union of \(H,-H,H+210,-H+210\). For odd \(x\) set
+\fitmath{D_u(x)=\frac{[ux]_{420}-[(u+210)x]_{420}}{210}
+       =\begin{cases}+1&[ux]_{420}>210,\\-1&[ux]_{420}<210.\end{cases}}
+ The corresponding difference is zero for even \(x\). Hence the sum of the \(D\) vectors of the odd letters is zero in a solution. Conversely if this difference sum vanishes and the six signs sum to zero at each \(u\in H\), then the system is balanced on all of \(U\), by the shifts and negation.
+
+Replacing an odd \(x\) by \(\tau x=210-x\bmod420\) preserves \(D\), its order and its box when a unit. Indeed \(\tau x=209x\bmod420\), with 209 a unit. Work first with the lesser representative of each pair \(x,\tau x\), allowing singletons when they coincide. The first normalization fixes a unit to 1 by simultaneous multiplication and treats it as the unit in the box \((1,1)\). This loses no system. The other five boxes each offer eight reduced choices. Form the table of negative \(D\)-sums on these six units and a second table of \(D\)-sums on three reduced order-140 letters and one reduced order-60 letter. Join the matching table entries with each permitted choice of the two additional letters, or with none. Repetition is allowed throughout, including in the box of the unit 1.
+
+Canonicalize each match under simultaneous units followed by individual reduction. The minimum sorted list starts with 1, so it suffices to try the inverses of \(x,\tau x\) for each unit entry \(x\). At this step the individual replacements are only a way to group the search. Every orientation is restored in the next step. For each reduced pair of odd entries take all lifts \(x,y\), then \(z=-x-y\bmod420\). Discard \(z=0\). This lists every possible triple with that pair.
+
+\subsubsection{2.3. Completing the triples}
+
+\textbf{Ten odd entries.} A solution uses five mixed triples and one all-even triple. List every all-even triple \(a\le b\le c\) by choosing \(a,b\), solving for \(c\), and retaining \(c\ge b\). Key these by their negative sign vector on \(H\) and by the odd parity required of the order-15 count on the remaining triples if their own count is even, or the even parity otherwise. For the ten odd entries, recursively match the first unused position to every other unused position, restoring all orientations. The first entry can be fixed to 1 because multiplication by 209 sends either orientation there to the other and negates every even entry. Look up the total sign vector and order-15 parity of the five mixed triples in the table. The 6,486 keys give eight hits in 11,612,160 tests.
+
+\textbf{Twelve odd entries.} Each of the six mixed triples has one even entry. Equation (1) forces one of order 15, one of order 35, three of order 105, and one of some other order. Simultaneous multiplication by 209 allows us to demand \(\chi_3\epsilon_5=-1\) at the reduced numerator of the order-15 entry, since that even entry is negated. The three order-105 signs for this character must then be positive. List all oriented pair choices of each kind. Index the disjoint selections of three order-105 choices by their complementary positions among the twelve labels and their negative total triple-sign vector on \(H\). Join this table with each disjoint choice of one triple of each remaining kind. The two symbolic sign tests in (1) use reduced numerators. The table joins instead use the full \(\sigma_u\) of the original triples.
+
+\fittable{\begin{tabular}{@{}lcccc@{}}\toprule
+Extra positions & Reduced lists & Disjoint selections of three 105 choices & Complement tests & Hits\\\midrule
+Both 140 & 246 & 244,966 & 2,020,524 & 0\\
+Both 60 & 168 & 161,544 & 1,294,956 & 0\\
+Same unit box & 492 & 470,614 & 4,060,456 & 0\\
+Orders in \(4,12,20,28,84\) & 432 & 473,650 & 3,827,348 & 0\\
+\bottomrule\end{tabular}}
+
+There are 24 reduced lists with ten odd entries and 1,338 with twelve. Equal positions are allowed to remain labeled until the final comparison. For efficiency the program packs a vector \((z_i)\) as \(\sum_i16^i z_i\). Equality with zero is exact whenever every \(|z_i|<16\), by successive reduction modulo 16. Each difference tested has coordinates bounded by twelve. This encoding has no probabilistic collision issue.
+
+Sort within and between triples after every simultaneous multiplication by a unit, retaining the smallest such representation. The eight hits give just the four distinct rows in Theorem 1. Recomputing the signs over all 96 units verifies the claimed frequencies and orbit sizes. This proves the theorem. \(\square\)
+
+\textbf{Audit note.} A preliminary calculation accidentally omitted order 20 from the final line of the table. The corrected run takes the entire complement of the three main orders and asserts both the complete list and the union with the main cases. This increases that line from 336 to 432 reduced lists, with no hits. The source and receipt supplied with this paper include this correction.
+
+\subsection{3. Minimal triangle genera and the number of ordered lines}
+
+For a triple \(v=(x,y,z)\), put \(d=\gcd(420,x,y,z)\), \(m=420/d\). The primitive cyclic cover of the projective line with the three displacements \(v/d\) has genus
+\fitmath{g(v)=1+\frac{420-\gcd(420,x)-\gcd(420,y)-\gcd(420,z)}{2d}}
+ by Riemann--Hurwitz. It is connected by the gcd condition. It is the quotient of the degree-420 Fermat curve by the kernel of this character of the coordinate-scaling group. The full group quotient is the projective line in the coordinate 420th powers, branched at the three coordinate points. This description also proves the asserted displacements, up to simultaneous reversal. Character pullback and pushforward for the quotient are inverse up to a divisor of \(420^2\), hence up to a unit over \(\mathbb Z[1/420]\).
+
+\fittable{\begin{tabular}{@{}lcccc@{}}\toprule
+Row & Primitive degrees & Genera in row order & Sum & Maximum\\\midrule
+1 & five 420, one 105 & 208, 48, 208, 208, 207, 204 & 1,083 & 208\\
+2 & five 420, one 210 & 200, 204, 101, 207, 204, 195 & 1,111 & 207\\
+3 & five 420, one 210 & 204, 204, 208, 195, 103, 208 & 1,122 & 208\\
+4 & five 420, one 210 & 195, 208, 208, 99, 208, 204 & 1,122 & 208\\
+\bottomrule\end{tabular}}
+
+Thus the minimum sum of the six primitive genera is 1,083, while the minimum possible maximum is 207. This concerns the indicated triangle covers obtainable with denominators dividing 420.
+
+All six triples in each row are distinct and their internal entries are distinct. On a product of six labeled Fermat curves of degree 420 the number of ordered balanced character choices of odd parity is
+\fitmath{4\cdot96\cdot6!\cdot 6^6=12\,899\,450\,880 .}
+ With a single curve of degree 105 in place of one factor, the number is \(96\cdot5!\cdot6^6=537\,477\,120\). For one degree 210 it is four times this last number. Two factors of proper degrees dividing 420 are impossible for the parity under discussion. These counts concern exactly the six degree-one slots. Any ambient slots giving a diagonal tensor leave at most four degree-one slots, ruled out for odd parity already by (1).
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · The first negative Hodge space on an abelian product}
+\subsection{1. A rational Hodge statement}
+
+Let \(C\) be the degree-420 Fermat curve over \(\mathbb C\), \(J=J(C)\), and \(U=(\mathbb Z/420)^\times\). For an ordered zero-sum triple \(v\) with nonzero coordinates let \(A_v\) denote the abelian subvariety cut out in \(J\) by the simultaneous \(U\)-orbit projector of the corresponding diagonal character. More precisely, sum the character idempotents over the distinct characters in that orbit and take the connected image of \(420^2\) times the resulting rational endomorphism. We use the coordinate action on \(J\) induced covariantly by its action on the curve, so its pullback on \(H^1\) agrees with pullback on \(C\). The sum of the characters has integral coefficients before division by the group order, by Galois invariance. Put
+\fitmath{\begin{aligned}
+ P_0&=(1,52,367), & P_1&=(48,56,316), & P_2&=(87,146,187),\\
+ P_3&=(176,303,361), & P_4&=(183,301,356),\\
+ B&=\prod_{i=0}^4 A_{P_i}.
+\end{aligned}}
+ Let \(\iota\) negate \(A_{P_1}\) and fix the other factors. On every \(B^s\) use the simultaneous involution. Use \(\operatorname{Hdg}^{2k}\) for degree-\(2k\) rational Hodge classes and a minus superscript for the negative eigenspace.
+
+\textbf{Theorem 1.} The five factors are pairwise nonisogenous simple CM abelian varieties of dimensions \(48,24,48,48,48\). In particular \(\dim B=216\). For every \(s\ge1\),
+\fitmath{\dim_{\mathbb Q} \operatorname{Hdg}^{2k}(B^s)^-=
+ \begin{cases}
+   0 & k=0,1,2,\\
+   96s^6 & k=3 .
+ \end{cases}                                                       \qquad(1)}
+ Every member of the degree-six minus space is primitive for every polarization and its intersection with the span of products of lower positive-degree Hodge classes is zero.
+
+This assertion needs neither an integral-cycle theorem nor the exhaustive six-curve classification. The direct verification in checks/six/six\_direct.py has its own small finite proof below. The rational calculation is separate from the cycle-image theorems of Part III.
+
+\subsection{2. Proof on the five factors}
+
+The complex \(H^1(C)\) is a sum of one-dimensional character spaces indexed by ordered triples \(v=(a,b,c)\), \(0<a,b,c<420\), of sum zero modulo 420. The holomorphic ones are precisely those with sum 420. For instance the adjunction presentation of a plane curve's holomorphic differentials uses the numerator monomials of degree \(420-3\) with exponents \(a-1,b-1,c-1\), and the homogeneous volume form contributes one to each character exponent. The antiholomorphic spaces are the opposite characters. This also explains the dimensions in §1, since the character orbit length is \(\varphi(420)\) on the four higher factors and \(\varphi(105)\) on the remaining one. For historical background on these factors see \href{https://doi.org/10.4153/CJM-1978-099-6}{Koblitz and Rohrlich, \emph{Simple Factors in the Jacobian of a Fermat Curve}}.
+
+Take labels \(k=(i,u)\) for the lines of \(H^1(B)\), where \(u\) runs over the units modulo \(m_i=420\) for \(i\ne1\) and modulo \(m_1=105\) otherwise. Let \(s_k(t)\) be \(+1\) if the sum of positive representatives of \(tuP_i\) at 420 is 420 and \(-1\) if it is 840, for \(t\in U\). This is well defined at \(i=1\) since \(4\) divides all entries of \(P_1\).
+
+The character lines are defined over \(E=\mathbb Q(\zeta_{420})\). A monomial in their exterior algebra, with copy labels when needed, contributes to the extension of the rational Hodge space if and only if
+\fitmath{\sum_k s_k(t)=0\quad(t\in U) .            \qquad(2)}
+ Indeed the Galois conjugates of a nonzero coordinate of a rational class all occur, and the monomial basis is of pure type at the chosen embedding. Conversely the span of the monomials satisfying this condition is Galois stable and descends. For an endomorphism between two line slots the same test is equality of the two sign functions.
+
+The direct test below checks that all 432 sign functions are different. Hence the Hodge endomorphism algebra on one factor over \(E\) after scalar extension from \(\mathbb Q\) consists of diagonal matrices. Over \(\mathbb Q\) it is the field \(\mathbb Q(\zeta_{m_i})\), by equivariance of the diagonal entries under the transitive Galois action on the labels, and there are no Hodge morphisms between distinct factors. The field is realized by the rational group algebra of the coordinate action, since evaluation of the character takes values generating \(\mu_{m_i}\). An abelian subvariety of smaller positive dimension would give a proper rational Hodge projector by taking a polarization complement. Thus the factors are simple and pairwise nonisogenous, with the CM fields indicated.
+
+\subsubsection{An independent finite check for (2)}
+
+Use \(H=\{t\in U:t\equiv1\bmod12\}\) and the two vectors with 24 entries
+\fitmath{d_k(t)=\frac{s_k(t)-s_k(t+210)}{2},\qquad
+       a_k(t)=\frac{s_k(t)+s_k(t+210)}{2}.}
+ These two vectors determine the full sign function since \(H,-H,H+210,-H+210\) exhaust the units. The 48 labels of the small factor have \(d_k=0\), with 48 distinct \(a_k\). In each large factor the label \(k'=(i,209u\bmod420)\) has vectors \(d_{k'}=d_k\) and \(a_{k'}=-a_k\), since \(209t\equiv-(t+210)\) for odd \(t\). The 384 large labels have distinct pairs of vectors. The 192 pairs \(k,k'\) have distinct nonzero \(d_k\). All these assertions are checked directly by the sign definitions in the program.
+
+A minus monomial has an odd number of small labels, and hence an odd number of large ones in even degree. One large label cannot have zero \(d\)-sum. Three are impossible because no large \(d\) is the negative sum of two others, including repetition. This leaves just five large and one small label in the degrees under consideration. The test permits every repetition from the outset, so it applies simultaneously to all powers.
+
+List the negative sums of two large \(d\)\textquotesingle s with repetitions. For each nondecreasing triple on 192 indices, look up its sum in this list and require the two indices in the list to precede or equal the first index of the triple. This joins all sorted quintuples once. There are 1,198,144 triple tests, giving 336 zero-sum quintuples. For each try the \(2^5\) choices of signs on \(a_k\) and look up the negative total among the small vectors. Packing in radix 16 is exact since every coordinate difference in these comparisons has magnitude at most six.
+
+The resulting multisets are exactly the 96 simultaneous unit translates of
+\fitmath{(0,1),\ (0,121),\ (1,1),\ (2,1),\ (3,1),\ (4,1).     \qquad(3)}
+ The fourth triple of row 1 in Part I is explained by \(121P_0=(121,412,307)\bmod420\) up to permutation. Each multiset has six distinct labels, so choosing a copy independently in each slot gives \(s^6\) monomials per translate. This proves (1).
+
+Every Hodge class in degrees two and four is fixed by the involution. Hence products of lower positive-degree Hodge classes in degree six are fixed as well. For any polarization, its class is fixed, so the Lefschetz lowering operator commutes with the involution, by uniqueness in the Lefschetz decomposition. The lowering operator maps a degree-six minus Hodge class into the degree-four minus space, which vanishes. This proves primitivity. \(\square\)
+
+\subsection{3. Minimal dimension within the 420 character construction}
+
+Use all ordered triples at level 420, including the proper levels written as fractions of denominator 420. Call the shape of a triple its orbit under units and coordinate permutations. For the 24 triples in Part I, the shape and type test in \texttt{checks/six/six\_types.py} compares the orbit of each sign function under translation by \(U\) with the orbit of each unordered triple. The two partitions of the 24 positions agree, as recorded in \texttt{checks/six/six\_types.json}. There are 15 parts. Every individual sign function has the full orbit size for its own degree. Thus each associated factor is simple by the argument in §2, and two factors from this list are isogenous exactly when their shapes agree. Within row 1 only positions 1 and 4 have the same shape. No row beyond the first repeats a shape internally.
+
+Consequently any product of Fermat character factors at levels dividing 420 supporting an odd-\(\nu\) balanced exterior monomial in degree six has dimension at least 216. Indeed such a monomial comes from one of the four rows. Five distinct simple isogeny factors of dimensions \(48,48,48,48,24\) are needed in row 1 and six of dimensions \(48,48,48,48,48,24\) in any of the other rows. The distinct translated labels in (3) make the lower bound attainable even on \(B\) itself. This minimum allows any number of repetitions when testing the powers of a given product. It concerns the specified construction and parity, without asserting a dimension bound on exceptional Hodge classes in general.
+
+\clearpage
+\hypertarget{entry3}{}
+\section{Part III · The scalar cycle image and the four-prime comparison}
+\subsection{1. A scalar ideal on the minus space}
+
+Let \(S=\mathbb Z[1/420]\), \(E=\mathbb Q(\zeta_{420})\) and
+\fitmath{B_{\mathbf h}=\prod_{i=0}^4 A_{P_i}^{h_i},\qquad
+       d(\mathbf h)=96h_0^2h_1h_2h_3h_4}
+ for arbitrary nonnegative multiplicities. Keep the simultaneous negative sign on all copies of \(A_{P_1}\). Let \(H_{\mathbf h}^-\) be the integral degree-six Hodge lattice in the negative eigenspace, tensored with \(S\), and \(Z_{\mathbf h}^-\) the negative part of the algebraic cycle image with these coefficients. The projector \((1-\iota^*)/2\) is permitted over \(S\). The rank is \(d(\mathbf h)\) by Part II, since the two different labels in the first factor permit independent copy choices. They may even use the same copy.
+
+\textbf{Theorem 2.} There exists a unique ideal \(\mathfrak b\) of \(S\) with
+\fitmath{Z_{\mathbf h}^-=\mathfrak b\,H_{\mathbf h}^-
+             \quad\text{for every }\mathbf h .}
+ Consequently the negative quotient is \((S/\mathfrak b)^{d(\mathbf h)}\). In particular a single nonzero algebraic class in any of these rational negative spaces implies that all the rational negative classes on every such product are algebraic. This statement uses the five-factor calculation, with no four-prime distribution theorem or assertion of nonvanishing.
+
+Every \(A_{P_i}\) has complex multiplication. Applying \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf}{OpenAI, The rational Hodge conjecture for CM abelian varieties, Theorem 1.1} therefore gives \(\mathfrak b\ne0\), since \(d(\mathbf 1)=96\). The nonvanishing is an external input if used. It supplies neither a generator of \(\mathfrak b\) nor a test for the unit ideal.
+
+There is a useful separate rational observation on \(B\) itself. Every negative degree-six monomial takes exactly one label from \(A_{P_2}\). Pullback by an endomorphism of this factor, acting identically on the other factors, acts on those monomials through its action on degree one. Thus on this space the operation is additive in the endomorphism. Its rational extension gives a unital action of \(E\), by Part II. Since the rational dimension is 96, this is a vector space of dimension one over \(E\). Any nonzero algebraic element generates the whole rational space under these operations. Additivity here is specific to the single occurrence of this factor.
+
+\subsection{2. Projection to a single exterior coefficient}
+
+Fix a rational prime \(\ell\nmid420\). Let \(R\) be the integers of a finite unramified extension of \(\mathbb Q_\ell\) containing all 420th roots of unity, fixing an embedding of \(E\) in its fraction field. The group order \(420^2\) is a unit in \(R\). Every degree-one label on our factors has a projector over \(R\) obtained by averaging the coordinate automorphisms against its character. These automorphisms preserve each \(A_{P_i}\) because their actions commute with the orbit projector. For \(B_{\mathbf h}\), projection to a specified copy in degree one is given by retaining that copy and setting all others to zero. Each label therefore gives an algebraic projector \textbf{on degree one} with free rank-one image. No assertion is needed about its action on other degrees.
+
+The cohomology lattice of the torus is the exterior algebra on degree one. Part II describes the rational Hodge space after coefficient extension to \(E\). The integral Hodge lattice is saturated in the integral cohomology lattice, since it is cut out by a rational subspace. Tensoring with \(R\) therefore gives precisely the sum of the balanced monomial lattices. Indeed both this direct sum and the base-changed lattice are saturated and have the same fraction-field span. The same assertion holds for the minus eigenspace.
+
+Here are explicit coefficient maps preserving cycles. Write \(A=B_{\mathbf h}\), take six distinct copy-labelled degree-one lines and use the addition morphism \(A^6\to A\). On its pullback in degree six apply in each source slot \(1-0^*\), meaning the identity minus pullback by the endomorphism setting that slot to zero. This keeps exactly multidegree \((1,\ldots,1)\), since all six degrees must be positive. In the six slots apply in order the chosen degree-one projectors. The exterior monomial with exactly the chosen labels gives one nonzero tensor summand with coefficient a unit, including the exterior sign. Every other degree-six monomial gives zero. Diagonal pullback multiplies the six degree-one factors and restores precisely the chosen monomial, with the sign fixed by the same ordering. Thus the algebraic image on the Hodge space is the direct sum of its images on individual monomial lines.
+
+The same construction identifies the image ideals for any two ways of assigning copies to the same set of six underlying labels. To see this, after the projection in the six slots restrict each slot to the selected abelian factor by its inclusion. Conversely pull the tensor back by the six factor projections of the target product and multiply by diagonal pullback. Both maps identify the selected free rank-one lattices by units, and both preserve algebraic classes. The two distinct labels of \(P_0\) in Part II (3) stay distinct regardless of whether their copy numbers agree. This argument is the reason no division by a factorial is being assumed.
+
+\subsection{3. Arithmetic conjugation and descent}
+
+We must compare different unit translates of the label list. Conjugating the coefficient field alone can move the selected coefficient prime. Instead act on the variety over a rational model, keeping the coefficient ring \(R\) fixed.
+
+The Fermat curve and its Jacobian have models over \(\mathbb Q\). The coordinate automorphisms are defined over \(E\). An automorphism of \(\mathbb C\) carrying \(\zeta_{420}\) to \(\zeta_{420}^u\) conjugates each coordinate automorphism to its \(u\)-th power. The integral multiple \(420^2 e_i\) of the orbit projector defining \(A_{P_i}\) has integer coefficients in this group action. Those coefficients are constant on the simultaneous power orbits, by the character sum. Thus the endomorphism descends to \(\mathbb Q\), and so does its connected image. The involution and the product copies are defined over \(\mathbb Q\) as well.
+
+Use the comparison between singular and étale cohomology at finite coefficients, followed by inverse limits, as in \href{https://www.jmilne.org/math/CourseNotes/LEC.pdf\#page=130}{Milne, Lectures on Étale Cohomology, Theorems 1.4 and 21.1}. With the Tate twist in degree six, field conjugation gives an invertible \(\mathbb Z_\ell\)-linear action on \(H^6_{\mathrm{et}}(B_{\mathbb C},\mathbb Z_\ell(3))\). Extend it \(R\)-linearly. The action respects products and carries pullbacks to pullbacks by conjugate maps. It preserves the \(R\)-span of cycle classes.
+
+For clarity, the last assertion can also be checked using only comparison, duality and resolution in characteristic zero. An irreducible cycle on a smooth projective variety is represented by a proper map from a smooth projective resolution of that cycle. Its cohomology class is the pushforward of one. Under the perfect duality pairings this is the functional obtained by pulling a complementary class back to the resolution and evaluating in top degree. Comparison respects pullback and cup product. The top-degree identifications on the connected source and target are isomorphisms of rank-one integral modules and can differ by units without affecting the image lattice. Consequently field conjugation takes the span of the resulting functionals to the span for the conjugate cycles. Applying the inverse gives equality. This use of the étale site does not require a field automorphism of \(\mathbb C\) to act continuously on complex points.
+
+On the degree-one character projectors, conjugating the coordinate automorphisms and leaving coefficients fixed replaces a label by its simultaneous unit translate, with the inverse convention if pullback is used. All units occur, since any automorphism of a cyclotomic field extends to an automorphism of \(\mathbb C\). Twisting changes scalar conventions by units and does not alter the permutation of monomial lines. The label list in Part II (3) has just one orbit. Therefore all 96 rank-one image ideals over this \textbf{fixed} \(R\) are equal. Together with §2 this covers every copy choice in every \(B_{\mathbf h}\).
+
+Since \(R\) is unramified, this common ideal is zero or \(\ell^{e_\ell}R\) for a nonnegative integer \(e_\ell\). Faithful flatness gives the same scalar description over \(\mathbb Z_\ell\). Use \(B\), with all five multiplicities one, to descend globally. Its cycle image is a submodule of a finite free \(S\)-module and thus finitely generated. If zero, all the local images vanish and \(\mathfrak b=0\). Otherwise the scalar description implies full rank, with only finitely many nonzero \(e_\ell\), by elementary divisors. Taking the product of the corresponding prime powers defines \(\mathfrak b\). The same local equalities give the global assertion for all multiplicities, and the positive rank for \(B\) proves uniqueness. This proves Theorem 2.
+
+\subsection{4. Conditional comparison with the full cycle cokernel}
+
+Let \(Q^r\) denote integral Hodge classes of codimension \(r\) modulo integral cycle classes, and \(Q\) their sum over degrees. For this section invoke G37, Part III, Theorem 1 in its character-line form, with the algebraic and distribution inputs identified there. Over each \(R\) the cycle image on a balanced tensor of Fermat character lines is full for even parity and \(\mathfrak a R\) times the line for odd parity, for a single ideal \(\mathfrak a\subset S\).
+
+\textbf{Proposition.} With this input \(\mathfrak b=\mathfrak a\), and for \(s\ge1\),
+\fitmath{\begin{aligned}
+ Q^3(B^s)\otimes S&\simeq (S/\mathfrak a)^{96s^6},\\
+ Q^3(J^s)\otimes S&\simeq (S/\mathfrak a)^{17\,915\,904\,s^6},\\
+ \operatorname{Ann}_S(Q(B^s)\otimes S)
+   &=\operatorname{Ann}_S(Q(J^s)\otimes S)=\mathfrak a .
+\end{aligned}}
+ On \(B^s\), the image in degree six is full on the positive eigenspace and \(\mathfrak a\) times the negative lattice.
+
+Here are the integral comparison maps. For an orbit projector \(e_i\), the inclusion \(j_i:A_{P_i}\to J\) and the map \(p_i:J\to A_{P_i}\) given by \(420^2e_i\) satisfy \(p_ij_i=[420^2]\), \(j_ip_i=420^2e_i\). They identify the orbit summand in degree one up to units in \(R\). The Abel map identifies the degree-one lattices of \(J\) and \(C\), and its inverse in degree one is also an integral algebraic correspondence. Indeed the unimodular curve pairing represents this inverse by an integral tensor of type \((1,1)\) on \(C\times J\), which is algebraic by the integral Lefschetz theorem.
+
+Use §2 with one source slot for every selected exterior label, replacing six by the cohomological degree. The retained multidegree is again one in every slot. Applying the curve correspondences and the orbit comparison maps in both directions identifies the image ideal with that on the tensor product of the corresponding individual Fermat curve labels. This works in all positive degrees. Degree zero is generated by the fundamental class.
+
+Among \(P_0,\ldots,P_4\) only \(P_1\) has odd parity. Thus Part II proves the first multiplicity and Theorem 2 identifies the ideal. In the full \(J\) the \(4\cdot96\) unordered systems of Part I give \(4\cdot96\cdot6^6=17\,915\,904\) exterior choices. There is no ordering of the six slots in an exterior monomial, but each triple has six coordinate orderings. All six triples in a system are distinct, so a choice of copy in each contributes \(s^6\). Finally all higher-degree cokernels are killed by \(\mathfrak a\), and a single odd line already detects this annihilator. Descent from the local coefficient rings is as in §3.
+
+The separate sign calculation rules out generation of the minus classes by products of lower positive-degree Hodge classes. It does not rule out an irreducible algebraic cycle providing such a class, or an integral linear combination of algebraic cycles doing so.
+
+\subsection{5. Arithmetic verification}
+
+Run the isolated Python checker named check-six.py in the checks folder. It replays the supplied scripts and compares the complete integer outputs against their recorded values. The supporting files include the corrected order-20 branch, the direct five-factor calculation and the full four-row classification. The wrapper also reconstructs all 384 unit translates of the four rows, the subgroup of 96 systems with a degree-105 slot, the two types of labelled counts and the factor dimensions. These are checks of the finite combinatorics. They cannot certify the existence of algebraic cycles on any of the exceptional lines.
+\end{document}

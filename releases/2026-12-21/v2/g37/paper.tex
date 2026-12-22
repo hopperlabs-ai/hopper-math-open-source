@@ -1,0 +1,563 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-13.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Equality in the four-prime Fermat bound and the first possible covering-curve obstruction},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont INTEGRAL CYCLES\quad / \quad \textbf{G37}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Equality in the four-prime Fermat bound and the first possible covering-curve obstruction}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Equality in the four-prime Fermat bound and the first possible covering-curve obstruction\par}
+\separator
+\kicker{Abstract}
+We classify the balanced length-sixteen words with odd order-15 type at every level supported on \(2,3,5,7\) and divisible by 420. Each is already at level 420 or is obtained by opening a single marked letter into its two halves while removing the half letter. A finite count gives 38,706 unit orbits at 420 and 55,266 at every multiple of 840 in this family.
+\kicker{Scope of the result}
+The cycle quotient of every corresponding Fermat product away from these primes is a direct sum of copies of one cyclic module. Its annihilator is unknown. We identify exact multiplicities on very general covering Jacobians in the first possible degree. For the linear character test over a genus-four base, the smallest genus upstairs is 4,479.
+\kicker{A point to check}
+In the order-70 test the Euler factor at two has a plus sign. The two halves of \(x\) sum to \(x+1/2\) modulo one. We verify both issues, and distinguish a unit orbit of size 96 at level 840 from the 192 distinct characters contributing to the first possible quotient.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · Classification of equality words}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · An exact count of the unit orbits}\par}
+{\small\sffamily\hyperlink{entry3}{Part III · A single cycle index and the first possible degree}\par}
+{\small\sffamily\hyperlink{entry4}{Part IV · The genus spectrum and the two multiplicities}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · Classification of equality words}
+\subsection{1. Statement}
+
+Let \(420\mid M=2^a3^b5^c7^d\). A word is a multiset of nonzero elements of \((\tfrac1M\mathbb Z)/\mathbb Z\). A letter \(x\) has order \(m_x\) and is written \(y_x/m_x\) in lowest terms. Put
+\fitmath{N_x=\gcd(m_x,420),\qquad d_x=m_x/N_x,\qquad
+ n_N=\#\{x:N_x=N\},\qquad h=1/2 .}
+ The type of a letter is \(N_x\). In particular the type 15 includes every order \(3^i5^j\) with \(i,j>0\). A word is balanced if
+\fitmath{\sum_x(\{ux\}-1/2)=0 \qquad(u\in U_M=(\mathbb Z/M)^\times).}
+ A Tate word is a balanced word of sum zero modulo one. For a balanced word, this last condition is equivalent to even length by taking \(u=1\).
+
+\textbf{Equality theorem.} Every Tate word of length 16 with \(n_{15}\) odd is of one of the following two kinds.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  All its orders divide 420.
+\item
+  It arises from a word of the first kind containing \(h\) by replacing \(h,x\) with the two preimages of \(x\) under doubling, where \(x\) has exact order 60, 140 or 420.
+\end{enumerate}
+
+In the second case the preimage pair is exactly the set of letters whose orders fail to divide 420. Its two orders are equal and are 120, 280 or 840, respectively. The original word and the marked letter \(x\) are unique. This case occurs if and only if \(840\mid M\).
+
+In particular every balanced word of length 15 with \(n_{15}\) odd is already at 420. Every equality word in either length has a unit orbit of size 96 when regarded as a multiset. Section 9 gives the orbit formula for larger levels.
+
+The starting point is the companion G31, Part II, §§2--4, especially its sign-box lemma. We use that lemma and the weighted odd Fourier identity below. We give the rest of the equality proof here. It also recovers the even lower bound from those inputs. For the original level see \href{https://github.com/mobiusresearch/THE-HODGE-CONJECTURE-FOR-FERMAT-VARIETIES-OF-DEGREE-35/blob/v1.2/paper/main.tex\#L715}{Peterson, §8}. \href{https://doi.org/10.5281/zenodo.23571028}{Saller} studies the unrestricted length 15 at 420 and extensions of parity tests to other degrees. His Theorem 8.4 gives lower bounds 13, 13, 11 and 15 for the unrestricted lengths of lifts at 840, 1260, 2100 and 2940 respectively. His Remark 9.4(ii) reports exactly five classes attaining even length 16 at 420 modulo linear and standard elements, indexed by the zero parity vector and the four singleton parities at orders 3, 5, 7 and 21. His \href{https://github.com/sallerk/HC-fermat-parity/blob/main/README.txt\#L119-L130}{computational description} and \href{https://github.com/sallerk/HC-fermat-parity/blob/main/fermat-parity/outputs/xi420.out\#L18-L31}{recorded results} distinguish classes modulo standard and linear elements from unit orbits of words. No census or geometric assertion is assumed here.
+
+\subsection{2. Identities and small counts}
+
+Throughout §§2--8 assume a Tate word of length at most 16 with \(n_{15}\) odd. Use the counts
+\fitmath{A=n_{15},\quad B=n_{35},\quad C=n_{105},\quad
+ H=n_{60},\quad I=n_{140},\quad F=n_{420},\quad
+ Q=|T|-A-B-C-I-F .}
+ Thus \(H\) is included in \(Q\). A full letter has type 420. The \(p\)-height is \(v_p(m_x)\).
+
+For an odd primitive Dirichlet character \(\chi\) of conductor \(f\mid M\), put
+\fitmath{s_N(\chi)=\sum_{\substack{N_x=N\\ f\mid m_x}}\frac{\chi(y_x)}{d_x}.}
+ Characters in products are taken at their actual conductors. Comparing the Fourier coefficient of the balanced identity with the nonzero primitive odd Bernoulli sum gives
+\fitmath{\sum_N\frac{1}{\varphi(N)}
+ \prod_{\substack{p\mid N\\p\nmid f}}(1-\overline{\chi(p)})\,s_N(\chi)=0.       \qquad(1)}
+ Indeed a letter contributes only if the character factors through \(U_{m_x}\). Substitution by its numerator gives \(\chi(y_x)\), and the equal lift count contributes a common factor times \(1/\varphi(m_x)\). Inclusion and exclusion on primes away from the conductor gives the product. Here \(m_x,N_x\) have the same prime divisors and \(\varphi(m_x)=d_x\varphi(N_x)\). See \href{https://github.com/mobiusresearch/THE-HODGE-CONJECTURE-FOR-FERMAT-VARIETIES-OF-DEGREE-35/blob/v1.2/paper/main.tex\#L766-L789}{Peterson's identity}.
+
+Use \(\chi_3,\chi_4\) for the nontrivial characters at 3 and 4, \(\epsilon_5,\epsilon_7\) for the quadratic characters at 5 and 7, and choose \(\lambda(2)=i\) at 5 and \(\theta(3)=\zeta\) at 7, with \(\zeta\) a primitive cube root of unity. The odd characters in this list are \(\chi_3,\chi_4,\lambda,\epsilon_7\). Set
+\fitmath{\xi=\chi_3\epsilon_5,\qquad
+ \alpha=\epsilon_5\epsilon_7,\qquad \beta=\chi_4\epsilon_5,\qquad
+ \gamma=\lambda,\qquad D=\chi_4\epsilon_7,\qquad \kappa=D\gamma.}
+ Thus \(\beta=D\alpha\). For the last four odd characters \(\rho=\alpha,\beta,\gamma,\kappa\), respectively, the values at 3 are \(1,1,-i,-i\). Also \(\theta(2)=\zeta^2\). For entries with a factor 7 write \(t=t(y)\in\mathbb Z/3\) when \(\theta(y)=\zeta^t\). For entries with a factor 5 the two local sign pairs are distinguished by \(\lambda(y)\in\{\pm1\}\) or \(\{\pm i\}\).
+
+The following specializations of (1) use the character printed at the left for every sum in that row.
+\fitmath{\begin{array}{rl}
+\chi_3 & 2s_3+4s_6+2s_{12}+s_{15}+2s_{30}+s_{60}=0,\\
+\xi & 3s_{15}+s_{105}=0,\\
+\epsilon_7 & 2s_7+2s_{21}+s_{35}+s_{105}=0,\\
+\alpha & s_{35}+2s_{70}+s_{140}=0,\\
+\chi_4 & 3s_4+3s_{12}+s_{28}+s_{84}=0,\\
+\beta\theta & 2s_{140}+(1-\bar\zeta)s_{420}=0 .
+\end{array}                                                         \qquad(2)}
+ For example \(\xi(2)=1,\xi(7)=-1\), so its two coefficients are in ratio \(1:2/6\). The \(\alpha\) row uses \(\alpha(3)=1,\alpha(2)=-1\). These rows agree with \href{https://github.com/mobiusresearch/THE-HODGE-CONJECTURE-FOR-FERMAT-VARIETIES-OF-DEGREE-35/blob/v1.2/paper/main.tex\#L791-L819}{Peterson's table} after insertion of \(1/d_x\).
+
+The second and third rows modulo 2 give \(A,B,C\) odd, since all their denominators are odd. In the fourth row \(s_{140}(\alpha)\) is a 2-adic unit. In the first row, suppressing both types 12 and 60 would leave \(s_{15}\) a 2-adic unit with all other terms even. Hence
+\fitmath{Q\ge H+n_{12}\ge1,\qquad n_{210}\le Q-1.                          \qquad(3)}
+
+
+We recall precisely the sign-box input from the Lemma 1 of G31, Part II. At the minimal full denominator 420 there are six boxes, one for each choice of local sign pair at 5 and at 7. The local sign pairs at the 4 and 3 components have no choice. Use each letter's own reduced numerator. After lifting the full letters to the maximal prime powers of \(M\) by all preimages within their supports, every refined sign box has odd multiplicity. A full letter contributes to a fraction \(1/d_x\) of the refined boxes over its minimal box, once in each. Hence in each minimal box the sum of \(1/d_x\) is at least one. A singleton has order 420. In a double neither can have order 420, since the other would destroy odd parity in at least one refined box. Both weights must therefore equal \(1/2\), and the two orders are 840. Their reduced numerators occupy different sign pairs modulo 8, since they must cover the two choices there. In particular
+\fitmath{F\ge6,\qquad
+ \text{a box with a full letter of three-height at least two has at least three letters.}       \qquad(4)}
+ These assertions apply even if some prime powers of \(M\) occur in no letter.
+
+\subsection{3. Fourier coefficients at an odd prime}
+
+We record a useful device for the nonintegral weights. For an odd prime \(p\mid M\), put \(b_p=v_p(M)\). Let \(P_j\) be the quotient of \(U_{p^j}\) by its subgroup of order \(p-1\), and \(P=P_{b_p}\). Its order is \(p^{b_p-1}\). Call the characters of \(P\) wild characters at \(p\), inflated to \(U_{p^{b_p}}\). They are even, and every nonprincipal one has conductor \(p^j\) with \(j\ge2\). A character of order \(p\) exists at height two, and a faithful character of \(P_j\) exists for each \(j\) since the odd-prime unit groups are cyclic.
+
+Let a collection of letters of positive \(p\)-height \(h_x\) have weights \(c_x/d_x\), where \(c_x\) are fixed coefficients integral above \(p\). Form the function on \(P\)
+\fitmath{g(v)=\sum_x\frac{p^{h_x-1}c_x}{d_x}\,
+       {\mathbf{1}}_{v\bmod P_{h_x}=y_x\bmod P_{h_x}} .}
+ Here and below the notation means equality of the images in \(P_{h_x}\). Every value is integral above \(p\), because \(v_p(d_x)=h_x-1\). With the convention \(\widehat g(\psi)=|P|^{-1}\sum_v g(v)\psi(v)\) one has
+\fitmath{\widehat g(\psi)=
+ \sum_{x:\ {\rm cond}(\psi)\mid p^{h_x}}(c_x/d_x)\psi(y_x).          \qquad(5)}
+ This follows by summing over a fiber of the map to \(P_{h_x}\). Its relative size is \(p^{1-h_x}\), and the character sum vanishes unless \(\psi\) factors through that quotient. A multiplier \(1-\overline{\psi(q)}\) for \(p\nmid q\) arises from the difference \(g(v)-g(qv)\).
+
+If all nonprincipal coefficients vanish, the function is constant and the mean \(\sum_x c_x/d_x\) is integral above \(p\). This conclusion also applies to sums with such differences of translates, whose individual means are zero. If all heights in the collection are at least two and there are fewer than \(p\) letters, a function of the displayed form misses at least one of the \(p\) fibers at height two. In that case a constant function must vanish. For \(b_p=1\) the integrality statement holds directly.
+
+Apply (5) at 3 to the full letters with \(c_x=\beta(y_x)\theta(y_x)\). For every nonprincipal \(\psi\), (1) for \(\beta\theta\psi\) sees just the retained full letters with no extra prime factor, and its sum vanishes. Therefore \(s_{420}(\beta\theta)\) is integral above 3 at arbitrary length. The last row of (2) gives
+\fitmath{s_{140}(\beta\theta)\equiv0\pmod{1-\zeta}.        \qquad(6)}
+ All denominators of these 140 terms are prime to 3 and \(\theta\) reduces to 1. In particular \(I\ne1\).
+
+The case \(I=2,F=6\) is excluded as follows. Write \(d_1,d_2\) for the weights' denominators on the two I letters. Since \(s_{140}(\alpha)\) is a 2-adic unit, unequal 2-valuations would produce a negative valuation, and two odd denominators would give an even sum. Thus \(v_2(d_1)=v_2(d_2)=e\ge1\). Take an even primitive \(\psi\) of conductor \(2^{e+2}\). Such a character exists on the cyclic quotient by the two signs, and \(\chi_4\psi\) has the same conductor. The odd characters \(\psi\alpha\theta,\psi\beta\theta\) in (1) see just the two I letters, because \(F=6\) has no full letter above 420. The two terms cancel in each equation. This forces \(d_1=d_2\), and division gives equal \(D\)-signs. Nonvanishing of \(s_{140}(\alpha)\) forces equal \(\alpha\)-signs, thus equal \(\beta\)-signs, contrary to (6).
+
+Since \(I\ge1\) by (2), we have proved
+\fitmath{I\ge2,\qquad I+F\ge9,\qquad Q\le4,\qquad F\le10 .                  \qquad(7)}
+
+
+\subsection{4. Three letters of type 105 are necessary}
+
+Suppose \(C=1\). The unique C letter has three-height one. Otherwise choose a character \(\psi\) of order three at 9 with \(\psi(2)=\theta(2)^{-1}\), possible since 2 generates \(U_9\). Use (1) with \(\xi\theta\psi\). Its value at 2 is one, excluding both even types 210 and 420. A sole retained 105 term cannot vanish.
+
+Fix any nonprincipal wild \(\psi\) at 3, of conductor \(3^j\). Retain those entries of types 210 and 420 of three-height at least \(j\), and give them weights respectively
+\fitmath{w_x=1/d_x,\qquad w_x=1/(2d_x).}
+ The factor two is \(\varphi(420)/\varphi(210)\). For a character \(\rho\) on their numerators write
+\fitmath{V_\rho(t)=\sum_{x\ {\rm retained},\,t(y_x)=t} w_x\psi(y_x)\rho(y_x).}
+ All characters of the form \(\psi\rho\theta^r\) used in the next display have conductor divisible by 3, 5 and 7 and odd parity. The only other possible type is 105, already excluded by its height. For these characters the only extra prime is 2, with common factor \(1-\overline{\psi(2)\rho(2)\theta(2)^r}\). It never vanishes in the following tests, since \(\psi(2)\theta(2)^r\) has odd order and \(\rho(2)\) is \(-1\) or \(\pm i\).
+\fitmath{\begin{array}{c|c}
+ \rho & r\\ \hline
+ \alpha,\ \chi_3\lambda\epsilon_7 & 0,1,2\\
+ \lambda,\ \bar\lambda & 1,2
+\end{array}}
+ Thus (1) gives \(\sum_t\zeta^{rt}V_\rho(t)=0\) in the indicated rows. All three tests make the vector zero. The two tests at \(r=1,2\) make it constant, hence zero if any position is absent. In particular no occupied \(t\) consists of a single retained letter by the \(\alpha\) test.
+
+At most two \(t\)\textquotesingle s occur. If there are two, each has at most three retained letters. Here are all the possibilities using (3), (4) and (7).
+
+\begin{itemize}
+\tightlist
+\item
+  For \(F\le7\) only the at most three letters of type 210 can be retained.
+\item
+  For \(F=8\) at most one full box, of size three, can contribute. There are at most two 210 letters since \(Q\le16-3-2-8=3\). Two occupied positions require both 210 letters outside the full box's position.
+\item
+  For \(F=9\) only one full box can contribute, and there is at most one 210 letter. The latter cannot occupy a position alone.
+\item
+  For \(F=10\) there is no 210 letter. If two full boxes contribute, each has size three.
+\end{itemize}
+
+We claim \(V_\xi=0\). With just one occupied position, use \(\psi\xi\theta^r\) for \(r=1\) or 2 chosen so that the value at 2 is nontrivial. The two choices have distinct values. With two occupied positions the \(\lambda,\bar\lambda\) vectors both vanish by the preceding tests. Their sum and difference separate the two local sign pairs modulo 5. A position of size two or three can therefore contain just one such pair, since a sign pair with a sole term cannot give zero. On that position \(\lambda\) has values \(\pm c\) with \(c=1\) or \(i\). The vanishing of \(V_\alpha,V_\lambda\) implies that \(\alpha/\lambda\) is constant there. Indeed splitting according to its two possible values by adding and subtracting \(V_\alpha\) and \(V_\lambda/c\) would otherwise isolate a singleton. Now use
+\fitmath{\xi=\alpha(\chi_3\lambda\epsilon_7)/\lambda}
+ and the vanishing of the first-row vector for \(\chi_3\lambda\epsilon_7\). This proves the claim, also valid for the empty selection.
+
+Apply (1) for \(\xi\psi\). The 7-divisible part vanishes by the claim and the absence of a retained 105 term. Since \(\xi(2)=1\), the rest is
+\fitmath{s_{15}(\xi\psi)+(1-\overline{\psi(2)})
+     \big(s_{30}(\xi\psi)+\tfrac12s_{60}(\xi\psi)\big)=0 .            \qquad(8)}
+ Here \(\varphi(15)=\varphi(30)=8\) and \(\varphi(60)=16\). Apply (5) at 3 to (8) for all nonprincipal \(\psi\). The first sum gives the only nonzero mean, so \(s_{15}(\xi)\) is integral at 3. But \(3s_{15}(\xi)=-s_{105}(\xi)\) in (2) and the sole 105 entry of three-height one gives a 3-adic unit. This contradiction proves \(C\ge3\).
+
+As \(A,B,C\) are odd, (7) and the bound 16 now force
+\fitmath{A=B=1,\qquad C=3,\qquad 9\le I+F\le10,\qquad Q\le2,\qquad F\le8 .    \qquad(9)}
+
+
+\subsection{\texorpdfstring{5. Two-adic tests and the exclusion of \(I=2\)}{5. Two-adic tests and the exclusion of I=2}}
+
+For \(e\ge1\) with \(2^{e+2}\mid M\), take an even primitive \(\psi\) modulo \(2^{e+2}\) and put \(z=-\overline{\psi(3)}\). The quotient \(U_{2^{e+2}}/\{\pm1\}\) is cyclic of order \(2^e\), generated by the class of 3. Indeed \(v_2(3^{2^k}-1)=k+2\) for \(k\ge1\) by squaring, and no positive power of 3 is \(-1\bmod8\). Thus \(\psi\) is faithful on this quotient. For \(e=1\), \(\psi\) is the even primitive character of modulus 8 and \(z=1\).
+
+Let \([t]\) denote the coordinate vector indexed by \(t\in\mathbb Z/3\) and set \(S[t]=[t-1]\). For \(\rho=\alpha,\beta,\gamma,\kappa\) put
+\fitmath{I_\rho=\sum_{\substack{N_x=140\\v_2(m_x)\ge e+2}}
+      \frac{\psi(y_x)\rho(y_x)}{d_x}[t(y_x)],\qquad
+ F_\rho=\sum_{\substack{N_x=420\\v_2(m_x)\ge e+2}}
+      \frac{\psi(y_x)\rho(y_x)}{d_x}[t(y_x)].}
+ These vectors depend on the chosen \(\psi\). The following table records the precise conclusions.
+\fitmath{\begin{array}{c|c|c}
+ \rho &\text{vector}&\text{conclusion}\\ \hline
+ \alpha &2I_\alpha+(1+zS)F_\alpha&0\\
+ \beta  &2I_\beta +(1+zS)F_\beta &\text{constant}\\
+ \gamma &2I_\gamma+(1+izS)F_\gamma&\text{constant}\\
+ \kappa &2I_\kappa+(1+izS)F_\kappa&0
+\end{array}                                                        \qquad(10)}
+ In fact, test \(\psi\rho\theta^r\) in (1) for \(r=0,1,2\) in the first and last rows, \(r=1,2\) in the middle rows. All are odd with conductor divisible by \(2^{e+2},5,7\), since a factor \(\chi_4\) leaves the primitive two-height unchanged. Only I and full letters can occur. The coefficients are 2 and \(1-\overline{\psi(3)\rho(3)}\zeta^{-r}\), since \(\varphi(420)/\varphi(140)=2\). The multiplier \(\zeta^{-r}\) effects \(S\). These are exactly the three-position Fourier tests described in §4. For the middle rows the omitted \(r=0\) can lose the conductor at 7. We will use exact zero for those rows only after a missing position or another argument forces the constant to vanish.
+
+We also need one consequence about full boxes. Suppose the retained full terms for \(\psi\) modulo 8 consist of one or two double boxes at distinct \(t\)\textquotesingle s, each of order 840. Their two \(\psi\)-signs in each box are opposite by (4). Test
+\fitmath{\psi\chi_3\lambda\epsilon_7\theta^r,\qquad
+ \psi\chi_4\chi_3\lambda\theta^r,\qquad r=1,2.                      \qquad(11)}
+ These odd full-conductor characters see only the retained full terms with no extra factors. Since one position is absent, their two sums vanish separately at each occupied position. Dividing the two pair cancellations gives equal \(D\) on the two letters of each double.
+
+Suppose now \(I=2\). As in §3, \(v_2(d_1)=v_2(d_2)=e\ge1\), and take \(\psi\) at this height. We shall repeatedly use the implication
+\fitmath{d_1=d_2\quad\Longrightarrow\quad e=1,\qquad
+ \alpha(y_1)=\alpha(y_2),\qquad D(y_1)=-D(y_2).                     \qquad(12)}
+ Indeed the unit \(s_{140}(\alpha)\) must equal \(\pm2/d_1\), and (6) makes the two \(\beta\)-signs opposite.
+
+\textbf{At most one position among the retained full letters.} If \(F_\alpha\ne0\), say at \(t\), the first row of (10) places the two I letters at \(t,t-1\) and forces equal denominators because \(|z|=1\). The \(\beta\) row has its third coordinate zero, so it too vanishes. The ratio of the \(\beta\) and \(\alpha\) equations at each of the two positions gives the common ratio \(F_\beta(t)/F_\alpha(t)\) for both I letters' \(D\)-signs. This contradicts (12).
+
+If \(F_\alpha=0\), the two I letters cancel in \(I_\alpha\), so they have equal denominators and one position. A nonzero \(F_\kappa\) would give two positions in \((1+izS)F_\kappa\), impossible by the last row. Therefore \(F_\kappa=I_\kappa=0\). By (12) we have \(z=1\). A nonzero \(F_\gamma\) would give the two nonzero coefficients \(v,iv\). If the I position is one of these, a missing third coordinate forces exact vanishing, impossible at the other position. If the I position is the third, constancy requires \(v=iv\). Hence \(I_\gamma=F_\gamma=0\). Division of the two I cancellations for \(\kappa,\gamma\) gives equal \(D\), again impossible.
+
+\textbf{At least two positions among the retained full letters.} By (4) and \(F\le8\) there are precisely two doubles at distinct \(t\)\textquotesingle s and four singletons. The two doubles have order 840. Thus \(e=1,z=1\), and (11) gives common \(D\) within each double. The entries of \(F_\alpha\) are integers, each double contributing two signed halves. The first row of (10) makes every coordinate of \(2I_\alpha\) integral. The two individual contributions have the form \(\pm1/u_i\) with \(u_i=d_i/2\) supported on 5 and 7. A nonintegral one has magnitude at most \(1/5\). Therefore either both are integral or both lie in one position and cancel. This gives \(d_1=d_2\).
+
+By (12) there is one I letter in each of the two groups \(D=\pm1\). Add and subtract the \(\alpha,\beta\) rows in (10) and divide by two. In each group the resulting vector is constant. It contains a single nonzero I coefficient, so each group needs a double with nonzero full coefficient. There are just two doubles. In each group the double gives \(v([t]+[t-1])\) with \(v\ne0\), so the only I position is the third one. Now separate the \(\gamma,\kappa\) rows in exactly the same way. The double gives \(v'([t]+i[t-1])\) and the I coefficient in the remaining position is nonzero. These three entries cannot be constant. This proves \(I\ge3\).
+
+The lengths in (9) are even and at most 16, so we have exactly 16 letters and
+\fitmath{(I,F,Q)=(3,6,2),\ (4,6,1)\ \text{or}\ (3,7,1).        \qquad(13)}
+ In particular there are no opposite pairs, since removing a pair would preserve the hypotheses and give length 14.
+
+\subsection{6. The types 60, 15 and 105}
+
+Every full letter has order 420 except for the possible single double at 840. Apply (1) to \(\chi_4\chi_3\lambda\theta^r\), \(r=1,2\). The full-letter vector with coefficients \(\chi_4\chi_3\lambda/d_x\) is constant. At an unaffected position it is the sum of one signed real unit and one signed imaginary unit, by the two boxes at 5. Thus \(s_{420}(\chi_4\chi_3\lambda)=3(\pm1\pm i)\). Removing the 7-character leaves conductor 60 and gives
+\fitmath{6s_{60}+(1-i)s_{420}=0                          \qquad(14)}
+ at \(\chi_4\chi_3\lambda\), since its value at 7 is \(-i\). Therefore \(s_{60}\) is a Gaussian unit. In particular \(H\ge1\). With \(H\le Q\le2\), there are only two options.
+
+\begin{itemize}
+\tightlist
+\item
+  \(H=1\) with order 60.
+\item
+  \(H=2\) with both orders 120 and aligned \(\chi_4\chi_3\lambda\)-signs.
+\end{itemize}
+
+Indeed, two nonzero reciprocal integer weights on the signed coordinate axes can give a Gaussian unit only along the same axis and in the same direction. Their sum must be one, forcing both to be halves.
+
+Write \(x_A\) for the sole A letter. When \(H=2\), the first row of (2) gives \(s_{15}(\chi_3)=-s_{60}(\chi_3)\). The latter is nonzero and a sum of two signed halves, so \(d_A=1\). When \(H=1\) the same conclusion holds unless the possible one extra letter counted by \(Q-H\) is of type \(3,6,12,30\). A lone type 12 is ruled out by the \(\chi_4\) row of (2). We treat the other three possibilities together.
+
+For \(p=3,5\) take any nonprincipal wild \(\psi\) at \(p\). A retained letter now means one whose order is divisible by the conductor of \(\psi\). Testing \(\chi_3\lambda\epsilon_7\psi\theta^r\), \(r=0,1,2\), sees only retained C letters. All full letters have minimal odd heights and no 210 letter is present in these cases. The twists at \(p\) preserve the other character's local nontriviality and give precisely the required higher \(p\)-height. The three tests force cancellation separately at each \(t\). Therefore the at most three retained C entries occupy at most one \(t\), since a singleton is impossible. The character \(\xi\psi\theta\) now forces the sum with weight \(\xi\psi/d_x\) on these C entries to vanish too. In (1) at \(\xi\psi\) this sum has just a common extra Euler factor for 7 and gives zero. We again obtain (8), this time for every nonprincipal wild \(\psi\) at \(p\). By (5), \(s_{15}(\xi)=\pm1/d_A\) is integral at \(p\). As \(d_A\) is supported on 3 and 5, it is one.
+
+In all cases \(m_A=15\). The second row of (2) now forces \(|s_{105}(\xi)|=3\). All three summands have absolute value at most one, so all three have order 105.
+
+\subsection{7. Elimination of higher odd powers}
+
+\subsubsection{7.1. Type 140}
+
+Fix \(p=5\) or 7 and let \(J\) consist of the I letters of \(p\)-height at least two. Suppose \(J\ne\varnothing\). For every nonprincipal wild \(\psi\) at \(p\), use \(\kappa\psi\theta^r\) for \(r=0,1,2\). All are odd of conductor containing 4, 5 and 7. There are no retained full entries. Thus among retained J letters the sums with coefficients \(\kappa\psi/d_x\) vanish separately at each \(t\). Taking a character of conductor \(p^2\) shows that each occupied \(t\) has at least two letters, hence at most two positions occur in \(J\). Testing \(\beta\psi\theta^r\) for \(r=1,2\) then gives separate vanishing for \(\beta\psi/d_x\) as well.
+
+For each \(t\) apply (5) to the letters of \(J\) at that position, first with coefficient \(\kappa\), then with \(\beta\). There are at most four letters, fewer than \(p\), all of height at least two. Therefore both sums vanish also without \(\psi\). In particular \(J\) contributes zero to the sums at \(\kappa\theta^r\) for every \(r\), and at \(\beta\theta\).
+
+At least one I letter remains outside \(J\). Otherwise the equations
+\fitmath{2s_{140}(\kappa\theta^r)
+       +(1-i\zeta^{-r})s_{420}(\kappa\theta^r)=0,\qquad r=0,1,2      \qquad(15)}
+ would force all three Fourier coefficients of the full vector at \(\kappa\) to vanish. This is impossible since at an unaffected position the sum is \(\pm1\pm i\). Exactly one remaining letter would violate (6). Since \(|J|\ge2\), (13) now gives \(I=4,F=6,|J|=2\).
+
+Name the two J letters \(x_1,x_2\). Their \(p\)-heights coincide, since a character testing the higher height alone would see a singleton. At that common height take a faithful wild \(\psi\) on the quotient \(P_j\) from §3. Cancellation at \(\kappa\psi\) gives \(d_1=d_2\) by absolute values, hence identical orders \(m\). The letters have identical \(t\) and also cancel at \(\beta\psi\theta\). We detail the local signs in these two cancellations.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Replace \(\psi\) by \(\psi^2\) in the \(\kappa\) test. It has the same conductor, so division shows equality of the \(\psi\)-values. Thus the ratio \(y_2/y_1\) is trivial on the wild quotient at \(p\). Twisting additionally by every wild character at the other prime of \(\{5,7\}\) dividing \(m\), or by any even character at the full 2-part of \(m\), gives equality of those character values as well. Only these two J letters contribute because \(\psi\) remains present and all tests still have the prime factors \(2,5,7\) in their conductors. The fixed \(\chi_4\) in \(\kappa\) ensures a nonprincipal 2-component.
+\item
+  Thus the ratio at 2 is a sign. At 7 it is a sign because the wild part is trivial and \(\theta\) agrees. At 5, the \(\kappa\) cancellation and equality of the wild values imply that the ratio of the \(\lambda\)-values is real, hence the ratio is a sign modulo 5. The wild equality gives the same sign at the full power of 5. Here one uses that the subgroup of order \(q-1\) of \(U_{q^j}\) reduces isomorphically to \(U_q\), for odd \(q\).
+\item
+  Write the respective signs at 2, 5 and 7 as \(a_0,b_0,c_0\). The \(\beta\psi\theta\) cancellation gives \(a_0=-1\). The \(\kappa\psi\) cancellation gives \(a_0b_0c_0=-1\), so \(b_0=c_0\).
+\end{enumerate}
+
+If \(b_0=c_0=-1\), the letters are opposite, excluded by (13). If \(b_0=c_0=1\) and \(8\mid m\), take an even primitive character \(\eta\) at the full 2-part. The odd test \(\eta\alpha\psi\) has both terms equal, contradicting (1). In the remaining case \(v_2(m)=2\), and the letters differ by \(h\) since they agree at the entire odd part and are negatives modulo 4. Replace them by \(2x_1,h\). This preserves length, sum and balance by
+\fitmath{B(v)+B(v+h)=B(2v),\qquad B(v)=\{v\}-1/2,\qquad B(h)=0,           \qquad(16)}
+ when the entries are nonzero and \(2v\ne0\). Every unit is odd. The doubled letter has type 70 so \(n_{15}\) remains odd. This would leave \(I=2,F=6\), already excluded. Thus all I letters have orders of the form \(140\cdot2^e\).
+
+\subsubsection{7.2. The remaining letters}
+
+Apart from B and the possible single extra letter in \(Q-H\), all odd heights are now minimal. A maximal prime height cannot be attained by a single letter in a zero-sum word. Indeed multiply the sum by the least common multiple of the orders and reduce modulo that prime.
+
+Suppose B has an extra power of \(p=5\) or 7. The extra letter must exist and have the same \(p\)-height. Choose a wild \(\psi\) at \(p\) of conductor \(p^2\). The test \(\alpha\psi\) forces the extra letter to contain both 5 and 7 since the B letter alone has no extra Euler factor. Its type is 70 or 210 by the definition of \(Q\). Type 210 is impossible by the test \(\chi_3\lambda\epsilon_7\psi\), seeing that letter alone with nonzero factor at 2, since the character value there is \(-i\psi(2)\). For type 70 the tests \(\alpha\psi\theta^r\), \(r=0,1,2\), give
+\fitmath{\frac1{d_B}=
+ \frac{\big|1+\overline{\psi(2)}\,\zeta^{-2r}\big|}{d_{70}} .}
+ The plus sign arises because \(\alpha(2)=-1\) and \(\theta(2)=\zeta^2\). The totients of 35 and 70 are equal. These three absolute values cannot all coincide, since that would give identical real parts for three distinct points of the unit circle. Hence \(m_B=35\), and the maximal-height argument excludes any higher odd power in a remaining extra letter too.
+
+\subsection{8. The final powers of two}
+
+\subsubsection{8.1. The highest I letters when no full letter reaches their height}
+
+Suppose the maximal two-height \(e+2\) among the I letters is at least three and strictly above every full letter's two-height. Use (10) for an even primitive \(\psi\) at this height. All \(F_\rho=0\), so \(I_\alpha=I_\kappa=0\). Every occupied position among the highest I entries therefore has at least two entries. There are at most four entries, hence at most two positions and the constant vectors \(I_\beta,I_\gamma\) vanish as well.
+
+We prove that these highest entries split into pairs, each pair either opposite or differing by \(h\). They all have order \(m=140\cdot2^e\) by §7, so we can suppress their common weight. The vanishing for \(\gamma,\kappa\) holds also on replacing \(\lambda\) by \(\bar\lambda\) in the tests. Indeed the same conductors and oddness apply and there are no contributing full letters. Taking sums and differences with the originals separates the two sign pairs at 5. Thus for each \(t\) and each 5-box, the sums with \(\gamma,\kappa\) vanish. Each occupied group has at least two letters.
+
+The \(\alpha,\beta\) sums already vanish at each \(t\). The only possible need to split these further is when all four highest letters lie in a single \(t\), two in each 5-box. In this case \(I=4,F=6,Q=H=1\). Within each 5-box the two \(\gamma,\kappa\) cancellations imply common \(D\) by division. If \(D\) has different values in the two boxes, adding and subtracting the \(\alpha,\beta\) sums gives their separate vanishing. If all four \(D\)\textquotesingle s agree, the untwisted row at \(\alpha\) in (2) gives \(s_{140}(\alpha)=-s_{35}(\alpha)=\pm1\). Then \(s_{140}(\beta\theta)=D\zeta^t s_{140}(\alpha)\) violates (6). Thus all four tests vanish separately at each \(t\) and 5-box.
+
+Within such a group write \(a'=\chi_4(y), b'=\lambda(y)/c, c'=\epsilon_7(y)\) with \(c=1\) or \(i\) fixed by the 5-box. The value of \(\epsilon_5\) is fixed in the group. After removing common factors the four equations are
+\fitmath{\sum_y \psi(y)(a',b',c',a'b'c')=0 .                  \qquad(17)}
+ Let \(\omega\) be a primitive \(2^e\)-th root of unity. Write each \(\psi(y)\) uniquely as \(\sigma_y\omega^l\) with \(\sigma_y=\pm1\) and \(0\le l<2^{e-1}\). These powers of \(\omega\) are rationally independent, by the degree of the cyclotomic polynomial, including \(e=1\). Thus (17) holds with \(\sigma_y\) in place of \(\psi(y)\) separately for each \(l\). The eight possible vectors of signs are four opposite pairs whose representatives are mutually orthogonal. Indeed the dot product of two is \(u+v+w+uvw\) for their three relative signs \(u,v,w\), which vanishes unless all three signs coincide. Hence the signed vectors pair off oppositely.
+
+If the paired \(\sigma_y\)\textquotesingle s agree, the three signs are all opposite. Equality of the \(\psi\)-values gives equality up to sign modulo the full 2-part, and the opposite \(\chi_4\)-sign makes the ratio \(-1\). The signs at 5 and 7 are opposite too, giving an opposite pair. If the \(\sigma_y\)\textquotesingle s differ, the three signs agree. The quotient of the two \(\psi\)-values is \(-1\), so the ratio of the two numerators modulo \(2^{e+2}\) is \(\pm(1+2^{e+1})\). Indeed the class of \(1+2^{e+1}\) is the unique element of order two in the quotient by signs. The same \(\chi_4\)-sign selects the positive choice. The numerators agree modulo 5 and 7, hence differ by \(m/2\bmod m\), giving a pair differing by \(h\).
+
+The opposite case is impossible by (13). Each pair differing by \(h\) can be compressed by (16) to a single I letter of one lower two-height and a copy of \(h\). This preserves length, \(n_{15}\) and \(F\), and decreases \(I\) by one. When \(I=3\) this is impossible by (13). When \(I=4\), we have \(F=6,Q=H=1\). After one compression the resulting \(I=3,F=6\) word cannot contain any I letter of two-height above two by the argument just given. Thus the original word had exactly one high pair, both of order 280. All other letters of the compressed word have orders dividing 420 by §§6--7 and the new extra letter is \(h\).
+
+\subsubsection{8.2. One full double}
+
+Suppose \(F=7\). By (13) we have \(I=3,Q=H=1\), and the additional full letter occurs in a double of order 840. Section 8.1 excludes I letters of two-height above three. The \(\alpha\) row in (2) gives \(s_{140}(\alpha)=\pm1\), since B has order 35 and no type 70 occurs. Thus either no I letter has order 280 or two do. In the latter case their \(\alpha\)-signs are opposite, because the low I letter alone contributes \(\pm1\) and two signed halves cannot sum to \(\pm2\).
+
+Use (10) with \(e=1\) and \(z=1\). The two full letters of order 840 have common \(D=D_0\) by (11). Thus \(F_\kappa=D_0F_\gamma\). Suppose there are two I letters of order 280.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(F_\gamma=0\), then \(I_\kappa=0\). The two high I letters occupy the same \(t\). The constant \(I_\gamma\) must therefore vanish too. Dividing their cancellations gives common \(D\).
+\item
+  If \(F_\gamma\ne0\), the \(\kappa\) equation places the two high I letters in the two positions of \((1+iS)F_\kappa\). The \(\gamma\) equation is exact because the third position vanishes. Comparing the two equations gives \(D=D_0\) for both high I letters.
+\end{itemize}
+
+In either case their opposite \(\alpha\)-signs give opposite \(\beta\)-signs, hence their contributions cancel modulo \(1-\zeta\) in (6). The single low I letter violates (6). So there are no high I letters.
+
+Now \(I_\alpha=I_\kappa=0\) in (10). Each corresponding full vector has support in just one position, so both \(F_\alpha,F_\kappa\) must vanish. The two \(\psi\)-signs are opposite. Thus the \(\alpha,\kappa\) values agree on the double. Common \(D\) gives equal \(\lambda\), then equal \(\epsilon_7\) from \(\alpha\), and equal \(\chi_4\) from \(D\). The first cancellation in (11) gives equal \(\chi_3\). Together with the common \(t\), these equalities say that the reduced numerators coincide modulo 420. Distinct sign pairs modulo 8 make the numerators distinct modulo 840. The two fractions differ by \(h\), so their compression gives a 420 letter and \(h\). All remaining letters have orders dividing 420.
+
+\subsubsection{8.3. The possible pair at 120}
+
+We are left with \(F=6,I=3,Q=2\), all I letters of order 140. If \(H=1\), all except a possible single extra letter already have orders dividing 420. That letter also has order dividing 420 by zero sum. If \(H=2\), §6 gives two letters of order 120 with equal \(\chi_3\)-signs. Use the even primitive \(\psi\) at 8. The three odd characters
+\fitmath{\psi\chi_3\epsilon_5,\qquad
+                 \psi\lambda,\qquad
+                 \psi\chi_4\chi_3\lambda}
+ see only these two terms in (1). In the middle test the common extra factor at 3 is nonzero since \(\psi(3)\lambda(3)=i\). The other two tests have no extra prime factor. Cancellation in the middle test makes the ratio of the \(\lambda\)-values real, so the \(\epsilon_5\) values agree. The first test then gives opposite \(\psi\)-signs. Returning to the middle test gives equal \(\lambda\), and the third gives equal \(\chi_4\). Thus the two numerators agree modulo 60 and differ modulo 120. Again this is a pair differing by \(h\), and compression gives a 60 letter and \(h\).
+
+\subsection{9. Consequences and orbit sizes}
+
+The preceding cases prove necessity. Conversely (16) preserves both balance and the sum in either direction, and none of the three allowed marked types affects \(n_{15}\). For instance in \href{https://github.com/mobiusresearch/THE-HODGE-CONJECTURE-FOR-FERMAT-VARIETIES-OF-DEGREE-35/blob/v1.2/paper/main.tex\#L715-L755}{Peterson's first word}, replace \(210/420,191/420\) by \(191/840,611/840\). The two new letters have order 840. Retaining these fractions gives equality at every multiple of 840 in the specified family. Two copies of \(h\) would be an opposite pair, so an original equality word containing \(h\) contains it just once. The lifted word therefore has no \(h\), and the only orders outside the divisors of 420 are those of the new pair. Compression recovers the original word and its mark.
+
+For a balanced word of length 15, adjoining \(h\) produces a Tate word of length 16. Its copy of \(h\) excludes the second case, so the original 15 letters are already at 420. Removing \(h\) from Peterson's first word attains this length. A shorter balanced word could be made even by adjoining at most one \(h\), contradicting the even lower bound proved in §5.
+
+Every equality word of length 16 at 420 has the first count pattern of (13). Indeed, \(I=4,Q=1\) would give an even sum of four signs for the 2-adic unit in the \(\alpha\) row, and \(F=7\) requires a double at 840. It has a unique letter of each order 15, 35 and 60. A unit stabilizing the multiset fixes these three letters and is one modulo \(\operatorname{lcm}(15,35,60)=420\). Thus its orbit has size \(\varphi(420)=96\). The same holds at length 15 by adjoining \(h\). At higher levels, compression is equivariant for the unit action. Any stabilizing unit must reduce to one modulo 420. Conversely such a unit fixes the original word and its mark, hence preserves the entire preimage pair. Surjectivity of reduction onto \(U_{420}\) gives orbit size 96 throughout.
+
+For a numerical census, let \(\mathcal W\) be any set of representatives of the unit orbits of the length-16 words at 420 in this theorem, and let \(\mathcal W_h\) denote those containing \(h\). For \(W\in\mathcal W_h\) let \(r(W)\) count its \textbf{distinct} order-140 letters. The number of orbits at \(M\) is exactly
+\fitmath{|\mathcal W|+\mathbf1_{840\mid M}
+      \sum_{W\in\mathcal W_h}\bigl(7+r(W)\bigr).                    \qquad(18)}
+ Indeed the marked letter can be the sole order-60 letter, any of the six different full letters or one of the distinct order-140 letters. A word containing \(h\) has \(Q=2\) and \(H=1\), so there are no other choices of order divisible by 4. Its stabilizer at 420 is trivial and compression recovers the mark. The \(\alpha\) row gives \(2\le r(W)\le3\) since three equal \(\alpha\)-signs could not sum to \(\pm1\). Formula (18) is independent of an enumeration of \(\mathcal W\).
+
+\subsubsection{A refinement for words containing the half letter}
+
+There are no two order-140 entries with identical \(t\) and \(\kappa\) in a word at 420 containing \(h\). Indeed, write \(I_\kappa(t),F_\kappa(t)\) here for the unweighted sums at position \(t\), without a wild character. By (15) and Fourier inversion,
+\fitmath{2I_\kappa(t)+F_\kappa(t)-iF_\kappa(t+1)=0 .}
+ Each \(F_\kappa(t)\) has the form \(\pm1\pm i\) since the two full entries come from different sign pairs at 5. Thus \(|I_\kappa(t)|\le\sqrt2\). Two equal summands at one position would force the third I letter to occur at the same position with opposite \(\kappa\), because any other Gaussian unit or no further term would give absolute value at least two. All three \(\lambda\)-values are then on one axis. Their \(\epsilon_5\)-signs agree. Their \(\beta\)-signs agree by (6), since a sum of three signs divisible by three is \(\pm3\). Hence their \(\chi_4\)-signs agree.
+
+Apply (1) to \(\chi_4\theta\) of conductor 28. Only I and full entries occur since the remaining letter is \(h\). The Euler factor at 5 is nonzero and common. This gives
+\fitmath{2s_{140}(\chi_4\theta)+(1+\bar\zeta)s_{420}(\chi_4\theta)=0 .}
+ The first term has absolute value six. The second has smaller absolute value since \(|1+\bar\zeta|=1\) and the six full terms occupy all three positions. This contradiction proves the refinement. In particular \(r(W)=3\), reducing (18) to
+\fitmath{|\mathcal W|+10\mathbf1_{840\mid M}|\mathcal W_h|. \qquad(19)}
+
+
+The order-105 entries are distinct as well. Use \(\rho=\chi_3\lambda\epsilon_7\) and test \(\rho\theta^r\), \(r=0,1,2\). These characters involve all of 3, 5 and 7. Only C and full terms occur, since \(h\) takes up the extra position. Here \(\rho(2)=-i\). The three equations are
+\fitmath{2s_{105}(\rho\theta^r)+(1-i\zeta^{-2r})s_{420}(\rho\theta^r)=0.}
+ The same modulus bound applies to each C position since the two full terms there lie on different axes. A repeated C letter forces all three into one position with \(\rho\)-values on the same axis. Their \(\epsilon_5\)-signs agree, so the second row of (2) forces common \(\chi_3\)-sign. Now \(\chi_3\theta\) gives the preceding magnitude-six contradiction with C in place of I and \(1+\zeta^{-2}\) in place of \(1+\bar\zeta\). Thus every length-15 balanced equality word has distinct entries.
+
+\textbf{Zero-sum triples.} A triple cannot contain just one new letter because it would be the only letter of two-height three. If both new letters occurred, their sum would be \(x+h\), so the third would be \(h-x\). Replacing the two by \(h,x\) would already give the required upper bound by injection of packings. In fact \(h-x\) is absent. For order 60 there is a unique H letter. For order 420 the two would share the same sign box. For order 140, replacing a numerator \(y\) by \(70-y\) preserves \(\chi_4\), negates both \(\lambda\) and \(\epsilon_7\), and preserves \(\theta\). This violates the refinement above. Thus the triples of a lifted word are precisely those avoiding \(x,h\) in its compression. The largest number of disjoint triples at any allowed level equals the largest at 420, since words at 420 are retained.
+
+The finite census in Part II is separate from this proof. The equality argument uses the sign-box lemma of G31, Part II and the classical odd Dirichlet coefficient formula. It makes no inference about algebraicity from equality in the length bound.
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · An exact count of the unit orbits}
+\subsection{1. Exact finite enumeration}
+
+The count here is a reproducible finite calculation, separate from the proof in Part I. At level 420 order the six full sign boxes by the pair
+\fitmath{(\min(x\bmod 5,-x\bmod 5),\min(x\bmod 7,-x\bmod 7)),}
+ where the residues are least nonnegative residues and \(x\) is the numerator at 420. Each equality word has one full letter per box. Normalize one of them to the numerator 1 by simultaneous multiplication by a unit. We show that the following finite procedure is exhaustive.
+
+Set \(\Phi=\chi_4\chi_3\lambda\). By Part I, §6, the \(\Phi\)-sum of the two full letters at a fixed position modulo signs at 7 is independent of that position. One summand is real and the other imaginary. The normalized real summand is 1 in each position, so the common sum is \(1+\epsilon i\) for \(\epsilon=\pm1\). For each sign there are eight options in each of the other five boxes. The order-60 letter has reduced numerator \(y\) with
+\fitmath{2\Phi(y)=-(1-i)(1+\epsilon i)}
+ by (14) of Part I. There are four such choices for \(y\). This leaves \(2\cdot8^5\cdot4=262144\) choices before the order-140 letters are attached.
+
+For each letter of numerator \(x\) at 420 form the integer vector
+\fitmath{D_x(u)=\frac{[(u+210)x]_{420}-[ux]_{420}}{210},
+       \qquad 1\le u<105,\quad (u,420)=1 .}
+ Every coordinate lies in \(\{-1,0,1\}\) and vanishes for even numerator. A balanced word has zero sum of these vectors. The odd numerators are exactly the six full, one order-60 and three order-140 letters. Indeed §6 fixes the order-60 count at this level, and the lone free position cannot have order 4, 12, 28 or 84 by the \(\chi_4\) row of (2). Thus one table indexed by the negatives of summed \(D\)-vectors for unordered triples of order-140 letters, permitting repetitions, suffices to complete all possible odd numerators.
+
+The other letters are one each of orders 15 and 35, three of order 105 and one of the remaining orders
+\fitmath{2,3,5,6,7,10,14,21,30,42,70,210 .}
+ The \(\xi\)-sign of each order-105 letter is the negative of the sign on the order-15 letter by (2). For each sign choice make a table of sums of vectors
+\fitmath{Y_x(u)=[ux]_{420}-210,\qquad 1\le u<210,\ (u,420)=1}
+ for the letters of order 15, 35 and the remaining order. For each unordered triple of order-105 letters of the required sign and each distinct sum from the ten odd numerators, retain all completions to zero. Negating \(u\) reverses every coordinate, so this is the entire balance test. The order-15 count is one and the length is even, as required.
+
+The implementation uses signed integer packing with radices 16 for the first test and 4096 for the second. In an equality test the residual coordinate magnitudes are at most 10 and \(16\cdot209\), respectively, strictly smaller than the respective radices. Reduction modulo the radix, followed by division and induction, proves equivalence with testing all the coordinates separately. All Gaussian values here are small Gaussian integers. The enumeration uses neither probabilistic filtering nor a numerical tolerance.
+
+Choosing the smallest sorted tuple among the six possible normalizations gives a canonical key. If two such keys agree, their original tuples are unit translates. Conversely unit translation permutes all the normalizations. The freeness at 420 from Part I, §9 shows that every key must occur exactly six times before deduplication. This is also checked by the program.
+
+\subsection{2. Results and a second check}
+
+The arithmetic check leaves 57,344 choices of the ten odd numerators with 20,480 different age sums. After the sixfold normalization test, the number of orbits at 420 is 38,706. Of these 1,656 have the half letter. Equation (19) of Part I consequently gives
+\fitmath{\boxed{38706+16560\,\mathbf1_{840\mid M}}}
+ orbits, in particular 55,266 when \(840\mid M\). The added words divide into 1,656, 4,968 and 9,936 lifts according as the mark has order 60, 140 or 420.
+
+The following additional filter for the table search gives a shorter way to reproduce the same set. Put \(\rho=\chi_3\lambda\epsilon_7\) as at the end of Part I and sort each set of letters of order \(d\in\{105,210,420\}\) into the three positions \(t\) of \(\theta\), using their \textbf{reduced} numerators. Let \(v_d(t)\) be the sum of the corresponding \(\rho\)-values. Write
+\fitmath{H(v)(t)=v(t)-iv(t+2),\qquad t\in\mathbb Z/3.}
+ Apply (1) of Part I to \(\rho\theta^r\) for \(r=0,1,2\). Each conductor is 105. Since \(\rho(2)=-i\) and \(\theta(2)=\zeta^2\), inversion gives the necessary identity
+\fitmath{H(v_{420})+2v_{105}+2H(v_{210})=0.}
+ The last vector is zero or arises from a single letter, giving at most thirteen inputs for \(H\) in this term. Group the order-105 triples by the compatible values of \(H(v_{420})\) before performing the exact age test. Retaining a possible order-210 vector in this filter does not force that order on the free letter. The final test uses the actual tuple.
+
+Both computations use canonical tuples sorted lexicographically, with numerators in decimal separated by commas and a single line feed after each tuple. The unfiltered search gave a SHA-256 digest beginning \texttt{10565d6837d28ee4}. The script \texttt{checks/check-equality.py} checks its full value against the second calculation. The digest is only a reproducibility check. Exhaustiveness follows from the sign boxes, the count pattern, the enumeration and the exact test of balance.
+
+\subsection{3. Triple packings}
+
+For a word let \(r\) be the maximum number of disjoint zero-sum triples of positions. The counts by this statistic are
+\fitmath{\begin{array}{c|rrrr}
+r&0&1&2&3\\ \hline
+\text{level }420 &14912&17665&5743&386\\
+\text{additional lifts} &8403&6716&1413&28
+\end{array}}
+ To check this, list all triples of indices with sum zero modulo the level. Start with the empty set and for each triple add its union with every set obtained so far that is disjoint from it. Induction gives exactly the supports of disjoint collections of processed triples. Divide the largest cardinality by three. At 840 the program also verifies that the lifted pair has no completing third letter and that the packing size never increases. The order-840 age test uses the first 96 units below 420, giving one representative from each pair of opposite units modulo 840. Packing now uses radix 8192, exceeding \(16\cdot419\).
+
+For later reference, the genera of the associated minimal cyclic covers over a genus-four base have the following frequencies, counted by these orbit representatives.
+\fitmath{\begin{array}{c|rrrrr}
+g &4479 &4514 &4542 &4554 &4563\\
+\#&1656&1656&3384&100&1728\\ \hline
+g &4574 &4577 &4579 &4581 &4583\\
+\#&222&3384&54&9268&17254
+\end{array}}
+ All 16,560 additional lifts give genus 9,167. The derivation of the two genus formulas is in Part IV.
+
+\clearpage
+\hypertarget{entry3}{}
+\section{Part III · A single cycle index and the first possible degree}
+\subsection{1. Which index}
+
+Put \(S=\mathbb Z[1/420]\). For \(M=2^a3^b5^c7^d\) divisible by 420 and any primitive Fermat tensor at degrees dividing \(M\), retain the nonzero fractions in its character word \(T\). Each primitive factor contributes a zero-sum word of length its dimension plus two. A choice of an ambient power contributes no letters. Use
+\fitmath{\nu(T)=\#\{x\in T:\ \operatorname{ord}(x)=3^i5^j,\ i,j>0\}
+                           \pmod 2 .                                \qquad(1)}
+ A Tate tensor has diagonal Hodge type at every simultaneous Galois conjugate. Equivalently all the sums in the length theorem, (1) (G31, Part II) vanish.
+
+There exists a single ideal \(\mathfrak a\subseteq S\) with the following properties. Use ordinary integral Betti Hodge classes modulo the subgroup of cycle classes, then extend to \(S\).
+
+\textbf{Theorem 1.} On any finite product of Fermat hypersurfaces of degrees supported on \(2,3,5,7\), in each codimension the cycle cokernel is isomorphic as an \(S\)-module to
+\fitmath{(S/\mathfrak a)^r .                       \qquad(2)}
+ Here \(r\) counts ordered choices of primitive characters and ambient degrees of the required total degree that are Tate and have \(\nu=1\). Count each simultaneous conjugate individually. In particular the quotient vanishes when there are no such choices. The ideal can be tested on the single character \(W_1\) of the Fermat hypersurface \(F_{420}^{14}\) from §3.
+
+Any collection of primitive factors with total character length less than 16 is settled, at every exponent. This includes \textbf{all powers through five} of a Fermat curve, as well as mixed products of at most five Fermat curves of these levels, and every single hypersurface through dimension 13. On a product of at most five curves the upper bound is 15 before imposing the even total length. If no individual entry has order divisible by 420, every codimension is settled without any length bound by the proper-support reduction.
+
+The multiplier ideal remains undetermined in this article. The possible values include the unit ideal, and the proofs make sense even with zero ideal. The assertion that it is nonzero would follow from the rational Hodge conjecture for CM abelian varieties, claimed in \href{https://github.com/openai/math/blob/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf}{OpenAI\textquotesingle s October 6 preprint}. Indeed the standard Fermat decomposition expresses the words by Fermat curves after adjoining opposite pairs, and their Jacobians are CM. We do not rely on that general claim. Even assuming it, the integer in (2) would still be a separate question.
+
+The rational reduction to one word at 420 is already in \href{https://github.com/mobiusresearch/THE-HODGE-CONJECTURE-FOR-FERMAT-VARIETIES-OF-DEGREE-35/blob/v1.2/paper/main.tex\#L715}{Peterson, v1.2, §8}. We retain the exact integral index away from the four primes, give the uniform length statement at all exponents, and exhibit it in the first possible degree of two covering Jacobians. For a complex abelian variety \(A\), write \(Q^i(A)\) for integral classes of type \((i,i)\) on \(A\) modulo integral algebraic cycle classes, and \(Q(A)\) for the sum over degrees. The comparison and monodromy inputs are specified in G27, Parts I--II, and G28, Part I.
+
+\subsection{2. Proof of the product formula}
+
+Use a localization \(R\) of \(\mathbb Z[\zeta_M,1/420]\) at any maximal ideal. For a Tate line \(L_T\) define its ideal by
+\fitmath{I(T)=\{u\in R:\ u L_T\text{ is algebraic over }R\}.}
+ A product with ambient classes, degree raising, joins and splits of zero-sum blocks, and insertion or removal of opposite pairs preserve this ideal by Fermat operations (G09, Part III). In the ambient case cup with the complementary hyperplane power and divide by the hypersurface degree. For each insertion of a known algebraic word one can remove it by inserting the opposite and canceling pairs, provided both signs are algebraic over \(R\). In particular every signed distribution operation preserves the ideal by the distribution proof, §3 (G09, Part IV).
+
+By §§6 and 10 there (G09, Part IV) and the subset addendum (G31, Part I), the resulting formal Tate group before imposing any other algebraic generators is binary with one generator per nonempty even subset of \(\{4,3,5,7\}\). This uses reductions of fractions, also at raised powers. There are six two-label generators. The five at \(12,15,20,21,28\) are supplied by surfaces in G09, Part IV, §7. The remaining one at 35 is supplied by the degree-ten calculation (G31, Part IV). Both signs are algebraic for all six.
+
+The quantity (1) respects all the distribution relations, as checked in Lemma 1 of the length proof (G31, Part II). It is zero on the pair generators. At level 15 this follows from the two entries of exact order 15, and no other pair requires that check. Since \(W_1\) has odd parity, the last quotient by the pair generators has exactly two classes, distinguished by \(\nu\). Thus \(I(T)=R\) for \(\nu=0\) and \(I(T)=I(W_1)\) for \(\nu=1\). No conclusion on the latter ideal follows from nontriviality of the formal class. In particular algebraicity of the tensor square, which also follows, does not imply an additive bound of two.
+
+Take the ideal first at 420. Extending coefficients to a higher cyclotomic ring commutes with forming the projected line and cycle image by flatness. Degree raising preserves the ideal. Conjugation of coefficients permutes both primes and words. Since all conjugates of \(W_1\) have odd parity, the local valuation of its ideal agrees at all primes over a given rational prime. The cyclotomic ring is unramified away from 420, so the ideal comes from an ideal \(\mathfrak a\) of \(S\). Equivalently one can descend the orbit projector. If the cycle image is zero the same assertion holds with the zero ideal.
+
+In the tensor product of Fermat cohomologies the integral projectors after localization split factors into ambient degrees and primitive character lines. These projectors preserve cycle images. For ambient degrees this follows from complementary powers as above, and the diagonal-group projectors use actual algebraic automorphisms. The full orbit of characters belongs to the rational Hodge lattice exactly for Tate words, by simultaneous conjugation. Taking its saturated integral lattice and extending to \(R\) therefore gives the full corresponding sum of lines, by the projectors. We obtain (2) after each such extension. Elementary divisors over the principal ideal domain \(S\) give (2) over \(S\). If some prime powers were absent, take the common multiple with 420 throughout. The length claim is the uniform lower bound (G31, Part II). The proper-support claim follows by eliminating each maximal support, since then all nonempty even subsets that arise are pairs. \(\square\)
+
+\subsection{3. Two small character tests and two explicit families}
+
+Use either of Peterson\textquotesingle s two words of denominator 420 with numerator lists
+\fitmath{\begin{aligned}
+ W_1:&\quad 56,69,176,191,193,199,204,209,210,236,243,253,257,267,296,301,\\
+ W_2:&\quad 1,17,28,132,141,168,191,199,236,253,257,267,296,371,387,416.
+\end{aligned}}
+ The following checks also follow from Part II by direct substitution. Both have 96 simultaneous conjugates, all of numerator sum 3360. Only the first has a half letter. Each has six full entries, three of order 140, three of order 105 and a single entry at each of 15, 35 and 60. Each has \(\nu=1\). They are in different unit orbits.
+
+\textbf{Theorem 2.} On a base of genus four take sixteen distinct branch points, with displacements given by either row in \(C_{420}\), and trivial handle displacements. Let \(C_i\) be the covering curve. In a very general fiber of the corresponding component, write \(J_i=J(C_i)\). Then
+\fitmath{\begin{aligned}
+   g(C_1)&=4479,\qquad g(C_2)=4542,\\
+   Q^{11}(J_i)\otimes S&\simeq(S/\mathfrak a)^{96},\\
+   \operatorname{Ann}_S(Q(J_i^s)\otimes S)&=\mathfrak a
+                                               \quad(s\ge1).
+ \end{aligned}                                                       \qquad(3)}
+ Here the superscript on \(Q\) is codimension, and without superscript \(Q\) is the sum over all degrees. In codimension at most ten and cycle dimension at most ten the integral quotient vanishes after extending to \(S\) on every power.
+
+The words sum to zero and contain units, so give connected covers by Riemann existence. The genera follow from
+\fitmath{2g(C_i)-2=6\cdot420+\sum_{x\in W_i}(420-\gcd(x,420))}
+ using numerators. Apply the powers theorem (G27, Part II), whose branched genus hypothesis holds because \(r=1\), and the degree and splitting theorem (G28, Part I). Each nonunit ideal can arise only from a signed count \(z\) with \(\nu(T_z)=1\), and its minimum exterior degree is
+\fitmath{d(z)=6\sum_\rho |z_\rho|+|T_z|\ge22 .}
+ For equality we need a single character (one sign) with length 16 and odd parity. The faithful characters give the 96 choices, including both signs. Every other character has denominator a proper divisor of 420, and cannot contribute such a word. On the single Jacobian each such character has a single slot and the full volume in that slot exhausts the degree. The complementary-volume extraction gives one exact copy of \(R/\mathfrak a R\) in its multidegree. All other multidegrees have zero quotient by the same theorems. Descent gives (3). The same full slots occur on every power, and no other character combination introduces a different nonunit ideal. The dual degree statements follow by integral Fourier exchange on products of Jacobians. This proves the theorem.
+
+\subsection{4. A sharp position in the sequence of powers}
+
+Under the same hypotheses, in codimension 11 on \(J_i^s\) there are at most \(96\binom{s+21}{22}\) copies of \(S/\mathfrak a\) in the sense of a surjection onto the actual cokernel. Equality as modules holds after localization at every rational prime \(p>22\). At a specified prime away from 420, at least
+\fitmath{96\prod_{l\ge0}\binom{s-1+d_l}{d_l},
+              \qquad 22=\sum_l d_l p^l,\quad 0\le d_l<p,}
+ copies split off locally.
+
+Indeed for each faithful character the only possible nontrivial blocks have one determinant spread among its \(s\) labeled slots. Each weak composition \(j_1+\cdots+j_s=22\) gives a single invariant line from the exterior coproduct of a volume. The coproduct has unit coefficients on ordered partitions of a basis and is primitive. In the complementary degree the opposite volume is full in every slot of the other sign. On the same sign the complementary invariant is obtained by the complementary exterior powers and dualizing the coproduct. Its pairing with the first generator is, up to sign,
+\fitmath{\binom{22}{j_1,\ldots,j_s} .}
+ All partitions contribute the same sign by exterior duality. Hence the unit test in §3 of the degree theorem (G28, Part I) applies exactly when the multinomial is a \(p\)-unit. The number of such compositions is the displayed product, since the digits must add without carries. This proves the bounds, including in small characteristics. The remaining mixed slots admit the two-sided valuation bounds there. These statements allow \(\mathfrak a=S\).
+
+\subsection{5. A minimal genus for this test}
+
+More generally let \(D=|G|\), \(g=g(B)\), and assume the powers theorem\textquotesingle s monodromy hypotheses (G27, Part II). Suppose that all inertia orders are supported on \(2,3,5,7\). Work over \(\mathbb Z[1/(420D)]\). The integral assertion holds for the very general covering Jacobian and every power through codimension \(g+6\) and through cycle dimension \(g+6\). In the next possible degree \(2g+14\), a contributing obstruction would need a \textbf{single linear character} whose sixteen nonzero inertia exponents have \(\nu=1\) and form a Tate word. In fact the minimum degree of a nontrivial term is
+\fitmath{(2g-2)\sum_\rho e_\rho |z_\rho|+|T_z|
+                         \ \ge\ (2g-2)+16 .}
+ Here \(e_\rho\) is the representation dimension. The same argument applies to invariant classes on an arbitrary member.
+
+Among connected finite covers with such a linear character, the genus of the covering curve is at least
+\fitmath{2799+420g .                          \qquad(4)}
+ The bound holds even without the monodromy hypotheses, for any base genus \(g\ge0\). Pass first to the cyclic quotient of the character, of degree \(d\). Its genus gives a lower bound by Riemann--Hurwitz. Some inertia denominator is divisible by 420 by the proper-support test, hence \(420\mid d\). If \(d\ge840\), then \(2g(C_{\mathrm{cyc}})-2\ge d(2g-2+16/2)\), already strictly larger than required for \(g\ge1\). For \(g=0\), and uniformly for all \(g\), use six entries of denominators at least 420 by Lemma 1 of the length theorem (G31, Part II). The improved right side \(d(2g-2+6\cdot419/420+10/2)\) is strictly larger than required at \(d\ge840\).
+
+If \(d=420\), the equality counts of \href{https://github.com/mobiusresearch/THE-HODGE-CONJECTURE-FOR-FERMAT-VARIETIES-OF-DEGREE-35/blob/v1.2/paper/main.tex\#L730}{Peterson, Theorem 8.1} fix fifteen orders. The sum of the gcds of their numerators with 420 is
+\fitmath{6+3\cdot3+3\cdot4+28+12+7=74 .}
+ The remaining gcd is at most 210, with equality exactly at a half letter. Substitution in Riemann--Hurwitz gives (4). The row \(W_1\) attains it, including over the projective line. On that line the rank of its character block is 14. The two-way determinant comparison still applies there. No all-Hodge monodromy conclusion is inferred for that base. This genus optimum concerns a specific linear character test at its first possible degree. It gives no minimum for other constructions of cycles or other representations.
+
+The equality analysis (Part I) determines all additional extremal words at higher exponents. The orbit census (Part II) treats unordered words up to a simultaneous unit. A word orbit differs both from the formal parity class and from the number of ordered character slots used in (2).
+
+\clearpage
+\hypertarget{entry4}{}
+\section{Part IV · The genus spectrum and the two multiplicities}
+\subsection{1. Genus and multiplicity at the least cyclic level}
+
+The enumeration gives a finer geometric statement. For every word of Part I use the cyclic group of the \textbf{least} common denominator, a base of genus four and trivial handle displacements. The branch points are distinct. These data are admissible because the sum is zero. The numerators generate the cyclic group by minimality of the common denominator.
+
+\textbf{Proposition.} At 420, let \(d\) be the order of the remaining letter in the count of Part II. At the least level 840 take any lifted word. The genus and the multiplicity \(m\) in \(Q^{11}\otimes S\simeq(S/\mathfrak a)^m\) on the very general Jacobian are
+\fitmath{\begin{array}{c|cc}
+    \text{least level}& g(C)&m\\ \hline
+    420 & 4584-210/d &96\\
+    840 & 9167 &192 .
+\end{array}}
+ The annihilator on every positive power is the same ideal \(\mathfrak a\). Part III, §4 holds in each case with 96 replaced by \(m\).
+
+\textbf{Proof.} At 420 substitute the sum \(74+420/d\) from Part III, §5 into Riemann--Hurwitz. The argument of Theorem 2 uses only the sixteen-letter pattern, the parity and the full order at all faithful characters. This proves all assertions at that level.
+
+Now a lift has an original word of genus 4479. Doubling every old numerator and the level doubles the sum of gcds. In place of the two old numerators \(210,x\) at 420, insert \(x,x+420\) at 840. Here \(x\) is odd. Both new gcds are \(\gcd(x,420)\), so the doubled sum of gcds decreases by 420. The expression \(2g(C)-2\) therefore becomes \(2(2\cdot4479-2)+420\), as claimed.
+
+For a faithful character the word is still balanced and of odd parity. All \(\varphi(840)=192\) faithful characters have rank 22. A character of order not divisible by 420 has no full letters. A nonfaithful one of order divisible by 420 has order exactly 420 and is given by multiplication by \(2u\) with \(u\) a unit modulo 420. The fourteen retained old letters, embedded with doubled numerators, then have order dividing 210. Only the new pair could contribute a full letter. By Part I, (4), six full letters would be necessary. Consequently in the first possible degree the only determinant classes in question come from faithful characters.
+
+Even when two words coincide as multisets, their distinct character projectors have disjoint images on first homology. Their volume classes have different multidegrees in the split exterior algebra. The exact pairing, the descent and the count of multinomial units are thus unchanged except for the number of faithful characters. The stabilizer of order two for a lifted multiset has no effect on these multiplicities. \(\square\)
+
+\subsection{2. What the counts measure}
+
+The counts refer to branch multisets with a chosen generating character, taken up to the indicated unit action. The argument does not count isomorphism classes of Jacobians. All the multiplicity statements allow \(\mathfrak a=S\). In particular the minimum genus is a minimum for realizing this word test, even if the corresponding class is eventually shown to be algebraic.
+\end{document}

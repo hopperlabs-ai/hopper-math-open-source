@@ -1,0 +1,1003 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-02.md for review status.
+\newcommand{\ArticleTitle}{Sharp stability for two ways of sampling a three-cell law}
+\newcommand{\RunningTitle}{Pair probabilities and latent laws}
+\newcommand{\SeriesLabel}{PROBABILITY  /  EXTREMAL INFORMATION THEORY}
+\newcommand{\ArticleAbstract}{Two random laws can produce exactly the same probabilities for every ordered pair of letters and still give opposite answers to a cubic stability inequality. We determine all signed coefficients when the matrix of pair probabilities is interpolated. Its curved boundary has rational contacts and an optimal degree-four test, even at a fixed interior cap. Interpolating the entire latent law gives a different problem. We find its sharp variance price, its sharp distance ceiling and the precise interval of variance prices attaining that ceiling. A cubic on a moving line segment determines the endpoint. The comparison gives the largest common interval on which three distinct, explicit distance bounds hold at every interior cap. At a prescribed pair matrix for each interior cap we find the least number of latent states needed to fail the inequality. Two sometimes suffice. If the violating law must also have the smaller payoff, then three are necessary throughout the interval of opposite decisions.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M055-B \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ran}{\mathbb R}
+\newcommand{\aaO}{\alpha}
+\newcommand{\ph}{\Phi}
+\newcommand{\De}{\mathcal D}
+\newcommand{\Te}{\mathcal T}
+\newcommand{\Ve}{\mathcal V}
+\newcommand{\Pa}{\mathcal P}
+\newcommand{\Wh}{\mathcal W}
+\newcommand{\ttt}{\theta}
+\newcommand{\stp}{\sigma}
+\newcommand{\crit}{d_{\mathrm W}}
+\newcommand{\start}{d_{\mathrm P}}
+\newcommand{\cP}{C_{\mathrm P}}
+\newcommand{\cW}{C_{\mathrm W}}
+\newcommand{\cV}{C_{\mathrm V}}
+\newcommand{\fR}{R_r}
+\newcommand{\ww}{\omega}
+\newcommand{\factbar}{\mathcal B}
+\newcommand{\smallfrac}[2]{\tfrac{#1}{#2}}
+\begin{document}
+\firstpage
+
+\section{What information does a sampled pair retain?}
+
+Let $\Delta=\{(x,y):x,y\ge0,\ x+y\le1\}$. A point $z=(x,y)$ gives three letter probabilities $\pi(z)=(x,y,1-x-y)^\top$. First sample a point from a Borel probability law $\mu$, then sample letters independently given the point. The ordered pair matrix and our three-letter payoff are
+\[
+ M(\mu)=\E_\mu[\pi\pi^\top],\qquad G(x,y)=(x+y)^3-y^3 .
+\]
+The payoff is the probability that only the first two letters occur in three draws and that the first occurs at least once. In the entropy game of \cite{base}, it is the expected word-conditioned entropy of a shared-coin protocol. Here the polynomial itself is the objective.
+
+All laws below have mean $O=(p,q)=(3/4,1/8)$. Put $P=1-q=7/8$, and let $r\in[0,1]$ be the cap. We compare three classes.
+\begin{align*}
+ \Ve_r&=\{\mu:\Cov_\mu(X,Y)\preceq r\Sigma\},\\
+ \Pa_r&=\{\mu:M(\mu)=(1-r)M(\delta_O)+rM(\nu)
+                       \text{ for some mean-}O\text{ law }\nu\},\\
+ \Wh_r&=\{(1-r)\delta_O+r\nu:\nu\text{ is a mean-}O\text{ law}\}.
+\end{align*}
+Here $\Cov_\mu(X,Y)$ denotes the full two-dimensional covariance matrix and
+\[
+ \Sigma=\begin{pmatrix}p(1-p)&-pq\\-pq&q(1-q)\end{pmatrix}.
+\]
+All entries of $M$ are determined by the means and the three moments of degree two. In $\Pa_r$ the covariance equals $r\Cov_\nu(X,Y)$. Total covariance gives $\Cov_\nu(X,Y)\preceq\Sigma$ by using the first two single-letter indicators. Thus
+\[
+                  \Wh_r\subseteq\Pa_r\subseteq\Ve_r .
+\]
+The classes coincide at zero, when the law is $\delta_O$, and at one, when every mean-$O$ law is allowed.
+
+\subsection{A shared benchmark}
+Throughout put
+\[
+ h=(7+r)/8,\quad b=1-h,\quad a=6h/7,\quad u=1-h/7,\quad
+ A_r=(a,b),\quad B=(0,1).
+\]
+The law $\mu_r=(P/h)\delta_{A_r}+(1-P/h)\delta_B$ has payoff
+\begin{equation}\label{eq:game}
+ V_r=\E_{\mu_r}G=P\left(\frac{18}7-\frac{144}{49}h+
+                                          \frac{342}{343}h^2\right).
+\end{equation}
+It minimizes the payoff on $\Ve_r$, as in \cite{endpoint}. We also recover this fact below. Its three second moments in the order $X^2,XY,Y^2$ are
+\begin{equation}\label{eq:moments}
+ \frac9{16}+\frac{9r}{112},\qquad \frac{3(1-r)}{32},\qquad
+ \frac{1+7r}{64}.
+\end{equation}
+They interpolate between those of $\delta_O$ and $\mu_1$, so $\mu_r\in\Pa_r$. At an interior cap it has no atom at $O$ and lies outside $\Wh_r$. We keep the \emph{same} benchmark $V_r$ for all three questions.
+
+For a point define $H_r(z)=\min\{\|z-A_r\|^2,\|z-B\|^2\}$. For a law put
+\[
+ \De_r(\mu)=\E_\mu H_r,\qquad
+ \Te_r(\mu)=7r/64-\Var_\mu Y=hP-\E_\mu(1-Y)^2 .
+\]
+Both are nonnegative on $\Ve_r$. For a class $\mathcal A_r$ call $(c,d)\in\Ran^2$ feasible if
+\begin{equation}\label{eq:ineq}
+       c\De_r(\mu)+d\Te_r(\mu)\le\E_\mu G-V_r
+                  \qquad(\mu\in\mathcal A_r).
+\end{equation}
+Call $c$ the distance price and $d$ the variance price. Larger prices impose a stronger bound.
+
+\subsection{Main results}
+We give the full region for $\Pa_r$ in Theorem~\ref{th:band} and a sharp degree bound in Theorem~\ref{th:degree}. For $\Wh_r$, Theorems~\ref{th:variance} and~\ref{th:whole} give the two axes and the whole part at the distance ceiling. The tilted problem below that ceiling has a finite-dimensional criterion in Proposition~\ref{prop:three}. We do not claim a piecewise formula for its entire curved boundary.
+
+\begin{theorem}[Largest common strip]\label{th:main}
+At every $0<r<1$ and every $d\le2259/29155$, the three largest feasible distance prices are
+\begin{equation}\label{eq:strip}
+ \begin{array}{c@{\qquad}c@{\qquad}c}
+  \Ve_r &\Pa_r &\Wh_r \\[2pt]
+  \cV(h)&\cP(h)=171h/595&\cW(h)=171/(340h).
+ \end{array}
+\end{equation}
+Here $\cV$ is the elementary minimum in \eqref{eq:cv}. They satisfy
+\[
+ 1/5<\cV(h)<1/4<\cP(h)<1/3<1/2<\cW(h).
+\]
+No larger uniform upper endpoint for $d$ preserves all three formulas.
+\end{theorem}
+
+At $r=1/2$ these numbers are approximately $0.218885$, exactly $513/1904$ and exactly $228/425$. In particular the last two disagree substantially. In Section~\ref{sec:same} we prove a stronger statement. At each fixed interior cap a single matrix of nine pair probabilities supports both a passing and a failing law for every $\cP<c\le\cW$ and every $d$. The passing law can be kept fixed. Theorems~\ref{th:two} and~\ref{th:ordered} determine the least support of a failing law, first without any comparison of payoffs and then subject to a strictly smaller payoff. We give the two different thresholds for all real prices.
+
+\plate{\textbf{Scope.} Conditional sampling and maximal correlation occur in the union-closed sets literature \cite{yu,liu}. These classes describe an auxiliary probability problem. A law here need not arise from a family of sets. The three coefficient comparisons imply no union-frequency claim.}
+
+\section{An exact test for interpolated pairs}\label{sec:pair}
+
+Write $H_{A,r}$ and $H_B$ for the individual squared distances. The following quantities will be used repeatedly.
+\begin{align*}
+ \ell&=1-(1+2u)/49, &
+ \ww_r&=\ell+2b=(819-171r)/686,\\
+ \fR(x,y)&=(x+y-u)^2(x+y+2u)+(y-b)^2(\ell-y),&
+ v&=1-y .
+\end{align*}
+Expansion gives
+\begin{equation}\label{eq:id}
+             \E_\mu G-V_r=\E_\mu\fR+\ww_r\Te_r(\mu).
+\end{equation}
+Indeed $G-\fR=3u^2x+\kappa(1-y)+\ww_r(y-b)(1-y)$ with
+$\kappa=\ww_r(1+b)-3u^2-2b\ell-b^2$. The last product has expectation $\Te_r$, and both $\fR$ and the product vanish at the two atoms.
+
+Use coordinates
+\[
+ w=y-b,\qquad \xi=x-\tfrac67 v,\qquad w+v=h,\qquad Z=w\xi .
+\]
+For any mean-$O$ law,
+\begin{equation}\label{eq:correction}
+             \E Z=\E XY-pb-\tfrac67\Te_r .
+\end{equation}
+In $\Pa_r$, the mixed moment is at least $(1-r)pq=pb$. The sign in \eqref{eq:correction} is crucial.
+
+Set
+\[
+ \lambda=42/85,\quad n_0=85/49,\quad
+ D(k)=k^2+12k/7+n_0=(k+6/7)^2+1 .
+\]
+For fixed $h$ abbreviate $C=\cP(h)$ and put
+\begin{align}
+ \theta&=\tfrac76(\ww_r-d),&
+ \sigma&=\tfrac67 u+\tfrac3{98}h+\tfrac67 C,\label{eq:tilt}\\
+ \start(h)&=\ww_r-\tfrac67\sigma
+       =9(7140-6889h)/29155 .\label{eq:pairend}
+\end{align}
+Our cubic, linear in the two prices through $c,\theta$, is
+\begin{align}
+ A_{c,\theta}(k)
+   &=3u k^2+(\theta-6u/7)k+342h/343-cD(k),\notag\\
+ Q_{c,\theta}(k)
+   &=2(1+\lambda k)A_{c,\theta}(k)-h\{1+(k-1/7)^3\}.
+ \label{eq:q}
+\end{align}
+
+\begin{theorem}[Interpolated pair region]\label{th:band}
+Fix $0<r<1$. The exact conditions for \eqref{eq:ineq} on $\Pa_r$ are
+\begin{equation}\label{eq:band}
+ d\le\ww_r,\qquad c\le C,\qquad Q_{c,\theta}(k)\ge0\quad(0\le k\le1).
+\end{equation}
+They are also the exact conditions for the larger class obtained by imposing only the means, $\Te_r\ge0$ and $\E XY\ge pb$. For a given $d\le\ww_r$, the largest $c$ equals
+\[
+       \min_{0\le k\le1}\frac{Q_{0,\theta}(k)}{2(1+\lambda k)D(k)} .
+\]
+It equals $C$ precisely for $d\le\start(h)$.
+\end{theorem}
+
+\subsection{Necessity and a realization on the axes}
+
+First $\mu_{r-\epsilon}$ belongs to $\Pa_r$ whenever $0<\epsilon<r$. Its residual moments come from a mixture of $\delta_O$ and $\mu_1$ by \eqref{eq:moments}. Compared with cap $r$ it pays slack $7\epsilon/64$, while the expected residual and distance are $O(\epsilon^2)$ because the moving atom is $O(\epsilon)$ from $A_r$. Equations~\eqref{eq:ineq} and~\eqref{eq:id} force $d\le\ww_r$, for either sign of $c$.
+
+To realize a perturbed pair matrix, consider any law of the correct means with $\E XY=pb$. Write
+\[
+      U=\frac{\E X^2-(1-r)p^2}{r},\qquad
+      V=\frac{\E Y^2-(1-r)q^2}{r}.
+\]
+If $U\le p$ and $V\le q$, then the law belongs to $\Pa_r$. Indeed
+\[
+ \operatorname{diag}(U,V)-OO^\top=\Cov_\mu(X,Y)/r\succeq0
+\]
+with $O$ regarded as a column. Thus $U\ge p^2$, $V\ge q^2$ and
+$p^2/U+q^2/V\le1$ by the determinant. Put masses $p^2/U,q^2/V$ at $(U/p,0),(0,V/q)$ respectively, and the rest at the origin. This realizes the required auxiliary law $\nu$.
+
+Now fix $z=(x,y)$ with $Z(z)\le0$. Give it mass $\epsilon>0$, put mass $\rho$ at $(x',y')$ and the remaining mass at $B$, where
+\begin{equation}\label{eq:trial}
+ y'=b-\frac{\epsilon x(y-b)}{p-\epsilon x},\qquad
+ \rho=\frac{P-\epsilon v}{1-y'},\qquad x'=\frac{p-\epsilon x}{\rho}.
+\end{equation}
+At $\epsilon=0$ the moving point is interior and the two limiting masses are strictly positive. These properties persist for sufficiently small $\epsilon$. Both means and the mixed moment $pb$ hold exactly. Direct subtraction gives
+\[
+ \Te_r=hP-\rho(1-y')^2-\epsilon v^2
+                  =-\frac{\epsilon P Z(z)}{p-\epsilon x}\ge0 .
+\]
+This ensures $V\le q$. At $\epsilon=0$ we have $U=9/14<p$, so the preceding realization applies. Dividing the estimate by $\epsilon$ and using the second-order vanishing at $A_r$ gives
+\begin{equation}\label{eq:necessary}
+             cH_r(z)\le\fR(z)-\theta Z(z)\qquad (Z(z)\le0).
+\end{equation}
+
+The distances are $H_{A,r}=(\xi-6w/7)^2+w^2$ and $H_B=(\xi+6v/7)^2+v^2$. Their difference is
+\begin{equation}\label{eq:bis}
+        H_{A,r}-H_B=n_0 h\{2(w-\lambda\xi)-h\}.
+\end{equation}
+On the ray $\xi=-kw$ one has
+\begin{equation}\label{eq:aray}
+ \fR-\theta Z-cH_{A,r}
+       =w^2\left(A_{c,\theta}(k)-w\{1+(k-1/7)^3\}\right).
+\end{equation}
+For $0\le k\le1$, take $w=h/[2(1+\lambda k)]$ on the bisector. Then
+$x/w=(510-91k)/595>0$, $x\le v$, $y\ge0$ and $Z=-kw^2\le0$.
+Equation~\eqref{eq:necessary} gives $Q_{c,\theta}(k)\ge0$. At zero this is
+$2n_0(C-c)\ge0$. This proves necessity for $\Pa_r$.
+
+
+\section{Why the bisector test suffices}\label{sec:point}
+
+We prove a stronger pointwise assertion. For $7/8\le h\le1$, suppose $c\le C$, $\theta\ge0$ and $Q_{c,\theta}\ge0$ on $[0,1]$. Put $\eta=\min(\theta,\sigma)$. Then
+\begin{equation}\label{eq:global}
+                    cH_r\le\fR-\eta Z\qquad\text{on }\Delta.
+\end{equation}
+We first treat $c\ge0$. The proof for $c<0$ will follow from a uniform strictly positive distance bound.
+
+\subsection{Continuation of the cubic}
+
+Write $Q_{c,\theta}=Uk^3+Vk^2+Wk+K$. Its coefficients are
+\begin{align}
+ U&=6\lambda u-h-2\lambda c,\notag\\
+ V&=6u+2\lambda(\theta-6u/7)+3h/7-(2+24\lambda/7)c,\notag\\
+ W&=2(\theta-6u/7)+2\lambda(342h/343)-3h/49-36c/7,\notag\\
+ K&=2n_0(C-c).\label{eq:qcoefs}
+\end{align}
+Let $U_0=U(C)$ and $V_0=V(C,\sigma)$. For later reference,
+\[
+ U_0=(21420-12337h)/7225,\qquad
+ V_0=3(101150-20509h)/50575 .
+\]
+Substitution at $h=7/8,1$ in the affine expressions gives
+\[
+ 1<U_0<3/2,\quad 9/2<V_0<5,\quad V(C,0)>3,\quad 9/10<\sigma<9/8 .
+\]
+For $c\le C,\theta\ge0$ we have $U\ge U_0$, $V\ge V(C,0)$ and $K\ge0$.
+
+For $k\ge-6/7$, decreasing $c$ can only increase $Q$, since $1+\lambda k>0$. At the ceiling,
+\begin{equation}\label{eq:ceiling}
+          Q_{C,\eta}(k)=k^2\{U_0 k+V(C,\eta)\}+2(\eta-\sigma)k .
+\end{equation}
+For $-6/7\le k\le0$ this is nonnegative. The bracket exceeds $3-9/7>0$ and the linear term is nonnegative. For $k\ge1$ the positive quadratic term dominates the loss $2\sigma k$. If $\theta>\sigma$, then $\eta=\sigma$ and the formula is nonnegative on $[0,1]$ as well. Otherwise we retain the assumed test there. Hence
+\begin{equation}\label{eq:extend}
+                         Q_{c,\eta}(k)\ge0\qquad(k\ge-6/7).
+\end{equation}
+
+\subsection{The cell of the moving atom}
+
+A useful expansion is
+\begin{equation}\label{eq:adjust}
+ \fR-\eta Z=(3u+\xi+3w/7)\xi^2+
+       (6u/7+3w/49-\eta)w\xi+\tfrac{342}{343}w^2v .
+\end{equation}
+First take $w\le0$. It suffices to subtract $CH_{A,r}$. The coefficients of
+$\xi^2,w\xi,w^2$ in the resulting expression are respectively
+\[
+ 3u+\xi+3w/7-C,\quad J=6u/7+3w/49-\eta+12C/7,\quad
+ 342v/343-n_0 C .
+\]
+They are bounded below by $1,0,2/5$ respectively, and $J\le5/4$.
+For the first bound use $\xi\ge-6/7$, $w\ge-b$. For the middle bounds substitute $(-b,\sigma)$ and $(0,0)$ for $(w,\eta)$. For the last use $v\ge h$. The resulting affine inequalities hold at both endpoints of the $h$ interval. Therefore the difference is at least
+$\xi^2-(5/4)|w\xi|+(2/5)w^2\ge0$, since $25/64<2/5$.
+
+Now let $w>0$ and write $\xi=-kw$. In this cell
+$2(1+\lambda k)w\le h$. For $k\ge-6/7$ use \eqref{eq:aray}, \eqref{eq:extend} and
+\[
+       1+(k-1/7)^3=(k+6/7)\{(k-9/14)^2+3/4\}\ge0 .
+\]
+For $k<-6/7$ this last sign reverses. It suffices that $A_{C,\eta}(k)\ge0$. Its leading and constant coefficients are positive. Its linear coefficient is at most $\sigma-6u/7-12C/7=3h/98-6C/7<0$. This proves the assertion throughout the first cell.
+
+\subsection{The cell of the fixed atom}
+
+The claim at $B$ is immediate. Off $B$ put $\xi=-gv$, where $-1/7\le g\le6/7$. The bisector radius is $v_0=h/[2(1-\lambda g)]$, by \eqref{eq:bis}. This is at most $85h/98<1$, so the entire ray segment from $B$ to the bisector is in the triangle. Direct expansion of \eqref{eq:adjust} gives
+\[
+ \frac{\fR-\eta Z-cH_B}{v^2}=\frac{hL_g}{v}
+               +\text{a constant in }v+T_gv ,
+\]
+where
+\[
+   L_g=\frac{342h}{343}-(6u/7+3h/49-\eta)g,\qquad
+   T_g=1-(g+1/7)^3 .
+\]
+We claim $hT_g\le4(1-\lambda g)^2L_g$. For $g\le0$ the parenthesis in $L_g$ is at least $-h/4$, so $L_g\ge h/4$ while $T_g\le1$. For $g\ge0$ put $z=6/7-g\in[0,1]$. That same parenthesis is at most $45h/49$. Consequently
+\[
+ L_g\ge h(1/5+9z/10),\qquad
+ 4(1-\lambda g)^2\ge1+2z,\qquad T_g\le3z-2z^2 .
+\]
+The difference $(1+2z)(1/5+9z/10)-(3z-2z^2)$ is
+$(38z^2-17z+2)/10>0$. This proves the claim. The quotient is thus nonincreasing up to $v_0$, where the first-cell proof applies.
+
+\subsection{The covariance class and the sign of the price}
+
+The preceding argument also gives the basic comparison independently of the general game formula. Set
+\begin{equation}\label{eq:cv}
+       \cV(h)=\min_{0\le k\le1}
+                      \frac{Q_{0,0}(k)}{2(1+\lambda k)D(k)} .
+\end{equation}
+At $c=1/5,\theta=0$ the discriminants of the quadratic $Vk^2+Wk+K$ at $h=7/8,1$ are respectively
+$-55711/22657600$ and $-43430599/17347225$. The quadratic is strictly positive there. Adding $Uk^3$ preserves positivity on $[0,1]$, and affinity in $h$ fills the interval. At $c=1/4,\theta=0$, evaluating at $k=1/5$ gives $-916841/4165000$ and $-10092/145775$ at the two endpoints. It follows that
+\[
+          1/5<\cV(h)<1/4<C .
+\]
+In particular \eqref{eq:global} at $c=\cV(h),\theta=0$ gives $\fR\ge\cV H_r$ everywhere. This recovers the minimum $V_r$ and its uniqueness on the covariance class by \eqref{eq:id}, since the weight on $\{A_r,B\}$ is forced by the means. The formula \eqref{eq:cv} is the same value as in \cite{endpoint}. The change of variable in the contact quotient there is $k=s+1/7$.
+
+For $c<0$, $Q_{0,\theta}\ge Q_{0,0}>0$ on $[0,1]$. Applying the proof of \eqref{eq:global} at $c=0$ therefore also handles $c<0$. Integrating \eqref{eq:global} and using \eqref{eq:correction} gives, whenever $\E XY\ge pb$ and $\Te_r\ge0$,
+\[
+ \E G-V_r\ge c\De_r+\bigl(\ww_r-\tfrac67\eta\bigr)\Te_r
+                         \ge c\De_r+d\Te_r .
+\]
+This proves sufficiency in Theorem~\ref{th:band}. The minimum formula follows since the coefficient of $c$ in $Q$ is $-2(1+\lambda k)D(k)$ and $k=0$ enforces $c\le C$. At $c=C$, \eqref{eq:ceiling} applied with $\theta$ in place of $\eta$ yields feasibility exactly when $\theta\ge\sigma$, by testing small positive $k$ if the linear term is negative.
+
+\begin{proposition}\label{prop:cov}
+For $0<r<1$ the exact conditions on $\Ve_r$ are $d\le\ww_r$ and $c\le\cV(h)$. On $\Pa_r$ the distance threshold is equal to $\cV(h)$ at $d=\ww_r$ and strictly larger for every $d<\ww_r$.
+\end{proposition}
+\begin{proof}
+For the covariance class only necessity of $c\le\cV$ remains. Take a point on the bisector realizing \eqref{eq:cv}. With the same three support locations as in \eqref{eq:trial}, replace the prescription for the moving atom by
+\[
+  v'=1-y'=\frac{hP-\epsilon v^2-K_*\epsilon^2}{P-\epsilon v},
+  \qquad \rho=\frac{P-\epsilon v}{v'},\qquad x'=\frac{p-\epsilon x}{\rho}.
+\]
+The covariance difference $r\Sigma-\Cov_\mu(X,Y)$ has entries
+\[
+  3r/28+O(\epsilon),\qquad
+  \epsilon(v-h)\xi+O(\epsilon^2),\qquad K_*\epsilon^2
+\]
+in upper triangular order. The mixed entry follows from
+$(p-\epsilon x)v'+\epsilon xv-ph$. Choose $K_*>0$ so that
+$(3r/28)K_*>(v-h)^2\xi^2$. The determinant is positive for small $\epsilon$, and all probabilities and points remain valid. Dividing by $\epsilon$ gives $cH_r\le\fR$ at the chosen point. This proves the first assertion.
+
+For pairs, setting $\theta=0$ gives \eqref{eq:cv}. If $\theta>0$ the quotient in Theorem~\ref{th:band} increases strictly at every positive $k$, while at zero its value is $C>\cV$. Compactness yields strict improvement.
+\end{proof}
+
+A quantitative form follows from affinity. For $0\le\epsilon\le1/4$ and $d+6\epsilon/7\le\ww_r$, the price
+$\cV+(\epsilon/2)(1/4-\cV)$ is feasible on $\Pa_r$. Interpolate the two tests $(c,\theta)=(\cV,0)$ and $(1/4,2)$ with second weight $\epsilon/2$, then increase $\theta$ if needed.
+
+\section{Rational contacts and supporting lines}\label{sec:contacts}
+
+Fix an interior cap. The part of the pair boundary between
+$\start(h)$ and $\ww_r$ has a rational parametrization. For $0\le t\le1$ let
+\begin{align}
+ J(t)&=\frac{U_0t+V_0}{2(1+\lambda t)},&
+ I(t)&=\frac{U_0t+2J(t)}{2(1+\lambda t)(n_0-t^2)},\notag\\
+ c_t&=C-t^2I(t),&
+ d_t&=\ww_r-\tfrac67\{\sigma-tJ(t)-tI(t)D(t)\}.
+ \label{eq:contact}
+\end{align}
+Both $I,J$ are positive. The continuation where $d_t>\ww_r$ is useful for algebra but is infeasible.
+
+\begin{theorem}\label{th:contact}
+The function $d_t$ increases strictly on $[0,1]$ from $\start(h)$ to a value larger than $\ww_r$. The function $c_t$ decreases strictly. For every $\start(h)\le d\le\ww_r$ there is a unique $t\in[0,1)$ with $d=d_t$, and $c_t$ is the largest feasible pair distance price at $d$. The arc is strictly concave when viewed as a graph of $c$ against $d$.
+\end{theorem}
+\begin{proof}
+Write $\theta_t=7(\ww_r-d_t)/6$. Substitution into \eqref{eq:q} gives
+\begin{equation}\label{eq:tangent}
+ Q_{c_t,\theta_t}(k)=(k-t)^2\{(U_0+2\lambda t^2I(t))k+2n_0I(t)\}.
+\end{equation}
+For an explicit derivation start at \eqref{eq:ceiling} with $\eta=\sigma$. Changing $c$ and $\theta$ adds
+\[
+ 2(1+\lambda k)\{t^2 I(t)D(k)-t k[J(t)+I(t)D(t)]\}.
+\]
+At $k=t$ the value cancels by the definition of $J$, and the first derivative cancels by that of $I$. The leading and constant terms give the stated factor for $t>0$, and continuity covers zero. The second factor is positive on $k\ge0$. Theorem~\ref{th:band} therefore proves the maximality assertion whenever $d_t\le\ww_r$, since increasing $c$ breaks the test at $k=t$.
+
+For arbitrary prices we have the exact supporting-line identity
+\begin{equation}\label{eq:support}
+ \frac{Q_{c,\theta}(t)}{2(1+\lambda t)}
+            =D(t)(c_t-c)+\tfrac76t(d_t-d).
+\end{equation}
+At any other contact $(c_s,d_s)$ the right side is strictly positive by \eqref{eq:tangent}, including when the other point lies on the continuation. For $s<t$ it follows that
+\[
+ \frac{7s}{6D(s)}(d_t-d_s)<c_s-c_t<
+ \frac{7t}{6D(t)}(d_t-d_s).
+\]
+Since $t/D(t)$ increases strictly by $n_0-t^2>0$, both differences are positive. At $t=1$ one has $J(1)> (1+9/2)/3>9/8>\sigma$, giving the upper endpoint. Continuity gives coverage. At an interior point of a chord in the $d$ coordinate, its supporting line strictly separates each of the other two contacts. Taking the convex combination proves strict concavity.
+\end{proof}
+
+For rational $r$ and $0\le t\le1/100$ rational, the prices in \eqref{eq:contact} are rational active contacts. Indeed $J(t)<3$, $I(t)<2$ and $D(t)<2$ in this range by the displayed bounds. Hence $t(J+ID)<7/100<\sigma$. Clearing a common positive denominator $q_0$ gives an accepted integer tuple for which increasing the numerator of $c$ by one forces rejection. These supply exact tests at a curved boundary.
+
+
+\section{An optimal degree-four test}\label{sec:degree}
+
+Fix a cap. A polynomial sign test means an arbitrary decision function of the signs of a \emph{fixed finite} list of real polynomials in $c,d$. This includes bounded-depth branching with such predicates. The lower bound below does not apply to tests on denominator digits, algorithms with unbounded iteration, or arbitrary added functions of the inputs.
+
+\begin{theorem}\label{th:degree}
+For each fixed $0<r<1$, pair feasibility has a polynomial sign test of total degree four. No test of degree at most three suffices, even if correct decisions are required only at rational $(c,d)\in(0,1)^2$. The fixed cap may be irrational.
+\end{theorem}
+
+\subsection{Upper bound and integer evaluation}
+Under $d\le\ww_r$ and $c\le C$, use \eqref{eq:qcoefs}. We have $U,V>0$, $K\ge0$. Nonnegativity on $[0,1]$ is equivalent to nonnegativity on $[0,\infty)$. Indeed \eqref{eq:extend} applies, and increasing $\eta$ back to $\theta$ can only help on that half-line. Consequently the remaining condition is
+\begin{equation}\label{eq:dis}
+  W\ge0 \quad\text{or}\quad
+  V^2W^2-4UW^3-4V^3K-27U^2K^2+18UVWK\le0 .
+\end{equation}
+If $W\ge0$, all coefficients are nonnegative. If $W<0$, the cubic has a local maximum on the negative axis and a local minimum on the positive axis. The maximum is strictly larger than $K\ge0$. The minimum is negative exactly when there are three distinct real roots, equivalently a positive discriminant. This also handles $K=0$.
+
+Here is the complete integer version, including the endpoints. Write
+$(r,c,d)=(m,u_0,v_0)/q_0$ with integer entries. Reject invalid data $q_0\le0$ or $m\notin[0,q_0]$. Accept at $m=0$. Otherwise require
+$686v_0+171m\le819q_0$. Use the following table, abbreviating $(q_0,u_0,v_0)$ by $(Q,U',V')$ within the table only.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & $0<m<Q$ & $m=Q$\\
+\midrule
+$A$ & $852201Q-88209m-489888U'$ & $41601Q$\\
+$B'$ & $804573Q-41877m-474768U'-148176V'$ & $40845Q+3528V'-8330U'$\\
+$G'$ & $209349Q-43533m-514080U'-233240V'$ & $8427Q$\\
+$K'$ & $203490Q+29070m-809200U'$ & $20790Q-14406V'-24990U'$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $0<m<q_0$, require $K'\ge0$ and then accept if $G'\ge0$ or
+\begin{equation}\label{eq:intdisc}
+ 4(B'^2-AG')(G'^2-B'K')\le(B'G'-AK')^2.
+\end{equation}
+For $m=q_0$, require $7u_0\le12q_0$ and $595u_0+91v_0<864q_0$, then accept if $v_0\le-2q_0$ or \eqref{eq:intdisc} holds.
+
+For the interior column, division of the four entries by $q_0$ gives
+$(495720U,128520V,99960W,233240K)$. These are the triple-leading, ordinary middle and triple-constant coefficients of
+$(233240/3)Q_{c,\theta}(9k/7)$. For a cubic with coefficients $(a,b,g,l)$, substituting $(3a,b,g,3l)$ into the left side minus the right side of \eqref{eq:intdisc} gives three times its discriminant. Positive scaling and positive dilation preserve its sign. This proves the interior rule. At full cap all laws of the prescribed means occur, so the second column is exactly the full-cap test of \cite[Section 5]{endpoint}. In particular its strict endpoint comparison is specific to that column.
+
+\subsection{Why cubic signs cannot suffice}
+
+We prove the lower bound for every $h\in(7/8,1)$. Clearing the two divisions in \eqref{eq:contact} gives
+\begin{equation}\label{eq:degree}
+          c_t=C-\frac{t^2\{U_0t(2+\lambda t)+V_0\}}
+                        {2(1+\lambda t)^2(n_0-t^2)} .
+\end{equation}
+The numerator of the subtracted fraction never vanishes at a pole. Indeed the poles are real and nonzero, and
+$U_0t(2+\lambda t)+V_0\ge V_0-U_0/\lambda>0$ for real $t$. The rational function $c_t$ has degree four. The only possible finite poles of $d_t$ lie among those of $c_t$.
+
+Suppose a polynomial $F(c,d)$ of degree at most three vanishes on an open interval of active contacts. Substitution gives a rational function of $t$ vanishing identically, also over $\mathbb C$. For all but finitely many real numbers $c_*$, the equation $c_t=c_*$ has four distinct finite complex solutions, none a pole. To see this, clear the denominator in \eqref{eq:degree}. At most one choice cancels the leading coefficient. A repeated solution would be a zero of the derivative of a nonconstant rational function, giving only finitely many further exceptional values.
+
+The four corresponding values of $d_t$ must be distinct. If two coincided, the polynomial $Q_{c_*,7(\ww_r-d_t)/6}(k)$ would have two distinct double roots by the rational identity \eqref{eq:tangent}. A cubic of degree at most three with that property must vanish identically. Its constant term then forces $c_*=C$, but the leading coefficient would be $U_0>1$. Therefore $F(c_*,d)$ has four different roots and degree at most three, so it vanishes identically. Infinitely many $c_*$ are available. Each coefficient in $d$ is consequently the zero polynomial in $c$, proving $F=0$.
+
+At $t=0$ the two prices $C$ and $\start(h)$ lie in $(0,1)$. A short open interval to its right consists of active contacts still in the square. Each nonzero predicate of a proposed degree-three test has only finitely many zeros there. Choose a contact avoiding all of them. A small open ball about it has constant sign vector, including for identically zero predicates. In this ball there is a rational pair strictly southwest of the contact and another strictly northeast. The first is feasible by nonnegativity of both costs. The second fails \eqref{eq:support}. This contradicts any rule based only on that vector and proves Theorem~\ref{th:degree}. \qed
+
+\section{Interpolating the entire law}\label{sec:whole}
+
+The different behavior of $\Wh_r$ comes from its compulsory atom at $O$. Write
+\[
+            \gamma=\frac{171}{12544},\qquad
+            \mu=(1-r)\delta_O+r\nu.
+\]
+Substitution into \eqref{eq:game} gives
+\begin{equation}\label{eq:wholeid}
+\begin{aligned}
+ \E_\mu G-V_r&=\gamma r(1-r)+r(\E_\nu G-V_1),\\
+ \Te_r(\mu)&=r\Te_1(\nu)=r\E_\nu[Y(1-Y)] .
+\end{aligned}
+\end{equation}
+Thus the minimum excess on $\Wh_r$ is $\gamma r(1-r)$, attained by
+\begin{equation}\label{eq:gen}
+                        \mu^{\rm g}=(1-r)\delta_O+r\mu_1 .
+\end{equation}
+It is strictly positive when $0<r<1$. A distance comparison against the actual minimizer of the whole-law class would be a different question.
+
+\begin{theorem}[Variance price for the whole law]\label{th:variance}
+For $0<r\le1$ the largest feasible $d$ on $\Wh_r$ at $c=0$ is
+\[
+       d_{\mathrm{var}}(r)=\ww_1+\frac{171}{686}\sqrt{1-r},
+                \qquad \ww_1=324/343 .
+\]
+For $0<r<1$ it exceeds $\ww_r$ and is attained by a law with positive slack.
+\end{theorem}
+\begin{proof}
+Set $\tau=1-\Var_\nu Y/(7/64)\in[0,1]$. At cap $1-\tau$ the scalar slack of $\nu$ vanishes, so \eqref{eq:id} and $\fR\ge0$ at that cap imply
+\[
+       \E_\nu G-V_1\ge V_{1-\tau}-V_1
+       =\frac7{64}\tau\left(\ww_1+\frac{171}{1372}\tau\right).
+\]
+Equality holds for $\nu=\mu_{1-\tau}$. Subtracting
+$d_{\mathrm{var}}(r)\Te_r(\mu)$ in \eqref{eq:wholeid} leaves at least
+$\gamma r(\tau-\sqrt{1-r})^2$. For an interior cap choose $\tau=\sqrt{1-r}$ to attain equality with positive slack. At $r=1$ take $\tau\downarrow0$. Finally $\ww_r=\ww_1+171(1-r)/686$ gives strict improvement in the interior.
+\end{proof}
+
+\subsection{The distance ceiling and a pointwise criterion}
+
+Write $L=\cW(h)=171/(340h)$. Since $H_r(O)=85r^2/3136$, the law \eqref{eq:gen} satisfies
+\begin{equation}\label{eq:upper}
+ \Te_r(\mu^{\rm g})=0,\quad
+ \De_r(\mu^{\rm g})=\frac{85}{3136}r(1-r)h,\quad
+ \E_{\mu^{\rm g}}G-V_r=L\De_r(\mu^{\rm g}).
+\end{equation}
+The distance equality uses $H_r(A_1)=n_0b^2$ and $H_r(B)=0$. In particular every feasible pair on $\Wh_r$ has $c\le L$ when $0<r<1$, independently of $d$.
+
+We now test when the ceiling itself works. Put
+\[
+ \beta=\frac{72b-85b^2}{49},\quad
+ J_r(x,y)=\frac{12b}{7}x-\beta(1-y),\quad
+ E_d=R_1+(\ww_1-d)y(1-y)
+\]
+and define
+\[
+                 F_d=E_d-L(H_r-J_r).
+\]
+The affine correction satisfies $\E_\nu J_r=P n_0 b^2$ for every mean-$O$ law. Equations~\eqref{eq:wholeid}--\eqref{eq:upper} and the identity at cap one yield
+\begin{equation}\label{eq:meanF}
+ \E_\mu G-V_r-L\De_r(\mu)-d\Te_r(\mu)=r\E_\nu F_d .
+\end{equation}
+
+\begin{lemma}\label{lem:whole}
+At $0<r\le1$, $(L,d)$ is feasible on $\Wh_r$ if and only if $F_d\ge0$ throughout $\Delta$.
+\end{lemma}
+\begin{proof}
+Only necessity needs proof. On the bottom edge $H_r=H_{A,r}$ and the identity
+\begin{equation}\label{eq:shift}
+        H_{A,r}-J_r=H_{A,1}-(2b+\beta)y
+\end{equation}
+gives $F_d(x,0)=(x-6/7)^2(x+12/7-L)$. Also $F_d(B)=0$.
+Given a point $(x,y)$ of the triangle, give it mass $\epsilon$ in $\nu$.
+Put mass $P-\epsilon(1-y)$ at
+\[
+               \left(\frac{p-\epsilon x}{P-\epsilon(1-y)},0\right)
+\]
+and the rest at $B$. This has both means and is feasible for all sufficiently small $\epsilon>0$. The compensating bottom atom is $O(\epsilon)$ from $A_1$, hence costs $O(\epsilon^2)$. Divide \eqref{eq:meanF} by $r\epsilon$ and pass to the limit.
+\end{proof}
+
+For comparison, \eqref{eq:shift} gives a useful sufficient test from the earlier unit-cap problem. On the first unit-cap cell use $H_r\le H_{A,r}$. On the other use $H_r\le H_B$ and
+\[
+ (1+\beta)H_B+\beta y(1-y)-(H_B-J_r)=\beta x^2+12bx/7\ge0.
+\]
+Together,
+\[
+           H_r-J_r\le(1+\beta)H_1+\beta y(1-y).
+\]
+Consequently feasibility of $(L(1+\beta),d+L\beta)$ at full cap suffices for $(L,d)$ on $\Wh_r$, by the unit-cap pointwise criterion of \cite[Section 2]{endpoint}. The next section determines the exact threshold directly.
+
+
+\section{The sharp endpoint for the whole-law ceiling}\label{sec:bisector}
+
+For $P\le h\le1$ and $-1/13\le t\le6/7$, put
+\begin{equation}\label{eq:moving}
+ x_t=\tfrac h2(6/7-t),\qquad v_t=\tfrac h2(1+6t/7),\qquad y_t=1-v_t .
+\end{equation}
+These points trace the bisector of $A_r$ and $B$ inside the triangle. Here $v_t y_t>0$. Define the cubic
+\begin{equation}\label{eq:movingcubic}
+\begin{aligned}
+ \ph_{h,d}(t)&=-27734h^3t^3\\
+ &\quad +(7056dh^2+3486h^3+78204h^2-8379h)t^2\\
+ &\quad +\{16464dh(h-1)+11802h^3-19740h^2+5448h-14364\}t\\
+ &\quad +9604dh(h-2)+4788h^3-11466h^2-4599h+16758 .
+\end{aligned}
+\end{equation}
+Direct substitution into the preceding section gives
+\[
+     38416F_d(x_t,y_t)=\ph_{h,d}(t)=\ph_{h,0}(t)-38416d\,v_ty_t .
+\]
+Consequently the following two expressions depend only on $h$ and the displayed coordinate.
+\begin{equation}\label{eq:dwhole}
+           \psi_h(t)=\frac{\ph_{h,0}(t)}{38416v_t y_t},\qquad
+           \crit(h)=\min_{-1/13\le t\le6/7}\psi_h(t).
+\end{equation}
+
+\begin{theorem}[Whole-law ceiling]\label{th:whole}
+Fix $0<r<1$. The largest feasible distance price on $\Wh_r$ equals $L$ exactly for $d\le\crit(h)$. Equivalently $(L,d)$ is feasible if and only if $\ph_{h,d}$ is nonnegative on $[-1/13,6/7]$. The function $\crit$ is continuous and strictly decreasing for $7/8\le h\le1$, with
+\begin{equation}\label{eq:wstop}
+           23/50<\crit(h)<\ww_1-L\beta .
+\end{equation}
+The minimum in \eqref{eq:dwhole} occurs at a unique $t_h\in(0,1/4)$. There
+$\ph_{h,\crit(h)}(t_h)=\ph'_{h,\crit(h)}(t_h)=0$. At cap one the same polynomial still tests the particular price $L$, without asserting a universal distance ceiling there.
+\end{theorem}
+
+\subsection{The triangle reduces to its moving bisector}
+
+By Lemma~\ref{lem:whole}, nonnegativity on the bisector is necessary. Assume this condition. It already forces $d<\ww_1-L\beta$, since at $t=0$ we have
+\[
+ F_{\ww_1-L\beta}(x_0,y_0)
+       =\frac{171(h-2)(935h^2-176h-504)}{466480}<0 .
+\]
+The quadratic is positive and increasing from $h=7/8$.
+
+On the $B$ side put $x=zv$, $y=1-v$, so $0\le z\le1$ and $0<v\le (85h/98)/(1+6z/7)$. The corner $B$ itself is a zero. After dividing $F_d$ by $v^2$, the coefficient of $1/v$ is
+\[
+ \frac{360}{343}-\frac{36}{49}
+  +\left(\frac67-\frac3{49}\right)z
+  +\ww_1-d-L\beta+\frac{12bL}{7}z.
+\]
+The coefficient of $v$ is $1-(1-z)^3$ and the remaining term is constant in $v$. The first three terms of the displayed coefficient are precisely the $1/v$ coefficient of the residual at $h=1,\eta=0$ in Section~\ref{sec:point}, with $g=6/7-z$. The remaining terms are nonnegative, and the present bisector radius is $h$ times the corresponding unit-cap radius. Thus the derivative is nonpositive by the same inequality, and the bisector test suffices on this side.
+
+For the other side write $F^A_d=E_d-L(H_{A,r}-J_r)$ using the first squared distance everywhere. Its meaning in this paragraph is polynomial, including off the first cell. By \eqref{eq:shift},
+\[
+    F^A_d=R_1-LH_{A,1}+(\ww_1-d)y(1-y)+L(2b+\beta)y .
+\]
+The bottom edge is nonnegative. If $x\ge6/7$, then $y\le1/7$ and
+$(x+y-6/7)^2\ge H_{A,1}$. Both the first term of $R_1$ and its remaining nonnegative term give the required bound, since $L<12/7$.
+
+For $x<6/7$ continue the segment from $A_1=(6/7,0)$ through the point to the boundary of the moving first cell. The point $A_1$ belongs to this cell. If the last point is $(X,Y)$, write $U=X+Y-6/7\le Y$. At fractional distance $s>0$, the quotient $F^A_d/s^2$ has the form
+\[
+ \text{constant}+s(U^3-Y^3)+(\ww_1-d+L(2b+\beta))Y/s .
+\]
+It is nonincreasing, so there remain only the left edge, the upper edge and the bisector.
+
+On either edge let $f(y)$ denote $F^A_d$ restricted to that edge, and let $l$ denote the $y$ coordinate where it meets the bisector. We have
+\begin{equation}\label{eq:edgeinter}
+ f(y)=\frac{y(1-y)}{l(1-l)}f(l)+\frac{(1-y)(l-y)}l f(0)
+                                      +y(l-y)K_e(y)
+\end{equation}
+with the following values.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Edge& $l$ & $K_e(y)$\\
+\midrule
+$x=0$ & $1-85h/98$ & $171/170$\\
+$x=1-y$ & $1-85h/182$ & $1033/1190+y$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check these particular constants, the degree of $f$ is at most three, with cubic coefficient zero on the left and $-1$ on the upper edge. The difference after subtracting the first two terms vanishes at $0,l$, so $K_e$ is affine with slope zero or one respectively. Evaluating the polynomial at $y=1$ gives
+$f(1)=-L n_0 h^2=-171h/196$ on both edges. Thus $K_e(1)=171h/[196(1-l)]$. This produces the two entries, including the effect of moving the intersection. All terms in \eqref{eq:edgeinter} are nonnegative on $[0,l]$. This completes the reduction.
+
+\subsection{A single tangency and the direction of motion}
+
+Continuity in \eqref{eq:dwhole} follows from compactness and positivity of the denominator on the closed rectangle. For any $0\le d\le\ww_1$, the polynomial $\ph_{h,d}$ is strictly convex on the segment. Its second derivative is smallest at $t=6/7$, and substitution of $d=0$ there gives the lower bound
+\[
+                    2h(78204h-8379-67830h^2)>0 .
+\]
+The bracket is concave and positive at both endpoints of the $h$ interval. The first derivative at zero is negative since $16464dh(h-1)\le0$ and $11802+5448-14364-19740(7/8)^2<0$. At $1/4$ it is
+\[
+ \frac38\{dh(53312h-43904)+22253h^3+51632h^2+3356h-38304\}>0 ,
+\]
+with lower bound $29293089/4096$ at $(h,d)=(7/8,0)$. Thus the minimum of each such cubic is in $(0,1/4)$.
+
+To compare the rational functions at different heights we need only
+\begin{equation}\label{eq:psi}
+       \partial_h\psi_h(t)<0
+                 \qquad(7/8\le h\le1,\ 0\le t\le1/4).
+\end{equation}
+Here is a short exact coefficient certificate. Set
+\[
+ N(h,t)=196h^2(6t+7)(6ht+7h-14)^2\,\partial_h\psi_h(t).
+\]
+After cancellation this is a polynomial of degree at most four in either variable. Expand $N((7+x)/8,y/4)=\sum a_{ij}x^iy^j$. In the Bernstein basis of degree $(4,4)$ its coefficients are
+\[
+ b_{ij}=\sum_{p=0}^i\sum_{q=0}^j a_{pq}
+                \frac{\binom ip\binom jq}{\binom4p\binom4q}.
+\]
+For ease of direct verification the row maxima $\max_j b_{ij}$, in order from $i=0$ to $4$, are
+\[
+ -\frac{8579605265}{262144},\quad -\frac{869397165}{32768},\quad
+ -\frac{41294263}{2048},\quad -\frac{3489019}{256},\quad
+ -\frac{444879}{64}.
+\]
+The formula follows by expanding each monomial in the binomial basis, or by taking factorial moments of two independent binomials with four trials. The basis elements
+$\binom4i x^i(1-x)^{4-i}\binom4j y^j(1-y)^{4-j}$ are nonnegative and sum to one. The positive multiplier in $N$ therefore proves \eqref{eq:psi}.
+
+For $d=23/50$, the height-one polynomial on this short interval is
+\[
+    -27734t^3+\tfrac{1913919}{25}t^2-16854t+\tfrac{26579}{25}
+              >69620t^2-16854t+1063>0 .
+\]
+The last quadratic has negative discriminant. By \eqref{eq:psi}, $\psi_h(t)>23/50$ on the same interval at every height. Since the minimum of $\ph_{h,23/50}$ lies in that interval, it is positive on the full segment. We obtain the lower half of \eqref{eq:wstop}. The upper half was proved using $t=0$.
+
+Now $d=\crit(h)$ lies in the range of strict convexity. Its polynomial is nonnegative and has at least one zero by compactness, hence exactly one, an interior tangency at $t_h$. Finally for $h_1<h_2$ we have
+\[
+       \crit(h_2)\le\psi_{h_2}(t_{h_1})<
+                       \psi_{h_1}(t_{h_1})=\crit(h_1).
+\]
+Together with \eqref{eq:upper} and Lemma~\ref{lem:whole}, this proves Theorem~\ref{th:whole}. \qed
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The function $\start(h)$ decreases from $11439/33320$ to $2259/29155$, while $\crit(h)>23/50>11439/33320$. Apply Proposition~\ref{prop:cov} and Theorems~\ref{th:band} and~\ref{th:whole}. The inequalities in the theorem follow from the bounds on $\cV$ and the formulas for $C,L$. For any proposed larger upper endpoint, take an interior cap sufficiently close to one so that $\start(h)$ falls below it. A price just above $\start(h)$ already precludes the pair ceiling.
+\end{proof}
+
+\begin{proposition}\label{prop:three}
+At any fixed $0<r\le1$ and arbitrary signed prices, \eqref{eq:ineq} on $\Wh_r$ can be tested using only laws $\nu$ on at most three points.
+\end{proposition}
+\begin{proof}
+In \eqref{eq:wholeid} the expression to minimize, apart from a constant and positive scale, is the expectation of
+$f(x,y)=G(x,y)-d\,y(1-y)-cH_r(x,y)$. The triples $(\E X,\E Y,\E f)$ fill the convex hull of the compact graph of $f$. Indeed each finite convex combination is a law. Approximation by finite laws gives the reverse inclusion since this hull is compact. For completeness any finite combination in three dimensions reduces to at most four points by a linear dependence among the vectors $(1,x,y,f)$. Adjust weights in that dependence until one vanishes. Compactness then follows from the four-point parametrization.
+
+Choose a minimizing triple with the prescribed first two coordinates. If its representation still has four positive weights, find a nonzero dependence among the four vectors $(1,x,y)$. Both signs of a small weight change are possible. A change with nonzero effect on $\E f$ would contradict minimality, so one may move until a weight vanishes without changing the value.
+\end{proof}
+
+This is a reduction to finitely many real variables. Checking a fixed grid of three-point laws would be insufficient. The reduction is an elementary instance of the compact finite-moment argument related to \cite{bayer}.
+
+
+\section{Opposite outcomes at an identical pair matrix}\label{sec:same}
+
+\begin{theorem}\label{th:same}
+For each $0<r<1$ fix the law $\mu^{\rm g}$ in \eqref{eq:gen}. For each $\cP(h)<c\le\cW(h)$ there exists a second law $\nu_e\in\Pa_r\setminus\Wh_r$ such that
+\[
+ M(\mu^{\rm g})=M(\nu_e),\quad
+ \Te_r(\mu^{\rm g})=\Te_r(\nu_e)=0,\quad
+ \E_{\nu_e}G<\E_{\mu^{\rm g}}G .
+\]
+For every real $d$, the first law satisfies \eqref{eq:ineq} and the second violates it. On the set of all laws sharing this one matrix the largest feasible distance price is precisely $\cP(h)$, independently of $d$.
+\end{theorem}
+
+\begin{proof}
+Write $z(v)=(6v/7,1-v)$ for $0\le v\le1$. The law $\mu^{\rm g}$ is supported on $z(P),z(1),z(0)$. Choose $0<e<rb/4$ and give $\nu_e$ the following three atoms.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$z(h+e)$&$z(h/2)$&$z(0)$\\
+\midrule
+$\displaystyle w_1=\frac{Ph}{(h+2e)(h+e)}$&
+$\displaystyle w_2=\frac{4Pe}{(h+2e)h}$&
+$\displaystyle 1-w_1-w_2=\frac{h(h-P)+e(h-2P)}{h(h+e)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $h+e<1$, and the final numerator is positive since $h-P=r/8$, $h\ge P$ and $e<r/32$. Direct calculation gives
+\[
+ \E_{\nu_e}v=P,\qquad \E_{\nu_e}v^2=Ph,\qquad
+ \E_{\nu_e}v^3=P(h^2+he/2).
+\]
+The first two agree with $\mu^{\rm g}$. Since every letter mass is affine in $v$, all nine entries of the pair matrix agree, and the slack vanishes. The law belongs to $\Pa_r$ by the common matrix. It has no atom at $O=z(P)$, ruling out membership in $\Wh_r$.
+
+On this line $G(z(v))=18v/7-144v^2/49+342v^3/343$, and
+$H_r(z(v))=n_0\min\{v^2,(v-h)^2\}$. It follows that
+\begin{equation}\label{eq:fixed}
+ \E_{\nu_e}G-V_r
+    =\frac{171}{392}he
+    =\frac{171}{595}(h+e)\De_r(\nu_e),\qquad \De_r(\nu_e)>0 .
+\end{equation}
+For the last equality use $\De_r(\nu_e)=n_0(w_1e^2+w_2h^2/4)$. The first quantity is smaller than $\gamma r(1-r)$ since $he<rb/4$. Choose $e$ small enough that $171(h+e)/595<c$. Equations~\eqref{eq:upper} and \eqref{eq:fixed} give the claimed opposite outcomes. The sharp price on the common matrix follows by taking $e\downarrow0$ and using Theorem~\ref{th:band} at $d=0$. Every law with this matrix has zero slack.
+\end{proof}
+
+\begin{example}[A rational check]
+Take $r=1/2$, $e=1/256$ and $c=1/2$. In the displayed order of the three letters the common matrix is
+\[
+ \begin{pmatrix}
+ 135/224&3/64&45/448\\
+ 3/64&9/128&1/128\\
+ 45/448&1/128&15/896
+ \end{pmatrix}.
+\]
+The pair of numbers $(\E G-V_r,\De_r)$ equals
+$(171/50176,1275/200704)$ for $\mu^{\rm g}$ and
+$(2565/1605632,1275/215936)$ for $\nu_e$. The first ratio exceeds $1/2$, and the second is below it.
+\end{example}
+
+\subsection{What the comparison adds}
+
+Mixtures of product squares with a specified marginal already appear in Jingbo Liu~\cite[Section II, (23)]{liu}. Astronage~\cite[Section 2]{astronage} formulates the two-sided covariance control for symmetric pairs by testing the same function twice. Eriksson~\cite[Section 5]{eriksson} explicitly includes a product component in the sampled pair. With his product weight $\delta=1-r$ this is the interpolation constraint on $M$ in $\Pa_r$. Our class $\Wh_r$ also prescribes a component of the latent law. Every observable, including $G$ and $H_r$, then has a prescribed contribution from $O$.
+
+Three observations about precedents matter for Theorem~\ref{th:same}. First, the gap between pair and triple information is classical. Vandermeulen and Scott~\cite[Theorems 4--5]{vs} give the grouped-sample identifiability thresholds that already imply it for two-component mixtures. Second, on our line $z(v)$, fixing the pair fixes two moments of one bounded variable. The possible third moments are covered by Yi Liu~\cite[Theorem 4.2 and Appendix A.5]{yliu}. His continuous-objective formulation in Appendix A.4 also covers the signed scalar objective. Third, on the same line the identity
+\[
+ \frac{H_r(z(v))}{n_0}
+        =v^2-2h(v-h/2)_+
+\]
+turns the remaining term into a stop-loss payoff. Bounds for that payoff subject to moment constraints are studied by Kaas and Goovaerts~\cite{kaas}. We use no claim about their explicit extremizers.
+
+For a prescribed component of the whole law, the residual optimization is over probability measures on a compact simplex with their mean fixed. After a change of sign, the Lipschitz objective admits the usual affine duality, as in Dworczak and Kolotilin~\cite[Corollary 2]{dk}. Our direct arguments locate the contacts for the particular nearest-centre loss. The quantitative claims concern the sharp prices over the entire probability triangle and the two opposite outcomes at a common matrix for the same inequality. A general loss of information between a pair and a triple alone would not give these coefficients.
+
+
+\subsection{The sharp threshold for two latent states}\label{sec:two}
+
+Fix $0<r<1$ and the single matrix $M(\mu^{\rm g})$ in Theorem~\ref{th:same}. Let $\mathcal M_r$ be all Borel probability laws with this matrix. They belong to $\Pa_r$ and have $\Te_r=0$. Write
+\[
+ E(\mu)=\E_\mu G-V_r,\quad D(\mu)=\De_r(\mu),\quad
+ C=\cP(h)=171h/595,\quad H=\cW(h)=171/(340h).
+\]
+The letter $D$ here denotes the distance cost. A violation means $E<cD$ strictly. By a law on at most $k$ points we mean a probability measure supported entirely on at most $k$ points.
+
+\begin{theorem}[Minimum support for a violation]\label{th:two}
+Put
+\begin{equation}\label{eq:B}
+ B_2(r)=
+ \begin{cases}
+ \dfrac{171(7+r)}{680(7-r)},&0<r\le7/15,\\[5pt]
+ \dfrac{342r(1+7r)}{595(1-r)(7+r)},&7/15\le r<1 .
+ \end{cases}
+\end{equation}
+Among laws in $\mathcal M_r$ with at most two points and positive distance, the minimum of $E/D$ is $B_2(r)$ and the minimizing law is unique. For any real $d$, the least support size for a violation of \eqref{eq:ineq} in $\mathcal M_r$ is
+\[
+ \begin{array}{c|ccc}
+    &c\le C&C<c\le B_2(r)&c>B_2(r)\\ \hline
+   \text{least support}&\text{no violation}&3&2 .
+ \end{array}
+\]
+In particular every price $C<c\le H$ requires three points for a violation precisely when $r\ge(\sqrt{65}-4)/7$.
+\end{theorem}
+
+\begin{proof}
+The moments \eqref{eq:moments} imply $\E(7X+6Y-6)^2=0$. Hence every law in the class is concentrated on $z(v)=(6v/7,1-v)$, $0\le v\le1$. The matrix condition on this line is equivalent to $\E v=P$, $\E v^2=Ph$ because the three letter masses are affine and $v=1-Y$. Put $K=342/343$ and $s=P(h-P)>0$. Formula~\eqref{eq:game} gives
+\begin{equation}\label{eq:linecost}
+              E=K\E[v(v-h)^2],\qquad
+              D=n_0\E\min\{v^2,(v-h)^2\}.
+\end{equation}
+The positive variance $s$ excludes one point. Every two-point law has values $t<P<x$ and probabilities $q_t,p_t$, respectively, where
+\[
+ x=P+\frac{s}{P-t}=\frac{P(h-t)}{P-t},\qquad
+ p_t=\frac{P-t}{x-t},\quad q_t=1-p_t,\qquad
+ 0\le t\le T=\frac{7(1-r)}8 .
+\]
+Indeed the variance is $(P-t)(x-P)$ and the last restriction is $x\le1$. These conditions also suffice.
+
+At $t=0$ both $E,D$ vanish. For positive $t$ we have $x>h$ and $p_t x(x-h)=q_t t(h-t)$. Thus
+\[
+ \frac EK=q_t t(h-t)(x-t)=s\frac{t(h-t)}{P-t},
+ \qquad
+ \frac D{n_0}=
+ \begin{cases}
+       q_t h t^2/P,&t\le h/2,\\
+       h(h-P),&t\ge h/2 .
+ \end{cases}
+\]
+In the first distance cell use $p_t(x-h)^2=q_t(h-P)t^2/P$. In the other expand $\E(v-h)^2$. Consequently
+\begin{equation}\label{eq:ratio}
+       \frac E{HD}=
+       \begin{cases}
+           (h-t)(x-t)/t,&t\le h/2,\\
+           t(h-t)/(P-t),&t\ge h/2 .
+       \end{cases}
+\end{equation}
+In the first cell $(h-t)/t$ strictly decreases. So does $x-t=(P-t)+s/(P-t)$, since $(P-t)^2\ge(3/8)^2>s$. In the second cell the derivative is $1+s/(P-t)^2>0$. Thus the unique minimizer has $t=\min(T,h/2)$. Substitution gives \eqref{eq:B}. The formulas agree exactly at $T=h/2$, or $r=7/15$.
+
+For all laws \eqref{eq:linecost} implies $E\ge CD$ by
+\[
+   v(v-h)^2\ge(h/2)\min\{v^2,(v-h)^2\}.
+\]
+For $0\le v\le h/2$ use $(h-v)^2\ge hv/2$ and for $v\ge h/2$ the assertion is immediate. Equality requires $v\in\{0,h/2,h\}$ almost surely. The identity $\E v(v-h)=0$ then excludes any mass at $h/2$, so equality requires $D=0$. In particular $B_2(r)>C$. Conversely the law in \eqref{eq:fixed} has three positive masses and violates whenever $C<c$ and $e$ is sufficiently small. This proves the support classification, including the strict endpoint at $c=B_2(r)$.
+
+On the lower branch of \eqref{eq:B}, $B_2/H=h^2/(2(2P-h))<1$. On the upper branch it is $r(1+7r)/(7(1-r))$, so $B_2\ge H$ exactly when $7r^2+8r-7\ge0$. This gives the asserted cap threshold.
+\end{proof}
+
+\begin{example}[The direction of the payoff matters]
+At $r=c=1/2$ the law with masses $2/9,7/9$ at $v=7/16,1$ has the same matrix as the preceding rational example. Its pair $(E,D)$ is $(171/6272,425/5376)$, so $E-D/2=-923/75264$. For $\mu^{\rm g}$ the margin is $93/401408$. The two-point law violates the inequality but its payoff is larger. The law in Theorem~\ref{th:same} also violates and its payoff is smaller.
+\end{example}
+
+\subsection{Requiring the violating law to have smaller payoff}\label{sec:ordered}
+
+\begin{theorem}[Ordered comparison]\label{th:ordered}
+For $C<c\le H$, a violation at the fixed matrix with payoff below $\E_{\mu^{\rm g}}G$ always requires exactly three support points at minimum. More generally put
+\[
+    t_*=\frac{1-\sqrt{1-4P(1-h)}}2,\qquad
+    B_{<}(r)=H\,\frac{(h-t_*)(1-2t_*)}{t_*}.
+\]
+The least support size subject to both $E<cD$ and $E<E(\mu^{\rm g})$ is three for $C<c\le B_{<}(r)$ and two for $c>B_{<}(r)$. No such law exists for $c\le C$. We have $B_{<}(r)>(9/2)H$. Beyond $H$, this is a constrained support problem. The generated law itself then fails the price test.
+\end{theorem}
+
+\begin{proof}
+The generated law is the only law in $\Wh_r$ with this matrix. Subtract its required mass $1-r$ at $z(P)$ from any candidate and normalize. The remaining variable has first and second moments both $P$, hence is concentrated on zero and one. By \eqref{eq:linecost}, $E(\mu^{\rm g})=Ks(1-h)>0$.
+
+For a two-point law of positive distance the strict ordering is exactly
+\[
+            \frac{t(h-t)}{P-t}<1-h
+               \quad\Longleftrightarrow\quad
+            t(1-t)<P(1-h).
+\]
+The smaller root $t_*$ lies strictly between zero and $1/8$ since $0<P(1-h)<7/64$. Moreover $t_*=P(1-h)/(1-t_*)<1-h<T$, and the other root $1-t_*$ exceeds $P$. Thus the admissible interval is $0<t<t_*$. Throughout it the first branch of \eqref{eq:ratio} decreases strictly. At its excluded endpoint $x=1-t_*$, by $t_*(1-t_*)=P(1-h)$. The infimum is exactly $B_{<}(r)$ and is unattained. Since $h>7/8$ and $t_*<1/8$, the two factors $h-t_*$ and $1-2t_*$ both exceed $3/4$. This proves the comparison with $H$. A two-point violation with the strict ordering exists precisely when $c>B_{<}(r)$. For all $c>C$, the three-point law in \eqref{eq:fixed} has both required strict inequalities for sufficiently small positive $e$. This proves the remaining cases.
+\end{proof}
+
+The two-point parametrization is the classical fixed-mean and fixed-variance calculation, as in Popescu~\cite[Proposition 2]{popescu}. On this compact scalar moment set, normalization and two moments already give an extreme-point support bound of three for optimizing a continuous linear objective, by Pinelis~\cite[Corollary 11]{pinelis}. The specific contributions under consideration are the piecewise threshold for the nearest-centre inequality, the strict ordering constraint and its distinct, unattained two-point threshold. We claim no general improvement in the number of moments needed for identifiability.
+
+\section{Numerical checks and scope of verification}
+
+The table reports the two transition prices and the abscissa in Theorem~\ref{th:whole}. Entries with decimals are rounded for display. The cap endpoints in the first and last rows give limits of the interior formulas. At cap zero every coefficient pair is feasible. At cap one all classes have the unit-cap region of \cite{endpoint}.
+
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$r$&$\cV(h)$&$\start(h)$&$\crit(h)$&$t_h$\\
+\midrule
+$0$   &0.202583&$11439/33320$&0.603968&0.167275\\
+$1/4$ &0.210742&$258291/932960$&0.569986&0.152688\\
+$1/2$ &0.218885&$19629/93296$&0.536272&0.139662\\
+$3/4$ &0.227012&$134289/932960$&0.502913&0.127981\\
+$1$   &0.235123&$2259/29155$&0.469971&0.117465\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Run \texttt{python3 -IB check.py} from the manuscript directory with SymPy installed and assertions enabled. The receipt \texttt{Tests.json} includes lower numerators in units of $10^{-12}$ for the three decimal columns, each with the next integer as a strict upper bound. The checker isolates the real roots of the derivative numerators, encloses both rational functions by interval arithmetic and tests the endpoints.
+
+The same program checks 66 identities, the 25 Bernstein coefficients, 152 matched pairs of laws and the integer rule on 1,678 inputs, of which 986 are rejected. For interior caps its comparator reconstructs the test polynomial from the original residual at four points of the bisector. Square-free factorization and Sturm counts detect odd roots inside the interval, after the initial sign is checked. This is independent of the discriminant decision. It includes 205 exact active contacts with adjacent price tests and a second computation after positive integer rescaling. At $r=1/2$ the ten homogenized cubic monomials of the rational arc have coefficient rank ten, providing an arithmetic check on the general pole argument. For Sections~\ref{sec:two}--\ref{sec:ordered} a second routine sums seven word probabilities and all nine pair probabilities directly for 1,240 binary laws at 86 caps. It checks 42 exact payoff ties at rational $t_*$ together with points on both sides.
+
+\subsection{Evidence and limitations}
+
+The earlier endpoint archive in \cite{endpoint} establishes the baseline formal results. The version 10 archive contributes three source files to this paper. \texttt{PairPrices.lean} describes interpolation, the pointwise argument, classification and integer rule. \texttt{PairTangency.lean} describes the rational contacts, supporting inequalities and order. \texttt{SamplingLaws.lean} treats the whole-law axes, the upper-price pointwise test, comparison through $d\le1/32$ and matched pair matrices. The archived version 10 run covered these exact source files and their 72, 27 and 67 named theorem and lemma declarations respectively. Its first 28 source files agree byte for byte with the earlier archive.
+
+The version 11 source \texttt{TwoState.lean} adds the piecewise binary threshold and the smaller-payoff condition through the whole-law ceiling. It is included as a draft pending a separate run. The version 10 receipt does not extend to this file.
+
+The lower bound on sign degree for every fixed interior cap, the exact moving-bisector reduction, the largest common strip and the all-price threshold $B_{<}(r)$ for the strict payoff ordering are additional arguments in this manuscript. The finite checks support the algebra. They cannot certify the universal statements or establish precedence. The full signed region away from the whole-law ceiling and variance axis remains open in explicit form.
+
+\plate[Wheat]{\textbf{Preliminary research manuscript.} The archived Lean 4.35.0 transcript records compilation and a second kernel replay of 32 modules, including the three version 10 sources. The 699 named declarations include supporting lemmas. Our check matched the transcript, hashes and declaration records offline. This evidence covers the typed statements only. The additional arguments above have written proofs. Independent peer review and clearance for public circulation remain pending. AI systems assisted in derivation, exposition and internal checking.}
+
+\begin{thebibliography}{99}
+\bibitem{base} HopperLabs Mathematics.
+\emph{The exact three-cell entropy game under a maximal correlation cap}.
+Working revision M004, 21 December 2026, Sections 1--3 and Appendix A.
+\bibitem{endpoint} HopperLabs Mathematics.
+\emph{Sharp stability bounds for the cubic three-cell game}.
+Private manuscript M055, 21 December 2026, Sections 1--6.
+\bibitem{yu} L. Yu.
+\href{https://www.mdpi.com/1099-4300/25/5/767}{Dimension-Free Bounds for the Union-Closed Sets Conjecture}.
+\emph{Entropy} 25 (2023), 767.
+\bibitem{liu} J. Liu.
+\href{https://arxiv.org/abs/2306.08824}{Improving the Lower Bound for the Union-closed Sets Conjecture via Conditionally IID Coupling}.
+arXiv:2306.08824, 2023.
+\bibitem{bayer} C. Bayer and J. Teichmann.
+\href{https://arxiv.org/abs/math/0502473}{The proof of Tchakaloff's theorem}.
+arXiv:math/0502473, 2005.
+\bibitem{astronage} A. Astronage.
+\href{https://hexagonmath.org/pdf/2612.00374v1\#page=3}{A strict 38.50905\% frequency bound for union-closed families}. Preprint 2612.00374v1, 2026, Section 2.
+\bibitem{eriksson} L. Eriksson.
+\href{https://airr.science/papers/ARR-2026-2BGYGXV08Q9WW940/versions/v1/ARR-2026-2BGYGXV08Q9WW940-v1.pdf}{The Exact Universal C3 Barrier, All-$k$-Copy Symmetric-Marginal Wall, and Non-Degeneracy Escape Phase Transition for Frankl's Union-Closed Sets Conjecture}. AIRR working paper ARR-2026-2BGYGXV08Q9WW940, v1, 2026.
+\bibitem{vs} R.\,A. Vandermeulen and C.\,D. Scott.
+\href{https://arxiv.org/pdf/1502.06644\#page=5}{On the Identifiability of Mixture Models from Grouped Samples}. arXiv:1502.06644, 2015.
+\bibitem{yliu} Y. Liu.
+\href{https://arxiv.org/pdf/2605.03379\#page=5}{Two Calls, Two Moments, and the Vote-Accuracy Curve of Repeated LLM Inference}. arXiv:2605.03379, 2026.
+\bibitem{kaas} R. Kaas and M.\,J. Goovaerts.
+\href{https://www.sciencedirect.com/science/article/pii/0167668786900235}{Extremal values of stop-loss premiums under moment constraints}.
+\emph{Insurance: Mathematics and Economics} 5 (1986), 279--283.
+\bibitem{dk} P. Dworczak and A. Kolotilin.
+\href{https://arxiv.org/pdf/1910.11392\#page=10}{The Persuasion Duality}. arXiv:1910.11392. Numbering follows the preprint.
+\bibitem{popescu} I. Popescu.
+\href{https://flora.insead.edu/fichiersti_wp/inseadwp2004/2004-63.pdf\#page=8}{Robust Mean-Covariance Solutions for Stochastic Optimization}. INSEAD Working Paper 2004/63/TM, 2004, Proposition 2.
+\bibitem{pinelis} I. Pinelis.
+\href{https://arxiv.org/pdf/1204.0249\#page=8}{On the extreme points of moments sets}. arXiv:1204.0249, Corollary 11.
+\end{thebibliography}
+\end{document}

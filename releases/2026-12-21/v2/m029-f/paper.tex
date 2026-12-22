@@ -1,0 +1,438 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-08.md for review status.
+\newcommand{\ArticleTitle}{The two largest central and neighboring subset counts at odd length}
+\newcommand{\RunningTitle}{Two largest subset counts}
+\newcommand{\SeriesLabel}{COMBINATORICS  /  CONCENTRATION}
+\newcommand{\ArticleAbstract}{Let \(k\ge7\) be odd. Among primitive lists of \(k\) positive integers of even sum \(2T\), which have the most subsets summing to \(T\), and which have the most summing to \(T+1\)? For both questions the same two lists occupy the first two places, uniquely up to permutation. The winner has one entry equal to two and all others one. The runner-up has three twos and all other entries one. Both attain full rank in their perpendicular sign spaces. We prove the rankings by reducing to four exceptional entries, without assuming any rank condition or bound on the weights.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M029-F \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{Two counts on the same cube}
+
+Let \(k=2m+1\) and take a nondecreasing list
+\(c=(c_1,\ldots,c_k)\) of positive integers. Assume
+\(\gcd(c_1,\ldots,c_k)=1\) and \(\sum c_i=2T\).
+We distinguish positions carrying the same weight. Put
+\[
+ A_c(t)=[x^t]\prod_{i=1}^k(1+x^{c_i}),\qquad
+ H(c)=A_c(T),\qquad U(c)=A_c(T+1).
+\]
+If \(\epsilon_i\) are independent uniform signs then
+\(2^{-k}H(c)\) and \(2^{-k}U(c)\) are the probabilities of
+\(\sum c_i\epsilon_i=0\) and \(\sum c_i\epsilon_i=2\).
+Changing all signs gives the same probability at \(-2\).
+Thus \(U\) counts one side of the distribution. At the center
+the number of antipodal pairs is \(H/2\).
+
+The classical Littlewood--Offord problem asks how concentrated
+a signed sum can be \cite{erdos}. Here the parity and primitivity
+conditions exclude the constant vector at odd length. We ask
+which lists take the first two places at \emph{each} of two
+prescribed sums. The maximum at one sum need not, by definition,
+have anything to do with the maximum at the other.
+
+Write \(c^{(r)}=(1^{k-r},2^r)\), where exponents indicate
+multiplicities. Define
+\[
+ P_r(x)=(1+x)^{k-r}(1+x^2)^r,\qquad
+ A_j=\binom{2m-2}{m-1+j}.
+\]
+An out-of-range binomial coefficient is zero and \(A_{-j}=A_j\).
+
+\begin{theorem}\label{odd:two}
+For every odd \(k=2m+1\ge7\) and either \(W=H\) or \(W=U\),
+\[
+ W(c^{(1)})>W(c^{(3)})>W(c)
+ \qquad(c\notin\{c^{(1)},c^{(3)}\}).
+\]
+The four values are
+\begin{align*}
+ H(c^{(1)})&=2\binom{2m}{m-1},&
+ U(c^{(1)})&=\binom{2m}{m}+\binom{2m}{m+2},\\
+ H(c^{(3)})&=2A_3+6A_1,&
+ U(c^{(3)})&=A_4+4A_2+3A_0 .
+\end{align*}
+Both lists have \(k-1\) linearly independent perpendicular signs.
+Consequently the same strict rankings hold after restricting to
+lists with that rank property.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{r@{\qquad}rr@{\qquad}rr}
+\toprule
+&\multicolumn{2}{c}{One entry of weight 2}&\multicolumn{2}{c}{Three entries of weight 2}\\
+\(k\)& \(H\)& \(U\)& \(H\)& \(U\)\\
+\midrule
+7 & 30 & 26 & 24 & 22\\
+9 & 112 & 98 & 92 & 84\\
+11 & 420 & 372 & 352 & 323\\
+13 & 1584 & 1419 & 1350 & 1246\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The coefficient formulas follow by expanding the two products.
+For the rank assertion, write a sign as twice a subset indicator
+minus the all-ones vector. For \(c^{(1)}\), a central subset
+uses \(m+1\) ones and no two or \(m-1\) ones and the two.
+Exchanges within the ones give a space of dimension \(k-2\).
+Changing the number of twos adds an independent direction.
+For \(c^{(3)}\), a central subset with one or two twos uses
+respectively \(m\) or \(m-2\) ones. Exchanges among the ones
+and among the twos give \((k-4)+2=k-2\) dimensions.
+Again the change in the number of twos adds one. Each direction
+is a scalar multiple of a difference of perpendicular signs.
+These signs all lie in \(c^\perp\), so the lower bounds are exact.
+
+\section{Coefficient comparisons}
+
+For a symmetric polynomial \(Q\) of even degree denote its
+coefficient at distance \(j\) from the center by \(Q_j\),
+with the convention \(Q_{-j}=Q_j\) and zeros outside the support.
+
+\begin{lemma}\label{odd:concave}
+If \(Q=(1+x)^d F\) for even \(d\ge4\) and
+\[
+ F\in\{1,\,1+x^2,\,1+x+x^2,\,(1+x^2)^3\},
+\]
+then the coefficients strictly decrease from the center to the
+edge and \(2Q_1>Q_0+Q_2\).
+\end{lemma}
+\begin{proof}
+For \(d=4\) the four lists beginning at the center are
+\[
+ (6,4,1),\quad(8,7,4,1),\quad
+ (14,11,5,1),\quad (24,22,16,9,4,1).
+\]
+For \(Q=(1+x)^2R\) we have \(Q_j=R_{j-1}+2R_j+R_{j+1}\).
+Thus \(Q_0-Q_1=R_0-R_2\), and for \(j\ge1\) each
+\(Q_j-Q_{j+1}\) through the edge is positive by subtraction.
+Also \(2Q_1-Q_0-Q_2=R_1-R_3>0\).
+\end{proof}
+
+Take \(R=(1+x)^{k-3}(1+x^2)\). Since
+\(P_1=(1+x)^2R\) and \(P_3=(1+x^2)^2R\), subtracting their
+respective central coefficients gives \(2(R_1-R_2)>0\).
+Subtracting their first off-center coefficients gives
+\((R_0-R_1)+(R_2-R_3)>0\). This proves the strict first comparison
+in Theorem~\ref{odd:two}. Applying Lemma~\ref{odd:concave} directly
+to \(P_3\) also gives \(H(c^{(3)})>U(c^{(3)})\).
+Write \(H_3,U_3\) for these last two counts.
+
+\paragraph{Complementary choices.}
+Suppose \(n\) of the entries are ones. Pair each choice of the
+other entries with its complement among those entries. If their
+sums differ by \(q\ge0\), the respective contributions to \(H,U\)
+are
+\begin{align*}
+ b_n(q)&=\binom n{(n+q)/2}+\binom n{(n-q)/2},\\
+ f_n(q)&=\binom n{(n+2+q)/2}+\binom n{(n+2-q)/2}.
+\end{align*}
+Both are nonincreasing in steps of two for \(q\equiv n\bmod2\)
+in the ranges used below. For \(b_n\) this follows by symmetry.
+For \(f_n\) and \(q\ge2\) both entries move weakly away from the
+center. For odd \(n\), the comparison at \(1,3\) keeps one central
+coefficient unchanged and decreases the other. At \(0,2\) for
+even \(n\ge4\) the assertion follows from Lemma~\ref{odd:concave}.
+
+\section{Reducing to four exceptional positions}
+
+\begin{lemma}\label{odd:chains}
+If there are \(r\) disjoint pairs of unequal entries, every
+coefficient of the subset-sum polynomial is at most the middle
+coefficient of \(P_r\). Either middle coefficient may be used
+if the degree is odd.
+\end{lemma}
+\begin{proof}
+Order the four choices for a pair \(a<b\) by their sums
+\(0,a,b,a+b\). An unpaired position gives a two-element chain.
+In this product any fixed sum is an antichain.
+The rank polynomial is
+\[
+ (1+x+x^2+x^3)^r(1+x)^{k-2r}=P_r(x).
+\]
+For completeness, the symmetric chain construction
+\cite{btk} works as follows. In a rectangle of two chains,
+go along its bottom and then up its right side. Repeat on
+the remaining rectangle, whose bottom rank rises by one and
+top rank drops by one. Induct by multiplying each chain of
+an existing symmetric decomposition by the next factor.
+Every resulting chain meets a chosen middle rank exactly once,
+and an antichain meets each chain at most once.
+\end{proof}
+
+Suppose first \(k\ge11\). If every multiplicity is at most \(k-5\),
+the five pairs \(i,i+k-5\) for \(1\le i\le5\) are disjoint and
+unequal. Put \(Q=(1+x)^{k-5}(1+x^2)^3\).
+Comparing \(P_3=(1+x)^2Q\) with \(P_5=(1+x^2)^2Q\) gives
+\[
+ U_3-(P_5)_0=2Q_1-Q_0-Q_2>0.
+\]
+Lemma~\ref{odd:chains} excludes both possible ties.
+
+For \(k=7,9\) suppose instead that every multiplicity is at most
+\(m\). Choose three different weights including one representative
+of each weight of multiplicity \(m\). There are at least three
+different weights and at most two with multiplicity \(m\).
+After removal the remaining \(2m-2\) positions have multiplicities
+at most \(m-1\). Pairing corresponding positions of the two sorted
+halves gives \(m-1\) unequal pairs. Among the first three weights
+\(b<c<d\) order seven choices by the strictly increasing sums
+\[
+ 0<b<c<b+c<b+d<c+d<b+c+d.
+\]
+Place the unused choice in a separate singleton. Apply the chain
+bound separately to these two products. Their central ranks agree
+if the singleton is assigned rank three, so their bounds sum to
+the middle coefficient of
+\[
+ (1+x+x^2+x^3)^{m-1}
+ (1+x+x^2+2x^3+x^4+x^5+x^6).
+\]
+The values are \(20,71\), respectively below \(22,84\).
+
+Thus a weight \(a\) occurs \(k-\ell\) times with
+\(0\le\ell\le4\), and \(\ell\le3\) when \(k=7\).
+The case \(\ell=0\) would force \(a=1\) by primitivity,
+contradicting the even total.
+
+\begin{lemma}\label{odd:one}
+In the remaining cases, a count at least \(U_3\) forces \(a=1\).
+\end{lemma}
+\begin{proof}
+Suppose \(a>1\). By primitivity some exceptional entry is
+indivisible by \(a\). Toggling that entry partitions all
+exceptional assignments into pairs in which at most one
+has the required sum modulo \(a\). For \(k\ge9\),
+\[
+ \max(H,U)\le 2^{\ell-1}
+     \binom{k-\ell}{\lfloor(k-\ell)/2\rfloor}
+ \le 4A_0 < U_3 .
+\]
+The middle expression is nondecreasing as \(\ell\) runs from
+one to four, by Pascal's identity. Its value at four is \(4A_0\).
+Finally \(A_2/A_0=(m-1)(m-2)/(m(m+1))>1/4\) for \(m\ge4\).
+
+At \(k=7\), the same estimate gives at most \(20\) when
+\(\ell\le2\). For \(\ell=3\) at most four assignments can
+contribute from the row \((1,4,6,4,1)\). Reaching \(22\)
+requires three contributions of six and a fourth of at least four.
+The first three exceptional subsets have equal sum, so form an
+antichain on three positions. A size-three antichain must consist
+of all singletons or of all pairs, since any singleton is
+incomparable with only one pair. The exceptional entries are
+therefore equal to a common \(b\). The fourth contribution must
+come from a neighboring level, so its exceptional sum differs
+by \(a\), a multiple of \(b\). Primitivity forces \(b=1\).
+But \(4a+3\) is odd.
+\end{proof}
+
+\section{The exceptional entries}
+
+We now have \(k-\ell\) ones and \(1\le\ell\le4\) entries
+strictly greater than one. We prove both required inequalities
+simultaneously.
+
+\subsection{One or two entries}
+For one exceptional entry the weight is even. Excluding
+\(c^{(1)}\), both counts are at most those obtained at four.
+For two entries \(2\le b<c\), the sum is odd.
+The two complementary pairs have imbalances \(b+c\ge5\)
+and \(c-b\ge1\). Both lower bounds are attained at \((2,3)\),
+so the complementary-choice argument reduces us to this pair.
+Now
+\begin{align*}
+ P_3-(1+x)^{k-1}(1+x^4)
+   &=-2x(1-x)^2(1+x)^{k-3}(1+x+x^2),\\
+ P_3-(1+x)^{k-2}(1+x^2)(1+x^3)
+   &=-x(1-x)^2(1+x)^{k-3}(1+x^2).
+\end{align*}
+For the factor \(Q\) after \(-2x(1-x)^2\) or \(-x(1-x)^2\),
+the central and neighboring differences are positive
+multiples of \(2(Q_0-Q_1)\) and \(2Q_1-Q_0-Q_2\),
+respectively. Lemma~\ref{odd:concave} proves strictness.
+
+\subsection{Three entries}
+Let \(2\le b\le c\le d\) and \(S=b+c+d\). If \(S=6\) the
+list is \(c^{(3)}\). Otherwise \(S\ge8\) is even. For an
+exceptional subset of sum \(s\), put \(q=|S/2-s|\), half the
+imbalance used earlier. Contributions of a complementary pair are
+\[
+ g(q)=2A_q\quad\hbox{for }H,\qquad
+ g(q)=A_{q-1}+A_{q+1}\quad\hbox{for }U.
+\]
+Up to a constant these are centered coefficients of
+\((1+x)^{k-3}\) and \((1+x)^{k-3}(1+x^2)\), respectively.
+The empty assignment has \(q\ge4\). The smallest singleton gives
+\(S/2-b\ge S/6>1\). The middle singleton gives
+\((b+d-c)/2\ge1\). The remaining singleton has \(q\ge0\).
+Consequently either count is at most
+\[
+ g(4)+g(2)+g(1)+g(0)<g(3)+3g(1).
+\]
+The strict inequality follows from \(g(4)\le g(3)\) and
+\(2g(1)>g(0)+g(2)\). The right-hand side is the corresponding
+count for three twos.
+
+\subsection{Four entries}
+Here \(k\ge9\). Pair the four entries with four ones.
+Writing \(P_3=(1+x)R\), \(P_4=(1+x^2)R\) with \(R\)
+symmetric of odd degree shows that the two middle coefficients
+of \(P_4\) both equal \(U_3\). Lemma~\ref{odd:chains} gives
+\(H\le U_3<H_3\). We still have to exclude equality for \(U\).
+
+Let the four entries be \(b\le c\le d\le e\), with odd sum
+\(S\ge9\). The three smallest singleton weights have imbalances
+at least \(S-2d=b+c+e-d\ge4\), hence at least five.
+The empty assignment has imbalance at least nine. With
+\(n=k-4=2p+1\) and \(D_i=\binom n{p-i}\), the eight
+complementary pairs give
+\[
+ U\le f_n(9)+3f_n(5)+4f_n(1)=D_5+4D_3+7D_1+4D_0.
+\]
+On the other hand
+\(U_3=D_3+4D_1+6D_0+4D_2+D_4\) by expanding \(P_4\).
+Subtracting the bound leaves
+\[
+ 2(D_0-D_1)-(D_1-D_2)+3(D_2-D_3)+(D_4-D_5)>0 .
+\]
+Indeed \(2(D_0-D_1)=4D_0/(p+2)\), while
+\(D_1-D_2=4pD_0/((p+2)(p+3))\). The other terms are
+nonnegative. This completes the proof of Theorem~\ref{odd:two}.
+\hfill\(\square\)
+
+\section{Two consequences and a check}
+
+\begin{corollary}
+For odd \(k\ge7\), the probability that the random signed sum
+belongs to \(\{-2,0,2\}\) is uniquely greatest at \(c^{(1)}\)
+and uniquely second greatest at \(c^{(3)}\).
+The same ranking holds for any fixed nonzero linear combination of
+the central and neighboring probabilities with nonnegative coefficients.
+\end{corollary}
+\begin{proof}
+The first probability is \(2^{-k}(H+2U)\).
+Apply both strict inequalities in Theorem~\ref{odd:two} term by term.
+\end{proof}
+
+The scale normalization matters. Multiplying all weights by the
+same integer preserves the central count. It can erase every
+contribution one step above the center. Without primitivity, arbitrary multiples of \(c^{(1)}\)
+destroy uniqueness at the center.
+
+The length threshold also matters. At \(k=5\) the lists
+\((1,1,2,2,2)\) and \((1,1,1,2,3)\) both have central count
+six. For the first list, choose two twos or one two and both ones.
+For the second, pair the weight three with any of the three ones,
+or pair the weight two with any two of them.
+In particular the strict second-place conclusion fails at five
+even among primitive lists.
+
+\paragraph{Checks and scope.}
+The proof does not use a classification of sign hyperplanes or
+a search cutoff. For a finite check, \texttt{evidence/check.py}
+counts labeled subsets by adding one weight at a time, independently
+of the closed formulas. It checks both strict rankings for sorted
+primitive lists over a finite alphabet, and verifies full rank
+by elimination on signs in the four displayed examples.
+The companion study M029-E concerns extension of prescribed
+bases in the sign lattice. A count of signs alone does not
+answer that question. The present preliminary manuscript gives
+a direct argument for the extremal counts. Historical priority
+has not been established.
+
+\begin{thebibliography}{9}
+\bibitem{btk}
+N.~G. de Bruijn, C. van Ebbenhorst Tengbergen and D. Kruyswijk.
+\href{https://pure.tue.nl/ws/portalfiles/portal/4373475/597494.pdf}{On the set of divisors of a number}.
+\emph{Nieuw Archief voor Wiskunde}, series 2, \textbf{23} (1951), 191--193.
+\bibitem{erdos}
+P. Erd\H{o}s.
+\href{https://doi.org/10.1090/S0002-9904-1945-08454-7}{On a lemma of Littlewood and Offord}.
+\emph{Bulletin of the American Mathematical Society} \textbf{51} (1945), 898--902.
+\end{thebibliography}
+
+\end{document}

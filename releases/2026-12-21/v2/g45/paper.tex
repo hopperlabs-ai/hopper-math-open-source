@@ -1,0 +1,309 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-15.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Recognizing reflected Prym cycles by translations and first homology},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont GEOMETRY OF CYCLES\quad / \quad \textbf{G45}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Recognizing reflected Prym cycles by translations and first homology}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Recognizing reflected Prym cycles by translations and first homology\par}
+\separator
+\kicker{Abstract}
+In the marked Eisenstein families of complex dimensions four and six, the reflected class of G44 has effective representatives with each of 40 and 364 distinct translation stabilizers, respectively. At a very general period they are reduced irreducible varieties. The same irreducibility holds on the square of a very general Jacobian of genus two or three, despite the larger Hodge lattice there.
+\kicker{Scope of the result}
+An irreducible representative comes from the degree-three construction on a source sheet class exactly when it has both a nontrivial translation stabilizer and a proper first-homology image. In that case both invariants have order or index three, and the invariant line determines the sublattice. We prove a degree divisibility for families marking a symmetric representative.
+\kicker{A point to check}
+The finite counts concern distinct translation orbits and the closed locus with nontrivial stabilizer. The total number of orbits, and the connectedness of the full space of all representatives, are left open. A direct calculation with integral positive semidefinite matrices is needed on Jacobian squares. Its full list of candidates is included.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · The translation and first-homology tests}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · Irreducibility on a Jacobian square}\par}
+{\small\sffamily\hyperlink{entry3}{Part III · Recognition, families and the finite measurement problem}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · The translation and first-homology tests}
+\subsection{1. The operations and the theorem}
+
+We recall the setup to keep track of the integral structures in the recognition problem. Take \(m\in\{2,3\}\), \(w=e^{2\pi i/3}\), \(\mathcal O=\mathbb Z[w]\), \(\pi=1+2w\) and \(\Lambda=\mathcal O^{2m}\). Use \(m\) handles \(a_h,b_h\), each letter denoting a slot with entries in \(\mathcal O\). Write \(a_h(u),b_h(u)\) for the lattice vectors with a single indicated entry. The alternating form is
+\fitmath{E(x,y)=\operatorname{Tr}_{\mathbb Q(w)/\mathbb Q}
+ \sum_h(x_{a_h}\bar y_{b_h}-x_{b_h}\bar y_{a_h}).}
+ The complex torus \(A=A_I\) has this lattice and a compatible positive complex structure commuting with \(w\), of signature \((m,m)\). For homology use the exterior powers of \(\Lambda\). With \(Q(u)=\sum_h a_h(u)\wedge b_h(u)\) and \(u_0=1,u_1=1+w,u_2=w\), put
+\fitmath{\begin{aligned}
+ Y_s&=\sum_{\substack{r_0+r_1+r_2=m\\r_1+2r_2\equiv s-m\ (3)}}
+        \prod_{j=0}^2 Q(u_j)^{[r_j]},\\
+ S&=Y_0+Y_1+Y_2,\qquad X=2S-3Y_0,
+ \end{aligned}                                                        \qquad(1)}
+ where the brackets denote divided exterior powers. The integral symplectic group on the \(2m\) slots acts simultaneously in both coefficient directions and fixes every \(Q(u)\).
+
+The degree-three construction of G44, Part III uses the map \(r\) with diagonal entries \(\pi,1/\bar\pi\) on the first handle and one elsewhere. Put \(I'=r^{-1}Ir\) and \(\Lambda_D=\Lambda\cap r^{-1}\Lambda\). There are two degree-three isogenies
+\fitmath{A_{I'}\ \xleftarrow{\ f\ }\ D=(\Lambda_{\mathbb R},I')/\Lambda_D\
+ \xrightarrow{\ g\ }\ A_I}
+ given by identity and \(r\). For any effective cycle \(V_0\) of class \(Y_0\) on \(A_{I'}\) use the cycle \(g_* f^* V_0\). Its class is \(X\), and such a \(V_0\) always exists by G44. We allow any integral symplectic choice of the first handle in this construction, changing the source period as necessary.
+
+For a cycle \(V\) on \(A\) write \(H_V=\{x\in A:t_xV=V\}\), where translation preserves all multiplicities. For a reduced irreducible variety \(V\) also put
+\fitmath{L_V=\operatorname{im}\big(H_1(\widetilde V,\mathbb Z)\to\Lambda\big)}
+ for a smooth projective resolution. This is independent of the resolution by passage to a common resolution and birational invariance of first homology for smooth projective varieties.
+
+\textbf{Theorem 1.} The following assertions hold in both dimensions.
+
+\begin{itemize}
+\tightlist
+\item
+  Every effective cycle of class \(X\) satisfies \(|H_V|\le3\). Every reduced irreducible representative satisfies \([\Lambda:L_V]\le3\). In both bounds the only possibilities are one and three.
+\item
+  On every marked member there are representatives with each line in \(A[\pi]\cong\mathbb F_3^{2m}\) as stabilizer. They belong to different translation orbits. The count is at least \(40\) in dimension four and \(364\) in dimension six.
+\item
+  At a very general marked period, and separately on the marked square \(J^2\) of a very general genus-\(m\) Jacobian, these representatives are reduced and irreducible. The assertion on the square holds as well on the very general hyperelliptic locus.
+\item
+  A reduced irreducible representative on any marked member is obtained by the construction above if and only if both invariants are nontrivial. Then the stabilizer line determines the index-three sublattice by the symplectic pairing on slot coordinates modulo three.
+\end{itemize}
+
+The converse refers to an arbitrary effective representative of the source class. It does not identify a specific canonical incidence on a specific curve. The square is marked by the basis \(1,w\) of the coefficient direction, with the given polarization block on the two copies. At a special period the second assertion concerns effective cycles, allowing several components.
+
+\subsection{2. Two divisibility tests}
+
+\textbf{Translation.} If a cycle is invariant by translation by an element \(v/d\) of order \(d\), it descends as a cycle to the quotient by that subgroup. Indeed the components above a given component of the quotient form a single orbit and all have equal multiplicity, with no ramification at the generic points. The enlarged lattice is \(\Lambda+\mathbb Z v/d\). Pullback acts by transfer, which in the common rational marking multiplies by \(d\). Thus
+\fitmath{v\wedge[V]\equiv0\pmod d.                 \qquad(2)}
+ This also follows by expanding exterior powers of the enlarged lattice. For a plane of translations of order three, choose lifts of its two generators as the first two basis vectors. Transfer from that quotient multiplies by nine, so all coefficients of \([V]\) omitting both directions are divisible by nine.
+
+\textbf{First homology.} If a surjective character \(\chi:\Lambda\to\mathbb Z/d\) kills \(L_V\), then the resolution map lifts to the finite cover with lattice \(\ker\chi\), since the ambient fundamental group is abelian. Pushforward of the fundamental class gives
+\fitmath{\iota_\chi[V]\equiv0\pmod d.              \qquad(3)}
+ For two independent such characters to \(\mathbb F_3\), the coefficients using both corresponding basis entries are divisible by nine. This follows by lifting to the common kernel, in an integral basis adapted to both characters modulo three. For the two plane tests it suffices to choose bases of the planes, and the changes used below are integral symplectic.
+
+\subsection{3. Applying the tests to the reflected class}
+
+All handle degrees in (1) are even. In dimension four a term with one handle full and one empty has coefficient \(-3\) in slot order, using \(1,w\) on each slot. In dimension six take in addition a paired handle with one entry in each slot. Its two-by-two coefficient block is, up to the common orientation sign,
+\fitmath{\begin{pmatrix}6&3\\3&6\end{pmatrix}.}
+ These values follow by expansion of (1), or from the differences of coefficients in Part II. In both cases their greatest common divisor is three. In (2) place an empty handle under the coordinate being tested, so the output has degree one there. Since all input degrees are even, just terms with that handle empty can contribute to the chosen output. Thus \(d\) divides three times each coordinate of \(v\). The exact order of \(v/d\) then divides three. Use a full handle instead for (3), giving degree three after contraction and the same bound on \(d\).
+
+In particular the stabilizer cannot have positive dimension, and the first-homology image cannot have infinite index. Otherwise there would be translations or cyclic quotients of arbitrarily large order. By the elementary divisor theorem the only remaining groups are elementary abelian groups of exponent three or the trivial group.
+
+Change the integral slot basis to \((\pi,w)\). In this basis the cross block of \(U=\sum Q(u_j)\) becomes
+\fitmath{\begin{pmatrix}2&-3\\-3&6\end{pmatrix}.}
+ Modulo three \(X=2U^{[m]}\) is a nonzero multiple of the exterior product of the \(2m\) entries in the \(\pi\) direction. Hence all order-three stabilizers lie in the span of the \(\pi\)-entries divided by three, which is \(A[\pi]\) since \(\pi^2=-3\). All annihilating order-three characters of \(L_V\) use only the transverse \(w\)-coordinates modulo three.
+
+A plane of vectors in the resulting slot space is either nondegenerate or isotropic for the usual symplectic form. By symplectic changes of basis it suffices to test \(a_1,b_1\) and \(a_1,a_2\). The same is true for covectors with respect to the dual basis. Such changes lift over the integers, for example by writing them as products of symplectic transvections and lifting generators. They fix (1).
+
+\begin{itemize}
+\tightlist
+\item
+  For the first plane, take handle one empty, handle two full and, if present, handle three paired in the two \(\pi\)-directions. This omits the two indicated \(\pi\)-entries. For the dual plane interchange the full and empty handles to include both transverse entries. The coefficients have absolute values three and six in dimensions four and six.
+\item
+  For the second plane, take the pair \((w,\pi)\) on each of the first two handles and the pair \((\pi,\pi)\) on the third if present. The term both omits the designated \(\pi\)-entries and contains the two required \(w\)-entries. Its coefficient is six in dimension four and 21 in dimension six. Indeed the two coefficients of \(S\) are nine and 18, while those of \(Y_0\) are four and five by (1).
+\end{itemize}
+
+None of these coefficients is divisible by nine. Both plane possibilities are excluded in each test. This proves the first assertion of Theorem 1.
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · Irreducibility on a Jacobian square}
+\subsection{1. A finite interval containing all possible summands}
+
+Let \(J\) be the Jacobian of a very general curve of genus \(m\). We will also use the same statement on the very general hyperelliptic locus. At a very general period of the full Eisenstein family, G44 gives irreducibility of a primitive boundary representative, but \(J^2\) has additional Hodge classes. Here we prove the needed assertion on the square without assuming its Hodge lattice has rank three.
+
+On \(J^2\) every rational Hodge class is invariant under the simultaneous \(\operatorname{Sp}_{2m}\) action on slots. Indeed at a very general point a rational Hodge class remains Hodge on the universal cover by countability and the \href{https://arxiv.org/abs/alg-geom/9402009}{theorem of Cattani, Deligne and Kaplan}. Clear denominators. Its orbit has bounded positive Hodge norm in the fixed integral lattice at a base point, by a flat polarization on the cohomology variation. Thus the orbit is finite and the connected Zariski closure fixes it. For the required density, \href{https://arxiv.org/pdf/math/0608038}{Achter and Pries, Theorem 3.4} give full symplectic monodromy modulo each odd prime on the hyperelliptic stack. By comparison over \(\mathbb C\), a polynomial over \(\mathbb Z\) vanishing on integral monodromy vanishes on every integral symplectic matrix modulo all odd primes, hence over \(\mathbb Z\). The integral symplectic group is Zariski dense by its transvection subgroups. The full curve stack contains the hyperelliptic family and passage to a fine level of finite index preserves this connected closure.
+
+Let \(D\) be the class of a summand, so both \(D\) and \(X-D\) are effective. Read its coefficients on exterior monomials with one entry in each of the \(2m\) slots. For this part only, use \(1,w\) in each slot, indexed by \(0,1\). On each handle, invariance under the independent \(\operatorname{SL}_2\) of the two slots forces the two-by-two coefficient block to be symmetric. Indeed the two-slot invariant is alternating in slots, hence symmetric in coefficient directions in the exterior product. Permuting handles forces a symmetric tensor of such blocks. Use labels \(0,1,2\) for entries \(00,01=10,11\) of one block. Write the integer coefficient at a sorted label word \(t\) as \(D_t\).
+
+These readings determine the whole invariant tensor. Sign change on each handle forces every handle degree to be even. The only other pattern is one full and one empty handle, with the third paired if present. Suppose the first set of readings vanishes. Apply the simultaneous symplectic shear
+\fitmath{a_1\longmapsto a_1+t a_2,\qquad b_2\longmapsto b_2-t b_1.}
+ In degrees three and one on the first two handles, its derivative at zero comes only from the original full and empty pattern there, since the paired pattern vanishes. Replacing one of the two \(a_1\)-entries by its \(a_2\)-counterpart gives an injective map on that coefficient, keeping the other handle fixed. Invariance forces it to vanish. Permuting handles proves the claim.
+
+To read the full and empty terms explicitly, first test on the divided \(m\)-th power of a general symmetric cross block \(\left(\begin{smallmatrix}A&B\\B&C\end{smallmatrix}\right)\) summed over handles. These powers span the possible readings by polarization, and are invariant by the symplectic contraction on slots. A full handle gives, up to orientation, \(AC-B^2\), and a remaining paired handle gives its block. Consequently, in lexicographic order of the sorted label words, the following notation and greatest common divisors describe those terms.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(m=2\), write \((a,b,c,d,e,f)\) on \(00,01,02,11,12,22\), respectively. The mixed coefficient is \(c-d\) up to sign, and put \(\mu(D)=|c-d|\).
+\item
+  For \(m=3\), use \((a,b,c,d,e,f,g,h,i,j)\) on
+\fitmath{000,\ 001,\ 002,\ 011,\ 012,\ 022,\ 111,\ 112,\ 122,\ 222 .}
+ The remaining block and greatest common divisor are
+\fitmath{\pm\begin{pmatrix}c-d&e-g\\ e-g&f-h\end{pmatrix},
+   \qquad \mu(D)=\gcd(c-d,e-g,f-h).}
+ The direct test on a single power proves the formulas for the full span. In particular the argument of Part I, §3 shows that the order of any translation preserving a cycle of class \(D\) divides \(\mu(D)\).
+\end{itemize}
+
+\subsection{2. A necessary Gram matrix}
+
+For binary words \(r,s\in\{0,1\}^m\) put
+\fitmath{H(D)_{rs}=D_{\operatorname{sort}(r_1+s_1,\ldots,r_m+s_m)}.}
+ Then \(0\preceq H(D)\preceq H(X)\). To see this, carry the complex structure of \(J\) to a product of \(m\) square elliptic curves by a real symplectic frame change. The invariant homology class stays fixed, and positivity on holomorphic \(m\)-forms transports with the complex structure. Restrict the pairing to wedges choosing one holomorphic form from each pair of elliptic copies. Evaluation with periods \(1,i\) on each handle gives the displayed matrix up to one common positive scalar. A full or empty handle term has zero pairing on this subspace. The upper bound is positivity of the complementary class.
+
+By direct expansion of (1) the two vectors \(X\) in these coordinates are
+\fitmath{(2,1,5,2,4,5),\qquad
+ (10,5,7,1,2,7,-1,1,5,10).}
+ Their Gram matrices kill, respectively, the vectors in lexicographic binary order
+\fitmath{(1,1,1,-2)^t,\qquad
+                 (2,-1,-1,-1,-1,-1,-1,2)^t .}
+ Both \(H(D)\) and \(H(X-D)\) must kill the indicated vector, because each is positive semidefinite.
+
+\subsection{3. The complete calculation}
+
+We give the finite loops to specify fully the necessary interval. The test throughout is ordinary integer arithmetic. To test a symmetric matrix for positive semidefiniteness, reject a negative leading diagonal. If it is zero, require its whole row to vanish, then remove the row and column. At a positive pivot \(p\), with remaining column \(v\) and block \(B\), recurse on \(pB-vv^t\). This is completion of the square, with no division or rounding.
+
+For \(m=2\) the kernel equations are
+\fitmath{a+2b-2d=0,\qquad b+c+d-2e=0,\qquad d+2e-2f=0.}
+ Thus \(a,d\) are even. Take \(a=0,2\), \(d=-2,0,2\) and \(0\le c\le5\). These ranges suffice by the diagonal bounds and \(d^2\le af\le10\). Compute \(b=d-a/2,\ e=(b+c+d)/2,\ f=e+d/2\), retaining integral values. The 18 inputs before testing both matrices give the endpoints and just one complementary pair
+\fitmath{(0,0,2,0,1,1),\qquad (2,1,3,2,3,4).}
+
+
+For \(m=3\), the equations are
+\fitmath{\begin{aligned}
+ 2a-3b-3d+2g&=0,\qquad 2g-3h-3i+2j=0,\\
+ 2b-c-2d-2e-g+2h&=0,\qquad 2d-2e-f-g-2h+2i=0 .
+ \end{aligned}}
+ Diagonal bounds give \(0\le a,j\le10\) and \(0\le c,f\le7\). Cauchy--Schwarz gives \(|b|,|i|\le8\) and \(|d|,|e|,|g|,|h|\le7\). For the latter four, choose entries between words of weights one or two. These bounds apply also to the complement. The following loops generate every possible input.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Take \(a,j=0,\ldots,10\) and \(-7\le g\le6\). Require \(a+g,j+g\) divisible by three.
+\item
+  Take \(-6\le d,h\le7\). Set \(b=2(a+g)/3-d,\ i=2(j+g)/3-h\). Require the absolute values of \(b,i,5-b,5-i\) to be at most eight.
+\item
+  Take \(-5\le e\le7\) and put \(c=2(b-d-e+h)-g,\ f=2(i-h-e+d)-g\). Require \(0\le c,f\le7\).
+\item
+  Test \(H(D)\) and \(H(X-D)\) by the pivot rule.
+\end{enumerate}
+
+There are 9,124 inputs at the last step. The survivors are the endpoints and the following six vectors together with their complements in \(X\).
+\fitmath{\begin{array}{rrrrrrrrrr}
+ 0&0&0&0&0&4&0&0&2&3\\
+ 2&1&1&1&1&3&1&2&4&8\\
+ 2&1&4&-1&0&4&-2&-1&1&2\\
+ 2&1&4&-1&1&6&-2&0&4&8\\
+ 3&1&3&-1&1&3&-3&-1&1&3\\
+ 3&2&4&0&0&0&0&0&0&0
+ \end{array}}
+ The script check-recognition.py in the checks folder reproduces the interval from the exterior coordinates in both dimensions. In particular the kernel condition is used only as a necessary equality. The test on the two full matrices is still imposed.
+
+\subsection{4. The effect of a translation}
+
+In both lists no two proper nonzero candidates, repetitions allowed, sum to a proper candidate. None equals \(X/2\). These facts follow by subtraction from the displayed lists. Hence a reducible effective representative of \(X\) must have exactly two components of multiplicity one with distinct classes. Indeed three or more components, counted with multiplicity, give a proper partial sum of two, and a nonempty effective cycle has positive degree. The same argument excludes a nonreduced single component.
+
+A translation preserving a reducible representative therefore fixes both components, since translations act trivially on homology. On the proper candidates \(\mu\) takes values one and two in dimension four, and one and four in dimension six. In particular none is divisible by three. By Part I every nontrivial stabilizer of a representative of \(X\) has order three. Applying the mixed coefficient test of §1 to either preserved component is a contradiction. Thus \textbf{every representative of \(X\) on the indicated very general squares with a nontrivial translation symmetry is reduced and irreducible}. There is no assertion of sufficiency of the Gram inequalities for the individual summand classes.
+
+\clearpage
+\hypertarget{entry3}{}
+\section{Part III · Recognition, families and the finite measurement problem}
+\subsection{1. Realization}
+
+The cycle \(f^*V_0\) is invariant under \(\ker f\), so the output \(g_* f^*V_0\) is invariant under \(H=g(\ker f)\). The two kernels in the source have trivial intersection by the definition of \(\Lambda_D\). Hence \(H\) has order three, generated by \(b_1(\pi)/3\) for the standard first handle. Part I proves that this is the full stabilizer even if the output is reducible.
+
+Every choice of a line in \(A[\pi]\) occurs, since the integral symplectic group on the slots acts transitively on the lines after reduction modulo three. This amounts to changing the rational isometry used for the construction. It need not be a holomorphic automorphism at a fixed period. Distinct stabilizers give distinct translation orbits because all translations commute. The lower bound at every period is therefore
+\fitmath{N_m=\frac{3^{2m}-1}{2},\qquad N_2=40,\qquad N_3=364.}
+
+
+At a very general period the output is reduced and irreducible by G44, since the reflected class is primitive and on the boundary. On the indicated Jacobian squares use Part II. Whenever the output is reduced and irreducible, the pullback \(f^*V_0\) itself has only one component, of multiplicity one, and it maps birationally onto the output under \(g\). Indeed finite pushforward drops no component, and any further multiplicity or degree would contradict multiplicity one. A resolution of the pullback now computes the output\textquotesingle s first-homology image. Thus
+\fitmath{L_V\ \subseteq\ g_*\Lambda_D
+      =\pi\mathcal O\,a_1\oplus\mathcal O\,b_1\oplus\cdots .}
+ This inclusion is equality by Part I, since the right side has index three. In slot basis \((\pi,w)\) its equation is that the \(w\)-coordinate of \(a_1\) vanish modulo three. If the line \(H\) is represented by \(\pi v/3\), for a vector \(v\) in the slot space over \(\mathbb F_3\), that equation becomes
+\fitmath{L_V=\{\lambda\in\Lambda:\ \langle v,\lambda_w\rangle=0\pmod3\},       \qquad(4)}
+ where \(\lambda_w\) comprises its transverse entries and the pairing is the standard slot symplectic form. This follows from the standard first handle formula by equivariance.
+
+\subsection{2. The lift of an irreducible representative}
+
+Suppose conversely that a reduced irreducible \(V\) of class \(X\) has both \(H_V\ne0\) and \(L_V\ne\Lambda\). Part I permits normalizing the defining covector of \(L_V\) by an integral symplectic change of basis, so that \(L_V\) is the right side of the preceding inclusion. At this stage we have not assumed any relation between the covector and the stabilizer line.
+
+Identify \(D\) via its map \(g\) with the covering torus having lattice \(L_V\). A resolution of \(V\) lifts to this cover. Its image \(W\) is one of the three translates by \(\ker g\) making up the inverse image of \(V\), and maps birationally onto \(V\). Indeed over the open smooth locus where the resolution is an isomorphism the lift gives a section, and translating the section gives all three disjoint sheets. This also follows directly from triviality of the covering monodromy on the resolution.
+
+The stabilizer of \(W\) maps isomorphically to \(H_V\). A lift of a translating element of \(H_V\) permutes the three components, and exactly one correction by \(\ker g\) takes \(W\) to itself. A kernel element preserving \(W\) would contradict the generic degree one of \(W\to V\).
+
+In the integral basis of \(L_V\) replace the entry \(a_1(w)\) by \(3a_1(w)\), leaving the other entries of the \((\pi,w)\) basis unchanged. Since \(g_*[W]=X\), its class in the new basis is computed by dividing the coefficients of \(X\) containing this entry by three. We claim that
+\fitmath{\ker\big(v\mapsto v\wedge[W]\bmod3\big)
+              =\mathbb F_3\, b_1(\pi)\ \subset\ L_V/3L_V.           \qquad(5)}
+
+
+Here is a small certificate. Use one bit per basis entry in order \((\pi,w)\) on slots \(a_1,b_1,\ldots\), least significant bit first, with the changed entry at bit one. Write masks in hexadecimal, in increasing exterior order. The nonzero coefficients of the lift modulo three are all two in dimension four and all one in dimension six. Their masks are respectively
+\fitmath{\begin{array}{ll}
+ m=2&\mathtt{0f,\ 55,\ 56,\ 66,\ 96},\\
+ m=3&\mathtt{05f,\ 50f,\ 555,\ 556,\ 566,\ 596,\ 656,\ 956}.
+ \end{array}}
+ These lists follow from (1) using the three slope columns \((1,-2)^t,(1,-1)^t,(0,1)^t\) in the \((\pi,w)\) basis. For a bit \(j\), discard masks containing it, insert the bit and multiply the coefficient by \((-1)^l\) where \(l\) counts set bits below \(j\). The column for bit two is zero. Reduce the others in bit order, using the least nonzero mask as pivot and normalizing it to one whenever a new pivot appears. The respective new pivots are
+\fitmath{\begin{array}{ll}
+ m=2&\mathtt{57,\ 67,\ 5d,\ 1f,\ 2f,\ 4f,\ 8f},\\
+ m=3&\mathtt{557,\ 567,\ 55d,\ 51f,\ 07f,\ 54f,\ 0df,\ 15f,\ 25f,\ 45f,\ 85f}.
+ \end{array}}
+ This gives ranks seven and eleven, proving (5).
+
+Apply Part I, (2) on the cover to the nontrivial stabilizer of \(W\). By (5) it is the subgroup generated by \(b_1(\pi)/3\) in the covering torus. Under our identification by \(g\) this is exactly \(\ker f\), since \(1/\bar\pi=\pi/3\). Descent gives \(W=f^*V_0\) for an effective cycle on \(A_{I'}\). The invertible rational homology map \(3\bigwedge^{2m}r\) takes \(Y_0\) to \(X\), so \([V_0]=Y_0\) integrally. We have recovered the construction and also proved (4) for the original invariants. This finishes Theorem 1. \(\square\)
+
+\subsection{3. Connected components and a degree divisibility}
+
+\textbf{Proposition 2.} On a fixed marked member the closed subset of the Chow space of class \(X\) formed by cycles with nontrivial stabilizer has at least \(N_m\) connected components. On the full marked-data moduli space with principal congruence level \(N\ge4\) prime to three, a generically finite dominant irreducible base supporting a family of such cycles has degree divisible by \(N_m\).
+
+\textbf{Proof.} On a fixed member the class determines the degree for a fixed projective embedding. Translation by an element of \(A[\pi]\) acts on the Chow space, and its fixed locus is closed. By Part I, distinct lines have disjoint fixed loci among cycles of class \(X\). Their finite union accounts for all nontrivial stabilizers. Each is nonempty by §1, proving the first assertion. A path through cycles with trivial stabilizer is outside the scope of this argument.
+
+For the second assertion take the connected level component for the given lattice and action. Its monodromy contains the simultaneous integral symplectic transformations on the slots that are congruent to the identity modulo \(N\). Indeed these preserve the lattice and the skew Hermitian form, act on the connected period domain, and lie in the level subgroup. The sheet classes are individually fixed at this level by the determinant calculation of G44. Reduction of the specified symplectic subgroup modulo three is onto. Integral transvections with parameter divisible by \(N\) realize all required transvections over \(\mathbb F_3\), since \(N\) is a unit there. Consequently the finite étale cover selecting a line in \(A[\pi]\) is connected and has degree \(N_m\).
+
+Over an open set on which the cycle family is defined the stabilizer determines a section of this line cover after pullback. To check algebraicity, trivialize the torsion locally in the étale topology and use the equalities of relative cycles with their translates, closed conditions on the relative Chow space. They give a disjoint closed partition indexed by lines and hence an open and closed partition. The resulting sections glue by uniqueness. The function field of the irreducible base of the family therefore contains the function field of the connected line cover over the original moduli space. The degree assertion follows. \(\square\)
+
+This is a lower bound for the degree of a choice of symmetric cycles. The line cover itself only records the symmetry. Existence of a single cycle over its generic point is a further question.
+
+\subsection{4. Specialization and the role of torsion translates}
+
+Suppose a family of cycles from the construction specializes in a smooth family of marked abelian varieties. A finite level change preserves its order-three stabilizer as a nonzero torsion section. The limiting cycle is fixed by that section, by closedness of the equality of translated cycles.
+
+For a concrete consequence take a special member which is a product of \(m\) elliptic squares, one for each handle. Consider a proposed limit supported on products of \textbf{centered connected abelian subgroups} in the separate handles. Suppose all summands arose by the correspondence, even with different choices of line. Separate the summands after finite base change, using properness of cycle spaces and their fixed degrees. Each limit is then an effective subcycle of the proposed sum, with class \(X\) and a nonzero translating symmetry. A translation preserving this subcycle must preserve each subgroup on its support, since a translate of a subgroup can itself be a subgroup only if the translate is that original subgroup. For each handle \(X\) has a nonzero component of degree zero there by Part I, §3. Hence some supporting product of the subcycle has the zero subgroup on that handle. Their intersection is zero, contradicting the nonzero translation. Thus the centered support alone cannot be the whole limit. Nonzero translating centers can change the conclusion. This argument concerns limits of the specified construction.
+
+\subsection{5. Recovering the line from loop membership}
+
+Consider a restricted observation model in which a test asks if a chosen integral ambient loop belongs to \(L_V\). For the irreducible outputs of §1, (4) makes this the vanishing of an arbitrary linear functional at an unknown projective point in \(\mathbb P^{2m-1}(\mathbb F_3)\). This mathematical model assumes access to the yes-or-no test. It does not supply a procedure for computing membership from unspecified equations of a variety.
+
+Exactly \(4m-1\) adaptive tests are needed in the worst case, seven and eleven in the two dimensions. Find the first nonzero coordinate by successive zero tests, inferring the last one if needed. Normalize that coordinate to one. Test each remaining coordinate for zero and then for equality with the normalized coordinate, inferring the third value if both answers are negative. The longest branch costs \(1+2(2m-1)\).
+
+For the matching lower bound use the finite grid covering argument of \href{https://web.math.princeton.edu/~nalon/PDFS/Publications/Covering\%20the\%20cube\%20by\%20affine\%20hyperplanes.pdf}{Alon and Füredi, 1993}. At the first nontrivial question give the nonzero answer and normalize that functional to one. The remaining possibilities form an affine space of dimension \(2m-1\). Subsequently choose the nonzero answer whenever possible, and otherwise the forced zero answer. The surviving set is the complement of the union of the affine hyperplanes excluded by the nonzero answers. Forced answers remove nothing. To isolate a point \(p\), the product of the affine linear functions from the later nonzero answers must be nonzero only at \(p\). Reduce each variable by \(x^3=x\), which never increases total degree. By interpolation in each variable, the unique reduced polynomial with these values is a nonzero scalar times
+\fitmath{\prod_{j=1}^{2m-1}(1-(x_j-p_j)^2).}
+ Its degree is \(2(2m-1)\), requiring that many further questions. The replay in the checks folder tests every line under the upper-bound strategy. The lower bound uses the polynomial argument.
+\end{document}

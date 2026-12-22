@@ -1,0 +1,1051 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-08.md for review status.
+\newcommand{\ArticleTitle}{Consecutive binary determinants and large inverse entries in every dimension}
+\newcommand{\RunningTitle}{Binary determinants in every dimension}
+\newcommand{\SeriesLabel}{COMBINATORICS  /  DETERMINANTS}
+\newcommand{\ArticleAbstract}{How far does the initial interval of determinants of binary matrices extend? Put \(H_d=\tfrac12 d\log_2 d\). For every sufficiently large order \(d\), we realize each positive integer through \(2^{H_d-d-O(d^{80/99}\log d)}\) as a determinant with cyclic cokernel. A binary unimodular matrix of order \(d\) has an inverse entry of at least the same magnitude. Both bounds match the upper estimates through the term linear in \(d\) on the logarithmic scale. We couple parity systems using a finite plane, then use an integral change of coordinates to pass growth from one system to the next. Applications concern threshold weights and the simultaneous control of height and index in a binary hyperplane.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC REVIEW}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M029-C\quad / \quad Research manuscript, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\ind}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\er}{\mathcal E}
+\section{The question between powers of two}
+
+How long an initial interval of integers occurs among the determinants of
+\(d\)-by-\(d\) matrices with entries in \(\{0,1\}\)? Write \(R_d\) for its
+last member, starting at zero. Also write \(\chi_0(d)\) and \(\chi_\pm(d)\)
+for the largest absolute value of a single inverse entry over invertible
+binary and sign matrices, respectively. A sign entry can take either
+value in \(\{-1,1\}\). Use base-two logarithms and put
+\[
+ H_d=\tfrac12d\log d,\qquad
+ B_d=\frac{(d+1)^{(d+1)/2}}{2^d},\qquad
+ \er_d=d^{80/99}(\log d)^2.
+\]
+
+\begin{theorem}[All orders]\label{th:main}
+There is an absolute constant \(c\) such that for every sufficiently
+large \(d\), each of \(L=R_d,\chi_0(d),\chi_\pm(d)\) satisfies
+\[
+      H_d-d-c\er_d\ \le\ \log L\ \le\ H_d-d+c\log d .
+\]
+The binary inverse lower bound holds even with the determinant
+restricted to \(\pm1\). Every determinant from 1 to the constructed
+endpoint can be realized by a binary matrix with cyclic cokernel.
+\end{theorem}
+
+\paragraph{An interval and an extremum.}
+At order four, let \(J_s\) denote the all-ones matrix of order \(s\).
+The three matrices
+\[
+ I_4,\qquad (J_3-I_3)\oplus I_1,\qquad J_4-I_4
+\]
+have absolute determinants \(1,2,3\), respectively. Indeed,
+\(J_s-I_s\) has eigenvalue \(s-1\) on the constant vectors and
+\(-1\) on their orthogonal complement. Exchanging two rows changes
+the sign. The last matrix certifies one large value, while the middle
+one fills the gap. In larger orders the main issue is to vary the value
+without spending too many additional rows. Every row used to encode a
+choice reduces the dimension available for growth.
+
+The error in Theorem~\ref{th:main} comes from a construction with a
+single scale. Proposition~\ref{prop:better} in Section~\ref{sec:haar}
+reduces it to \(d^{80/99}\log d\) by varying that scale. This gives
+the bound stated in the abstract.
+
+Border a binary \(d\)-by-\(d\) matrix \(W\) by a top row and a left
+column of ones, using \(J-2W\) as the lower right block, where \(J\)
+is all ones. Subtracting the top row from the others gives
+\(|\det W|\le B_d\) by Hadamard's inequality. The same argument
+on cofactors yields \(\chi_0(d)\le B_{d-1}\). A sign determinant
+of order \(d\) is divisible by \(2^{d-1}\), again by subtraction,
+so \(\chi_\pm(d)\le(d-1)^{(d-1)/2}/2^{d-1}\). These are the upper
+bounds. In particular the target in the first inequality is the
+linear term in the logarithm.
+
+\plate{\headnote{What makes the construction work}
+Run several copies of a parity construction in parallel. A zero
+diagonal leaves the binary entries inside each copy available.
+The off-diagonal signs give a factor close to the square root of
+the number of copies at each step. A short integral change of
+coordinates lets the growth in one direction feed the next.}
+
+\subsection{Comparison and scope}
+
+Alon and V\~u \cite{AV} obtain the lower exponent \(H_d-2d-o(d)\)
+at general orders and \(H_d-d-o(d)\) near powers of two.
+Combining independent power-of-two systems can lose a linear term.
+For example, splitting a size \(d\) evenly into two pieces costs
+\(H_d-2H_{d/2}=d/2\), before any loss from realizing the pieces.
+The parity part of our proof is their construction. We give its
+short binary form because the exact diagonal and the signs of the
+earlier terms both matter here.
+
+For determinant intervals, Shah \cite{Shah} gives an exponential
+lower bound. Shitov \cite{Sh} obtains the leading \(H_d\) term with
+a loss of order \(d\log\log d\) using large inverse entries. Our
+companion paper \cite{M29} realizes consecutive determinants by
+binary relations, including a uniform lower exponent
+\(H_d-\tfrac32 d-o(d)\) via a Hadamard core. Related Hadamard
+constructions for integer weights are described by Schlesinger
+\cite{CSL}. The proof below uses a conference matrix on a finite
+plane. Its role is to multiply the rate \emph{within} every copy
+of the parity system. The number of copies may tend to infinity.
+
+We give the construction and the dimension estimate first.
+The proof of the determinant interval needs only its forward direction.
+A second, reverse calculation yields a simultaneous prescribed-coordinate
+result. Section~\ref{sec:partition} uses it to strengthen the
+index and height bounds of \cite{M29}. The calculation does not imply
+that every integer up to the \emph{largest} binary determinant occurs.
+This is a preliminary proof with finite checks. The comparisons here
+identify sources for the ingredients and do not establish priority.
+
+\section{Two integer systems}\label{sec:plane}
+
+\subsection{The parity rows}
+
+Let \(\nu=2^a\), \(a\ge1\), and \(h=\nu-1\). List the subsets of
+\(\{1,\ldots,a\}\) as \(A_0=\varnothing,A_1,\ldots,A_h\) by increasing
+size so that a step adds one point or exchanges two. To see existence,
+one can order the \(k\)-sets from any prescribed first set. For a
+level with more than one member, choose a point outside that set and
+list the sets avoiding the point by induction. Start the list containing
+it with the new point and \(k-1\) elements of the last set just visited,
+and use induction on the remaining ground set. At level changes take
+a first set containing the preceding last one.
+
+For \(1\le i,j\le h\) let
+\[
+ S_{ij}=\abs{A_i\cap A_j}\bmod 2,\qquad q_i=2^{|A_i|-1}.
+\]
+For an addition take \(\calF_i\) to be all subsets of \(A_i\).
+For an exchange take the subsets of \(A_{i-1}\cup A_i\) containing
+exactly one of the two exchanged points. Set
+\[
+ L_{ij}=q_i^{-1}\ind{A_j\in\calF_i}-\ind{j=i-1},
+ \qquad B=LS,\qquad
+ I_i=\{k:1\le k<i-1,\ A_k\in\calF_i\}.
+\]
+
+\begin{lemma}\label{lem:parity}
+The matrix \(B\) is binary unimodular. The first row is \(S_1\),
+and for \(i>1\)
+\[
+      q_i B_i = S_i-(q_i-1)S_{i-1}+\sum_{k\in I_i}S_k .
+\]
+\end{lemma}
+\begin{proof}
+Both choices of \(\calF_i\) give an affine binary space of cardinality
+\(2q_i\) containing \(A_i,A_{i-1}\). All other members are smaller
+than \(A_i\). A parity on this space is balanced or constant.
+Its sum divided by \(q_i\), less its value at \(A_{i-1}\), is
+therefore either zero or one. The empty set contributes zero.
+The displayed identities follow by expanding \(L\).
+The Walsh matrix \(((-1)^{|A_i\cap A_j|})_{0\le i,j\le h}\)
+squares to \(\nu I\) by character cancellation. Subtract its first
+row from each other row. Counting each point in \(\nu/2\) subsets
+then gives
+\[
+         |\det S|=\nu^{\nu/2}2^{1-\nu}
+                    =\prod_{i=1}^h q_i .
+\]
+The triangular matrix \(L\) has diagonal entries \(1/q_i\).
+\end{proof}
+
+\subsection{A conference matrix with small integral eigenvectors}
+
+Fix an odd prime \(p\). Put \(K=p^2+1\), \(D=2p^2\), and use as
+indices a distinguished symbol \(\infty\) and the points of
+\(\F_p^2\). Assign sign \(+1\) to half of the \(p+1\) parallel
+classes of lines and sign \(-1\) to the others. Let \(C\) be symmetric
+with zero diagonal, with \(C_{\infty P}=1\) at finite \(P\), and with
+\(C_{PQ}\) equal to the sign of the direction from \(P\) to \(Q\)
+at distinct finite points. The basis below is the useful feature of
+this familiar affine-plane construction.
+
+\begin{lemma}\label{lem:plane}
+There are integer matrices \(U,V\) of order \(K\) with entries bounded
+in absolute value by \(2p\) and signs \(\epsilon_j\) such that
+\[
+ VU=D I,\qquad CU=U\operatorname{diag}(\epsilon_j p),\qquad
+ VC=\operatorname{diag}(\epsilon_j p)V .
+\]
+In particular \(CC^\tr=p^2I\).
+\end{lemma}
+\begin{proof}
+In each parallel class label the lines \(0,\ldots,p-1\), and write
+\(b_r\) for a line indicator on the finite points. For \(1\le r<p\)
+use the column and corresponding row
+\[
+     U_j=\binom{0}{b_r-b_0},\qquad
+     V_j=(0,\ 2(p b_r-\ones)^\tr).
+\]
+Use the sign of that class for \(\epsilon_j\). Complete these
+\((p+1)(p-1)\) columns by \((p,\ones^\tr)^\tr\) and
+\((-p,\ones^\tr)^\tr\), with their transposes as rows and signs
+\(+1,-1\), respectively. A line meets every line of another
+class once and the other lines of its own class nowhere. This
+computes the pairings as \(D I\), including the two final columns.
+
+The finite block of \(C\) annihilates \(\ones\). Applied to \(b_r\),
+it takes the value \(\epsilon_j(p-1)\) on the line and
+\(-\epsilon_j\) off the line, since the sum of the direction signs
+is zero. Thus \(b_r-b_0\) has the required eigenvalue, with zero
+contribution at infinity. The two final columns give the remaining
+eigenvalues directly. Conjugating by \(U\), whose inverse is \(V/D\),
+proves the row identity and the conference identity.
+\end{proof}
+
+\begin{remark}
+Only the pairings have denominator \(D\) on inversion. All columns
+and rows actually used in the binary construction are integral.
+No division by \(D\) is needed to implement them.
+\end{remark}
+
+\section{A binary system with a long increasing sequence}
+
+Write \(N=K\nu\). All bounds called polynomial in this section have
+absolute exponents in \(N\). We first describe signed equations,
+then count the binary rows required to impose them.
+
+\subsection{Parallel copies and scalar coordinates}
+
+Use one copy \(z_\ell\) of an \(h\)-vector of variables for each of
+the \(K\) points, including infinity. Let \(X_i\) have entries
+\(S_i z_\ell\). Introduce scalar inputs \(a_1,\ldots,a_K\).
+For now they are free and \(a\) denotes their column vector. The
+equations are
+\begin{align}
+ B_1z_\ell&=(Ua)_\ell,\label{eq:input}\\
+ B_i z_\ell&=(C X_{i-1})_\ell\qquad(2\le i\le h).\label{eq:couple}
+\end{align}
+With the inputs held fixed, the coefficient matrix on the
+\(Kh\) variables is unimodular. Indeed, in \(X_i\) coordinates
+it is block lower triangular with diagonal \(q_i^{-1}I_K\).
+The absolute determinant of the change from the \(z\)'s to the
+\(X\)'s is \(|\det S|^K\), so the factors cancel by
+Lemma~\ref{lem:parity}. This argument computes a determinant
+over the rationals. It is the original integer matrix that has
+an integral inverse.
+
+Define oriented linear forms
+\[
+  x_{ji}=\epsilon_j^{\,i-1}V_j X_i,\qquad
+  \lambda_{ji}=(p+\epsilon_j)q_i-\epsilon_j.
+\]
+Lemma~\ref{lem:parity} rewrites \eqref{eq:couple} as
+\[
+ X_i=\big((q_i-1)I+q_i C\big)X_{i-1}
+                      -\sum_{k\in I_i}X_k .
+\]
+Multiplication by the oriented row and Lemma~\ref{lem:plane} give
+\begin{align}
+ x_{j1}&=D a_j,\nonumber\\
+ x_{ji}&=\lambda_{ji}x_{j,i-1}-
+                 \sum_{k\in I_i}\epsilon_j^{\,i-k}x_{jk}
+                 \qquad(i\ge2).\label{eq:scalar}
+\end{align}
+In particular, for fixed \(j\) the output is a multiple of just
+\(a_j\). No other input appears.
+
+\begin{lemma}\label{lem:growth}
+For \(a_j>0\), each \(x_{ji}\) is positive and
+\[
+ (p-1)q_i < x_{ji}/x_{j,i-1} < (p+1)q_i+2\quad(i>1).
+\]
+\end{lemma}
+\begin{proof}
+The coefficient \(\lambda_{ji}\) is at least \((p-1)q_i+1\).
+By induction the preceding ratios exceed two. The absolute
+contribution of the sum of earlier terms is strictly less than
+\(x_{j,i-1}\) by the finite geometric series, including when
+there are no terms. Both inequalities follow.
+\end{proof}
+
+Impose the \(K+1\) remaining equations
+\begin{equation}\label{eq:feed}
+      a_1=1,\qquad a_{j+1}=x_{jh}\quad(1\le j\le K),
+\end{equation}
+where \(a_{K+1}\) is a final extra variable. After elimination of
+the unimodular block, these equations are triangular with diagonal
+one, by \eqref{eq:scalar}. Thus the entire square system is
+unimodular. Its right-hand side is a single unit vector.
+In the solution, read the numbers \(x_{ji}\) in order of \(j\),
+then \(i\). At a change of \(j\) the ratio is \(D\). The list
+starts at \(D\) and ends at \(T=a_{K+1}\).
+
+\subsection{Binary implementation and its cost}
+
+A relation using a new variable \(v\) and a subset of old variables,
+all with coefficient one, stores in \(v\) the negative of their sum.
+Each such addition has a unit pivot. A signed linear form with any
+number of old variables and coefficients of absolute value below
+\(2^b\) can be stored, with either sign, in \(O(b+1)\) new variables.
+For the positive part, process the digits from high to low. With two
+copies of the previous value \(r\) add the row storing
+\(-2r-\sum z_i\), where the sum runs over old variables with the
+current digit set. Use two more rows to store two separate
+variables, each the negative of the new register. Initially omit the two copies of zero. Repeat for
+the negative part and combine the two stored forms with the desired
+signs. Even a zero form can be stored with a fresh unit pivot.
+All old variables remain available in every row.
+
+This alone would cost too much for \eqref{eq:couple}. Instead, in
+each copy introduce one extra variable
+\[
+        b_\ell=-\sum_{r=1}^h z_{\ell r}.
+\]
+Move the right side of \eqref{eq:couple} to the left. In copy \(t\)
+different from \(\ell\) use \(S_{i-1}z_t\) if \(C_{\ell t}=-1\).
+If \(C_{\ell t}=1\), use
+\(b_t+(\ones^\tr-S_{i-1})z_t\), which equals
+\(-S_{i-1}z_t\). Copy \(\ell\) uses just \(B_i z_\ell\), since
+\(C_{\ell\ell}=0\). Thus each row is binary without any further
+variable. Cancellation of the diagonal in the coupling is essential
+for this count.
+
+In \eqref{eq:input} store each \(-(Ua)_\ell\) as a separate form.
+In \eqref{eq:feed} store each \(-x_{jh}\) by expanding it as a
+linear form in the original \(z\)'s. The coefficients in these
+forms are bounded by \(2p\). Every auxiliary variable was defined
+by a unit pivot. Eliminating all of them restores exactly the
+system already proved unimodular. Write \(W\) for the resulting
+binary matrix, \(e\) for its right-hand side, and \(n\) for its
+order. We have proved the following finite assertion.
+
+\begin{proposition}\label{prop:finite}
+For each \(p,\nu\) as above there is a binary unimodular matrix
+\(W\) of order
+\[
+       n=N+O(K\log N)
+\]
+and a unit vector \(e\) such that one entry of \(W^{-1}e\) is \(T\),
+where
+\[
+       T\ge\left(D(p-1)^{\nu-2}\nu^{\nu/2}2^{1-\nu}\right)^K .
+\]
+The increasing list from \(D\) to \(T\) consists of values of
+integer forms on \(W^{-1}e\) with polynomially bounded coefficients.
+The ratios of consecutive entries are polynomially bounded.
+\end{proposition}
+\begin{proof}
+There are \(Kh\) original variables, \(K\) complements, \(K+1\)
+input and output variables, and \(O(K\log N)\) form registers.
+Multiply Lemma~\ref{lem:growth} over \(i=2,\ldots,h\) and over
+the \(K\) inputs, using \(q_1=1\) and the determinant product
+in Lemma~\ref{lem:parity}. The boundary ratios, including the
+first step from 1 to \(D\), contribute \(D^K\).
+\end{proof}
+
+\subsection{Consecutive determinants}
+
+For any integer \(Q\) with \(1\le Q\le T\), divide greedily
+by the list, from largest to smallest. There are nonnegative
+digits \(c_{ji}\) and a remainder \(0\le r<D\) such that
+\begin{equation}\label{eq:digits}
+         Q=r+\sum_{j,i} c_{ji}x_{ji}=r+t W^{-1}e .
+\end{equation}
+Each digit after the first is smaller than the ratio to the
+preceding larger list member, since the current remainder is
+smaller than that member. The first digit is at most one.
+The row \(t\) is a sum of at most \(Kh\) forms in the \(z\)'s
+with these coefficients. Its entries are bounded by a fixed
+polynomial in \(N\).
+
+Denote the entire \(n\)-vector of variables by \(w\). Append a
+new variable \(Y\) and impose
+\[
+             Ww-eY=0,\qquad tw+rY=0 .
+\]
+The first group uses one stored variable \(-Y\) in the row of \(e\).
+The last relation uses the signed form construction and a final
+row setting the stored value to zero. This adds \(O(\log N)\)
+coordinates in all. Elimination over \(\Z\) leaves \(QY=0\)
+by \eqref{eq:digits}. The resulting binary square matrix has
+absolute determinant \(Q\) and cyclic cokernel, by integral
+row and column operations. A row interchange chooses the sign.
+An identity summand pads the order freely. Zero is attained by
+a singular matrix. One can also see cyclicity from a minor. Delete
+the column of \(Y\) and the final row. Unit pivots remove all
+new registers, leaving the unimodular matrix \(W\).
+
+\section{Fitting the order}\label{sec:fit}
+
+From Proposition~\ref{prop:finite}, recalling \(K=p^2+1\), we obtain
+\begin{align}
+ \log T
+ &\ge K\big(H_\nu-\nu+1+\log(2p^2)
+                         +(\nu-2)\log(p-1)\big)\nonumber\\
+ &=H_N-N+2K-\tfrac{N}{2}\log(1+p^{-2})
+                      +K(\nu-2)\log(1-p^{-1})\nonumber\\
+ &\ge H_N-N-O(N/p).\label{eq:rate}
+\end{align}
+This gain over a concatenation of separate systems comes from
+the factor \(p-1\) at every interior step.
+
+For clarity, the construction, including the additional binary
+relations used later in this paper, fits in
+\(N+C_0K\log N\) positions for an absolute \(C_0\).
+Choose \(\nu\) as the largest power of two at most \(d^{19/99}\).
+With a fixed sufficiently large \(A>0\) put
+\[
+       y=\sqrt{d/\nu-1}\,\big(1-A d^{-19/99}\log d\big).
+\]
+By Baker, Harman and Pintz \cite[Theorem 1]{BHP}, for sufficiently
+large \(d\) there is a prime \(p\in[y-y^{21/40},y]\).
+We have \(p=\Theta(d^{40/99})\), \(K=\Theta(d^{80/99})\).
+Rounding down to such a prime costs \(O(\nu y^{1+21/40})=
+O(d^{80/99})\) positions. Before rounding, the deficit is exactly
+\((d-\nu)(2\eta-\eta^2)\), where \(\eta=A d^{-19/99}\log d\).
+Thus
+\[
+ C_0 K\log N\le d-N=O(d^{80/99}\log d)
+\]
+by taking \(A\) large enough, since \(K\le d/\nu\le2d^{80/99}\).
+As \(H_d-H_N=O((d-N)\log d)\), \eqref{eq:rate} gives
+\begin{equation}\label{eq:large}
+            \log T\ge H_d-d-O(\er_d).
+\end{equation}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+Use the padded \(W\) for the binary inverse and the padded matrices
+from \eqref{eq:digits} for the interval. For a sign inverse take
+the construction at order \(d-1\) and apply the sign border from
+Section~1. Its lower right inverse block is \(-W^{-1}/2\), by
+elimination of the first row and column. The loss from changing
+the order by one is \(O(\log d)\).
+\end{proof}
+
+\begin{remark}
+The particular error exponent uses the quoted prime interval.
+The conclusion \(H_d-d+o(d)\) also follows from primes in relative
+intervals of length \(O(1/\log^2 y)\), with a proportional margin
+of that order in the choice of \(y\). For the numerical exponent,
+the balance here equates the order of the prime-rounding loss
+and the number of copies, up to logarithmic factors. Since
+\(80/99<0.81\), the error \(\er_d\) is \(O(d^{0.81})\).
+\end{remark}
+
+\section{Threshold weights}\label{sec:weights}
+
+For a function on \(\{0,1\}^d\) taking values in \(\{-1,1\}\),
+consider representations by the strict sign of \(x^\tr w+b\),
+with no zero scores. For an equality test, the ones are instead
+the vertices satisfying \(x^\tr w+b=0\) and the output elsewhere
+is zero. In either class define the weight of a representable
+function as the smallest \(\|w\|_\infty\) among integer
+representations, with \(b\) also integral. Let \(L_d,E_d\) denote
+the maximum weights for the two classes. The inverse-to-threshold
+method goes back to \cite{AV}. For the equality version see also
+Babai, Hansen, Podolskii and Sun \cite{BHPS}.
+
+\begin{corollary}\label{cor:weights}
+Both \(\log L_d\) and \(\log E_d\) lie between
+\(H_d-d-O(\er_d)\) and \(H_d-d+O(\log d)\). This remains true
+if the intercept is included in the norm.
+\end{corollary}
+\begin{proof}
+Take the padded \(W\) of Theorem~\ref{th:main}, with
+\((W^{-1})_{ji}=T\), and let \(\rho\) be row \(j\) of \(W^{-1}\).
+Give the \(d\) rows of \(W\) the signs of the entries of \(\rho\)
+and give the origin the opposite sign to \(\sum \rho_i\), taking
+arbitrary signs at zeros. These are \(d+1\) affinely independent
+vertices, so there is an affine function taking exactly these
+scores there. A small rational perturbation avoids every tie on
+the remaining finite set without changing the chosen signs.
+After clearing denominators it defines an integer-representable
+function. For \emph{every} integer representation, the column
+of scores on the chosen rows is \(s=Ww+b\ones\). Hence
+\[
+       w_j=\rho s-b\rho\ones\ge\sum_i|\rho_i|\ge T.
+\]
+For equality use \(w=W^{-1}e_i,\ b=0\). The origin and all rows
+except \(i\) have zero score. Every equivalent integer
+representation has zero intercept and \(Ww'=k e_i\) for a
+nonzero integer \(k\), so \(|w'_j|\ge T\).
+
+For the upper bound, impose scores at least 1 in the prescribed
+sign on each nonzero vertex of a score pattern, and exact equality
+on the vertices of score zero. A real representation gives a
+feasible point after scaling. In the equality case use its own
+sign choices off the zero set. These constraints have normals
+spanning \(\mathbb R^{d+1}\), since all lifted vertices \((x,1)\)
+occur. A feasible point with \(d+1\) independent tight constraints
+exists. Indeed, if their rank is smaller, move along a nonzero
+direction annihilating the tight normals, choosing its sign so
+that some slack constraint decreases to equality. Stop at the
+first new equality and repeat. The resulting linear system has
+binary coefficient rows after undoing signs, with right-hand
+side in \(\{-1,0,1\}\). Cramer's rule and multiplication by the
+absolute determinant preserve the pattern and give integer
+coefficients of magnitude at most \((d+1)B_d\), by expanding
+the replaced column.
+\end{proof}
+
+\section{A second prescribed number}\label{sec:second}
+
+The determinant construction allows a second use of the same
+matrix \(W\) and the \emph{same} row \(t\). The following
+detail is needed for the index problem. With just an interval
+statement there would be no reason for the residues of the
+auxiliary coordinates to agree across different choices.
+
+\begin{lemma}[Reverse coefficients]\label{lem:reverse}
+For \(2\le Q\le T\) take \(t,r\) from \eqref{eq:digits}. For
+each integer \(0\le\beta<Q\) there are a column \(f\) and a scalar
+\(g\), both integral with entries polynomially bounded in \(N\),
+such that
+\[
+                    \beta=g+t W^{-1}f .
+\]
+\end{lemma}
+\begin{proof}
+Consider a change of the right side of the \(K\) equations
+at step \(i\), in the rows corresponding to \eqref{eq:input}
+or \eqref{eq:couple}, by the column \(\epsilon_j^{\,i-1}U_j\).
+These rows are still present in the binary system. Keep all
+register equations unchanged. After elimination of the registers
+and multiplication by \(q_i\), the added term in the recurrence
+for \(X_i\) is \(q_i\epsilon_j^{\,i-1}U_j\). It changes exactly
+one oriented recurrence at that step, by the additive amount
+\(Dq_i\) in \(x_{ji}\). For \(i=1\) this uses \(q_1=1\).
+Subsequent effects propagate through \eqref{eq:scalar} and
+\eqref{eq:feed}, including changes of later inputs.
+
+Write \(d_{ji}\) for the effect of adding one to the recurrence
+at \((j,i)\) on the sum \(\sum c_{ji}x_{ji}\). In reverse order,
+with \(P_{K+1}=0\), we obtain
+\begin{align}
+ d_{jh}&=c_{jh}+P_{j+1},\nonumber\\
+ d_{ji}&=c_{ji}+\lambda_{j,i+1}d_{j,i+1}
+          -\sum_{\substack{\ell>i+1\\i\in I_\ell}}
+                      \epsilon_j^{\,\ell-i} d_{j\ell}
+                &&(1\le i<h),\label{eq:back}\\
+ P_j&=D d_{j1}.\nonumber
+\end{align}
+Indeed, from a nonfinal entry there is one outgoing coefficient
+\(\lambda_{j,i+1}\) and one signed coefficient for each later
+appearance in a sum over \(I_\ell\). The final entry feeds the
+next direction through \(a_{j+1}\). The coefficient of the original
+input \(a_1\) is \(P_1=Q-r\). The effect of our actual column
+change on \(tW^{-1}e\) is \(b_{ji}=D q_i d_{ji}\).
+
+In forward order the \(d_{ji}\) form a positive prefix followed
+by zeros, allowing either part to be empty. Within one direction,
+if \(d_{j,i+1}>0\), then
+\[
+         d_{ji}>(p-1)q_{i+1} d_{j,i+1}.
+\]
+To see both assertions, work backwards. When all later entries
+are zero the first positive digit starts the prefix. Otherwise,
+by the induction hypothesis, the sum of terms strictly beyond
+the next entry within that direction is smaller than the next
+entry. Use the lower bound on \(\lambda\) and the nonnegativity
+of the digits. At a change of direction use \(d_{jh}=c_{jh}+
+D d_{j+1,1}\). This also covers \(h=1\).
+
+The positive \(b_{ji}\) are strictly decreasing. Inside a direction
+the last inequality gives a ratio larger than \((p-1)q_i\).
+For the upper bound on that ratio use
+\[
+ \frac{b_{ji}}{b_{j,i+1}}
+ \le\frac{q_i}{q_{i+1}}
+       \left(c_{ji}+\lambda_{j,i+1}+1\right),
+\]
+since a positive integer next entry is at least one. At a change
+of direction the ratio to \(b_{j+1,1}=P_{j+1}>0\) is
+\(Dq_h(1+c_{jh}/P_{j+1})\). All these upper bounds are polynomial.
+The final positive term is \(Dq_i c_{ji}\), also polynomial.
+The first is \(Q-r\).
+
+Divide \(\beta\) greedily by this decreasing list. The first
+quotient is at most \(1+r\) when the list is nonempty, since
+\(Q-r\ge1\). Every later quotient and the residual \(g\) are
+polynomially bounded. If the list is empty then \(Q=r<D\) and
+\(g=\beta\) suffices. Taking \(f\) to be the combination of the
+specified perturbation columns with those quotients proves the
+lemma, since there are only \(Kh\) columns and each entry has
+absolute value at most \(p\).
+\end{proof}
+
+\subsection{Binary relations with fixed residues}
+
+We use a second elementary binary construction from \cite{M29}.
+From one variable \(Z\) form a list \(E_R Z\) whose subset sums
+include \(uZ\) for every integer \(|u|\le R\), \(R\ge1\). Start
+with \(Z,-Z\). From the interval \([-b,b]\) append \(bZ,-bZ\)
+using the two opposite witnesses. This doubles the interval.
+The length is \(2+2\lceil\log R\rceil\) and the sum of absolute
+coefficients is \(2^{1+\lceil\log R\rceil}<4R\). Every coefficient
+is nonzero, and each new relation has a unit pivot. Consequently
+the binary relations give an integer basis of the perpendicular
+lattice of \(E_R\). Further units of either sign may be appended
+in the same way.
+
+\begin{proposition}\label{prop:latent}
+For each \(Q\) as in Lemma~\ref{lem:reverse} there is a fixed
+\(s=n+O(\log N)\) and a vector \(u\in\Z^s\) such that for every
+\(1\le\beta<Q\) coprime to \(Q\) there is a primitive \(v\in\Z^s\)
+with the following properties.
+\begin{enumerate}
+\item Two specified coordinates are \(v_Z=Q\), \(v_Y=\beta\),
+and \(v\equiv \beta u\pmod Q\).
+\item The integer lattice perpendicular to \(v\) has a binary
+basis. Adding the row selecting \(Y\) gives a binary square
+matrix \(M_0\) with row lattice
+\[
+             \{a\in\Z^s:\beta\mid a\cdot v\}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Impose
+\[
+           Ww-eY+fZ=0,\qquad tw+rY-gZ=0 .
+\]
+Use \(Y,-Y\), and \(E_R Z\) for \(R\) a uniform polynomial
+bound on \(|g|\) and the entries of \(f\). For the final equation
+store \(-(tw+rY)\) using the fixed signed form construction, and
+pair it with the witness for \(gZ\). Only the subsets selected
+from \(E_R Z\) in the final equation and the \(n\) equations of
+the first block depend on \(\beta\). The register definitions
+are fixed, even though the numerical values held in them may vary.
+
+View the variables as generators of an abelian group and the rows
+as relations. Elimination of the auxiliary variables and then
+\(w\) leaves \(QY-\beta Z=0\). Coprimality makes the quotient
+free of rank one, with the generator chosen so \(Y=\beta\),
+\(Z=Q\) in its units. The other coordinates of \(v\) are the
+coefficients of that generator. The \(s-1\) independent binary
+rows therefore span its full perpendicular lattice. Adjoining
+\(Y=0\) gives the asserted row lattice. Modulo \(Q\) the whole
+\(Z\)-list vanishes, \(w\equiv\beta W^{-1}e\), and the other
+registers are fixed forms in \(w,Y\). This proves the uniform
+congruence.
+\end{proof}
+
+\section{First height and lattice index}\label{sec:partition}
+
+For a primitive integer normal \(w\) of length \(d\) put
+\[
+ K_w=\{a\in\Z^d:a\cdot w=0\},\qquad
+ D_w=\Z\{a\in\{0,1\}^d:a\cdot w=0\},
+\]
+and, when \(D_w\) has rank \(d-1\), set
+\[
+ j(w)=[K_w:D_w],\qquad
+ \delta(w)=\min_{\substack{a\in\{0,1\}^d\\a\cdot w\ne0}}|a\cdot w|.
+\]
+These two quantities share a determinant bound. Any \(d-1\)
+independent binary rows perpendicular to \(w\) have cofactor vector
+\(\pm m w\), where \(m\) is the index of their span in \(K_w\).
+Indeed, append an integer row of height one and compute the
+index of the resulting full lattice. Thus \(j(w)\mid m\)
+and \(j(w)\delta(w)\le B_d\).
+
+\begin{theorem}\label{th:part}
+For every sufficiently large \(d\) and every \(\theta\in[0,1]\)
+there is a primitive \(w\) with all coordinates and their sum
+nonzero such that \(D_w\) has a binary basis of rank \(d-1\),
+\(K_w/D_w\) is cyclic, and
+\begin{align*}
+ \log\delta(w)&=\theta H_d+O(d),\\
+ \log j(w)&=(1-\theta)H_d+O(d),\\
+ \log(j(w)\delta(w))&\ge H_d-2d-O(\er_d).
+\end{align*}
+The errors are uniform in \(\theta\). One may impose \(j(w)=1\)
+at \(\theta=1\) and \(\delta(w)=1\) at \(\theta=0\).
+\end{theorem}
+
+The remaining loss of \(d\) in the product comes from excluding
+bad residues for all possible binary rows. We include this part
+of the argument of \cite{M29} to specify exactly what is needed
+from the new construction.
+
+\subsection{Isolation before rounding}
+
+Take \(Q\) odd in \([T/2,T]\), and fix \(s,u\) from
+Proposition~\ref{prop:latent}. By Section~\ref{sec:fit},
+\(s=d-o(d)\) and \(\log Q\sim\tfrac12s\log s\). For the upper
+estimate here one may use \(T\le B_{n-1}\). Let
+\(\mathcal C=\{a\cdot u\bmod Q:a\in\{0,1\}^s\}\), with representatives
+in \([0,Q-1]\). Its size is at most \(2^s\), uniformly in \(\beta\).
+
+\begin{lemma}\label{lem:isolate}
+One can choose \(\beta=l\alpha<Q\), coprime to \(Q\), with \(l\)
+a power of two, such that
+\begin{align}
+ \log l&=\theta\log Q+O(s),&
+ \log\alpha&=(1-\theta)\log Q+O(s),\nonumber\\
+ \alpha\max(1,l/2^{s+2})&\ge Q\,2^{-s-O(\log s)}.\label{eq:sparse}
+\end{align}
+For the corresponding \(v\) and every binary row \(a\) of length \(s\),
+\begin{equation}\label{eq:isolate}
+ l\mid a\cdot v,\quad |a\cdot v|\le8s\beta
+            \quad\Longrightarrow\quad \beta\mid a\cdot v .
+\end{equation}
+Here \(l=1\) at \(\theta=0\) and \(\alpha=1\) at \(\theta=1\).
+\end{lemma}
+\begin{proof}
+Initially let \(l=2^{\lfloor\theta\log Q\rfloor}\).
+If \(Q/l<2^s s^6\), choose the largest power of two below \(Q\)
+instead and set \(\alpha=1\). Isolation is then immediate,
+\(l>Q/2\), and the adjustment is at most \(s+6\log s\) bits.
+
+Otherwise let \(A=Q/\max(2l,2^s s^6)\). Since
+\(Q\ge2^{2s}s^{12}\) for large \(s\), we have
+\(A\ge2^{s-1}s^6\). Consider primes \(\alpha\in[A/2,A]\) that
+do not divide \(Q\). A failure of \eqref{eq:isolate} gives
+\(a\cdot v=c l\alpha+k Q\) with \(c\in\mathcal C\).
+Since \(Q\) is odd, \(k=l k'\). The failure means
+\(\alpha\nmid k'\) and
+\[
+                   \left|k'/\alpha+c/Q\right|\le8s/Q .
+\]
+For a fixed \(c\), different exceptional primes give distinct
+reduced fractions, separated by at least \(A^{-2}\). The number
+excluded, counting divisors of \(Q\) as well, is at most
+\[
+ \log Q+2^s(1+16s A^2/Q)
+           =O(s\log s+2^s+A/s^5)=o(A/\log A).
+\]
+We used \(\log A=O(s\log s)\). The prime number theorem therefore
+leaves a choice, uniformly in this range. Now \(l\alpha\le Q/2\).
+When \(2l\) is the larger denominator term,
+\(\alpha\ge Q/(4l)\), and otherwise
+\(\alpha\ge Q/(2^{s+1}s^6)\). These bounds imply
+\eqref{eq:sparse} and the logarithmic estimates. The endpoints
+use the indicated branches.
+\end{proof}
+
+\subsection{Rounding and the full row lattice}
+
+\begin{proof}[Proof of Theorem~\ref{th:part}]
+Choose a unit \(\gamma\) modulo \(l\) such that each nonzero
+residue \(a\cdot v\bmod l\) for a binary \(a\) is sent to a
+residue of least absolute value at least \(\tau=l/2^{s+2}\).
+For \(l=1\) use \(\gamma=1\). Otherwise there are \(l/2\)
+units. For a fixed nonzero residue \(z\), put \(g=\gcd(z,l)\).
+Multiplication by \(z\) on all residues hits each multiple of \(g\)
+with \(g\) preimages. No unit gives zero, so strictly fewer than
+\(2\tau\) units give a residue of absolute value less than
+\(\tau\). The union bound over \(2^s\) rows excludes fewer than
+\(l/2\) units.
+
+Round \(v_i/\alpha\) to a nonzero integer \(w'_i\) congruent to
+\(\gamma v_i\bmod l\), with error at most \(l\). The bound permits
+skipping zero even for the zero residue. Take \(w'_Y=l\).
+For \(M_0\) of Proposition~\ref{prop:latent} the entries of
+\(M_0 w'\) are multiples of \(l\) bounded in absolute value by
+\((s+1)l\), because \(M_0v\) vanishes except for the last entry
+\(\beta\).
+
+Take the list \(E_{s+1}\) and extend it by units of either sign
+to length \(d-s\), calling the result \(E\). In Section~\ref{sec:fit}
+the margin can reserve the list and at least one further unit.
+Since \(d-s=o(s)\), we have \(\|E\|_1<7s\) for sufficiently
+large \(d\). Put \(w=(w',lE)\). The last sign can ensure a nonzero
+total sum. Primitivity follows from the unit of \(E\) and
+\(w'_Z\equiv\gamma Q\bmod l\). The choice of \(\gamma\) gives
+\[
+              \max(1,\tau)\le\delta(w)\le l .
+\]
+Indeed a nonzero multiple of \(l\) has magnitude at least \(l\),
+and a unit of \(E\) witnesses the upper bound.
+
+Extend each row of \(M_0\) by a binary selection from \(E\) to
+cancel its height. Adjoin the binary basis of \(K_E\) supported
+on the last coordinates. These \(d-1\) independent rows span a
+lattice \(D'\) in \(D_w\). Projection to the first \(s\) coordinates
+sends \(K_w\) onto \(\{a:l\mid a\cdot v\}\), since \(E\) contains
+a unit. The projection kernel is already contained in \(D'\).
+By Proposition~\ref{prop:latent} and primitivity of \(v\),
+\[
+ K_w/D'\simeq
+ \ker(\Z/\beta\Z\longrightarrow\Z/l\Z)\simeq\Z/\alpha\Z .
+\]
+
+Finally any binary perpendicular row \((a,b)\) satisfies
+\(l\mid a\cdot v\) and
+\[
+  |a\cdot v|/\alpha\le |a\cdot w'|+sl
+                     \le l\|E\|_1+sl\le8sl .
+\]
+By \eqref{eq:isolate} its first part belongs to the row lattice
+of \(M_0\). Subtract the same integer combination of the extended
+rows. What remains belongs to the included copy of \(K_E\).
+Thus \(D_w=D'\), which proves the basis assertion and gives
+\(j(w)=\alpha\). Combining \eqref{eq:sparse} and \eqref{eq:large}
+gives
+\[
+ \log(j(w)\delta(w))\ge\log T-s-O(\log s)
+                      \ge H_d-2d-O(\er_d).
+\]
+The other claims follow from Lemma~\ref{lem:isolate} and the
+bounds on \(\delta\).
+\end{proof}
+
+\begin{corollary}
+There is a binary matrix of size \((d-1)\)-by-\(d\) with coprime
+maximal minors for which every nonsingular binary last-row completion
+has absolute determinant at least \(2^{H_d-2d-O(\er_d)}\).
+\end{corollary}
+\begin{proof}
+Take the binary basis at \(\theta=1\). Its cofactor vector is
+primitive because \(j(w)=1\). The minimum determinant is \(\delta(w)\).
+\end{proof}
+
+\section{Fewer auxiliary coordinates}\label{sec:haar}
+
+The preceding proof keeps the scalar \(D\) fixed across all directions.
+Allowing it to vary removes a logarithm from the error term.
+
+\begin{proposition}\label{prop:better}
+In Theorems~\ref{th:main} and \ref{th:part}, in
+Corollary~\ref{cor:weights} and in the last-row completion bound,
+one may replace \(\er_d\) by \(d^{80/99}\log d\).
+\end{proposition}
+\begin{proof}
+For each parallel class put its \(p\) line labels at the leaves of
+a binary tree. Split each node as evenly as possible. At an internal
+node with child sets \(A,B\) of sizes \(a,b\), use the column
+\(u\) given by zero at infinity and
+\[
+              b\sum_{r\in A} b_r-a\sum_{r\in B} b_r
+\]
+on the plane, and use \(u^\tr\) as the row. These are integer
+Haar contrasts. Distinct nodes have disjoint or nested supports
+within their class. In the nested case the larger contrast is
+constant on the smaller support, where the smaller one has sum
+zero. Across classes the pairings vanish by single intersections
+and the zero sums of the line coefficients. Keep the two exceptional
+vectors of Lemma~\ref{lem:plane}. The right and left eigenvalues
+are unchanged because every contrast is a combination of
+line differences. We now have \(VU=\operatorname{diag}(D_j)\),
+where \(D_j=pab(a+b)\) at the internal nodes and \(2p^2\) at the
+last two positions. Thus \(2p\le D_j\le 2p^4\).
+
+In \eqref{eq:scalar} start each direction at \(D_j a_j\).
+The forward and reverse arguments work with \(P_j=D_j d_{j1}\)
+and \(b_{ji}=D_j q_i d_{ji}\). In particular the reverse ratio
+at a boundary with a positive next entry is now
+\(D_jq_h(1+c_{jh}/P_{j+1})\), and \(r<D_1\).
+All ratios remain polynomial and the growth inside each direction
+is identical. The total loss against \eqref{eq:rate} is at most
+\(K\log p\), since each \(D_j\ge (2p^2)/p\).
+
+We check the cost on both sides of the system. For each internal
+node precompute two \emph{separate} registers with values
+\(-b a_j\) and \(a a_j\), using \(O(\log(a+b))\) rows. At a finite
+point the input equation uses at most one of these registers per
+node, according to its line. All these choices are binary and the
+same registers can be used at every point. For the corresponding
+feedback relation the coefficients in the form on the original
+\(z\)'s have magnitudes at most \(a+b\). It too costs
+\(O(\log(a+b))\) rows. The two exceptional input variables and
+output forms together require \(O(\log p)\) registers. Their
+stored signed inputs also work in every row where needed.
+
+At depth \(t\) there are at most \(2^t\) nodes of size at most
+\(\lceil p/2^t\rceil\). Writing \(r_0=\lceil\log p\rceil\), the
+sum of costs over one class is bounded by a constant times
+\[
+       \sum_{t=0}^{r_0-1}2^t(1+r_0-t)=O(2^{r_0})=O(p).
+\]
+Over all classes this is \(O(K)\). Thus the full order with the
+additional forms and the mandatory rounding coordinates is at most
+\(N+O(K+\log N)\), before free padding. In Section~\ref{sec:fit}
+use \(\eta=A d^{-19/99}\), absorbing the prime rounding cost into
+\(O(d^{80/99})\). Now \(H_d-H_N=O(d^{80/99}\log d)\), as is
+the extra loss \(K\log p\). No other step increases that error.
+\end{proof}
+
+\section{Checks and limits}
+
+The programs accompanying this edition use integer arithmetic.
+They test different parts of the construction.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+\(p\)&\(\nu\)&order of \(W\)&bits in \(T\)&largest tested \(s\)\\
+\midrule
+3&2&285&42&400\\
+3&4&305&83&440\\
+3&8&345&186&494\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the deliberately redundant registers implement the constant
+pairing construction. The small orders test identities and incur
+substantial overhead. The order estimate is asymptotic.
+
+In \texttt{evidence/coupled.py}, each row is built from a set of
+distinct positions. Unit elimination followed, if needed, by
+fraction-free determinant calculation checks the matrix itself.
+The program evaluates 200 absolute determinants, including 30
+prescribed determinants and both distinguished maximal minors
+for 79 coprime pairs. It checks three deliberately misplaced
+perturbations against the desired cofactor. Across the matrix and
+scalar tests it checks 231 choices of a second number. The
+largest scalar examples use the recurrences directly.
+
+The independent arithmetic in \texttt{evidence/contrasts.py}
+tests the variant in Proposition~\ref{prop:better} at
+\(p=3,5,7,11,13\). It forms the full eigenvector pairings,
+tests the conference action and compares forward perturbations
+with reverse coefficients for six choices of \(Q\) at each prime.
+This second program tests only the scalar identities. A separate
+referee implementation, \texttt{Conference binary.py} in the review
+folder, forms binary systems for the variable pairings at six orders
+from 232 through 804. It checks 78 transpose solves, 6,760 perturbations
+and 533 choices of a second target. The ordering and register counts
+may differ between implementations. The replay files give the per-case
+data. No finite computation
+tests the asymptotic prime argument or certifies the exclusion
+of all possible binary rows for unbounded \(d\).
+
+The determinant interval and the two inverse bounds leave a
+sublinear uncertainty in the logarithm. In the height problem,
+even the linear term between \(H_d-2d\) and \(H_d-d\) is unsettled.
+A gain there would require an improvement beyond the present
+uniform bound on the number of residues to exclude.
+
+\paragraph{Manuscript status.}
+This working edition consolidates the HopperLabs Mathematics research
+record for M029-C. AI systems assisted in research, drafting and
+editing. The arguments are presented for independent review.
+No claim of publication priority is made.
+
+\begin{thebibliography}{99}
+\bibitem{AV}
+N. Alon and V. H. V\~u.
+\href{https://doi.org/10.1006/jcta.1997.2780}{Anti-Hadamard matrices,
+coin weighing, threshold gates, and indecomposable hypergraphs}.
+\emph{Journal of Combinatorial Theory, Series A} 79 (1997), 133--160.
+\href{https://web.math.princeton.edu/~nalon/PDFS/av1.pdf}{Author's version}.
+
+\bibitem{CSL}
+S. Schlesinger. Cslib Frontier.
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Foundations/BooleanAnalysis/PTFIntegerWeight/AntiHadamard.html}{Anti-Hadamard matrices and sharpened LTF integer-weight lower bounds}.
+\href{https://github.com/cslib-community/cslib-frontier/blob/f94cbdcf742ad773666384ac98f30f0ee19763e7/CslibFrontier/Foundations/BooleanAnalysis/PTFIntegerWeight/AntiHadamard.lean}{Lean source at revision \texttt{f94cbdcf}}.
+
+\bibitem{Shah}
+R. Shah.
+\href{https://arxiv.org/abs/2006.04701}{Determinants of binary
+matrices achieve every integral value up to \(\Omega(2^n/n)\)}.
+arXiv:2006.04701.
+
+\bibitem{Sh}
+Y. Shitov.
+\href{https://doi.org/10.13140/RG.2.2.32216.35842}{The range of
+0--1 determinants is large}. Preprint, November 2025.
+
+\bibitem{BHP}
+R. C. Baker, G. Harman and J. Pintz.
+\href{https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf}
+{The difference between consecutive primes, II}.
+\emph{Proc. London Math. Soc.} (3) 83 (2001), 532--562.
+
+\bibitem{BHPS}
+L. Babai, K. A. Hansen, V. V. Podolskii and X. Sun.
+\href{https://www.people.cs.uchicago.edu/~laci/papers/threshold.pdf}{Weights of exact threshold functions}. Author manuscript.
+
+\bibitem{M29}
+HopperLabs Mathematics. Companion manuscript M029, on binary
+determinant intervals and perpendicular lattices. Working preliminary
+edition, 21 December 2026. The arguments used here are given in full.
+\end{thebibliography}
+
+\end{document}

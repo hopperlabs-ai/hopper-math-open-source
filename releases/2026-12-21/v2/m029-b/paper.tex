@@ -1,0 +1,875 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-08.md for review status.
+\newcommand{\ArticleTitle}{Primitive sign partitions and the first missing cube heights}
+\newcommand{\RunningTitle}{Primitive sign partitions}
+\newcommand{\SeriesLabel}{DISCRETE GEOMETRY  /  FINITE CLASSIFICATION}
+\newcommand{\ArticleAbstract}{A primitive positive partition whose perpendicular signs span a hyperplane defines a section of a binary cube. We count these partitions by length and test two integral properties of the entire section. There are 122, 3,287 and 442,119 shapes of lengths eight, nine and ten. The first count confirms the eight-part list of Arratia and DeSalvo. Published counts of cube hyperplanes give an independent completeness check. Through length ten every tight lattice is saturated and every section has a unit height. Saturation first fails at eleven. The first missing unit occurs at twelve, with the exclusion at eleven relying on a larger computer-assisted calculation. We give exact certificates for both failures and separate the roles of an arbitrary basis, the full tight lattice and the set of attainable heights.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M029-B \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{One hyperplane, two arithmetic tests}
+
+Write \(c_1\le\cdots\le c_k\) for positive integers of gcd one.
+A sign vector \(s\in\{-1,1\}^k\) is \emph{tight} if \(c\cdot s=0\).
+We require at least one tight sign and
+\[
+       \dim_{\mathbb Q}\operatorname{span}\{s:c\cdot s=0\}=k-1 .
+\]
+These are the novel partitions of Arratia and DeSalvo
+\cite[Theorem 3]{AD}, written in increasing order. We call them
+shapes. Necessarily \(\sum c_i=2T\) is even.
+
+All signs belong to the common-parity lattice
+\[
+  \Lambda_k=\{s\in\mathbb Z^k:s_i\equiv s_j\pmod 2\ \text{for all }i,j\}.
+\]
+The function \(\ell_c(s)=c\cdot s/2\) on this lattice is integral
+and primitive, since the \(2e_i\) have heights \(c_i\). Put
+\[
+ K_c=\ker_{\Lambda_k}\ell_c,\qquad
+ D_c=\mathbb Z\{s\in\{-1,1\}^k:\ell_c(s)=0\}.
+\]
+We ask whether \(D_c=K_c\), and whether any sign has height one.
+Write \(j(c)=[K_c:D_c]\) and \(U(c)\) for the number of antipodal
+pairs of signs at absolute height one. Each pair contributes one
+sign of height one.
+
+\begin{theorem}[Finite classification]\label{th:census}
+The full-support counts and extrema through length ten are given
+in Table~\ref{tab:count}. All these shapes have \(j(c)=1\).
+The first \(j(c)>1\) occurs at length eleven. The first
+\(U(c)=0\) occurs at length twelve.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+\(k\)& Shapes & \(\max T\)&\(\max c_k\)&\(\min U\)&
+ Minimizers &\(\max U\)\\
+\midrule
+2 & 1 & 1 & 1 & 1 & 1 & 1\\
+3 & 0 & -- & -- & -- & -- & --\\
+4 & 1 & 2 & 1 & 4 & 1 & 4\\
+5 & 1 & 3 & 2 & 7 & 1 & 7\\
+6 & 4 & 5 & 3 & 10 & 1 & 15\\
+7 & 14 & 9 & 5 & 12 & 1 & 26\\
+8 & 122 & 18 & 9 & 13 & 3 & 56\\
+9 & 3,287 & 42 & 18 & 12 & 6 & 98\\
+10 & 442,119 & 110 & 42 & 8 & 1 & 210\\
+\bottomrule
+\end{tabular}
+\caption{Positive primitive shapes. The unique ten-part minimizer
+of \(U\) is \((8,14,15,18,20,24,26,27,31,37)\). Patterns at
+different bit positions are distinct even for equal weights.}
+\label{tab:count}
+\end{table}
+
+\plate[Wheat]{\headnote{Computational scope}
+The length-ten assertion can be checked by exhibiting enough
+distinct shapes to account for every labelled hyperplane in an
+existing count. An independent exhaustive mode dispenses with
+that count. A larger calculation is needed only for the lower
+bound excluding missing units at length eleven. The two positive
+counterexamples have small standalone certificates.}
+
+Arratia and DeSalvo conjectured the exact eight-part list in
+\cite[Conjecture 5 and Table 2]{AD}. The original listings and
+the counts of affine cube hyperplanes precede this work. The
+arithmetic tests ask for information beyond an orbit count.
+The sequence indexed by \emph{length} is \cite{A270638}. A
+different sequence \cite{A271364} fixes the sum of the parts.
+We distinguish the two parameters throughout.
+
+\subsection{From sign vectors to sections of a cube}
+
+The map \((t,x)\mapsto(t,t\mathbf1-2x)\) identifies \(\mathbb Z^k\)
+with \(\Lambda_k\). Each antipodal pair has exactly one lift
+\((1,x)\), \(x\in\{0,1\}^{k-1}\). Choosing another distinguished
+coordinate, changing signs or permuting coordinates preserves
+the lattice and permutes the antipodal pairs. A primitive affine
+height \(bt+w\cdot x\) with a tight vertex gives the sign normal
+\((2b+\sum w_i,-w)\). It is primitive because \(\gcd(w)\mid b\)
+by tightness, and therefore \(\gcd(w)=1\).
+
+Zero coefficients may be deleted. Every reduced tight sign lifts,
+and twice a discarded coordinate vector is a difference of tight
+signs. These vectors generate the kernel of projection on the
+common-parity lattice. Hence the full-rank condition and \(K_c/D_c\)
+are unchanged. A discarded coefficient doubles the numbers of
+tight and unit pairs without affecting their existence. In
+particular the thresholds also apply to \(k\) probes with an
+arbitrary number of inactive coefficients, as first failures over
+all such probes. For a single probe the primitive form is \(\pm t\).
+
+\section{Counting without duplication}
+
+Let a shape of length \(j\le k\) have distinct-part multiplicities
+\(m_1,\ldots,m_l\). Pad by zeros, permute and switch signs, identifying
+a normal with its overall negative. This gives precisely
+\begin{equation}\label{eq:labels}
+               2^{j-1}\frac{k!}{(k-j)!\prod_i m_i!}
+\end{equation}
+labelled affine hyperplanes spanned by cube vertices. Indeed every
+such hyperplane gives a unique primitive normal up to sign by
+homogenization, while two distinct primitive normals up to sign
+cannot define the same affine section of full affine rank. The
+ordinary cube symmetry group allows a permutation of the bit
+positions and individual bit flips. The distinguished coordinate
+therefore has \(l+\mathbf1_{\{j<k\}}\) possible magnitudes, each
+giving one orbit. The full sign symmetry has only one orbit per
+shape. If \(h\) is half the tight sign count for the active shape,
+each padded hyperplane has \(2^{k-j}h\) vertices.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Dimension & Labelled & Through one vertex & Ordinary orbits\\
+\midrule
+1&2&1&1\\
+2&6&3&2\\
+3&20&9&3\\
+4&140&45&6\\
+5&3,254&625&15\\
+6&252,434&28,875&63\\
+7&71,343,208&4,793,733&623\\
+8&86,246,755,608&3,272,441,907&22,432\\
+9&448,691,419,804,586&9,403,766,112,711&3,899,720\\
+\bottomrule
+\end{tabular}
+\caption{All active lengths together, allowing zero coefficients.
+The incidence total divided by the number of vertices gives the
+third column by symmetry. Compare \cite[Table 5]{Rambau}.}
+\label{tab:affine}
+\end{table}
+
+For example, at \(k=10\) the new full-support rows alone account
+for \(447\,832\,133\,052\,416\) labelled hyperplanes. Padding all
+shorter rows gives the remaining \(859\,286\,752\,170\).
+Since every term of \eqref{eq:labels} is positive, matching the
+published total proves completeness once every listed shape is
+verified and duplicates are excluded. This allows us to use
+arbitrary search restrictions for a \emph{positive} certificate.
+The restrictions become unnecessary in the exhaustive route.
+
+\subsection{Bounds and a check on selected bases}
+
+Take \(k-1\) independent tight sign rows. Their cofactor vector
+is \(\pm a2^{k-2}c\) with \(a\) a positive integer, since a sign
+determinant of order \(k-1\) is divisible by \(2^{k-2}\) and \(c\)
+is primitive. Appending a row of height one in \(\Lambda_k\)
+proves that \(a\) is the index of these selected rows in \(K_c\),
+using \([\mathbb Z^k:\Lambda_k]=2^{k-1}\). Appending the positive
+sign row gives absolute determinant \(2^{k-1}aT\). For any upper
+bound \(H_i\) on normalized absolute sign determinants of order
+\(i\), with normalization \(2^{i-1}\), we obtain
+\begin{equation}\label{eq:det}
+              a\,c_k\le H_{k-1},\qquad aT\le H_k .
+\end{equation}
+The index generated by all tight signs divides every such \(a\).
+A single selected basis of high index need not witness a failure
+of saturation.
+
+Here are sufficient bounds, deliberately loose at some small orders.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ i&1&2&3&4&5&6&7&8&9&10&11\\ \hline
+ H_i&1&1&1&2&3&6&14&32&65&144&447
+\end{array}
+\]
+Through order eight use Hadamard's bound and round down.
+For completeness we derive the other entries. A positive
+semidefinite \(r\)-square matrix with diagonal \(n\) and
+off-diagonal absolute entries at least \(h\), \(0<h<n\), has
+\[
+                  \det G\le(n-h)^{r-1}(n+(r-1)h).
+\]
+For positive eigenvalues their mean is \(n\) and their squared
+deviations sum to at least \(r(r-1)h^2\). Contracting uniformly
+toward the mean until equality can only increase the product by
+concavity of the logarithm. Each resulting eigenvalue is at most
+\(b=n+(r-1)h\) by Cauchy--Schwarz on the others. The quadratic
+interpolating \(\log x\) at \(n-h\) with its derivative and at
+\(b\) lies above \(\log x\) on \(0<x\le b\). The interpolation
+remainder has sign \((x-(n-h))^2(x-b)\) because the third
+derivative is positive. The sum of the quadratic depends only on
+the first two moments, so evaluate it at \(r-1\) copies of \(n-h\)
+and one of \(b\). The singular case is immediate.
+
+For odd order use \(r=n=i\) and \(h=1\) on the Gram matrix.
+For order ten split rows by parity of the number of minus signs.
+Within a part, scalar products are \(2\bmod4\). The determinant
+of the Gram matrix is bounded by the product for the two principal
+blocks by orthogonal projection. For sizes \(v,10-v\) this is at
+most \(8^8(8+2v)(28-2v)\le8^8\,18^2\), with an empty block
+contributing one. Taking square roots and normalizing proves
+the displayed entries.
+
+\section{A two-level search with an exact parity filter}
+
+For \(k=2\) the shape is \((1,1)\). For \(k=3\) a tight split must
+equate the largest part to the sum of the two others, giving only
+one antipodal pair. For \(4\le k\le10\) write the shape as
+\[
+       (w_1,\ldots,w_p,x,y,z),\qquad p=k-3,\quad S=\sum_i w_i .
+\]
+Fix the last sign positive and now use bits for \emph{positive}
+signs. Both choices of the \(y\)-bit must occur. Indeed the
+projection of the tight span onto the last three coordinates is
+onto because the prefix contains a nonzero coefficient. The
+projected patterns, with last sign fixed, must include at least
+three corners of a square. Two of them differ in the \(x\)-bit
+alone. Subtracting the equations makes \(x\) a difference of
+subset sums on \(w\). Hence \(x\le S\). The same argument applies
+to \(y\), and tightness then gives \(\gcd(w)=1\).
+
+The occupied levels of \((w,x)\), according as the \(y\)-bit
+is one or zero, are
+\[
+        s=(S+x-y-z)/2,\qquad t=(S+x+y-z)/2 .
+\]
+Put \(t=x+u\). Then
+\begin{equation}\label{eq:levels}
+ 0\le s\le u\le(S-x)/2,\quad
+ y=t-s,\quad z=S+x-s-t,\quad T=S+x-s .
+\end{equation}
+The search enumerates the nondecreasing prefix, then \(x\), then
+these levels. The sorted order and \eqref{eq:det} cut the ranges.
+In particular a prefix of partial sum \(R\) with one new part
+\(v\) and \(l\) positions still to come must satisfy
+\(R+(l+1)v\le 2H_k\). Each candidate occurs once, including
+when some of the last three values coincide.
+
+Let \(V_s,V_t\) be the binary vectors on the two levels in
+\(\{0,1\}^{p+1}\). Choose one anchor on each level. In lifted
+coordinates the two anchors project to a unimodular pair on
+the intercept and the \(y\)-bit. Subtract the corresponding anchor
+within each level, obtaining differences spanning a lattice \(E\)
+in the kernel of \((w,x)\). Integer elimination of the two anchor
+coordinates identifies
+\[
+       K_c/D_c\simeq\ker_{\mathbb Z}(w,x)/E .
+\]
+Thus \(E\) must have rank \(p\). For unit pairs count all masks
+at levels \(s-1,s+1,t-1,t+1\) with their prescribed \(y\)-bits.
+If two levels coincide the bits still distinguish the two masks.
+
+\subsection{What the dual test retains}
+
+For each prefix sum \(v\), record \(A_v\subseteq\mathbb F_2^p\),
+the characters constant on the \(p\)-bit masks of sum \(v\).
+For empty or singleton levels take the whole space. Each additional
+mask is compared with a previous one at that sum, intersecting
+with the annihilator of their bitwise difference. Masks with
+equal weights in distinct positions stay separate.
+
+A level \(j\in\{s,t\}\) is mixed if both prefix levels \(j\)
+and \(j-x\) occur. If neither is mixed the \(x\)-coordinate of
+every difference is zero, excluding full rank. Otherwise start
+with
+\[
+                   A=A_s\cap A_{s-x}\cap A_t\cap A_{t-x}.
+\]
+For a mixed level choose representatives \(a_j,b_j\) on prefix
+levels \(j,j-x\). A character \(\gamma\in A\) extends to
+\((\gamma,\eta)\) annihilating the differences at that level
+exactly when \(\eta=\gamma\cdot(a_j+b_j)\) in \(\mathbb F_2\).
+One mixed level fixes \(\eta\) uniquely. When both are mixed,
+intersect \(A\) with the annihilator of
+\(a_s+b_s+a_t+b_t\). The resulting set is in bijection with
+the annihilator of all differences, with no choice of anchor
+affecting the answer.
+
+If the modular rank is \(p-f\), this set has size \(2^{1+f}\).
+It contains the two distinct vectors \(0,w\bmod2\) since the
+prefix is primitive. For rational full rank, \(2^f\) divides the
+index of every choice of \(p\) independent differences relative
+to the primitive kernel. This follows from Smith normal form,
+or from reducing dependent rows modulo two and factoring out
+twos. Taking the anchors with the rows giving these differences
+in \eqref{eq:det} yields the necessary test
+\[
+                         T|A|\le 2H_k .
+\]
+In this formula \(A\) denotes the final intersection.
+This bound allows a binary rank defect in the exhaustive search.
+Discarding every such defect would prejudge the saturation test.
+
+\subsection{Final arithmetic and the two verification routes}
+
+Delete the \(x\)-coordinate in the differences. It is determined
+over \(\mathbb Q\) by the others. The projected full integer
+kernel is
+\[
+             \{v\in\mathbb Z^p:w\cdot v=0\pmod x\}
+\]
+of index \(x\) in \(\mathbb Z^p\). A greedy independent
+selection has projected determinant of magnitude \(a x\) for
+its basis index \(a\). All projected minors have entries of
+absolute value at most one and order at most seven. Thus their
+magnitudes are at most \(7^{7/2}<1000\). Elimination modulo 2003
+recovers exact full rank and the exact absolute determinant by
+taking the least absolute residue. Any pivot permutation changes
+only the sign.
+
+If \(a>1\), test the \emph{unprojected} differences modulo each
+prime divisor of \(a\). Full rank \(p\) at all these primes
+proves index one, since the index divides \(a\) and a prime divides
+it exactly when rank falls. Removing the \(x\)-coordinate in this
+last test could create a spurious defect at primes dividing \(x\).
+
+The source \texttt{novel.cpp} includes the following two routes.
+\begin{itemize}
+\item In \texttt{aggregate} mode, the search through nine uses
+the full bounds. At length ten it restricts to \(T\le110\),
+\(z\le42\) and full binary rank. These are discovery restrictions
+only. It verifies \(442\,119\) distinct ten-part shapes and every
+unit and lattice assertion directly. Table~\ref{tab:affine} and
+the published labelled count then certify completeness.
+\item In \texttt{full} mode the same loop at length ten uses
+\(H_{10}=144\), \(H_9=65\) and the necessary parity bound.
+The search rejects rationally dependent output by its projected
+rank test. A full-rank shape with a modular defect would trip
+an assertion. The reported totals are checked after the traversal.
+\end{itemize}
+Both routes use exact integer arithmetic. The \(2^p\) characters
+fit a 128-bit mask. For the length-ten search,
+\(S\le\lfloor7\cdot288/10\rfloor=201\), \(x\le65\), and the
+array of occupied prefix levels includes the entire queried range
+from \(-66\) to \(202\). The modular products fit signed 32-bit
+integers. Summary and incidence counts use unsigned 64-bit
+integers. At every active length the reported count is below a
+million, so even the bound of \(10!\,2^9\) labelled sections
+per shape times \(2^9\) incident vertices leaves the full-support
+sum below \(10^{18}\). The padding factors for shorter lengths
+are already included in this same per-shape bound.
+
+There is a shorter independent verification through length eight.
+Orient the last sign positively and let a one denote a negative
+sign on the first \(k-1\) coordinates. Enumerate every sorted
+prefix \(v\) within \eqref{eq:det} and every permitted last part.
+Keep the masks satisfying \(v\cdot x=T\). The lifted integer
+kernel projects injectively to the lattice
+\(v\cdot x=0\bmod T\), of index \(T\) because
+\(\gcd(v_1,\ldots,v_{k-1},T)=1\). Integer row elimination on
+all masks tests rank and this index without finite fields.
+The resulting eight-part list agrees with \cite[Table 2]{AD}.
+
+\section{Small certificates at eleven and twelve}
+
+\subsection{A missing class at height zero}
+
+Take the affine form
+\[
+      \ell(1,x)=-108+(11,15,18,20,22,23,24,27,30,36)\cdot x.
+\]
+The corresponding positive sign shape is
+\((10,11,15,18,20,22,23,24,27,30,36)\), after coordinate
+sign switches. Number bits from the least significant end.
+The complete tight masks are
+\[
+         218,\ 310,\ 361,\ 405,\ 557,\ 595,\ 688,\ 792,\ 836,\ 898 .
+\]
+For a direct check, split the weights into two lists of five.
+Match each of the 32 left subset sums with the right sums completing
+108, retaining every mask at a repeated sum. Appending mask 63
+gives an absolute lifted determinant of two. Its height is one,
+so the ten tight lifts are independent and \(j(c)=2\).
+The certificate can be checked using the recurrence
+\[
+       D_i(S)=\sum_{j\in S}(-1)^{|\{t\in S:t>j\}|}
+                         A_{ij}D_{i-1}(S\setminus\{j\}),
+       \qquad D_0(\varnothing)=1,\quad |S|=i,
+\]
+for the first \(i\) rows of the lifted matrix \(A\).
+
+Every tight mask meets positions \(4,5,9,10\) in even cardinality.
+Masks 63 and 234 both have height one and take opposite parities.
+They therefore represent the two classes at height one in the
+quotient by all tight lifts. Adding copies of a unit gives both
+classes at every strictly positive height. Exactly one class
+at zero is absent from nonnegative sums of oriented lifts.
+
+The file \texttt{weights.csv} supplies 80 distinct positive
+eleven-part shapes with the same phenomenon. The checker fixes
+the first sign positive, takes bits for negative signs and uses
+height \(T-\sum_{i=2}^{11}c_i x_{i-1}\). It finds ten tight
+lifts per shape, verifies an absolute determinant of two upon
+adding a unit, and searches linear characters modulo two killing
+the tight lifts. A character taking different values on two
+absolute-unit lifts separates their positive orientations as well,
+since changing sign preserves parity. Thus both classes occur
+at every positive height in every case.
+
+Equation~\eqref{eq:labels} gives \(2\,636\,424\,806\,400\)
+labelled sections in 844 ordinary orbits. Each has precisely one
+choice of the independent ten tight lifts, with the same missing
+class. These are certified lower bounds on the number of failing
+sections. Their validity requires no eleven-part census.
+
+\subsection{A saturated section with no unit}
+
+Take
+\[
+           \ell(1,x)=627-(14,24,32,44,79,95,133,186,189,191,194)
+                              \cdot x .
+\]
+The distinguished sign weight is \(73\). The tight masks are
+\[
+ 482,\ 700,\ 723,\ 847,\ 1231,\ 1335,\ 1364,\ 1417,\ 1594,\ 1633,\ 1670 .
+\]
+For a short check, the first four weights have subset sums
+\[
+ 0,14,24,32,38,44,46,56,58,68,70,76,82,90,100,114 .
+\]
+Any weight from 626 to 628 requires two or three of the last
+four positions. Three leave target residuals \(61,58,56,53\),
+so the middle three positions are then absent. With two late
+positions the possible middle sums are \(133,174,212,228\).
+Subtract these from the residual targets as follows.
+\[
+\begin{array}{r|rrrrr}
+ &252&250&247\ (\text{twice})&244&242\\ \hline
+133&119&117&114&111&109\\
+174&78&76&73&70&68\\
+212&40&38&35&32&30\\
+228&24&22&19&16&14
+\end{array}
+\]
+No residual has a neighbor in the low list. Exactly eleven masks
+hit 627 with multiplicity. Appending mask 444 gives height two
+and absolute determinant two. Appending mask 719 gives height
+three and absolute determinant three. Thus the tight lifts are
+independent and generate the full integer kernel. The oriented
+monoid has precisely one hole, at height one, since two and three
+generate every integer above one.
+
+Moving a tight vertex to the origin now gives a primitive binary
+\(10\)-by-\(11\) matrix with no unimodular binary last row. At
+all smaller dimensions a primitive binary matrix of corank one
+has such a last row by the unit exclusion below. Indeed its rows
+are tight for a primitive normal, the origin supplies the remaining
+affine anchor, and the absolute completion determinant equals
+the absolute height. No restriction is placed here on completion
+by a general integer last row.
+
+\section{The eleven-part exclusion of a missing unit}
+
+This section records the larger computer-assisted part of
+Theorem~\ref{th:census}. It uses the independent search archived
+with the research records of 19 December 2026. The search through
+ten and the small certificates above stand separately.
+
+For eleven active parts, choose ten independent tight signs and
+append the positive sign row. Set \(S'=aT\) as in
+\eqref{eq:det}. It suffices to cover \(T\le160\) by weights and
+\(S'\ge161\) by Gram matrices. The ranges can overlap. The second
+range includes every \(T\ge161\), even if no selected basis has
+index one.
+
+\subsection{The low range}
+
+A missing unit excludes a weight one by flipping a tight sign.
+Two parts differing by one must have opposite signs in some
+tight split, since always having equal signs imposes an independent
+linear equation. Exchanging opposite signs would then give a
+unit. Hence adjacent sorted differences are zero or at least two.
+
+Enumerate sorted prefixes of seven positive weights subject to
+these conditions and the sum bound 320, reserving the last chosen
+weight for each unassigned position. Starting with eleven twos,
+the first seven increments \(d_i\), relative to initial value
+two, cost \(\sum_{i=1}^7(12-i)d_i\le298\). Only \(d_1\) may
+equal one. This yields \(19\,780\,872\) prefixes before additional
+filters. An independent check is to sum the coefficients through
+degree 298 of
+\[
+        (1-X^{11})^{-1}
+        \prod_{j=5}^{10}\left(1+\frac{X^{2j}}{1-X^j}\right).
+\]
+
+If \(v\) positions remain outside a nonempty prefix, its gcd
+divides a nonzero normalized sign determinant of order \(v\).
+Indeed the tight signs project onto a spanning set on these
+positions. Choose \(v\) independent projections, reverse each
+if needed to fix the last sign positive, and use a constant
+and \(v-1\) negative-sign bits as columns. Modulo the prefix
+gcd this matrix annihilates the vector with entries \(-T\)
+and the indicated remaining weights. Those entries together
+with the gcd are coprime by the total-sum equation. Multiply by
+the adjugate. Thus the seven-weight gcd is at most two and
+the eight-weight gcd is one.
+
+Given \(j\) prefix weights, call an occupied prefix sum isolated
+if neither neighbor is occupied. Every level used by a tight split
+must be isolated. There are at most \(2^{10-j}\) possible suffix
+patterns with last sign fixed. Their representatives, together
+with within-level differences, must span ten dimensions.
+Consequently at \(j=7,8\) the differences must supply at least
+two and six dimensions respectively. Complementary prefix levels
+have the same difference span. At a central level the points
+pair about their center, so \(v\) points contribute at most
+\(\lfloor v/2\rfloor\) dimensions, also when a fixed point occurs
+after grouping equal weights. At other levels use \(v-1\).
+
+Repeated weights allow a necessary test in fewer dimensions.
+Map a mask to the counts in its \(r\) equal-weight runs. At most
+\(j-r\) dimensions are lost, so the eight-weight test still
+requires \(r-2\) dimensions after grouping. Sum the four largest
+eligible bounds and also test the span of all eligible differences
+after deleting a coordinate with nonzero weight. For \(r\ge3\)
+the minors of order \(r-2\) have absolute value at most
+\[
+              (r-2)^{(r-2)/2}\prod_{\nu=1}^r m_\nu <1009,
+              \qquad \sum m_\nu=8,
+\]
+by scaling each column by the inverse run size and using Hadamard.
+Thus the test modulo 1009 cannot lose a required minor.
+
+For the ninth weight \(x\), two isolated eight-weight levels must
+differ by \(x\), by the square projection used in
+\eqref{eq:levels}. Complete the last two weights by that formula.
+On the nine-weight levels the grouped differences must span
+\(r-1\) dimensions, requiring at least \(r+1\) grouped points and
+variation of each grouped coordinate within at least one level
+when \(r\ge2\). The case of a single run is excluded already by
+the prefix gcd and minimum weight. Rematerialize the actual masks,
+including separate positions of equal weight. Require variation
+in every bit and use the binary rank bound \(2^f T\le447\)
+for rank defect \(f\) relative to ten.
+
+The last rank test uses nine individual bits and the constant.
+Deleting the penultimate bit preserves rational rank. Each
+ten-square determinant is a binary determinant with a constant
+column and is bounded by the normalized order-ten sign bound
+\(144<1009\). The historical two-range calculation made
+\(226\,626\,979\) final rank tests, with no full-rank exception.
+That number is specific to the historical split, since its first
+range preceded the binary rank filter. The verification using
+the filter on every prefix must agree on coverage and exceptions.
+
+\subsection{The high range}
+
+Let \(B\) have the ten tight sign rows followed by the positive
+row. Negate columns so that each column has an even number of
+minus signs. For the new matrix \(C=B\operatorname{diag}(\epsilon)\)
+the column Gram matrix \(G=C^{\mathsf T}C\) has diagonal eleven,
+off-diagonal entries \(-9,-5,-1,3,7\), and
+\[
+             \det G=4^{10}(S')^2,\qquad
+             G\operatorname{diag}(\epsilon)(a c)=2S'\epsilon .
+\]
+The latter identity follows from \(B c=2T e_{11}\). The off-diagonal
+alphabet follows from even Hamming distance and nonsingularity.
+The last row of \(C\) is \(\epsilon^{\mathsf T}\).
+Thus each actual shape is among the positive integral solutions
+with sum \(2S'\), reduced by their gcd. We can include Gram
+matrices lacking sign realizations, since every returned positive
+candidate has a unit.
+
+For clarity we describe the exhaustive Gram traversal. Order the
+edge colors as \(-1,3,-5,-9,7\). Encode a new vertex by its
+base-five word of colors to earlier vertices, the newest predecessor
+most significant. Keep the lexicographically greatest sequence
+over simultaneous permutations of vertices. Every prefix of such
+an ordering is maximal on its own vertices. The colors from each
+later vertex to a fixed prefix have word at most that chosen for
+the next vertex, by interchanging them. Recursive comparison tries
+all tied choices, identifying vertices only when their transposition
+preserves all colors. Thus the traversal keeps at least one
+ordering of each relevant matrix.
+
+For a leading block of size \(j\) use
+\[
+  d_j=\frac{\det G_j}{4^{j-1}}=
+     \det\begin{pmatrix}4&\mathbf1^{\mathsf T}\\
+              \mathbf1&(G_j+J)/4\end{pmatrix},
+\]
+where \(J\) is the matrix of ones. The equality follows by
+eliminating the leading 4. The bordered matrix is integral and
+positive definite. Each further Schur diagonal is at most \(11/4\).
+Keep only blocks with \(d_j\ge161^2(4/11)^{11-j}\). If the next
+candidate gives \(d_{j+1}=E\) and \(F\) is the largest eligible
+one-vertex extension determinant through its word, each further
+diagonal before adjoining this candidate is at most \(F/d_j\).
+Hadamard on the Schur complement requires
+\[
+                      E F^{10-j}\ge161^2 d_j^{10-j}.
+\]
+This stronger check selects the next vertex only. A word failing
+it may still be used as a later vertex. Fraction-free elimination
+computes each determinant, checking the exact divisions.
+
+At size eleven require \(d_{11}=(S')^2\) in the search interval
+\(161\le S'\le550\), covering \eqref{eq:det}. For each retained
+matrix use the \(2^{10}\) choices of \(\epsilon\) up to overall
+sign. Inversion modulo \(65537\) is valid because the determinant
+is \(4^{10}(S')^2\). Positive coordinates summing to \(2S'\)
+are uniquely recovered from residues, since \(2S'\le1100\).
+Check the equation over the integers. Divide by the gcd \(g\)
+and test subset sums at \(S'/g\pm1\) for candidates with
+\(g\mid S'\), as every actual shape must have.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+\(S'\)&Gram types& Sign choices& Positive solutions & No unit\\
+\midrule
+161--220 &4,516,959&4,625,366,016&14,693,632&0\\
+221--550 &13,275&13,593,600&113,106&0\\
+\midrule
+Total&4,530,234&4,638,959,616&14,806,738&0\\
+\bottomrule
+\end{tabular}
+\caption{Independent archived high-range search. Entries count
+candidates with multiplicity. They cannot be read as counts of
+distinct positive shapes.}
+\label{tab:high}
+\end{table}
+
+The two required intervals now cover all cases. Together with
+the small certificates and the shorter-length computation, this
+finishes the computer-assisted proof of Theorem~\ref{th:census}.
+
+\section{An elementary family with growing index}
+
+The examples at eleven can be combined while keeping every weight
+positive. This construction uses only a single small certificate
+and illustrates a pitfall in multiplying indices.
+
+\begin{lemma}\label{le:joining}
+Let \(c,d\) be shapes with signed heights \(\ell_c,\ell_d\).
+Take coprime positive integers \(r,s\). Suppose the only
+nonzero local height pairs attained by a tight sign of
+\(C=(rc,sd)\) are \((s,-r)\) and its negative, each with a
+unique sign pair. Then \(C\), after sorting, is a shape and
+\[
+                 K_C/D_C\simeq K_c/D_c\oplus K_d/D_d .
+\]
+\end{lemma}
+
+\begin{proof}
+The two local blocks in \(\Lambda\) must have the same parity.
+On \(K_C\), the pair of heights is \(t(s,-r)\) with integer
+\(t\) by coprimality. The unique positive crossing supplies
+\(t=1\). Subtracting multiples of it identifies \(K_C/D_C\)
+with the quotient at \(t=0\) by pairs of local tight signs.
+Indeed the other nonzero crossing is its negative.
+
+The subgroup generated by pairs of tight signs is exactly the
+same-parity part of \(D_c\oplus D_d\). In either block any even
+element of the tight lattice is generated by differences of
+tight signs, since negatives are available. Such differences
+lift by using one common anchor in the other block. One pair
+of anchors accounts for the odd parity. The quotient of the
+same-parity part of \(K_c\oplus K_d\) by this subgroup maps
+bijectively to the asserted direct sum, since either parity can
+be changed by a local tight sign without changing the class.
+Finiteness gives full rank, and \(C\) is primitive.
+\end{proof}
+
+Take \(c=(1,2,2,6,6,9,16,18,23,26,31)\) from the 80 certificates.
+Its half-total is 70. Height 69 occurs just once because exactly
+one part is one. Define
+\[
+        C_1=c,\qquad C_{n+1}=(T_n c,69 C_n),\qquad
+        T_n=70\cdot139^{n-1}.
+\]
+Here \(T_n\) is the half-total of \(C_n\), congruent to one modulo
+69. The second block of a crossing has absolute height \(T_n\),
+attained uniquely in either orientation. The lemma now yields
+\[
+             K_{C_n}/D_{C_n}\simeq(\mathbb Z/2)^n
+             \quad\text{in length }11n.
+\]
+
+Uniqueness matters. For \(C=(70c,c)\) the first block meets
+the other at height one. Both classes there occur, whereas the
+opposite extreme of the second block is unique. Subtracting
+two crossings kills the first \(\mathbb Z/2\) factor of the
+zero-level quotient. All crossing differences have second block
+zero after their signs are aligned, so the second factor survives.
+The actual index is two, although multiplying the two indices
+without the uniqueness check would give four.
+
+\section{Verification and limits}
+
+\subsection{Which calculations carry the conclusions}
+The accompanying evidence distinguishes arithmetic controls from
+archived traversals. The short independent integer enumeration through
+length eight and the 80 positive certificates ran again for this
+edition. One earlier certificate reader mixed bytes and text.
+The included version decodes the lines correctly, and its fresh
+output agrees byte for byte with the corrected archived run.
+
+The length-ten record used the aggregate route. Its final
+\(448\,691\,419\,804\,586\) labelled hyperplanes and
+\(3\,899\,720\) ordinary orbits agree with Rambau's Table~5
+\cite{Rambau}. The field \texttt{unresolved} in that output counts
+27 failures of an auxiliary greedy search for a basis through
+a specified vertex. Those tests follow the full-lattice modular
+rank test. No assertion of the existence of such a greedy basis
+is used in Theorem~\ref{th:census}.
+
+For length eleven the retained low-range run stopped before
+testing prefix \(3\,276\,800\). The continuation explicitly
+starts with that prefix and ends at \(19\,780\,872\). The combined
+counters and all 136 high-range histogram rows pass the audit
+in \texttt{recorded.py}. This script also recomputes the padded
+counts from the aggregate file and rejects six changed records.
+The existence assertions have short direct checks. The exclusions
+still depend on the documented exhaustive algorithms and records.
+A digest authenticates consistency with the supplied files only.
+
+\subsection{Reproduction}
+In a fresh computational workspace with assertions enabled, use
+\texttt{sh census.sh aggregate} or \texttt{sh census.sh full}.
+The former uses the published nine-cube count, the latter uses
+the determinant bounds alone. The \texttt{small} option stops
+after the eight-cube. For the 80 independent positive certificates
+place \texttt{weights.csv} beside \texttt{sections-v2.py} and run
+\texttt{python3 -IB sections-v2.py}. The arithmetic uses a subset
+recurrence for the determinants and a separate parity character
+for the index-two classes.
+
+For the larger exclusion place the two archived C++ sources
+\texttt{resume.cpp} and \texttt{full.cpp} beside
+\texttt{eleven.py} and run \texttt{python3 -IB eleven.py both}.
+The driver checks the source digests, actual terminal states,
+prefix counters and the high-range histogram. A low-range CPU
+guard precedes testing the reported prefix, so a continuation
+begins with that same prefix. A partial run alone gives no
+completeness conclusion. The historical enumeration and its
+companion checks constitute computer-assisted evidence. The
+small examples admit independent exact verification without
+this search.
+
+The rank condition also occurs in fixed-basis irreducibility
+questions for multiqubit configurations \cite[eqs.~16--20]{J}.
+A positive dependence on a fixed list is support-minimal exactly
+when the kernel of its column matrix has dimension one. A second
+independent dependence would allow movement to the boundary of
+the positive orthant. This is a correspondence of sign-matrix
+conditions. It asserts no classification of quantum states.
+
+The complete count of eleven-part shapes is a more demanding
+problem than excluding missing units. A relaxed Gram solution need
+not come from a sign matrix, and even realizable matrices can
+repeat a shape. Neither the 80 positive certificates nor the
+exclusion in Table~\ref{tab:high} alone proves completeness of
+a list of nonsaturated shapes at eleven.
+
+\begin{thebibliography}{99}
+\bibitem{AD}
+R. Arratia and S. DeSalvo.
+\href{https://doi.org/10.1007/s00026-013-0176-7}{On the singularity
+of random Bernoulli matrices --- novel integer partitions and lower
+bound expansions}. \emph{Annals of Combinatorics} 17 (2013), 251--274.
+\href{https://arxiv.org/abs/1105.2834}{Preprint and enumeration tables}.
+
+\bibitem{A270638}
+S. DeSalvo. \href{https://oeis.org/A270638}{OEIS A270638},
+number of novel integer partitions with \(n\) parts.
+
+\bibitem{A271364}
+N. Fox. \href{https://oeis.org/A271364}{OEIS A271364},
+number of novel integer partitions whose parts sum to \(2n\).
+
+\bibitem{J}
+M. Johansson, M. Ericsson, K. Singh, E. Sj\"oqvist and M. S. Williamson.
+\href{https://arxiv.org/abs/1202.0716}{Topological phases and
+multiqubit entanglement}. arXiv:1202.0716.
+
+\bibitem{Rambau}
+J. Rambau. \href{https://arxiv.org/abs/2607.05967v2}{Symmetric
+lexicographic symmetric-subset reverse search for the enumeration
+of circuits, cocircuits, and triangulations up to symmetry}.
+arXiv:2607.05967v2.
+\end{thebibliography}
+
+\end{document}

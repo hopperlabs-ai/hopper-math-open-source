@@ -1,0 +1,377 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-12.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Determinant lines and cycle indices on powers of finite covering Jacobians},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont INTEGRAL CYCLES\quad / \quad \textbf{G27}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Determinant lines and cycle indices on powers of finite covering Jacobians}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Determinant lines and cycle indices on powers of finite covering Jacobians\par}
+\separator
+\kicker{Abstract}
+A finite cover gives a word of local eigenarguments for each irreducible deck representation. We compare the resulting Fermat line in both directions with a multiplicity determinant in the homology of the covering Jacobian. Away from the primes dividing the group order the maps identify the two integral lattices. For very general covers in the large-monodromy range this gives a formula for the annihilator of the integral Hodge quotient on each power of the Jacobian. The formula stabilizes after finitely many powers. Its input consists of individual cycle ideals on Fermat varieties.
+\kicker{Scope of the result}
+The line comparison applies at any base genus. Part II states the genus bounds for passing from invariant tensors to all Hodge classes, and gives an equivalence with a family of Fermat questions already for cyclic covers over genus four. The criterion still requires the actual ideals of the surviving words. Part III computes a six-column example where generation modulo two and enumeration of every residue class occur at different powers.
+\kicker{A point to check}
+A virtual representation identity alone gives no index calculation. Check the matrix units in Part I, the divided contraction there, and the separation of determinant slots in Part II, §5. The equality of annihilators uses these operations in both directions. Only the reduction to finitely many residue classes invokes the additional tensor-square argument of G09, Part IV, §10.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · A branch formula with an integral inverse}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · Integral Hodge classes on all powers of the Jacobian}\par}
+{\small\sffamily\hyperlink{entry3}{Part III · A nonabelian example with two slot multiplicities}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · A branch formula with an integral inverse}
+\subsection{1. The determinant of a multiplicity space}
+
+Let \(q:C\to B\) be a finite connected Galois cover of smooth projective complex curves, group \(G\) of order \(D\). Set \(J=J(C)\). Fix positively oriented local generators \(b_j\), with the convention that the deck action is on the left and monodromy on the labeled fiber acts on the right. Use a number field \(E\supseteq\mathbb Q(\mu_D)\) splitting the representations, and \(R=\mathcal O_{E,\mathfrak p}\) at any prime away from \(D\). For an absolutely irreducible representation \(\rho\) choose a stable lattice \(V_\rho\) over \(R\). Put
+\fitmath{H=H_1(C,R),\qquad M_\rho=\operatorname{Hom}_{RG}(V_\rho,H),
+            \qquad n_\rho=\operatorname{rank} M_\rho .}
+ Give \(V_\rho\) type \((0,0)\). Choose a member \(v\) of a basis of \(V_\rho\). Evaluation at it embeds \(M_\rho\) as a direct summand in \(H=H_1(J,R)\). Write \(\mathcal D_\rho(v)\subset H_{n_\rho}(J,R)\) for the top exterior line there. We use homology via Poincaré duality when applying a correspondence.
+
+Form the multiset
+\fitmath{\beta_\rho=\coprod_j
+   \{\,x\in\mathbb Q/\mathbb Z\setminus\{0\}:
+                 \exp(2\pi i x)\text{ occurs in }\rho(b_j)\,\},       \qquad(1)}
+ with eigenvalue multiplicities. Its sum is zero by the surface relation after taking determinants. Let \(M\) be any common multiple of the inertia orders dividing \(D\). A nonempty multiset gives the Fermat line \(L_{\beta_\rho}\) at level \(M\) in degree \(d_\rho=|\beta_\rho|-2\), as in the Fermat operations (G09, Part III). An empty multiset gives the unit on a point, \(d_\rho=0\). The unramified case needs no Fermat variety.
+
+\textbf{Theorem 1.} There are mutually inverse \(R\)-linear maps on the indicated lines given by algebraic correspondences with \(R\) coefficients,
+\fitmath{L_{-\beta_\rho}\big((d_\rho+n_\rho)/2\big)
+                           \ \simeq\ \mathcal D_\rho(v).           \qquad(2)}
+ Dually the determinant of the evaluation-dual cohomology space \(M_\rho^\vee\) corresponds to \(L_{\beta_\rho}((d_\rho-n_\rho)/2)\). For the dual subspace use a choice \(w\in V_\rho^\vee\) with \(w(v)=1\), as in §5. The orientation in (2) uses the \(G\)-action by pushforward on homology. The twists are integers. For example, the cellular Euler characteristic gives \(n_\rho=(2g(B)-2)\dim V_\rho+|\beta_\rho|+2\dim V_\rho^G\). One obtains it by removing the branch points, adding the permutation modules on their inverse images, and accounting for the two trivial end groups.
+
+As an orientation check take \(y^3=x(x-1)\) over \(\mathbb P^1\), with \(\chi(y\mapsto\zeta_3 y)=\zeta_3\). The three displacements give \(\beta=(1/3,1/3,1/3)\) and \(n=d=1\). The holomorphic differential \(dx/y^2\) has pullback character \(\chi\). The corresponding pushforward homology has type \((-1,0)\), as does \(L_{-\beta}(1)\). Using \(L_\beta(1)\) would give \((0,-1)\).
+
+\textbf{Consequences.} On any product of copies of \(J\), a tensor of these determinants, including repetitions and dual choices on separate factors, has exactly the same obstruction to algebraicity over \(R\) as its concatenated signed branch word, with the corresponding Tate twist. In fact the comparison identifies the two submodules of algebraic classes inside the lines. Both remain inverse after tensoring with any further smooth projective factor. The statement includes products in which individual determinants have odd rank or are unbalanced. For a Tate product the test is equation (1) of the Fermat operations (G09, Part III) on the entire word. A non-Tate line still has the comparison. The map does not assert it is a cycle.
+
+For a self-dual representation (1) consists of opposite pairs. The order-two letter occurs evenly by the sum condition. Its determinant is therefore algebraic at every prime away from \(D\), including the symplectic representation case. The same conclusion holds for all \(\rho\) if the conjugacy classes of the \(b_j\) occur with the same multiplicities as their inverse classes. More generally one may cancel letters across different representations or use any available Fermat theorem on the residual words.
+
+\textbf{Context.} The rational strategy of resolving multiplicities by integral virtual induction and cancelling negative summands is in \href{https://rstation.ai/problems/hodge_conjecture/papers/40}{rStation 40, §§4 and 8}. See also \href{https://rstation.ai/problems/hodge_conjecture/papers/66}{rStation 66, §2} for the inertia refinement and \href{https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Abelian-covers-Gale-correspondences-and-the-Hodge-conjecture-for-powers-October-6-2026/paper.pdf}{OpenAI, Lemma 3.4} for the cyclic determinant construction. There is an important difference between integer coefficients in a representation-ring identity and unit indices in Betti lattices. Our arguments below address the latter, identify one branch line independent of an induction formula, and give a converse on the chosen summands. For related determinant-of-periods formulas see \href{https://arxiv.org/abs/1403.4105}{Fresán}. We claim neither a new period formula nor a Chow-level inverse.
+
+\subsection{2. The integral splitting}
+
+Take stable \(R\)-lattices for all irreducibles. They exist by taking the \(G\)-span of a lattice and are free over this discrete valuation ring. We have
+\fitmath{RG \ \simeq\ \prod_\rho\operatorname{End}_R(V_\rho),
+       \qquad H=\bigoplus_\rho V_\rho\otimes_R M_\rho .          \qquad(3)}
+ Indeed in lattice bases the element \(\frac{\dim V_\rho}{D}\sum_g \rho(g^{-1})_{ji}\,g\) gives the matrix unit \(E_{ij}\) in the indicated block and zero elsewhere by ordinary Schur orthogonality. All coefficients lie in \(R\). The map is injective after passage to the fraction field, hence before it. The decomposition of any \(R\)-free representation follows by applying these matrix units. In particular two such representations that are isomorphic over \(E\) are already isomorphic over \(R\), by the ranks of their free multiplicity modules.
+
+Choose \(V_{\rho^\vee}=V_\rho^\vee\) for a paired calculation, using a separate copy for a self-dual representation if convenient. The intersection pairing on \(H\) is perfect and \(G\)-invariant. On two paired blocks it is evaluation on the representation lattices times a perfect pairing
+\fitmath{M_\rho\otimes M_{\rho^\vee}\longrightarrow R(1).
+                                                                    \qquad(4)}
+ This follows from (3) or by testing the matrix units. For a self-dual lattice an isomorphism to its dual exists by (3), and its symmetry type is the one over the fraction field. The multiplicity form has the opposite symmetry type. All matrix-unit placements, projections, isomorphisms of multiplicities induced by \(G\)-module maps, and pairings here respect Hodge types after their indicated twists at \textbf{every} embedding of \(E\). In fact \(G\) acts by algebraic maps, and coefficients on the representation factors have weight zero.
+
+\subsection{3. The signed induction and its word}
+
+By the integral Brauer induction theorem for complex characters, and (3), we can choose an actual isomorphism of lattices
+\fitmath{\bigoplus_{i\in I_+}\operatorname{Ind}_{H_i}^G\chi_i
+       \ \simeq\ V_\rho\ \oplus\
+          \bigoplus_{i\in I_-}\operatorname{Ind}_{H_i}^G\chi_i ,   \qquad(5)}
+ where \(H_i\le G\), the \(\chi_i\) are one-dimensional, and repetitions are listed separately. For the integral character theorem see Serre, \emph{Linear Representations of Finite Groups}, Chapter 10, on Brauer induction. Equality of characters can be read over \(E\) since the fields split. Put
+\fitmath{C_i=C/\ker\chi_i,\quad B_i=C/H_i,\quad J_i=J(C_i),\quad
+ T_i=H_1(C_i,R)_{\chi_i}.}
+ The displayed eigenspace uses pushforward. Frobenius reciprocity identifies it with the multiplicity of the induced representation in \(H\). Indeed the transfer on homology identifies the quotient curve with \(\ker\chi_i\)-invariants after inverting \(|\ker\chi_i|\). Pullback and norm on Jacobians have composites the degree and the group sum, including for branched quotients. Under the character projector the inverse character supplies a perfect dual by intersection. Applying the multiplicity functor to (5) gives
+\fitmath{P=\bigoplus_{I_+}T_i\simeq M_\rho\oplus U,
+                      \qquad U=\bigoplus_{I_-}T_i .                 \qquad(6)}
+ Write \(r=\operatorname{rank}U\). On \(X=\prod_{i\in I_+\cup I_-}J_i\) the input determinant will be
+\fitmath{\det P\ \otimes\ \det\big(U^\vee(1)\big)
+                       \ \subset H_{n_\rho+2r}(X,R).               \qquad(7)}
+ Use \(\chi_i\) for a positive occurrence and \(\chi_i^{-1}\) for a negative one.
+
+For the cyclic cover \(C_i\to B_i\) let \(\gamma_i\) list the nonzero arguments of \(\chi_i\) on its branch displacements. Use the convention \(\gamma_i=\varnothing\) if unramified or trivial. The determinant isometry §§1--6 (G08, Part I), with the phase construction (G08, Part II), supplies each positive input homology line from \(L_{-\gamma_i}\), and each negative one from \(L_{\gamma_i}\), by a unit map. The sign is dual to the map from degree-one cohomology of pullback character \(\chi_i\). For a trivial character use the fundamental class of the quotient Jacobian. For étale nontrivial characters the canonical sheets supply a unit, and rank zero uses the exterior unit. Thus (7) is supplied integrally by the word \(-\gamma\), where
+\fitmath{\gamma=\coprod_{I_+}\gamma_i\ \sqcup\
+                                  \coprod_{I_-}(-\gamma_i).}
+ All required Fermat levels divide \(M\), since an intermediate inertia generator is a power of a conjugate of \(b_j\). To compare this word with (1) we need a local calculation.
+
+\subsubsection{3.1. Eigenvalues on one coset cycle}
+
+For \(H\le G\), linear \(\chi\), take a cycle of right multiplication by \(b\) on \(H\backslash G\). With representative \(Hx\) and length \(k\), its local displacement has \(\chi(x b^k x^{-1})=\exp(2\pi i z)\). The induced representation on this cycle is a weighted permutation matrix with eigenarguments
+\fitmath{(z+j)/k,\qquad 0\le j<k.                 \qquad(8)}
+ Indeed use the corresponding left cosets with representative \(x^{-1}H\) in induction, on which \(b^k\) acts by that scalar. These cycles are the points over the given branch value in the intermediate base. If \(z\ne0\), the order of \(z\) divides \(\operatorname{ord}(b)/k\).
+
+In the group on nonzero letters with opposite pairs cancelled, also set the order-two letter to zero temporarily. The sum of the letters in (8), omitting zero, equals the letter \(z\) modulo algebraic distribution relations. For \(z=0\) this follows from opposite pairing. For \(z\ne0\) use the distribution lemma, §3 (G09, Part IV) for
+\fitmath{\coprod_{j=0}^{k-1}[(z+j)/k]\ \sqcup\ [-z]\
+                     \sqcup\ \begin{cases}[1/2]&k\text{ even},\\
+                                      \varnothing&k\text{ odd}.
+                               \end{cases}                        \qquad(9)}
+ Here brackets are single letters. Both signs of (9) have algebraic generators at every prime in question. For \(k=1\) only pair cancellation is needed. Each word used has zero sum in \(\mathbb Q/\mathbb Z\).
+
+\subsubsection{3.2. Independence from the induction identity}
+
+The spectra of the two sides of (5) coincide on each \(b_j\). Apply (8)--(9) cycle by cycle. The concatenation of \(\beta_\rho\) and \(-\gamma\) is a sum of the relations (9) and opposite pairs, up to order-two letters. It has sum zero in \(\mathbb Q/\mathbb Z\) because both whole words do. Hence the remaining number of order-two letters is even. By cancellation and concatenation (G09, Part III) the word \(\beta_\rho\sqcup(-\gamma)\) and its negative are algebraic with unit generators.
+
+Undo the joins. A generator in \(L_{\beta_\rho}\otimes L_{-\gamma}\) is a correspondence from \(L_{-\beta_\rho}\) to \(L_{-\gamma}\) with unit coefficient, by the perfect opposite pairing. Its negative-word counterpart gives the inverse up to a unit. This argument compares the lines even if each has nondiagonal Hodge type. Projectors can be placed on the Fermat side to kill every other summand. The same reasoning applies when a word is empty. In particular rank zero in (2) need not be omitted from the calculation.
+
+\subsection{4. A contraction with no factorial cost}
+
+Here is a useful general version. In (6)--(7), let \(A\) be any abelian variety and let
+\fitmath{f:M_\rho\longrightarrow H^1(A,R)(1)}
+ be an \(R\)-linear map respecting Hodge types at every embedding. The Hodge condition is imposed coefficient by coefficient. It may be a linear combination with formal scalar variables of several such maps. There is a correspondence from the input (7) to \(H^{n_\rho}(A,R)\) giving the top exterior power of \(f\) times a unit, with Tate shifts. Each formal coefficient is separately realized over \(R\).
+
+To prove this, use a mixed degree-two class \(T\) on \(X\times A\) with two sorts of terms. Between the positive and negative factors use the projection \(P\to U\) and the perfect pairing with \(U^\vee(1)\). Between the positive factors and \(A\) use \(P\to M_\rho\xrightarrow f H^1(A,R)(1)\). These prescriptions extend by zero using the direct summands in degree one. In bilinear form language the second term evaluates \(f\) on homology of \(A\). The first term pairs two homology inputs. Both are of divisor type at every embedding.
+
+Every divided power \(T^{[a]}=T^a/a!\) is algebraic over \(R\). Indeed each coefficient of each mixed component is an \(R\)-linear combination of integral mixed \((1,1)\) classes by §1 of the Fermat operations (G09, Part III). For an integral mixed class on \(J_i\times A'\) the normalized line bundle is pulled back from the Poincaré bundle on \(J_i\times\widehat J_i\) by a homomorphism from \(A'\) to \(\widehat J_i\). To see this, subtract the two restrictions at the origins and use the universal property of the dual abelian variety. The mixed Poincaré class is the addition pullback of a principal Jacobian theta class minus its two pullbacks, after identifying the dual by the polarization. Theta divided powers are integral algebraic by the Poincaré formula for symmetric powers of the curve. The divided multinomial identity now proves the assertion for \(T\) and each formal coefficient. This is why a Jacobian input suffices even for targets without a known minimal class.
+
+For a generator \(Z\) of (7) act by
+\fitmath{p_{A*}\big(p_X^*\operatorname{PD}(Z)
+                         \smile T^{[n_\rho+r]}\big).                \qquad(10)}
+ This expression is an operation by a cycle regardless of whether \(Z\) is itself algebraic. Choose bases adapted to (6), with dual coordinates \(x_1,\ldots,x_n,y_1,\ldots,y_r\) on \(P\), \(n=n_\rho\), and \(z_1,\ldots,z_r\) on the last space in (7). In those coordinates the relevant part of \(T\) is
+\fitmath{\sum_{a=1}^n x_a\wedge f(e_a)
+                         +\sum_{b=1}^r y_b\wedge z_b .}
+ The displayed two-forms are decomposable and square to zero. Its divided power of order \(n+r\) is their product, with no integer coefficient. Evaluation on \(Z\) leaves \(\bigwedge_a f(e_a)\) times a unit and an ordering sign. This proof works for all \(n,r\), including either zero. A prescribed coefficient of a formal polynomial is obtained by the multinomial formula on cycles. This avoids interpolation at points of a residue field. In particular, if the formal parameter has degree at least the size of the residue field, extracting its coefficient still costs no denominator.
+
+For \(A=J\), take \(f\) to be evaluation at \(v\) followed by the principal intersection identification \(H_1(J,R)\simeq H^1(J,R)(1)\). On a Jacobian the inverse from this exterior cohomology image to its homology image is also algebraic over \(R\). The mixed Poincaré class to the power \([n]\) gives the forward map from \(H_n\) to \(H^n\) up to sign, and the complementary power \([2\dim J-n]\) gives its inverse up to sign. This follows in dual exterior bases by taking complementary minors of a unimodular alternating matrix, or by the degreewise Fourier calculation (G03, Part I). Thus (10) lands, after this last exchange, in \(\mathcal D_\rho(v)\) with unit coefficient. The total shift in (2) follows from weights.
+
+\subsection{5. The inverse}
+
+Compose §3 with §4 and project the input to \(L_{-\beta_\rho}\). For the representation \(\rho^\vee\), take \(w\in V_\rho^\vee\) with \(w(v)=1\), and repeat the construction using \(w\), this time ending in \textbf{cohomology} \(H^{n_\rho}(J,R)\) before the last exchange. The source line for this second correspondence is \(L_{\beta_\rho}\). The resulting cohomology generator evaluates by a unit on \(\mathcal D_\rho(v)\), since (4) is perfect and exterior evaluation gives its determinant. The transpose of the second correspondence therefore maps \(\mathcal D_\rho(v)\) to a generator of \(L_{-\beta_\rho}\). Its image there is pure because we projected the input of the second correspondence. Rescale by the inverse of the composite unit. For a dimension check, if \(h=\dim J\), the first correspondence from the Fermat variety to \(J\) ending in homology has codimension \(h+(d_\rho-n_\rho)/2\). The second, ending in cohomology, has codimension \((d_\rho+n_\rho)/2\). Transposition therefore gives precisely the required reverse shift. This gives both inverse identities on the lines and proves Theorem 1. The proof works also for self-dual representations and does not require a choice of algebraic generator of either line in advance.
+
+\subsection{6. Interpretation and scope}
+
+\begin{itemize}
+\tightlist
+\item
+  For a list of branch matrices, (1) uses eigenvalues with multiplicity and discards fixed directions. There is no need to construct a specific Brauer induction table to identify the remaining Fermat problem.
+\item
+  For a tensor of determinants algebraic via this method, one may simultaneously use a different \(f\) in each block in (10), or keep some outputs in homology. Take the product of the correspondences before applying it to the joint class. This works when individual determinants are not Hodge. See Part II, §§3--5.
+\item
+  The proof identifies \textbf{intersections with rank-one Betti summands}. In particular a unit isomorphism is stronger than the assertion that a nonzero multiple survives. It gives no assertion about the full lattice at primes dividing \(D\). The argument uses the algebraic distribution words (9). If that input is set aside, §§2--4 still give the comparison with the signed intermediate cyclic words by the same proof, and §5 gives the inverse by using the dual induction identity.
+\end{itemize}
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · Integral Hodge classes on all powers of the Jacobian}
+\subsection{1. The finite test}
+
+Fix a connected finite Galois cover \(q:C\to B\) of smooth projective complex curves with group \(G\), \(D=|G|\), and put \(J=J(C)\). Let \(S=\mathbb Z[1/D]\). We give a finite test for the integral Hodge conjecture with coefficients in \(S\) on \textbf{all powers of \(J\)} in a range of base genera. There is also an exact formula for the annihilator of the cycle cokernel on each power. The test uses the spectra of the local generators on irreducible representations. It allows arbitrary finite groups and arbitrary ramification.
+
+Write \(r=\max_{\rho\in\operatorname{Irr}(G)}\dim \rho\). For the main family statement take a very general point of any component with the specified topological data and assume
+\fitmath{\begin{array}{ll}
+       g(B)\ge2r+2 & \text{for an étale cover},\\
+       g(B)>\max(2r+1,r^2) & \text{for a branched cover}.
+ \end{array}                                                       \qquad(1)}
+ Only §2 uses this hypothesis. On an arbitrary fiber replace \(Q\) in the formula by the intersection of the integral Hodge lattice with the invariant space specified in §2, modulo its intersection with the cycle image.
+
+For a Fermat level \(M\mid D\) divisible by the inertia orders use the branch words (Part I) \(\beta_\rho\). Take \(M=1\) in the étale case with all words empty. Choose one representation \(\rho\) from each pair of non-self-dual irreducibles having nonzero multiplicity in \(H_1(C)\), giving a set \(I\). Use \(e_\rho=\dim\rho\), and let \(n_\rho\) be the multiplicity. Define the integer matrix and the lattice
+\fitmath{\begin{aligned}
+     W_{u\rho}&=\sum_{x\in\beta_\rho} M(2\{ux\}-1),
+                           \qquad u\in(\mathbb Z/M)^\times ,\\
+     K&=\ker\big(W:\mathbb Z^I\to\mathbb Z^{\varphi(M)}\big).
+ \end{aligned}                                                       \qquad(2)}
+ Use a zero matrix for empty branch data. For \(z\in\mathbb Z^I\) form a word \(T_z\) by taking \(|z_\rho|\) copies of \(\operatorname{sgn}(z_\rho)\beta_\rho\) whenever \(z_\rho\ne0\). Each word sums to zero modulo one. For \(z\in K\) the whole word has diagonal Hodge type at every embedding, by the Fermat type formula (G09, Part III). Define
+\fitmath{b(z)=\max_{\rho\in I}\left\lceil
+                           |z_\rho|/e_\rho\right\rceil,           \qquad(3)}
+ with the maximum of an empty set taken as zero.
+
+Work at any prime of a splitting number field \(E\supseteq\mathbb Q(\mu_D)\) away from \(D\), with local ring \(R=\mathcal O_{E,\mathfrak p}\). For the free line \(L_{T_z}\) of the word put
+\fitmath{\mathfrak a(z)=\{c\in R:\ c L_{T_z}\ \text{is represented by cycles over }R\}.
+                                                                    \qquad(4)}
+ For an empty word this ideal is \(R\). We allow the zero ideal. For any smooth projective \(X\) write \(Q(X)\) for the sum over all degrees of its integral Hodge groups modulo the image of the integral cycle class map. In our applications the cohomology is torsion free.
+
+\textbf{Theorem 1.} Under (1), for every \(s\ge1\),
+\fitmath{\boxed{\displaystyle
+        \operatorname{Ann}_R\big(Q(J^s)\otimes R\big)
+              =\bigcap_{\substack{z\in K\\ b(z)\le s}}\mathfrak a(z).}    \qquad(5)}
+ The ideals \(\mathfrak a(z)\) depend only on \(z\bmod 2K\). If \(c\in K/2K\), let \(b(c)\) be the minimum of (3) over its representatives. Then the right side stabilizes for
+\fitmath{s\ge\max\{1,\max_{c\in K/2K} b(c)\}.           \qquad(6)}
+ For the \textbf{vanishing} of all the cokernels over \(S\) it suffices to test a basis of \(K/2K\). Equivalently it suffices to test one power \(J^s\) with \(s\ge1\) such that the reductions of the \(z\in K\) of bound \(b(z)\le s\) span \(K/2K\). These bounds are effectively finite. A lattice basis comes from integer elimination, and for (6) all binary combinations of that basis already give an upper bound.
+
+Here each test asks for the actual cycle ideal in (4). Finiteness concerns the number of such geometric questions and gives no algorithm for constructing the required cycles.
+
+A different version that uses no tensor-square lemma is valid with a \(\mathbb Z\)-basis of \(K\) and both signs. Equation (5) itself uses no tensor-square lemma.
+
+\textbf{Corollary 2.} Under (1), \(Q(J^s)\otimes S=0\) for every \(s\) in each of the following cases.
+
+\begin{itemize}
+\tightlist
+\item
+  The cover is étale, or the inertia conjugacy classes occur with their inverse multiplicities. This includes all real groups, meaning groups in which every element is conjugate to its inverse.
+\item
+  \(W\) has independent columns over \(\mathbb Q\).
+\item
+  After cancelling opposite eigenarguments in each \(\beta_\rho\), every remaining letter has order \(l\) with the following property. In \(\{p\text{ odd prime}:p\mid l\}\cup\{4:4\mid l\}\), every pair of distinct elements has product in \(\{12,15,20,21,28,33,39\}\). In particular arbitrary mixtures of prime-power and twice-prime-power inertia orders are allowed. The criterion is on individual eigenvalues and allows larger inertia orders.
+\item
+  More generally, it suffices for that letter criterion to hold after cancellations in a collection of \(T_z\) giving the basis test of Theorem 1.
+\end{itemize}
+
+In these cases the same conclusion holds on products of intermediate Jacobians, connected Pryms of intermediate covers, and symmetric powers of the quotient curves, together with any powers of \(J\). The last assertion also holds whenever the test succeeds by other means.
+
+The common-level hypotheses of the third case can be weakened as shown in the distribution article (G09, Part IV). For the subcase \(\varphi(M)\le4\), an independent short proof uses only divisors on products of curves and Fermat operations, §4 (G09, Part III). The étale abelian article (G02, Part I) reaches lower genera for those groups. The rational results for finite-cover Jacobians in \href{https://rstation.ai/problems/hodge_conjecture/papers/40}{rStation 40} and the \href{https://rstation.ai/problems/hodge_conjecture/papers/66}{inertia refinement} are relevant precedents. Our argument concerns integral indices away from the deck primes. It assumes no global CM Hodge conjecture.
+
+\subsection{2. Which Hodge tensors must be generated}
+
+Use the integral decomposition (Part I) on \(H_1(C,R)\) and its dual on \(H^1(J,R)\). Set \(V=M_\rho^\vee\) in one block. There are \(e_\rho\) copies of \(V\) per Jacobian. For a non-self-dual pair write \(U=M_{\rho^\vee}^\vee\), the dual of \(V\) up to a Tate twist by the perfect pairing. Trivialize Tate lines in the exterior algebra, keeping their bidegrees in mind.
+
+Over the fraction field take the product \(\mathcal G\) of the following groups, acting independently and diagonally on the copies.
+
+\fittable{\begin{tabular}{@{}lc@{}}\toprule
+Representation on the deck side & Multiplicity group\\\midrule
+Orthogonally self-dual & \(\operatorname{Sp}(V)\)\\
+Symplectically self-dual & \(\operatorname{SO}(V)\)\\
+One representative of a non-self-dual pair & \(\operatorname{SL}(V)\), acting contragrediently on \(U\)\\
+\bottomrule\end{tabular}}
+
+Omit rank zero. On the self-dual blocks the multiplicity rank is even. Indeed complex conjugation exchanges the two Hodge parts and sends the representation to its contragredient. The form on the multiplicity reverses the symmetry of the representation form, since the product form on the curve is alternating. The symmetric or alternating forms, and the dual pairing for a pair of different representations, are perfect over \(R\) by (3)--(4) of Part I.
+
+In the range (1) every rational Hodge class on every power at a very general point is invariant under \(\mathcal G\). This follows from \href{https://arxiv.org/pdf/2401.13906\#page=3}{Landesman, Litt and Sawin, Theorem 1.3 and Corollary 1.10} (\href{https://doi.org/10.2140/gt.2025.29.2733}{published version}, \href{https://www.daniellitt.com/published-paper-reviews.html}{author erratum P02}). The erratum corrects the use of semisimplicity for connected algebraic monodromy. Its first item retains the theorem statements, and Corollary 1.10 is the containment we invoke. In these ranks the derived centralizer is precisely the displayed product over a splitting field. The rank of a nontrivial multiplicity is at least \((2g(B)-2)e_\rho\), so no small orthogonal factor is being inferred from the derived group in rank two. The same Mumford--Tate containment handles every tensor power. On an arbitrary fiber we restrict to Hodge classes invariant under this specified product. The product is stable as a group under change of the splitting bases and Galois conjugacy, so this restriction is rational.
+
+After extension to \(R\), the lattice in question consists exactly of the \(\mathcal G\)-invariant integral classes of diagonal type at \textbf{every} embedding. For this statement expand in an integral basis of \(E\) after clearing an element outside \(\mathfrak p\), then apply all embeddings, as in the divisor argument (G09, Part III). Each ordinary integral component is Hodge, and invariance descends by the rationality just noted. The same scalar extension of the integral image of cycles gives all cycles with \(R\) coefficients by flatness.
+
+Split the exterior algebra by the degrees in every copy of every multiplicity space. Each projection respects the Hodge decomposition at every embedding, since all representation slots have type zero and the projections are defined by matrices of group algebra operators. Thus each multidegree of the class individually satisfies the Hodge and invariance conditions. The projections at this step are used on the lattice, without presuming they can be applied to cycles.
+
+\subsection{3. Integral invariant bases and Hodge bookkeeping}
+
+In a non-self-dual block fix \(t=s e_\rho\) copies of each of \(V,U\), of common rank \(n=n_\rho\). Let the respective exterior degrees be \(a_i,b_i\), \(1\le i\le t\). Use
+\fitmath{z_\rho=\frac{\sum_i(a_i-b_i)}n .                \qquad(7)}
+ The special linear center forces this to be an integer for a nonzero invariant. This includes \(n=1\). Its absolute value is at most \(t\).
+
+For clarity, the integral exterior calculation, §§4--5 (G02, Part I) gives the following basis procedure. Replace each \(\bigwedge^{b_i}U\) by \(\bigwedge^{n-b_i}V\) and keep a compensating dual determinant \(\det(V)^\vee\) for that copy, with the pairing twist. In exterior bases the complement isomorphism has signed permutation matrix. The resulting \(2t\) copies of \(V\) have total degree \((t+z_\rho)n\). Their invariant lattice has a basis of products of \(t+z_\rho\) spread determinants. A spread determinant is a coefficient of
+\fitmath{\bigwedge_{\nu=1}^{n}
+                              \Big(\sum_i X_i v_{i\nu}\Big),       \qquad(8)}
+ where \(v_{i\nu}\) denotes the \(\nu\)-th basis vector in copy \(i\). The proof uses the unit triangular minor of leading exterior monomials indexed by rectangular tableaux. It therefore holds also at primes dividing \(n!\). Counting the \(t\) compensating lines, the net determinant power is \(z_\rho\). Hodge types differ from \(\det(V)^{z_\rho}\) only by diagonal shifts. This calculation works at every embedding without choosing a common complex basis for the Hodge decomposition.
+
+In a symplectic multiplicity block, the invariant lattice is spanned by products of divided pairings, by the same calculation, Lemma 5 (G02, Part I). In an orthogonal multiplicity block the integral basis in the orthogonal article (G02, Part II) uses divided pairings and at most one spread determinant in each basis expression. That determinant is of diagonal type since the representation is self-dual. The orthogonal calculation needs no condition here at the prime two. Indeed if \(2\nmid D\), squaring permutes the elements of \(G\). The Frobenius--Schur indicator of any nontrivial irreducible is then the average of its character, zero. The only self-dual irreducible is the trivial one, and its multiplicity group is symplectic.
+
+Over a discrete valuation ring each of the invariant lattices just used is a direct summand because its quotient is torsion free. Therefore tensoring the respective bases gives the full intersection lattice for the product group. Indeed it gives the full invariants over the fraction field, and their tensor submodule is a direct summand in the integral ambient tensor. In a fixed multidegree the entire invariant space has a single Hodge type at each embedding by the bookkeeping above. Its defect from diagonal type is given, up to common sign and normalization, by (2) applied to (7), by the dual form of the branch comparison (Part I). Hence every nonzero Hodge component has \(z\in K\). In particular a generator need only be a \textbf{joint} Hodge tensor. There is no step asserting that the individual spread determinant factors in (8) are Hodge.
+
+\subsection{4. Realizing a prescribed multiple as a cycle}
+
+Take \(z\) from (7) and \(c\in\mathfrak a(z)\). We show that \(c\) times every invariant basis generator of this multidegree is represented over \(R\).
+
+\textbf{Pairings.} Each mixed pairing on two labeled copies of the Jacobian is a divisor class respecting Hodge types at all embeddings. Indeed inverse evaluation, the intersection form, and the projection to particular multiplicity copies are built from (3)--(4) of Part I. The mixed divided powers are algebraic by §4 there (Part I). Pulling back by a diagonal gives the same operator on two distinct slots in one Jacobian. For one symplectic slot the diagonal pullback of its alternating tensor is twice the desired degree-two class. At odd primes divide by two before using divided powers. At two the only such slot is the trivial representation. Use the pullback of the base theta class by the norm \(J\to J(B)\). On \(H^1\) this pulls back by \(q^*\), identifying the base with the full invariant lattice since \(D\) is a unit. It gives the required single-block alternating generator up to a unit, by degree scaling of the cup product. Its divided powers are algebraic. For the nonreal dual contraction place the ordered tensor \(V\otimes U\) on separate copies before diagonal pullback, so no factor two occurs. An orthogonal inverse form on the very same slot wedges to zero.
+
+\textbf{Determinants.} For the \(t+z_\rho\) factors (8) in a block, reserve separate sources with cohomological determinant \(\det(V)\). For each of the \(t\) complement operations reserve a homological determinant dual to \(\det(V)\) on its own auxiliary Jacobian. The latter evaluates on \(\det(V)\) by a unit. These are the positive and negative \(\beta_\rho\) choices, respectively, in the transfer theorem (Part I). Include a determinant source for each spread orthogonal determinant. Its word consists of opposite pairs by self-duality. The entire signed word differs from \(T_z\) only by opposite pairs, with all operations over \(R\) by Fermat operations, §§2--3 (G09, Part III). Consequently \(c\) times a generator of this entire tensor has an algebraic representative. The scalar is used once on the whole tensor.
+
+Apply §4 of Part I in the cohomology placements with the formal map given by the sum of the copy inclusions weighted by \(X_i\), using (4) there to pass from the opposite homological multiplicity to \(V\). This gives (8) by coefficient extraction, including cases where two labels are slots of the same Jacobian. One may first use independent target copies and pull back by diagonal maps. Keep the compensated homological factors separate. For the \(i\)-th complement use one auxiliary copy of \(V\) for the input of degree \(n-b_i\), multiply by the divided mixed contraction of order \(b_i\) between this \(V\) and the final \(U\), and integrate against the reserved homology volume of that auxiliary Jacobian. Write the contraction as \(\sum_j v_{0j}\wedge u_{ij}\). Its divided power is the sum of \(v_{0,L}\wedge u_{i,L}\) over size-\(b_i\) subsets \(L\), times one sign. Only the complementary subset survives on any exterior basis input. Thus the map is the required signed complement, with unit scalar.
+
+A homology volume need not be a cycle on its own. Use a separate factor for its Poincaré dual in the \textbf{joint} cycle. Use the auxiliary cohomology input on another factor and pull back along their diagonal before pushing forward. This implements the evaluation without separating algebraicity of the factors. Reordering exterior variables supplies only signs. Multiplying by the pairing terms completes the construction. Since \(b(z)\le s\), every element of the right side of (5) annihilates the cokernel.
+
+\subsection{5. Fitting the determinant word into the specified power}
+
+For the reverse inclusion fix \(z\in K\) of bound \(b(z)\le s\). There are \(s e_\rho\) slots of \(V\) and as many of \(U\) in \(H^1(J^s,R)\). Select \(|z_\rho|\) distinct slots of \(V\) for a positive coefficient and of \(U\) for a negative coefficient. Take the product of their full exterior volumes as a cohomology class \(w\). It is a primitive generator in the exterior coordinate lattice, by the direct decomposition. Its type at every embedding is diagonal by (2), and it is invariant under the product group. Thus it belongs to the extended integral Hodge lattice of §2.
+
+If \(c\) is on the left of (5), \(cw\) is algebraic. We must separate slots sharing a Jacobian. First apply integral degreewise Fourier exchange on each of the \(s\) factors as in the transfer proof (Part I), turning the entire wedge into the corresponding homology wedge of selected direct summands up to a unit. For each selected summand \(H_i\) choose a fresh output Jacobian. Use the mixed divisor \(D_i\) between \(J^s\) and that output given by the projection onto \(H_i\) and the inverse identification with its cohomological slot. This map satisfies the all-embedding Hodge condition and is zero on the other selected summands. Integrate the input homology class against
+\fitmath{\prod_i D_i^{[\operatorname{rank}H_i]}.}
+ Every factor is algebraic by the mixed divisor calculation. On the concatenated homology basis precisely the assigned groups of slots survive, with the product of their unit minors and an ordering sign. The output is therefore \(c\) times a generator of the \textbf{separate} cohomological determinant tensor. The inverse correspondences in the transfer theorem, §5 (Part I) and concatenation give \(c L_{T_z}\) algebraic. This proves the reverse inclusion of (5). It also explains the divisor \(e_\rho\) in (3). Each copy of \(J\) supplies that many distinct full slots without extracting any factorial root.
+
+\subsection{6. Stabilization, vanishing and descent}
+
+Concatenation and cancellation imply
+\fitmath{\mathfrak a(z)\mathfrak a(z')\subseteq\mathfrak a(z+z'),
+             \qquad \mathfrak a(-z)=\mathfrak a(z).              \qquad(9)}
+ For the second identity use geometric conjugation of cycles on the Fermat varieties with coefficients fixed. For every \(z\in K\), the external square of the Tate line is algebraic by the distribution theorem, §10 (G09, Part IV). Joining gives \(\mathfrak a(2z)=R\). Thus (9) gives equality for any two elements differing by \(2K\), proving (6). The elements with unit ideal form a subgroup containing \(2K\). This proves the basis test, since the vanishing of a module is equivalent to having unit annihilator. Finite generation follows already from the finite rank of integral cohomology. Checking at every rational prime away from \(D\), with a faithfully flat local extension at each, proves the assertions over \(S\).
+
+One can make the finite test smaller. Use \(u\in(\mathbb Z/D\mathbb Z)^\times\) acting through \(\mathbb Q(\mu_D)\) on the representations. This induces signed permutations of \(I\) preserving \(K\), with signs accounting for the choice of representatives. On the branch letters reduce \(u\) modulo \(M\). The action on the representation labels need not factor through that smaller unit group. For each such \(u\), the difference of a Tate word and its conjugate is a sum of algebraic distribution relations by the same §10 (G09, Part IV). Hence \(\mathfrak a(uz-z)=R\) for the resulting action. More explicitly, \(T_{uz}\) is a common conjugate of \(T_z\) up to pair cancellation. This also holds when a larger field splits the representations, by restriction to their character values. It suffices to use the finite vector space
+\fitmath{K\big/\big(2K+\textstyle\sum_u (u-1)K\big) .              \qquad(10)}
+ All the ideal, minimum and spanning statements hold with this quotient. The same argument permits factoring out any subgroup for which the unit ideal has been independently proved. The finite test still requires geometric information about any remaining representative. Knowing the square of a line is algebraic does not give its generator.
+
+The first case of Corollary 2 follows by opposite pairing, including the parity of the order-two letter. In the second case the kernel is zero. The other cases use §§5--9 of the distribution article (G09, Part IV) on the remaining words. A letter\textquotesingle s order divides the corresponding inertia order. The identity representation contributes no condition.
+
+\subsection{7. Products of the resulting factors}
+
+For \(H\le G\), the maps of Jacobians for \(C\to C/H\) compose to multiplication by \(|H|\) on the smaller Jacobian. For a finite intermediate cover \(f:X\to Y\) of degree \(d\mid D\), the endomorphism
+\fitmath{[d]-f^*\operatorname{Nm}_f}
+ has image in \(P=\ker(\operatorname{Nm}_f)^0\) and restricts there to \([d]\). The connectedness of the source and vanishing of the norm of this map give the inclusion. These facts work also for branched intermediate covers. Thus any product of these Jacobians and Pryms admits maps to and from a sufficiently large power of \(J\) whose composite on it is multiplication by a common \(S\)-unit integer, after adjusting multiples. Pulling back a Hodge class and then a cycle representative in the other direction multiplies a degree-\(j\) class by the \(j\)-th power of that integer. Divide by this unit. This proves the assertion for all such abelian factors, also for any abelian variety with this same retraction property.
+
+For symmetric powers of the quotient curves, the integral Abel and point-divisor splitting, §10 (G02, Part I) gives each cohomology group as a sum of Tate shifts of exterior cohomology of their Jacobians. The forward maps are Abel pullback and multiplication by powers of a point-divisor class. Applying that splitting factorwise and using the product result gives the required cycles. No assumption on denominators in the order of a symmetric group is used.
+
+\subsection{8. Limits of a blanket statement}
+
+Any nonempty zero-sum word of least common denominator \(m\), with letters \(a_i/m\), occurs as \(\beta\) of a faithful character on a connected cyclic cover of \(\mathbb P^1\). Normalize \(y^m=\prod_i(x-t_i)^{a_i}\) for distinct points \(t_i\). Connectivity follows from \(\gcd(m,a_1,\ldots,a_v)=1\), and infinity is unbranched by the sum. The same branch tuple exists over an arbitrary base genus by taking all handle displacements trivial and applying the covering existence theorem. In particular we can take genus four, satisfying (1) for every cyclic group. The multiplicity has rank \(2g-2+v\). If the word is Tate, its determinant and the inverse determinant are Hodge at every embedding. The branch comparison (Part I) therefore gives the following equivalence for a fixed \(M\ge2\).
+
+\begin{itemize}
+\tightlist
+\item
+  All complex Fermat hypersurfaces of degree \(M\) satisfy the integral Hodge conjecture after inverting \(M\).
+\item
+  The Jacobian of a very general connected cyclic cover of a genus-four curve, for every branch datum and degree dividing \(M\), satisfies it after inverting \(M\).
+\item
+  All powers of these Jacobians satisfy it after inverting \(M\).
+\end{itemize}
+
+For the forward implication each word \(T_z\) can be raised to \(M\) and read on a single Fermat variety, where the all-embedding class belongs to the extended integral Hodge group. For the reverse implication use the single determinant slot just constructed, with degree \(m\mid M\), and the inverse map on it. Each primitive Hodge orbit on the Fermat hypersurface is recovered in this way, and the ambient parts have algebraic generators over the specified ring. The pointwise reverse implication only needs one suitable Jacobian for each tuple. The level \(m=2\) is also immediate by opposite pairing. The same equivalence holds rationally with the corresponding changes of coefficients. See the index supplement for a single Jacobian realizing all the tests, a direct summand of its obstruction group and degree bounds.
+
+Thus removing all restrictions on inertia by this route would in particular resolve every residual Fermat test. This theorem makes no claim for arbitrary Hodge classes on special fibers or at the primes dividing the group order.
+
+\clearpage
+\hypertarget{entry3}{}
+\section{Part III · A nonabelian example with two slot multiplicities}
+\subsection{1. Local generators and the two types of slot}
+
+Take \(G=S_3\times C_5\), write \(c\) for a generator of the second factor, and choose a transposition \(\tau\) in the first. Over a curve of genus six use five copies of \((1,c)\), followed by \((\tau,c)\) and \((\tau,c^{-1})\). Their product is one. Assign two first handle generators to transpositions generating \(S_3\), with their partners and all remaining handle images trivial. The surface relation holds and the images generate \(G\). The Riemann existence theorem gives a connected cover. Here \(D=30\), \(r=2\) and \(6>\max(5,4)\), so Part II applies at a very general point of this component.
+
+Write \(\chi(c)=\exp(2\pi i/5)\). For \(j=1,2\) choose the three representations
+\fitmath{\chi^j,\qquad \varepsilon\otimes\chi^j,\qquad
+                      \mathrm{Std}\otimes\chi^j}
+ with \(\varepsilon\) the sign and \(\mathrm{Std}\) the standard representation of \(S_3\). They account for all non-self-dual pairs. The last two local generators have mutually inverse matrices, so their letters cancel in pairs. None of these generators fixes a vector in one of the six representations. The first five generators are scalar, so a block of representation dimension \(e\) has rank \(17e\) and residual branch word consisting of \(5e\) copies of \(j/5\).
+
+For an additional check on induction, the permutation representation of \(S_3\) on three letters is \(1\oplus\mathrm{Std}\). Twist this equality by \(\chi^j\). On the last two generators there is one fixed coset and one cycle of length two. For \((\tau,c)\) the fixed eigenargument is \(j/5\). The weighted two-cycle has displacement \(2j/5\) and eigenarguments \(j/5,j/5+1/2\). In passing from these two letters to the displacement the discrepancy of their sums is \(1/2\). Its duplicate for the inverse generator restores the required parity. Deleting the trivial twisted constituent leaves precisely the two standard eigenarguments.
+
+\subsection{2. A spanning power and a larger enumeration bound}
+
+At level ten with rows \(1,3,7,9\) the matrix \(W\) has the form
+\fitmath{\begin{aligned}
+ W&=(A,\ A,\ 2A,\ B,\ B,\ 2B),\\
+ A&=(-30,10,-10,30)^{\mathrm t},\qquad
+ B=(-10,-30,30,10)^{\mathrm t}.
+ \end{aligned}}
+ The determinant of the first two rows of \((A,B)\) is \(1000\). Thus \(K\) is the direct sum of two copies of the lattice \(x+y+2z=0\). In either copy
+\fitmath{\delta=(1,-1,0),\qquad \eta=(-1,-1,1)}
+ are a basis, since \((x,y,z)=(x+z)\delta+z\eta\). Both have bound one. By contrast the residue of \(\delta+\eta\) modulo twice this lattice has even \(x,y\) and odd \(z\). If its bound were one, then \(x=y=0\) and the relation would force \(z=0\). The vector \((0,-2,1)\) attains bound two.
+
+For two independent copies the bound of a residue pair is the maximum of the separate minima. Nine of the sixteen residues occur at bound at most one, although those nine already span. The remaining seven appear at bound two. A Galois element acting on fifth roots by squaring exchanges the two blocks up to sign. On \(K/2K\) its coinvariants therefore have dimension two. In this example the branch words cancel for \textbf{every} vector of \(K\), because the residual signed count at \(j/5\) is \(5(x+y+2z)\) in each block. Every ideal in Part II is the unit ideal. This verifies the distinction between the two finite bounds without suggesting strict growth of an actual cycle obstruction.
+
+\subsection{3. Dependencies and checks}
+
+The intermediate cyclic lines and the root torsor are treated in G08, Parts I--II, with the unramified sheet construction in G01. G02 supplies the alternating, dual and orthogonal invariant lattices. G03 gives the Fourier calculation in the first range. G09, Parts III--IV supplies the integral joins, cancellation, distribution words and the tensor-square argument. The latter also compares conjugate words at a fixed local ring. For the monodromy input see \href{https://arxiv.org/pdf/2401.13906\#page=5}{Landesman, Litt and Sawin, Corollary 1.10} and the authors' \href{https://www.daniellitt.com/published-paper-reviews.html}{published-paper corrections, P02}. For the antecedent Brauer argument see \href{https://rstation.ai/problems/hodge_conjecture/papers/40}{Hodge cycles on finite-cover Jacobians by Brauer induction}.
+
+The accompanying arithmetic check independently constructs the weighted-cycle spectra, the obstruction matrix and both residue counts. It also tests the distribution sum rule at other inertia orders. The existence of the algebraic correspondence in Part I and the primitivity of the invariant lattices in Part II require their geometric and integral arguments.
+\end{document}

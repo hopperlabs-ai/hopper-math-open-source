@@ -1,0 +1,734 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-13.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Projective support in classical groups and the split binary case in dimension eight},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont FINITE GROUPS\quad / \quad \textbf{G17}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Projective support in classical groups and the split binary case in dimension eight}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Projective support in classical groups and the split binary case in dimension eight\par}
+\separator
+\kicker{Abstract}
+Let \(u\) be the relative codimension of the largest eigenspace of a projective operator on a complex irreducible module of degree \(a\). For classical simple groups in natural dimension at least eight we prove \(u>19/100\) and \(u>(2a+6)/(11a)\), with explicitly listed exceptions for the split binary orthogonal group in dimension eight. The argument combines restrictions to line radicals with estimates on the residual modules. The exceptional action is analyzed by triality and the Weyl group of \(E_8\).
+\kicker{Scope of the result}
+Two small-dimensional inputs in Part I are corrected using Part II, §2. The degree bound for the binary symplectic group of dimension eight is proved directly. The exceptional transvection bound for its six-dimensional residual group applies over every even field. Both corrections are part of the stated estimates.
+\kicker{A point to check}
+On the reflection module of dimension eight, the second cutoff is \(22/88=1/4\). One root reflection has support \(1/8\), and a product of two distinct root reflections has support \(1/4\). The second example violates only the strict second inequality. Replacing that inequality with a weak one would change the exception list.
+\separator
+{\small\sffamily\hyperlink{entry70}{Part I · A uniform eigenspace estimate for finite classical groups}\par}
+{\small\sffamily\hyperlink{entry74}{Part II · The binary split orthogonal group in dimension eight}\par}
+
+\clearpage
+\hypertarget{entry70}{}
+\section{Part I · A uniform eigenspace estimate for finite classical groups}
+\subsection{1. Statement}
+
+Let S be a simple group PSL\({}_N\)(q), PSU\({}_N\)(q), PSp\({}_N\)(q) or PΩ\({}_N\)\({}^ε\)(q), including odd orthogonal groups in odd characteristic. In even characteristic use the symplectic model for an odd orthogonal group and count N on that model. Let V be a nontrivial irreducible complex projective S-module of degree a. Suppose an invertible linear operator T on V implements a nonidentity x in Aut(S) projectively. Write
+
+
+\fitmath{u(x) = 1 − \max_z \operatorname{dim} \operatorname{ker}(T − zI)/a.}
+
+
+\textbf{Theorem.} For N ≥ 9 one has
+
+
+\fitmath{u(x) > 19/100  \text{ and }  u(x) > 2/11 + 6/(11a).\qquad (1)}
+
+
+\textbf{Extension in dimension eight.} Both inequalities hold for N = 8 except possibly S = PΩ\({}_{8}^{+}\)(2). There the unrestricted statement fails. A reflection of the E\({}_{8}\) Weyl group gives u = 1/8 on a projective module of degree eight. The exception here removes one group, without claiming to classify its offending modules.
+
+The estimates include outer automorphisms whenever a projective intertwiner exists. They apply equally to the associated noncentral irreducible actions of quasisimple groups. The constant is a convenient uniform lower bound. No bound strictly above 1/4 can be uniform in N, by the transvection on the augmentation module of SL\({}_N\)(2) on its nonzero vectors classical review, §1 (G18, Part I).
+
+The main proof occupies §§2--8. Section 9 handles dimension eight using the same lemmas, and §10 deals with triality and the exception.
+
+\subsection{2. Lifts and inequalities}
+
+Write p for the defining characteristic and Q for q\({}^{2}\) in the unitary case, q otherwise. Denote the natural space by M. By {[}AT, Tables 5--6{]} the universal perfect cover L is SL, SU, Sp or Spin as appropriate in the stated dimensions, excluding PΩ\({}_{8}^{+}\)(2). The map to S has central kernel prime to p. In particular each p-subgroup downstairs lifts uniquely as a p-subgroup. Its full preimage is the product of the central kernel and a Sylow p-subgroup, which is therefore normal. The complex projective action lifts to an ordinary irreducible action of L. Automorphisms lift to the universal cover and intertwiners implement them exactly, since any scalar discrepancy is a character of L. Schur\textquotesingle s lemma gives projective uniqueness. A scalar multiple of T has finite order and the finite extension it generates with the image of L can be made unitary. We use unitary lifts throughout.
+
+We use the usual description of the natural automorphisms {[}KL, Theorem 2.1.4{]}, {[}H, §§3.1--3.2{]}. These are semilinear maps in type SL, also allowing the inverse-transpose coset, and semisimilarities in the form groups. In split type D\({}_{4}\) this description uses the subgroup fixing the vector node of the diagram. Section 10 justifies reduction to it or treats the other cases. For a geometric automorphism the induced action on the natural image of L agrees with conjugation by the chosen semilinear representative. Indeed agreement modulo natural scalars implies agreement by perfectness. This also applies to the map Spin → Ω.
+
+Put τ(A) = tr(A)/dim A on a unitary action. For such an operator we use u(A) defined as above, irrespective of irreducibility. The following inequalities hold.
+
+
+\fitmath{\begin{gathered}
+u(A) ≥ (1 − |τ(A)|)/2, \\
+u(A) ≥ (6 − 4|τ(A)| − 2|τ(A^{2})|)/9, \\
+u(A) ≥ u(A^j),\qquad u([A,B]) ≤ 2u(A).\qquad (2)
+\end{gathered}}
+
+
+The first follows from the triangle inequality. For the second rotate a largest eigenvalue to 1 and average \textbar1 + z + z\({}^{2}\)\textbar{}\({}^{2}\)/9 on the rotated spectrum. This bounds its mass above. The third is immediate, and the fourth follows by rescaling A to fix its largest eigenspace and using rank subadditivity on a product of A and a conjugate of its inverse. On a direct sum of invariant spaces one can add lower bounds weighted by their dimension fractions. Tensoring with any unitary operator preserves a lower bound by diagonalizing the other factor. A cycle of k permuted summands costs at least 1 − 1/k in u on their sum, since an eigenvector there is determined by one coordinate.
+
+Occasionally we use the conjugate generation bound {[}GS{]}, {[}D, Propositions 2.2--2.3 and Lemma 2.4{]}. If α conjugates of x by S generate a subgroup containing S, then u(x) ≥ 1/α. The corresponding largest eigenspaces have zero intersection by irreducibility and a \textgreater{} 1. We may pass to a nonidentity prime-order power of x by (2).
+
+\subsection{3. A line parabolic and its fixed vectors}
+
+In SL take a line E and a complementary hyperplane. In a form group take a singular line E and its partner in a hyperbolic pair. Here all symplectic lines are singular. Write P for the line stabilizer in L, U for its unipotent radical and H for the residual SL, SU, Sp or Spin fixing the chosen summands pointwise. The residual dimension is N − 1 in SL and N − 2 otherwise. Put K = UH. The following arguments also apply inside a residual group of the indicated matrix type. We use the cover supplied by the embedding there, even when the smaller simple group has an exceptional multiplier.
+
+The group K is the kernel of the scalar action of P on E. This follows by writing the diagonal blocks on a Witt decomposition. For Ω the block acting on the residual space must belong to Ω when the hyperbolic pair is fixed, by restriction of determinant and spinor norm in odd characteristic, or of the Dickson invariant in even characteristic. The kernel of Spin → Ω already lies in the residual Spin, by the Clifford algebra embedding. Thus P/K is cyclic of order dividing Q − 1. These arguments use the derived isometry groups, with no extra determinant, spinor or Dickson quotient in K.
+
+The two opposite radicals generate L. Indeed their common Levi normalizes the subgroup they generate. This makes it normal in the group generated by the opposite parabolics, which gives S downstairs by the BN-pair. Perfectness then gives L upstairs. The two fixed spaces in V therefore intersect trivially. The radicals are conjugate for form groups. In SL every nonidentity element in either radical is a transvection, all conjugate under SL by correcting the determinant on an unused coordinate. The two radicals have equal order, so character averaging gives equal fixed dimensions also in SL. Consequently
+
+
+\fitmath{\operatorname{dim} V^U ≤ a/2.\qquad (3)}
+
+
+We need a bound independent of q for the trivial H-constituents.
+
+\textbf{Lemma.} In the applications below,
+
+
+\fitmath{\operatorname{dim} V^K ≤ b,\qquad \text{ with } b = 1 \text{ for } Q = 2 \text{ and } b = 2 \text{ otherwise }.\qquad (4)}
+
+
+Indeed for a character θ of P/K the multiplicity on V\({}^K\) is the multiplicity of V in Ind\({}_P\)\({}^L\) θ. For two such characters θ, ψ apply the Mackey inner product formula. Equal lines give one contribution if θ = ψ. In the form groups distinct perpendicular lines give a contribution only if both characters are trivial, since the two scalars can be prescribed independently. Two opposite lines have scalars λ and λ\({}^{-1}\), or λ and λ\({}^{−q}\) in SU. They give a contribution precisely when ψ is the corresponding transform of θ. In SL the only distinct-line case has independent scalars.
+
+Here the indicated positions are single orbits by Witt extension or basis change. For perpendicular lines one may scale both hyperbolic pairs and correct on the remaining nondegenerate summand. For opposite lines one scales the given pair. In SU adjust determinant on a nonsingular line. In odd Ω use reflections with prescribed norm classes to adjust determinant and spinor norm, and in even Ω a symmetry adjusts the Dickson invariant. A nondegenerate quadratic plane of either type represents every nonzero scalar by the hyperbolic formula or the finite-field norm. These corrections are available for (4), used only at ambient form dimension at least seven. In particular the complement of two hyperbolic pairs there has dimension at least three. In SL adjust determinant on a complement. Thus each norm squared of an induced character is at most three, forcing multiplicities at most one. Distinct characters occurring for the same V must be the two members of a single orbit under the indicated involution. This proves (4).
+
+Here is the recursion used below. Suppose the natural representative fixes the chosen splitting pointwise on the line and its partner, preserving the residual space, and acts there by a nontrivial automorphism of the residual simple quotient. On the nontrivial U-types suppose the cost is at least c per dimension. Let d ≤ min(c,1/2) bound the cost below for the residual automorphism on each nontrivial irreducible H-module admitting an intertwiner. On V\({}^U\) permuted H-isotypic summands cost at least 1/2. On each stable one the implementer factors as an intertwiner on the simple module times a multiplicity operator, by Schur\textquotesingle s lemma. Only V\({}^K\) can be lost. With (3) and (4) this gives
+
+
+\fitmath{u ≥ c/2 + (1/2 − b/a)d.\qquad (5)}
+
+
+Indeed if the nontrivial U-types occupy mass m ≥ 1/2, the bound before minimizing is mc + (1 − m − b/a)d. In every use of (5), H is perfect and simple modulo its center. In particular, when we use just the orbit counts for the action of Sp\({}_{4}\)(2) inside Sp\({}_{6}\)(2), we need no simplicity assertion for Sp\({}_{4}\)(2). The smaller groups in (5) need only their actual linear representations, which are projective representations of the simple quotients. The lower bounds on their degrees below either come from their actual radicals or apply to all projective representations. A nonscalar residual matrix induces a nonidentity automorphism since the residual natural group is absolutely irreducible and perfect.
+
+\subsection{4. Estimates on the nontrivial U-types}
+
+We give the details needed to track the small dimensions. These refine the classical review, §§3.2--3.3 (G18, Part I).
+
+For SL, U is the additive group of maps from the complementary hyperplane to E. The residual SL is transitive on nonzero dual labels. For a linear action of fixed codimension j on that additive space, the fixed fraction on nonzero labels is at most q\({}^{−j}\). Here and below the additive dual is identified by the trace pairing, so fixed codimensions agree.
+
+In a form group write W = E\({}^⊥\)/E and m\({}_{0}\) = dim W over the natural field. On the ordered decomposition E,W,E* the upper unitriangular isometries have a first off-diagonal block in Y = Hom(W,E). This block runs over Y. The other adjacent block is determined by adjunction. The free part Z of the upper right block is zero in orthogonal type, a copy of the base field in Sp and a trace-zero line over the base field in SU. Indeed the norm condition determines that entry in orthogonal type, including the quadratic condition in characteristic two. In SU a prescribed trace can always be realized. In Ω the upper unipotents satisfy the spinor condition in odd characteristic by their odd order. In even characteristic a nonidentity such element has rank two after subtracting I, so its Dickson invariant is zero. We use the lifted U through Spin.
+
+\subsubsection{4.1. Linear labels and nonlinear components}
+
+Linear types trivial on Z are labeled by the dual of Y. The residual group is transitive on the punctured space in Sp and on each punctured norm fiber in the orthogonal and unitary cases. Use Witt extension and correction as in §3, now fixing one vector. For a singular vector take the correction on a complement to a hyperbolic pair. In the odd orthogonal case the complement has dimension at least three here. For a nonsingular vector its perpendicular space contains a nondegenerate summand of codimension at most two in W. Our uses of the norm orbits have m\({}_{0}\) ≥ 5 in orthogonal type and m\({}_{0}\) ≥ 4 in unitary type.
+
+For a norm fiber let m = m\({}_{0}\) in orthogonal type and m = 2m\({}_{0}\) in SU. Over the base field the norm is a quadratic form with nondegenerate polar pairing. Set
+
+
+\fitmath{D = (1 − 1/q)q^{m/2},\qquad B = (D+1)/(q^{m−1} − D − 1).}
+
+
+The size after puncturing is at least q\({}^{m−1}\) − D − 1 and the absolute mean of every nontrivial additive character there is at most B. Expand the norm condition by additive orthogonality. Each nonzero quadratic coefficient gives a sum of magnitude q\({}^{m/2}\), even with a linear term, by squaring its magnitude, translating and using the nonsingular polar pairing. Removing zero costs at most one. In particular an affine subspace of base-field codimension j contains at most the fraction
+
+
+\fitmath{q^{−j} + (1 − q^{−j}) B\qquad (6)}
+
+
+by another additive projection. In all uses with m ≥ 6, or m ≥ 5 and q odd,
+
+
+\fitmath{\begin{gathered}
+(D+1)/q^{m−1} = (q−1)q^{−m/2} + q^{1−m} ≤ 5/32, \\
+B ≤ 5/27.
+\end{gathered}}
+
+
+The maxima to check are q = 2, m = 6 and q = 3, m = 5. For q ≥ 3 and m ≥ 6 the stronger B ≤ 19/224 holds.
+
+In odd Sp and all SU the nontrivial central characters each yield a unique irreducible U-module of dimension \(\surd\)\textbar Y\textbar. In block coordinates the commutator on Y is, up to sign, X′J\({}^{-1}\)X* − XJ\({}^{-1}\)X′*, with J the residual form matrix. For Sp in odd characteristic this is twice a nonsingular alternating pairing. In SU it is the skew part of the Hermitian pairing. After any nontrivial Z-character both give a nondegenerate bicharacter, by varying the second entry and applying the trace pairing. The algebra at that central character has a basis indexed by Y and scalar center by nondegeneracy, giving the assertion by semisimplicity. If a normalizing operator A fixes the central character, its conjugation on the matrix algebra permutes that basis with phases. Its trace there is the squared absolute trace on the simple module. Including the multiplicity factor,
+
+
+\fitmath{|τ(A)| ≤ (|\operatorname{Fix}_Y(A)|/|Y|)^{1/2}\qquad (7)}
+
+
+on this isotypic component. A moved component contributes zero trace. The same estimates apply to any power.
+
+\subsubsection{4.2. Even symplectic groups}
+
+Here U is abelian with law (v,t)(w,s) = (v+w,t+s+B\({}_{0}\)(v,w)), where B\({}_{0}\) is the alternating pairing on W. In addition to the ordinary dual at central parameter zero, for each b′ ≠ 0 in the base field there are the characters
+
+
+\fitmath{(v,t) ↦ (−1)^{\operatorname{Tr}(b^{\prime}t+F(v))},}
+
+
+where F runs over quadratic refinements of b′B\({}_{0}\) and Tr is the absolute trace. Differences are squares of linear forms, which by the trace pairing realize all additive labels. There are two Sp-orbits by quadratic Witt type, of sizes (q\({}^{m_0}\) ± q\({}^{m_{0}/2}\))/2. Indeed the respective Gauss sums are ±q\({}^{m_{0}/2}\), by splitting into hyperbolic planes and possibly one anisotropic norm plane. Summing over all refinements kills every v ≠ 0, giving the sizes. On either orbit and for each v ≠ 0 the absolute mean of (−1)\({}^{\mathrm{Tr}(F(v))}\) is at most
+
+
+\fitmath{(q^{m_{0}/2}+1)/(q^{m_{0}}−1) = 1/(q^{m_{0}/2}−1).\qquad (8)}
+
+
+To see this average also over v using transitivity. These are all nonconstant additive characters of the affine parameter space, up to constant factors. Thus (6) applies there with (8) replacing B. For fixed b′ the invariant labels of a stabilizing automorphism form an affine translate of the fixed additive dual, or the empty set.
+
+For q = 2 and a residual transvection in direction w, the condition on a refinement is F(w) = 1 by the quadratic addition formula. Therefore the fixed fraction is at most
+
+
+\fitmath{(1 + 1/(2^{m_{0}/2}−1))/2.\qquad (9)}
+
+
+In orthogonal type at q = 2 exactly the same upper bound holds for a residual rank-one isometry. Such an isometry is a symmetry in a nonsingular vector w, by the quadratic isometry equation for a rank-one perturbation. Its fixed hyperplane w\({}^⊥\) has 2\({}^{m_{0}−2}\) vectors of each norm, since translation by w toggles the norm. The full fibers have sizes 2\({}^{m_{0}−1}\) ± 2\({}^{m_{0}/2−1}\) by the Gauss sum, and puncturing the zero fiber can only decrease the fixed fraction.
+
+\subsubsection{4.3. Consequences}
+
+Within each residual orbit the multiplicities of linear labels are equal. Hence estimates for the proportion of fixed labels bound the normalized absolute trace on the relevant nontrivial linear part, even if the automorphism permutes the orbits. We repeatedly use these consequences.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Field part.} At an invariant line with nontrivial field part, in ambient dimension at least eight, the cost on the sum of the nontrivial U-types is at least 7/16. A semilinear action with nonidentity field map fixes at most Q\({}^{m_{0}/2}\) labels in the full space, using the dimension bound over the fixed field. A maximal independent subset of fixed vectors spans them with coefficients fixed by the field map. The same applies to the dual and to invariant affine translates. Here Q ≥ 4. The fixed fraction on a norm orbit is at most (32/27)q\({}^{1−m/2}\) ≤ 1/8, using m ≥ 12 in SU and q ≥ 4, m ≥ 6 in orthogonal type. On even Sp refinements it is at most 2/(q\({}^{m_{0}/2}\)−1) ≤ 1/8. The punctured full space is easier, with m\({}_{0}\) = N − 1 in SL. Bound (7) is at most Q\({}^{−m_{0}/4}\) ≤ 1/8. Now use (2).
+\item
+  \textbf{Residual rank two.} Suppose the natural action fixes a hyperbolic pair pointwise, is isometric and has residual rank two after subtracting I. For m\({}_{0}\) ≥ 6, also for m\({}_{0}\) = 5 in odd orthogonal or unitary type, the cost per nontrivial mass is at least 11/36. Indeed the label fraction is at most 1/4 + (3/4)(5/27) = 7/18 by (6), (8) or the punctured-space count. In (7) the bound is at most 1/3.
+\item
+  \textbf{Residual rank one.} Under the same hypotheses with rank one, the cost per nontrivial mass is at least 1/4 except in Sp and Ω at q = 2. In odd orthogonal type and also for even q ≥ 4 use (6) with j = 1 and q ≥ 3. In SU use j = 2 over the base field. In even Sp at q ≥ 4 use (8). On the nonlinear SU part use (7), bounded by 1/q. In odd Sp a rank-one isometry is a transvection, and on its simple nonlinear factor every power nonzero modulo p has absolute trace ratio at most 1/\(\surd\)q. Its p-th power acts scalarly on that factor, since its p-th power on the natural residual space is the identity and it fixes the hyperbolic pair. Fourier projection after scalar rescaling gives cost ≥ (1 − 1/p)(1 − 1/\(\surd\)q) \textgreater{} 1/4. Tensoring preserves it. For the two q = 2 families the cost is at least 7/30 when m\({}_{0}\) ≥ 8 and 3/14 when m\({}_{0}\) ≥ 6 by (9).
+\end{itemize}
+
+The rank-one estimate also applies for m\({}_{0}\) = 5 in SU, and for m\({}_{0}\) = 5, q odd in orthogonal type, by B ≤ 5/27. In all these estimates there is no loss from lifts of central order because the eigenspace fraction is invariant under scalars.
+
+\subsection{5. The four-dimensional commutator}
+
+Suppose in a form group there is a nonzero singular v with
+
+
+\fitmath{v \perp  xv,\qquad xv \notin  ⟨v⟩.\qquad (10)}
+
+
+The classes of xv and x\({}^{-1}\)v in v\({}^⊥\)/⟨v⟩ are nonzero singular vectors. Choose a singular w in v\({}^⊥\) pairing nontrivially with both. To justify this, in the quotient first prescribe nonzero pairings with both vectors, respecting any dependence. Their span lies in a nondegenerate subspace of dimension at most four by adjoining partners to a totally singular span if necessary. Choose the vector with the prescribed pairings there and correct its norm in the orthogonal complement, of dimension at least two. The norm on a nondegenerate quadratic plane is onto and the same holds on a nonsingular Hermitian line. The symplectic case needs no correction.
+
+Now E = ⟨v,w⟩ is totally singular and its cross pairing with xE is nonsingular. The upper left entry vanishes and both off-diagonal entries are nonzero. In particular F = E ⊕ xE is nondegenerate. Choose a rank-two unipotent t = I + A with image of A equal to E and kernel E\({}^⊥\). In Witt blocks it has only the top right off-diagonal block nonzero, chosen invertible symmetric in Sp, alternating in Ω and skew-Hermitian in SU. This preserves the quadratic form also in even orthogonal type. It has determinant one and belongs to Ω when appropriate, by odd order or by even rank in the Dickson criterion as above.
+
+Let t′ be its x-conjugate and h = t′t\({}^{-1}\). Both factors fix F\({}^⊥\) pointwise. On F in the decomposition E,xE we have
+
+
+\fitmath{t=\begin{pmatrix}I&A_0\\0&I\end{pmatrix},\quad t'=\begin{pmatrix}I&0\\C_0&I\end{pmatrix},\quad h=\begin{pmatrix}I&-A_0\\C_0&I-C_0A_0\end{pmatrix}}
+
+
+with both A\({}_{0}\) and C\({}_{0}\) invertible. Consequently
+
+
+\fitmath{\operatorname{rank}(h−I) = 4,\qquad \operatorname{rank}(h^{2}−I) ≥ 2,\qquad (11)}
+
+
+and the second rank is four in characteristic two. Indeed t′−t is invertible on F and the kernel of h+I there has dimension at most two by the first block row. This construction will also be used for SL with a fixed complement replacing F\({}^⊥\). The intertwiner of h has cost at most 2u(x) by (2).
+
+\subsubsection{Finding v}
+
+If x has no invariant singular line, Chevalley--Warning supplies (10). Write q = p\({}^l\). Over the prime field the equations for singularity and perpendicularity have total degree at most 4l in Nl variables in orthogonal type, 2l in Nl variables in symplectic type and 6l in 2Nl variables in unitary type. All field maps are prime-field linear. Thus the origin is not the only solution. When a singular line is invariant and the field part is nonidentity, §4.3 and (3) already give u ≥ 7/32.
+
+For a linear representative X define s to be the codimension of the largest eigenspace over the natural field, with s = N in the absence of any eigenvalue there. A subspace of dimension s avoiding every eigenline exists. Split off a largest eigenspace D, taking a complement containing the direct sum of the other eigenspaces. On the complement take the graph of a linear map to D that is injective on each of those other eigenspaces separately. If there are no eigenvalues, take the whole space. Applying Chevalley--Warning on this subspace gives (10) for s \textgreater{} 4 in orthogonal type, s \textgreater{} 3 in SU, and s \textgreater{} 2 in Sp.
+
+For now take N ≥ 9. It remains here to handle s = 3,4 in orthogonal type and s = 3 in SU. Rescale X to fix D pointwise. Its multiplier is one because dim D \textgreater{} N/2 and the polar pairing cannot vanish identically on D. Thus im(X−I) = D\({}^⊥\). The expression
+
+
+\fitmath{B_{1}(v,(X−I)v),}
+
+
+with B\({}_{1}\) the polar or Hermitian pairing, descends to M/D. Its vanishing is one quadratic equation in s base-field variables, or two quadratic equations in 2s base-field variables for SU. Chevalley--Warning gives a nonzero quotient solution. If D has polar rank at least two, add a vector from a nondegenerate summand of D of dimension at least two to make v singular. Indeed one may replace the component of v in that summand by one with any desired norm. This preserves the quotient equation and gives (10) except possibly for an eigenvector of eigenvalue different from one. Such a vector belongs to D\({}^⊥\). Adding a nonzero singular vector in D, available by Chevalley--Warning, then breaks the eigenline and preserves both equations.
+
+The polar rank of D is at least N − 2s. The only remaining case is N = 9, s = 4, orthogonal in odd characteristic, and polar rank one. Then D\({}^⊥\) is the four-dimensional radical of D and is totally singular. Every v outside D pairs nontrivially with that radical. Adding a radical vector therefore corrects the norm of the nonzero quotient solution. The eigenline argument still applies. This proves (10) for every remaining s ≥ 3 in the main theorem.
+
+\subsection{6. Estimating h}
+
+For N ≥ 9 the fixed complement in a form group has dimension N − 4 ≥ 5 and contains two hyperbolic pairs. Split these off successively. In SL we only need two fixed lines in the fixed complement and invariant complements to them. Consider each step on the nontrivial U-types. The ranks on the residual space and hence on Y remain as in (11). In the form groups m\({}_{0}\) ≥ 6, with m\({}_{0}\) = 5 also allowed in odd orthogonal type or in SU. The table gives upper bounds f\({}_{1}\), f\({}_{2}\) for the absolute normalized traces of h, h\({}^{2}\) on these types, by fixed label counts or (7).
+
+\fittable{\begin{tabular}{@{}lcc@{}}\toprule
+Types & f\({}_{1}\) & f\({}_{2}\)\\\midrule
+SL & 1/16 & 1/4\\
+Sp odd, linear & 1/81 & 1/9\\
+Sp odd, nonlinear & 1/9 & 1/3\\
+SU nonlinear & 1/16 & 1/9\\
+Sp even & 1/7 & 1/7\\
+Norm labels, even q & 4/27 & 4/27\\
+Norm labels, odd q & 32/729 & 32/81\\
+\bottomrule\end{tabular}}
+
+For Sp even the full refinement fiber contributes at most q\({}^{m_{0}−4}\) fixed labels per central parameter. Divide by the smaller orbit to get at most 2q\({}^{−4}\)/(1−q\({}^{−m_{0}/2}\)). The ordinary dual is easier. For norm labels divide q\({}^{m−j}\) by (27/32)q\({}^{m−1}\), using j ≥ 4 for h and j ≥ 2 for h\({}^{2}\), with j ≥ 4 also for h\({}^{2}\) in characteristic two. For SU nonlinear the second bound uses rank four in characteristic two and rank at least two otherwise. All these arguments apply on each step independently.
+
+In each row (6 − 4f\({}_{1}\) − 2f\({}_{2}\))/9 ≥ 44/81. By (2), (3) the second step alone gives cost at least 22/81 on each nontrivial residual module. Applying (5) at the first step and halving for the commutator gives
+
+
+\fitmath{u(x) ≥ (11/81)(3/2 − b/a).\qquad (12)}
+
+
+In particular, if a ≥ 40, the right hand side is at least 319/1620, strictly above both 19/100 and (2·40+6)/(11·40) = 43/220.
+
+\subsection{7. Linear groups}
+
+We include SL\({}_{8}\) already here. Consider first a semilinear x with no invariant line. There is a plane E with E ∩ xE = 0. Start with v,xv independent. If a second independent pair cannot be added, set F\({}_{0}\) = ⟨v,xv⟩. Then xw lies in F\({}_{0}\) + ⟨w⟩ for every w outside F\({}_{0}\). Varying w by elements of F\({}_{0}\) and intersecting over w shows that x preserves F\({}_{0}\) and fixes every line of the quotient. A semilinear map fixing every line in dimension at least two has identity field part and is scalar. The representative upstairs would then have an eigenvalue with eigenspace of codimension at most two, a contradiction.
+
+In M/E the images of xE and x\({}^{-1}\)E are two planes. Choose a common complement and let D\({}_{0}\) be its preimage. For existence, choose a basis of their intersection, extend it in each plane and take the span of paired sums of the extra basis vectors, adjoining a complement to the sum of the planes. Take t = I+A with im A = E and ker A = D\({}_{0}\). The two conjugate factors have exactly the block form of §5 on E ⊕ xE and fix the complementary space D\({}_{0}\) ∩ xD\({}_{0}\) pointwise. Indeed D\({}_{0}\) meets xE trivially and xD\({}_{0}\) meets E trivially, so the two blocks are invertible and the intersection has dimension N − 4.
+
+For an element of the inverse-transpose coset pass to a prime-order power. If still in that coset it is a polarity. Explicitly its square shows that the field map squares to one and the form matrix is proportional to its transposed field conjugate. After scalar rescaling the form is symmetric, alternating or Hermitian, using the finite-field norm-one identity in the Hermitian case. Choose mutually orthogonal nondegenerate planes E,F\({}_{1}\) for the form. In characteristic two with a nonalternating symmetric form, the hyperplane of zero diagonal has alternating restriction with radical dimension at most one, giving ample space. In the other cases use ordinary orthogonal or symplectic bases. Choose im A = E and ker A = F\({}_{1}\)\({}^⊥\). Conjugation sends t to an element of the same unipotent shape with image of its difference from I equal to F\({}_{1}\) and kernel E\({}^⊥\). Thus (11) holds with fixed complement (E ⊕ F\({}_{1}\))\({}^⊥\). In both constructions (12) applies.
+
+A nonidentity field part with an invariant line is covered by §4.3. For a linear representative with eigenlines, s = 1 gives either a transvection up to a scalar or a semisimple pseudoreflection. A transvection belongs to a line radical and on the nonzero labels every nontrivial power modulo p has normalized trace −1/(q\({}^{N−1}\)−1). The largest multiplicity fraction there is q\({}^{N−1}\)/(p(q\({}^{N−1}\)−1)), by Fourier inversion. Hence u is at least half the complementary fraction by (3), which exceeds 19/100 for N ≥ 8. A semisimple pseudoreflection moves every nonzero label at its exceptional eigenline, so u ≥ 1/4.
+
+If 2 ≤ s ≤ 3 choose an eigenline in a largest eigenspace outside the image of X−λI for its eigenvalue λ. This is possible since N \textgreater{} 2s. The induced rank on the line radical is s, and one can choose an invariant complementary hyperplane containing that image. If s ≥ 4 any eigenline gives induced rank at least s−1. Rank at least three gives u ≥ 7/32 and rank two gives u ≥ 2/9 for q ≥ 3 by the fixed fraction on nonzero labels. For q = 2 and s = 2 repeat on the complementary hyperplane, again with room for a line outside the image. Now (5) gives u ≥ 3/16 + (1/2−1/a)·3/16. All comparisons in this section use a ≥ q\({}^{N−1}\)−1 ≥ 127 by the orbit of a nonzero label.
+
+\subsection{8. Form groups of dimension at least nine}
+
+For clarity the following coarse degree bounds are enough. Let R be a lower bound on the degree of every nontrivial irreducible representation of the residual H.
+
+\fittable{\begin{tabular}{@{}lcc@{}}\toprule
+Family & a at least & R at least\\\midrule
+Sp or Ω at q = 2 & 119 & 27\\
+All other form groups & 81 & 27\\
+\bottomrule\end{tabular}}
+
+These follow directly from §4 and (3). For Sp at q = 2 the smaller refinement orbit already has size at least 120, or 28 at the residual step. In Ω at q = 2 the punctured fiber sizes are at least 119 and 27. For odd Sp the nonlinear dimensions are at least 3\({}^{4}\) and 3\({}^{3}\), and for SU at least 2\({}^{7}\) and 2\({}^{5}\). Their nonzero linear orbits are larger. For the remaining orthogonal groups use (27/32)q\({}^{m−1}\) with m ≥ 7 and then m ≥ 5. The even Sp refinement bound only increases for q ≥ 4. In particular a ≥ 81 makes 19/100 sufficient for (1), since 19/100 \textgreater{} 2/11 + 6/(11a) whenever a \textgreater{} 200/3.
+
+It remains to treat linear s = 1,2 by §5. Normalize the largest eigenvalue to one, giving an isometry as there. The fixed space has polar rank at least N − 2s, so contains a nondegenerate summand of at least that dimension. We can split off two fixed hyperbolic pairs for s = 2 and three for s = 1. This uses the lower bound ⌈(r−2)/2⌉ for the Witt index in nondegenerate dimension r. The residual rank after subtracting I stays s. For rank two, two applications of §4.3 and (5) give
+
+
+\fitmath{u ≥ (11/72)(3/2 − 2/81) > 19/100.}
+
+
+For rank one, after two splits the remaining dimension is N − 4 ≥ 5. If it is at most seven, {[}D, Proposition 2.2{]} gives cost at least 1/8, including the even symplectic transvection exception. Otherwise one more split gives at least 3/28 by (3) and §4.3. Thus we may use 3/28 in either case. At each of the first two steps use the degree bounds in the table for (5). In Sp and Ω at q = 2 this gives
+
+
+\fitmath{u ≥ 7/60 + (1/2 − 1/119)·(3/28 + (1/2 − 1/27)·3/28) > 19/100.}
+
+
+In the other families it gives
+
+
+\fitmath{u ≥ 1/8 + (1/2 − 2/81)·(1/8 + (1/2 − 2/27)·3/28) > 19/100.}
+
+
+Together with §§5--7 this completes the main assertion.
+
+\subsection{9. Form groups of dimension eight}
+
+Continue to exclude PΩ\({}_{8}^{+}\)(2). For the split orthogonal groups consider first the geometric automorphisms. The remaining reduction is in §10. Here a ≥ 40 except for Sp\({}_{8}\)(2) and PΩ\({}_{8}^{-}\)(2), where a ≥ 35 and a ≥ 32 respectively. For Sp\({}_{8}\)(2) use the direct degree argument in Part II, §2.1, since the quoted table omits this case. The other bounds are {[}D, Lemma 2.8(3)--(5), (7)--(8){]}, or follow from §4 for SU, Sp with q even and q ≥ 4, and Ω with q ≥ 3. In odd Sp use (q\({}^{4}\)−1)/2 ≥ 40. These lower bounds apply to complex representations as well as to their cross-characteristic reductions away from the group order.
+
+\subsubsection{9.1. Finding the commutator}
+
+Section 5 still applies apart from the orthogonal case s = 4. Normalize X to fix D pointwise. If the multiplier is different from one then D is totally singular, D = D\({}^⊥\) and X acts by the multiplier on M/D. At a line in D its induced rank on Y after subtracting I is three. Indeed the quotient of the perpendicular hyperplane by D has dimension three and carries that multiplier. Here q ≥ 3, so (3), (6) and B ≤ 5/27 give
+
+
+\fitmath{u ≥ (1 − 1/27)(1 − 5/27)/4 > 19/100.}
+
+
+The degree here is at least (27/32)q\({}^{5}\), sufficient for the second inequality too. If the multiplier is one and D has polar rank at least two, the quotient argument of §5 applies unchanged. Otherwise its radical contains a totally singular subspace D\({}_{0}\) of dimension at least three. For odd q the whole radical is singular. In even characteristic the polar rank is then zero and the quadratic restriction is the square of a linear form. The map X−I identifies M/D with D\({}^⊥\). Choose v with (X−I)v in D\({}_{0}\) and with B\({}_{1}\)(v,D\({}_{0}\)) nonzero. The preimage of D\({}_{0}\) in M/D has dimension at least three while the annihilator of D\({}_{0}\) there has dimension at most one. For such v the quotient expression vanishes, since B\({}_{1}\)(v,(X−I)v) equals minus the quadratic norm of (X−I)v. Add an element of D\({}_{0}\) to make v singular. Its nonzero pairing with D\({}_{0}\) precludes an eigenline other than a fixed line and its quotient is nonzero. This gives (10).
+
+\subsubsection{9.2. Estimating the commutator}
+
+For Sp and SU the fixed complement contains two hyperbolic pairs. At the second step m\({}_{0}\) = 4. In SU all the estimates remain valid, since m = 8 for norm labels. In Sp the only change to §6 is the even case, with f\({}_{1}\),f\({}_{2}\) ≤ 1/6 by the same refinement count. This still gives cost ≥ 5/9 \textgreater{} 44/81. Thus (12) applies. For Sp\({}_{8}\)(2) specifically it gives at least (11/81)(3/2−1/35), greater than both 19/100 and (2·35+6)/(11·35).
+
+In orthogonal type use just one fixed hyperbolic pair. The residual dimension is six and h acts there by a nonidentity inner automorphism. Indeed the two opposite unipotents fix the complement of F and belong to the residual Ω by determinant and spinor norm, or by Dickson rank. The residual simple group is PSL\({}_{4}\)(q) or PSU\({}_{4}\)(q). Passing to a nonidentity prime-order power gives cost at least 1/4 by {[}D, Proposition 2.3(4)--(5){]}. At q = 2 the possible transvection exception in PSU\({}_{4}\)(2) does not arise. In dual bases on E and xE the two blocks A\({}_{0}\),C\({}_{0}\) are invertible alternating matrices of size two over the binary field, so A\({}_{0}\)C\({}_{0}\) = I and the displayed h of §5 has order three. This use of {[}D{]} needs only the simple quotient and allows the extra multipliers of the residual groups.
+
+For q ≥ 3, the first-step bound 44/81, (5) and halving give
+
+
+\fitmath{u(x) ≥ 11/81 + (1/2 − 2/a)/8 > 19/100}
+
+
+by a ≥ (27/32)q\({}^{5}\). For q = 2 the first-step norm row of §6 gives cost at least 46/81. Hence
+
+
+\fitmath{u(x) ≥ 23/162 + (1/2 − 1/32)/8 > (2·32+6)/(11·32) > 19/100.}
+
+
+\subsubsection{9.3. Ranks one and two}
+
+For s = 1,2 the normalized isometry fixes a hyperbolic pair since the polar rank of its fixed space is at least four. The residual simple group in dimension six has conjugate generation number at most six by {[}D, Propositions 2.2--2.3{]}, allowing seven for transvections of Sp\({}_{6}\)(q) for every even q. For s = 2 use §4.3 and (5) to obtain
+
+
+\fitmath{u ≥ 11/72 + (1/2 − 2/32)/7 > (2·32+6)/(11·32).}
+
+
+For s = 1 in Sp\({}_{8}\)(q) with q even and q ≥ 4, the orbit sizes give a ≥ (q\({}^{6}\) − q\({}^{3}\))/2 ≥ 2016. Use the corrected estimate of Part II, §2.2,
+
+
+\fitmath{u ≥ 1/8 + (1/2 − 2/2016)/7 > 19/100 > c(a),}
+
+
+where c(a) = (2a + 6)/(11a). In the remaining cases with s = 1 and q ≥ 3, or for SU at q = 2, we get
+
+
+\fitmath{u ≥ 1/8 + (1/2 − 2/40)/6 = 1/5 > (2·40+6)/(11·40).}
+
+
+Two binary calculations finish this step. They use integer dimensions and the sharper bound b = 1 of (4).
+
+\textbf{Sp\({}_{8}\)(2).} Write β for the dimension fraction with nonzero central parameter on U. A rank-one symplectic isometry is a transvection and all transvections here are conjugate to the nonidentity element of Z. Thus u = min(β,1−β). On the line chosen from the fixed hyperbolic pair, with transvection on W, the β part costs at least 3/14 by (9), and the ordinary nonzero labels cost at least 16/63, since only 31 of 63 are fixed. The nontrivial residual part costs at least 1/7.
+
+If u = 1−β, then
+
+
+\fitmath{u ≥ (3/14)β + (1−β−1/a)/7,\qquad so\qquad u ≥ 1/5 − 2/(15a).}
+
+
+This exceeds 19/100 and gives the desired strict degree-dependent bound for a ≥ 38. At a = 35,36,37 the integer au is at least 7,8,8 respectively, also sufficient.
+
+If u = β we may suppose β ≤ 1/5. Since the smallest nonzero refinement orbit has size 28, a ≥ 140. By (3), at least 1/2−β of the dimension is on ordinary nonzero labels. The worst remaining cost is obtained by minimizing this part, since 16/63 \textgreater{} 1/7. Thus
+
+
+\fitmath{\begin{gathered}
+u ≥ (3/14)u + (16/63)(1/2−u) + (1/7)(1/2−1/a), \\
+u ≥ (25−18/a)/131.
+\end{gathered}}
+
+
+This is more than (2·140+6)/(11·140) throughout, and more than 19/100 at a ≥ 164. For 140 ≤ a ≤ 163 a putative u ≤ 19/100 would force aβ = 28, since aβ is a sum of orbit sizes 28 and 36. But 28/a ≤ 19/100 forces a ≥ 148, while 28/a ≥ (25−18/a)/131 forces a ≤ 147. This proves (1).
+
+\textbf{PΩ\({}_{8}^{-}\)(2).} Here the residual norm fibers have punctured sizes 27 and 36. A symmetry fixes respectively 15 and 16 of these labels. Thus the nonzero labels cost at least 2/9. Write M\({}_{1}\) = a − dim V\({}^U\), so M\({}_{1}\) ≥ max(a/2,27). By the residual bound 1/6,
+
+
+\fitmath{au ≥ (2/9)M_{1} + (a−M_{1}−1)/6 ≥ \operatorname{max}((7a−6)/36,(a+8)/6).}
+
+
+The first bound exceeds (2a+6)/11 at a ≥ 57 and also exceeds 19a/100 there. The second exceeds (2a+6)/11 at a \textless{} 52. At a = 53,54,55,56 its ceiling is 11, sufficient in each case. For a ≤ 56 the degree-dependent inequality implies the uniform one. Finally a = 52 is impossible. The multiplier is trivial {[}AT{]}, and 13 does not divide the group order 197406720, whereas every ordinary irreducible degree divides the order.
+
+\subsection{\texorpdfstring{10. The split D\({}_{4}\) diagram}{10. The split D\{\}\_\{4\} diagram}}
+
+Conjugating x by an automorphism while transporting the representation preserves u. After passing to a prime-order power, a diagram permutation fixing a node among the three outer nodes can be conjugated to one fixing the vector node. This is the geometric case of §9 by {[}H, §§3.1--3.2{]}. The twisted minus group only has the geometric possibilities. It remains to consider an element with a three-cycle on the split diagram. Its order is three. At q = 3 the pure graph cases already have conjugate generation number at most three by {[}RZ, Theorem 2{]} and there is no field part.
+
+For q ≥ 4 let K\({}_{0}\) be generated in Spin\({}_{8}^{+}\)(q) by the rank-one subgroups of the three outer simple roots. These are commuting images of SL\({}_{2}\)(q), and are perfect. The group K\({}_{0}\) and one conjugate generate the whole cover. Indeed the Weyl group is transitive on roots, so a conjugate can include the rank-one group of the central simple root, giving all the simple-root generators. Thus dim V\({}^{K_{0}}\) ≤ a/2.
+
+Suppose x cycles these three factors. On the nontrivial K\({}_{0}\)-types, cycles of length three cost at least 2/3. A stable nontrivial simple type pulls back to a tensor product of three simple SL\({}_{2}\)(q)-modules of the same dimension e ≥ 2. Up to the multiplicity operator the intertwiner is a three-cycle of tensor factors composed with three unitary identifications. Its trace is the trace of their product, of magnitude at most e, by expanding in bases. The trace ratio is at most 1/e\({}^{2}\) ≤ 1/4. As x has projective order three the same bound holds for the square. Fourier projection gives cost at least (2/3)(1−1/4) = 1/2. Therefore u(x) ≥ 1/4.
+
+We verify that the cycling hypothesis holds after transport.
+
+\begin{itemize}
+\tightlist
+\item
+  With nontrivial field part replace x by its inverse if necessary, so it is represented by gF where F is a standard diagram three-cycle times the q\({}^{1/3}\)-Frobenius and g belongs to the fixed points of F\({}^{3}\) on the connected adjoint group. This is the inner-diagonal description in {[}H, §3.1{]}. Since x has order three, gF(g)F\({}^{2}\)(g) = 1 there. By Lang--Steinberg {[}H, Notation 2.6(ii){]} write g = z\({}^{-1}\)F(z). Then F\({}^{3}\)(z) = z. Thus x is conjugate by an inner-diagonal automorphism to F, which cycles the three factors.
+\item
+  Without field part, the outer image is conjugate to that of a pinned diagram three-cycle ρ or its inverse {[}RZ, §2{]}. In the coset Sρ there are precisely two S-classes of elements of order three {[}RZ, §2, especially footnote 11{]}. We show they are represented by ρ and yρ where y has order three in the rank-one subgroup of the highest root δ = α\({}_{1}\) + 2α\({}_{2}\) + α\({}_{3}\) + α\({}_{4}\), with α\({}_{2}\) central in the diagram. This subgroup centralizes the outer factors by orthogonality of roots and is fixed pointwise by ρ. Indeed the pinned action on a fixed root vector can only have sign ±1, hence has sign +1 by order three. Thus both representatives cycle the required factors.
+\end{itemize}
+
+Here are details distinguishing the two proposed representatives. Use the action on the Lie algebra of the simply connected split group in defining characteristic, over the algebraic closure. Conjugation by S acts there since the center acts trivially. The Chevalley basis consists of simple coroot vectors h\({}_{i}\) and root vectors. The fixed roots of ρ are precisely the six roots ±α\({}_{2}\), ±(δ−α\({}_{2}\)), ±δ, as seen from the D\({}_{4}\) root list. The other eighteen roots form six triples. The fixed Cartan dimension is two and each triple gives one invariant, so ρ fixes dimension fourteen.
+
+If p ≠ 3 take y of order three in the highest-root SL\({}_{2}\)(q), using the split torus or the norm-one torus as appropriate. Over the closure conjugate y in this same subgroup to the coroot at a primitive cube root. This leaves ρ unchanged. The six fixed roots have coroot weights ±1 or ±2 against δ, so none of their lines is fixed by yρ. Each triple still gives one invariant, and the total fixed dimension is eight.
+
+If p = 3 take y = x\({}_δ\)(1), the highest-root unipotent. Filter by root height with the Cartan at height zero and higher heights deeper in the filtration. The adjoint action of y raises height in its difference from I, so on graded pieces yρ acts as ρ. Fixed dimension is at most fourteen, and the lowest root line cannot lift to a fixed vector. Indeed on the vector for −δ the rank-one formula adds ±h\({}_δ\) in height zero. No other root vector contributes to height zero, since the only negative root that can reach zero by adding positive multiples of δ is −δ. The Cartan correction lies in (ρ−I)Cartan and has zero h\({}_{2}\) coordinate, whereas h\({}_δ\) has h\({}_{2}\) coefficient 2. This proves strict drop also in characteristic three. These computations use only the root strings and rank-one adjoint formula for a Chevalley basis {[}Carter, Chapters 4--5 and 12{]}. The two representatives are therefore in distinct S-classes. This completes the triality case.
+
+Finally W(E\({}_{8}\)) has determinant-one subgroup W\({}^{+}\) with W\({}^{+}\)/\{±I\} isomorphic to PΩ\({}_{8}^{+}\)(2) {[}VZ, (3.2) and the following paragraph{]}. Its reflection representation remains irreducible on W\({}^{+}\). In the standard coordinate model the D\({}_{8}\) roots already give the even sign changes and alternating coordinate permutations in W\({}^{+}\). The sign changes have distinct coordinate characters, permuted transitively. Any root reflection normalizes W\({}^{+}\) and gives a projective intertwiner inducing a nonidentity automorphism, since the projective centralizer of the irreducible simple action is trivial by perfectness and Schur\textquotesingle s lemma. Its eigenspaces have dimensions seven and one. This proves the stated obstruction.
+
+\subsection{References}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}AT{]} Conway, Curtis, Norton, Parker and Wilson, \href{https://www.math.colostate.edu/~hulpke/lectures/m601/ATLASClip.pdf\#page=7}{ATLAS of Finite Groups, introduction, Tables 5--6}. See also \href{https://www.math.rwth-aachen.de/homes/Thomas.Breuer/ctbllib/ctbltoc/data/O8-\%282\%29.html}{the character table library entry for the orthogonal minus group} for its order.
+\item
+  {[}Carter{]} R. W. Carter, \emph{Simple Groups of Lie Type}, Wiley, 1972, Chapters 4--5 and 12, in particular Proposition 12.2.3 for diagram automorphisms.
+\item
+  {[}D{]} L. Di Martino, M. A. Pellegrini and A. E. Zalesski, \href{https://www.degruyterbrill.com/document/doi/10.1515/jgth-2018-0162/pdf\#page=6}{J. Group Theory 23 (2020), pp. 240--243}, Propositions 2.2--2.3 and Lemmas 2.4, 2.8.
+\item
+  {[}GS{]} R. M. Guralnick and J. Saxl, \href{https://doi.org/10.1016/S0021-8693(03)00182-0}{Generation of finite almost simple groups by conjugates}, J. Algebra 268 (2003), 519--571, Theorems 4.1--4.2.
+\item
+  {[}H{]} S. Harper, \href{https://arxiv.org/pdf/2008.02558}{Shintani descent, simple groups and spread}, Notation 2.6(ii) and §§3.1--3.2.
+\item
+  {[}KL{]} P. Kleidman and M. Liebeck, \emph{The Subgroup Structure of the Finite Classical Groups}, Cambridge University Press, 1990, Theorem 2.1.4.
+\item
+  {[}RZ{]} D. O. Revin and A. V. Zavarnitsine, \href{https://arxiv.org/pdf/2508.02277}{On generation by triality automorphisms}, Theorem 2 and §2, especially p. 4.
+\item
+  {[}VZ{]} A. Várilly-Alvarado and D. Zywina, \href{https://davidzywina.github.io/papers/E8lattice.pdf\#page=10}{Arithmetic E\({}_{8}\) lattices with maximal Galois action}, p. 10.
+\end{itemize}
+
+\clearpage
+\hypertarget{entry74}{}
+\section{Part II · The binary split orthogonal group in dimension eight}
+Write {[}S{]} for Part I and {[}R{]} for G18, Part I.
+
+\subsection{1. Result}
+
+Let a finite simple classical group act on a nontrivial irreducible complex projective module V of degree a. Let T implement a nonidentity automorphism x projectively. Write
+
+
+\fitmath{u(x) = 1 − \max_z \operatorname{dim} \operatorname{ker}(T − zI)/a,\qquad c(a) = (2a + 6)/(11a).}
+
+
+\textbf{Theorem.} For Ω\({}_{8}^{+}\)(2), both u(x) \textgreater{} 19/100 and u(x) \textgreater{} c(a) hold except as follows. There are three degree-eight projective modules up to equivalence. They are the triality transports of the reflection representation restricted to the determinant-one subgroup of W(E\({}_{8}\)). In the model appropriate to the module, T is proportional to a Weyl group element. Up to sign the complete list of failures is
+
+\fittable{\begin{tabular}{@{}lcc@{}}\toprule
+Weyl group representative & u(x) & Inequality that fails\\\midrule
+One root reflection & 1/8 & Both\\
+Product of two distinct root reflections & 1/4 & u(x) \textgreater{} c(8)\\
+\bottomrule\end{tabular}}
+
+The second row includes orthogonal and nonorthogonal roots. The descriptions refer to the original automorphism, including when its order has several prime factors. Scalar twists preserve the classification.
+
+Section 2 justifies the two corrections already incorporated in {[}S{]}. With those corrections its estimates and this theorem give the same list of exceptions throughout the classical families in natural dimension at least eight, using the symplectic model for odd orthogonal groups in even characteristic. Sections 3--8 prove the theorem independently of the numerical bounds in {[}S{]}.
+
+\subsection{2. Corrections and small degrees in {[}S{]}}
+
+\subsubsection{\texorpdfstring{2.1. The degree of Sp\({}_{8}\)(2)}{2.1. The degree of Sp\{\}\_\{8\}(2)}}
+
+In {[}S, §9{]} the displayed range of {[}D, Lemma 2.8(5){]} excludes (n,q) = (4,2) in the notation PSp\({}_{2n}\)(q). The required estimate a ≥ 35 follows directly from the binary line calculation. This group has trivial Schur multiplier {[}AT{]}. Use an actual representation, and write β for the dimension fraction where the central transvection of the line radical acts as −1. Faithfulness gives β \textgreater{} 0. The refinement orbit sizes in {[}S, §4.2{]} give aβ as a sum of 28\textquotesingle s and 36\textquotesingle s.
+
+Suppose a ≤ 34. Then aβ = 28 and u = 1 − β for any transvection, by conjugacy. Choose a fixed hyperbolic pair, so this transvection acts on the remaining six-space. The central transvection used to define β for this splitting is conjugate to it. On the β part the present transvection has discrepancy at least 3/14 by {[}S, (9){]}. On the ordinary nonzero labels it has discrepancy at least 16/63, since 31 of the 63 labels are fixed. On the nontrivial residual Sp\({}_{6}\)(2) part the lower bound is 1/7 by {[}D, Proposition 2.2{]}. The trivial residual part in the radical invariants has dimension at most one by {[}S, (4){]}. Hence
+
+
+\fitmath{a − 28 ≥ 6 + (a − 29)/7,}
+
+
+so 6a ≥ 209. This proves a ≥ 35 before any use of that estimate in {[}S, §§9.2--9.3{]}.
+
+For clarity, on the branch u = 1 − β the same argument gives u ≥ 1/5 − 2/(15a), sufficient at a ≥ 38. The integer au is at least 7, 8, 8 at a = 35, 36, 37. On the branch u = β ≤ 1/5 one has a ≥ 140. At least 1/2 − β of the space has ordinary nonzero labels. Therefore
+
+
+\fitmath{\begin{gathered}
+u ≥ (3/14)u + (16/63)(1/2 − u) + (1/7)(1/2 − 1/a), \\
+u ≥ (25 − 18/a)/131.
+\end{gathered}}
+
+
+This exceeds c(a) for a ≥ 140 and 19/100 for a ≥ 164. For 140 ≤ a ≤ 163, a putative u ≤ 19/100 implies aβ = 28 by the orbit sizes. Then a ≥ 148 from 28/a ≤ 19/100 and a ≤ 147 from the last lower bound. The branch u = β \textgreater{} 1/5 is immediate.
+
+\subsubsection{2.2. Transvections in the residual group}
+
+In {[}S, §9.3{]} the exception α = 7 for a transvection of Sp\({}_{6}\)(q) applies for \textbf{every even q} {[}D, Proposition 2.2(1){]}. The rank-two estimate already uses 7. In rank one for Sp\({}_{8}\)(q) with q even and q ≥ 4, the orbit sizes in {[}S, §4{]} give
+
+
+\fitmath{a ≥ (q^{6} − q^{3})/2 ≥ 2016.}
+
+
+Indeed some nontrivial line-radical type occurs, and the ordinary nonzero orbit is larger still. The corrected estimate from {[}S, (5){]} is
+
+
+\fitmath{u ≥ 1/8 + (1/2 − 2/2016)/7 > 19/100 > c(a).}
+
+
+The binary case is §2.1 above. For the remaining dimension-eight families considered in {[}S, §9.3{]}, the residual bound used for rank one is 1/6. In {[}S, §8{]} one can cite {[}D, Propositions 2.2--2.3{]} together for the residual dimensions five through seven, using PSp\({}_{4}\), PSL\({}_{4}\) and PSU\({}_{4}\) for the low-dimensional orthogonal isomorphisms. The stated lower bound 1/8 there suffices.
+
+For Ω\({}_{8}^{-}\)(2) in {[}S, §9.3{]}, the rank-one argument uses the minus-type punctured fibers 27 and 36, with 15 and 16 fixed labels. The resulting lower bounds on au are (7a − 6)/36 and (a + 8)/6. The first is sufficient at a ≥ 57. The second exceeds ac(a) at a \textless{} 52 and rounds up to 11 at a = 53 through 56. The excluded value 52 is divisible by 13, which does not divide the group order 197406720. The multiplier is trivial {[}AT{]}, so ordinary character degree divisibility applies. We compute the split-type orbits separately below.
+
+\subsection{3. Lifts and the binary geometry}
+
+From now on let S = Ω\({}_{8}^{+}\)(2). Put W = W(E\({}_{8}\)), G = W\({}^{+}\) the determinant-one subgroup, and A the natural eight-dimensional complex module of G. The standard coordinate lattice Λ consists of the vectors in \(\mathbb R\)\({}^{8}\) with either all integer or all half-odd-integer coordinates and with even integral coordinate sum. It is even unimodular. Indeed its integral part has index two in \(\mathbb Z\)\({}^{8}\) and adjoining the half-all-ones vector gives an even extension of index two. Write M = Λ/2Λ with quadratic form Q(z) = (z,z)/2 modulo two and polar form B\({}_{0}\). The polar form is nondegenerate by unimodularity.
+
+Let v be the class of 2e\({}_{1}\). It is a nonzero singular vector. All 2e\({}_{i}\) have this class. The perpendicular space consists of the classes of integral vectors. Reducing their coordinates modulo two identifies v⊥/⟨v⟩ with the even binary words of length eight modulo the all-ones word, with quadratic form weight divided by two modulo two. To see the kernel, twice an integral vector is zero or v in M according to the parity of its coordinate sum, and the all-ones vector belongs to 2Λ. Thus the six-space has 35 nonzero singular and 28 nonsingular vectors. It is split, and M is split as well.
+
+Reduction gives the exact quotients
+
+
+\fitmath{W/\{\pm I\} ≅ O(M),\qquad G/\{\pm I\} ≅ S.}
+
+
+Indeed two roots with equal reduction are equal up to sign, since the least positive squared length in 2Λ is 8. An element of the kernel preserves each simple root line, and the connected diagram forces all signs to agree. Both signs occur among the even sign changes. The equality of orders and the determinant-one quotient follow from {[}VZ, §3{]} and {[}AT{]}. Equivalently the root reflections reduce to the 120 symmetries of M, each of Dickson invariant one. Conjugation realizes O(M) as the subgroup of Aut(S) fixing the vector node in the diagram, by {[}AT{]} and {[}S, §§2, 10{]}. We call these automorphisms geometric.
+
+Let C be the diagonal group of even sign changes. The roots e\({}_{i}\) ± e\({}_{j}\) give C and all coordinate permutations in W. The stabilizers of v are
+
+
+\fitmath{\begin{gathered}
+W_v = C \rtimes  S_{8},\qquad \widetilde H = G_v = C \rtimes  A_{8}, \\
+H = S_v = U \rtimes  A_{8},\qquad U = C/\{\pm I\}.
+\end{gathered}}
+
+
+In fact the indicated subgroups fix v and have the full stabilizer orders, since S is transitive on the 135 nonzero singular vectors. This transitivity follows by Witt extension and correction by a symmetry on the complement of a hyperbolic pair. The group U acts trivially on v⊥/⟨v⟩ and has order 64, so it is the line radical. The permutation quotient acts faithfully on the binary six-space, as seen on the 28 pairs. On the complex representations the characters of C are subsets of the eight coordinates modulo taking complements. The value at the sign change on a set J is (−1) raised to the size of the intersection with J. The scalar −I distinguishes the even and odd subset sizes.
+
+We record the three orbits of H on singular points. They consist of v, the 70 other points perpendicular to v, and the 64 opposite points. A perpendicular representative is
+
+
+\fitmath{w = (1,1,1,1,0,0,0,0) \text{ modulo } 2Λ.}
+
+
+The 35 partitions into two fours are transitive under A\({}_{8}\) and each has two lifts interchanged by a sign change with odd intersection with a half. The projection of \({}\widetilde H\)\({}_w\) to A\({}_{8}\) is the full stabilizer P of the partition into those two fours. Indeed the permutations interchanging the halves send w to its complement, in the same lattice class. The sign subgroup fixing w consists of changes even on each half. An opposite representative is
+
+
+\fitmath{w^{\prime} = v + (1/2,\ldots ,1/2) \text{ modulo } 2Λ.}
+
+
+Here Q(w′) = 0 and B\({}_{0}\)(v,w′) = 1. The subgroup A\({}_{8}\) fixes w′ and the only sign changes fixing it are ±I. Thus the orbit has size 64 and \({}\widetilde H\)\({}_{w^{\prime}}\) = \{±I\} × A\({}_{8}\). These computations prove the orbit assertions and describe the intersections used below.
+
+\subsection{4. The three double covers and exact intertwiners}
+
+By {[}AT{]}, the universal perfect cover of S has center of order four and exponent two, and Out(S) is the diagram group S\({}_{3}\). A projective irreducible module lifts to this cover. Its central character is trivial or is one of the three nontrivial characters. Conjugating the representation by T implements the lifted automorphism exactly, because any scalar discrepancy is a character of a perfect group. In particular x preserves the central character.
+
+We show explicitly that triality cycles the three nontrivial characters. In G the preimage of the line radical U is abelian. For a maximal singular four-space the corresponding preimage can be nonabelian. Index the eight coordinates by the elements of the binary three-space. Take E generated in M by v and the zero-one words of all affine linear functions on that three-space. These words have weights 0, 4, 8 and pairwise even intersections. Their images modulo v span a three-space since the affine functions have dimension four and the constant one disappears. Hence E is totally singular of dimension four.
+
+A sign change given by a linear function f fixes E pointwise by the even intersections. A coordinate translation by a vector d is an even permutation fixing E pointwise. On each affine word it acts by preservation or complementation. Complementation changes the vector by the all-ones vector minus twice the word, which belongs to 2Λ. Both transformations therefore project into the radical of the E-parabolic, since its pointwise stabilizer of E consists of the upper unipotents with alternating block in a decomposition into two complementary maximal singular spaces. If f(d) = 1 the two lifts anticommute. This also proves the extension G is nonsplit, since that radical is abelian. Consequently G is perfect, as its derived group surjects onto S and a proper such subgroup would split the double cover.
+
+The outer nodes label the line parabolic and the two families of maximal singular four-space parabolics {[}AT, p. xii{]}. One of a diagram three-cycle and its inverse carries the line parabolic to a conjugate of the parabolic just constructed. It cannot preserve the cover class, by the two different commutator calculations. Hence the order-three action permutes all three nontrivial double covers transitively. The geometric subgroup preserves G by conjugation in W, and its image in Out(S) has order two. It is therefore the full stabilizer of this cover class.
+
+After transporting any nontrivial central character to the one for G, the representation is an ordinary representation of G with −I acting by −1, and x is geometric. In the trivial central character case the representation is ordinary on S. There one may pass to a nonidentity prime-order power of x, since u(T) ≥ u(T\({}^{j}\)). If the resulting diagram image is a three-cycle, {[}RZ, Theorem 2 and §2{]} gives at most three conjugates generating a subgroup containing S, and u ≥ 1/3. Otherwise a diagram conjugation places x in the geometric subgroup. In every transport we carry the module along with the automorphism, leaving u unchanged.
+
+For a geometric x use the pair (L,K) = (S,O(M)) or (G,W) as appropriate. A representative y in K induces x. In the second pair a change of sign of y has only scalar effect. The representation ρ of L has an exact intertwiner T for conjugation by y by perfectness. If y belongs to L, T is proportional to ρ(y). Otherwise y\({}^{2}\) belongs to L and T\({}^{2}\) is a scalar times ρ(y\({}^{2}\)) by Schur\textquotesingle s lemma. Rescale T to make this equality exact. The conjugation and square relations now extend ρ to K. This argument allows arbitrary orders of y and its image. One can use unitary operators throughout. In particular on an outer coset all the signed permutation calculations below apply to the actual extension so obtained.
+
+\subsection{5. Ordinary modules and an invariant line}
+
+Suppose first that V is ordinary on S. Write m = a − dim V\({}^U\). Then
+
+
+\fitmath{m ≥ a/2,\qquad a ≥ 28.}
+
+
+For the first assertion, the radicals of opposite line parabolics generate S. Their common Levi normalizes the subgroup they generate, which is therefore normal in the group generated by the opposite parabolics. This group is S by the BN-pair, so simplicity gives the assertion. The two radicals are conjugate and their fixed spaces intersect trivially. For the second assertion, the nontrivial U-characters are pairs and partitions into two fours, with A\({}_{8}\)-orbits of sizes 28 and 35. Each orbit has constant multiplicity.
+
+We use two multiplicity bounds on V\({}^U\) as an A\({}_{8}\)-module. Write b for the multiplicity of the trivial module and t for that of the standard seven-dimensional module D. Then
+
+
+\fitmath{b ≤ 1,\qquad b = 1 \text{ implies } a ∈ \{50,84\},\qquad t ≤ 1.\qquad (1)}
+
+
+Indeed the singular-point permutation character is the sum of the trivial character and two distinct irreducible characters, by the three orbits of H. To get their degrees, join distinct perpendicular points. The graph has valency 70. A perpendicular pair has 37 common neighbors, since the quotient of its perpendicular space by its span is a split four-space with ten singular vectors including zero, and 4·10 − 3 = 37. An opposite pair has 35 common neighbors from its split six-space complement. Thus on the augmentation space the adjacency matrix satisfies the polynomial z\({}^{2}\) − 2z − 35. Its eigenvalues 7 and −5 have multiplicities 50 and 84 by the trace and the dimension. This proves
+
+
+\fitmath{\operatorname{Ind}_H^S 1 = 1 + χ_{50} + χ_{84},}
+
+
+and proves the b assertions by Frobenius reciprocity.
+
+Inflate D to H. In the Mackey formula for the squared norm of Ind\({}_H\)\({}^S\) D the equal-point term is one. At an opposite pair the intersection projects onto the whole A\({}_{8}\) in both stabilizers, so its term is at most one. For a perpendicular pair the projection is the partition stabilizer P of §3. It is transitive of rank three on the eight letters, with the three positions equal, distinct in one half, and in opposite halves. The eight-letter permutation representation restricted to P has endomorphism algebra of dimension three and exactly one trivial summand. Thus D restricted to P has squared character norm two. By symmetry of the ordered perpendicular-pair orbit both restrictions have this same norm, so the cross inner product is at most two. The total is at most four. A multiplicity of two would exhaust the squared norm, making the whole induced degree even, whereas 135·7 is odd. This proves (1).
+
+For the estimates we use two elementary facts. On a unitary invariant direct sum we can add lower bounds for u weighted by the dimension fractions. On k summands cycled by an operator every eigenvector is determined by one component, so the discrepancy on that sum is at least 1 − 1/k. Also if r conjugates of an automorphism generate a subgroup containing the nontrivially acting simple group, the largest eigenspaces of the conjugate operators on an irreducible module have zero intersection. A common eigenvector would give an invariant line. Thus u ≥ 1/r.
+
+Suppose x fixes a singular point. Conjugate it to fix v and write its representative as a sign change followed by a permutation π, using §3. The permutation action on character labels is given by π. On V\({}^U\) the sign change acts trivially. For any nonidentity π, on the part of V\({}^U\) of nontrivial A\({}_{8}\)-type we may use u ≥ 1/7. Indeed A\({}_{8}\) ≅ PSL\({}_{4}\)(2), and {[}D, Proposition 2.3(4){]} gives this bound for a nonidentity prime-order power. For a stable irreducible type the intertwiner is the tensor product of an intertwiner on the irreducible module and an operator on the multiplicity space, by Schur\textquotesingle s lemma. Diagonalizing the latter preserves the bound. Permuted types have discrepancy at least 1/2.
+
+\textbf{Pure signs.} If π is the identity, up to global sign the changed set has size two or four. The numbers of labels taking value −1 are respectively 12 and 16 among pairs, and 20 and 16 among the 35 partitions. These counts follow by summing over odd intersection sizes and dividing by two for complementary fours. Both signs occupy at least 3/7 on each orbit. Thus u ≥ (3/7)m/a ≥ 3/14.
+
+\textbf{Nontrivial permutations.} A fixed partition into fours can have its halves preserved or interchanged. For a moved letter i, a preserved four-set must give i and πi the same membership. There are at most 30 such sets, hence at most 15 partitions. If interchange is possible, every cycle of π is even. With at most three cycles the preserved and interchanged sets together number at most 2·2\({}^{3}\) before pairing complements, by choosing constant or alternating membership on each cycle. With four cycles π consists of four transpositions, giving six preserved and sixteen interchanged sets. Thus 15 is a valid upper bound in all cases.
+
+Unless π is a single transposition, at most five letters are fixed. If f letters are fixed, the number of fixed pairs is at most
+
+
+\fitmath{f(f − 1)/2 + ⌊(8 − f)/2⌋ ≤ 11\qquad \text{ for } 0 ≤ f ≤ 5.}
+
+
+Consequently for a nonidentity permutation other than a single transposition the costs on the 35 and 28 orbits are at least 2/7 and 17/56. Combining with the A\({}_{8}\) bound gives
+
+
+\fitmath{\begin{gathered}
+u ≥ (2/7)m/a + (1/7)(1 − m/a − b/a) \\
+≥ 3/14 − 1/(7a).
+\end{gathered}}
+
+
+This exceeds both targets at a ≥ 28.
+
+\textbf{A single transposition.} Now 15 of the partitions and 16 of the pairs are fixed. The costs on the two orbits are at least 2/7 and 3/14. On V\({}^U\) we have an S\({}_{8}\) action by §4. The trivial and sign modules together occur b times and the standard module and its sign twist together occur t times. Indeed the two extensions of either irreducible A\({}_{8}\)-module differ by sign, or one can decompose its multiplicity space under the quotient of order two. The standards each contribute at least one to the codimension.
+
+Every other irreducible S\({}_{8}\)-module has transposition character ratio of absolute value at most 1/2. By Frobenius' formula {[}F, §3{]} the ratio is the difference of the row-pair and column-pair counts of its partition, divided by 28. Each row and column has length at most six. Each count is at most 16 by concentrating eight boxes into lengths six and two, and at least two since the other direction also has length at most six. This proves the asserted ratio and gives discrepancy at least 1/4 on these modules. Since 1/4 ≥ 3/14, we obtain
+
+
+\fitmath{\begin{gathered}
+au ≥ (3/14)m + t + (a − m − b − 7t)/4 \\
+≥ 3a/14 − 3b/14 − t/2.\qquad (2)
+\end{gathered}}
+
+
+For b = 1 we have a ≥ 50. For b = 0 and t = 1 we have a ≥ 28 + 7 = 35. In either case (2) gives u ≥ 1/5, greater than both targets in the indicated range. With b = t = 0 it gives u ≥ 3/14, sufficient from a = 28.
+
+\subsection{6. The modules with central sign −1}
+
+Now use G and suppose −I acts by −1. The C-labels are represented uniquely by singletons and three-sets, in A\({}_{8}\)-orbits of lengths 8 and 56. Let D\({}_{8}\) denote A restricted to \({}\widetilde H\), where A is the natural module of G. This restriction is irreducible by the eight different coordinate characters and transitivity. For each singleton i, its stabilizer in the permutation factor is A\({}_{7}\), acting trivially on the corresponding coordinate. In any G-module, the trivial A\({}_{7}\) parts of the singleton label spaces together furnish copies of D\({}_{8}\). Indeed transport a basis of the trivial part at one letter to the other letters. The choice of transporter has no effect, and C acts by the prescribed coordinate characters.
+
+We claim that in any irreducible module the multiplicity of D\({}_{8}\) is at most one. For Ind\({}_H\)̃\({}^G\) D\({}_{8}\) the Mackey squared norm is at most 1 + 2 + 1 = 4, using the same three point positions. At opposite points the restriction to \{±I\} × A\({}_{8}\) is the permutation module 1 ⊕ D with central sign −1. At perpendicular points the sign changes even on each half still give eight distinct coordinate characters. They separate two letters in one half by changing one of them and a third letter there, and separate letters in different halves by changing two letters in one half. The transitive subgroup P then gives irreducibility. As in §5, these restriction norms bound the respective cross inner products. Since A itself occurs once in the induction, the remaining squared norm is at most three, proving the claim.
+
+Any degree-eight module A′ with this central sign restricts to D\({}_{8}\). In fact only the singleton orbit can occur, once per label, and A\({}_{7}\) has no nontrivial linear character. The ordinary S-module A* ⊗ A′ has dimension 64 and one H-invariant dimension by the restriction calculation. By §5 it contains the trivial module or χ\({}_{50}\). In the latter case the remaining 14 dimensions could contain only trivial modules, since every nontrivial ordinary degree is at least 28. Thus a trivial constituent is forced, giving A′ ≅ A.
+
+Every other irreducible module with this central sign has a ≥ 32. Indeed a three-set orbit already costs 56 dimensions. A nontrivial A\({}_{7}\)-module at a singleton has dimension at least four. To see this, restrict to the order-nine subgroup generated by (123) and (456). Some nonzero character occurs by simplicity. Conjugation by (14)(25)(36)(23) has square acting as inversion on this subgroup, so every nonzero character has orbit length four. If all singleton stabilizer types were trivial and there were no three-set orbit, the preceding multiplicity bound would give a = 8.
+
+Assume a ≥ 32 and x fixes a singular point. As before write a representative in W\({}_v\) as a sign change times π. For pure signs of weight two or four, the numbers of negative singleton labels are two and four, and the numbers of negative three-set labels are 30 and 28. Thus u ≥ 1/4. If π is nontrivial, at least 30 of the three-sets move. These include every set with different membership for i and πi for a chosen moved i. The resulting contribution per dimension is at least 15/56. On singletons the permutation has discrepancy at least
+
+
+\fitmath{(8 − \text{ number of cycles of } π)/8,}
+
+
+including fixed letters as cycles. This is at least 1/4 unless π is a single transposition.
+
+For that transposition the two exchanged singletons contribute 1/8 on the singleton part. On each of the six fixed labels the sign change acts scalarly, and the permutation acts as a transposition on the remaining seven letters. On their nontrivial A\({}_{7}\)-types the discrepancy is at least 1/6, since six A\({}_{7}\)-conjugate transpositions generate S\({}_{7}\). The same multiplicity-space and permuted-type argument as in §5 applies. The decomposition into the trivial and nontrivial stabilizer parts is carried to the corresponding decomposition at every other letter, so their respective dimensions are uniform. This raises the bound to 1/8 + (6/8)(1/6) = 1/4 on the nontrivial stabilizer parts. The trivial stabilizer parts together have dimension at most eight by the bound for D\({}_{8}\). Hence
+
+
+\fitmath{u ≥ 1/4 − 1/a ≥ 7/32 > \operatorname{max}(19/100,c(a)).}
+
+
+\subsection{7. Geometric automorphisms without an invariant singular line}
+
+We use a commutator in S. The construction works for an arbitrary geometric x, with no assumption on its order. Regard x as an isometry of M. The equations Q(z) = B\({}_{0}\)(z,xz) = 0 have a nonzero simultaneous solution by Chevalley--Warning, since the sum of the degrees is at most four in eight variables. The vectors z and xz are independent by the hypothesis.
+
+In z⊥/⟨z⟩ the images of xz and x\({}^{-1}\)z are nonzero singular vectors. There exists a singular vector pairing to one with both. Indeed their span lies in a nondegenerate subspace of dimension at most four, by adjoining partners if necessary. In that subspace prescribe the two pairings, which agree in the dependent case. Correct the norm in its nondegenerate complement of dimension at least two. A nonsingular binary quadratic plane represents both values. Lift the chosen vector to w in z⊥. Then E = ⟨z,w⟩ is totally singular and the cross pairing with xE is invertible, since its upper left entry is zero and both off-diagonal entries are one. Thus F = E ⊕ xE is a split nondegenerate four-space with split four-dimensional complement.
+
+On F take the unipotent t with diagonal blocks I and upper block the invertible alternating two-by-two matrix J, in dual bases for E and xE. Take the identity on the complement. This is an isometry with rank(t − I) = 2, hence in S by the Dickson criterion. The x-conjugate t′ has image of t′ − I equal to xE and kernel (xE)⊥. Thus on F its lower block is invertible alternating, necessarily the same J over the binary field. On F the commutator h = t′t\({}^{-1}\) has blocks
+
+
+\fitmath{h=\begin{pmatrix}I&J\\J&0\end{pmatrix}\quad\text{with }J^2=I.}
+
+
+It satisfies h\({}^{2}\) + h + I = 0 on F, and it fixes F⊥ pointwise. Hence h has order three, with rank(h − I) = 4. Choose v in the preceding line analysis from a hyperbolic pair in F⊥, transporting by S if necessary. The action of h on v⊥/⟨v⟩ still has rank four after subtracting I.
+
+It follows that its permutation π on the eight coordinates is a \textbf{double three-cycle}. Its order divides three, and each disjoint three-cycle contributes rank two on the even words modulo the all-ones word. Indeed the image of π − I on all words is the direct sum of the even words on the three-cycles. One can adjust the parity of an input at a fixed letter, and the image omits the all-ones word since there are fixed letters.
+
+For ordinary S, this permutation fixes one pair and two partitions into fours. A fixed four-set consists of a three-cycle and a fixed letter, and order three precludes interchange with its complement. Every moved label lies in a three-cycle. Thus on nontrivial U-labels the cost is at least
+
+
+\fitmath{\operatorname{min}((2/3)·27/28, (2/3)·33/35) = 22/35.}
+
+
+On the nontrivial A\({}_{8}\) part of V\({}^U\) the cost is at least 1/4 by {[}D, Proposition 2.3(4){]} for an inner element of order three of PSL\({}_{4}\)(2). On the remaining part at most one dimension is lost. Since m ≥ a/2 and u(h) ≤ 2u(x) we have
+
+
+\fitmath{u(x) ≥ (1/4)(22/35 + 1/4) − 1/(8a) > \operatorname{max}(19/100,c(a))\qquad \text{ for } a ≥ 28.}
+
+
+For central sign −1, exactly two singletons and two three-sets are fixed. Thus u(h) ≥ min((2/3)·6/8, (2/3)·54/56) = 1/2 and u(x) ≥ 1/4, sufficient at a ≥ 32.
+
+In either case the commutator inequality follows by rescaling T to fix a largest eigenspace and using rank subadditivity for the product of T and a conjugate of its inverse. In the double cover one takes any lift of t. Its commutator with the implementing operator represents h up to scalar. The label cycles are those of h downstairs regardless of the order of the lifted element.
+
+\subsection{8. Exact failures in degree eight}
+
+By §§4--6 there is one projective degree-eight module for each nontrivial central character, and none for the trivial character. All three are transported copies of A. Its projective normalizer implements precisely the geometric subgroup in its own model. Indeed §4 forces the automorphism to be geometric, every element of W provides such an intertwiner, and the projective centralizer is trivial by perfectness and Schur\textquotesingle s lemma.
+
+Use the original x here, without taking a power. After scaling the intertwiner choose its real orthogonal representative y in W. If u ≤ c(8) = 1/4 then some eigenspace has dimension at least six. This eigenvalue is real because nonreal eigenvalues come in conjugate pairs with equal multiplicities. Replacing y by −y if necessary gives fixed codimension one or two, since x is nonidentity. By Carter\textquotesingle s reflection length lemma {[}MP, Proposition 2.5{]} this codimension is the minimum number of root reflections in a product for y. Conversely a single root reflection has fixed codimension one, and two distinct root reflections have linearly independent normals and give fixed codimension two. The corresponding largest eigenspace dimensions are seven and six. Hence the first case fails both inequalities and the second attains equality only in the degree-dependent inequality. This proves the theorem.
+
+\subsection{References}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}AT{]} J. H. Conway et al., \href{https://www.math.colostate.edu/~hulpke/lectures/m601/ATLASClip.pdf\#page=3}{ATLAS of Finite Groups, introduction, pp. xii and xvi}, especially the split orthogonal parabolics and Tables 5--6.
+\item
+  {[}D{]} L. Di Martino, M. A. Pellegrini and A. E. Zalesski, \href{https://www.degruyterbrill.com/document/doi/10.1515/jgth-2018-0162/pdf\#page=6}{Almost cyclic elements in cross-characteristic representations of finite groups of Lie type}, J. Group Theory 23 (2020), pp. 240--243, Propositions 2.2--2.3 and Lemma 2.8.
+\item
+  {[}F{]} J. Fulman, \href{https://dornsife.usc.edu/jason-fulman/wp-content/uploads/sites/224/2023/06/SymMart18.pdf\#page=8}{Martingales and character ratios}, §3, p. 4540, Frobenius' transposition formula.
+\item
+  {[}MP{]} J. McCammond and T. K. Petersen, \href{https://web.math.ucsb.edu/~jon.mccammond/papers/refl-length.pdf\#page=4}{Bounding reflection length in an affine Coxeter group}, Proposition 2.5.
+\item
+  {[}RZ{]} D. O. Revin and A. V. Zavarnitsine, \href{https://arxiv.org/pdf/2508.02277\#page=2}{On generation by triality automorphisms}, Theorem 2 and §2.
+\item
+  {[}VZ{]} A. Várilly-Alvarado and D. Zywina, \href{https://davidzywina.github.io/papers/E8lattice.pdf\#page=10}{Arithmetic E\({}_{8}\) lattices with maximal Galois action}, §3, especially (3.2).
+\end{itemize}
+\end{document}

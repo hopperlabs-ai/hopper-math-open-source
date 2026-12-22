@@ -1,0 +1,354 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-01.md for review status.
+% Copyright 2026 HopperLabs. Text and figures licensed CC BY 4.0.
+% Compile with XeLaTeX or Tectonic. The drawings use only the picture environment.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=1.03in,right=1.03in,top=0.99in,bottom=1.02in,headheight=16pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bold.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}
+% Keep a consistent set of optical sizes, including in fractional subscripts.
+\DeclareFontShape{OT1}{cmr}{m}{n}{<-7>cmr7<7-9>cmr8<9->cmr10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<-7>cmmi6<7-9>cmmi8<9->cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-7>cmsy6<7-9>cmsy8<9->cmsy10}{}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{13273A}
+\definecolor{ocean}{HTML}{006E70}
+\definecolor{rust}{HTML}{9F480D}
+\definecolor{grayblue}{HTML}{435E70}
+\definecolor{hair}{HTML}{C6D9DE}
+\definecolor{ice}{HTML}{EDF6F6}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,citecolor=ocean,
+pdftitle={The sharp balance gap at incomparability degree four},
+pdfauthor={HopperLabs},pdfsubject={Order theory and extremal combinatorics}}
+\linespread{1.055}\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\headrulewidth}{0.45pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{ocean}HOPPERLABS \hspace{5pt}/\hspace{5pt} MATH}
+\rhead{\sffamily\small\color{grayblue}Order theory \quad\textperiodcentered\quad Combinatorics}
+\lfoot{\sffamily\footnotesize\color{grayblue}Width-two orders \quad/\quad 21 December 2026 \quad/\quad CC BY 4.0}
+\rfoot{\sffamily\small\bfseries\color{ocean}\thepage}
+\newcommand{\head}[1]{\vspace{3pt}\par{\sffamily\large\bfseries\color{ocean}#1\par}\nobreak}
+\newcommand{\topic}[2]{\newpage\pdfbookmark[1]{#2}{topic#1}%
+{\sffamily\small\bfseries\color{ocean}#1\par}\vspace{-2pt}%
+{\sffamily\bfseries\fontsize{21}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\note}[1]{\par\begingroup\small\color{grayblue}#1\par\endgroup}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup}
+\newcommand{\D}{D_4}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lin}{\mathcal L}
+\newcommand{\word}[1]{\texttt{#1}}
+\newcommand{\barw}[1]{\overline{#1}}
+\newcommand{\step}[1]{\textbf{\color{ocean}#1}\enspace}
+\newcommand{\ppr}[2]{\href{#1}{#2}}
+\begin{document}\color{ink}\raggedbottom
+\pdfbookmark[1]{Main result}{start}
+{\sffamily\small\bfseries\color{ocean}RESEARCH ARTICLE \quad / \quad ORDER THEORY \quad / \quad 21 DECEMBER 2026\par}
+\vspace{9pt}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont The sharp balance gap at\\incomparability degree four\par}
+\vspace{8pt}
+{\sffamily\large HopperLabs \quad\textcolor{grayblue}{\small Working preliminary revision}\par}
+\vspace{6pt}
+\textbf{Abstract.} How nearly can a single comparison divide the possible schedules of two interacting chains in half? We determine the sharp guarantee when each point has at most four incomparable neighbors and the known one-third equality family is excluded. A proposed counterexample must continue periodically or contain a five-neighbor obstruction. We give finite certificates for this dichotomy, a contraction argument for sharpness and an independent integer check. A Lean formalization proves the sharp bound for the underlying finite partial orders. The contribution to Boren's Conjecture~6.1 is the matching strict lower bound in degree four. The radical and an approaching sequence are due to Ma. The earlier bounds and examples are discussed below.
+
+\head{1 \quad A sharp threshold that no finite order attains}
+Let $P$ be a finite poset and $\lin(P)$ its set of linear extensions with uniform measure. For distinct elements put $p_{xy}=\Pr(x\text{ precedes }y)$. Define
+\[
+ \delta(P)=\max_{x\ne y}\min(p_{xy},1-p_{xy}),\qquad
+ \Delta_\parallel(P)=\max_x|\{y:x\parallel y\}|.
+\]
+Use zero for an empty maximum. Here $x\parallel y$ means neither point is below the other. The width is the largest size of an antichain. An ordinal sum puts all points of each earlier block below all points of every later block. Write $\mathcal E$ for ordinal sums built from singletons and the three-element order with one strict comparison.
+
+\callout{\textbf{Theorem 1.} Every finite order of width two outside $\mathcal E$ with $\Delta_\parallel\le4$ satisfies
+\[
+ \delta(P)>\boxed{\displaystyle \D=\frac{68257-27\sqrt{433}}{194056}}
+         =0.34884345959279543\ldots .
+\]
+The infimum over this class is $\D$.}
+
+Ma \cite{ma} gave the radical and an approaching family. Boren \cite{boren} formulated the degree-four question and proved a lower bound of $0.3488434595$. The shortfall is under $10^{-10}$. Additional digits from examples cannot exclude a single exceptional order of arbitrary size. The proof below rules out every such exception at once.
+
+\note{Formal result: \texttt{WidthTwo.Four.sharp\_degree\_four}. See Section 8 for the exact division of credit, replay instructions and limits of the claim.}
+
+\topic{02}{From schedules to a strip of paths}
+By Dilworth's theorem use two chains $X_0<\cdots<X_{p-1}$ and $Y_0<\cdots<Y_{q-1}$. A schedule starts at $(0,0)$ and increments one coordinate at each step. A prefix of length $k$ contains an ideal (a downward closed set), determined by its number $i$ of $X$ points. At fixed $k$, possible $i$ form an integer interval
+\[
+             a_k\le i\le k-b_k .
+\]
+Indeed, more $X$ points require weakly more $Y$ predecessors while fewer $Y$ points require weakly fewer $X$ predecessors. The first constraint cuts off the right side, the second the left. Each $a_k,b_k$ increases by zero or one, since an ideal can lose a maximal point or gain a minimal remaining one. Any path staying in these intervals is an extension.
+
+\head{The four letters}
+Encode $(a_k-a_{k-1},b_k-b_{k-1})$ by $\word{P},\word{L},\word{R},\word{M}$ for $(0,0),(1,0),(0,1),(1,1)$ respectively. The interval expands, trims the left, trims the right, or contracts. For a vector $v$ of prefix counts in increasing $i$ order, form
+\[
+     (v_0,\ v_0+v_1,\ \ldots,\ v_{d-2}+v_{d-1},\ v_{d-1}).
+\]
+Drop the first entry if $a$ increased and the last if $b$ increased. Call the resulting map $T_c$. Start with $[1]$. This rule counts paths by their final edge.
+
+Conversely any such word with nonempty layers and singleton endpoints realizes a poset. Intersect all path orders. Both boundary paths are valid, so they realize the two extreme counts at every rank. To see no extra schedule appears, observe that failure of $i\ge a_k$ or $k-i\ge b_k$ violates a fixed pair comparison at that rank, or a chain length. Explicitly, for $s+t+1=k$, $X_s$ precedes $Y_t$ iff at least $s+1$ points of $X$ have occurred at rank $k$. This also proves that the nontrivial cuts in a layer give exactly the uncertain comparisons.
+
+\head{One five-job example}
+Take $X_0<X_1<X_2$ and $Y_0<Y_1$, with $Y_0<X_2$ and $X_0<Y_1$. The word is \word{PLRLM}. Reading from left to right gives
+\[
+ [1]\to[1,1]\to[2,1]\to[2,3]\to[5,3]\to[8].
+\]
+Of the eight extensions, three begin with $Y_0$. The four interior cuts have minority counts $3,2,2,3$, giving balance $3/8$.
+
+\par\smallskip\centerline{\setlength{\unitlength}{1pt}\begin{picture}(374,86)%
+{\color{rust}\linethickness{1.7pt}\Line(22, 40)(88, 23)}%
+{\color{grayblue}\linethickness{0.6pt}\Line(22, 40)(88, 57)}%
+{\color{rust}\linethickness{1.7pt}\Line(88, 23)(154, 40)}%
+{\color{grayblue}\linethickness{0.6pt}\Line(88, 57)(154, 40)}%
+{\color{grayblue}\linethickness{0.6pt}\Line(88, 57)(154, 74)}%
+{\color{rust}\linethickness{1.7pt}\Line(154, 40)(220, 23)}%
+{\color{grayblue}\linethickness{0.6pt}\Line(154, 40)(220, 57)}%
+{\color{grayblue}\linethickness{0.6pt}\Line(154, 74)(220, 57)}%
+{\color{rust}\linethickness{1.7pt}\Line(220, 23)(286, 40)}%
+{\color{grayblue}\linethickness{0.6pt}\Line(220, 57)(286, 40)}%
+{\color{grayblue}\linethickness{0.6pt}\Line(220, 57)(286, 74)}%
+{\color{rust}\linethickness{1.7pt}\Line(286, 40)(352, 57)}%
+{\color{grayblue}\linethickness{0.6pt}\Line(286, 74)(352, 57)}%
+\put(22, 40){\color{rust}\circle*{17}}\put(22, 40){\makebox(0,0){\sffamily\bfseries\small\color{white}1}}%
+\put(88, 23){\color{rust}\circle*{17}}\put(88, 23){\makebox(0,0){\sffamily\bfseries\small\color{white}1}}%
+\put(88, 57){\color{ocean}\circle*{17}}\put(88, 57){\makebox(0,0){\sffamily\bfseries\small\color{white}1}}%
+\put(154, 40){\color{rust}\circle*{17}}\put(154, 40){\makebox(0,0){\sffamily\bfseries\small\color{white}2}}%
+\put(154, 74){\color{ocean}\circle*{17}}\put(154, 74){\makebox(0,0){\sffamily\bfseries\small\color{white}1}}%
+\put(220, 23){\color{rust}\circle*{17}}\put(220, 23){\makebox(0,0){\sffamily\bfseries\small\color{white}2}}%
+\put(220, 57){\color{ocean}\circle*{17}}\put(220, 57){\makebox(0,0){\sffamily\bfseries\small\color{white}3}}%
+\put(286, 40){\color{rust}\circle*{17}}\put(286, 40){\makebox(0,0){\sffamily\bfseries\small\color{white}5}}%
+\put(286, 74){\color{ocean}\circle*{17}}\put(286, 74){\makebox(0,0){\sffamily\bfseries\small\color{white}3}}%
+\put(352, 57){\color{rust}\circle*{17}}\put(352, 57){\makebox(0,0){\sffamily\bfseries\small\color{white}8}}%
+\end{picture}}
+\note{\textbf{Figure 1.} A rising step takes an $X$ job. Each number counts paths to its node. The ochre path reads $Y_0X_0Y_1X_1X_2$. The \href{https://math.hopperlabs.ai/results/width/}{interactive model} numbers each crew from 1.}
+
+\topic{03}{The median and the neighbor test}
+An interior singleton layer forces an ordinal cut: the same prefix set occurs in every extension. Conversely, an ordinal cut gives a singleton. Extensions multiply over an ordinal sum, with all cross-block orders fixed, so $\delta$ takes the maximum of the block values. Every order outside $\mathcal E$ has an indecomposable block other than a singleton or the three-point exception. Incomparability degree cannot increase in a block. It suffices to work with a word whose interior layers have at least two states.
+
+At any layer let $v_i$ count paths to state $i$ and $u_i$ count paths from it to the end. Use local indices starting at zero, and write $N=\sum_i v_i u_i$. Suffix counts follow the transpose rule: read the suffix backwards exchanging $\word{P}\leftrightarrow\word{M}$ and $\word{L}\leftrightarrow\word{R}$. Denote this reverse exchange by a bar. A cut before $j$ has $C_j=\sum_{i<j} v_i u_i$ paths below it.
+
+\head{Lemma 2 \quad A necessary local condition}
+Suppose $\delta<t<1/2$. There is a unique state $m$ with
+\[
+        C_m<tN,\qquad N-C_{m+1}<tN.
+\]
+Indeed the cumulative counts cross from below $tN$ to above $(1-t)N$ in one jump. In absolute coordinates these median states form a path, since the next coordinate is the old one or one more on every extension. At each layer
+\[
+           (1-2t)v_{m-1}<t v_m,\qquad (1-2t)v_{m+1}<t v_m.       \tag{1}
+\]
+Missing entries are zero. Appendix A--B gives the complete boundary and induction argument.
+
+\textit{Proof.} Work backwards, using absolute indices. Every prefix vector is positive on its interval and log-concave: Pascal addition preserves log-concavity and trims preserve it too. For the first assertion expand the difference of the square and the neighboring product. The three terms are two old log-concavity inequalities and $v_i v_{i-1}\ge v_{i-2}v_{i+1}$, by the monotone consecutive ratios.
+
+If the next median stays at $m$, more than $(1-2t)N$ paths take the edge $m\to m$: the exceptions start below $m$ or finish above it. Writing $u'$ for next suffix counts, $v_{m-1}u'_m<tN$. Division proves the left inequality. For the other side, when present, state $m+1$ survives in the next layer and
+\[
+  \frac{v_{m+1}}{v_m}\le\frac{v_{m+1}+v_m}{v_m+v_{m-1}}
+     <\frac{t}{1-2t}
+\]
+by log-concavity and induction. If the median advances, reflect the two chains. The final singleton starts the induction. \hfill$\square$
+
+\topic{04}{What the finite certificates establish}
+Write
+\[
+\begin{aligned}
+ S&=\word{LPMR\,LPMR\,PLMR\,PLM},\quad F=\word{P}S,\\
+ B&=\word{RLPMRPLM},\qquad J=\word{PRRLLLRR}.
+\end{aligned}
+\]
+Spaces between letters only aid reading. Set $t_0=3488434595928/10^{13}$ and $t_1=348844/10^6$. Direct squaring gives $\D<t_0<t_1$.
+
+\head{Lemma 3 \quad The three searches}
+For an indecomposable order with $\delta\le\D$, name $X$ so the first $X$ point is more likely to occur first. The search certificates yield:
+\begin{enumerate}
+\item With cutoff $t_0$ and initial letter $\word{P}$, every survivor after 21 more letters starts with $F$. The only possible earlier closure is $\word{PLM}$.
+\item At the end of $F$, with prefix counts $(2640,2004)$ and suffix counts $(x,y)$ satisfying $y/x>0.64728$, cutoff $t_1$ forces the next eight letters to be $B$ or $J$. There is no earlier closure in this search.
+\item With prefix counts $(p,r)$ satisfying $0.76695\le r/p\le0.76715$ and the same suffix condition, cutoff $t_1$ forces $B$, again without earlier closure.
+\end{enumerate}
+In the last two cases (1) forces local median zero. If it were one, $(1-2t_1)p<t_1 r$ would contradict $r/p\le0.76715$.
+
+\head{Reproducible finite part of the proof}
+A search state stores a word, a median index, two endpoint prefix vectors and a list of strict inequalities on the unknown suffix counts $u$. At the initial rank take $[1,1]$ twice and median one. At the first block take $(2640,2004)$ twice. At later blocks take $(100000,76695)$ and $(100000,76715)$. Positive rescaling allows every required prefix vector to be written as a mixture of the endpoints. The same mixing weights apply at every subsequent step.
+
+At each layer add the rows $tv-v\mathbf 1_{i<m}$ and $tv-v\mathbf 1_{i>m}$, each with positive dot product against $u$. Clear denominators. For searches 2 and 3 add the row $(-64728,100000)$ at the starting layer. Advance every old row by $T_c$ because suffixes transform by $T_c^\top$. This preserves the scalar inequalities.
+
+\topic{05}{Checking the exclusions and the endpoints}
+Branch on each letter and each of the two possible median moves. Drop illegal indices, layers with fewer than two states, and branches violating the same side of (1) at both endpoints. The latter test is linear in the mixture. To exclude any other branch, the tables give positive integer multipliers on some of its strict rows. Check their sum is coordinatewise nonpositive at both endpoints. Since $u$ is nonnegative, the sum cannot have positive scalar product with it.
+
+For a possible last step, the current dimension must be two and the last letter $\word{M}$. Test the rows against $[1,1]$. A row failing at both endpoints rules out closure. Performing this test \emph{before} each expansion covers every shorter ending, including an immediate last step. The resulting finite computation is:
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Start & Steps & Survivors & Row exclusions & Possible early endings\\
+\midrule
+After $\word{P}$ &21&26&655&$\word{PLM}$ only\\
+After $F$ &11&18&498&none\\
+After a repeat &11&6&364&none\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reading the survivor prefixes gives Lemma 3. The tables in \word{Width.lean} are numerical witnesses, with each multiplier stored one less than its value. The companion \word{check.py} replays this argument directly. The formal proof uses a separate small-order classification through size 40 instead of relying on the first two early-closure checks.
+
+\head{Lemma 4 \quad A ratio that must persist}
+Write $F_m=FB^m$. The prefix vector at the end of $F$ is $(2640,2004)$ and each $B$ transforms it by
+\[
+       \binom{p}{r}\longmapsto
+       \begin{pmatrix}42&27\\32&21\end{pmatrix}\binom{p}{r}.
+\]
+The ratio map $g(v)=(32+21v)/(42+27v)$ is increasing. Substituting the endpoints shows that $[0.72540,0.76715]$ maps into $[0.76695,0.76715]$. Thus the last search accepts the prefix parameters for every $m\ge1$.
+
+From the other end the ratio transforms by
+\[
+ f(z)=\frac{27+21z}{42+32z},\qquad
+ z_*=\frac{3\sqrt{433}-21}{64}=0.64728056\ldots,\qquad f(z_*)=z_*.
+\]
+The derivative $18/(42+32z)^2$ makes $f$ strictly increasing and contractive on $[0,\infty)$.
+
+\topic{06}{A periodic continuation or a fifth neighbor}
+If $(x,y)$ are suffix counts after $F_m$, the minority probability at the first rank is
+\[
+ H(f^{\circ m}(y/x)),\qquad H(z)=\frac{921+699z}{2640+2004z}.
+\]
+Indeed after the $m$ transposed blocks, the transpose transfer across $S$ maps its input $(u,v)$ to $(921u+699v,1719u+1305v)$. The first entry is smaller. The function $H$ is strictly decreasing and $H(z_*)=\D$. Thus $\delta\le\D$ implies $y/x\ge z_*>0.64728$. This proves the suffix condition each time it is needed.
+
+\head{The lower bound}
+By Lemma 3 the only possible short exception is the order $\word{PLM}$ consisting of a two-element chain and a singleton. Otherwise the word starts with $F$. Its next block is either $B$ or $J$. If it is $B$, Lemma 4 and the suffix inequality force another $B$, and so on. The closure checks prevent the finite word from ending. Hence the only remaining possibility begins with $FJ$.
+
+Consider $X_8$ and $Y_j$ for $6\le j\le10$, with zero-based subscripts. Read the endpoints of the layer at $k=8+j+1$ directly from $FJ$:
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$j$&6&7&8&9&10\\
+\midrule
+$k$&15&16&17&18&19\\
+$a_k$&7&8&8&8&8\\
+$k-b_k$&9&9&10&10&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each column $a_k\le8$ and $k-b_k\ge9$. The two boundary paths order the pair in opposite ways. Thus $X_8$ has at least five incomparable neighbors. The prefix $FJ$ alone guarantees that all these indices exist. This contradicts the degree restriction and proves strictness. \hfill$\square$
+
+\callout{\textbf{Why a small numerical gap matters.} The argument uses a coarse rational search to obtain a rigid prefix and an exact irrational fixed point to keep it going. The search depth stays bounded even as the number of points grows.}
+
+\topic{07}{Sharpness by reflected strips}
+For each $m\ge0$ form
+\[
+             W_m=F_m\,\word{RL}\,\barw{F_m}.
+\]
+It has $34+16m$ letters. The letter increments show that the layer size starts and ends at one and stays at least two inside. Thus $W_m$ is indecomposable of width two and, with at least 34 points, lies outside $\mathcal E$. To check degree, track $k-2a_k$ and $k-2b_k$. Neither exceeds $2$ and $3$, respectively. Indeed on $F$ the offsets go from $(0,0)$ to $(0,2)$, on $B,\word{RL},\barw B$ from $(0,2)$ to itself and on $\barw F$ back to zero. Checking the intermediate offsets in each fixed word suffices. At $k=i+j+1$, incomparability implies $a_k\le i$ and $b_k\le j$, hence $i-2\le j\le i+1$. Each point on either side therefore has at most four incomparable neighbors.
+
+\head{Controlling every comparison}
+Let $I=[0.72540,0.76715]$ and $Z=[0.565,0.6473]$. If the prefix at $F_m$ is $(p,r)$ then the suffix there is $(2p+r,p+r)$ by reflection. Its ratio belongs to $Z$, and $f(Z)\subset Z$. All cuts \emph{after} the first layer through the end of the left cap have minority at most $0.34884$. The same bound holds at the center. Here is a small reproducible certificate for this assertion.
+
+For each word $S,B,\word{RL}$ use left and right input ratios $(1,Z),(I,Z),(I,I)$ respectively. In the first pair $1$ means $[1,1]$. At each nonempty prefix apply the forward and reverse transfers to both endpoint choices. For every cut, one of $10^5 C_j\le34884 N$ and $10^5(N-C_j)\le34884N$ holds at all four corners, with the same side chosen for that cut. The inequalities extend to the whole rectangle by bilinearity. The function \word{rectangle} in the checker gives the full loop. Reflection handles the other half.
+
+Since $0.34884<\D$, the first-rank calculation now gives
+\[
+       \D<\delta(W_m)\le H(f^{\circ m}(0.565))\ \longrightarrow\ \D .
+\]
+This proves Theorem 1. \hfill$\square$
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Points & Extensions & Largest minority & Balance (approx.)\\
+\midrule
+34&28\,536\,336&9\,954\,720&0.348843663742\\
+50&112\,223\,608\,848&39\,148\,472\,052&0.348843460426\\
+66&441\,366\,082\,078\,032&153\,967\,671\,020\,700&0.348843459597\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{08}{Attribution, formal scope and reproduction}
+The contribution claimed here is the matching \emph{lower} bound for every eligible order at degree at most four. Ma \cite[Theorems~1 and~2]{ma} reports the lower bound $15/43$ and the radical as an upper bound using the symmetric $AABB(AB)^m$ family. The latter is already relevant under the degree cap, as verified below. Boren \cite{boren} stated the exact target and constructed approaching examples. Dolores-Cuenca and Mendoza-Cortes \cite{dc} also obtained the limiting value. Earlier work on this question includes Sah's path method \cite{sah}, Peczarski's 50-point ladder with broken rungs \cite[Table~2]{pec}, which is the 50-point row of the table above, and Xu's ladders \cite{xu}. We make no priority claim for the number or the example family.
+
+\head{Why Ma's upper family is eligible}
+Index both chains from zero. In Ma's block notation, the left half of a $k$-block example starts with $(0,0)$. Block $r$, numbered from zero, adds the incomparable pairs
+\[
+  (2r,2r)+\{(1,0),(1,1),(2,0),(2,1),(2,2)\},
+\]
+and also $(2r,2r+1)$ for a B block. Delete $(2k,2k)$ and add the reflected image of the remaining set under $(i,j)\mapsto(4k-i,4k-1-j)$. This description follows by taking the cuts of each interval in Ma's construction. On the left every first index occurs at most four times and every second index at most three. The second-index ranges of the halves are disjoint. The only repeated first index across halves is $2k$, which occurs twice in each. Thus the maximum incomparable degree is at most four. The central degree is four, excluding the exceptional ordinal sums. The proof in the preceding sections establishes the matching upper direction independently.
+
+For a finite check, \word{evidence/family.py} compares this cell description with the interval construction for all 2,046 nonempty block words through length ten. Recounting paths gives $236624677/678311920$ for Ma's 57-point example. The finite check makes no assertion about convergence.
+
+Chen \cite{chen} and Ye \cite{ye} report the unrestricted infimum $0.34884237263917\ldots$, strictly smaller. Ye also gives finite-size uniqueness results. Our accompanying formal library includes a degree hierarchy (\word{DegreeWidth}), classification by size of indecomposable minimizing orders (\word{Width}) and degree-three isolation (\word{IsolationWidth}). These statements have different scopes. This paper concerns Theorem 1 only, leaving the general one-third--two-thirds problem outside its scope.
+
+\head{Check the argument}
+In \word{evidence/}, run \word{python3 -IB check.py lean/Width.lean} to reproduce the finite exclusions, the comparisons on the rectangles and seven sample scores. The Python calculation checks the displayed reductions. The kernel proof has its own path from finite orders to words, verified search and limiting construction. See \word{FourWidth.lean}, especially \word{spike\_five}, \word{strict\_four} and \word{sharp\_degree\_four}. Run \word{python3 -IB pairs.py} there for the independent count in Appendix C.
+
+\note{HopperLabs used AI assistance for mathematical investigation, proof development, checking and presentation. This preprint has not been peer reviewed. Our search through 21 December 2026 UTC found no earlier proof of the same degree-four lower bound. Priority remains open. We welcome corrections at \href{https://math.hopperlabs.ai/about\#contact}{Hopper Math}.}
+\begingroup\small
+\renewcommand{\refname}{\sffamily\large\color{ocean}References and prior work}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\raggedright
+\bibitem{boren} B. Boren. \ppr{https://github.com/benboren/width2-balance-bounds/blob/d42b121bf44d3adba363d80532eb97d1c2f673f1/paper/main.tex}{Near-Sharp Bounded-Degree Lower Bounds and a Sub-$0.348843$ Construction for Width-Two Posets}. Manuscript, November 2026, Conjecture 6.1. \href{https://github.com/benboren/width2-balance-bounds/blob/d42b121bf44d3adba363d80532eb97d1c2f673f1/paper/main.tex}{\texttt{github.com/benboren/width2-balance-bounds}} at commit \texttt{d42b121}.
+\bibitem{ma} N. Ma. \ppr{https://doi.org/10.5281/zenodo.24687654}{Double-sided record on the width-2 balance spectral gap}. Zenodo, 30 November 2026, Theorems~1--2 and supplementary interval construction. doi:10.5281/zenodo.24687654.
+\bibitem{dc} E. Dolores-Cuenca and J. L. Mendoza-Cortes. \ppr{https://arxiv.org/abs/2612.29035}{Serendipitous posets with small balance constants}. arXiv:2612.29035, 2026.
+\bibitem{sah} A. Sah. \ppr{https://arxiv.org/abs/1811.01500}{Improving the $1/3$--$2/3$ conjecture for width two posets}. Combinatorica 41 (2021), 99--126. doi:10.1007/s00493-020-4091-3.
+\bibitem{xu} N. Xu. \ppr{https://github.com/neardws/one-third-two-thirds/blob/9d19b72aab62274064d09168a89aeb6060659274/paper/note.tex}{Small Balance Constants for Width-Two Posets}. Manuscript, October 2026. \href{https://github.com/neardws/one-third-two-thirds/blob/9d19b72aab62274064d09168a89aeb6060659274/paper/note.tex}{\texttt{github.com/neardws/one-third-two-thirds}} at commit \texttt{9d19b72}.
+\bibitem{chen} X. Chen. \ppr{https://github.com/Qalaisa/random-linear-extensions/tree/382781867d8bce2eae2dc37c2a7b8887954b864d/balance-gaps}{The optimal balance constant for width-two posets outside the equality family}. Manuscript, 28 November 2026. \href{https://github.com/Qalaisa/random-linear-extensions/blob/382781867d8bce2eae2dc37c2a7b8887954b864d/balance-gaps/balance-gaps.tex}{\texttt{github.com/Qalaisa/random-linear-extensions}} at commit \texttt{3827818}.
+\bibitem{pec} M. Peczarski. \ppr{https://doi.org/10.1080/10586458.2017.1368050}{The worst balanced partially ordered sets---ladders with broken rungs}. Exp. Math. 28 (2019), 181--184. doi:10.1080/10586458.2017.1368050.
+\bibitem{ye} Z. Ye. \ppr{https://doi.org/10.5281/zenodo.25435625}{The sharp balance gap for width-two posets}. Zenodo, 20 December 2026. doi:10.5281/zenodo.25435625.
+\end{thebibliography}
+\endgroup
+\topic{A}{A full proof of the neighbor test}
+Use absolute $X$-counts on consecutive layers. Write $I$ and $I'$ for the two counts on a uniformly random complete path. Every state on the interval is realized. Indeed an ideal can be ordered first, followed by the complement. Thus $v_i,u_i>0$ there. Extend these vectors by zero elsewhere.
+
+\head{Why the median follows an edge}
+Every cut gives a comparison or is trivial. Consequently $\Pr(I<j)$ avoids $[t,1-t]$ for every $j$. The first cumulative value above $t$ is therefore above $1-t$, and the preceding one is below $t$. This identifies a unique $m$. For $0<z<1$ let $Q(z)$ be the least $i$ for which $\Pr(I\le i)\ge z$. Then $Q(z)=m$ throughout $[t,1-t]$. The inequalities $I\le I'\le I+1$ imply $Q(z)\le Q'(z)\le Q(z)+1$, by inclusion of events. Hence the next median is $m$ or $m+1$. The corresponding step connects two valid ideals differing by one element, so it is legal.
+
+\head{An inductive invariant}
+Prefix vectors are log-concave with interval support. For one Pascal step $w_i=v_i+v_{i-1}$, expand
+\[
+ \begin{aligned}
+ w_i^2-w_{i-1}w_{i+1}
+ &= (v_i^2-v_{i-1}v_{i+1})+(v_{i-1}^2-v_{i-2}v_i)\\
+ &\quad + (v_{i-1}v_i-v_{i-2}v_{i+1}).
+ \end{aligned}
+\]
+The first two terms are nonnegative by induction. The third follows by multiplying the old inequalities and cancelling $v_{i-1}v_i$ when positive. Otherwise interval support makes the last product zero. Trimming either end preserves the result. The initial vector has one entry.
+
+\head{From the next median back to this one}
+Induct backwards from the final singleton. First suppose the next median is $m$. A path missing the step $m\to m$ must have $I<m$ or $I'>m$. Thus $v_m u'_m>(1-2t)N$. Those arriving along $m-1\to m$ are included in $I<m$, so $v_{m-1}u'_m<tN$. Division gives the left inequality, even if its numerator vanishes.
+
+\topic{B}{Edges, endpoints and hostile tests}
+If $v_{m+1}>0$, some path through $m+1$ extends to a next count at least $m+1$. That layer also contains $m$, so it contains $m+1$. The two Pascal sums at these indices really survive. Since $v_{m+1}v_{m-1}\le v_m^2$,
+\[
+ \frac{v_{m+1}}{v_m}\le
+ \frac{v_m+v_{m+1}}{v_{m-1}+v_m}
+ =\frac{v'_{m+1}}{v'_m}<\frac{t}{1-2t}.
+\]
+If $v_{m+1}=0$ there is nothing to divide. Finally when the median advances, replace $I$ by $k-I$ and $I'$ by $k+1-I'$ at rank $k$. This exchanges the neighbors, keeps the same two tail bounds and makes the transformed median stay put. The preceding argument applies verbatim. This proves (1) including both boundary cases. \hfill$\square$
+
+\head{Why a branch exclusion is uniform}
+At any later node write the two propagated endpoints as $a,b$. With a positive rescaling, every input under test has the form $(1-\lambda)a+\lambda b$, $0\le\lambda\le1$. Every strict row is linear in that vector. Fix the list of nonnegative multipliers \emph{before} evaluating either endpoint, with at least one positive. If the weighted row is coordinatewise nonpositive at both endpoints, it remains so throughout the segment. Its pairing with a nonnegative suffix is then at most zero, whereas the strict inequalities give a positive sum. Different endpoint multipliers would require an additional argument. The replay uses the same list. The three searches reject $655+498+364=1\,517$ branches by this test.
+
+\head{An independent finite check}
+For each $Y_j$, partition the extensions by the edge $(i,j)\to(i,j+1)$ taking that job. Its weight is the product of the path counts to the first ideal and from the second. Summing over $i\le s$ counts exactly the schedules with $Y_j$ before $X_s$. This gives every cross-chain pair directly. Both orders occur precisely for incomparable pairs.
+
+\topic{C}{What the checks can establish}
+\head{Enumeration by size}
+The program \word{pairs.py} enumerates words with no singleton inside. Removing the outer expansion and contraction gives nonnegative excursions with up, down and two level steps. If $A$ is their generating function, first return gives $A=1+2xA+x^2A^2$. Thus $1+xA$ is the Catalan series, and there are $C_{n-1}$ words at size $n$. This is a completeness check on the enumeration. Orientations of the two chains are distinguished. No quotient by poset isomorphism is taken.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Size & $2$--$6$ & $7$ & $8$ & $9$ & $10$ & $11$--$12$\\
+\midrule
+All words &64&132&429&1\,430&4\,862&75\,582\\
+Eligible &60&112&301&758&1\,910&17\,345\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here eligible means degree at most four and outside $\mathcal E$. We include the two-point antichain. Through size eleven there are $8\,003$ eligible words, or $8\,002$ starting at size three. Through twelve there are $20\,486$. The smallest score is $37/106$, attained for instance by \word{PLPMRLPMRM}. Each comparison with $\D$ uses a sign check followed by integer squaring. The program also verifies the degrees and every minority maximum for $W_0,\ldots,W_9$ (34 through 178 points). These are checks on the reduction and the examples. Only the proof for arbitrary lengths settles the infimum.
+
+\head{Statements and records}
+The paired export selects \word{sharp\_degree\_four} in \word{WidthTwo.Four}. It asserts a greatest lower bound for the set of scores together with its absence from that set. The bundled archive indexes $1\,129$ named declarations across five units. The export record counts $17\,131$ declarations including dependencies for this one root. These figures measure different things. Its retained checks report Lean replay, a separate Nanoda check, a repeated run on the same host and rejection of altered statements. Here we verified the offline records and ran the two Python programs. We did not run a new kernel check.
+
+\note{Referee scope. The constant and the upper construction have prior sources. The all-size lower bound and nonattainment are the claims to examine. The other results in the archive have separate hypotheses and priority questions.}
+\end{document}

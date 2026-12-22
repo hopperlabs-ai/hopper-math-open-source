@@ -1,0 +1,257 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-04.md for review status.
+\newcommand{\ArticleTitle}{Faces of every lattice index in the subset-sum arrangement}
+\newcommand{\RunningTitle}{Subset sums and primitive moves}
+\newcommand{\SeriesLabel}{DISCRETE GEOMETRY  /  INTEGER MOVES}
+\newcommand{\ArticleStatus}{Working proof for independent review. Priority is open.}
+\newcommand{\ArticleAbstract}{Which moves are indispensable when \emph{every} subset sum of an integer vector has its own upper and lower bounds? We construct two-dimensional faces in the full arrangement of subset sums whose primitive rays generate a sublattice of any prescribed index \(D\). In lattice coordinates the rays are \((1,0)\) and \((1,D)\). All \(D-1\) interior points of the joining segment are indispensable moves. The construction uses \(O(\log D)\) coordinates. In nine coordinates with total sum zero, seven small examples give fourteen distinct moves at one or two thirds of the way between the rays.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{AI-ASSISTED DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad Working referee edition, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip
+ \noindent{\sffamily\small\color{Dim}\textbf{Status.} \ArticleStatus\par}
+ \ruleline}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\arr}{\mathcal A}
+\newcommand{\sums}{\mathcal S}
+\newcommand{\Lr}{\Lambda_r}
+\section{A question about simultaneous bounds}
+
+Consider integer vectors \(x\) of length \(t\) subject to
+\[
+         \ell_I\le x(I):=\sum_{i\in I}x_i\le u_I
+         \qquad(I\subseteq [t]).
+\]
+A set of moves connects this system if any two solutions can be joined by adding or subtracting moves, remaining feasible throughout. Rauh and Sullivant ask for moves that work for \emph{all} choices of the bounds \cite[Problem~43]{rs}. A striking feature of small examples is that some required moves lie strictly between the two rays of a planar cone. Do their coefficients always have denominator two? The answer is already negative for \(t=8\). In fact the denominators are unbounded.
+
+We use \(r=t+1\) coordinates and the lattice
+\[
+         \Lr=\{x\in\Z^r:x([r])=0\}.
+\]
+Adjoining the negative total is a lattice isomorphism. A subset involving the new coordinate has sum equal to the negative sum on its complement, so no further condition on the original problem is necessary. The hyperplanes \(x(I)=0\) for nonempty proper subsets form the resonance arrangement on the real span of \(\Lr\). Its closed faces are the closures of cells on which the sign of each subset sum is prescribed, with zero a separate sign.
+
+\begin{theorem}\label{main}
+For each integer \(D\ge1\), there is a two-dimensional face \(F\) of this arrangement in
+\[
+             r=3\big(\ell(D)+\ell(D+1)\big)
+   \quad\text{coordinates},\qquad
+             \ell(n)=1+\lfloor\log_2 n\rfloor.
+\]
+In a basis of \(\Lr\cap\operatorname{span}_{\R}F\), its two primitive ray generators are \((1,0)\) and \((1,D)\). The Hilbert basis of \(F\) consists of \((1,j)\) for \(0\le j\le D\). Each is indispensable up to sign for the bounded subset-sum problem.
+\end{theorem}
+
+Here the index is that of the subgroup generated by the two rays in the lattice of their real span. A large index alone would not force many indispensable moves. The crucial additional property is that the two primitive rays lie at height one for the \emph{same} integer functional. The joining segment then supplies a full row of indecomposable lattice points.
+
+Kühne \cite{kuehne} proves that every rational arrangement arises as a minor of a resonance arrangement. Passing to a minor permits deletion of hyperplanes. We require that \emph{no} subset hyperplane cut the relative interior of the proposed face and compute the lattice in the original coordinates. The proof below builds these properties into the construction.
+
+\section{From moves to faces}
+For \(z,h\in\Lr\), write \(h\preceq z\) if \(h(I)\) lies in the closed interval with endpoints \(0,z(I)\) for every \(I\). Call \(z\ne0\) a primitive move if the only such \(h\) are \(0,z\).
+
+\begin{lemma}\label{primitive}
+The primitive moves form the unique inclusion-minimal universal set, up to signs. On a closed face of the arrangement, they are exactly the nonzero lattice points which cannot be written as a sum of two nonzero lattice points on that face.
+\end{lemma}
+\begin{proof}
+The bounds with endpoints \(0,z(I)\) have just two solutions when \(z\) is primitive. The move between them must be present. Conversely, if \(0\ne h\preceq z\) and \(h\ne z\), both \(h\) and \(z-h\) have smaller \(\ell^1\) norm than \(z\), by the singleton constraints. Given solutions \(x,x+z\), the point \(x+h\) remains feasible. Induction supplies the desired path.
+
+If \(z\) lies in a closed face, the condition \(h\preceq z\) puts both \(h\) and \(z-h\) in that face. Conversely the subset sums of two members of the same face cannot have opposite strict signs, so either summand lies between zero and their sum at every subset. This proves the final assertion. For finiteness, triangulate each pointed rational cone into simplicial cones with integral generators. An indecomposable point of a simplicial cone is either a generator or belongs to its bounded half-open fundamental parallelepiped. The arrangement is finite, and all cones are pointed because it contains the coordinate hyperplanes.
+\end{proof}
+
+\section{How a gap becomes an index}
+
+Let \(y\in\Z^s\) be a nonzero vector with relatively prime coordinates. Suppose the indicator vectors of subsets \(I\subseteq[s]\) with \(y(I)=0\) span an \((s-1)\)-dimensional space. Thus their homogeneous equations determine the line through \(y\). Write
+\[
+       T=\sum_i y_i,\qquad
+       \sums(y)=\{-y(I): I\subseteq [s]\}.
+\]
+Take two \emph{consecutive distinct} members \(A<B\) of \(\sums(y)\). Insert two extra entries to obtain
+\[
+         v(c,a)=(a,-a-cT,cy)\in\operatorname{span}_{\R}\Lambda_{s+2}.
+\]
+
+\begin{lemma}[The gap construction]\label{gap}
+The cone
+\[
+           F=\{v(c,a): c\ge0,\ cA\le a\le cB\}
+\]
+is a two-dimensional closed face. Its lattice in coordinates \((c,a)\) is \(\Z^2\), its index is \(B-A\), and its Hilbert basis is \(v(1,A),v(1,A+1),\ldots,v(1,B)\).
+\end{lemma}
+\begin{proof}
+Choose \(z=v(1,a_0)\) with \(A<a_0<B\). A subset avoiding the first two entries has sum \(y(I)\). The vanishing ones impose precisely that the last \(s\) coordinates are \(cy\). A nonzero coordinate fixes \(c>0\) in the open cell. Subsets containing both extra entries are handled by complements. A subset containing just the first extra entry has sum \(a+cy(I)\). Its sign agrees with the prescribed sign at \(z\) precisely on the corresponding side of the line \(a=-cy(I)\). The totality of these signs gives exactly \(cA<a<cB\), since both endpoints occur and there is no intermediate value in \(\sums(y)\). Complements handle subsets containing only the second entry. Taking the closure gives \(F\).
+
+The first coordinate of \(v(c,a)\) forces \(a\) integral. Bézout's identity applied to \(y\) forces \(c\) integral. The change \((c,a)\mapsto(c,a-Ac)\) is unimodular and gives the two rays \((1,0),(1,B-A)\). Their determinant is \(B-A\). Every nonzero lattice point has \(c\ge1\), so all height-one points are indecomposable. For \(c>1\), write \(a-Ac\) as a sum of \(c\) integers between zero and \(B-A\), filling each place to capacity in turn. This decomposes the point into height-one points.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(350,103)
+\put(45,20){\color{Dim}\vector(1,0){151}}
+\put(45,20){\color{Dim}\vector(0,1){76}}
+\put(45,20){\color{Sea}\linethickness{1pt}\line(2,1){126}}
+\put(45,20){\color{Sea}\linethickness{1pt}\line(1,0){126}}
+\put(99,20){\color{Rust}\line(0,1){27}}
+\put(153,20){\color{Line}\line(0,1){54}}
+\multiput(153,20)(0,9){7}{\color{Dim}\circle*{3.5}}
+\multiput(99,20)(0,9){4}{\color{Rust}\circle*{5}}
+\put(76,3){\makebox(46,11){\(c=1\)}}
+\put(130,3){\makebox(46,11){\(c=2\)}}
+\put(32,12){\makebox(9,10){\(0\)}}
+\put(3,79){\makebox(37,13)[r]{\(a-Ac\)}}
+\put(215,63){\color{Rust}\eyebrow{INDEX THREE}}
+\put(215,44){\small Four required moves}
+\put(215,28){\small at height one.}
+\end{picture}
+\caption{Every point in the second column is a sum of two in the first. The vertical and horizontal units are drawn at different scales.}
+\end{figure}
+
+\section{Prescribing the index in few coordinates}
+Let \(P\) be the sum of the positive entries of \(y\), and \(Q\) the absolute sum of its negative entries. If no coordinate vanishes, the largest element of \(\sums(y)\) is \(Q\), realized by taking all negative entries. Omitting a negative entry or inserting a positive one decreases this value by its absolute size. The next largest element is therefore
+\[
+                    Q-\min_i |y_i|.
+\]
+It remains to build a vector with coprime coordinates, a one-dimensional space of solutions to its zero-subset equations, and least absolute entry \(D\).
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For \(h\ge1\) form a block \(B_h(u)\) with a pair \(2^i u,-2^i u\) for \(0\le i<h\), and one extra copy of \(2^iu\) for \(0\le i<h-1\). This takes \(3h-1\) slots. The following zero-subset equations suffice to force exactly these multiples of a free scalar.
+\begin{enumerate}
+\item In each pair the sum is zero. Each extra copy also sums to zero with the negative member of that pair.
+\item The two copies at level \(i\) sum to zero with the negative member at level \(i+1\).
+\end{enumerate}
+Each equation uses distinct slots. For instance \(B_3(u)=(u,-u,u,2u,-2u,2u,4u,-4u)\).
+
+Use the two blocks \(B_{\ell(D+1)}(u)\) and \(B_{\ell(D)}(v)\). In one further subset choose the first member of each pair corresponding to a set bit of \(D+1\) in the first block and of \(D\) in the second. The vanishing of its sum says
+\[
+                         (D+1)u+Dv=0.
+\]
+These equations leave exactly one dimension. Choose \(u=D\), \(v=-(D+1)\) and concatenate the blocks to form \(y\). All imposed equations hold, so even the space cut out by \emph{all} zero-subset equations is this line. The coordinates include \(D\) and \(-(D+1)\), with no entry smaller than \(D\) in absolute value. Use Lemma~\ref{gap} on \([Q-D,Q]\), then Lemma~\ref{primitive}. Adding the two extra coordinates gives exactly the claimed \(r\).
+\end{proof}
+
+In this construction \(P,Q>D\). For \(a\in[Q-D,Q]\) the first entry of \(v(1,a)\) is positive and the second is negative. The positive mass \(\sum_i\max(0,v_i)\) is \(P+a\). The \(D+1\) moves therefore remain distinct even under permutations and a global sign change. For \(D=2^k-1\) we obtain \(2^k\) such moves in \(6k+3\) coordinates on a single face.
+
+\section{Seven small faces}
+
+A smaller index-three example uses
+\[
+                         y=(4,3,3,3,-5,-5,-4).
+\]
+To see its rank condition by hand, write \(a,-a\) for the coordinates of sizes \(4,-4\), whose sum is zero. Taking the \(4\), any two of the three \(3\)'s and both \(-5\)'s forces the three corresponding positive coordinates to agree, say at \(b\). Taking all three \(3\)'s, either \(-5\) and the \(-4\) forces the two \(-5\) coordinates to agree, say at \(-c\). The equations \(a+2b=2c\), \(3b=c+a\) fix \(a:b:c=4:3:5\). Here \(Q=14\), and the last gap is \([11,14]\). Rearranging the coordinates gives the four primitive moves
+\[
+             (11+j,4,3,3,3,-10-j,-5,-5,-4),\qquad 0\le j\le3.
+\]
+The two internal points have positive masses \(25\) and \(26\).
+
+\begin{table}[htbp]\centering
+\begin{tabular}{@{}r l c c@{}}
+\toprule
+&\(y\)& Last gap & Interior masses\\
+\midrule
+1&\(4,3,3,3,-5,-5,-4\)&\(11,14\)&\(25,26\)\\
+2&\(5,3,3,3,-5,-4,-4\)&\(10,13\)&\(25,26\)\\
+3&\(4,4,3,3,-5,-5,-3\)&\(10,13\)&\(25,26\)\\
+4&\(6,4,3,3,-5,-5,-4\)&\(11,14\)&\(28,29\)\\
+5&\(5,5,3,3,-6,-4,-4\)&\(11,14\)&\(28,29\)\\
+6&\(5,4,4,3,-6,-5,-3\)&\(11,14\)&\(28,29\)\\
+7&\(4,4,3,3,-6,-5,-5\)&\(13,16\)&\(28,29\)\\
+\bottomrule
+\end{tabular}
+\caption{Each line specifies a planar face with two interior Hilbert basis elements. Entries within the gap column are the endpoints.}
+\label{small}
+\end{table}
+
+For Table~\ref{small}, the accompanying \texttt{check.py} tests the \(128\) subset sums of each row, computes the rank of the vanishing subsets over the rationals, and obtains index three independently by the gcd of the two-row minors of the ray matrix. It checks compatibility of all subset signs at the endpoints and distinguishes the \(28\) points under permutation and sign. Running \texttt{python3 -IB check.py} reproduces \texttt{check.json} with Python 3.9 or later. The seven cases were found in an earlier finite search. We use only the displayed certificates. No completeness of that search, minimal ambient dimension or classification of all moves in Problem~43 is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{kuehne}
+L.~Kühne,
+\href{https://arxiv.org/abs/2008.10553}{The universality of the resonance arrangement and its Betti numbers},
+arXiv:2008.10553.
+\bibitem{rs}
+J.~Rauh and S.~Sullivant,
+\href{https://doi.org/10.1016/j.jsc.2015.07.003}{Lifting Markov bases and higher codimension toric fiber products},
+\emph{Journal of Symbolic Computation} \textbf{74} (2016), 276--307.
+Numbering follows \href{https://arxiv.org/abs/1404.6392}{arXiv:1404.6392}.
+\end{thebibliography}
+
+\end{document}

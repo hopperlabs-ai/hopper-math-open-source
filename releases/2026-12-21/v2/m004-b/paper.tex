@@ -1,0 +1,720 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-02.md for review status.
+\newcommand{\ArticleTitle}{When rare symbols separate in the three-cell entropy game}
+\newcommand{\RunningTitle}{Rare symbols and entropy}
+\newcommand{\SeriesLabel}{PROBABILITY  /  EXTREMAL INFORMATION THEORY}
+\newcommand{\ArticleAbstract}{In a mixture of product laws on three symbols, how small can the conditional entropy of a union of bits become? Two correlation thresholds govern the answer. At the first, the rare and always-off symbols can occupy disjoint latent states. At the second, this is optimal. We determine both thresholds, classify the minimizing laws, and give the two-draw value in closed form. With the one-bit mean fixed and rare mass $p$ tending to zero, a single two-point law controls every draw count and every protocol to additive error $O(p^{3/2})$. The thresholds are only $O(p^{3/2})$ apart. We resolve this narrower transition by an expansion uniform in the draw count, including counts of order $p^{-1/2}$.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M004-B \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Dd}{\mathcal D}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\rsep}{r_{\mathrm{sep}}}
+\newcommand{\ropt}{r_{\mathrm{opt}}}
+\newcommand{\zval}{z_k}
+\newcommand{\tplus}{t_+}
+\newcommand{\bfm}{\mathsf M}
+\newcommand{\klim}{\mathcal W_k}
+\newcommand{\Ybar}{\bar y}
+\newcommand{\Vval}{V_k}
+\newcommand{\ad}{\mathcal A}
+\newcommand{\rpos}[1]{\left(#1\right)_{\!+}}
+\newcommand{\slp}{\mathcal H}
+\newcommand{\cmd}[1]{{\small\ttfamily#1}}
+\begin{document}
+\firstpage
+\section{Two different thresholds}
+A fair switch occurs with probability $p$. An always-off input occurs with probability $q$. The other inputs are always on. Each round has a hidden setting that changes those probabilities, and the inputs are independent given the setting. A designer sees the input types and couples the bits. An adversary chooses the distribution of the hidden setting subject to a maximal correlation bound $r$ on two observed types.
+
+If the fair switch and the always-off input never occur in the same setting, a round can carry entropy only when \emph{every} input is fair. This makes separation attractive when $p$ is small. Yet separation can require placing many fair switches together. That cost makes it suboptimal at the first cap that permits it.
+
+\plate{\textbf{What changes at each cap.}
+Below $\rsep$ a fair and an always-off input must share some settings. From $\rsep$ to just below $\ropt(k)$ they can be separated, but every optimum still mixes them. From $\ropt(k)$ onward exactly one minimizing law remains and it separates them. Theorem~\ref{th:threshold} gives both thresholds for every positive marginal.}
+
+We take the exact finite game of \cite{base} as the starting point. Section~\ref{sec:exact} includes a proof and tracks its equality cases. The fine-scale expansion in Section~\ref{sec:window} and the classification of minimizers are preliminary mathematical results. The archived formal statements and the extensions in this manuscript are distinguished in Section~\ref{sec:evidence}. This auxiliary game gives no improved frequency bound for union-closed families.
+
+
+\section{The experiment and main results}\label{sec:experiment}
+Let $p,q>0$, $s=1-p-q>0$, $0\le r\le1$, and $k\ge2$ an integer. A Borel law $\mu$ on $\Delta=\{(x,y)\ge0:x+y\le1\}$ has means $\E X=p$, $\E Y=q$. Given $(X,Y)$ the $k$ symbols are independent, with respective probabilities $X,Y,1-X-Y$ for the labels $\tfrac12,1,0$. The label specifies the conditional probability that a bit is zero. The three types will be called fair, off and on.
+
+Write $\ad_r$ for the laws with these means and Hirschfeld--Gebelein--Rényi maximal correlation of the first two symbols at most $r$. This is the supremum of the absolute correlation of two nonconstant real tests applied separately to the two symbols. A protocol $\Pi$ assigns a joint distribution of the bits to each word of $k$ symbols, respecting the separate zero probabilities on that word. Let $S_k(\Pi,\mu)$ be the conditional entropy in bits of their Boolean union given the word, averaged over words. Set
+\[
+ G_k(x,y)=(x+y)^k-y^k,\qquad
+ F_k(a,b)=k\int_0^1(b+ua)^{k-1}\,du .
+\]
+The shared protocol uses one common fair bit for every fair symbol. Any on symbol forces the union to one, and an all-off word has union zero. In the remaining words the common bit gives maximal entropy one. A single fair symbol among off symbols forces one bit under \emph{every} protocol. Therefore
+\begin{equation}\label{eq:game}
+ k\,\E[XY^{k-1}]\le S_k(\Pi,\mu)\le \E G_k(X,Y),
+ \qquad \Vval=\sup_\Pi\inf_{\mu\in\ad_r}S_k(\Pi,\mu)
+            =\min_{\mu\in\ad_r}\E G_k(X,Y).
+\end{equation}
+The last minimum exists by the construction below. Reversing the game order gives the same value, since the shared protocol always attains the upper bound. A \emph{minimizing law} minimizes the last expression. We use $aF_k(a,b)=G_k(a,b)$.
+
+\subsection{A cap for each slope}
+The constants below depend only on the marginals. They satisfy
+$0<\alpha<1<L$ and $\alpha<\tau<L$.
+\[
+ \alpha=\frac q{1-p},\qquad L=\frac{1-q}{p},\qquad
+ \gamma=\alpha(L-\alpha),\qquad \tau=\sqrt{\alpha L}.
+\]
+For $\alpha\le t\le L$ define
+\begin{equation}\label{eq:price}
+ R(t)=\frac{p(1-p)t^2-2pqt+q(1-q)}{st},
+ \qquad
+ T(z)=z+\sqrt{(z-\alpha)^2+\gamma}.
+\end{equation}
+The function $R$ has minimum at $\tau$ and satisfies $R(\alpha)=R(L)=1$. For $R(\tau)\le r\le1$ let $\tplus(r)$ be the larger solution of $R(t)=r$, allowing a repeated root. Explicitly, with $J=rs+2pq$,
+\begin{equation}\label{eq:tplus}
+ \tplus(r)=\frac{J+\sqrt{J^2-4p(1-p)q(1-q)}}{2p(1-p)}.
+\end{equation}
+
+\begin{theorem}[Separation and optimality]\label{th:threshold}
+Put $z_k=1-1/k$. The smallest cap admitting a law with $XY=0$ almost surely and the smallest cap admitting a minimizing law of this kind are respectively
+\begin{equation}\label{eq:threshold}
+ \rsep=R(\tau)=\frac{2q}{q+(1-p)\tau},
+ \qquad
+ \ropt(k)=R\big(\min\{L,T(z_k)\}\big).
+\end{equation}
+They satisfy $\rsep<\ropt(k)\le1$. For every $r\ge\rsep$ the minimum over separated laws is
+\begin{equation}\label{eq:disjoint}
+ p\left(p+\frac q{\tplus(r)}\right)^{k-1}.
+\end{equation}
+It equals $\Vval$ exactly when $r\ge\ropt(k)$. In this case there is a unique minimizing law. With $t=\tplus(r)$, $a=p+q/t$, it is
+\begin{equation}\label{eq:d-law}
+ \frac pa\,\delta_{(a,0)}+
+ \left(1-\frac pa\right)\delta_{(0,q+pt)} .
+\end{equation}
+For every $k\ge3$ the minimizing law is also unique below $\ropt(k)$. Section~\ref{sec:threshold} describes all exceptions for $k=2$.
+\end{theorem}
+
+\begin{example}\label{ex:gap}
+Let $p=3/35$, $q=8/35$. Then $\alpha=1/4$, $L=9$, $\tau=3/2$, $T(1/2)=2$. For two draws the first threshold is $2/7$ and the second is $3/10$. At cap $2/7$ separation costs $1/49$ bits while the game costs only $159/8575$ bits by Corollary~\ref{cor:two}. This is a strict difference of $16/8575$ bits.
+\end{example}
+
+\subsection{Fixed mean and a growing number of draws}
+The marginal probability of a zero bit is $m=q+p/2$. Fix $0<m<1$, let $p\downarrow0$ and take $q=m-p/2$. Write
+\[
+ h=\sqrt p,\qquad \sigma=\sqrt{m(1-m)},\qquad
+ A=\frac m\sigma,\qquad C=\frac1{(1-m)\sigma}.
+\]
+The separation cap is asymptotic to $2Ah$. The difference between the two caps is of order $h^3$, with leading coefficient $Cz_k^2$. Although both caps shrink, the value still distinguishes them. The following normalization keeps the error controlled for large $k$.
+\begin{theorem}[Uniform transition]\label{th:window}
+Let $r=\rsep+C\lambda h^3$ and put
+\[
+ \klim=\left(\frac{V_k}{p}\right)^{1/(k-1)},\qquad
+ u=\max\{z_k,\sqrt{\max\{\lambda,0\}}\}.
+\]
+For $\lambda$ in any fixed bounded interval and all integers $k\ge2$,
+\begin{align}
+ \klim&=Ah+h^2 f_{z_k}(\lambda)+O(h^3),\label{eq:uniform}\\
+ f_z(\lambda)&=1-\frac{u}{1-m}
+                    +\frac{u^2-\lambda}{2z(1-m)},
+ \qquad u=\max\{z,\sqrt{\max\{\lambda,0\}}\}.\notag
+\end{align}
+The error constant depends only on $m$ and the interval. In particular, for fixed $\lambda$ and $k h\to\beta\in[0,\infty)$,
+\[
+ \frac{V_k}{p(Ah)^{k-1}}
+       \longrightarrow \exp\left(\frac{\beta f_1(\lambda)}A\right).
+\]
+\end{theorem}
+At fixed positive $r$, in contrast, the value is eventually of order $p^k$ for each fixed $k$. Section~\ref{sec:coarse} also studies arbitrary protocols, including a countable collection tested against a single adversarial law. Theorem~\ref{th:window} concerns the optimal game.
+
+
+\section{From a law to one real variable}\label{sec:exact}
+We include the finite argument from \cite{base} because the classification requires its equality cases. Set
+\[
+ U=rp(1-p),\qquad v_0=\frac{rp^2q}{1-q},\qquad
+ D(v)=\alpha v+\sqrt{\gamma v(U-v)}.
+\]
+For $0\le v\le U$ put $a(v)=p+v/p$, $b(v)=\max\{0,q-D(v)/p\}$ and
+$\Phi(v)=p F_k(a(v),b(v))$.
+
+\begin{proposition}[Finite value]\label{pr:finite}
+One has $V_k=\min_{v_0\le v\le U}\Phi(v)$. The variance minimizing this scalar problem is unique. Every minimizing law has that variance in its first coordinate.
+\end{proposition}
+
+\subsection{The covariance bound}
+Let $v=\Var X$, $c=\Cov(X,Y)$ and
+\[
+ B=\begin{pmatrix}p(1-p)&-pq\\-pq&q(1-q)\end{pmatrix},
+ \qquad M=\begin{pmatrix}v&c\\c&\Var Y\end{pmatrix}.
+\]
+Indicators of fair and off symbols span all symbol tests modulo constants. Conditional independence identifies $M$ with the cross covariance of their two tests, and $B$ is the single-symbol covariance. Thus the cap is equivalent to
+$0\preceq M\preceq rB$. Testing the same function twice proves necessity. Positivity of $M$ and Cauchy--Schwarz for its form prove sufficiency. The determinant of $B$ is $pqs$.
+
+In coordinates $X,Y+\alpha X$ the upper form becomes $\operatorname{diag}(U,\gamma U)$. If $w=\Var(Y+\alpha X)$, the two determinant inequalities give
+\begin{equation}\label{eq:bound}
+ (c+\alpha v)^2\le\min\{vw,(U-v)(\gamma U-w)\}\le\gamma v(U-v).
+\end{equation}
+Split at $w=\gamma(U-v)$ for the last inequality. In particular $c\ge-D(v)$. For $0<v<U$ and equality $c=-D(v)$, both determinant inequalities must be equalities. Consequently
+\begin{equation}\label{eq:line}
+ Y-q=-t(X-p)\quad\text{almost surely},\qquad
+ t=\frac{D(v)}v=\alpha+\sqrt{\frac{\gamma(U-v)}v}.
+\end{equation}
+Indeed $M$ then has rank one and the variance of $Y+tX$ vanishes.
+
+Weighting the law by $X/p$ gives a probability whose means are $a(v)$ and $q+c/p\ge b(v)$. From the integral for $F_k$ we have convexity and strict increase in both variables when $a>0$, and strict joint convexity for $k\ge3$. For the latter, distinct affine functions of the integration variable differ on a set of positive measure. Jensen's inequality gives
+\begin{equation}\label{eq:tilt}
+ \E G_k(X,Y)\ge p F_k(a(v),q+c/p)\ge\Phi(v).
+\end{equation}
+For $k\ge3$ equality in the first inequality forces the weighted law to be a point mass. The function $b$ is convex, and $\Phi$ is convex by composition. It is strictly convex when $k\ge3$ since $a$ is strictly increasing.
+
+\subsection{Excluding smaller variances}
+The case $r=0$ forces the constant law, so take $r>0$. Now $0<v_0<U$. At $v_0$ direct substitution yields
+\[
+ D(v_0)=rpq,\quad D'(v_0)=L/2,\quad
+ b_0=b(v_0)=q(1-r),\quad 1-b_0=L a_0,\quad a_0=a(v_0).
+\]
+Write $A_0=\partial_a F_k(a_0,b_0)$, $B_0=\partial_b F_k(a_0,b_0)$. Their integral formulas show $0<A_0<B_0$. If $2A_0\le L B_0$, strict concavity of $D$ gives $b(v)>b_0+L(v_0-v)/(2p)$ for $v<v_0$. The supporting plane of $F_k$ now gives $\Phi(v)>\Phi(v_0)$ there.
+
+Suppose $2A_0>LB_0$. In this case a bound before weighting is needed. Set $g(y)=y^k$, $w_0=a_0+b_0<1$, $d=g'(w_0)$, and
+\[
+ \begin{aligned}
+ N(y)&=g(w_0)-g(y)-d(w_0-y),\\
+ \ell&=N(b_0)/(1-b_0),\qquad
+ m_0=\frac{N(b_0)+(1-b_0)N'(b_0)}{(1-b_0)^2},\\
+ P(y)&=\ell+m_0(y-b_0).
+ \end{aligned}
+\]
+Differentiating $aF_k(a,b)=g(a+b)-g(b)$ gives
+$N(b_0)=-a_0^2 A_0$ and $N'(b_0)=a_0 B_0$. Hence
+\[
+ m_0=(L B_0-A_0)/L^2>0,\qquad
+ (1-b_0)P(1)=a_0^2(LB_0-2A_0)<0.
+\]
+We claim that
+\begin{equation}\label{eq:pre}
+ G_k(x,y)\ge d x+(1-y)P(y)
+\end{equation}
+on the whole triangle, with equality precisely at $(a_0,b_0)$ and $(0,1)$. For fixed $y$ the unique minimizer of $G_k(x,y)-d x$ is $(w_0-y)_+$. If $y\ge w_0$ the minimum is zero and $P(y)<0$, giving the claim. For $y<w_0$ the minimum is $N(y)$. Write $J_0=N-(1-y)P$. Then $J_0(b_0)=J_0'(b_0)=0$ and $J_0'''=-g'''\le0$. It follows that
+\[
+ \frac{J_0(y)}{(y-b_0)^2}=
+ \int_0^1(1-u)J_0''(b_0+u(y-b_0))\,du
+\]
+is nonincreasing, using the continuous extension at $b_0$. At $w_0$ it is strictly positive. This proves the claim.
+
+Now $\E[(1-Y)(Y-b_0)]=rq(1-q)-\Var Y\ge0$. Averaging \eqref{eq:pre} gives $\E G_k\ge dp+(1-q)\ell=\Phi(v_0)$. Equality restricts the support to the two contact points, whose means force $\Var X=v_0$. Thus no law with $v<v_0$ can minimize once the minimum on the restricted interval is attained.
+
+\subsection{Attainment and the unique optimal variance}
+The inverse of \eqref{eq:line} is
+\begin{equation}\label{eq:param}
+ v(t)=\frac{U\gamma}{(t-\alpha)^2+\gamma},
+ \qquad D(v(t))=t v(t),\qquad
+ D'(v(t))=\slp(t)=\frac{t^2-\tau^2}{2(t-\alpha)}
+ \quad(t>\alpha).
+\end{equation}
+As $t$ decreases from $L$ to $\alpha$, $v(t)$ increases from $v_0$ to $U$. The score bound $\Phi$ is attained whenever $D(v)\le pq$. For that assertion let $t$ be its slope and put $a=p+v/p$, $b=q-tv/p$. The law
+\begin{equation}\label{eq:mixedlaw}
+ \mu_t=\frac pa\,\delta_{(a,b)}
+          +\left(1-\frac pa\right)\delta_{(0,q+pt)}
+\end{equation}
+has the required means, $\Var X=v$, and satisfies the line equation. Both atoms are in the triangle. Indeed $q+pt\le1$. If $t\ge1$ then $a+b\le p+q$, while if $t<1$ then $a+b\le p+q+(1-\alpha)(1-p)=1$. The only nonzero eigenvalue of $B^{-1/2}M B^{-1/2}$ is
+\[
+ v(1,-t)B^{-1}(1,-t)^\top
+ =\frac{v((t-\alpha)^2+\gamma)}{p(1-p)\gamma}=r .
+\]
+The score is $\Phi(v)$.
+
+If $D(v)>pq$, moving left to the first point with $D=pq$ strictly reduces the value of $\Phi$ since $F_k(a,0)=a^{k-1}$. Such a point exists since $D(v_0)=rpq\le pq$. Thus every minimizing variance on the compact interval admits the construction above. This proves the value formula and the variance restriction.
+
+For $k=2$, $\Phi=p(a+2b)$ is strictly convex on intervals with $D<pq$ and strictly increasing where $D\ge pq$. It cannot be constant on any nontrivial interval. Convexity gives uniqueness, as does strict convexity for $k\ge3$. The right endpoint $U$ cannot minimize when $r>0$. Where $D<pq$ close to $U$, its derivative tends to $-\infty$ and $\Phi$ increases. If $D(U)\ge pq$, the first crossing is strictly earlier since $D$ has its maximum before $U$. This finishes the proof of Proposition~\ref{pr:finite}. \hfill$\square$
+
+
+\section{When separation minimizes the score}\label{sec:threshold}
+
+\subsection{The first crossing}
+For $r>0$, the identity
+\begin{equation}\label{eq:eta}
+ \frac{t v(t)}{pq}=\frac r{R(t)}
+\end{equation}
+follows from \eqref{eq:param}. Also,
+\begin{equation}\label{eq:R-gap}
+ R(t)-R(\tau)=\frac{p(1-p)(t-\tau)^2}{st}.
+\end{equation}
+Substitution gives $R(\tau)=2q/(q+(1-p)\tau)$ and the endpoint values in Section~\ref{sec:experiment}. Alternatively, centering the operator $B^{-1/2}M B^{-1/2}$ at $(r/2)I$ bounds the off-diagonal covariance by
+\begin{equation}\label{eq:spec}
+ c\ \ge\ -\frac r2\big(pq+\sqrt{p(1-p)q(1-q)}\big)
+      =-pq\,\frac r{\rsep}.
+\end{equation}
+Indeed the centered operator has norm at most $r/2$. Apply it between the first and second columns of $B^{1/2}$. This is the two-test form of a classical spectral separation argument, related to \cite[Proposition 4.7.1]{spectra}.
+
+If $XY=0$ then $c=-pq$, so \eqref{eq:spec} forces $r\ge\rsep$. Conversely \eqref{eq:eta} yields the separated law \eqref{eq:d-law} at $t=\tplus(r)$, including the first cap. For any separated law \eqref{eq:bound} implies $D(v)\ge pq$. The first such variance in $[0,U]$ is $v_* = pq/\tplus(r)$. Indeed \eqref{eq:param} extends to all $t\ge\alpha$ with $v(t)\downarrow0$ as $t\to\infty$, and $R(t)>1$ for $t>L$. Thus \eqref{eq:tilt} gives the separated minimum \eqref{eq:disjoint} and equality forces $v=v_*$. Equality in \eqref{eq:bound} now gives the line \eqref{eq:line}. Its intersection with the coordinate axes consists precisely of the two atoms in \eqref{eq:d-law}, with weights fixed by the means. This proves uniqueness within the separated class for every $k$.
+
+\subsection{The second crossing}
+The derivative $\slp(t)$ in \eqref{eq:param} is strictly increasing since
+$\slp'(t)=(1+\gamma/(t-\alpha)^2)/2$. It equals zero at $\tau$ and $L/2$ at $L$. Solving $\slp(t)=z$ for $t>\alpha$ gives $T(z)$. In particular $T(z_k)\le L$ exactly when $2z_k\le L$.
+
+Suppose $\rsep\le r<1$. Then $v_0<v_*$. Immediately to the left of $v_*$, $\Phi$ has derivative
+$\partial_a F_k-D'(v)\partial_b F_k$. At $b=0$ the ratio of partial derivatives is $(k-1)/k=z_k$. Therefore the left derivative at $v_*$ is nonpositive precisely if $\slp(\tplus(r))\ge z_k$. The function $\Phi$ is strictly increasing to the right of $v_*$ in the sense that all those values exceed $\Phi(v_*)$, since $a$ strictly increases and $b\ge0$. Convexity proves that the sign condition is necessary and sufficient for optimality there. At $r=1$, $v_*=v_0$, so no left derivative test is needed. This accounts for the clipping at $L$ in \eqref{eq:threshold}. Whenever $r>0$ and the optimum is mixed, its variance satisfies $D(v)<pq$. Equality in \eqref{eq:tilt} forces $c=-D(v)$ and thus the line \eqref{eq:line}. For $k\ge3$ the law weighted by $X/p$ is a point mass. The line then fixes the remaining atom at $X=0$, proving all uniqueness assertions of Theorem~\ref{th:threshold}.
+
+\begin{corollary}[Two draws]\label{cor:two}
+Put $t_2=T(1/2)$, $r_2=R(t_2)$ and $v_2=(r/r_2)pq/t_2$. Then $\tau<t_2<L$ and
+\[
+ V_2=
+ \begin{cases}
+ p^2+2pq+(1-2t_2)v_2,&0\le r\le r_2,\\[2pt]
+ p\big(p+q/\tplus(r)\big),&r_2\le r\le1 .
+ \end{cases}
+\]
+For $0<r<r_2$ all minimizers arise by taking any distribution of $X$ on $[0,p+q/t_2]$ of mean $p$ and variance $v_2$, and setting $Y=q+t_2(p-X)$. There are infinitely many. At $r=0$ or $r\ge r_2$ the minimizer is unique.
+\end{corollary}
+\begin{proof}
+Since $1<L$, $t_2$ lies strictly between $\tau$ and $L$. It solves $t_2^2-t_2=\alpha(L-1)>0$, so $t_2>1$. For $0<r<r_2$, $v(t_2)=v_2$ by \eqref{eq:eta}. At this interior point $D<pq$ and $\Phi'=1-2\slp(t_2)=0$. The stated value follows from the variance and the covariance. At $r=r_2$ this same formula gives the separated value. On the line of slope $-t_2$, the entire indicated interval lies inside $\Delta$ because $q+pt_2\le1$ and $t_2>1$. Every distribution with these moments has the same rank-one covariance, so the cap and score coincide. Necessity follows from the preceding proof. One minimizing law is \eqref{eq:mixedlaw}. A different one mixes the mean point with the law supported on the two endpoints of the interval in proportion $1-r/r_2$ to $r/r_2$. All convex combinations are again minimizers.
+\end{proof}
+
+\begin{corollary}[One optimal law for all draw counts]\label{cor:all}
+For $\rsep\le r\le1$ the separated law \eqref{eq:d-law} minimizes simultaneously for all finite $k\ge2$ if and only if
+\[
+ r\ \ge\ R\big(\min\{L,T(1)\}\big).
+\]
+\end{corollary}
+\begin{proof}
+The thresholds in \eqref{eq:threshold} increase weakly with $z_k$ and $z_k\uparrow1$. Take their supremum.
+\end{proof}
+
+
+\section{One adversary for countably many protocols}\label{sec:coarse}
+
+\subsection{Finite bounds with no restriction on the draw count}
+Put
+\[
+ b_\circ=q(1-r/\rsep)_+,\qquad a_\circ=p+q/\tau,\qquad
+ d_\circ=\min\{1,q+a_\circ\}.
+\]
+The same law suffices to attain the leading term for every protocol, even when the designer uses a different coupling at every word.
+
+\begin{theorem}\label{th:universal}
+Every admissible law and every protocol satisfy
+\begin{equation}\label{eq:coarse}
+ \frac{S_k(\Pi,\mu)}p\ \ge\ k b_\circ^{k-1}.
+\end{equation}
+There is an admissible two-point law $\mu^\circ$, depending only on $p,q,r$, with
+\begin{equation}\label{eq:upper}
+ 0\le \frac{S_k(\Pi,\mu^\circ)}p-k b_\circ^{k-1}
+       \le \binom{k}{2}a_\circ d_\circ^{k-2}
+\end{equation}
+simultaneously for all integers $k\ge2$ and all protocols $\Pi$. The same bounds hold with the score at $\mu^\circ$ replaced by either the worst-case guarantee $\inf_{\mu\in\ad_r}S_k(\Pi,\mu)$ or the game value.
+\end{theorem}
+\begin{proof}
+Nonnegativity and \eqref{eq:spec} give $\E[XY]/p\ge b_\circ$. Weighting by $X/p$ and using Jensen for $Y^{k-1}$ proves \eqref{eq:coarse} via the forced words of \eqref{eq:game}.
+
+For the other direction take $t=\tau$, $\eta=\min\{r/\rsep,1\}$ and set
+\[
+ a=p+\eta q/\tau,\qquad b=b_\circ,\qquad
+ \mu^\circ=\frac pa\delta_{(a,b)}
+            +\left(1-\frac pa\right)\delta_{(0,q+p\tau)} .
+\]
+By \eqref{eq:eta} and \eqref{eq:mixedlaw} this law has maximal correlation $\eta\rsep$. For $r=0$ it is constant. Its weighted off probability is precisely $b_\circ$. More generally for every integer $j\ge1$ it attains
+\[
+ \min_{\mu\in\ad_r}\E[XY^j]=p b_\circ^j.
+\]
+The upper score divided by $p$ is $F_k(a,b)$. Taylor's formula with an integral remainder gives
+\[
+ F_k(a,b)-k b^{k-1}
+   = k(k-1)a\int_0^1(1-u)(b+ua)^{k-2}\,du
+   \le \binom{k}{2}a_\circ d_\circ^{k-2},
+\]
+because $a\le a_\circ$ and $a+b\le d_\circ$. This proves the simultaneous assertion.
+\end{proof}
+
+The law $\mu^\circ$ minimizes all the indicated mixed moments. Example~\ref{ex:gap} illustrates why this need not minimize the entire entropy. In the separated case a different choice of slope generally improves its score.
+
+\subsection{Uniform error and summable tests}
+Return to fixed $m$. Take $d=(1+m)/2<1$. For all small enough $p$, $q+a_\circ\le d$ since $a_\circ=A\sqrt p+O(p)$. The error in \eqref{eq:upper} is bounded by $a_\circ/(1-d)^3$, using the series for $(1-d)^{-3}$. Thus the unnormalized error is $O(p^{3/2})$, uniformly in the cap, the number of draws and the protocol.
+
+Let the cap vary with $p$ and set $\theta_p=(1-r/\rsep)_+$. If $\theta_p\to\theta$ then the normalized score in the upper bound tends to $k(m\theta)^{k-1}$ for each fixed $k$. For a finite limiting ratio $r/\rsep\to\ell$, $\theta=(1-\ell)_+$. For a ratio tending to infinity $\theta=0$. In fact
+\begin{equation}\label{eq:allcounts}
+ \sup_{k\ge2}\sup_\Pi
+ \left|\frac{S_k(\Pi,\mu^\circ)}p-k(m\theta)^{k-1}\right|
+ \le \frac{a_\circ+2|q\theta_p-m\theta|}{(1-d)^3}.
+\end{equation}
+To see this, bound the derivative of $kx^{k-1}$ for $0\le x\le d$ by the sum of the corresponding nonnegative derivative series. The same estimate holds for each individual guarantee and for $V_k/p$.
+
+\begin{corollary}[Common law and a joint test]\label{cor:joint}
+For a countable family of integers $k_i\ge2$, protocols $\Pi_i$ and real weights $w_i$ with $\sum_i |w_i|<\infty$, the common law above satisfies
+\[
+ \left|\sum_i w_i\frac{S_{k_i}(\Pi_i,\mu^\circ)}p
+       -\sum_i w_i k_i(m\theta)^{k_i-1}\right|
+ \le \frac{\|w\|_1}{(1-d)^3}
+       \big(a_\circ+2|q\theta_p-m\theta|\big).
+\]
+All three lists may vary with $p$. When $\|w\|_1$ stays bounded, the error vanishes. If a constant $g$ lower bounds the first sum for every admissible law for all sufficiently small $p$, it cannot exceed the lower limit of the second sum. If all weights are nonnegative, the same error estimate holds after minimizing the weighted score with respect to a single common law.
+\end{corollary}
+\begin{proof}
+The sums converge absolutely for each $p>0$ because the scores are bounded by one and the comparison sequence is bounded. Apply \eqref{eq:allcounts} term by term. For nonnegative weights sum \eqref{eq:coarse} as a joint lower bound and use $\mu^\circ$ for the upper bound. A minimum exists since the underlying simplex is compact, the moment constraints are closed and the series of continuous scores converges uniformly for each $p$. For signed weights the simultaneous example still tests any universal lower bound, but summing \eqref{eq:coarse} with negative weights would be invalid.
+\end{proof}
+
+\subsection{A separated construction and its exact cap}
+Take $w,q>0$ with $w+q\le1$. With probability $w$ use $(w,0)$ and otherwise $(0,q/(1-w))$. This is a special case of the separation construction, related to earlier three-point examples \cite{moffat,eriksson,blue}. The fair probability is $p=w^2$. With $t=q/(w(1-w))$, one has $q+pt=q/(1-w)$ and $p+q/t=w$. The rank-one calculation in Section~\ref{sec:exact} gives the exact maximal correlation
+\[
+ R(t)=\frac{w(1-w)}{1-w^2-q}.
+\]
+The shared score is $w^{k+1}=p^{(k+1)/2}$. This includes the probability of selecting the setting. It is an upper bound on the score of every protocol against this law. It does not give the optimal decay rate at a fixed positive cap, as the next section shows.
+
+
+\section{Resolving the transition at fixed mean}\label{sec:window}
+
+\subsection{Coarse and fine scales}
+Fix $m\in(0,1)$ and retain $h,\sigma,A,C$ from Section~\ref{sec:experiment}. As $p=h^2\downarrow0$ we have
+\begin{equation}\label{eq:scales}
+ \alpha=m+O(h^2),\quad h\tau=\sigma+O(h^2),\quad
+ h^2L=1-m+O(h^2),\quad \rsep=2Ah+O(h^2).
+\end{equation}
+For $z\in[1/2,1]$, uniformly,
+\[
+ T(z)=z+\sqrt{\tau^2+z^2-2\alpha z}=\tau+z+O(h).
+\]
+In particular $L>T(1)$ eventually. For a bounded real $d$, substituting $\tau+d$ into \eqref{eq:R-gap} gives
+\begin{equation}\label{eq:priceexp}
+ R(\tau+d)=\rsep+C d^2 h^3+O(h^4).
+\end{equation}
+Therefore
+\begin{equation}\label{eq:tg}
+ \ropt(k)-\rsep=Cz_k^2h^3+O(h^4)
+\end{equation}
+uniformly for all $k$. The first threshold concerns a pair of symbols. The second depends on the number of draws even though the constraint still concerns that same pair.
+
+If $r$ is fixed and positive, Corollary~\ref{cor:all} applies eventually for every $k$ at once. From \eqref{eq:tplus}, $p\tplus(r)\to r(1-m)$. Thus, for each fixed $k$,
+\begin{equation}\label{eq:fixedcap}
+ \frac{V_k}{p^k}=\left(1+\frac q{p\tplus(r)}\right)^{k-1}
+ \longrightarrow \left(1+\frac m{r(1-m)}\right)^{k-1}.
+\end{equation}
+The equality is simultaneous in $k$. The limit as stated fixes $k$.
+
+\subsection{Locating the optimizer uniformly}
+We now prove Theorem~\ref{th:window}. Assume throughout that $|\lambda|\le M_0$ for some fixed $M_0$ and $r=\rsep+C\lambda h^3$. For sufficiently small $p$ this cap belongs to $(0,1)$. Write $t$ for the slope of the minimizing variance selected by Proposition~\ref{pr:finite}, and let $d=t-\tau$. We will show
+\begin{equation}\label{eq:shift}
+ d=u+O(h),\qquad u=\max\{z_k,\sqrt{\max\{\lambda,0\}}\}.
+\end{equation}
+
+If the optimum is separated, $t=\tplus(r)\ge\tau$. Equation~\eqref{eq:R-gap} now gives $d^2=O(1+hd)$, and hence $d=O(1)$. By \eqref{eq:tg}, $\lambda\ge z_k^2-O(h)$, so $\lambda$ is bounded away from zero. Equation~\eqref{eq:priceexp} implies $d^2=\lambda+O(h)$, giving \eqref{eq:shift}.
+
+If the optimum is mixed, $v\ne U$ as shown earlier. Also $v\ne v_0$ because $D(v_0)=rpq<pq$ and $D'(v_0)=L/2>1$ makes $\Phi'(v_0)<0$. Hence the first-order equation is
+\begin{equation}\label{eq:der}
+ \slp(t)=\frac{\partial_a F_k(a,b)}{\partial_b F_k(a,b)},
+ \qquad a=p+\frac{\eta q}t,\qquad b=q(1-\eta),\qquad
+ \eta=\frac r{R(t)} .
+\end{equation}
+The ratio is in $(0,1)$ by the integral formula, so $\tau<t<T(1)$. This proves $d=O(1)$ also in the mixed case. By \eqref{eq:priceexp}, $\eta=1+O(h^2)$, $a=Ah+O(h^2)$ and $b=O(h^2)$. Put $y=b/(a+b)=O(h)$. Direct differentiation gives
+\begin{equation}\label{eq:ratio}
+ \frac{\partial_a F_k}{\partial_b F_k}
+   =\frac{1-k^{-1}\sum_{j=0}^{k-1}y^j}{1-y^{k-1}}
+   =z_k+O(h).
+\end{equation}
+The last estimate is uniform for $k\ge2$ since $y^{k-1}\le y$ and $\sum_{j\ge1}y^j=y/(1-y)$. Meanwhile $\slp(\tau+d)=d+O(h)$ for bounded $d$. Thus $d=z_k+O(h)$. In this branch $\lambda\le z_k^2+O(h)$ by \eqref{eq:tg}. Since $z_k\ge1/2$, this again gives \eqref{eq:shift}. No fixed distance from the point where the formula changes has been assumed.
+
+\subsection{Expanding the value}
+In either branch \eqref{eq:der} gives the parameters $a,b,\eta$, with $\eta=1$ in the separated case. Equations~\eqref{eq:scales} and \eqref{eq:priceexp} show that
+\begin{align}
+ 1-\eta &=\frac C{2A}(d^2-\lambda)h^2+O(h^3),\notag\\
+ a&=Ah+\left(1-\frac{d}{1-m}\right)h^2+O(h^3),\label{eq:ab}\\
+ b&=\frac{d^2-\lambda}{2(1-m)}h^2+O(h^3).\notag
+\end{align}
+Here $q/t=Ah-md h^2/\sigma^2+O(h^3)$ and $mC/A=1/(1-m)$. In a separated optimum the leading coefficient for $b$ is $O(h)$, consistently with $b=0$.
+
+To avoid expanding a power with an unbounded exponent, take a root first. The geometric-sum identity gives exactly
+\[
+ F_k(a,b)^{1/(k-1)}
+    =(a+b)\left(\sum_{j=0}^{k-1} y^j\right)^{1/(k-1)}
+    =a+\frac b{z_k}+O(h^3).
+\]
+Indeed the sum is $1+y+O(y^2)$ with an absolute constant for $0\le y\le1/2$. For $0<\nu\le1$ the second derivative of $(1+x)^\nu$ on $x\ge0$ is bounded in absolute value by one. The remainder in this last expansion is therefore uniform. Substitution of \eqref{eq:ab} followed by \eqref{eq:shift} proves \eqref{eq:uniform}.
+
+Finally
+\[
+ \log\frac{V_k}{p(Ah)^{k-1}}
+       =(k-1)\left(\frac hA f_{z_k}(\lambda)+O(h^2)\right).
+\]
+If $kh\to0$ the logarithm tends to zero. If $kh\to\beta>0$ is finite, then $k\to\infty$ and $z_k\to1$, yielding the claimed limit. This proves Theorem~\ref{th:window}. \hfill$\square$
+
+\subsection{The shape of the correction}
+Equivalently,
+\begin{equation}\label{eq:shape}
+ f_z(\lambda)=
+ \begin{cases}
+  1-\dfrac{z^2+\lambda}{2z(1-m)},&\lambda\le z^2,\\[6pt]
+  1-\dfrac{\sqrt\lambda}{1-m},&\lambda\ge z^2 .
+ \end{cases}
+\end{equation}
+The formulas have equal derivatives at $z^2$. There the second derivative jumps from zero to $1/(4z^3(1-m))$. Thus the expansion records a change in curvature that the leading term alone misses. At $r=\rsep$ and fixed $k$ it gives $V_k\sim p(A\sqrt p)^{k-1}$. The least score with separation at this cap is $p(p+q/\tau)^{k-1}$. Its normalized root exceeds the true one by
+\[
+ \frac{z_k}{2(1-m)}p+O(p^{3/2}).
+\]
+This quantifies the strict inequality at the first cap.
+
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\resizebox{.96\linewidth}{!}{%
+\begin{picture}(422,212)
+\sffamily\footnotesize
+\color{Line}\linethickness{.45pt}
+\put(42.00,24){\line(0,1){154}}
+{\color{Dim}\put(42.00,10){\makebox(0,0){$-0.5$}}}
+\put(113.00,24){\line(0,1){154}}
+{\color{Dim}\put(113.00,10){\makebox(0,0){$0$}}}
+\put(184.00,24){\line(0,1){154}}
+{\color{Dim}\put(184.00,10){\makebox(0,0){$0.5$}}}
+\put(255.00,24){\line(0,1){154}}
+{\color{Dim}\put(255.00,10){\makebox(0,0){$1$}}}
+\put(326.00,24){\line(0,1){154}}
+{\color{Dim}\put(326.00,10){\makebox(0,0){$1.5$}}}
+\put(397.00,24){\line(0,1){154}}
+{\color{Dim}\put(397.00,10){\makebox(0,0){$2$}}}
+\put(42,24.00){\line(1,0){355}}
+{\color{Dim}\put(34,24.00){\makebox(0,0)[r]{$-2$}}}
+\put(42,68.00){\line(1,0){355}}
+{\color{Dim}\put(34,68.00){\makebox(0,0)[r]{$-1$}}}
+\put(42,112.00){\line(1,0){355}}
+{\color{Dim}\put(34,112.00){\makebox(0,0)[r]{$0$}}}
+\put(42,156.00){\line(1,0){355}}
+{\color{Dim}\put(34,156.00){\makebox(0,0)[r]{$1$}}}
+\put(42,178.00){\line(1,0){355}}
+{\color{Dim}\put(34,178.00){\makebox(0,0)[r]{$1.5$}}}
+\color{Ink}\put(411,10){$\lambda$}\put(11,193){$f_z(\lambda)$}
+\linethickness{1.9pt}\polyline(148.50,112.00)%
+(152.05,109.85)%
+(155.60,107.80)%
+(159.15,105.83)%
+(162.70,103.94)%
+(166.25,102.11)%
+(169.80,100.34)%
+(173.35,98.63)%
+(176.90,96.97)%
+(180.45,95.35)%
+(184.00,93.77)%
+(187.55,92.24)%
+(191.10,90.74)%
+(194.65,89.27)%
+(198.20,87.84)%
+(201.75,86.43)%
+(205.30,85.05)%
+(208.85,83.70)%
+(212.40,82.37)%
+(215.95,81.07)%
+(219.50,79.79)%
+(223.05,78.53)%
+(226.60,77.29)%
+(230.15,76.07)%
+(233.70,74.87)%
+(237.25,73.68)%
+(240.80,72.52)%
+(244.35,71.36)%
+(247.90,70.23)%
+(251.45,69.11)%
+(255.00,68.00)%
+(258.55,66.91)%
+(262.10,65.83)%
+(265.65,64.76)%
+(269.20,63.70)%
+(272.75,62.66)%
+(276.30,61.63)%
+(279.85,60.61)%
+(283.40,59.60)%
+(286.95,58.60)%
+(290.50,57.61)%
+(294.05,56.63)%
+(297.60,55.66)%
+(301.15,54.70)%
+(304.70,53.75)%
+(308.25,52.81)%
+(311.80,51.88)%
+(315.35,50.95)%
+(318.90,50.03)%
+(322.45,49.12)%
+(326.00,48.22)%
+(329.55,47.33)%
+(333.10,46.44)%
+(336.65,45.56)%
+(340.20,44.69)%
+(343.75,43.82)%
+(347.30,42.96)%
+(350.85,42.11)%
+(354.40,41.26)%
+(357.95,40.42)%
+(361.50,39.59)%
+(365.05,38.76)%
+(368.60,37.94)%
+(372.15,37.12)%
+(375.70,36.31)%
+(379.25,35.50)%
+(382.80,34.70)%
+(386.35,33.90)%
+(389.90,33.11)%
+(393.45,32.33)%
+(397.00,31.55)
+\color{Sea}\linethickness{1.9pt}\polyline(42.00,178.00)(148.50,112.00)
+\put(148.50,112.00){\circle*{5.2}}
+\put(80,196){\line(1,0){16}}\put(101,193){$k=2$}
+\color{Rust}\linethickness{1.9pt}\polyline(42.00,159.67)(176.11,97.33)
+\put(176.11,97.33){\circle*{5.2}}
+\put(180,196){\line(1,0){16}}\put(201,193){$k=3$}
+\color{Dim}\linethickness{1.9pt}\polyline(42.00,134.00)(255.00,68.00)
+\put(255.00,68.00){\circle*{5.2}}
+\put(281,196){\line(1,0){16}}\put(302,193){$k\to\infty$}
+\end{picture}}
+\caption{The correction at $m=1/2$. Each straight segment joins the same square-root branch at its own threshold $\lambda=z^2$, marked by a dot. The last segment is the limiting one as $k$ grows.}\label{fig:shape}
+\end{figure}
+
+
+\subsection{Numerical comparison}
+Figure~\ref{fig:shape} shows the change of formula. For a direct comparison we minimized the original scalar objective $\Phi(v)$ by ternary subdivision of its variance interval. This computation uses neither the formula for $t_+$ nor the two thresholds to choose a minimizer. At $m=1/2$, $k=3$, the following entries compare $(\klim-Ah)/h^2$ to the prediction in \eqref{eq:shape}.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\lambda$ & $h=10^{-3}$ & $h=10^{-5}$ & limiting correction\\
+\midrule
+$-1$       & 1.832781 & 1.833328 & 1.833333\\
+$0$        & 0.332575 & 0.333326 & 0.333333\\
+$4/9$      & $-0.333942$ & $-0.333339$ & $-0.333333$\\
+$3/4$      & $-0.732048$ & $-0.732051$ & $-0.732051$\\
+$2$        & $-1.825925$ & $-1.828402$ & $-1.828427$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m=1/2$, $\lambda=1/4$ and $k=1/h$ the predicted limit for $V_k/[p(Ah)^{k-1}]$ is $e^{-1/4}\approx0.778801$. The computations give $0.784381$, $0.779360$ and $0.778857$ for $k=100,1000,10000$ respectively. These are numerical diagnostics. The proof uses no numerical error assumptions.
+
+\section{Scope, prior work and evidence}\label{sec:evidence}
+\subsection{What the thresholds measure}
+Maximal correlation in the entropy approach to union-closed sets appears in Yu~\cite{yu}. Liu~\cite[Sections II--IV, Theorem 9]{liu} studies conditionally independent coupling and a two-product reduction for a different optimization. Here the correlation constraint applies to the symbols. The common fair bit can yield perfectly correlated bits conditional on the symbols. A protocol in this game need not satisfy the hypotheses of a tensorization argument on families of sets.
+
+Moffat's component-hiding definition and classes lemma~\cite{moffat} already separate a rare symbol from the unit symbol. Eriksson~\cite[Lemma 3.2]{eriksson} gives a separated product mixture for a two-draw probe and handles independent higher draws. Blue~\cite[Theorem 2.3 and Section 4.1]{blue} constructs a separated law at each fixed positive cap when the rare mass is sufficiently small. Specialized forms of these constructions account for the qualitative disappearance of mixed words. We claim no priority for that observation, for the example at the end of Section~\ref{sec:coarse}, or for the spectral inequality \eqref{eq:spec}.
+
+The comparisons here concern the exact threshold for \emph{optimality} as distinct from feasibility, the equality laws and the transition on the finer $p^{3/2}$ scale. The uniform expansion addresses a varying cap and number of draws. We have found no exact prior statement of that profile among the sources consulted. This is a provisional comparison. The supporting preprints and code deposits are cited as public evidence of the constructions they describe.
+
+\subsection{Formal record and additional mathematical arguments}
+The retained \cmd{entropy-v4} archive contains \cmd{Entropy.lean} and \cmd{Interior.lean}. Its result and transcript record prior Lean and leanchecker passes for 257 and five named declarations respectively. These counts include intermediate results. We checked the source hashes, the statement inventory, the recorded axiom lists and the offline log controls. No new compilation or formal verification was run for this edition.
+
+The archive works with positive normalized linear expectations on continuous functions. A Borel law gives such an expectation, and the explicit attaining laws are Borel. The archived representation result also establishes the converse. In that notation $k=n+2$. The following locators are within \cmd{Entropy.lean}.
+\begin{center}
+\small
+\begin{tabular}{@{}r p{.67\linewidth}@{}}
+\toprule
+Lines & Archived statement or argument\\
+\midrule
+2677--2717 & Exact game, eventual fixed-cap formula and fixed-$k$ limit.\\
+2738--2958 & Projection lower bound, critical estimate and its leading limit.\\
+3000--3228 & Simultaneous protocol bounds, summable weights and the common-law obstruction.\\
+3249--3293 & Representation of the linear expectations by ordinary Borel probabilities.\\
+3313--3559 & A sufficient terminal threshold and the complete two-draw value.\\
+3578--3688 & Exact cap and exponent for the separated example.\\
+3757--3880 & Difference of the two caps and its limit at a fixed slope parameter.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\plate[Wheat]{\textbf{Additional proof obligations.} The sharp converse and clipping in Theorem~\ref{th:threshold}, the full equality classification, the varying-list formulation of Corollary~\ref{cor:joint} and the uniform expansion and growing-count limit in Theorem~\ref{th:window} are mathematical arguments in this edition. The archived checks do not certify these stronger statements.}
+
+\subsection{Reproduction}
+Run \cmd{python3 -IB check.py} with Python 3.11 and assertions enabled. The script uses only the standard library. Exact rational checks cover 1,512 slope laws, 9,072 draw-count comparisons, 6,552 ordered words and 27 special separated laws. A separate calculation uses 78 decimal digits and 189 ternary subdivisions for each scalar minimization. It includes 30 two-draw and 36 separation comparisons, 150 profile comparisons, and the three growing-count diagnostics above. The saved output is \cmd{Tests.json}. From \cmd{evidence/entropy-v4}, \cmd{python3 -IB verify\_log.py} checks the retained record offline.
+
+\noindent\textbf{Status.} Working, AI-assisted preliminary manuscript. Independent peer review, priority and publication clearance remain open. The results address the stated three-symbol game only.
+
+\begin{thebibliography}{9}
+\bibitem{base} HopperLabs Mathematics.
+\emph{The exact three-cell entropy game under a maximal correlation cap}.
+Working revision M004, 21 December 2026, Sections 1--4.
+\bibitem{spectra} A.\,E. Brouwer and W.\,H. Haemers.
+\href{https://aeb.win.tue.nl/2WF02/spectra.pdf\#page=82}{\emph{Spectra of Graphs}}, Proposition 4.7.1. Springer, 2012.
+\bibitem{yu} L. Yu.
+\href{https://arxiv.org/abs/2212.00658}{Dimension-Free Bounds for the Union-Closed Sets Conjecture}.
+\emph{Entropy} 25 (2023), 767.
+\bibitem{liu} J. Liu.
+\href{https://arxiv.org/pdf/2306.08824\#page=9}{Improving the Lower Bound for the Union-closed Sets Conjecture via Conditionally IID Coupling}. arXiv:2306.08824, 2023. Theorem numbering follows the preprint.
+\bibitem{moffat} A. Moffat.
+\href{https://github.com/moffatstudio/union-closed-constant/blob/6387746b7bede2bf8e46dd18ac5a082360c2e895/paper/paper.tex\#L189-L231}{The ceiling of the single-letter entropy method for the union-closed sets conjecture, and a protocol that reaches it}.
+Manuscript, 2026. Component hiding and the subsequent lemma at revision \cmd{6387746}.
+\bibitem{eriksson} L. Eriksson.
+\href{https://airr.science/papers/ARR-2026-2BGYGXV08Q9WW940/versions/v1/ARR-2026-2BGYGXV08Q9WW940-v1.pdf\#page=5}{The Exact Universal C3 Barrier, All-$k$-Copy Symmetric-Marginal Wall, and Non-Degeneracy Escape Phase Transition for Frankl's Union-Closed Sets Conjecture}. AIRR working paper ARR-2026-2BGYGXV08Q9WW940, v1, 2026, pp.\ 5--6.
+\bibitem{blue} J. Blue.
+\href{https://airr.science/papers/ARR-2026-5KT2RC118R933SCX/versions/v1/ARR-2026-5KT2RC118R933SCX-v1.pdf\#page=7}{The Exact Single-Letter Entropy Limit for Frankl's Union-Closed Sets Conjecture. Zero-Slack Attainment and Universal Two-Copy Impossibility in Lean 4}. AIRR working paper ARR-2026-5KT2RC118R933SCX, v1, 2026, pp.\ 4, 7--8. See also the \href{https://github.com/EmbarkBlue/math/blob/v1.0.0/frankl-union-closed/Lean/FranklUniversalBarrier.lean\#L835-L901}{separated construction in the accompanying source}.
+\end{thebibliography}
+\end{document}

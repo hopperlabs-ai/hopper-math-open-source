@@ -1,0 +1,667 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-09.md for review status.
+\newcommand{\ArticleTitle}{Irreducible integer specializations of Krawtchouk polynomials}
+\newcommand{\RunningTitle}{Krawtchouk specializations}
+\newcommand{\SeriesLabel}{ARITHMETIC GEOMETRY  /  FACTORIZATION}
+\newcommand{\ArticleAbstract}{Fix a rational probability \(0<a<1\), a degree \(n\ge2\) and remove the central factor in odd binary degree. Only finitely many integer parameters give a reducible polynomial over the rationals exactly when \(n\ge3\) for \(a\ne1/2\), or \(n\ge6\) for \(a=1/2\). A fixed denominator bound preserves these thresholds. Allowing arbitrary powers of one prime in denominators changes the nonbinary threshold to four. The proof combines an action on subsets of roots with a sign change among the Hermite branches at infinity.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M030-D \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{The integer parameter}
+
+Fix $a\in\mathbb Q\cap(0,1)$. Write $b=1-2a$, $c=a(1-a)$, $Y=x-aN$
+and
+\[
+ H_n(Y,N)=n!\,[z^n](1+(1-a)z)^x(1-az)^{N-x}.
+\]
+The alphabet of size $q$ gives $a=(q-1)/q$, with a change of scale
+of $z$ by $-q$. Throughout, binary means $a=1/2$. Remove the forced
+central root by setting
+\[
+ F_n(Y,N)=
+ \begin{cases}
+   H_n(Y,N)/Y&\text{if $a=1/2$ and $n$ is odd},\\
+   H_n(Y,N)&\text{otherwise}.
+ \end{cases}
+\]
+Irreducibility at particular binary specializations has been studied
+by Cullinan \cite{cullinan}, using Newton polygons. Here we keep
+the degree fixed and allow the integer parameter to grow.
+The distinction matters. Irreducibility in two variables permits
+infinitely many reducible specializations. In this family even
+finiteness of integral zeros can coexist with infinitely many
+factorizations into rational quadratics.
+
+The general strategy of testing for infinitely many reducible
+specializations by studying inertia at infinity is due to
+M\"uller \cite[Section~4.2]{mueller}. For related results over
+number fields, including the generalized Laguerre family with
+variable parameter, see Hajir and Wong \cite{hw}. Our argument
+uses the action on Hermite roots at infinity to treat this
+particular family, including the exceptional low degrees.
+
+\begin{theorem}\label{thm:spec}
+Let $n\ge2$. The polynomial $F_n(Y,N)$ is absolutely irreducible
+in two variables. For $a\ne1/2$, all sufficiently large integer
+$N$ give an irreducible polynomial over $\mathbb Q$ in $Y$ exactly
+when $n\ge3$. For $a=1/2$ this holds exactly when $n\ge6$.
+\end{theorem}
+
+There is one change if arbitrary powers of a fixed prime are
+permitted in the denominator. Let $S$ be a finite set of primes,
+and write $R_S=\mathbb Z[\ell^{-1}:\ell\in S]$.
+
+\begin{theorem}[Allowed denominators]\label{thm:localized}
+Fix a positive integer $L$. For $N\in L^{-1}\mathbb Z$ there
+are only finitely many reducible specializations over $\mathbb Q$
+in precisely the same degree ranges as in Theorem~\ref{thm:spec}.
+For $N\in R_S$ with $S$ nonempty, the corresponding ranges are
+\[
+ \begin{array}{c|cc}
+ &a\ne1/2&a=1/2\\ \hline
+ \text{only finitely many reducible specializations}
+      & n\ge4&n\ge6 .
+ \end{array}
+\]
+Here $n\ge2$ throughout. In each excluded case there are
+arbitrarily large positive parameters with reducible polynomial.
+\end{theorem}
+
+Neither statement gives an effective cutoff or determines the
+Galois group at every irreducible specialization. We include the
+steps shared with the fixed-degree zero problem in~\cite{comp}.
+The obstruction for exceptional factors is arithmetic on a
+curve parametrizing subsets of roots. It is enough to distinguish
+the action around infinity from the action on coefficients of
+the local expansions. These two actions serve different purposes
+in Sections~3 and~4.
+
+\section{The roots over infinity}
+
+Logarithmic differentiation of the defining series gives
+\begin{equation}\label{eq:rec}
+ H_0=1,\qquad H_1=Y,\qquad
+ H_{j+1}=(Y-jb)H_j-cj(N-j+1)H_{j-1}.
+\end{equation}
+In particular $H_n$ is monic in $Y$. Write $n=2k+\delta$ with
+$\delta=0$ or $1$. With $Y$ of weight one and $N$ of weight two,
+the part of highest weight is
+\begin{equation}\label{eq:top}
+ (cN)^{n/2}\mathrm{He}_n(Y/\sqrt{cN})
+       =Y^\delta\prod_{i=1}^k(Y^2-c\rho_i N).
+\end{equation}
+Here $\mathrm{He}_0=1$, $\mathrm{He}_1=Y$ and
+$\mathrm{He}_{j+1}=Y\mathrm{He}_j-j\mathrm{He}_{j-1}$
+are the probabilists' Hermite polynomials. The $\rho_i$ are the
+squares of their positive roots in degree $n$. All the roots are
+real and simple by interlacing in the recurrence. Indeed, at
+consecutive roots of $\mathrm{He}_j$ the values of
+$-j\mathrm{He}_{j-1}$ alternate, with the two outer signs forcing
+a further root on each side by monicity.
+
+\begin{lemma}\label{lem:pairs}
+The Galois group over $\mathbb Q$ on the $k$ numbers $\rho_i$
+is $S_k$.
+\end{lemma}
+\begin{proof}
+The assertion is trivial at $k=1$. For $k\ge2$ the identity
+\[
+ \mathrm{He}_{2k+\delta}(Y)
+     =(-2)^k k!\,Y^\delta L_k^{(\delta-1/2)}(Y^2/2)
+\]
+follows by coefficient comparison with the generalized Laguerre
+polynomial. Thus the squared roots are twice the Laguerre roots.
+Laishram \cite[Theorem~1.1]{laishram} gives $S_k$ for every $k$
+at both parameters $\alpha=\pm1/2$. Its exceptions occur at
+$(\alpha,k)=(1/4,2),(-2/3,11),(2/3,7)$.
+\end{proof}
+
+\begin{lemma}\label{lem:generic}
+$F_n$ is absolutely irreducible in $Y,N$.
+\end{lemma}
+\begin{proof}
+The factors $Y^2-c\rho_i N$ are irreducible over
+$\overline{\mathbb Q}$ in two variables, and are conjugate by
+Lemma~\ref{lem:pairs}. Their product is therefore irreducible over
+$\mathbb Q$. Since the highest weighted parts multiply, any rational
+factorization of $H_n$ must put the whole product in the highest
+part of one factor. Total weight equals degree in $Y$ for $H_n$,
+so the same holds for each factor. At most one factor remains and
+it has the form $Y-d$.
+
+We exclude every such line except the stipulated central one. Write
+$(x)_i=x(x-1)\cdots(x-i+1)$. For a polynomial
+$Q(X)=\sum_{i=0}^m q_i X^i$ define
+$B_N(Q;x)=\sum_i q_i(x)_i/(N)_i$. Direct expansion gives
+$H_n=(N)_n B_N((X-a)^n;x)$ and
+\[
+ (N)_m B_N(Q;x)=\sum_{i=0}^m q_i (x)_i (N-i)_{m-i}.
+\]
+If $B_N(Q;aN+d)$ vanishes identically, substitution of $N=m-1$
+in the cleared identity shows that $u=a(m-1)+d$ lies in
+$\{0,\ldots,m-1\}$. Put $v=m-1-u$. Comparing Bernstein
+coefficients after multiplication by $X^u(1-X)^v$ gives
+\[
+ B_N(X^u(1-X)^v(X-a);x)=
+    \frac{(x)_u(N-x)_v}{(N)_{u+v}}
+      \left(\frac{x-u}{N-u-v}-a\right).
+\]
+Subtract a multiple of this polynomial from $Q$ to eliminate the
+highest term and repeat. A nonzero constant cannot vanish. Thus
+$Q$ is a sum of multiples of $X^u(1-X)^v(X-a)$ with
+$u-a(u+v)=d$. The exponent pairs are totally ordered in both
+coordinates because $0<a<1$. For $Q=(X-a)^n$, both endpoint
+values are nonzero, so the least pair must be $(0,0)$. Hence
+$d=0$ and $Q(1)/Q(0)=-(1-a)/a$. This gives $a=1/2$ and $n$ odd,
+when the central root follows from~\eqref{eq:rec}.
+
+Finally, at $N=n-1$ the cleared polynomial is $(x)_n$ with
+distinct rational roots. Every rational factor has a simple rational
+point here, since its leading coefficient in $Y$ is constant.
+A rational irreducible polynomial splitting geometrically could have
+rational points only at intersections of distinct conjugate
+components, where they would be singular. This proves the lemma.
+\end{proof}
+
+Substitute $N=t^{-2}$ and $Y=v/t$. The polynomial
+$t^n H_n(v/t,t^{-2})$ at $t=0$ is~\eqref{eq:top} with $(Y,N)=(v,1)$.
+Each simple root lifts uniquely to a power series in $t$ by the
+implicit function theorem, with algebraic coefficients in the field
+generated by its leading root. Thus the roots in $Y$ have expansions
+\[
+             Y_{i,\pm}=\pm\sqrt{c\rho_i}\,t^{-1}+O(1)
+                       \qquad(1\le i\le k)
+\]
+and there is one further bounded root when $n$ is odd. For $F_n$
+this last root is present only if $n$ is odd and $a\ne1/2$.
+
+Write $I$ for the substitution $t\mapsto-t$ on these branches.
+It interchanges both roots of every pair simultaneously and fixes
+the bounded root when present. There are two actions to track.
+The substitution $I$ is the local geometric monodromy over
+$N=\infty$. Separately, automorphisms of $\overline{\mathbb Q}$
+act coefficientwise on the Laurent series, fixing $t$. This
+arithmetic action permutes the pairs as $S_k$ by
+Lemma~\ref{lem:pairs}. Both actions restrict to the splitting field
+of $F_n$ over $\mathbb Q(N)$ inside $\overline{\mathbb Q}((t))$.
+
+\section{A local sign change}
+
+\begin{lemma}\label{lem:flip}
+For $n\ge6$ the arithmetic action contains an element fixing the
+pairs as sets and interchanging the members of a nonempty proper
+subset of the pairs. The same conclusion holds for $n=4$.
+\end{lemma}
+
+\begin{proof}
+It suffices to work with the roots of $\mathrm{He}_n(Z)/Z^\delta$.
+An automorphism acting on those roots extends to
+$\overline{\mathbb Q}$, where its action on $\sqrt c$ can only
+reverse all signs simultaneously. Complementing a nonempty proper
+subset preserves the property.
+
+For $n\ge7$ choose a prime $n/2<p<n-1$. For $n=7,8,9,10$ take
+$5,5,5,7$ respectively. For $n\ge11$, Ramanujan's two-prime
+bound \cite{sondow} gives two primes in $(n/2,n]$. The smaller
+is less than $n-1$ since $n-1,n$ cannot both be prime here.
+
+Set $f(Z)=\mathrm{He}_n(Z)/Z^\delta$. The recurrence gives
+$\mathrm{He}_n(Z)\equiv Z^p\mathrm{He}_{n-p}(Z)\pmod p$,
+starting from $\mathrm{He}_p(Z)\equiv Z^p\pmod p$. Indeed the
+coefficient of $Z^{p-2j}$ for $0<j\le(p-1)/2$ is
+$(-1)^jp!/(2^jj!(p-2j)!)$, divisible by $p$.
+As $n-p<p$, the latter residual polynomial
+$\mathrm{He}_{n-p}$ is separable modulo $p$, by the derivative
+formula $\mathrm{He}'_j=j\mathrm{He}_{j-1}$ and the recurrence.
+Thus modulo $p$ the nonzero roots of $f$ are simple and zero has
+multiplicity
+\[
+              e=p+1-2\delta,\qquad 0<e<2k .
+\]
+For the multiplicity use that $n-p$ is odd exactly when $n$
+is even, and remove the central factor $Z^\delta$. The strict
+upper bound follows from $p<n-1$.
+The constant term of $f$ is up to sign $(n-1)!!$ for even $n$
+or $n!!$ for odd $n$, so its $p$-adic valuation is one.
+
+Work over a finite unramified extension of $\mathbb Q_p$ with
+residue field large enough to contain the roots used below. All
+nonzero residual roots lift there by Hensel's lemma. Adjoin
+$\pi$ with $\pi^e=p$. The polynomial $f(\pi Z)/p$ is integral
+and has reduction $A Z^e+B$ with $A,B$ nonzero. Indeed the
+coefficients below degree $e$ of $f$ are divisible by $p$,
+and all terms above degree $e$ acquire positive valuation.
+Since $p\nmid e$, the $e$ residual roots are simple and can be
+lifted after taking the indicated unramified extension sufficiently
+large. The resulting $e$ roots of $f$ have form $\pi z$ for
+units $z$ with pairwise distinct residues.
+
+The polynomial $T^e-p$ is Eisenstein over the unramified field.
+Since $e$ is even, $\pi\mapsto-\pi$ gives an automorphism fixing
+that field and inducing the identity on the residue field. It sends
+each $\pi z$ to the root with opposite residue after division by
+$\pi$, hence to $-\pi z$ because $f$ is even. The other roots are
+fixed. The number field generated over $\mathbb Q$ by these lifted
+roots is invariant, since its generators are permuted. Restriction
+therefore gives the required global sign change.
+
+For $n=6$ the squared-root polynomial $U^3-15U^2+45U-15$
+has distinct roots $2,6,7$ modulo 23. Exactly the first two are
+quadratic residues. For $n=4$ the polynomial $U^2-6U+3$ has
+distinct roots $2,4$ modulo 5, only the second a square.
+In each case the polynomial in $Z$ has simple reduction and
+Frobenius fixes the pairs while interchanging the two roots over
+each nonsquare.
+\end{proof}
+
+Identify sign changes with vectors of $\mathbb F_2^k$.
+Conjugation of a sign change by any signed permutation permutes
+its coordinates by the underlying permutation of pairs.
+Taking the sum of the vector in Lemma~\ref{lem:flip} and its
+image under a transposition of two coordinates of different values
+gives a vector supported on those two positions. Conjugating again
+gives every even sign change. For $n=4$ the original vector itself
+has weight one and the action contains all sign changes.
+
+\section{Resolvents and the two places at infinity}
+
+Let $d=\deg_Y F_n$. For $1\le j\le d/2$ consider the $j$-element
+subsets $S$ of the generic roots. Encode each subset by
+\[
+                z_S=\sum_{i=1}^{j} b_i e_i(S)
+\]
+where $e_i$ are the elementary symmetric functions and $b_i$ are
+fixed integers chosen so that the $z_S$ are distinct as functions.
+Such integers exist, since the tuples of elementary symmetric
+functions are distinct and one need avoid only finitely many
+proper linear subspaces. The monic resolvent
+\[
+                 R(N,Z)=\prod_{|S|=j}(Z-z_S)
+\]
+has coefficients in $\mathbb Q[N]$ by symmetry. It is separable
+over $\mathbb Q(N)$. If $F_n(Y,N)$ has a rational factor of
+degree $j$ at some integer $N$, then this resolvent has a rational
+root there. This follows by specializing the symmetric identity,
+or by using the coefficients of the monic factor directly.
+
+The following is the subset version needed here of the inertia
+obstruction in M\"uller \cite[Lemma~4.3]{mueller}. We include
+the proof to exhibit the two actions on the same set of branches.
+
+\begin{lemma}\label{lem:orbit}
+If infinitely many integers $N$ admit such a factor, then some
+orbit $\Omega$ on $j$-subsets under the arithmetic Galois group
+over $\mathbb Q(N)$ has at most two orbits under $I$. In particular
+$|\Omega|\le4$.
+\end{lemma}
+\begin{proof}
+Rational roots of the monic resolvent at integer arguments have
+uniformly bounded denominators, by clearing its fixed coefficient
+denominators and applying the rational root test. One rational
+irreducible factor therefore has infinitely many integral points
+after scaling the $Z$-coordinate by a fixed integer. It is
+absolutely irreducible, since otherwise all rational points would
+be singular. By Siegel's theorem \cite{siegel,zannier} there are
+at most two geometric points at infinity on its smooth model.
+The factors of the monic resolvent may be taken monic over
+$\mathbb Q[N]$, so its missing points are exactly the poles of $N$. Indeed a
+root of a monic polynomial with coefficients regular at a point
+cannot have a pole there.
+
+The roots of this factor are the $z_S$ of a single arithmetic
+orbit $\Omega$. Near $N=\infty$ they are meromorphic in $t$.
+A pole of order $e$ gives a local coordinate $u$ with $1/N=u^e$
+and hence a cycle of length $e$ under one loop around infinity.
+Conversely each cycle comes from one pole. The generic $z_S$ are
+distinct, so this cycle count is exactly the orbit count on
+$\Omega$ for the substitution $t\mapsto-t$. Thus there are at
+most two $I$-orbits, each of size at most two.
+\end{proof}
+
+\begin{corollary}\label{cor:localized}
+Lemma~\ref{lem:orbit} remains valid for $N$ in any $R_S$.
+\end{corollary}
+\begin{proof}
+Enlarge the finite set $S$ by the prime divisors of the fixed
+coefficient denominators of the resolvent. For every specialization
+at $N\in R_S$, a rational root of the monic resolvent belongs to
+the enlarged ring. Otherwise at a prime still outside it the
+leading power of the root would have strictly smallest valuation.
+The curve now has infinitely many points in a fixed finitely
+generated subring of $\mathbb Q$. The integral-point theorem in
+that form~\cite[Section~1.2]{zannier} gives the same bound
+on geometric poles. The remaining argument is unchanged.
+\end{proof}
+
+\subsection{At least three pairs}
+
+Suppose $n\ge6$. In the next two paragraphs $S$ denotes a
+root subset. For $S\in\Omega$ write $w_i$ for the number of
+its members in the $i$th pair. The vector $(w_i)$ is constant on
+each $I$-orbit. On the other hand all permutations of the vector
+occur in $\Omega$, by the coefficientwise arithmetic action.
+A nonconstant vector has at least $k\ge3$ different permutations,
+contradicting Lemma~\ref{lem:orbit}. Hence every $w_i$ is the same.
+
+If all $w_i$ vanish, $S$ must be the singleton bounded root.
+The full group over $\mathbb Q(N)$ acts transitively on the roots
+by Lemma~\ref{lem:generic}, so its orbit has size $d\ge6$,
+impossible. The all-two case exceeds $d/2$.
+In the remaining case $S$ selects one root in every pair.
+Even sign changes produce $2^{k-1}$ distinct subsets. If $k$ is
+odd then $I$ changes parity and these subsets belong to different
+$I$-orbits. If $k$ is even they represent $2^{k-2}$ orbits.
+Both counts are at least four in the stated range. This excludes
+all possibilities.
+
+\subsection{The small nonbinary degrees}
+
+Suppose $a\ne1/2$. For $n=5$, transitivity on all five roots
+implies $5\mid j|\Omega|$ by counting incidences of roots with
+members of $\Omega$. Since $j=1,2$ this contradicts the orbit
+bound. For $n=3$ a rational factor would give a rational root
+$Y$ with bounded denominator. The equation is
+\[
+      Y(Y-b)(Y-2b)+2cY=c(3Y-2b)N .
+\]
+The left side is nonzero at $Y=2b/3$ since $b\ne0$ and $c>0$.
+Solving for $N$ by division gives a polynomial in $Y$ plus
+a nonzero fixed constant divided by $3Y-2b$. On the bounded
+denominator lattice the polynomial part has bounded denominators,
+so this last nonzero term cannot approach zero if $N$ is integral.
+Only finitely many $Y$ and hence $N$ are possible.
+
+For $n=4$ and $j=1$ the discriminant of $H_4$ in $N$ is
+\[
+     4c^2(6z^4-2Az^2-2Lz+A^2),\quad
+     z=Y-b,\quad A=b^2+3c,\quad L=b(2b^2+9c).
+\]
+At a repeated root one has $L=12z^3-2Az$ and $u=z^2/A$ satisfies
+$18u^2-2u-1=0$ and $L^2/A^3=(76u-16)/9$, impossible over the
+rationals. Completing the square gives a genus-one curve, so
+Siegel's theorem excludes infinitely many rational roots on the
+bounded denominator lattice.
+
+Now let $n=4$, $j=2$. Two subsets are full pairs at infinity.
+They are fixed by $I$ and are interchanged arithmetically.
+The other four subsets pick one root from each pair, are permuted
+transitively by the sign changes in Lemma~\ref{lem:flip}, and
+give two $I$-orbits. Thus $\Omega$ cannot contain both types.
+If it contains only one type, the full group over $\mathbb Q(N)$
+preserves the partition into the two pairs, since each type is a
+single orbit of the local arithmetic action and the other is its
+complement among the six subsets.
+
+We rule out this partition. Shift to $Z=Y-3b/2$ so the four roots
+sum to zero. The square of the sum of either pair is the same.
+It would then be fixed by the full group, hence in $\mathbb Q(N)$.
+Being integral over $\mathbb Q[N]$, it is a polynomial.
+The expansion of the shifted quartic from~\eqref{eq:rec} is
+\[
+ Z^4+(8c-5b^2/2-6cN)Z^2+4bc(3-N)Z+3c^2N^2+O(N),
+\]
+where the remainder is independent of $Z$ and has degree at most
+one in $N$. For a root with leading term $v\sqrt N$, comparison of
+the $N^{3/2}$ terms gives
+\[
+        Z=v\sqrt N+\frac{bc}{v^2-3c}+O(N^{-1/2}),
+        \qquad v^2=c(3\pm\sqrt6).
+\]
+The pair with opposite leading terms therefore has squared sum
+tending to $2b^2/3$. The polynomial must be constant with this
+value. At $N=3$ the shifted roots are
+$-3/2,-1/2,1/2,3/2$ by the split fiber above. Every pair has
+squared sum in $\{0,1,4\}$, which excludes $0<2b^2/3<1$.
+This substitution is legitimate even without labelling the roots
+at $N=3$. The proposed constant must be a root of the monic
+polynomial formed from all six squared pair sums, whose coefficients
+are polynomials in $N$ by symmetry.
+This finishes the proof of eventual irreducibility at integer
+parameters. There are only finitely many possible factor degrees
+$j$, so excluding an infinite exceptional set at each degree
+suffices.
+
+\section{The exceptional degrees}
+
+For $n=2$ one has $H_2=Y(Y-b)-cN$. Take arbitrarily large
+integers $Y$ divisible by a common denominator of $1/c$ and
+$b/c$. Then $N=Y(Y-b)/c$ is a positive integer and there is
+a rational root.
+
+For the remaining cases take $a=1/2$ and put $z=2Y$.
+In degree three the central quotient is proportional to
+$z^2-3N+2$. Arbitrarily large integers $z$ prime to three
+give $N=(z^2+2)/3$. In degrees four and five the polynomials after
+removing any central factor are proportional to
+\begin{align*}
+  z^4+(8-6N)z^2+3N(N-2),\\
+  z^4+(20-10N)z^2+15N^2-50N+24 .
+\end{align*}
+The discriminants in $z^2$ are $6(2N-3)^2+10$ and
+$10(2N-5)^2+54$. For the first use
+\[
+     s+t\sqrt6=(4+\sqrt6)(5+2\sqrt6)^j,\qquad N=(t+3)/2.
+\]
+For the second use
+\[
+     s+t\sqrt{10}=(8+\sqrt{10})(19+6\sqrt{10})^j,\qquad N=(t+5)/2.
+\]
+In both cases $t$ remains odd and grows without bound. The
+discriminant equals $s^2$, giving a factorization over the
+rationals. This proves Theorem~\ref{thm:spec}.
+
+\section{Why the denominator changes one threshold}
+
+\begin{proof}[Proof of Theorem~\ref{thm:localized}]
+The integer examples in Section~5 already establish all the
+necessary failures except one. For $n\ge6$ the proof by root
+subsets works without change over $R_S$ by
+Corollary~\ref{cor:localized}. For $a\ne1/2$ the same is true
+at $n=5$, and at $n=4$ for quadratic factors. At $n=4$ a rational
+root lies in a fixed enlargement of $R_S$ by monicity. The
+genus-one argument in Section~4 therefore applies by the same
+integral-point theorem. Each of these finiteness conclusions
+also holds on $L^{-1}\mathbb Z$, which is contained in $R_S$
+for $S$ the prime divisors of $L$.
+
+Consider now $n=3$, $a\ne1/2$. If $N\in L^{-1}\mathbb Z$
+then the denominator of any rational root of the monic cubic
+is bounded in terms of $L,a$, by clearing its coefficients
+and using the rational root test. The polynomial division in
+Section~4 still applies since $N$ itself has bounded denominator.
+This finishes the fixed-denominator case.
+
+In contrast, choose any prime $\ell\in S$. For a positive
+power $U$ of $\ell$ set
+\begin{equation}\label{eq:unit}
+ \begin{split}
+    Y&=\frac{2b}{3}(1-U),\\
+    N&=\frac{2(U-1)}{3U}
+        \left(1+\frac{b^2}{9c}(1+2U)(U+2)\right).
+ \end{split}
+\end{equation}
+These formulas solve $H_3(Y,N)=0$, by taking
+$3Y-2b=-2bU$ in the cubic equation. Both expressions are
+rational multiples of $U-1$ times Laurent polynomials in $U$.
+Clear their fixed coefficient denominators, and let $M$ denote
+the part of this common denominator prime to $\ell$.
+There are arbitrarily large powers $U\equiv1\pmod M$, so
+both $Y$ and $N$ can be taken in $\mathbb Z[1/\ell]$.
+Since $N\sim 4b^2U^2/(27c)$, these give infinitely many
+distinct positive parameters with rational roots.
+\end{proof}
+
+\begin{example}
+For $a=1/3$ and $\ell=2$, already $U=64$ in
+\eqref{eq:unit} gives $N=4977/16$ and $Y=-14$.
+At an integral parameter the cubic argument excludes all but
+finitely many rational roots for this same probability. The
+difference comes from the possible denominators of the small
+nonzero remainder in the division by $3Y-2b$.
+\end{example}
+
+\section{Scope and verification}
+
+The proof is qualitative. A more recent proposed input would
+change the information available on the exceptional parameters.
+If Theorem~A of the OpenAI preprint~\cite{oa} is accepted, take
+a smooth projective resolvent component $X$ over $\mathbb Q$
+and let $D$ be its reduced set of poles of $N$. In the cases
+where our argument forces at least three poles,
+$L=K_X+D$ has positive degree. The same holds on the
+genus-one curve used in degree four. For rational lifts of
+$S$-integral points the truncated counting term is zero after
+excluding a fixed finite set of primes, since the map to $N$
+extends away from finitely many primes and the poles lie over
+infinity. Rational points have discriminant term zero. Taking
+$A=L$, degree bound one and tolerance $1/2$ in that theorem,
+with the same height for both occurrences of $L$, would give
+a height bound outside a computable finite subset. Singular
+points may be treated separately. This additional conclusion
+does not provide the orbit obstruction, and the stated
+irreducibility theorems do not rely on this preprint.
+
+The checks in \texttt{orbits.py} cover the small Frobenius
+examples, Hermite congruences, occupancy counts, a shifted
+quartic grid and the two Pell constructions. The script
+\texttt{units.py} verifies the cubic family by direct
+coefficient extraction. The local field argument, the
+Galois action and the finiteness argument are written proofs.
+No computation of a finite range can replace them.
+
+\begin{thebibliography}{99}
+
+\bibitem{cullinan} J.~Cullinan.
+\href{https://www.mathjournals.org/jrms/2024-039-004/2024-039-004-002.html}
+{On the irreducibility of the Krawtchouck polynomials}.
+\emph{Journal of the Ramanujan Mathematical Society}
+\textbf{39} (2024), 323--335.
+See also \href{https://arxiv.org/abs/2212.07539}{arXiv:2212.07539}.
+
+\bibitem{mueller} P.~M\"uller.
+\href{https://doi.org/10.5802/aif.1907}
+{Finiteness results for Hilbert's irreducibility theorem}.
+\emph{Annales de l'Institut Fourier} \textbf{52} (2002), 983--1015.
+
+\bibitem{hw} F.~Hajir and S.~Wong.
+\href{https://doi.org/10.5802/aif.2208}
+{Specializations of one-parameter families of polynomials}.
+\emph{Annales de l'Institut Fourier} \textbf{56} (2006), 1127--1163.
+
+\bibitem{laishram} Shanta Laishram.
+\href{https://hrj.episciences.org/1317/pdf}
+{On the Galois groups of generalized Laguerre polynomials}.
+\emph{Hardy--Ramanujan Journal} \textbf{37} (2014), 8--12.
+
+\bibitem{sondow} Jonathan Sondow.
+\href{https://arxiv.org/abs/0907.5232}
+{Ramanujan primes and Bertrand's postulate}.
+\emph{American Mathematical Monthly} \textbf{116} (2009), 630--635.
+
+\bibitem{siegel} C.~L.~Siegel.
+\emph{On Some Applications of Diophantine Approximations}.
+Edizioni della Normale, Pisa, 2014.
+Translation by C.~Fuchs, edited by U.~Zannier.
+Original German edition, 1929.
+
+\bibitem{zannier} U.~Zannier.
+\href{https://doi.org/10.1007/s00209-022-03030-7}
+{Integral points on curves $(f(X)-f(Y))/(X-Y)$}.
+\emph{Mathematische Zeitschrift} \textbf{301} (2022), 3609--3616,
+Section~1.2.
+
+\bibitem{comp} HopperLabs Mathematics.
+\emph{Krawtchouk zeros and vanishing Bernstein coefficients}.
+Working companion manuscript M030-C, 21 December 2026.
+
+\bibitem{oa} OpenAI.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{\emph{Vojta's conjecture and strong Bombieri--Lang}}.
+Preprint, 11 December 2026, Section~1.1, Theorem~A.
+
+\end{thebibliography}
+
+\end{document}

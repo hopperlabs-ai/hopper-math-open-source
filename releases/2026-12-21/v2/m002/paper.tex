@@ -1,0 +1,1244 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-01.md for review status.
+% HopperLabs, 21 December 2026 UTC. Article and figures licensed CC BY 4.0.
+% This stand-alone file needs no external artwork, bibliography or data files.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=26mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,pict2e}
+\ifdefined\XeTeXversion
+\DeclareFontFamily{TU}{papersans}{}
+\DeclareFontShape{TU}{papersans}{m}{n}
+  {<->\UnicodeFontFile{lmsans10-regular}{\UnicodeFontTeXLigatures}}{}
+\DeclareFontShape{TU}{papersans}{bx}{n}
+  {<->\UnicodeFontFile{lmsans10-bold}{\UnicodeFontTeXLigatures}}{}
+\DeclareFontShape{TU}{papersans}{b}{n}{<->ssub*papersans/bx/n}{}
+\renewcommand{\sfdefault}{papersans}
+\fi
+\DeclareMathSizes{9}{10}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\definecolor{Ink}{HTML}{112A41}
+\definecolor{Sea}{HTML}{006E69}
+\definecolor{Pool}{HTML}{E9F6F3}
+\definecolor{Gold}{HTML}{A55314}
+\definecolor{Slate}{HTML}{486071}
+\definecolor{Line}{HTML}{BCD2D5}
+\usepackage[unicode,colorlinks,linkcolor=Sea,citecolor=Sea,urlcolor=Sea,
+  pdftitle={Higher Neumann modes on a circular annulus},
+  pdfsubject={Uniform bounds, a sharp counting surplus and a change of minimizer},
+  pdfauthor={HopperLabs}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{Sea}\textbf{HOPPERLABS}\quad\color{Slate}Spectral geometry}
+\fancyhead[R]{\sffamily\small\color{Slate}Neumann modes on an annulus}
+\fancyfoot[L]{\sffamily\footnotesize\color{Slate}21 December 2026 UTC\qquad
+\href{https://math.hopperlabs.ai/results/annulus/}{math.hopperlabs.ai/results/annulus/}}
+\fancyfoot[R]{\sffamily\small\color{Sea}\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheoremstyle{sea}{7pt}{4pt}{\normalfont}{}{\bfseries\sffamily\color{Sea}}{.}{.55em}{}
+\theoremstyle{sea}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\topic}[1]{\par\medskip{\color{Sea}\sffamily\bfseries #1}\quad}
+\newcommand{\unit}[2]{\clearpage\section{#1}\label{#2}}
+\newcommand{\band}[1]{\begingroup\setlength{\fboxsep}{9pt}\par\smallskip
+ \colorbox{Pool}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\smallskip\endgroup}
+\newcommand{\credit}[1]{{\small\color{Slate}#1\par}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bnd}{\mathcal B}
+\newcommand{\lev}{\lambda}
+\newcommand{\sg}{\sigma}
+\newcommand{\nd}{\nu_3}
+\newcommand{\sy}{S_\rho}
+\newcommand{\ny}{N_\rho}
+\newcommand{\range}{0<\rho<1}
+\newcommand{\half}{\tfrac12}
+\newcommand{\quart}{\tfrac14}
+\newcommand{\pii}{\pi}
+\newcommand{\fixed}{E_*}
+\newcommand{\rootb}{\beta^2}
+\newcommand{\inner}{\mu}
+\newcommand{\disk}{\xi}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-1ex}{1.1ex}%
+  {\sffamily\bfseries\color{Ink}\fontsize{18}{22}\selectfont}}
+\makeatother
+\begin{document}
+\color{Ink}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont Higher Neumann modes\\on a circular annulus\par}
+\vspace{3pt}
+{\sffamily\fontsize{13}{16}\selectfont\color{Sea}
+ Uniform bounds, a sharp counting surplus and a change of minimizer\par}
+\medskip
+{\sffamily HopperLabs \quad\textcolor{Slate}{21 December 2026 UTC\quad / \quad Working preliminary revision}\par}
+\medskip
+\textbf{Abstract.}
+Count the Neumann modes strictly below an energy and subtract the leading
+area term. Where is the difference smallest once we pass the first positive
+level? We prove that the second positive level uniquely minimizes this
+difference for small holes and for thin annuli. At half radius it loses to
+an explicit competitor. Over all radii the sharp restricted infimum is
+$3-(j'_{2,1})^2/4$, approached only in the shrinking-hole limit with
+eventual count three. The proof gives a fourth-order bound on the
+second level's departure from the disk value.
+
+For outer radius one, inner radius $\rho$ and levels indexed from zero with
+multiplicity, we also obtain
+\[
+  \boxed{\quad(1-\rho^2)\nu_k < 4k-\frac{17}{20}\sqrt{k}
+         \qquad(k\ge2).\quad}
+\]
+For $2\le k\le8$ the coefficient improves to $21/20$. We combine
+variational comparisons, an angular count from the differentiated Bessel
+equation, inverse-action quadrature and an exact interval certificate.
+The accompanying Lean development includes the Cartesian variational
+formulation. A separate integer checker audits the finite witnesses.
+
+\medskip
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(379,131)(-19,-18)
+\put(0,0){\color{Slate}\line(1,0){320}}
+\put(0,0){\color{Slate}\line(0,1){103}}
+\put(0,0){\color{Gold}\linethickness{1.05pt}\line(4,1){320}}
+\put(-6,32){\makebox(0,0)[r]{\sffamily\footnotesize 3}}
+\put(-6,96){\makebox(0,0)[r]{\sffamily\footnotesize 9}}
+\put(57.5,-10){\makebox(0,0){$\nu_3$}}
+\put(316,-10){\makebox(0,0){$39.5$}}
+\put(338,0){\makebox(0,0)[l]{$E$}}
+\put(329,96){\makebox(0,0)[l]{\color{Sea}$N$}}
+\put(329,80){\makebox(0,0)[l]{\color{Gold}$3E/16$}}
+\color{Line}\linethickness{.6pt}
+\put(14.68,10.67){\line(0,1){21.33}}\put(57.5,32){\line(0,1){21.33}}
+\put(125.31,53.33){\line(0,1){21.34}}\put(214.26,74.67){\line(0,1){21.33}}
+\color{Sea}\linethickness{1.4pt}
+\put(0,10.67){\line(1,0){14.68}}\put(14.68,32){\line(1,0){42.82}}
+\put(57.5,53.33){\line(1,0){67.81}}\put(125.31,74.67){\line(1,0){88.95}}
+\put(214.26,96){\line(1,0){105.74}}
+\put(0,0){\circle*{4}}
+\newcommand{\emptyjump}[2]{\put(#1,#2){\color{white}\circle*{4}}\put(#1,#2){\color{Sea}\linethickness{.8pt}\circle{4}}}
+\emptyjump{0}{10.67}\emptyjump{14.68}{32}\emptyjump{57.5}{53.33}
+\emptyjump{125.31}{74.67}\emptyjump{214.26}{96}
+\put(14.68,10.67){\circle*{4}}\put(125.31,53.33){\circle*{4}}
+\put(214.26,74.67){\circle*{4}}
+\color{Ink}\linethickness{1.2pt}
+\put(57.5,14.375){\line(0,1){17.625}}\put(316,79){\line(0,1){17}}
+\put(57.5,32){\circle*{4.8}}\put(316,96){\circle*{4.8}}
+\put(57.5,14.375){\circle*{4.8}}\put(316,79){\circle*{4.8}}
+\put(63,30){\makebox(0,0)[l]{\sffamily\footnotesize $S\approx1.652$}}
+\put(311,90){\makebox(0,0)[r]{\sffamily\footnotesize $S=1.59375$}}
+\end{picture}
+\end{center}
+\credit{\textbf{Figure 1.} At $\rho=1/2$ the staircase counts each independent
+orientation. The dark segments measure the surplus, in units of
+one mode. Horizontal jump locations use numerical estimates from the
+accompanying model. The strict comparison is proved in \S\ref{half}.}
+
+\topic{Reading the staircase.}
+The estimated gaps in Figure~1 differ by less than one tenth of a mode.
+The count itself is an integer, but the reference line takes every
+intermediate value. Proving that the gap at the right is smaller
+requires ruling out even one additional mode below that cutoff.
+A pair of polynomial bounds supplies this exclusion.
+
+\vfill
+\band{\small\textbf{Scope.} He \cite[Theorem~3]{he} proved the bound with
+coefficient $2/3$ for every $k\ge2$, and \cite[Theorem~2]{he} showed that
+the best coefficient for all sufficiently large $k$ is $4$. Our $17/20$
+improves the coefficient valid at every index from $2$. The best such
+coefficient lies between $17/20$ and $(32-(j'_{4,1})^2)/\sqrt8<1.32$. The
+underlying annulus P\'olya inequality was established earlier \cite{dai}.
+Section~\ref{sources} describes attribution, evidence and limitations.}
+
+\unit{Statements and conventions}{main}
+Let $\Omega_\rho=\{x\in\RR^2:\rho<|x|<1\}$, where $\range$, and
+$D=1-\rho^2$. Write $\nu_k=\nu_k(\rho)$ for the real Neumann variational
+levels, ordered with multiplicity from $\nu_0=0$. Define
+\[
+ \ny(E)=\#\{k\ge0:\nu_k<E\},\qquad \sy(E)=\ny(E)-DE/4.
+\]
+Our convention takes the lower value at a jump. For example,
+$\ny(\nd)=3$ even though $\nd=\nu_4$. The area term equals
+$|\Omega_\rho|E/(4\pi)$. The slope of $\sy$ between consecutive
+distinct levels is $-D/4$.
+
+\begin{theorem}[Uniform higher levels]\label{higher}
+For every $\rho$ in the specified interval,
+\[
+ \frac{4k-D\nu_k}{\sqrt{k}}>
+ \begin{cases}21/20&2\le k\le8,\\17/20& k\ge9.\end{cases}
+\]
+\end{theorem}
+\begin{theorem}[Sharp surplus above the first pair]\label{surplus}
+Let $\beta=j'_{2,1}$ be the first positive zero of $J'_2$.
+The known ordering $0<\nu_1=\nu_2<\nu_3=\nu_4$ is due to
+Anoop, Bobkov and Dr\'abek \cite{abd} in this setting. We obtain
+\[
+ \beta^2-248\rho^4\le\nu_3\le\beta^2,\qquad
+ \inf_{\range,\ E>\nu_1(\rho)}\sy(E)=B:=3-\beta^2/4.
+\]
+The infimum is never attained. For admissible sequences
+$(\rho_i,E_i)$ the surplus tends to $B$ exactly when
+$N_{\rho_i}(E_i)=3$ eventually, $E_i\to\beta^2$ and $\rho_i\to0$. Moreover,
+\[
+ 0\le \sy(\nu_3)-B-\tfrac14\beta^2\rho^2\le62\rho^4 .
+\]
+\end{theorem}
+\begin{theorem}[Dependence on the hole]\label{radius}
+Let $\cA$ consist of those $\rho\in(0,1)$ for which $\nu_3$ is the unique
+minimizer of $\sy$ on $(\nu_1,\infty)$. Then
+\[
+ (0,1/10]\cup[25/26,1)\subseteq\cA,\qquad
+ S_{1/2}(79/2)+1/32<S_{1/2}(\nu_3(1/2)).
+\]
+In particular $\cA$ is disconnected.
+\end{theorem}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(366,40)(-3,-16)
+\linethickness{2.3pt}\color{Line}\put(0,0){\line(1,0){360}}
+\color{Sea}\linethickness{3.6pt}\put(0,0){\line(1,0){36}}\put(346.15,0){\line(1,0){13.85}}
+\put(36,0){\circle*{6}}\put(346.15,0){\circle*{6}}
+\put(36,-11){\makebox(0,0){$1/10$}}\put(346.15,-11){\makebox(0,0){$25/26$}}
+\put(18,12){\makebox(0,0){\sffamily\footnotesize Unique}}
+\put(350,12){\makebox(0,0){\sffamily\footnotesize Unique}}
+\color{Gold}\put(180,0){\circle*{7}}\put(180,-11){\makebox(0,0){$1/2$}}
+\put(180,12){\makebox(0,0){\sffamily\footnotesize Beaten by $79/2$}}
+\end{picture}
+\end{center}
+\credit{\textbf{Figure 2.} The pale intervals are left unclassified.
+The marked endpoints are sufficient thresholds. We do not infer the number
+of components or locate all changes of minimizer.}
+
+\topic{Proof route.} Sections~\ref{form}--\ref{half} give the variational
+reduction and the low-level arguments, using the higher count stated in
+\S\ref{rank}. Sections~\ref{rank}--\ref{loss} prove that count without
+using the minimizer results. All finite decimals in inequalities are
+exact rationals.
+
+\band{\small\textbf{Physical units.}
+For inner and outer radii $0<r<R$ use $\rho=r/R$. The substitution
+$x=Ry$ fixes the planar energy and multiplies the mass by $R^2$.
+Thus the physical eigenvalues are $\nu_k(\rho)/R^2$. The factor
+$D$ in the index bounds becomes $R^2-r^2$, and the comparison
+energy at half radius becomes $79/(2R^2)$.}
+
+\unit{From the ring to a family of intervals}{form}
+For $u$ real and $C^1$ up to both rims, use the Rayleigh quotient
+$\int_{\Omega_\rho}|\nabla u|^2/\int_{\Omega_\rho}u^2$.
+The $k$th level is the infimum of the maximal quotient over
+$(k+1)$-dimensional trial spaces. No trace is prescribed. We explain
+why the following one-dimensional bookkeeping recovers precisely these
+values, including repeated entries.
+
+On $[\rho,1]$ put
+\[
+ M[f]=\int_\rho^1 sf^2\dd s,\qquad
+ \cE_m[f]=\int_\rho^1\left(s(f')^2+\frac{m^2}{s}f^2\right)\dd s .
+\]
+For $m,j\in\NN$ including zero, define $\lev_{m,j}$ to be the supremum
+of the $L$ for which $\cE_m-LM$ is nonnegative on the common kernel of
+some $j$ linear functionals on real $C^1$ tests. Thus $\lev_{m,0}$ is
+the ground infimum. Each level is finite by testing polynomials of
+degree at most $j$. Adding constraints proves monotonicity in $j$.
+For $m\ge l$ we have
+\[
+ \lev_{m,j}\ge\lev_{l,j}+m^2-l^2,\qquad
+ \lev_{m,j}\ge \rho^2j^2/4 .
+\]
+Indeed $1/s\ge s$ gives the first bound. For $j>0$ divide the radial
+interval into $j$ equal cells and impose $f=0$ at the left endpoints.
+On a cell of length $h$, Cauchy--Schwarz gives
+$\int f^2\le h^2\int(f')^2$. The weight satisfies $\rho\le s\le1$,
+which gives even $\rho j^2$ for the second bound.
+
+\begin{lemma}\label{sorted}
+The sorted list of $\lev_{|z|,j}$ for $(z,j)\in\ZZ\times\NN$ is the
+full variational spectrum. In particular, $\nu_{2m}\le\lev_{m,0}$.
+\end{lemma}
+\begin{proof}
+The two bounds ensure local finiteness. For the angular average
+$\langle\cdot\rangle$, use the real orthonormal system
+$H_z(\theta)=\cos(z\theta)+\sin(z\theta)$, so $H'_z=zH_{-z}$.
+Write $u_z=\langle H_z u\rangle$. Project the radial derivative by
+differentiation and the angular derivative by periodic integration by
+parts. Parseval gives
+\[
+ B_E(u,u):=\frac{1}{2\pi}\int_{\Omega_\rho}
+ (|\nabla u|^2-Eu^2)=\sum_{z\in\ZZ}(\cE_{|z|}[u_z]-E M[u_z]).
+\]
+Finite sums are dominated in the radial integral by the averaged
+density at energy $-|E|$.
+
+If $E$ lies below the $k$th sorted value, at most $k$ entries precede
+that value. In each angular order impose as many constraints as there
+are preceding radial entries for that sign. By definition these can be
+chosen to make the summand nonnegative. Pull them back by projection.
+Every $(k+1)$-plane meets their common kernel nontrivially.
+
+If $E$ lies above the $k$th value, choose the first $k+1$ entries.
+Within a sign, construct negative vectors successively, imposing
+orthogonality for the form $\cE_m-EM$ to the previous ones. Failure at
+step $j$ would imply $\lev_{m,j}\ge E$. Distinct signs are orthogonal.
+The resulting negative plane proves the opposite inequality. Taking
+the signs $-m,\ldots,m$ on the ground row gives the last assertion.
+\end{proof}
+
+\unit{The form domain and radial trial spaces}{trial}
+\topic{Completion and physical coordinates.}
+The change of variables $(s,\theta)\mapsto(s\cos\theta,s\sin\theta)$
+pulls regular planar tests to periodic polar tests with matching values
+and first derivatives at the seam. Conversely the Cartesian gradient is
+$u_s e_s+s^{-1}u_\theta e_\theta$. Local polar coordinates, with a
+shift of the angle across the seam, give the descending test and its
+continuous derivative up to each rim. There is no origin to handle.
+The seam has area zero. The polar Jacobian is $s$.
+
+The energy completion uses the norm $B_{-1}(u,u)^{1/2}$. Every $B_E$
+extends continuously. A finite-dimensional negative plane in the
+completion can be approximated by $C^1$ tests, one basis vector at a
+time. Its Gram matrix for $B_E$ remains negative definite by compactness
+of the coefficient unit sphere. Hence the strict trial thresholds agree.
+This also explains why a separate identification with a distributional
+Sobolev construction is unnecessary for the variational statement.
+
+\topic{Angular ground states.}
+The constant test and the secant bound $1/s\le(1+\rho-s)/\rho$ give
+$\lev_{m,0}\le m^2/\rho$. Moreover $\lev_{m,0}$ decreases weakly as
+$\rho$ increases. For $\rho<b<1$ the inner interval $[\rho,b]$ costs
+at least $m^2/b^2$ times its mass. The ground level on $[b,1]$ is at
+most $m^2/b$, so splitting the energy proves the assertion.
+
+For $m\ge1$, take $f=s^m(1-ms^2/(m+2))$. Then
+\[
+ \lev_{m,0}<q_m:=\frac{2m(m+1)(m+3)(3m+4)}{(m+2)(5m+6)} .
+\]
+Indeed, for $w=1-s^2$, a primitive of the integrand in
+$\cE_m[f]-q_mM[f]$ is
+\[
+\begin{aligned}
+ \frac{m s^{2m}}{(m+2)^3(5m+6)}\big[&
+ (3m^4+7m^3+4m^2)w^3\\
+ &+(2m^4+27m^3+60m^2+36m)w^2\\
+ &+(2m^3+32m^2+76m+48)w\big].
+\end{aligned}
+\]
+This vanishes at $1$ and is strictly positive at $\rho$.
+
+\topic{Excited radial states.}
+Set $h=1-\rho$, $d=h/(1+\rho)$ and $t=(2s-1-\rho)/h$. Use
+$f=p+u(t-t^3/3)+v(t^2-t^4/2)$.
+Divide $M$ and $h^2\cE_0$ by $(1+\rho)h/2$ to get $M_*$ and $G$.
+Direct integration gives, with $P=p+4du/15+7v/30$,
+\[
+\begin{aligned}
+ M_* &= P^2+(68/315-16d^2/225)u^2+352duv/4725+16v^2/525,\\
+ G &=32u^2/15+128(duv+v^2)/105,\\
+ 45M_*-G &=45P^2+16(v+7du)^2/105+(796-1120d^2)u^2/105.
+\end{aligned}
+\]
+Use $v=0$ for the first bound and $d\le1/2$ for the second. Since
+the potential is at most $m^2/\rho^2$, the two trial spaces give
+\begin{equation}\label{excited}
+ \lev_{m,1}\le\frac{840}{(85-28d^2)h^2}+\frac{m^2}{\rho^2},
+ \qquad \lev_{m,2}\le\frac{45}{h^2}+\frac{m^2}{\rho^2}
+ \quad(\rho\ge1/3\text{ for the latter}).
+\end{equation}
+
+\unit{Separating the first two angular pairs}{disk}
+In dimension two, \cite[Lemma 2.3 and Corollary 2.4]{abd} identify
+the first two positive pairs with angular orders one and two. Their
+indexing starts at $\mu_1=0$, so their $\mu_{k+1}$ is our $\nu_k$.
+We rederive this background result to obtain quantitative estimates
+used later.
+
+A flux function $Y$ on a radial interval $[a,b]$ gives the identity
+\begin{equation}\label{flux}
+ \cE_m[f]-L M[f]=[Yf^2]_a^b+
+ \int_a^b\left[s\left(f'-\frac Ys f\right)^2+
+ (m^2-Ls^2-Y^2-sY')\frac{f^2}{s}\right]\dd s ,
+\end{equation}
+with the functionals restricted to that interval. It follows by expanding
+the square. We will choose $Y$ so that all terms on the right are
+nonnegative for tests satisfying a specified linear constraint.
+
+\topic{The first radial excitation costs at least $75/8$.}
+For $m=0$ take $L=75/8$ and constrain $f(\max\{\rho,3/5\})=0$.
+On the left, when present, set $Y=-150s^2/(32-75s^2)$.
+The residual coefficient in parentheses is $5625s^4/(8(32-75s^2))$.
+On the right put $P=1-6(1-s)^2>0$ and $Y=12s(1-s)/P$. The coefficient is
+\[
+ \frac{s}{P}\left[s\left(12-\frac{75P}{8}\right)-12(1-s)\right]\ge0.
+\]
+Indeed $12-75P/8\ge20(1-s)$ by completing a square and $s\ge3/5$.
+The left endpoint contributes a nonnegative boundary term and the others
+vanish. Thus $\lev_{0,1}\ge75/8$. All excited rows obey this bound.
+
+\topic{A disk test at order two.}
+Define
+\[
+ T_m(t)=\sum_{n\ge0}\frac{(-t)^n}{n!(n+m)!},\qquad
+ J_m(x)=(x/2)^mT_m(x^2/4).
+\]
+For $t=x^2/4$, differentiation gives $J'_2(x)=(x/2)V(t)$,
+$V=T_2-tT_3$. On $0\le t\le5/2$ alternating bounds give
+$T_3\ge1/16$, $T_4\le1/24$. Thus $V'=-2T_3+tT_4<0$.
+At $t=9.328363/4$, truncating $T_2,T_3$ at terms $11,10$
+respectively (starting at zero) gives a positive lower bound for $V$.
+At $9.328364/4$ the truncations $10,11$ give a negative upper bound.
+The terms decrease in magnitude here. This isolates the first root and gives
+\[
+ 9.328363<\beta^2<9.328364<75/8,\qquad
+ 0.667909<B<0.66790925 .
+\]
+
+Set $F(s)=J_2(\beta s)$ and $y=sF'/F$. Then $F>0$ for $0<s\le1$,
+$y(1)=0$ and $0\le y\le2$. The upper bound follows from
+$xJ'_2=2J_2-xJ_3$ and $T_3>0$. The Bessel equation gives
+$sy'=4-\beta^2s^2-y^2$. In \eqref{flux}, $Y=y$, $f=F$ and $L=\beta^2$
+leave only $-y(\rho)F(\rho)^2\le0$. Hence $\lev_{2,0}\le\beta^2$.
+
+\band{The zero mode is the constant. The angular ordering is strict and
+all radial excitations cost at least $75/8$. Therefore the next four
+entries are precisely
+$\nu_1=\nu_2=\lev_{1,0}<\lev_{2,0}=\nu_3=\nu_4$.
+This is why the index $3$ describes the second positive tone.}
+
+\unit{Small holes and the first eight indices}{low}
+\topic{Removing the inner boundary cost.}
+To reverse the upper estimate for $\nd$ with a controlled error, put
+\[
+ H(s)=\left(\frac{s^2}{1+3s^2}\right)^2,\qquad
+ w=\frac{H(s)-H(\rho)}{H(s)+H(\rho)},\qquad Y=wy .
+\]
+Now $Y$ vanishes at both rims. Also $0\le w\le1$ and
+$sw'=2(1-w^2)/(1+3s^2)$. Substituting the equation for $y$ yields
+\[
+ 4-\beta^2s^2-Y^2-sY'=
+ (1-w)\left(4+wy^2-\frac{2(1+w)y}{1+3s^2}-\beta^2s^2\right).
+\]
+The first three terms in the parentheses sum to at least
+$12s^2/(1+3s^2)$. After clearing the denominator the difference is
+$2(1-w)(2-y)+w(2-y)^2+3ws^2y^2$. Further,
+\[
+ \beta^2-\frac{12}{1+3s^2}\le124H(s),\qquad
+ (1-w)H(s)\le2H(\rho)\le2\rho^4.
+\]
+The first inequality uses $\beta^2<75/8$ and $317s^4-162s^2+21>0$.
+Thus $L=\beta^2-248\rho^4$ makes the coefficient in \eqref{flux}
+nonnegative. This proves the lower estimate in Theorem~\ref{surplus}.
+
+\topic{Low ranks.} The following upper bounds on $D\nu_k$ suffice.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$k$ & $2$ & $3,4$ & $5,6$ & $7$ & $8$\\
+\midrule
+Upper bound $b_k$ & $q_1$ & $q_2$ & $14704/833$ & $383/16$ & $q_4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $q_m$ entries follow from Lemma~\ref{sorted}. For order three take
+$f_3=7s^3-7s^5+2s^7$. A primitive of the integrand in
+$\cE_3[f_3]-(14704/833)M[f_3]$ is
+\[
+ 147s^6-\tfrac{6836}{17}s^8+\tfrac{7201}{17}s^{10}
+ -\tfrac{25696}{119}s^{12}+\tfrac{43212}{833}s^{14}
+ -\tfrac{3676}{833}s^{16}.
+\]
+At one this vanishes. Through $s=1/2$ each consecutive pair of
+terms has nonnegative sum. Monotonicity of the ground level extends
+the estimate to larger holes.
+
+For $k=7$ and $\rho\le12/31$, use seven signed ground modes through
+order three and the first radial excitation. By \eqref{excited},
+$D\lev_{0,1}\le840/[d(85-28d^2)]<383/16$, since $d\ge19/43$
+and the denominator increases on $[0,1]$. For larger holes,
+$f_4=5s^4-6s^6+2s^8$ at $b=12/31$ gives
+$\cE_4[f_4]/M[f_4]\le563/20$ by direct integration on $[b,1]$.
+Use ground monotonicity and $(1-b^2)563/20<383/16$.
+Finally $4k>b_k$ and $(4k-b_k)^2>(21/20)^2k$ in each column.
+This proves the low-index part of Theorem~\ref{higher}.
+
+\unit{The sharp restricted surplus}{optimal}
+Let $E>\nu_1$ and $k=\ny(E)$. By the strict convention,
+$k\ge3$ and $E\le\nu_k$. Once $k$ exceeds three we will have
+\begin{equation}\label{gap}
+ D\nu_k<4(k-7/10)\qquad(k\ge4).
+\end{equation}
+Thus only a single step can approach the global infimum.
+
+\topic{Proof of \eqref{gap}.}
+For $k=4,6,7,8$ use the table in \S\ref{low}. For $9\le k\le22$,
+the count proved in \S\ref{rank} gives $D\nu_k<4(k-1)$.
+For $k\ge23$, Theorem~\ref{higher} suffices since
+$(17/20)\sqrt{23}>28/10$.
+
+The fifth index requires a separate comparison. If $\rho\le1/6$ then
+$d\ge5/7$ and
+\[
+ D\lev_{0,1}\le \frac{840}{d(85-28d^2)}<86/5 .
+\]
+The constant and two angular pairs already lie below this scaled
+threshold, so there are at least six entries. If $\rho\ge1/6$ use
+$D\nu_5\le(35/36)(14704/833)<86/5$.
+This proves \eqref{gap}.
+
+\topic{The step with count three.}
+For $k\ge4$ the surplus exceeds $7/10$. For $k=3$ we have
+$\nu_1<E\le\nu_3\le\beta^2$ and the exact decomposition
+\begin{equation}\label{identity}
+ \sy(E)-B=\frac{\rho^2\beta^2}{4}+\frac{D(\beta^2-E)}4.
+\end{equation}
+The first term is positive and the second nonnegative. Setting $E=\nu_3$
+and using the lower bound in \S\ref{low} gives
+\[
+ \frac{\rho^2\beta^2}4\le\sy(\nu_3)-B
+ \le\frac{\rho^2\beta^2}4+62\rho^4 .
+\]
+Letting $\rho$ decrease to zero proves sharpness and the claimed
+quadratic rate. Conversely $B<7/10$ forces any approaching sequence
+to have eventual count three. The first term in \eqref{identity}
+forces $\rho\to0$, whence $D\to1$ and the second forces $E\to\beta^2$.
+These three conditions also suffice by substitution. This completes
+Theorem~\ref{surplus}.
+
+\topic{A uniform range of small holes.}
+If $\rho\le1/10$, our bounds give
+\[
+ \sy(\nu_3)\le3-\frac{99}{400}
+      \left(9.328363-\frac{248}{10^4}\right)<\frac7{10}.
+\]
+All larger counts are excluded by \eqref{gap}, and on the count-three
+step the surplus is strictly decreasing. This proves uniqueness on
+the first interval of Theorem~\ref{radius}.
+
+\band{\textbf{Why restrict the energy?} At the first positive level
+the count is one. Immediately above it the count is three.
+The restriction $E>\nu_1$ removes that first, lower endpoint and
+changes the sharp constant. Counting modes at equality would also
+change which endpoint values are attained.}
+
+\unit{Thin rings and a competing energy}{half}
+\topic{The thin interval.}
+For $\rho\ge25/26$ it is enough to show
+$D\nu_k<4(k-3)+D\nu_3$ for $k\ge4$. Indeed $E\le\nu_k$ for count
+$k$, and $\sy$ decreases strictly on the step with count three.
+By the constant trial at order $\lceil k/2\rceil$,
+\[
+ D\nu_k\le\frac{(k+1)^2}{4}(\rho^{-1}-\rho).
+\]
+For $4\le k\le198$ the right side is at most $4(k-3)$, as seen by
+taking $\rho=25/26$ and checking the two endpoints of the convex
+quadratic difference. For $k\ge200$, $(17/20)\sqrt{k}>12$ suffices.
+For $k=199$, if $D\ge1/40$, use $D\nu_3\ge4D\ge1/10$ and
+$(17/20)\sqrt{199}>11.9$. Otherwise $\rho\ge39/40$ and the constant
+trial again suffices.
+
+\topic{The half-radius annulus.}
+Fix $\rho=1/2$, $\fixed=79/2$ and $b=307/400$. The test
+$f=s(13-6s)$ at order two gives $\nu_3\le73/10$ by integration.
+We prove that all excited rows and all angular orders $m\ge5$
+are at least $\fixed$. Use the polynomials
+\[
+\begin{aligned}
+ U&=-70+710s-4012s^2+9824s^3-9872s^4+3424s^5,\\
+ V&=980-6064s+13964s^2-14608s^3+6880s^4-1152s^5,\\
+ W&=50-336s+988s^2-1624s^3+1600s^4-864s^5+192s^6.
+\end{aligned}
+\]
+At order zero impose $f(b)=0$. Set $g=U$ on $[1/2,b]$, $g=V$ on
+$[b,1]$ and $Y=-\fixed s g/g'$ separately on each interval.
+Here $g\ge0$, $U'>0$ on the left and $V'<0$ on the right, while
+$U(1/2)=V(1)=0$. In \eqref{flux} the boundary terms vanish and the
+residual coefficient equals
+\[
+ \frac{\fixed s g}{(g')^2}\left(g'-sg''-\fixed s g\right)\ge0 .
+\]
+At order five use $Y=sW'/W$. We have $W>0$,
+$W'(1/2)=W'(1)=0$, and
+$(25-\fixed s^2)W-sW'-s^2W''\ge0$, the required coefficient times $W$.
+
+For reproducibility, each polynomial sign above follows by writing
+$p(a+(c-a)t)=\sum_i d_i t^i$ on the specified interval $[a,c]$.
+All Bernstein coefficients $\sum_{i\le j}d_i\binom ji/\binom ni$
+have the needed sign. Use $n=\deg p$ except $n=10$ for the final
+order-five residual. The basis functions are nonnegative and sum to one.
+
+Only the nine signed ground labels through order four remain, and
+$q_4<\fixed$ includes them all. It follows that
+\[
+ S_{1/2}(\nu_3)-S_{1/2}(\fixed)
+ \ge3-\frac3{16}\frac{73}{10}-9+\frac3{16}\frac{79}{2}
+ =\frac3{80}>\frac1{32}.
+\]
+This proves Theorem~\ref{radius}. The comparison point $\fixed$ need
+only beat $\nu_3$. The argument makes no claim that it minimizes the surplus.
+
+\unit{Turning the index bound into a count}{rank}
+The remaining task is global in both the radius and the index.
+Set $K>0$, $\mu=\rho K$. The action for a real angular parameter
+$0\le z\le K$ is
+\[
+ A(z)=G_K(z)-G_\mu(z),\qquad
+ G_b(z)=
+ \begin{cases}
+  \big(\sqrt{b^2-z^2}-z\arccos(z/b)\big)/\pi& z<b,\\
+  0&z\ge b .
+ \end{cases}
+\]
+Thus $\pi A(z)=\int_{\max(\mu,z)}^K\sqrt{1-z^2/s^2}\dd s$.
+Write $t_j=j+1/4$. We shall prove two counting facts.
+
+\begin{lemma}[Admissible angular rows]\label{phase}
+If $A(m)\ge t_j$ for integers $m,j\ge0$, then $\lev_{m,j}<K^2$.
+\end{lemma}
+\begin{lemma}[High frequency]\label{tail}
+For $K\ge64$,
+\[
+  \sy(K^2)>\max\{0.08 K,\ 0.1075\sqrt{D}\,K\}.
+\]
+\end{lemma}
+
+\topic{Discrete target.}
+For each $k\ge2$ choose $K^2=C_k/D$ where
+\begin{equation}\label{targets}
+ C_k=
+ \begin{cases}
+  49/2 & k=7,\\
+  4(k-1)&9\le k\le22,\\
+  4k-\tfrac{17}{320}\lceil16\sqrt{k}\rceil&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Each target lies in $(0,4k-(17/20)\sqrt{k}]$ by squaring the two
+exceptional comparisons. It suffices to show $\ny(K^2)>k$.
+This gives $D\nu_k<C_k$, including the stronger estimates for
+$9\le k\le22$ used in \S\ref{optimal}.
+
+For $K\le64$ the interval certificate in \S\ref{finite} proves
+the desired count using Lemma~\ref{phase} and trial spaces. There
+are finitely many possible indices, since for $k\ge1031$,
+\[
+ C_k>4k-\tfrac{17}{20}(\sqrt{k}+1/16)>4096,
+ \qquad \sqrt{k}\le k/64+16 .
+\]
+For $K\ge64$ and $k<520$, the deficit $k-C_k/4$ is less than
+$0.08\cdot64$ by $\sqrt{k}<23$. For $k\ge520$ we have
+$\sqrt{C_k}\ge1.99\sqrt{k}$ by the same ceiling estimate and
+$\sqrt{k}\ge22$. Consequently
+\[
+ k-C_k/4 <\frac{17}{80}(\sqrt{k}+1/16)
+ <0.1075\cdot1.99\sqrt{k}\le0.1075\sqrt{D}\,K .
+\]
+Lemma~\ref{tail} now supplies the count in both ranges. Together
+with \S\ref{low} this proves Theorem~\ref{higher}, subject to the
+two lemmas and the certificate described below.
+
+\band{\small\textbf{Two margins.} The uniform $0.08K$ is useful when
+the ring is thin. The factor $\sqrt D$ in the second margin lines up
+with the prescribed scale $\sqrt{C_k}$. This lets the proof keep
+the thin-ring estimate and ask for extra accuracy only at wider radii.}
+
+\unit{A quarter-period phase comparison}{angle}
+We give a direct proof of Lemma~\ref{phase}. Related derivative-phase
+bounds appear in \cite{flps,dai}. The point requiring care is the branch
+of the angle, since a bound modulo $2\pi$ cannot determine a count.
+
+At $x=Ks$ write $q=-xf'$ for a solution of the radial equation.
+Then $f'=-q/x$, $q'=(x-m^2/x)f$. Choose a continuous angle
+$\theta=\arg(f,q)$. For $x>m$ set
+\[
+ P=\sqrt{x^2-m^2},\quad T=\pi G_x(m),\quad H=\frac{x^2}{2P^3},
+ \qquad \varphi=\arg(Pf-Hq,q).
+\]
+The change of coordinates preserves both horizontal rays and the sign
+of the vertical coordinate. Lift the angles so that their difference
+lies in $(-\pi,\pi)$. They cross each multiple of $\pi$ together.
+Taking determinants with the derivative gives
+\[
+ T'=P/x,\qquad
+ \frac{\dd\varphi}{\dd T}=1-V\sin^2\varphi,\qquad
+ V=\frac{x^2(3x^2+4m^2)}{4P^6}\le\frac3{4T^2}.
+\]
+For $m>0$ the last inequality follows from
+$\arctan z\ge3z/(3+z^2)$ for $z\ge0$ by differentiating the
+difference. At $z=P/m$ this yields $T\le P^3/(P^2+3m^2)$.
+Use $(P^2+m^2)(3P^2+7m^2)\le3(P^2+3m^2)^2$.
+At $m=0$ equality holds in the bound on $V$.
+
+\topic{The regular branch.}
+Use $f=J_m$. For $m>0$ its series starts positive with positive
+derivative, and $(xJ'_m)'=(m^2/x-x)J_m$ excludes a first zero up to
+$x=m$. Take $-\pi/2<\theta\le0$ there. For $m=0$ the transformed
+vector divided by $x$ tends to $(3/4,0)$, giving $\varphi\to0$.
+The angle cannot cross $-\pi$ downward since its derivative there is
+one. The lag $\delta=\varphi-T$ is nonincreasing and for $T\ge1$,
+\[
+ \delta\ge-\pi-1-\int_1^\infty\frac3{4u^2}\dd u=-\pi-\tfrac74 .
+\]
+The regular asymptote proved in \S\ref{asymptote} gives
+$\cos(\delta+\pi/4)\to1$, since $T=x-m\pi/2+o(1)$.
+If $\delta<-\pi/4$ at any point then its subsequent values, after
+adding $\pi/4$, stay in a compact subinterval of $(-2\pi,0)$,
+a contradiction. Equality would force constant lag thereafter and
+$\sin\varphi=0$ identically, impossible. Hence $\varphi>T-\pi/4$.
+
+\topic{The inner Neumann condition.}
+Start instead with $\theta(\mu)=0$. If $\mu\le m$, scalar comparison in
+$\theta'=\sin^2\theta/x+(x-m^2/x)\cos^2\theta$ places this branch at
+least as high as the regular one. If $\mu>m$, start $\varphi$ at zero
+and compare in $u=T(x)-T(\mu)$ to the order-zero regular branch.
+Its potential $3/(4u^2)$ dominates $V$, making that branch a subsolution.
+It extends continuously to zero, and the annulus field is Lipschitz
+there. Comparison on the open interval with this common initial limit
+therefore gives in both cases
+$\theta(K)>j\pi$ whenever $A(m)\ge j+1/4$.
+
+\unit{The phase at infinity and the shooting argument}{asymptote}
+\topic{Recovering the phase constant.}
+For completeness we derive the asymptotic formula used above.
+Let $y=J_0$ and $(f*g)(x)=\int_0^x f(t)g(x-t)\dd t$.
+For $W=y*y$ one has $W'=y+y'*y$, $W''=2y'+y'*y'$.
+Integrating the derivative of $ty'(t)y(x-t)$ and using $(ty')'=-ty$
+gives
+\[
+ xy'(x)=-\int_0^x t\big(y(t)y(x-t)+y'(t)y'(x-t)\big)\dd t
+       =-\tfrac{x}{2}(W+y'*y').
+\]
+The last equality is symmetry. Thus $W''+W=0$, $W(0)=0$,
+$W'(0)=1$ and $W=\sin$.
+
+Put $w=\sqrt{x}\,y$. Then $w''=-(1+1/(4x^2))w$, so
+$(w')^2+(1+1/(4x^2))w^2$ decreases. At one the series gives
+$0.75\le w\le0.77$ and $-0.125\le w'\le0$, hence the energy is
+below one thereafter. The two functions $w\cos x-w'\sin x$ and
+$w\sin x+w'\cos x$ have derivatives bounded in absolute value by
+$1/(4x^2)$. They tend to limits $a,b$, with $a>0$ since the first
+starts at least at $3/8$ and varies at most $1/4$.
+
+The functions $P=\sqrt{x}(y\cos x-y'\sin x)$ and
+$Q=\sqrt{x}(y\sin x+y'\cos x)$ have the same limits. Define
+\[
+ \mathcal C(f,g)=2\int_0^{\pi/2}
+      f(x\sin^2\theta)g(x\cos^2\theta)\dd\theta .
+\]
+Substitute $t=x\sin^2\theta$ and expand by angle addition.
+The convolution identities above reduce the products to
+\[
+ \mathcal C(P,P)-\mathcal C(Q,Q)=2Q/\sqrt{x},\qquad
+ 2\mathcal C(P,Q)=2-2P/\sqrt{x}.
+\]
+Dominated convergence gives $a^2=b^2$ and $\pi ab=1$, so
+$a=b=1/\sqrt{\pi}$. The series recurrences
+$J_{m+1}=mJ_m/x-J'_m$ and $J'_{m+1}=J_m-(m+1)J_{m+1}/x$
+give by induction, with $\psi=x-m\pi/2-\pi/4$,
+\[
+ \sqrt{\pi x/2}\,(J_m,J'_m)=(\cos\psi,-\sin\psi)+o(1).
+\]
+
+\topic{Strict crossing gives strict counting.}
+For variable energy $E$ return to $s\in[\rho,1]$. The angle solves
+\[
+ \theta'=\sin^2\theta/s+(Es-m^2/s)\cos^2\theta,\qquad
+ \theta(\rho)=0.
+\]
+The terminal angle depends continuously on $E$ by the Lipschitz
+estimate on each compact parameter range. At $E=-1$ it is nonpositive.
+At $K^2$ it exceeds $j\pi$. Intermediate values supply $j+1$ distinct
+energies strictly below $K^2$ with terminal angles $i\pi$ for
+$0\le i\le j$. Their solutions satisfy both Neumann conditions.
+Green's identity makes them mass-orthogonal, so their span has quotient
+at most the largest selected energy. This proves Lemma~\ref{phase}.
+
+\unit{An exact certificate below frequency 64}{finite}
+For each rank $2\le k\le1030$ hold $K^2-\mu^2=C_k$ fixed.
+The table covers the continuous range $0\le\mu\le\sqrt{4096-C_k}$.
+For every cell it supplies consecutive radial rows starting at $j=0$.
+Each row names an angular order $m_j$ proved admissible throughout
+that cell. Angular monotonicity then counts all signed orders through
+$m_j$. The last test for the cell is
+$\sum_j(2m_j+1)>k$.
+
+\topic{Why endpoints suffice.}
+At fixed $m$, $A(m)$ increases weakly while $\mu\le m$.
+When $\mu>m$ differentiate with $K=(C_k+\mu^2)^{1/2}$. Its derivative
+has the sign of
+\[
+ m^2(2\mu^2+C_k)-\mu^2(\mu^2+C_k).
+\]
+Indeed compare $\mu\sqrt{K^2-m^2}/K^2$ to
+$\sqrt{\mu^2-m^2}/\mu$ and square. The sign polynomial is
+decreasing in $\mu^2$ there, so the minimum occurs at an endpoint.
+
+\topic{Phase witnesses.}
+At both endpoints bound the outer radical $\sqrt{(K^2-m^2)_+}$
+from below and the inner radical from above. For a radical $r$,
+$r-m\arctan(r/m)$ is increasing, with the $m=0$ value defined as $r$.
+Use reciprocal reduction for ratios above one. For $x\in[0,1]$
+the following polynomials, given by coefficient lists in ascending
+powers of $x^2$, give bounds $R_-\le\arctan x\le R_+$ for
+$R_\pm=xP_\pm/Q_\pm$.
+\[
+\begin{array}{cl}
+ P_+&(135135,\ 173250,\ 53487,\ 2304)\\
+ Q_+&(135135,\ 218295,\ 99225,\ 11025)\\
+ P_-&(2027025,\ 3108105,\ 1327095,\ 136431)\\
+ Q_-&(2027025,\ 3783780,\ 2182950,\ 396900,\ 11025)
+\end{array}
+\]
+Multiplying $R_\pm'-1/(1+x^2)$ by $(1+x^2)Q_\pm^2$ leaves
+$25401600x^{14}$ and $-1625702400x^{16}$, respectively.
+Both errors vanish at zero. Use $3.1415926<\pi<3.1415927$
+from the alternating series in Machin's formula
+$\pi=16\arctan(1/5)-4\arctan(1/239)$. Cross multiplication checks
+$\pi A(m)\ge\pi t_j$ without evaluating an angle numerically.
+
+\topic{Variational witnesses.}
+Let $L=10^7$ and write the cell $[u/L,v/L]$. Two integers $b,z$
+satisfy $b^2\ge u^2+C_kL^2$ and $0<z$, $z(z+2v)\le C_kL^2$.
+Thus $\rho\ge u/b$ and $K(1-\rho)\ge z/L$ by monotonicity.
+For the ground row use $m^2<\mu K$ at the left endpoint or
+$q_m<K^2$ there, setting $q_0=0$. For excited rows divide \eqref{excited} by $K^2$,
+use $m^2/\mu^2\le(mL/u)^2$ for $m>0$ and
+$d\le(b-u)/(b+u)$. The second excited row requires $b\le3u$.
+
+\band{\small The adjacent cells begin at zero and end past $K=64$.
+The supplied data contain 12,457 cells with 89,486 phase rows and
+9,588 trial rows. The finite proof includes all endpoint, ordering,
+coverage and multiplicity tests. The separate \file{check.py} reads
+the literals in \file{CheckedTable.lean} and repeats the arithmetic.}
+
+\unit{High frequencies and the width variable}{width}
+Fix $K\ge64$ and write $T=(K-\mu)/\pi$, the dimensionless radial
+width. Our argument uses the inverse-action method of
+\cite[\S5.5]{li}. We detail the quantitative estimates for the two
+margins in Lemma~\ref{tail}.
+
+\topic{Narrow annuli.}
+If $T\le3/2$ then $\rho>0.925$. The constant trial admits all
+$m<0.96K$ because $0.96^2<0.925$. When $T\ge1.1$ the first
+excited trial also admits $m<0.36K$. Indeed
+$d=(1-\rho)/(1+\rho)<0.04$, $K(1-\rho)>3.454$ and the two terms
+of \eqref{excited}, divided by $K^2$, are bounded by $0.84$ and
+$0.155$. The count is at least $1.92K-1$, or $2.64K-2$ in the
+second range. Since $DK^2/4\le \pi TK/2$, both yield
+$\sy(K^2)>0.08K$. Here $0.1075\sqrt D<0.08$ as well.
+
+\topic{Sampling the inverse.}
+For larger $T$ let $X:[0,T]\to[0,K]$ be the decreasing inverse
+of $A$, extended by zero for $t\ge T$. Its area is
+\begin{equation}\label{area}
+ 2\int_0^T X(t)\dd t
+ =2\int_0^K A(z)\dd z=(K^2-\mu^2)/4 .
+\end{equation}
+To see this, interchange integration in the action formula and use
+$\int_0^s\sqrt{1-z^2/s^2}\dd z=\pi s/4$.
+
+Let $q=\mu^2$, $X_j(q)=X(t_j)$ and define
+\[
+ \sigma_n(q)=2\sum_{j<n}X_j(q)-n-\frac{K^2-q}{4}.
+\]
+If $t_n\le T\le t_{n+1}$ then Lemma~\ref{phase} counts
+$2\lfloor X_j(q)\rfloor+1$ labels for each $j\le n$.
+The last row contributes at least one, even if $X_n(q)=0$. Hence
+\begin{equation}\label{two}
+ \sy(K^2)\ge\max\{\sigma_{n+1}(q),\sigma_n(q)+1\}.
+\end{equation}
+
+\topic{Concavity in $q$.}
+While $t_j\le T$, the sample $X_j(q)$ is continuous and nonincreasing
+by the action formula. It is also concave. Join two sample values by
+a chord $z(q)$ of slope $-c\le0$. We prove $A(z(q))\ge t_j$ along
+the chord, allowing the dependence $\mu=\sqrt q$. Where $z\ge\mu$
+the action is nondecreasing along the chord. Once $0<z<\mu$ its
+derivative has the sign of
+\[
+ 2c\mu\left(\arccos(z/K)-\arccos(z/\mu)\right)
+       -\sqrt{1-z^2/\mu^2}.
+\]
+This expression is nonincreasing. Indeed the angle difference
+$\Delta$ increases in $z$, while at fixed $z$,
+$\partial_\mu(\mu\Delta)=\Delta-z/\sqrt{\mu^2-z^2}\le0$
+by integrating $(1-u^2)^{-1/2}$ from $z/K$ to $z/\mu$.
+The last radical increases. There is no interior minimum below both
+endpoints. Continuity handles the transition and any zero endpoint.
+This proves concavity of each active sample and therefore of its sum.
+
+\unit{Reducing to endpoints of the width intervals}{endpoints}
+For $t_n\le T\le t_{n+1}$ put
+$l=(K-\pi t_{n+1})_+^2$, $b=(K-\pi t_n)^2$.
+Suppose $\sigma_{n+1}(l)>H$ and $\sigma_n(b)>H$.
+We claim the right side of \eqref{two} exceeds $H$ on $[l,b]$.
+Simply taking a maximum of two concave functions would not justify this.
+
+If $X_n(l)\le1$, then $\sigma_n(l)+1\ge\sigma_{n+1}(l)$.
+Use concavity of $\sigma_n$ alone. Otherwise $X_n(b)=0$
+gives an intermediate $c$ with $X_n(c)=1$.
+Necessarily $\sqrt c>1$, since at order one the action is independent
+of the inner radius while $\mu\le1$. At the crossing,
+\[
+ \sqrt b-\sqrt c=\int_{\sqrt c}^K
+     \left(1-\sqrt{1-1/s^2}\right)\dd s\le1/\sqrt c .
+\]
+Therefore $b-c\le3$. Earlier samples are nonincreasing, so
+$\sigma_{n+1}(c)=\sigma_n(c)+1\ge\sigma_n(b)+1-3/4>H$.
+Use concavity of $\sigma_{n+1}$ to the left of $c$ and of
+$\sigma_n$ to the right. This establishes the claim.
+
+\topic{The two-row starting interval.}
+For $3/2\le T\le9/4$ use $\sigma_2$ alone. At $T=3/2$ the
+choices $z=0.985\mu$ and $0.55\mu$ give lower bounds on $X_0$
+and $X_1$. Indeed $r_z(s)=\sqrt{1-z^2/s^2}$ increases in $s$,
+and $r_z(\mu)$ is at least $1/6$ and $5/6$ respectively.
+At $T=9/4$ we use
+\[
+ z_0=0.98K-2.27,\qquad z_1=0.83K-3.12 .
+\]
+If $z_0\ge\mu$ then the disk bound in \S\ref{quad} and the tangent
+there give $G_K(z_0)\ge1/4$. Explicitly, set $u=z_0/K$.
+For $u>0.9446$ use
+$\pi G_K(z_0)/K\ge\pi/256-0.33444(u-0.9446)$ and $K\ge64$.
+For $u\le0.9446$ use monotonicity. If $z_0\le\mu$, concavity in $s$
+puts $A(z_0)/T$ above the mean of the endpoint velocities.
+For $K\le300$, $r_{z_0}(K)\ge2/9$. For $K\ge300$,
+$z_0\le0.996\mu$ and the two velocities exceed $0.08,0.19$.
+
+For $z_1$ use two secants on the intervals divided at $(K+\mu)/2$.
+The three velocities are bounded below by
+$(0.557(K-64)+64a)/K$ for $a=0.478,0.562,0.624$, respectively.
+To check, for the corresponding $d=7.0695,3.53475,0$ expand
+\[
+ (K-d)^2\big[K^2-(0.557(K-64)+64a)^2\big]-K^2z_1^2.
+\]
+All coefficients in $K-64$ are positive. The weighted mean with
+weights $1,2,1$ divided by four exceeds $5/9$, as required for $X_1$.
+Substitute the two pairs of bounds into $\sigma_2$ using
+$3.14<\pi<3.142$. Both endpoint values exceed $0.08K$ and
+concavity covers the interval.
+
+\unit{Controlling the angular quadrature error}{quad}
+For a function $F$ define the error
+\[
+ e_n(F)=\sum_{j<n}F(t_j)+\tfrac12 F(t_n)-\int_0^{t_n}F(t)\dd t .
+\]
+For $T=t_n$ we have $\sigma_n=2e_n(X)-n$ by \eqref{area}.
+The same identity holds for a truncated final disk interval when
+$t_{n-1}\le K/\pi\le t_n$ and $\mu=0$.
+
+\topic{Disk estimate.}
+Write $\xi$ for the inverse of $G_K$, extended by zero. It is convex
+because $G_K$ is decreasing and convex on its support. For
+$p(u)=\sqrt{1-u^2}-u\arccos u$ one has
+$p(0.9446)>\pi/256$. Indeed
+$\sqrt{1-0.9446^2}\ge0.32822$ and $\arccos(0.9446)\le0.33444$,
+the latter by $\cos(2x)=1-2\sin^2x$ and $\sin x\ge x-x^3/6$
+at $x=0.16722$. The tangent used in \S\ref{endpoints} follows
+from $p'=-\arccos u$. Thus $\xi(1/4)\ge0.9446K$.
+Bound the first quarter interval by its chord and each subsequent
+unit interval by its trapezoid to obtain
+\[
+ e_n(\xi)\ge 3\xi(1/4)/8-K/8\ge0.229K.
+\]
+At a disk endpoint $n\le K/\pi+3/4$, so $\sigma_n>0.108K$.
+
+\topic{Comparison with a semicircle.}
+Suppose $0<\mu<K$, $T=t_n$. Set
+$f(t)=\sqrt{(1-t^2/T^2)_+}$, $Y=\sqrt{\mu K}\,f$,
+$c=G_K(\mu)$. Up to $c$ we have $X=\xi$. For $t=A(z)\ge c$
+and $0\le z\le\mu$, Cauchy--Schwarz on the radial integral gives
+\[
+ (t/T)^2\le\frac1{K-\mu}\int_\mu^K(1-z^2/s^2)\dd s
+        =1-z^2/(\mu K),
+\]
+so $X\le Y$ on $[c,T]$.
+
+In fact $Y-X$ is convex there. For $0<z<\mu$ use
+$\Delta=\arccos(z/K)-\arccos(z/\mu)$ and $a=z/\mu-z/K$.
+The integral of $(1-u^2)^{-1/2}$ over $[z/K,z/\mu]$ equals
+$\Delta$, and the integral of its cube equals $z\Delta'(z)$.
+The power mean inequality gives $\Delta^3\le a^2 z\Delta'(z)$.
+Inverting $A'=-\Delta/\pi$ now gives
+\[
+ -X''=\frac{\pi^2\Delta'}{\Delta^3}
+ \ \ge\ \frac{(\mu K)^2}{T^2 X^3}
+ \ \ge\ \frac{(\mu K)^2}{T^2 Y^3}=-Y'' .
+\]
+The nonnegative difference vanishes at $T$, so it extends convexly
+by zero. Therefore $F=Y-X+\xi$ equals $Y$ up to $c$, is convex
+and decreasing thereafter, and dominates $Y$ since $X\le\xi$.
+
+\topic{Slope at the join.}
+Let $M=-Y'(c)$. From $\mu=X(c)\le Y(c)$ we get
+$c^2\le T^2(1-\mu/K)$ and hence $M\le\sqrt{\pi K/T}$.
+Every right secant of $F$ at $c$ has slope at least $-M$ by
+convexity and contact with $Y$. This controls the cost of the join.
+
+\unit{A quantitative bound at each endpoint}{loss}
+Extend the convex part of $F$ to the left of $c$ by the tangent
+of slope $-M$ to obtain a convex function $H$ with slopes between
+$-M$ and zero. Then $F-H$ is concave. On a unit interval with
+support slopes $p,q$ at the endpoints, the trapezoid excess of $H$
+is at most $(q-p)/8$. To see this, integrate each supporting line
+on the adjacent half interval. Sum and telescope. Since $F$ is
+decreasing, $e_0(F)\le F(0)/4$. Consequently
+\[
+ e_n(X)\ge e_n(\xi)+\sqrt{\mu K}\,(e_n(f)-1/4)-\sqrt{\pi K/T}/8.
+\]
+Set $z=\pi T/K$, $\ell=2(1/4-e_n(f))$. Thus
+\[
+ \frac{\sigma_n}{K}\ge0.458-
+ \underbrace{\left(\ell\sqrt{1-z}+\frac{1-1/(4T)}{\pi}z
+                +\frac{\sqrt z}{4T}\right)}_{\mathcal L}.
+\]
+
+For $n=3,4,5$ use $e_n(f)=\sum_{j<n}f(t_j)-\pi T/4$.
+Lower bounds on the sample values, checked by squaring, are
+\[
+\begin{array}{ccl}
+ n &\ell\ \text{at most}&\text{lower bounds}\\
+ 3&0.325&(0.997,\ 0.923,\ 0.7216)\\
+ 4&0.295&(0.9982,\ 0.9557,\ 0.8483,\ 0.6443)\\
+ 5&0.295&(0.9988,\ 0.9712,\ 0.9035,\ 0.7853,\ 0.587).
+\end{array}
+\]
+Using $\sqrt{1-z}\le1-z/2$ and $z\le3.142T/64$ gives
+$\mathcal L<0.378$. For $n\ge6$ the same support-line estimate
+applied to $-f$ up to $T-1$ costs at most $1/(8\sqrt{2T})$.
+On the final cell $\int_{T-1}^T f\le4/(3\sqrt{2T})$ by
+$f(t)\le\sqrt{2(T-t)/T}$, while $f(T-1)\ge1.918/\sqrt{2T}$.
+Since $e_0(f)\ge1/4-1/(32T^2)$ we have
+$\ell\le1/\sqrt{2T}+1/(16T^2)$.
+
+For $6\le n\le17$ use the following bounds. In a column let
+$U,V$ be the least and greatest widths $n+1/4$, $Z=3.142 V/64$.
+Then $\ell\le L$, $z\le Z\le S^2$ and $L/(2A)\le0.314$.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$n$ &6&7&8--9&10--12&13--15&16--17\\
+\midrule
+$L$&0.285&0.265&0.248&0.222&0.195&0.176\\
+$A$&0.8&0.8&0.7&0.6&0.5&0.4\\
+$S$&0.56&0.60&0.68&0.78&0.87&0.93\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tangent to the square root at $A^2$ yields the increasing affine
+bound $\mathcal L\le L(1-Z+A^2)/(2A)+0.314Z+S/(4U)$.
+It is below $0.365$ for $n=6$ and $0.3505$ otherwise. For $n\ge18$
+use $\ell\le0.166$ and
+$z/\pi+(\sqrt z-z/\pi)/(4T)\le0.314z+0.0137\sqrt z$.
+Putting $y=\sqrt{1-z}$ and $\sqrt z\le1-y^2/2$ reduces the bound to
+$0.3277+0.166y-0.32085y^2<0.3505$.
+
+Thus \S\ref{endpoints} carries $0.08K$ through all strips, $0.093K$
+from $n=6$ and $0.1075K$ from $n=7$. For $\rho\ge0.69$ the first
+rate suffices. Otherwise $T\ge6.25$ and $n\ge6$. If $n=6$ then
+$\rho\ge0.64$ so $\sqrt D\le0.8$. This proves Lemma~\ref{tail}.
+
+\unit{Attribution and verification}{sources}
+\topic{Earlier work.}
+Dai and Sun \cite{dai} proved the Neumann P\'olya inequality on
+annuli and obtained radius-uniform corrections. Their \S6.3 discusses
+the optimal coefficient across all positive indices. When comparing
+counting statements, their inclusive convention differs from the strict
+count used here at the jumps. The derivative phase has substantial
+precedent, including \cite[Theorem 1.10]{flps}. Our inverse-action
+argument owes particular credit to Li \cite[\S5.5, Appendix E]{li}
+for the sampling and width-endpoint method.
+
+He \cite{he} answers the three questions of \cite[\S6.3]{dai}. Write
+$g_k(\rho)=(4k-D\nu_k)/\sqrt k$. His Theorem~3 proves that the largest
+coefficient valid at every positive index is
+$\inf_{k\ge1,\,0<\rho<1}g_k=4-(j'_{1,1})^2\approx0.610$, approached only
+when $k=1$ and $\rho\to0$, and that $g_k(\rho)>2/3$ for every $k\ge2$ and
+every radius. His Theorem~2 proves $\lim_{k\to\infty}\inf_\rho g_k=4$:
+every coefficient $c<4$ holds for all sufficiently large $k$, uniformly in
+the radius, and $c=4$ does not. His Theorem~1 gives the sharp
+high-frequency counting coefficient $2-\pi/2$.
+
+Theorem~\ref{higher} is therefore an improvement of the coefficient that
+holds at every index from $2$, from $2/3$ to $17/20$, and to $21/20$ for
+$2\le k\le8$. For large $k$ it is weaker than \cite[Theorem~2]{he}. Both
+proofs treat $2\le k\le8$ with angular trial functions in the manner of
+\cite[Prop.~6.6--6.7 and Appendix~A]{dai} and finish with a finite
+certificate and an analytic tail. He certifies frequencies below $120$
+in outward ball arithmetic. We certify frequencies below $64$ in exact
+integer arithmetic (\S\ref{finite}) and use the width variable above
+(\S\ref{width}). For $2\le k\le8$, a short calculation with the trials of
+\cite[Prop.~6.7 and Appendix~A]{dai} also yields $21/20$. We claim no separate novelty for this short range.
+
+The best coefficient valid at every index from $2$ is not determined
+here. It is at least $17/20$ by Theorem~\ref{higher}. As $\rho\to0$ the
+levels converge to those of the unit disk with multiplicity
+\cite[\S3]{he}, and the ninth disk level is $\nu_8=(j'_{4,1})^2$, with
+$j'_{4,1}\approx5.317553$. Hence $\inf_\rho g_8\le(32-(j'_{4,1})^2)/\sqrt8
+=1.31650\ldots$, and the best coefficient lies in $[17/20,1.3166)$.
+
+\topic{Originality and limits.}
+To the best of our knowledge as of 21 December 2026 UTC, the uniform
+higher-mode improvement, the sharp restricted surplus with its approach
+criterion, and the change of minimizing level are candidates for original
+contributions. The date records evidence available to us. It does not
+establish priority. Independent peer review remains open. We welcome
+earlier references, equivalent formulations and corrections.
+
+\topic{What can be checked.}
+The \href{https://math.hopperlabs.ai/results/annulus/}{earlier release}
+includes the source of the earlier paper, an interactive numerical experiment,
+a finite arithmetic checker and six Lean units. The proof record of
+21 December 2026 UTC includes compilation and separate kernel replay
+with Lean 4.35.0. The Mathlib revision is
+\code{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+The dependencies reported by the axiom audit are the standard
+propositional extensionality, choice and quotient axioms.
+
+Read \file{Annulus.lean} for the polar spectrum, phase, quadrature
+and eigenvalue bounds, and \file{CheckedNat.lean} and
+\file{CheckedTable.lean} for the integer checks.
+\file{AfterAnnulus.lean} handles the restricted infimum and
+\file{RadiusRegimes.lean} the minimizing radii. The supplement
+\file{Cartesian.lean} transfers the statements to planar energy and
+mass integrals. Formal verification applies to the typed propositions.
+The text uses equivalent short arguments in places, including
+Cauchy--Schwarz, the power mean inequality and the stability of a finite
+negative plane. Numerical plots play no role in the certificates.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{abd} T. V. Anoop, V. Bobkov and P. Dr\'abek.
+Szeg\H{o}--Weinberger type inequalities for symmetric domains with holes.
+\href{https://doi.org/10.1137/21M1407227}{SIAM J. Math. Anal. 54 (2022), 389--422}.
+\href{https://arxiv.org/pdf/2102.05932v2\#page=8}{Preprint v2, 25 October 2021, p.~8}.
+\bibitem{dai} G. Dai and Y. Sun.
+P\'olya's conjecture for Neumann eigenvalues of annuli.
+\href{https://arxiv.org/abs/2610.05146v2}{arXiv:2610.05146v2}.
+\bibitem{flps} N. Filonov, M. Levitin, I. Polterovich and D. A. Sher.
+Uniform enclosures for the phase and zeros of Bessel functions and their derivatives.
+\href{https://arxiv.org/abs/2402.06956v3}{arXiv:2402.06956v3}.
+\bibitem{he} Z. He.
+Three sharp radius-uniform coefficients for the Neumann spectrum of planar annuli.
+WRS Research preprint WRS-P002735, version 1, 3 December 2026.
+\href{https://worldresearchstate.com/research/papers/WRS-P002735/v/1/paper.pdf}{worldresearchstate.com/research/papers/WRS-P002735/v/1/paper.pdf}.
+Announcement record
+\href{https://doi.org/10.5281/zenodo.24802491}{doi:10.5281/zenodo.24802491}.
+\bibitem{li} Y. Li.
+P\'olya's conjecture for Neumann eigenvalues of spherical shells.
+\href{https://arxiv.org/abs/2610.31464v1}{arXiv:2610.31464v1}.
+\end{thebibliography}
+\endgroup
+\vfill
+\credit{HopperLabs. AI-assisted research and exposition.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} for text and figures.
+Proof source and software are released under the MIT license.}
+\appendix
+\unit{A Cartesian statement that can be compared directly}{cartapp}
+\topic{No hidden boundary condition.}
+Let $0<r<R$. On $r\le |z|\le R$ use triples $(u,p,q)$ of continuous functions with derivative of $u$ within the closed shell equal to the row $(p,q)$. For each $k$ consider $k+1$ such triples. For a linear combination with coefficient vector $c$ write the corresponding entries as $u_c,p_c,q_c$. The strict trial condition at energy $E$ is that for every $c\ne0$,
+\[
+  \int_{r<|z|<R}(p_c^2+q_c^2)\dd z
+       < E\int_{r<|z|<R}u_c^2\dd z.
+\]
+It forces linear independence. If the whole plane has Rayleigh quotient less than $E$, compactness of the unit coefficient sphere and continuity give a maximum strictly below $E$. Conversely whenever the infimal maximum is below $E$, some trial plane has maximum below $E$. No trial plane attaining the infimum is required.
+
+Under $z=Rw$ the pullback uses derivatives $Rp(Rw),Rq(Rw)$. Its energy on $\Omega_{r/R}$ is unchanged and its mass is divided by $R^2$. The inverse pullback sends trial planes back with the same dimension. Hence the physical levels and strict surplus obey
+\begin{align*}
+  \nu^{r,R}_k &=R^{-2}\nu_k(r/R),\\
+  \#\{k:\nu^{r,R}_k<E\}-(R^2-r^2)E/4
+    &= S_{r/R}(R^2 E).
+\end{align*}
+In particular $(R^2-r^2)\nu^{r,R}_k$ satisfies Theorem~\ref{higher} with the same constants. The excluded endpoint in Theorem~\ref{surplus} becomes $E=\nu^{r,R}_1$.
+
+\topic{What is identified.}
+These are variational statements. On a smooth annulus the usual form definition on $H^1$ gives the same thresholds by density of smooth functions up to the boundary and the strict finite-plane argument in Section~\ref{trial}. The weak eigenvalue equation is $\int\nabla u\cdot\nabla v=\nu\int uv$ for every test $v$. Integration by parts for a smooth eigenfunction then gives the zero normal derivative on both rims, since the two boundary traces can be varied independently. Requiring zero normal derivative of all trial functions at the outset would obscure this argument.
+
+\credit{Formal guide. In \file{Cartesian.lean}, see \file{RegularOn} (253), \file{planes\_eq} (1013), \file{below\_iff} (1287), \file{trial\_iff} (1457), \file{physical\_eq} (1481) and \file{physical\_excess} (1505). The conventional weak-operator interpretation above is separate from the typed trial-plane results.}
+
+\unit{Why a shrinking hole recovers every fixed disk level}{shrink}
+Here is a variational proof of the limit used to bound the possible uniform coefficient. It also clarifies which part of that comparison could fail for a different degeneration. Write $\lambda_k^0$ for the disk levels with index zero included. For fixed $k$, restriction of the first $k+1$ smooth disk eigenfunctions gives
+$\limsup_{\rho\downarrow0}\nu_k(\rho)\le\lambda_k^0$. Indeed the mass and energy matrices converge entry by entry, so the mass stays positive definite and the quotients converge uniformly on the coefficient sphere.
+
+\topic{No loss of mass at the puncture.}
+For $\rho<1/2$, write $U(s)=u(s,\cdot)$ in $L^2$ of the angle variable. Suppose $\|u\|_{L^2}^2=1$ and the energy is at most $C$. There exists $b\in[1/2,1]$ with $\|U(b)\|^2\le8/3$, by averaging against $s\dd s$. For $\rho<s<1/2$, Cauchy--Schwarz in the radial variable gives
+\[
+ \|U(s)\|\le\sqrt{8/3}+\sqrt{C\log(1/s)}.
+\]
+Hence the mass inside $\varepsilon<1/2$ is at most
+$\int_0^\varepsilon s(16/3+2C\log(1/s))\dd s=o(1)$, uniformly over the family.
+
+\topic{Lower limit.}
+Choose a sequence realizing the lower limit and orthonormal bases of trial planes with maximal quotients at most $\nu_k(\rho)+o(1)$. The preceding upper bound supplies $C$. On each fixed subannulus the bases are bounded in $H^1$. Compactness into $L^2$ there, followed by a diagonal extraction, gives weak $H^1$ and strong $L^2$ convergence away from zero. The mass estimate makes the limiting $k+1$ functions orthonormal on the full disk. Weak lower semicontinuity on fixed subannuli and monotone exhaustion bound the energy of each linear combination by the lower limit times its squared coefficient norm.
+
+The puncture causes no distributional defect. Use a radial cutoff zero up to $\varepsilon^2$, one from $\varepsilon$ outwards, linear in $\log s$ in between. Its squared gradient integral is $2\pi/\log(1/\varepsilon)$. In the weak derivative identity against a smooth compactly supported test, the extra term is bounded by the $L^2$ norm of the limiting function times the test supremum and this gradient norm. It tends to zero. Thus the limiting plane lies in disk $H^1$. Its maximal quotient proves the reverse inequality by min--max. This proves convergence with multiplicity at each fixed index. It makes no assertion uniform in $k$.
+
+\unit{A rational check at the ninth disk entry}{diskbracket}
+The disk radial equation at angular order $m$ has regular positive-frequency solution $J_m(xs)$ up to a constant, with $J'_m(x)=0$ on the rim. Nonregular solutions have infinite energy at zero. For $m>0$ there are two angular modes. At $m=0$ the zero level must be added separately. The following table isolates the only positive root of each indicated derivative through $x=5.318$. The endpoints in each row are $u/10^8$ and $(u+1)/10^8$.
+\begin{center}
+\begin{tabular}{@{}crcc@{}}
+\toprule
+Order & $u$ & Multiplicity & Zero-based indices\\
+\midrule
+1 &184\,118\,378&2&1, 2\\
+2 &305\,423\,692&2&3, 4\\
+0 &383\,170\,597&1&5\\
+3 &420\,118\,894&2&6, 7\\
+4 &531\,755\,312&2&8, 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+For larger orders the ground energy is at least the order-four ground energy plus $m^2-16$, by comparison of the radial forms. Thus no other order can interrupt the table.
+
+\topic{Certificate.}
+Put $t=x^2/4$ and discard nonzero factors on $x>0$. The relevant series are $\sum_{i\ge0}(-1)^i a_i t^i$, where
+\[
+ a_i=\frac{(m+2i)m!}{i!(m+i)!}\ (m>0),
+ \qquad a_i=\frac1{i!(i+1)!}\ (m=0).
+\]
+These follow from \href{https://dlmf.nist.gov/10.2.E2}{DLMF 10.2.2} and $J'_0=-J_1$ (\href{https://dlmf.nist.gov/10.6.E3}{10.6.3}). For $0\le t\le8$ the ratio of successive absolute terms for $i\ge20$ is at most $16/(i+1)^2$ wherever defined. Differentiation increases this bound by a factor $(i+1)/i$, still below one. Degrees 21 and 20 give lower and upper polynomials for the function and its derivative.
+
+For a bracket $[a,b]$ in the $t$ variable the lower polynomial is positive on $[0,a]$, the derivative of the upper is negative on $[a,b]$ and the upper is negative on $[b,5.318^2/4]$. To check each sign, substitute $t=A+(B-A)w$ and write the resulting degree-$d$ polynomial as $\sum q_jw^j$. Test all Bernstein coefficients $\sum_{j\le l}q_j\binom lj/\binom dj$. Their common strict sign suffices because the basis is nonnegative and sums to one. All fifteen checks succeed on the full indicated intervals without subdivision.
+
+\unit{Three quantities with different sharpness claims}{limitsapp}
+\topic{The uniform coefficient.}
+Set $c_*=\inf_{\rho,\,k\ge2}g_k(\rho)$. By the two preceding appendices, with $x=j'_{4,1}$,
+\[
+ \frac{17}{20}\le c_*\le \lim_{\rho\downarrow0}g_8(\rho)
+  =\frac{32-x^2}{\sqrt8},\qquad
+ 1.3165015<\frac{32-x^2}{\sqrt8}<1.3165016 .
+\]
+The last two inequalities follow by squaring positive rational bounds. Nothing here identifies $c_*$ with its upper bound. The coefficient valid eventually in $k$ is a different optimization, discussed in Section~\ref{sources}.
+
+\topic{The sharp surplus.}
+The infimum $B$ uses energies above the first positive pair. It is approached along the shrinking-hole sequence with $E=\nu_3$. At a jump the strict counting convention matters. The paired checker record selects \file{sharp\_after\_first} in \file{PlanarAnnulus.Cartesian} (1128), a greatest-lower-bound statement. Strictness at every admissible point is a separate theorem \file{after\_first} (1122). The characterization of approaching sequences is \file{after\_first\_iff} (1134).
+
+\topic{A different minimizing level.}
+At $\rho=1/2$, it is enough to have $N_{1/2}(79/2)\le9$ and $\nu_3(1/2)\le73/10$. In fact
+\[
+ S_{1/2}(\nu_3)-S_{1/2}(79/2)
+ \ge 3-\frac3{16}\frac{73}{10}
+       -\left(9-\frac3{16}\frac{79}{2}\right)=\frac3{80}>\frac1{32}.
+\]
+Showing that a competitor wins at this radius does not locate the transition or establish uniqueness of that competitor.
+
+\topic{Replay.}
+From \file{evidence/}, run \file{python3 -IB check.py} and \file{python3 -IB disk.py}. The first replay covers 1,029 ranks, the cells in Section~\ref{finite} and four negative controls. The second checks the rational disk intervals, their implications and the last arithmetic comparison. The proof of fixed-index convergence in Appendix B is a separate analytic argument.
+
+\credit{The retained study covers 1,467 named declarations in six units, including 97 in the Cartesian supplement. The separate export reports 63,376 declarations including dependencies for its one selected root. The archived Lean and Nanoda checks include a same-host repeat and altered controls. This revision checked source and log consistency and reran finite arithmetic. No new kernel check or independent priority determination is claimed.}
+\end{document}

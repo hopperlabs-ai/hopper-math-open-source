@@ -1,0 +1,273 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-12.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={What integral operations can construct on quartic covering Jacobians},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont INTEGRAL CYCLES\quad / \quad \textbf{G36}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{What integral operations can construct on quartic covering Jacobians}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright What integral operations can construct on quartic covering Jacobians\par}
+\separator
+\kicker{Abstract}
+For a cyclic étale cover of degree four, consider the first homological degree beyond the stable range on its Jacobian. The usual edge and sheet classes generate a lattice of index four in the generic invariant lattice. We prove it remains exactly this lattice when the prescribed operations are allowed on arbitrarily large auxiliary powers. The proof uses a congruence modulo four that is preserved by top-degree extraction, pullback and divided powers.
+\kicker{Scope of the result}
+The obstruction applies even if arbitrary generic integral classes on products of the separate real and Gaussian factors are supplied. On a very general cover it also survives passage through odd-degree isogenies and changes of principal polarization in the sense of Part II. It does not exclude integral algebraic cycles obtained by other methods.
+\kicker{A point to check}
+The lattice used to express the congruence differs from the genuine period lattice. The two have the same oriented volume. Check the factor of two on the diagonal of the differentiated top-degree formula and the genuine lattice inclusion before extracting Gaussian coefficients.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · A congruence preserved on all powers}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · Odd-degree isogenies and detected multidegrees}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · A congruence preserved on all powers}
+Let \(C\to B\) be a connected cyclic étale cover of complex curves of degree four, with generator \(t\). Write \(m=g(B)-1\ge2\), \(n=2m\), \(J=J(C)\) and \(D=C/\langle t^2\rangle\). Work in integral singular homology, with multiplication given by Pontryagin product. On a torus this is exterior multiplication. For positive even degree use \(x^{[k]}=x^k/k!\) in the rational exterior algebra.
+
+In degree \(2m+2\) the calculation one degree beyond the stable range (G03, Part II), §§1--6, gives a lattice \(L\) of explicit cycles inside the generic invariant lattice \(I\) on \(J\), with
+\fitmath{I/L\simeq(\mathbf Z/2)^2 .}
+ We show that allowing the following constructions, even on auxiliary powers of unbounded dimension, gives exactly \(L\) upon return to this degree on one copy.
+
+\subsection{1. Statement and scope}
+
+Use the three abelian subvarieties of \(J\) associated to the trivial character, the order-two character and the Gaussian pair. They are the image of \(J(B)\), the image of the connected Prym of \(D/B\), and the connected Prym \(A\) of \(C/D\). Write \(P\) for the full connected Prym of \(C/B\), and put \(Y=\operatorname{im}(J(D)\to J)\). Thus \(Y\) is the sum of the two real-character subvarieties.
+
+The \textbf{generic invariant space} means the rational invariants of the product of the two symplectic groups on the real characters and the special linear group on the Gaussian pair, acting on a standard space and its dual. On a product use the diagonal action on all copies. The same definition applies to subvarieties supported on subsets of the characters. This space is the rational Hodge space at a very general cover by the powers article (G02, Part I), §§7--8. The arguments below concerning these invariants are fiberwise.
+
+Allow the following inputs.
+
+\begin{itemize}
+\tightlist
+\item
+  Take the Abel curve, the edge bivectors on powers of \(J\), and the canonical sheets \(Y_s\) in \(P\) pushed into \(J\). The edges and the sheet labels are as in the degree calculation (G03, Part II), §1. Include point and fundamental classes of powers of \(J\).
+\item
+  For arbitrary \(a,b\ge0\), allow the images of \textbf{all} integral classes in the generic invariant space on \(Y^a\times A^b\). Include each factor into its own copy of \(J\). This includes products of the three separate character subvarieties, since both real-character subvarieties lie in \(Y\).
+\end{itemize}
+
+The second input is allowed even without an algebraicity hypothesis. It concerns classes on the product before addition to \(J\). There is no input granting arbitrary classes on \(P\).
+
+Use finite integral linear combinations, external products, Pontryagin and intersection products, divided Pontryagin powers of positive-dimensional classes, pushforward and pullback by matrices over \(\mathbf Z[t]\) between powers, projections to individual multidegrees and principal Fourier transforms on any subset of factors. Pullback in homology uses Poincaré duality. One may also use correspondences constructed by these operations, with their usual action by products and projections. Each operation is on classes and is applied in the degrees where it is defined.
+
+\textbf{Theorem.} In \(H_{2m+2}(J,\mathbf Z)\) the classes constructed in this way form precisely \(L\). In particular neither of the two extra classes from the genus-two and quartic addendum (G03, Part III), §6, nor their sum can be constructed. The same equality holds if all inputs are required to be algebraic with integral coefficients.
+
+This is a restriction on the indicated methods. The quotient by all algebraic classes remains undetermined. Taking components of an incidence variety, dividing an image class by its geometric mapping degree, or using another geometric construction can require information beyond these operations on homology.
+
+\subsection{2. A rational splitting with an auxiliary integral basis}
+
+Use the adapted handles of the determinant article (G01, Part I), §1. There is one distinguished symplectic pair and there are \(n\) regular slots. The symplectic partners are slots \(2h-1,2h\). In a slot use \(e_0,\ldots,e_3\) for the four lifted loops. Put
+\fitmath{d=(e_0+e_1+e_2+e_3)/2,\quad u=(e_0-e_1+e_2-e_3)/2,\quad
+ a=e_0-e_2,\quad b=e_1-e_3 .}
+ Write \(w=2u\). On an odd slot put \(\widetilde a=a/2,\ \widetilde b=b/2\). On an even slot put \(\widetilde a=a,\ \widetilde b=b\).
+
+Let \(E_F\) have integral basis the distinguished pair and all the \(d\)\textquotesingle s, \(E_U\) the \(u\)\textquotesingle s, and \(H\) all the \(\widetilde a,\widetilde b\). These give a lattice
+\fitmath{\Lambda=E_F\oplus E_U\oplus H
+                         \subset H_1(J,\mathbf Q).}
+ This is an auxiliary lattice. We keep \(H_1(J,\mathbf Z)\) for every assertion about geometric integrality. The two lattices have the same oriented volume. Indeed, for the intersection form on the curve, the displayed summands are mutually orthogonal and the displayed basis consists of unimodular symplectic pairs. Both symplectic volumes are the one determined by the principal polarization. The deck operator acts as \(1,-1\) on the first two summands and sends \(\widetilde a\) to \(\widetilde b\), \(\widetilde b\) to \(-\widetilde a\).
+
+Denote the three standard homological symplectic bivectors by \(F,U,M\), the sums of first vectors wedged with their partners. In the notation of the quartic comparison (G03, Part III), §6, we have
+\fitmath{F=R/4,\qquad U=V/4,\qquad M=X/2.}
+ In particular the Abel class is \(F+U+M\). Write
+\fitmath{G=\bigwedge_{\nu=1}^{n}(a_\nu-i b_\nu),\qquad
+ \widetilde G=\bigwedge_{\nu=1}^{n}(\widetilde a_\nu-i\widetilde b_\nu),
+ \qquad W_c=\Re(i^c G),\quad \widetilde W_c=\Re(i^c\widetilde G).}
+ Then \(G=2^m\widetilde G\). This power of two will be retained throughout.
+
+\subsection{3. The congruence on powers}
+
+Put \(E=E_F\oplus E_U\). For \(r\) copies define \(F_{pp}\) to be \(F\) on copy \(p\). For \(p\ne q\) define \(F_{pq}\) by summing \(e_p\wedge f_q+e_q\wedge f_p\) over the symplectic pairs \(e,f\) in \(E_F\). Use the same conventions for \(U_{pq},M_{pq}\) and put \(B_{pq}=F_{pq}+U_{pq}\). The subscripts are symmetric. For a symmetric matrix \(T\) of independent variables on and above the diagonal write the finite polynomial
+\fitmath{\Gamma_r(T)=\exp\left(\sum_{p\le q}T_{pq}B_{pq}\right).}
+ Its coefficients are products of divided powers with integral coefficients in the exterior lattice. Take \(\mathcal R_r\) in \(\bigwedge^\bullet(\Lambda^{\oplus r})\) to be the inverse image modulo four of the span of the coefficients of
+\fitmath{\Gamma_r(T),\qquad 2U_{pq}\Gamma_r(T)\quad(p<q),       \qquad(1)}
+ multiplied by arbitrary exterior monomials from \(H^{\oplus r}\). All polynomial coefficient extractions are formal. In particular (1) gives no distinguished term \(2U_{pp}\) on a single copy.
+
+Let \(\mathcal I_r\) be the part of \(\mathcal R_r\) fixed over \(\mathbf C\) by \(\mathrm{GL}(H_i)\), where \(H_i\) is the \(i\)-eigenspace of \(H_{\mathbf C}\). This group acts dually on \(H_{-i}\) via the pairing and trivially on \(E\). Define
+\fitmath{\mathcal K_r=\mathcal I_r+2^{m-1}\mathcal R_r.       \qquad(2)}
+ The general linear group separates contractions from the Gaussian determinants. We need no assertion about invariants of algebraic groups in characteristic two.
+
+\textbf{Lemma 1.} The lattices \(\mathcal K_r\) are preserved under the operations in §1.
+
+\emph{Products and divided powers.} First work with \(\mathcal R_r\). Products of coefficients of \(\Gamma_r\) are integer multiples of coefficients, by the divided binomial identity. A product with two marked factors \(2U_{pq}\) vanishes modulo four. This proves product closure, including external products by placing the copies side by side. The spanning elements in (1), expanded in Gaussian monomials, are homogeneous in the degrees of the individual copies. This gives the multidegree projections.
+
+Every element of positive even degree in a free exterior lattice has integral divided powers. Expand in monomials, whose squares vanish, and group the ordered products of distinct monomials. Consequently the divided powers of such an element modulo four depend only on that element modulo four. For a coefficient of \(\Gamma_r\) with a positive factor \(B_{pq}^{[j]}\), take the divided power on that factor and the ordinary power on the rest. The required identity is
+\fitmath{(B_{pq}^{[j]})^{[k]}
+                 =\frac{(jk)!}{(j!)^k k!}B_{pq}^{[jk]},}
+ with integer coefficient counting partitions into equal blocks. A positive pure Gaussian monomial has square zero. A marked term has every divided power of order at least two zero modulo four. Expansion of a sum proves the assertion for \(\mathcal R_r\).
+
+\emph{Maps between powers.} A matrix of polynomials in \(t\) acts on \(E_F,E_U\) by integer matrices \(A_+,A_-\) congruent modulo two. It acts integrally on \(H\) and commutes with the general linear group above. Under exterior pushforward a diagonal generator \(B_{pp}\) has coefficients on the two diagonal bivectors of target copy \(a\) given by \((A_+)_{ap}^2,(A_-)_{ap}^2\), congruent modulo four. For \(B_{pq}\), \(p\ne q\), they are \(2(A_+)_{ap}(A_+)_{aq},2(A_-)_{ap}(A_-)_{aq}\), again congruent modulo four. On two distinct target copies the coefficients agree modulo two by substitution. Thus each image is a sum of unmarked bivectors and permitted marked terms modulo four. The image of \(2U_{pq}\), \(p\ne q\), has its diagonal coefficients divisible by four. Product and divided power closure prove preservation of \(\mathcal R_r\) under these pushforwards.
+
+\emph{Extracting the top degree.} Let \(\operatorname{top}_p\) extract the coefficient of the oriented top wedge on the \(E\) part of copy \(p\) and discard that part. Let \(b=2m+1\) be the number of symplectic pairs in \(E\). In Laurent polynomials with \(T_{pp}\) inverted set
+\fitmath{S_{jk}=T_{jk}-T_{jp}T_{pk}/T_{pp} \qquad(j,k\ne p).}
+ Then
+\fitmath{\operatorname{top}_p\Gamma_r(T)=T_{pp}^{b}\Gamma_{r-1}(S).       \qquad(3)}
+ Indeed, for each symplectic pair the exponent is \(\sum_{j,k}T_{jk} e_j\wedge f_k\). Complete the product by replacing \(e_p\) by \(e_p+\sum_{j\ne p}T_{jp}e_j/T_{pp}\) and likewise for \(f_p\), with residual matrix \(S\). The term containing both original variables of copy \(p\) supplies \(T_{pp}\). The \(b\) contributions have even degree, giving (3).
+
+For a mark \(2U_{jk}\) with \(p\notin\{j,k\}\) that mark just factors out. For a mark \(2U_{pq}\), assign separate symmetric matrices to the \(F,U\) parts in (3), with powers \(m+1,m\) of the corresponding diagonal entries. Differentiate only the \(U\) matrix in the independent off-diagonal variable \(T_{pq}\) and then set both matrices equal. Multiplication by two gives
+\fitmath{\operatorname{top}_p(2U_{pq}\Gamma_r(T))
+ = -2T_{pp}^{b-1}\left(2T_{pq}U_{qq}
+                 +\sum_{j\ne p,q}T_{jp}U_{jq}\right)\Gamma_{r-1}(S).
+                                                                    \qquad(4)}
+ The diagonal term has the second factor of two from differentiating \(T_{pq}^2\). It vanishes modulo four. Every Laurent coefficient of the right sides of (3) and (4) therefore belongs modulo four to the prescribed span. Comparing coefficients proves the assertion without evaluating variables in any residue ring.
+
+To extract the full top wedge on copy \(p\), extract also the Gaussian top wedge there. This uses ordinary monomial coefficients on the arbitrary Gaussian factors in (1). The equality of oriented volumes in §2 ensures that this operation uses the genuine integral fundamental class.
+
+\emph{Duality and pullbacks.} Let \(Q\) be the principal alternating form, \(Q^\flat(v)=Q(v,-)\), and use the symplectic degree exchange
+\fitmath{\star=(\bigwedge Q^\flat)^{-1}\operatorname{PD}.}
+ On a selected copy \(p\), append a fresh copy \(q\), multiply by the complementary divided power of \(B_{pq}+M_{pq}\), and extract the full top wedge on \(p\). This is \(\star\) up to a sign depending only on the degrees and ordering. Indeed if \(v_\nu\) runs through a symplectic basis, the mixed bivector is \(\sum_\nu v_{\nu,p}\wedge z_{\nu,q}\) with \(Q^\flat z_\nu=-v_\nu^*\). In the divided power the ordered complementary subset contributes once. After \(Q^\flat\) on the output one obtains the signed complementary covector defining Poincaré duality. The reverse exchange is the inverse up to degree signs, as the same complementary subsets show. These kernels belong to \(\mathcal R\) by (1) and divided powers. This proves preservation under the principal Fourier transformations, on fixed degrees or their sum. It also proves preservation under intersection products by transporting exterior products via \(\star\).
+
+For a homomorphism between powers, the adjoint of its degree-one matrix relative to \(Q\) is the transposed matrix with \(t\) replaced by \(t^{-1}\). In the \(\star\) coordinates its homological pullback is exterior pushforward by that adjoint, since the pullback on cohomology is the exterior power of the transpose. This proves the pullback assertion.
+
+All the operations used for \(\mathcal R\) respect general linear invariance, including full top extraction since the total determinant on the standard and dual spaces is one. Hence they preserve \(\mathcal I\). Products with at least one factor from \(2^{m-1}\mathcal R\) have the same factor \(2^{m-1}\). A divided power of order \(k>0\) of such an element has the factor \(2^{k(m-1)}\) by homogeneity. The divided binomial rule proves closure of (2), finishing the proof of Lemma 1.
+
+\subsection{4. Checking the inputs}
+
+\textbf{Lemma 2.} All the inputs of §1 belong to \(\mathcal K\).
+
+The edge bivectors belong to \(\mathcal I\). On a single copy they are
+\fitmath{F+U+M,\qquad 2F-2U,\qquad F+U-M .}
+ In the middle expression \(2F-2U\equiv2(F+U)\pmod4\). Between distinct copies their real parts are \(B_{pq}\) or \(B_{pq}-2U_{pq}\) according to displacement parity. The Gaussian part is an integral contraction in the auxiliary basis, twisted on one copy by a power of \(t\). Point and fundamental classes follow from the unit and the top divided power of \(F+U+M\).
+
+By the sheet calculation (G06, Part II), §3, after a common cyclic relabeling
+\fitmath{Y_s=4^{m-1}\big((M+U)^{[m]}+(-1)^{m+s}U^{[m]}\big)
+                      +(-1)^m 2^{m-1}\widetilde W_s .             \qquad(5)}
+ The first part is general linear invariant and divisible by four in the auxiliary lattice since \(m\ge2\). The last part is allowed by (2).
+
+\emph{The genuine lattices of \(Y\) and \(A\).} In degree one, intersect the corresponding rational subspaces with the curve lattice. The result for \(Y\) is the distinguished pair and, in each regular slot, the two vectors
+\fitmath{d+u=e_0+e_2,\qquad d-u=e_1+e_3.}
+ For \(A\) it is \(a,b\) in each regular slot. Both are sublattices of the indicated auxiliary lattices. The distinction between the integral direct product \(Y^a\times A^b\) and a quotient by a finite subgroup is important here.
+
+Work with a homogeneous integral invariant on this product, separating the total real and Gaussian degrees by the product decomposition. In the Gaussian space use the torus multiplying both first vectors of a handle by \(z\) and both second vectors by \(z^{-1}\). It commutes with \(t\), is symplectic and has determinant one on \(H_i\). Invariance implies that in Gaussian degree \(2k\) there are exactly \(k\) first vectors in every nonzero coordinate, counted across copies, and odd Gaussian degree is impossible. In auxiliary coordinates each first vector supplies a factor two. More precisely, extraction of any such Gaussian monomial, followed by division by \(2^k\), leaves a genuine integral class on \(Y^a\), invariant under the two symplectic groups. This follows coefficient by coefficient from the diagonal Gaussian basis change and independence of the group actions.
+
+\emph{The real part on all powers of \(Y\).} We prove that every integral invariant of the two symplectic groups on \(Y^a\) belongs to the span of the coefficients of \(\Gamma_a\) modulo four in the auxiliary lattice. Write \(d^*,u^*\) for the auxiliary coordinate covectors of any regular slot in any copy. Both \(d^*+u^*\) and \(d^*-u^*\) take even values on the genuine lattice of \(Y^a\). Thus a coefficient test involving two such covectors and any further auxiliary coordinate covectors is divisible by four.
+
+In degree two, by independence and the invariant alternating pairings of the two symplectic groups, write the invariant as
+\fitmath{\sum_{p\le q}(x_{pq}F_{pq}+y_{pq}U_{pq}).
+                                                                    \qquad(6)}
+ The coefficients are integers by the lattice inclusion. In a regular handle take \(d^*-u^*\) on the first slot in copy \(p\) and \(d^*+u^*\) on the second slot in copy \(q\). Evaluation gives \(x_{pq}-y_{pq}\), also for \(p=q\). Hence (6) reduces to a combination of \(B_{pq}\) modulo four.
+
+In higher positive degree every coefficient is divisible by four. To see this, note first that in each of the two spaces a nonzero coefficient uses equally many first and second vectors of every symplectic pair, counted across all copies. This follows from its diagonal symplectic torus. In particular the degree is even. In degree at least four there are at least two first vectors. Choose two from the same space if possible. If they are in \(E_F\), a permutation of its symplectic pairs makes both regular, since \(m\ge2\). The \(E_U\) pairs are already regular. In the remaining case there is one first vector from each space. Permute the \(E_F\) pairs to put its selected vector on a regular handle different from the selected \(E_U\) handle. These permutations act on all copies simultaneously. By rational invariance they preserve the chosen coefficient up to sign, even though we do not require them to preserve the genuine lattice.
+
+In the resulting coordinate test replace each of the two chosen first covectors by itself minus the other real covector of that slot in that copy. Evaluation is divisible by four. Every term of the expansion except the original one vanishes. A single replacement violates the equal counts forced by the torus. A double replacement does so as well because the two first vectors came from the same space or from different handles. A repeated covector also gives zero. Thus the original coefficient is divisible by four. Degree zero is immediate, proving the real assertion.
+
+\emph{Combining the estimates.} Applying the real assertion after each Gaussian coefficient extraction proves that the class divided by \(2^k\) in the auxiliary lattice belongs to \(\mathcal R\). If \(k<m\), invariance under \(\mathrm{SL}(H_i)\) implies general linear invariance. Indeed the difference of the standard and dual degrees must be a multiple of \(n\) by the center and has absolute value at most \(2k<n\). Thus the scalars act trivially and the original class belongs to \(\mathcal I\). For \(k\ge m\) it belongs to \(2^{m-1}\mathcal R\). This completes Lemma 2.
+
+\subsection{5. Detection on one copy}
+
+In \(\bigwedge^n H\) use two integral coefficient functionals \(\ell_0,\ell_1\). For \(\ell_0\) take the coefficient on all \(\widetilde a\) slots in handle order and subtract the coefficient on both symplectic pairs in the first handle, no pair in the second, and the \(\widetilde a\) pair in every subsequent handle. Order whole pairs in this second test with first member before second. For \(\ell_1\) take the coefficient on all \(\widetilde a\) slots with just the first replaced by \(\widetilde b\). Then
+\fitmath{\ell_c(M^{[m]})=0,\qquad
+            \ell_c(\widetilde W_{c'})=\mathbf1_{c=c'}
+                                 \quad(c,c'=0,1).               \qquad(7)}
+ The first test subtracts two unit coefficients of \(M^{[m]}\). The determinant always uses one vector per slot, so the subtracted term vanishes on both determinants. The remaining coefficients follow from \(1,-i\) in each factor of \(\widetilde G\). The general linear invariants in \(\bigwedge^n H_{\mathbf C}\) are precisely the line of \(M^{[m]}\). Indeed scalar invariance requires \(m\) standard and \(m\) dual entries and the exterior power of the standard representation is irreducible.
+
+For a vector \(x\) in total degree \(n+2\) on one copy, extract the term of real degree two and Gaussian degree \(n\). Apply \(\ell_c\) to the Gaussian part and divide the result by \(2^{m-1}\), obtaining \(v_c(x)\in\bigwedge^2 E_{\mathbf Q}\). Equations (1), (2) and (7) imply
+\fitmath{x\in\mathcal K_1
+           \quad\Longrightarrow\quad
+     v_c(x)\in\mathbf Z(F+U)+4\bigwedge\nolimits^2 E.            \qquad(8)}
+ Indeed the entire general linear invariant contribution is killed, and only the unmarked coefficients of (1) exist on one copy.
+
+The two representatives from the quartic comparison (G03, Part III), §6, are denoted here by \(D_c\) after inclusion into \(J\). That comparison and the full Prym lattice calculation (G06, Part II), §5, give
+\fitmath{D_c=\frac{W_c V+X V^{[m]}
+                   +2X^{[3]}V^{[m-2]}+2(m+c)X^{[2]}V^{[m-1]}}4 ,
+                        \qquad c=0,1 .}
+ They are integral in genuine homology and give a basis of \(I/L\) over \(\mathbf F_2\). Their terms involving only \(X,V\) are general linear invariant. Since \(W_c V/4=2^m\widetilde W_c U\), we find
+\fitmath{v_c(D_{c'})=2\mathbf1_{c=c'}U.              \qquad(9)}
+ The vector \(2U\) violates (8), by looking at a symplectic pair from \(E_F\) and one from \(E_U\). Thus (8) fails for every nonzero sum of the two representatives with coefficients zero or one.
+
+By Lemmas 1 and 2 every constructed class lies in \(\mathcal K\). All constructions preserve the rational generic invariant spaces, since the maps commute with the defining groups, the forms are invariant and the groups preserve the volume. Genuine integrality is preserved by the exterior divided powers, the unimodular principal Fourier transforms and the integral geometric maps. In the degree of the theorem we therefore land in \(I\cap\mathcal K_1\). Conversely each generator of \(L\) is available. These are the divided monomials in the edges, the fundamental class of the image of \(J(B)\), and the sheet classes multiplied by an edge. All are algebraic integrally by the degree calculation (G03, Part II), §1. Thus \(L\subset\mathcal K_1\). Equations (8)--(9) and \(I/L=(\mathbf Z/2)^2\) give
+\fitmath{I\cap\mathcal K_1=L .}
+ This proves the theorem, including the assertion with only algebraic inputs.
+
+\subsection{6. Further consequences and limits}
+
+At a very general member the permitted matrices give \textbf{all homomorphisms between powers of \(J\)}. Indeed a rational Hodge endomorphism of degree one commutes with the generic group, by identifying its tensor with a degree-two Hodge class on the square using the polarization. The two real standard representations are independent and the Gaussian standard and dual are inequivalent for \(n\ge4\). Over \(\mathbf C\) the centralizer therefore has dimension four by Schur\textquotesingle s lemma. The four operators \(1,t,t^2,t^3\) are independent on a regular slot, so they span the rational centralizer. An operator with rational coefficients preserving integral homology must have integer coefficients by evaluation on \(e_0\) of that slot. Faithfulness on degree one proves the assertion for homomorphisms.
+
+All integral generic invariant classes on powers of \(J\) in multidegrees satisfying \(\sum_i\min(\alpha_i,2\dim J-\alpha_i)\le 2m\) may also be used as inputs. In particular this includes all curve and divisor classes at a very general member. Indeed the low-degree result (G03, Part I), §§2--4, supplies them by the same edges, diagonal sheet projections, and degree exchanges. For an algebraic class of positive dimension, divided Pontryagin powers are algebraic integrally by adding unordered tuples of points on each component. The generic ordering degree is the factorial and the homology of the target is torsion free. Signed sums are handled by the divided binomial identity. Principal Fourier kernels and integral degree projectors on these Jacobians are algebraic by the Poincaré divided powers as in §2 of that result.
+
+There is also a consequence for some individual multidegrees on powers. Let \(|\alpha|=n+2\) and suppose the multinomial coefficient
+\fitmath{\frac{(n+2)!}{\prod_i\alpha_i!}}
+ is odd. On that multidegree the constructions give exactly the corresponding lattice \(L_\alpha\) of the degree calculation. Indeed the projections of the diagonal images of \(D_0,D_1\) generate \(I_\alpha/L_\alpha\) by the quartic comparison. The addition map sends each such projected image to the displayed multinomial multiple of the original class. This follows on a decomposable exterior vector by counting the assignments of its slots to factors and then adding back, in the original wedge order. All generators of \(L_\alpha\) are constructed, so their images under addition land in \(L\). The one-copy theorem rules out either extra generator and their sum whenever the multiplier is odd.
+
+The proof leaves open the effect of other methods in the even-multinomial multidegrees and the cycle class map for unrestricted algebraic cycles. In particular (8) is a necessary condition for this family of constructions. It gives no general obstruction to integral algebraicity.
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · Odd-degree isogenies and detected multidegrees}
+\subsection{1. Passing to odd-degree isogenous auxiliary varieties}
+
+The argument has a consequence for constructions on abelian varieties that are not literally powers of \(J\). Write \(\mathcal O=\mathbb Z_{(2)}\). Assume the cover is very general so the homomorphism calculation of Part I, §6 applies.
+
+\textbf{Corollary.} Permit at any stage an auxiliary abelian variety \(A\) equipped with an odd-degree isogeny \(f:J^r\to A\). Allow transport by this isogeny in either direction, homomorphisms between such auxiliary varieties, the ordinary product operations of Part I, projections by degrees on product factors, and degree exchange for any chosen principal polarization on an auxiliary variety. Transported inputs are those of Part I. Allow coefficients in \(\mathcal O\) at intermediate stages. If the result on \(J\) in degree \(2m+2\) is genuinely integral, it belongs to \(L\).
+
+To prove this, identify rational homology by \(f_*\). On the first homology lattices it is an isomorphism over \(\mathcal O\), since its determinant has absolute value \(\deg f\). The same holds on the exterior algebra. If \(b\) is a positive odd integer killing the kernel of \(f\), multiplication by \(b\) on \(J^r\) descends to \(g:A\to J^r\) with \(gf=[b]\) and \(fg=[b]\). Therefore rational inverses of the marked isogenies lie in the homomorphism groups tensored with \(\mathcal O\). A homomorphism \(A\to A'\) transported to the marked Jacobian powers is an \(\mathcal O[t]\)-matrix on \(H_1\). Part I, §3 applies to these matrices as well. For instance the two evaluations at \(t=1,-1\) are still congruent modulo two and their squares agree modulo four. The divided power identities remain valid over this localization.
+
+Pushforward on homology respects exterior products. Pullback transported by \(f_*\) is determined by Poincaré duality. Under the change of basis the oriented volume is multiplied by the odd unit \(\deg f\). Thus the transported duality differs from duality in the chosen coordinates only by an odd unit and ordinary transpose. The same observation accounts for intersection and top extraction. Decompositions into product factors can use the direct product of the chosen markings. Any two markings differ by an invertible homomorphism matrix over \(\mathcal O\), with inverse also over \(\mathcal O\), so the preserved lattice is independent of that choice.
+
+In fact an arbitrary product decomposition of a marked \(A\) admits separate markings of its factors. By Part I, §6 the transported idempotents are matrices over \(R=\mathcal O[t]/(t^4-1)\). This ring is local. It is finite integral over \(\mathcal O\), and its reduction modulo two has the single maximal ideal generated by \(t-1\). Thus a product projector splits \(R^r\) as a sum of finite free modules, since finite projective modules over a local ring are free. Bases of the summands put all product projectors in coordinate form by a single matrix in \(\mathrm{GL}_r(R)\). Composing its block columns with \(f\) gives homomorphisms to the corresponding factors with inverses over \(\mathcal O\), using the projected rows of the inverse matrix and the localized inverse of \(f\). Clear odd denominators in each direction. The two composites are multiplication by an odd integer, so each forward map is an isogeny of odd degree. This justifies the use of separate degree projections even when only the original marking was supplied.
+
+More explicitly, if \(\lambda_A\) is a principal polarization and \(\lambda_0\) the product principal polarization of \(J^r\), then
+\fitmath{b_A=\lambda_0^{-1} f^\vee\lambda_A f}
+ is an endomorphism of \(J^r\) of odd degree. Its inverse again has odd denominator. In the transported coordinates the alternating form of \(\lambda_A\) is the product form with \(b_A\) applied to the first argument. The degree exchange defined using that form is therefore the product degree exchange followed by the exterior action of \(b_A^{-1}\), up to the odd volume factor and the fixed degree signs. Both transformations preserve \(\mathcal K_r\otimes\mathcal O\) by Part I. This accounts in particular for polarizations that have no direct product description on \(A\).
+
+These operations also preserve the rational generic invariant space under transport. It follows that the result belongs to
+\fitmath{(I\cap\mathcal K_1)\otimes\mathcal O=L\otimes\mathcal O.}
+ Here the equality of the intersection after localization follows by exactness, taking both lattices inside the common rational exterior space. If the result is integral, it lies in \(I\), and an odd multiple lies in \(L\). Since \(I/L\) is killed by two it already lies in \(L\). Every element of \(L\) was available before the enlargement of operations.
+
+This corollary does not allow arbitrary new cycles on the auxiliary varieties. A genuinely new input could already encode a missing class after transport. It also gives no license to divide an image cycle by an even generic degree.
+
+\subsection{2. Which diagonal multidegrees are detected?}
+
+For \(\sum_i\alpha_i=2m+2\), the obstruction from the addition map in Part I, §6 survives exactly when binary addition of the \(\alpha_i\) has no carries. This statement concerns that particular detection map. Indeed the two projected extra generators return under addition as the same two classes multiplied by the multinomial coefficient. Legendre\textquotesingle s elementary factorial formula gives its valuation
+\fitmath{\sum_i s_2(\alpha_i)-s_2(2m+2)}
+ where \(s_2(k)\) counts nonzero binary digits. Each binary carry reduces this count by one. If a carry occurs the coefficients are even and this particular map kills the two residue classes. With no carries the map is injective on their span, also after the enlargement in §1.
+
+In \(r\) ordered factors, allowing zero degrees, precisely \(r^{s_2(2m+2)}\) multidegrees pass this test. Each nonzero digit chooses its factor independently. If all factors must occur, inclusion and exclusion gives
+\fitmath{\sum_{j=0}^r(-1)^j\binom rj(r-j)^{s_2(2m+2)}.}
+ For instance \(m=2\) gives the digits 2 and 4. On two copies the positive multidegrees \((2,4)\) and \((4,2)\) are detected. In degree \((3,3)\) the addition multiplier is twenty, so the method supplies no conclusion there.
+\end{document}

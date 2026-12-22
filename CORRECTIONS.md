@@ -11,6 +11,15 @@ We publish early so others can inspect the evidence. We may independently redisc
 
 We record substantive changes here, with links to the affected versions. A correction should explain what changed and whether it affects the statement, proof or attribution. Preserve the earlier edition and publish any replacement under a new version.
 
+## Working collection
+
+[Edition 1](releases/2026-12-21/v2/README.md) was posted on 21 December 2026 as working papers, companion studies and open questions. Quote the code and dated path when reporting a correction. Preserve the cited files and record any replacement under a new version with a description of the affected claim.
+
+- M019 uses the weighted correction. M021 and M022 flag the group filter and the short landmark scan for further checks.
+- M024 uses the two-block cyclic construction with threshold 20r + 10. Its worked checks do not establish the all-order statement.
+- X21, X24 and X27 flag the remaining extension directions, scaling and selector bounds respectively. The review notes distinguish the calculations from their interpretations.
+- M020 is retained for comparison with M020-B. The original six published preprints remain separate dated records. This collection does not certify a solution to a Millennium Prize Problem.
+
 ## Release history
 
 **2026-12-21 · Scheduling model 1.0.1.** The [original interactive tour](releases/2026-12-21/v1/width/) could stop before the first chapter when a browser reported a frame timestamp just before the click. The [corrected model and downloads](visualizations/width/v1.0.1/) start at zero in that case. The paper, formal proof, calculations, examples, film, credits and dates are unchanged. The catalog keeps the original study and records the four updated files under `visualizationUpdates`.

@@ -1,0 +1,679 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-08.md for review status.
+\newcommand{\ArticleTitle}{Small probabilities in completely mixed win–lose games}
+\newcommand{\RunningTitle}{Patience in win–lose games}
+\newcommand{\SeriesLabel}{GAME THEORY  /  MATRIX GAMES}
+\newcommand{\ArticleAbstract}{Given a binary invertible matrix of order \(m\ge2\) whose inverse has an entry of magnitude \(T\), we construct a binary zero-sum game of order \(m+2\) in which each player has a unique optimal strategy, every action has positive probability, and some action for each player has probability at most \(1/(2T+3)\). The construction runs in time polynomial in the matrix order. Conversely, a basic optimal strategy with a small positive probability yields a sign game of small positive value. In particular the worst necessary patience at order \(m\) can be more than doubled in a completely mixed game at order \(m+2\). A separate all-orders determinant construction supplies an asymptotic application.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M029-D \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\ones}{\mathbf1}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pat}{\operatorname{pat}}
+\newcommand{\R}{\mathbb R}
+\section{A transfer with two additional actions}
+
+In a two-player zero-sum game with payoff matrix \(A\), the row
+player maximizes \(x^\tr A y\) and the column player minimizes it.
+Both strategies are probability vectors. Call \(A\) binary when its
+entries belong to \(\{0,1\}\), and a sign matrix when they belong
+to \(\{-1,1\}\). A positive affine change of the payoffs preserves
+all optimal strategies.
+
+The \emph{patience} of a strategy is the reciprocal of its smallest
+positive probability \cite{HIJPT}. The necessary patience of a
+player is the minimum of this number over the player's optimal
+strategies. The minimum exists, for instance by considering each
+possible support and maximizing the smallest coordinate there.
+Let \(\tau(d)\) be the largest necessary patience for the row player
+over binary square games of order \(d\). Write \(\Pi(d)\) for the
+largest of the smaller of the two players' patiences over binary
+games of order \(d\) in which each has a unique optimal strategy
+of full support. We call such games completely mixed. Clearly
+\(\Pi(d)\le\tau(d)\). Taking \(J-A^\tr\), where \(J\) is all ones,
+exchanges the two roles for the one-player maximum.
+
+\begin{theorem}[Constructive transfer]\label{th:transfer}
+If \(W\) is invertible and binary of order \(m\), put
+\(T=\max_{i,j}|(W^{-1})_{ij}|\).
+For every \(d\ge m+2\) one can construct a completely mixed binary
+game of order \(d\) where both players have patience at least \(2T+3\)
+when \(m\ge2\). For \(m=1\) the guarantee is \(T+2\).
+The construction is polynomial in \(d\) in the rational bit model.
+\end{theorem}
+
+A second transfer starts directly from a game.
+\begin{theorem}[Two additional actions]\label{th:double}
+For all \(d\ge1\),
+\[
+                  \Pi(d+2)\ge 2\tau(d)+1 .
+\]
+In particular both players in the new game face the lower bound
+even if the original obstruction occurs for just one player in
+a game with many optimal strategies. Given the original game, the
+construction is polynomial in its order and gives at least twice
+the necessary row patience of that game, plus one.
+\end{theorem}
+
+\plate{\headnote{The intermediate quantity}
+A small positive value can be certified by two different strategies
+that need not form an equilibrium. First extract a completely mixed
+subgame of the same value. A negative entry then determines a row
+and column to append. These force one small probability on each side.}
+
+\subsection{What is inherited}
+
+Shapley and Snow \cite{SS} describe the basic solutions of matrix
+games. Completely mixed subgames of the same value also occur in
+the literature under the name of completely mixed value kernels
+\cite{AO}. We recall a reduction because a choice of support
+alone can leave dependent rows. We use only equality of values
+with the original game. Extending the final strategies by zeros
+need not preserve optimality against the discarded actions.
+
+Hansen, Ibsen-Jensen, Podolskii and Tsigaridas \cite{HIJPT}
+relate ill-conditioned matrices to patience through a switching
+argument. Their Proposition~19 adds one action to a sign game using
+a zero off-diagonal block, giving three payoff levels. Their
+Proposition~14 and Corollary~15 give a general conversion to binary
+payoffs by doubling the order. They also give a separate,
+fully explicit construction at powers of two. Our first theorem
+uses a two-sided certificate for the game value and then a sign border
+with no zero entries. The polynomial claim concerns computing the
+whole matrix in time polynomial in its order. The stronger question
+of computing individual entries in time polynomial in the logarithm
+of that order is left open here.
+
+Theorems~\ref{th:transfer} and \ref{th:double} are finite statements.
+They are independent of the all-orders asymptotic estimate in our
+companion preprint \cite{Mixed}. Section~\ref{sec:asym} separates
+the consequence using that estimate from the one using only
+Alon and V\~u \cite{AV}.
+
+\section{Turning a positive value into two probabilities}
+
+\begin{lemma}[Restricting the support]\label{lem:restrict}
+A sign game \(A\) with value \(c>0\) has a square nonsingular
+submatrix \(C\) such that \(C^{-1}\ones\) and \(\ones^\tr C^{-1}\)
+are strictly positive and each has sum \(1/c\). It can be found
+in polynomial time.
+\end{lemma}
+\begin{proof}
+Take an optimal pair \(x,y\) and restrict to their positive supports.
+In the resulting, possibly rectangular, matrix \(M\), all played
+rows and columns are tight. In restricted coordinates
+\[
+       M y=c\ones,\qquad x^\tr M=c\ones^\tr,\qquad
+       x>0,\quad y>0 .
+\]
+If the rows are linearly dependent, take \(h\ne0\) with \(h^\tr M=0\).
+Then \(h^\tr\ones=0\) by the first equality and \(c>0\). Move
+\(x\) along \(h\) up to a first zero coordinate, retain the
+remaining positive coordinates and discard the corresponding
+zero rows. Both equalities persist on the restricted matrix.
+Carry out the dual operation if the columns are dependent.
+After each operation test both sides again. The total number of
+rows and columns decreases, so we arrive at a square invertible
+\(C\). Its scaled inverse sums are exactly the two positive
+strategies, since both sums of probabilities are one.
+
+For a bit complexity implementation, solve the original matrix
+game by rational linear programming. At a reduction of the rows
+one may take a vertex of
+\[
+             \{z\ge0:M^\tr z=c\ones\}.
+\]
+This is a polytope, since multiplying the equations by the current
+\(y\) gives \(\ones^\tr z=1\). The rows on a vertex support are
+independent by the perturbation just described. The dual step
+uses the analogous polytope. A vertex can be selected by successive
+coordinate optimization. All programs use submatrices of the
+original matrix and the same rational \(c\). Determinant bounds
+for basic solutions give polynomial bit lengths, also for \(c\).
+The number of reductions and optimizations is polynomial. Here
+we use the usual polynomial-time solvability of rational linear
+programming \cite{AS}.
+\end{proof}
+
+\begin{lemma}[One extra row and column]\label{lem:border}
+Suppose \(0<c<1\) and \(C\) satisfies Lemma~\ref{lem:restrict}.
+There is a completely mixed binary game of order \(\dim C+1\)
+in which each player has an action of probability exactly
+\(1/(1/c+2)\). The game can be padded to any higher order while
+preserving complete mixing and only decreasing these probabilities.
+\end{lemma}
+\begin{proof}
+Write \(z=C^{-1}\ones\), \(w^\tr=\ones^\tr C^{-1}\), and
+\(R=\ones^\tr z=1/c\). There is a negative entry \(C_{ij}\),
+since an all-ones matrix would give value one. Form
+\begin{equation}\label{eq:augment}
+            E=\begin{pmatrix}
+                C&-Ce_j\\
+              -e_i^\tr C&1
+              \end{pmatrix}.
+\end{equation}
+The Schur complement is \(1-C_{ij}=2\). Direct multiplication gives
+\[
+ E^{-1}\ones=\binom{z+e_j}{1},\qquad
+ \ones^\tr E^{-1}=(w^\tr+e_i^\tr,\ 1).
+\]
+For example, the bottom equation for the right vector reads
+\(-1-C_{ij}+1=1\). Both vectors are positive with sum \(R+2\).
+After normalization they equalize every action, with game value
+\(1/(R+2)\). Each is the unique optimum. Against a strictly
+positive optimal opponent, all the opponent's pure actions must
+give equality for any other optimum, and \(E\) is nonsingular.
+This proves the asserted probability for the last action.
+
+The binary matrix \(H=(J+E)/2\) has the same optimal strategies
+and value \(v=(1+1/(R+2))/2\). It is nonsingular. Indeed
+\(H a=0\) implies \(a=-(\ones^\tr a)E^{-1}\ones\), and summing
+gives \((1+R+2)\ones^\tr a=0\). Its right and left inverse sums
+are the optimum strategies divided by \(v\). Adjoining an identity
+summand \(I_k\), with zero entries between the two blocks, appends
+\(k\) ones to each inverse-sum vector. Normalizing again gives
+a unique strictly positive pair. Each designated old probability
+becomes
+\begin{equation}\label{eq:pad}
+                     \frac{1}{(R+2)(1+kv)} .
+\end{equation}
+\end{proof}
+
+\section{A computable certificate of small value}
+
+For a vector \(q\), write \(D(q)\) for its diagonal matrix.
+Take the sign of zero to be \(+1\). We distinguish between
+a certificate of the game value's \emph{range} and a pair of
+equilibrium strategies. Only the former is needed for the next step.
+
+\begin{lemma}[A bounded witness]\label{lem:column}
+Let \(B\) be a sign matrix with inverse \(G\). For any nonzero
+column \(h\) of the appropriate length with
+\(\|h\|_\infty\le1\) set \(t=\|Gh\|_1\).
+There are diagonal sign matrices such that the switched game
+\(A\) has value \(0<c\le1/t\). They can be computed from \(G,h\)
+by two matrix-vector calculations.
+\end{lemma}
+\begin{proof}
+Choose
+\[
+ u=\sgn(Gh),\qquad v=\sgn(G^\tr u),\qquad
+ A=D(v) B D(u).
+\]
+Define the nonnegative vectors
+\[
+       p^\tr=u^\tr G D(v),\qquad q=D(u)Gh .
+\]
+Their sums are \(s=\|G^\tr u\|_1\ge u^\tr Gh=t\) and \(t\).
+Directly,
+\[
+          p^\tr A=\ones^\tr,\qquad A q=D(v)h\le\ones .
+\]
+The row strategy \(p/s\) guarantees \(1/s>0\).
+The column strategy \(q/t\) caps the payoff at \(1/t\).
+Thus \(1/s\le c\le1/t\). No equality between the two bounds
+is needed. A single column of the inverse corresponds to \(h=e_j\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:transfer}]
+With \(F=W^{-1}\), set
+\begin{align}
+ B&=\begin{pmatrix}1&\ones^\tr\\\ones&J-2W\end{pmatrix},
+ &
+ G=B^{-1}
+ &=\begin{pmatrix}
+  1-\tfrac12\ones^\tr F\ones&\tfrac12\ones^\tr F\\
+  \tfrac12 F\ones&-\tfrac12 F
+ \end{pmatrix}.\label{eq:normal}
+\end{align}
+Suppose first that \(T>1\). Let \(z=F e_j\) have
+\(|z_i|=T\). We claim that the total negative mass
+\(N_-=\sum_{z_k<0}(-z_k)\) is at least \(T\).
+This is immediate if \(z_i<0\). If \(z_i>1\), column \(i\) of
+\(W\) must have a one somewhere other than row \(j\). Otherwise
+this nonzero column would be \(e_j\), forcing \(z=e_i\).
+In that other row, \(Wz=e_j\) gives a vanishing sum of selected
+coordinates including \(z_i\), which requires at least \(T\) in
+negative mass.
+
+Use the bounded witness \(h=(1,(\ones-2e_j)^\tr)^\tr\) in
+Lemma~\ref{lem:column}. By \eqref{eq:normal},
+\[
+        Gh=\binom{1-\ones^\tr z}{z},\qquad
+        t=|1-\ones^\tr z|+\|z\|_1\ge 1+2N_-\ge1+2T .
+\]
+The switched game has value \(0<c<1\) and order \(m+1\).
+Applying Lemmas~\ref{lem:restrict} and \ref{lem:border} gives
+both patiences at least \(2T+3\), with padding to order \(d\).
+
+If \(T\le1\) and \(m\ge2\), instead take the fixed binary matrix
+\(\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\).
+Its second inverse column is \((-1,1)^\tr\). The very same
+calculation gives \(t=3\) and hence patience at least five at
+all orders \(d\ge4\). For \(m=1\), use the identity game of order
+\(d\ge3\). The only algorithmic step beyond rational matrix
+operations is polynomial-time linear programming.
+\end{proof}
+
+\subsection{An example with strict inequality}
+
+For a small case the two witnesses for the range can miss the
+exact value quite substantially. Consider
+\[
+ W=\begin{pmatrix}
+ 0&1&0&1&1\\
+ 1&0&1&1&0\\
+ 0&1&1&0&0\\
+ 1&1&0&0&0\\
+ 1&0&0&0&0
+ \end{pmatrix}.
+\]
+The largest absolute inverse entry is 3. The maximum column
+norm \(t\) of the bordered inverse is 5. To illustrate the simpler
+single-column certificate, use \(h=e_j\) for the last such column
+in Lemma~\ref{lem:column}. This gives a game of value \(1/15\).
+The following order-seven binary game results from
+\eqref{eq:augment} and the affine change of payoffs.
+\[
+ H=\begin{pmatrix}
+ 0&1&0&1&0&1&1\\
+ 1&0&0&0&0&1&0\\
+ 0&0&0&0&1&1&1\\
+ 1&0&0&1&1&0&0\\
+ 0&0&1&1&0&1&1\\
+ 1&1&1&0&0&0&0\\
+ 1&0&1&0&1&0&1
+ \end{pmatrix},
+ \qquad
+ x=y=\frac1{17}\begin{pmatrix}4\\1\\1\\2\\3\\5\\1\end{pmatrix}.
+\]
+Both payoff vectors are constant \(9/17\). The last coordinate
+is \(1/17\) for each player. In this example the last step
+is especially transparent since the displayed matrix is symmetric.
+
+\section{A converse from a basic strategy}
+
+Let \(M(n)\) be the largest reciprocal of a strictly positive
+value of a square sign game of order at most \(n\). Using a
+range of orders allows a reduction of the support. If \(G\)
+is square, set
+\[
+       \sigma(G)=\max_{u,v\in\{-1,1\}^{\dim G}} u^\tr G v
+               =\max_{v\in\{-1,1\}^{\dim G}}\|Gv\|_1 .
+\]
+This is the switching maximum from \cite{HIJPT}, equivalently
+the norm from \(\ell_\infty\) to \(\ell_1\).
+
+\begin{proposition}\label{prop:switch}
+One has
+\[
+   M(n)=\max\{\sigma(B^{-1}): B\text{ invertible sign},
+                                      \ \dim B\le n\}.
+\]
+For \(n\ge2\), \(\Pi(n+1)\ge M(n)+2\).
+\end{proposition}
+\begin{proof}
+If \(u,v\) maximize the expression for \(G=B^{-1}\), the
+inverse \(D(u)G D(v)\) of the switched game has all its row
+and column sums nonnegative. Otherwise flipping a single sign
+increases the objective. The common total \(\sigma(G)\) is
+positive. On dividing each vector of sums by this total we get
+two strategies that equalize all pure actions, with value
+\(1/\sigma(G)\). For the reverse comparison, take the submatrix
+in Lemma~\ref{lem:restrict} for a game with reciprocal value
+\(M(n)\). Its inverse has total sum \(M(n)\), so choosing both
+sign vectors all positive proves the inequality in the other
+direction. Apply Lemma~\ref{lem:border} at an extremum when
+\(M(n)>1\). For \(M(n)=1\) use \(I_{n+1}\).
+\end{proof}
+
+An explicit calculation for the sign border in \eqref{eq:normal}
+will be useful. For binary columns \(a,b\),
+\begin{equation}\label{eq:subset}
+   (1,\ones^\tr-2a^\tr)\,G
+               \binom{1}{\ones-2b}
+          =1-2a^\tr W^{-1}b.
+\end{equation}
+Changing the global sign of either vector is allowed. Whenever we exhibit a pair \(u,v\) of sign vectors with
+\(u^\tr Gv>1\), Lemma~\ref{lem:column} with \(h=v\) converts it
+directly into a game of value at most \(1/(u^\tr Gv)\), since
+\(\|Gv\|_1\ge u^\tr Gv\). This conversion does not require an
+optimizer of the switching problem.
+
+\begin{lemma}[Replacing one payoff row]\label{lem:reverse}
+For every binary game of order \(d\) and positive value there is
+a basic optimal row strategy \(x\). For each such strategy obtained
+from the scaled covering program below, and each \(x_i>0\),
+\[
+                         M(d+1)\ge 2/x_i-1 .
+\]
+\end{lemma}
+\begin{proof}
+If \(A\) is the payoff matrix and \(v>0\) its value, consider
+\[
+      \min\ \ones^\tr z
+      \quad\text{subject to}\quad A^\tr z\ge\ones,\quad z\ge0 .
+\]
+The optimum is \(1/v\) by scaling in both directions. Choose an
+optimal vertex and discard its zero coordinates, leaving \(m\)
+coordinates. Some \(m\) tight column constraints form an invertible
+binary matrix \(B\) on those rows. Otherwise one could move
+slightly in both directions while preserving the tight constraints
+and positivity on the support, contradicting extremality.
+Now \(z^\tr B=\ones^\tr\) and \(x=z/(\ones^\tr z)\) on the support.
+
+Write \(b_i^\tr\) for row \(i\) of \(B\). Replace that row by
+\(\ones^\tr\) to obtain \(W\). Expanding the new row as
+\(z^\tr B\) shows \(\det W=z_i\det B\ne0\).
+Multiplying the same equality by \(W^{-1}\) yields
+\[
+       z_i b_i^\tr W^{-1}
+                = e_i^\tr-\sum_{k\ne i}z_k e_k^\tr .
+\]
+Using the complement of one coordinate now gives
+\[
+  1-2 b_i^\tr W^{-1}(\ones-e_i)
+        =1+2\frac{\sum_{k\ne i}z_k}{z_i}
+        =\frac{2}{x_i}-1 .
+\]
+This is a choice in \eqref{eq:subset} at order \(m+1\le d+1\).
+Proposition~\ref{prop:switch} proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:double}]
+Take a game attaining \(\tau(d)\). If the value is zero, every
+row strategy is optimal by nonnegativity of the payoffs, and
+\(\tau(d)=1\) in this case. Otherwise the smallest positive
+coordinate of a basic optimum is at most \(1/\tau(d)\).
+By Lemma~\ref{lem:reverse}, \(2\tau(d)-1\le M(d+1)\), which
+holds also in the zero case. Proposition~\ref{prop:switch} gives
+\(\Pi(d+2)\ge M(d+1)+2\), as required.
+
+For an algorithm given a particular game of positive value, compute
+one optimal covering vertex. If \(x_i<1\) is its smallest positive
+coordinate, the last display of Lemma~\ref{lem:reverse} supplies
+an explicit sign pair by \eqref{eq:subset}. Use the conversion
+just described, then Lemmas~\ref{lem:restrict} and \ref{lem:border}.
+The two new patiences are at least \(2/x_i+1\), so this suffices
+without having to minimize patience over all optima. For value zero
+or a pure optimal vertex take the identity game of order \(d+2\).
+\end{proof}
+
+\section{Consequences for large games}\label{sec:asym}
+
+Use logarithms to base two and set \(H_d=\tfrac12d\log_2 d\).
+For convenience write \(B_d=(d+1)^{(d+1)/2}2^{-d}\).
+
+\begin{corollary}\label{cor:asym}
+Using the inverse estimate in the companion paper \cite{Mixed},
+one has, for all sufficiently large \(d\),
+\[
+ H_d-d-O(d^{80/99}\log d)\ \le\ \log_2\Pi(d)
+       \ \le\ \log_2\tau(d)\ \le\ H_d-d+O(\log d).
+\]
+Without that input, the finite transfer and the general-order
+construction in \cite{AV} give the unconditional lower bound
+\(H_d-2d-o(d)\) on \(\log_2\Pi(d)\).
+\end{corollary}
+\begin{proof}
+For the lower bounds use Theorem~\ref{th:transfer} on a binary
+matrix of order \(d-2\). The estimate from \cite{Mixed} is its
+binary inverse bound with the balanced-tree refinement. The change
+by two in dimension costs \(O(\log d)\) in the target exponent.
+The alternative input is the first part of the Main Theorem
+of \cite{AV}.
+
+For the upper bound take the basic solution in
+Lemma~\ref{lem:reverse}. The zero-value case again gives patience
+one. On its support we have \(z^\tr=\ones^\tr B^{-1}\).
+Each nonzero coordinate has magnitude at least \(1/|\det B|\).
+Therefore
+\[
+  \frac1{x_i}\le |\det B|\,\ones^\tr B^{-1}\ones
+       =\left|\det\begin{pmatrix}0&\ones^\tr\\\ones&B\end{pmatrix}\right|
+       \le B_{d+1}.
+\]
+The final inequality pads the last binary matrix by an identity,
+borders it by ones, and replaces its old block \(D\) by \(J-2D\).
+Subtract the first row from all other rows and apply Hadamard's
+inequality. This is the upper bound of \cite[Proposition 1]{HIJPT}.
+Taking logarithms completes the proof.
+\end{proof}
+
+\begin{remark}
+The worst necessary patience and the smaller of two forced
+patiences are distinct optimization problems. A single equilibrium
+with a tiny coordinate does not suffice for the former. The
+construction achieves the lower bounds with a unique full-support
+equilibrium, while the upper bound needs only one well-chosen
+optimal strategy. The result concerns exact optimal play. No
+corresponding lower bound for approximate optimality is claimed.
+\end{remark}
+
+\section{Exact checks}
+
+Four exact checks accompany the algebra. All payoffs
+are integers and all derived probabilities are reduced fractions.
+The scripts require only the Python standard library.
+
+\subsection{The positive-value construction}
+
+For a first test using a single inverse column,
+\texttt{evidence/saddle.py} takes all invertible binary
+matrices of orders one through three and eight further examples
+of orders four and five. It constructs the sign witnesses for
+each, checks both inequalities on the exact value and exhaustively
+compares the switching maximum at these small sizes. Basic primal
+and dual solutions are enumerated through their active square
+submatrices, with every off-support inequality tested. Averaging
+the distinct solutions gives an input to the reduction that can
+have redundant support.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Check or event&Count\\
+\midrule
+Invertible input matrices&189\\
+Multiple optima found in an intermediate game&83\\
+Individual dependence eliminations&171\\
+Cases with intermediate value one&47\\
+Binary outputs checked at two target orders&284\\
+Wrong signs in the new corner rejected&284\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the 47 cases with value one the identity game suffices for the
+single-column bound. The stronger bound for small \(T\) uses the
+order-four construction below. The remaining 142 cases each give two explicit outputs.
+For each output the script checks invertibility, strict positivity,
+the two full payoff equations and the exact probability in
+\eqref{eq:pad}. Changing the new corner from \(+1\) to \(-1\)
+makes the Schur complement vanish. A separate repeated-action
+example requires four dependence eliminations and gives designated
+probability \(1/11\) after padding.
+
+\subsection{General witnesses and large entries}
+
+The file \texttt{evidence/constructive.py} checks
+Lemma~\ref{lem:column} on 17,964 nonzero signed vectors with
+zeros allowed and 189 further rational vectors. It tests the
+special witness in the proof of Theorem~\ref{th:transfer} on the
+same 189 inputs, with 143 games obtained by bordering and 46
+intermediate values equal to one. All eight order-four and
+order-five inputs with \(T>1\) meet the bound \(2T+3\). A separate
+run with the fixed triangular binary input of order two gives
+forced probability \(1/5\) in the base case for \(T\le1\).
+
+The independent program \texttt{evidence/four.py} computes
+cofactors of all 65,536 binary matrices of order four. Of 22,560
+invertible inputs, 2,688 have \(T>1\), always \(T=2\). The
+bounded witness has norm \(t=5\) in 1,536 cases and \(t=7\) in
+the other 1,152. Thus the intermediate inequality \(t\ge1+2T\)
+can be exact. This enumeration concerns the certificate and
+does not assert optimality of the resulting game.
+
+\subsection{The converse}
+
+The program \texttt{evidence/reverse.py} examines all binary games
+of order at most three, including those of value zero. It uses the
+rational matrix utilities of the preceding script. For every
+optimal active basis found it replaces the row of a smallest
+positive strategy coordinate, evaluates \eqref{eq:subset} in
+both representations and checks the switched norm by enumeration.
+Two choices of tight columns for the same strategy may give
+different bases.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Order&Games&Positive value&Optimal bases&Largest \(1/x_i\)\\
+\midrule
+1&2&1&1&1\\
+2&16&9&18&2\\
+3&512&343&948&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column concerns the enumerated vertices. In general
+a mixture can lower the necessary patience. The finite calculations
+test the constructions and the direction of the inequalities.
+Neither the bit complexity statement nor the asymptotic input
+is inferred from the tables.
+
+\section{Further questions}
+
+The reverse comparison uses one border to pass to a sign game
+and a second to force the small probability. It would be useful
+to know the sharp relation at a fixed order between \(M(d)\),
+\(\Pi(d)\) and \(\tau(d)\). Another question is whether one can
+recover the full switching maximum's guarantee by a polynomial-time
+construction of a game, without computing that maximum. The
+one-column bound already suffices for Corollary~\ref{cor:asym}.
+
+\begin{thebibliography}{99}
+\bibitem{HIJPT}
+K. A. Hansen, R. Ibsen-Jensen, V. V. Podolskii and E. Tsigaridas.
+\href{https://doi.org/10.1016/j.dam.2013.05.008}{Patience of matrix
+games}. \emph{Discrete Applied Mathematics} (2013).
+Numbering follows \href{https://arxiv.org/abs/1206.1751}{arXiv:1206.1751}.
+
+\bibitem{SS}
+L. S. Shapley and R. N. Snow. Basic solutions of discrete games.
+In \emph{Contributions to the Theory of Games}, Annals of
+Mathematics Studies 24 (1950), 27--35.
+
+\bibitem{AO}
+K. Avrachenkov and A. Varava.
+\href{https://www-sop.inria.fr/members/Konstantin.Avratchenkov/pubs/PiunovWorkshopTemplate.pdf}
+{Completely mixed stochastic games with small unfixed discount
+factor}. See the discussion following Theorem~2 on completely
+mixed kernels and the earlier references there.
+
+\bibitem{AS}
+B. Aspvall and R. E. Stone.
+\href{https://pages.cs.wisc.edu/~cs787-1/AspvallStone.pdf}
+{Khachiyan's linear programming algorithm}.
+\emph{Journal of Algorithms} 1 (1980), 1--13.
+
+\bibitem{AV}
+N. Alon and V. H. V\~u.
+\href{https://web.math.princeton.edu/~nalon/PDFS/av1.pdf}
+{Anti-Hadamard matrices, coin weighing, threshold gates, and
+indecomposable hypergraphs}. \emph{J. Combin. Theory Ser. A}
+79 (1997), 133--160.
+
+\bibitem{Mixed}
+HopperLabs Mathematics. \emph{Consecutive binary determinants
+and large inverse entries in every dimension}. M029-C, private
+preliminary manuscript, 21 December 2026.
+\end{thebibliography}
+
+\end{document}

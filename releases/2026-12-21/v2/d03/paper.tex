@@ -1,0 +1,272 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-06.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Replicated binary tables and their shortest paths}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D03}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Replicated tables}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Replicated binary tables and their shortest paths}{paper}
+\eyebrow{ALGEBRAIC STATISTICS \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{d_2}
+\newcommand{\ds}{d_0}
+\newcommand{\pair}[2]{\left(#1,#2\right)}
+\newcommand{\ct}[1]{\left[#1\right]}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\word}[1]{\texttt{#1}}
+
+\begin{document}
+\color{ink}
+\discoverytitle{Replicated binary tables\\ and their shortest paths}{Selected formal results and written proofs}{Multiply each entry in four prescribed binary margins by \(q\). We show that every resulting table has a canonical multiset of \(q\) layers with the original margins. The distance under two-word exchanges is the minimum cost of matching the layers, and a cyclic shift always attains the minimum. We characterize connectivity of the cover that remembers the starting layer and compute the fundamental group after filling commuting squares. For uniform reports, four signed widths and four gaps describe every table. Among the ten diametral pairs at each scale, two admit strictly more shortest paths than the other eight.}
+
+\section{Replicating a report}
+
+For a multiset of binary words $ABCD$, the report $R$ consists of the four two-bit histograms on $AC,AD,BC,BD$. The graph $\mathcal F(R)$ has all tables with that report as vertices. Distinct tables are adjacent if replacing at most two words takes one into the other. A table is a multiplicity vector, so repeated copies of a word have no labels. Use ordinary shortest-path distance, with infinity for disconnected vertices.
+
+\subsection{The signed network}
+The sixteen words are the edges of $K_{4,4}$, with rows indexed by $AB$ and columns by $CD$. An index of even bit sum has sign $+1$ and an odd index has sign $-1$. Direct edges from row to column for matching signs, reversing all others. For a potential $p$ on the eight vertices write $(\partial p)_{u\to v}=p_u-p_v$. This orientation is the signed-bond description of \cite[Proposition 5.1]{bernstein}.
+
+Here are two facts needed below. First, tables $X,Y$ have the same report if and only if $Y-X=\partial p$ for some integer $p$, unique up to a common shift. To see this, multiply the difference at each cell by its row and column signs. The resulting matrix has zero mixed difference on every rectangle that changes one row bit and one column bit, by the given margins. Telescoping gives the same condition on all rectangles. Thus it is a row value minus a column value, integrally. The converse follows by reversal and uniqueness by connectedness.
+
+Second, a nontrivial move is exactly $\pm\partial e_i$, where $e_i$ is a unit vector on a single vertex. For a pair of words the one-bit totals specify which bits vary. If bits vary on both sides, their reported pairs give all agreements and disagreements along a connected bipartite graph. This determines the two words up to order. If both varying bits are confined to one side, the only nontrivial move exchanges the diagonals at a fixed index on the other side. These are precisely the signed unit changes. Every edge of the table graph has a unique signed increment since two distinct signed unit vectors cannot differ by a constant on eight vertices.
+
+\subsection{A canonical unordered decomposition}
+Fix a feasible $R$, a reference table $X_0$ in its fibre, and an integer $q\ge1$. For $X\in\mathcal F(qR)$ write $X=qX_0+\partial p$. Define
+\begin{equation}\label{layers}
+ D_j(p)=X_0+\partial\left\lfloor\frac{p+j\mathbf1}{q}\right\rfloor,
+                      \qquad 0\le j<q .
+\end{equation}
+The floor acts coordinatewise. Indices of layers can be read modulo $q$.
+
+\begin{theorem}[Cyclic matching]\label{matching}
+The $D_j(p)$ are nonnegative tables in $\mathcal F(R)$ summing to $X$. Their unordered multiset is independent of the reference and the common potential shift. For $Y=qX_0+\partial p'$ one has
+\begin{equation}\label{matchmetric}
+ \begin{aligned}
+ d_{qR}(X,Y)
+ &=\min_{0\le l<q}\sum_{j=0}^{q-1}d_R(D_j(p),D_{j+l}(p'))\\
+ &=\min_{\pi\in S_q}\sum_{j=0}^{q-1}d_R(D_j(p),D_{\pi(j)}(p')) .
+ \end{aligned}
+\end{equation}
+The same minimum results if arbitrary decompositions of each endpoint into $q$ tables of report $R$ are allowed. Every shortest path projects to a shortest path in each layer after steps in the other layers are suppressed.
+\end{theorem}
+\begin{proof}
+On $u\to v$, nonnegativity gives $p_v\le p_u+qX_{0,uv}$. Add $j$ and take floors after division by $q$ to see that $D_j$ is nonnegative. Its report is unchanged. For every integer $z$, including negative $z$,
+\[
+             \sum_{j=0}^{q-1}\left\lfloor\frac{z+j}{q}\right\rfloor=z
+\]
+by Euclidean division. Thus the layers sum to $X$. Adding a constant to $p$ rotates them. Changing $X_0$ by $\partial h$ replaces $p$ by $p-qh$ up to a constant and has the same invariance.
+
+A move in any one layer is feasible in the sum. Thus the total length of any matched set of paths is an upper bound on the distance of the sums. Conversely, start with a representative $p$ and lift each move on the sum by its unique signed increment. Exactly one value of $j$ changes a floor in \eqref{layers}. Both the old and the new layers are nonnegative, so this gives a legal move in exactly one layer. The final representative differs from $p'$ by a common integer, giving a cyclic shift. The total of the layer path lengths is the original length. A shorter path in any one layer would shorten the path of sums. If the sums are disconnected then every proposed matching has infinite cost, establishing the extended-distance convention too.
+\end{proof}
+
+This is an isometric embedding into multisets of $q$ tables with minimum total matching cost. In particular $d_{qR}(qA,qB)=q\,d_R(A,B)$. For a connected fibre both diameter and the eccentricity of a repeated table scale by $q$. The upper bounds follow by matching the layers, and repetition of a farthest pair or point gives equality.
+
+The lifting argument needs only an integral incidence representation and legal signed unit changes. In that form it applies to any finite connected underlying graph with at least three vertices, with states the nonnegative vectors $X_0+\partial p$ and moves defined by signed changes of one potential. Difference inequalities give alcoved polytopes after grounding a vertex, so integer decomposition alone has a broader precedent \cite{lam}. The matching identity uses the effect of those unit changes on the layers.
+
+\section{Remembering the phase}
+
+An ordered list of layers may forget the shift. At $X=qX_0$ all layers coincide. To keep track of winding, take instead the graph of feasible $p$ modulo $q\mathbf1$, with moves that add or subtract one unit vector. The projection to $X$ is a $q$-sheeted cover. At each vertex its incident edges correspond bijectively to the possible signed moves at the image. Adding $\mathbf1$ acts cyclically and transitively on each fibre of the projection.
+
+Call a directed cycle empty when all of its edge counts are zero. The sum on any directed cycle is unchanged by potential increments. An empty cycle stays empty, forcing the potential to change by the same amount on all its vertices. No single step can alter any such vertex. We call these vertices fixed.
+
+\begin{lemma}[Monotone lifting]\label{monotone}
+Let $p,p'$ be feasible representatives. A path between them by actual unit increments exists if and only if $p_i=p'_i$ on all fixed vertices. Its minimum possible length is then $\sum_i|p'_i-p_i|$.
+\end{lemma}
+\begin{proof}
+Only sufficiency needs proof. At a current potential $a$ put $r=p'-a$. If the largest residual is positive, consider the vertices attaining it. A currently empty incoming edge to one of them comes from another in this set by nonnegativity at $p'$. The empty edges induced there contain no directed cycle, since residuals vanish on fixed vertices. Choose a source and increase its potential by one. This consumes one from each incoming edge and is legal. If the smallest residual is negative, the reversed argument chooses a sink at that minimum and decreases its potential. Each step lowers the sum of absolute residuals by one. Every path needs at least that many steps.
+\end{proof}
+
+In the rest of this section assume the table graph is connected and has at least two vertices. Every directed simple cycle has length four or eight by the cyclic order of the four parity classes. An empty eight-cycle would force all potentials constant, contrary to the second assumption. Each directed four-cycle consists of the four cells of a single reported margin entry. Conversely all sixteen entries arise this way. Thus fixed vertices occur exactly when some reported entry is zero.
+
+\begin{theorem}[Cover and commuting squares]\label{cover}
+For $q>1$, the marked cover is connected if every reported entry is positive. Otherwise it consists of $q$ disjoint copies of the table graph. Attach a disc along each commuting square in the table graph. The fundamental group of this square complex is infinite cyclic in the first case and trivial in the second.
+\end{theorem}
+\begin{proof}
+A closed walk lifts to an integer potential change $k\mathbf1$. The integer $k$ is additive under concatenation and is unchanged across squares, since a walk of length four cannot have nonzero winding on eight vertices. If a vertex is fixed, necessarily $k=0$. Transport from a fixed base table then defines one well-defined lift of each table for each starting phase. This gives $q$ disjoint copies.
+
+If none is fixed, Lemma~\ref{monotone} gives an eight-step path from $p$ to $p+\mathbf1$. It increases each coordinate once. Its projection is a simple cycle, since a nonempty proper subset of these changes is nonconstant. The winding is one, giving both connectedness of the cover and surjectivity onto $\mathbb Z$.
+
+To prove injectivity, lift a winding-zero closed walk to a closed walk in integer potentials. At a vertex $a$ maximizing the coordinate sum along this loop the two neighbours are $a-e_i$ and $a-e_j$. If $i=j$ remove the backtrack. Otherwise replace the peak by $a-e_i-e_j$. This is the coordinatewise minimum of the two neighbours and is feasible, because inequalities of the form $p_v\le p_u+c$ are preserved under coordinatewise minimum. The two paths are opposite sides of a commuting square. Every replacement stays above the coordinatewise minimum of the initial loop. At fixed length the sum of coordinate sums decreases by two, and the length can decrease only finitely often. The loop therefore contracts. A peak at the chosen starting vertex may be handled by cyclically reparametrizing the loop, since a free contraction already makes its based class trivial.
+\end{proof}
+
+In the positive case the lifted distance between two marked phases has the explicit form
+\[
+       \min_{l\in q\mathbb Z}\ \sum_i|p'_i-p_i+l|.
+\]
+In particular two phases separated by $j$ over the same table have distance $8\min(j,q-j)$ for $0\le j<q$. In the base graph the admissible shifts range over all integers. If the coordinates of $p'-p$ in increasing order are $b_1,\ldots,b_8$, the number of distinct ending phases of base geodesics lifted from a fixed start is
+\[
+                    \min(q,b_5-b_4+1).
+\]
+Indeed the minimizing integer shifts form the interval $[-b_5,-b_4]$. In the case with fixed vertices use only the shift making the residual zero there. Connectedness ensures its existence. A tied median does not then imply freedom to choose a different winding.
+
+The restriction on the number of vertices of the fibre matters. For example put zero on the edges of a directed Hamilton cycle and one on every other edge. No directed four-cycle is empty, since the zero subgraph is a simple eight-cycle. Yet the fibre is a singleton. The ordinary graph can have many further cycles that contract after its squares are filled.
+
+\section{Uniform reports and the missing centre}
+
+Let $U$ be the report with all sixteen entries one. A table in $\mathcal F(qU)$ has $4q$ words. The directed layers are
+\[
+ L_0=R_+,\qquad L_1=C_+,\qquad L_2=R_-,\qquad L_3=C_-.
+\]
+All four arcs from each layer to the next are present, cyclically. Let $C_i$ be the table of the four arcs from $L_i$ to $L_{i+1}$, with indices read modulo four. As reference use $C_3$. Write $H_i$ and $l_i$ for the larger and smaller of the two potentials in layer $i$, and $d_i$ for their signed difference in a fixed vertex order.
+
+\begin{theorem}[Four widths and four gaps]\label{gaps}
+Uniform tables are in bijection with
+\[
+   (d,g)\in\mathbb Z^4\times\mathbb Z_{\ge0}^4,\qquad
+             \sum_i(|d_i|+g_i)=q .
+\]
+Consequently
+\[
+        \sum_{q\ge0}|\mathcal F(qU)|t^q=\frac{(1+t)^4}{(1-t)^8}.
+\]
+There are twelve tables at index one. Every uniform table is a sum of them. All relations between decompositions are generated by four replacements, one per layer.
+\end{theorem}
+\begin{proof}
+Nonnegativity is exactly the chain of inequalities
+\[
+ H_0\ge l_0\ge H_1\ge l_1\ge H_2\ge l_2\ge H_3\ge l_3\ge H_0-q .
+\]
+Take $g_i=l_i-H_{i+1}$ for $i<3$ and $g_3=l_3-H_0+q$. The sum condition follows by telescoping. Conversely the signed widths and gaps reconstruct every height up to a common shift. Each gap contributes $(1-t)^{-1}$ and each signed width contributes $(1+t)/(1-t)$.
+
+A single gap unit gives $C_i$. A single positive or negative width in layer $i$ gives a table $W_i^+$ or $W_i^-$. It contains the incoming arcs to the lower vertex and the outgoing arcs from the higher vertex. Every table is the sum prescribed by its gaps and its signed widths, since the heights add when the orders within layers agree. The four relations are
+\begin{equation}\label{exchange}
+                     W_i^++W_i^-=C_{i-1}+C_i.
+\end{equation}
+Removing opposite pairs until none remain gives precisely the unique gap and width data. This proves generation of the relations.
+\end{proof}
+
+There is also a distance on the decompositions of a fixed table, distinct from the original distance between tables. Record the numbers $c_i$ of opposite width pairs in a decomposition. After restoring these from the unique reduced form, the remaining number of $C_i$ is $g_i-c_i-c_{i+1}$. Thus the possible $c$ are exactly the nonnegative integer vectors with $c_i+c_{i+1}\le g_i$. A single replacement \eqref{exchange} changes one coordinate by a unit. Distance here is the sum of absolute coordinate differences, since one may first descend to the coordinatewise minimum and then ascend.
+
+\subsection{Which two further margins can be imposed?}
+
+Write $\sigma(X)=(u,v)$ for the counts of $AB=11$ and $CD=11$. The single-bit margins determine the rest of both histograms. At index one the four $C_i$, in cyclic order, have coordinates $(2,2),(0,2),(0,0),(2,0)$. The two $W_i$ over a layer have the same coordinates, the midpoint between the adjacent corners. Indeed, switching the high vertex preserves these two counts, and \eqref{exchange} determines their sum.
+
+The four corners and four midpoints constitute the whole perimeter of the integer square $[0,2]^2$. The centre is missing. At index two the twofold sum gives every integer point of $[0,4]^2$. To see this, express each coordinate as the sum of two terms from $\{0,1,2\}$, using only even terms for even coordinates. If both coordinates are odd, put their ones in different summands. Thus neither summand equals $(1,1)$. For each subsequent step, adding the four corners to the preceding filled square covers the next square. No point outside is possible. The absence at index one is the familiar four-bit obstruction, consistent with the single hole of the full binary $K_4$ model \cite[Lemma 2.6]{sul}.
+
+The gap calculation counts the multiplicity of every point. Put $z_i=t x^{u_i}y^{v_i}$ for the four corner coordinates and $w_i=t x^{u'_i}y^{v'_i}$ for the corresponding midpoints. Then
+\[
+     \sum_{q\ge0}\sum_{X\in\mathcal F(qU)} t^q x^{u(X)}y^{v(X)}
+         =\prod_{i=0}^{3}\frac{1+w_i}{(1-z_i)(1-w_i)} .
+\]
+The coefficient of $t^q x^q y^q$ counts the labelled four-factor strength-two orthogonal arrays, ignoring the order of runs. It is $0,10,16,51,96$ at indices one through five.
+
+\section{Two different counts of shortest paths}
+
+At index one the graph is a perimeter eight-cycle with each midpoint replaced by two vertices having the same neighbours. To see this, a corner $C_i$ can move by firing either vertex of $L_{i+1}$ positively or either vertex of $L_i$ negatively. These give the four adjacent choices of width and sign. A width has only the two moves at its own high and low vertices, leading back to the two neighbouring corners. There are no width-to-width edges.
+
+The largest distance is four. The unordered pairs attaining it are two pairs of opposite corners and eight pairs of widths at opposite midpoints, with arbitrary signs. By Theorem~\ref{matching} the diameter at index $q\ge1$ is $4q$. For equality, every cross-pair of layers in the two canonical decompositions must be at distance four, since any such pair can be included in a matching. Consequently the layers at either end project to a single perimeter position and the two positions are opposite. A canonical decomposition cannot contain both signs of a width, since the floors at a pair of vertices preserve their order for every $j$. Thus all layers at an endpoint are identical. This proves that the ten repeated pairs are the only extremal pairs.
+
+For $m\ge0$ consider words using $m$ copies of each of four letters. Let $A,B,C,D$ now denote the four counts in any prefix. Write $F(m)$ and $B(m)$ for the numbers of words satisfying respectively
+\[
+ \min(A,B)\ge\max(C,D),\qquad
+ A\ge\max(B,C)\ \text{ and }\ \min(B,C)\ge D
+\]
+on every prefix. The second count is the number of linear extensions of a $2$ by $2$ by $m$ grid, since the $j$th occurrences form a diamond of precedence constraints and each letter occurs in its own chain \cite{grid}. Set $F(0)=B(0)=1$.
+
+\begin{theorem}[Geodesic counts]\label{paths}
+For a corner pair put $T=F$, and for a pair of opposite widths put $T=B$. At index $q\ge1$ the number of shortest table paths between the specified endpoints, with the starting endpoint fixed, is
+\begin{equation}\label{convolution}
+           P_T(q)=\sum_{k=0}^q\binom{4q}{4k}T(k)T(q-k).
+\end{equation}
+For every such $q$, $P_F(q)>P_B(q)$.
+\end{theorem}
+
+\begin{proof}
+For each pair, the source consists of $q$ on the four edges entering a four-vertex set $S$ and the target of $q$ on those leaving it. For $C_i$ to $C_{i+2}$ take $S=L_{i+1}\cup L_{i+2}$. For $W_i$ to $W_{i+2}$ take the lower vertex of $L_i$ at the source, both of $L_{i+1}$, and the higher vertex of $L_{i+2}$ at the target. These choices account for either sign at either midpoint.
+
+The net change in heights is $q\mathbf1_S$ up to a common constant. A path of length $4q$ must minimize the sum of absolute height changes and cannot cancel any individual change. Thus it increases each vertex of $S$ exactly $k$ times and decreases each outside vertex exactly $q-k$ times for a unique $0\le k\le q$. An edge entering $S$ can lose at most $q$ units, and each edge leaving it can only gain. Only internal edges on the two sides constrain the order.
+
+Inside $S$ a step at the tail of an edge must have occurred at least as many times as a step at its head, because the edge is initially empty. On the complement the order is reversed. For corners these induced graphs are the two-by-two complete bipartite order and its reverse. For widths they are a diamond and its reverse. Each order is isomorphic to its reverse. The two admissible words can be interleaved arbitrarily. Every step has a unique signed label, so counting interleavings gives exactly \eqref{convolution} even for repeated table entries.
+
+To compare the orders, take four independent samples of $m$ independent continuous uniform variables on $[0,1]$, sorting each sample. The word of sample labels in the merged order is uniform among all $(4m)!/(m!)^4$ balanced words. Fix the two middle samples in the diamond. Conditionally let $L$ be the probability that a fresh sorted sample lies coordinatewise below both fixed samples, and $U$ the probability that it lies above both. The two probabilities of the prefix conditions are $\mathbb E[L^2]$ for the bipartite order and $\mathbb E[LU]$ for the diamond. Reflection of the interval exchanges $L$ and $U$. Hence
+\[
+ F(m)-B(m)=\frac{(4m)!}{2(m!)^4}\,\mathbb E[(L-U)^2].
+\]
+For $m>0$ this is positive. For example, with both fixed samples entirely below $1/4$, one has $L\le(1/4)^m$ and $U\ge(3/4)^m$. Substitution in the positive convolution proves the strict comparison.
+\end{proof}
+
+\section{Verification and context}
+
+The companion script first enumerates all multisets of four words and filters by the actual reports. It constructs larger tables by addition through $q=5$, checks cardinality, uniqueness of the gap data, the projected positions and closure under all legal swaps, and counts shortest paths by breadth-first search. Independently it counts the prefix words by deleting the last letter and evaluates \eqref{convolution}. The ten endpoint comparisons agree at every tested scale.
+\[
+\begin{array}{r|r|r|r|r}
+q&\text{tables}&\text{centre}&P_F(q)&P_B(q)\\ \hline
+1&12&0&8&4\\
+2&74&10&1424&376\\
+3&316&16&623816&99944\\
+4&1059&51&458912736&47870956\\
+5&2984&96&461397522976&33252345968
+\end{array}
+\]
+The same script compares cyclic matching with direct graph distance for all $12^2+74^2=5620$ ordered pairs at scales one and two, including identity pairs.
+
+The signed representation, marked-graph moves, lattice structure of vertex pushes and the height method for tiling spaces have established antecedents \cite{bernstein,comeau,felsner,tiling}. In particular uniform four-word tables also admit a torus tiling description. We use a direct proof for arbitrary multiplicities. The results to assess for prior overlap are the cyclic sum-matching formula, the precise marked-phase construction, the uniform decomposition and the path comparison. The zero at the centre of the first square is an existing obstruction \cite{sul}. The independent lab uses it to test simultaneous completion of rows. Filling a projected square does not establish completion of an arbitrary partial Hadamard matrix.
+
+\subsection{Formal scope}
+Two Lean 4.35.0 modules check the arithmetic and its application to the table graph. For arbitrary directed incidences, \texttt{K22Layer.incidence} proves nonnegativity and exact summation. The theorem \texttt{K22Layer.moveLayer} identifies the unique affected layer. Given a common median shift, \texttt{K22Layer.certificate} proves optimality in each layer and equality of the costs.
+
+For the binary tables, \texttt{K22Cyclic.isometry} proves equality of all three matching minima with the extended graph distance. The development uses explicit permutations and represents an unreachable pair by absence of a finite distance. The theorem \texttt{K22Cyclic.everyShortest} lifts the given trace, retaining its intermediate tables. Together the two files contain 87 theorems, 40 definitions and four abbreviations. Only propositional extensionality, choice and quotient soundness occur in their axiom reports. Both the default Lean kernel and the Rust checker Nanoda accepted a joint export containing the isometry and trace theorems. The diameter consequence, the marked cover, topology, uniform enumeration and shortest-path comparison use the written proofs.
+
+\subsection*{Reproduction}
+Run \texttt{python3 examples.py} from \texttt{evidence} and compare its output to \texttt{checked.json}. The finite comparison was repeated for this edition. The archive in \texttt{Verification/D01-D03} contains the formal sources and export receipts.
+
+\disclosure
+\begin{thebibliography}{99}
+\bibitem{bernstein} D. I. Bernstein and C. O'Neill. \href{https://arxiv.org/pdf/1704.09018\#page=10}{\emph{Unimodular hierarchical models and their Graver bases}}. Proposition 5.1.
+
+\bibitem{comeau} M. A. Comeau and K. Thulasiraman. \href{https://www.cs.ou.edu/~thulasi/misc/Marked_directed_graphs.pdf}{\emph{Algorithms on marked directed graphs}}. Canadian Electrical Engineering Journal 9 (1984), 72--79.
+
+\bibitem{felsner} S. Felsner and K. Knauer. \href{https://arxiv.org/pdf/0807.1217\#page=8}{\emph{ULD-lattices and delta-bonds}}. Vertex pushes, Lemma 9.
+
+\bibitem{tiling} N. C. Saldanha, C. Tomei, M. A. Casarin Jr. and D. Romualdo. \href{https://link.springer.com/content/pdf/10.1007/BF02570703.pdf\#page=19}{\emph{Spaces of domino tilings}}. Theorem 4.1 and proof, pp. 225--227.
+
+\bibitem{lam} T. Lam and A. Postnikov. \href{https://math.mit.edu/~apost/papers/alcoved1.pdf\#page=19}{\emph{Alcoved polytopes I}}. Theorem 3.1 and Section 7.1.
+
+\bibitem{sul} S. Sullivant. \href{https://arxiv.org/pdf/0906.1784\#page=5}{\emph{Normal binary graph models}}. Lemma 2.6.
+
+\bibitem{grid} OEIS Foundation. \href{https://oeis.org/A114714}{\emph{A114714. Linear extensions of a two by two by n grid}}. The diamond factor in Section 4.
+\end{thebibliography}
+\end{document}

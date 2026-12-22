@@ -1,0 +1,602 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-10.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Matching when every point is abundant}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D11}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Matching at abundant points}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Matching when every point is abundant}{paper}
+\eyebrow{EXTREMAL SET THEORY \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newsavebox{\discwide}
+\newenvironment{disctable}{%
+\begin{center}\small\setlength{\tabcolsep}{4.8pt}\renewcommand{\arraystretch}{1.16}\begin{lrbox}{\discwide}}{%
+\end{lrbox}\ifdim\wd\discwide>\linewidth\typeout{TABLE fitted \the\wd\discwide\space on line \the\inputlineno}\resizebox{\linewidth}{!}{\usebox{\discwide}}\else\usebox{\discwide}\fi\end{center}}
+\newcommand{\fitdisplay}[2]{%
+\begingroup\setbox0=\hbox{\small#2}\dimen0=\dimexpr\linewidth-2\wd0-6pt\relax
+\setbox2=\hbox{\ensuremath{\displaystyle #1}}%
+\par\addvspace{6pt}\noindent\makebox[\linewidth][c]{%
+\ifdim\wd2>\dimen0\typeout{FORMULA fitted \the\wd2\space on line \the\inputlineno}\resizebox{\dimen0}{!}{\box2}\else\box2\fi}%
+\ifdim\wd0>0pt\hspace*{-\wd0}\box0\fi\par\addvspace{6pt}\endgroup}
+\hypersetup{hypertexnames=false}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\color{ink}
+\discoverytitle{Matching when every point\\ is abundant}{Extremal bounds and constructions}{Suppose every point of an \(n\)-point set family occurs in at least half of its members. We can choose a point and inject the sets omitting it into those containing it, with size drop at most \(2n/7\) on every pair. Separating union-closed families asymptotically attain this bound. In the union-closed case the largest necessary number of lost elements is between \(n/2-O(\log n)\) and \(\lfloor(n-1)/2\rfloor\). We also bound the proportion of costly pairs and show that transitivity forces a linear saving from one half.}
+
+\statusbox{The rank bound uses only the majority inequalities. The construction and the sharper replacement bounds use closure. Size drop and the number of discarded elements are separate costs, optimized independently.}
+
+\paragraph{The question.}
+The size-increasing matchings discussed in FUNC3 and FUNC4 \cite{func3,func4} require one point to work at every cutoff. We ask what additive loss suffices under the stronger hypothesis that every point is abundant. Our size bounds use sorted assignments. For loss of original elements, the neighborhood conditions of Hall \cite{hall} replace a single comparison of ranks.
+
+\paragraph{Convention.}
+For \(x\) in the ground set write \(\mathcal F_x,\mathcal F_{\bar x}\) for the members containing and omitting \(x\), respectively. Optimize over a choice of \(x\) and injections \(\phi:\mathcal F_{\bar x}\to\mathcal F_x\). The cost \(D\) minimizes the largest positive part of \(|A|-|\phi(A)|\). The cost \(L\) minimizes the largest \(|A\setminus\phi(A)|\). Both maxima are zero on an empty source. For complements \(I=A^c,J=\phi(A)^c\) these pair costs become \((|J|-|I|)_+\) and \(|J\setminus I|\), respectively.
+\noindent{\small\emph{Numbering.} Equation and proof-step numbers are local to each main section.}\par
+
+\section{Two matching costs under a majority condition}
+Let \(L\) be the matching loss in the general theorem (D10, §2). An extra quantifier changes the answer. Among separating union-closed families on \(n\) points in which \textbf{every} point is abundant, the maximum of \(L\) is
+
+\fitdisplay{n/2-O(\log n)\ \le\ \max L\ \le\ \lfloor(n-1)/2\rfloor .}{}
+
+There are examples with only \((13+o(1))n\) sets at the lower end of this inequality. For every choice of point and every injection, a positive proportion of its paired sources must incur this cost. A more symmetric construction below forces \((5/12-o(1))n\) loss on a sequence of point-transitive families.
+
+\subsection{Reverse the sets}
+
+Write \(\mathcal L\) for the family of complements. This family is closed under intersection. For each point \(x\) at most half of its sets contain \(x\). We must match sets \(I\) \textbf{containing} \(x\) injectively into sets \(J\) \textbf{avoiding} \(x\). The loss in the original problem is now \(|J\setminus I|\).
+
+An elementary first bound of \(\lfloor n/2\rfloor\) holds without closure. Among the sets \(I\) of size at most \(\lfloor n/2\rfloor\), sum the differences between counts containing and avoiding \(x\), over all \(x\). Each set contributes \(2|I|-n\le0\). Choose a point with nonpositive difference. Match its small sources into distinct small targets, then use any remaining targets for the large sources. Small targets cost at most their size. Large sources cost at most their complement size. All sources fit by the hypothesis on every point. An endpoint argument (D11, §4) saves one more when \(n\) is even by using the empty set in the complement family. A separate proof (D11, §2) shows that the forced size drop has leading coefficient \(2/7\).
+
+\subsection{Two sides and six indices}
+
+We give the construction for all sufficiently large \(n\). Put
+
+\fitdisplay{M=2n,\quad d=\lceil\log_2 M\rceil,\quad
+\beta=\operatorname{round}(3d/13),\quad \alpha=d-3\beta.}{}
+
+Use six indices, three on each of two sides. Reserve two disjoint private blocks, one per side, dividing \(n-6d\) points as evenly as possible. For each index \(i\) create a group \(O_i\) of \(d\) additional points. Every point in \(O_i\) is optional at \(i\), required at two other indices, and absent everywhere else.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(\alpha\) points its required pair consists of the other two indices on the same side as \(i\).
+\item
+  For each of the three pairs on the opposite side, \(\beta\) points have that pair as their required indices.
+\end{itemize}
+
+Let \(R_i\) consist of all the points required at \(i\). There are \(2\alpha+6\beta=2d\) of them. At index \(i\), take the private block of its side, all of \(R_i\) and a variable subset of \(O_i\). For these subset labels use the \(d\)-bit integers \(0,\ldots,M-1\) in a fixed order of the bits. Use corresponding orders when exchanging the sides. This is a downset, since clearing any bit decreases or preserves the integer. In particular no point is in more than \(M/2\) optional labels. Call the resulting family of \(M\) sets \(T_i\).
+
+Take all nonempty finite intersections of the six families\textquotesingle{} members, then include the empty set and all \(n\) singletons. This is \(\mathcal L\). Its singletons distinguish every pair of points. Complementation keeps separation. Neither closure operation here requires adjoining the empty intersection.
+
+\subsubsection{The cost of taking intersections}
+
+The six main families are disjoint. Opposite sides have different private blocks. At distinct indices on the same side there are required points from the opposite side of one index that cannot appear at the other, since \(\beta>0\) for large \(n\). Repetitions of a single index can be merged, by downward closure. For a set \(S\) of distinct indices in an intersection, only the following bits can vary. A point optional at \(i\in S\) can vary precisely when its required pair contains \(S\setminus\{i\}\), subject to the chosen label cutoff. All other positions are forced.
+
+\begin{disctable}\begin{tabular}{lr}\toprule
+{\sffamily\bfseries\color{deep}Indices in \(S\)} & {\sffamily\bfseries\color{deep}Upper bound on free bits}\\
+\midrule
+Two on the same side & \(2\alpha\)\\
+Two on opposite sides & \(4\beta\)\\
+Three on the same side & \(3\alpha\)\\
+Three split between sides & \(\beta\)\\
+At least four & 0\\
+\bottomrule\end{tabular}\end{disctable}
+
+Each bound is at most \(12d/13+O(1)\). There are at most 63 nonempty index subsets, so only \(o(M)\) additional members occur before adding singletons. Singletons already present in those additional members could only change that count by \(o(M)\). This proves \(|\mathcal L|=6M+n+o(M)=(13+o(1))n\).
+
+A failed choice illustrates why one must count intersections of three indices. The ratio \(\alpha=2d/5\), \(\beta=d/5\) gives only \(4d/5\) free positions for every pair but \(6d/5\) at a same-side triple. With unrestricted optional labels these bits really vary independently. Such intersections can overwhelm the main families. Choosing \(3\alpha=4\beta\) balances the two largest exponents. The replay (\texttt{check.mjs}) keeps the failed incidence count as well as the successful one.
+
+\subsubsection{All points can be matched}
+
+Each nonprivate point occurs in at most \(2M+M/2+o(M)+1\) members, below half. For private points, no generated intersection contains both private blocks. Before adding singletons, exchanging the two sides gives equal counts of sets containing each entire block. This holds even when their sizes differ, by treating each entire block as a label. The same-side correspondence is bijective, and each private point subsequently gains just its own singleton. Thus every point has frequency at most half in \(\mathcal L\).
+
+\subsubsection{A positive proportion must cross}
+
+Fix \(x\). For a nonprivate point take the side of its two required indices. For a private point take its own side. At least \(2M\) members there are sources and at most \(M\) main members there are possible targets. All other targets outside the six main families account for at most \(n+o(M)\). Consequently at least \(M-n-o(M)=n-o(n)\) sources must be assigned to main sets on the opposite side.
+
+Such a target contains the entire opposite private block. It also contains \(2d\) required nonprivate points, none of which is required on the source side. At most \(2\beta\) of them can be optional at the source\textquotesingle s index. Every such match costs at least
+
+\fitdisplay{\lfloor(n-6d)/2\rfloor+2d-2\beta
+=\lfloor n/2\rfloor-d-2\beta .}{}
+
+This proves the advertised order of the error and the positive proportion. The pairs that pay this cost can still exchange roughly equal numbers of points. This argument bounds the number of discarded points, which differs from the change in cardinality. The converse for a positive fraction (D11, §5) shows that the logarithmic saving in this regime has the correct order.
+
+\subsection{A transitive variant}
+
+Here is a distinct limiting construction where no point can be singled out even by its incidence pattern up to symmetry. Use two sides of \(m=6h\) indices each, with \(h\ge20\) and \(r=5h-3\). A point has one home side, \(r\) required indices on its home side, two optional further indices on that side and three optional indices across the divide. Take every choice of these data with \(t\) copies, for a total of \(N\) points. Let \(T_i\) consist of all sets containing the required points at \(i\) and any subset of the points optional there, with all others absent. Close their union under nonempty finite intersections and add the empty set and all singletons. The result is intersection-closed and separating. Permutations on each side, exchange of the two sides and permutations of identical copies act transitively on the points.
+
+Each \(T_i\) has \(D=5N/(2m)\) optional bits. For fixed \(h\) as \(t\) increases, all intersections of members from two or more different indices generate \(o(2^D)\) sets in total. We verify this count.
+
+\begin{itemize}
+\tightlist
+\item
+  For an intersection involving both sides choose one index on each. Positions which can be present must be available at both. The number of such points, divided by \(D\), is \(6(r+2)/(5m)<1\). This follows by conditioning on the point\textquotesingle s home side and using the probabilities \((r+2)/m\) and \(3/m\) for the two choices. Every further intersection stays within that support.
+\item
+  For \(\ell\ge2\) distinct indices on one side, a free point must be optional at some selected index and available at all the others. Designate that optional index. Among its optional points, fractions \(2/5\) and \(3/5\) have home on the same and the opposite side respectively. Sampling the other selected indices without replacement gives an upper bound on the number of free positions divided by \(D\) of \fitdisplay{\tfrac25\ell\left(\tfrac{r+1}{m-1}\right)^{\ell-1}
+  +\tfrac35\ell\left(\tfrac{2}{m-1}\right)^{\ell-1}
+  \le 2(5/6)^4+\tfrac{12}{5(m-1)}<1.}{} Indeed \(\ell(5/6)^{\ell-1}\) is maximized at 5 and 6, and the second sequence decreases from 2 onward.
+\end{itemize}
+
+For fixed \(h\) there are only finitely many index subsets. The bounds also control any double counting between the main families. Thus the family size is \((2m+o(1))2^D\). The added \(N\) singletons are negligible here. For each point, in units of \(2^D\) its global incidence is \(r+5/2+o(1)<m\), while its incidence in the home-side families is \(r+1+o(1)>m/2\). All points are therefore scarce in the intersection system and abundant after complementation. Home-side sources outnumber all possible home-side targets by a fixed positive fraction for large \(h\). Almost all of this excess must go to a main family on the opposite side.
+
+For a source index \(i\) and opposite target index \(j\), at least
+
+\fitdisplay{\frac N2\frac r m\left(1-\frac3m\right)}{}
+
+points have home on the target side, are required at \(j\) and are unavailable at \(i\). Each must be gained. Conversely no possible target has size above \((r+5)N/(2m)\), since each main set has \(rN/(2m)\) required and \(5N/(2m)\) optional positions. First take \(t\) sufficiently large at each fixed \(h\), then let \(h\) tend to infinity. These two bounds give a sequence with optimal loss \((5/12+o(1))N\). The symmetry argument (D11, §6) rules out convergence to \(1/2\) even for the worst single pair. The optimal transitive coefficient is still unknown.
+
+
+\section{An upper bound of two sevenths}
+\textbf{Theorem.} In any finite family of sets on \(n\ge1\) points in which every point is abundant, there is a point \(x\) and an injection from the members omitting \(x\) to the members containing \(x\) such that \fitdisplay{|\phi(A)|\ge |A|-\lfloor 2n/7\rfloor\qquad\text{for every source }A.}{}
+
+The proof uses no closure hypothesis. A separating union-closed construction (D11, §3) approaches the fraction \(2/7\) as closely as desired. This concerns the \textbf{change in size}. The number of original points lost can be much greater, as in the two-sided construction (D11, §1).
+
+\subsection{1. Normalize the size gap to two}
+
+Pass to the complement family, so at every point at most half the sets contain it. We must inject sets \textbf{containing} the point into sets \textbf{avoiding} it, with no increase in size greater than \(2n/7\). Give each point mass \(7/n\), so the whole space has mass 7. Write \(r\) for the mass of a row (a set in the complement family), and \(b\) for the membership bit of a specified point in that row. The allowed increase in row mass is 2.
+
+For a fixed point, order both its lists of rows by increasing mass. Pairing by position works exactly when, for every \(t\), there are at least as many avoiding rows of mass at most \(t+2\) as containing rows of mass at most \(t\). Necessity follows by counting the available targets, and sufficiency by comparing the \(j\)th entries of the sorted lists.
+
+Suppose every point fails. Assign to each a threshold \(t\) at which the count is reversed. Use the two scores \fitdisplay{h_t(r,b)= b\,\mathbf1_{r\le t}-(1-b)\,\mathbf1_{r\le t+2},\qquad
+ g_t(r,b)=(1-b)\,\mathbf1_{r>t+2}-b\,\mathbf1_{r>t}.}{}
+
+The sum of \(h_t\) over rows is strictly positive for that point. The sum of \(g_t\) is at least as large by global scarcity. Each threshold lies in \([0,5)\) and may be increased slightly without changing either count, by finiteness. Split the mass of each point uniformly over a small interval of such thresholds. These copies have the same membership bit in each row. The resulting cumulative mass \(F(t)\) of thresholds at most \(t\) is continuous, extended by 0 to the left and 7 to the right. Threshold endpoints have zero mass. We may select fractions of a group of points in any counting argument.
+
+\textbf{Principle used throughout.} Any bounded nonnegative weighting of these scores, positive on a set of positive mass and fixed across rows, has strictly positive total. It suffices to find such a weighting whose integral over the points is nonpositive in \textbf{each} row. We will call that integral the row score. In a row of mass \(r\) the integral of \(b\) is exactly \(r\).
+
+Reflection sends \(r,b,t\) to \(7-r,1-b,5-t\). It exchanges \(h\) and \(g\) up to null endpoints, so the same contradiction principle holds with the reflected cumulative mass \(\widehat F(s)=7-F(5-s)\). No second scarcity hypothesis is needed.
+
+\subsubsection{Three elementary bounds}
+
+For \(0\le a\le2\), summing \(h\) on thresholds at most \(a\) gives \fitdisplay{F(a)\le 2a, \qquad F(5-a)\ge 7-2a.}{(1)} Indeed no such threshold can score positively above rank \(a\). Up to \(a\) every absent bit pays one and every present bit gains at most one. Use reflection for the other bound. In particular \(F(z+2)\ge 1+2z\) for \(1\le z\le3\).
+
+A second bound is \(F(1/2)+F(5/4)\le 5/2\). Give weight 2 on \(h\) at thresholds through \(1/2\), and weight 1 on the rest through \(5/4\). Up to rank \(1/2\) the total increase from changing zeros to ones is at most \(4r\le2\). From \(1/2\) through \(5/4\) it is at most \(2r\le5/2\), since the first group has already lost its positive term. The all-zero score is \(-F(1/2)-F(5/4)\) throughout. Higher rows give no positive terms.
+
+We also record a useful way to contradict the scores using only reflected \(h\). Suppose \(5/2\le a\le b_0\le5\), and put \(s=5-a\), \(v=5-b_0\). Take all thresholds greater than \(a\) and reflect, so their reflected thresholds are at most \(s\). This is impossible if the group has positive mass and both \fitdisplay{\begin{aligned}
+ F(b_0+2)-F(a)&\ge 2v,\\
+ F(t+2)-F(t)&\ge 5-t\qquad(a\le t\le b_0).
+ \end{aligned}}{(2)} In fact at reflected rank \(\sigma\le v\) there are at least \(F(b_0+2)-F(a)\) active labels (an absent bit pays one there), and the score is at most twice the rank minus that mass. At \(v\le\sigma\le s\) put \(t=5-\sigma\). The score is at most \(\sigma-[F(t+2)-F(t)]\). To see this, start with the cost of every active label, allow one gain per present bit and one further gain only on the labels still eligible to score positively. The difference between active and positive-eligible masses is \(F(t+2)-F(t)\). Above \(s\) all scores are nonpositive.
+
+\subsection{2. Choose a central threshold}
+
+Reflect if necessary so \(F(5/2)\le7/2\). We now select \(y\) in \([5/2,13/4]\), and write \(k=F(y)\). We will have \fitdisplay{k\ge y+F(y-2),\qquad F(y+2)-k\ge 5-y,\qquad
+ k\ge3,\qquad k-F(5/2)\ge y-5/2 .}{(3)} We will also have \(7-k\ge 2(5-y)-2\) and the following bounds along the way. \fitdisplay{\begin{array}{ll}
+ F(t)\le\max(t+F(t-2),2t-2)\le3t-4 & (5/2<t\le\min(y,3)),\\
+ F(t)\le t+F(t-2)\le t+2 & (3\le t\le y,\ \text{if }y>3).
+ \end{array}}{(4)}
+
+Here is the choice, including the boundary cases.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(F(5/2)\ge \max(5/2+F(1/2),3)\), take \(y=5/2\). All the bounds follow from (1) and the orientation.
+\item
+  Otherwise take the first crossing of \(F(t)\) with \(\max(t+F(t-2),2t-2)\) as \(t\) increases from \(5/2\) through 3, if there is one. The first three inequalities in (3) use \(k\le3y-4\le2y-1\) and (1). The last follows because both functions inside the maximum increase by at least the increase in \(t\). These also give \(7-k\ge2(5-y)-2\). The second inequality of the first line in (4) follows from (1).
+\item
+  Suppose there is no crossing. On \([5/2,3]\) we now have \(F(t+2)-F(t)\ge5-t\) by (1) and (4). If \(F(5/2)\le3\), (2) with \(a=5/2\), \(b_0=3\) gives a contradiction. Thus \(F(5/2)>3\) and \(F(1/2)>1/2\). The second elementary bound implies \(F(5/4)<2\). If \(F(3)\ge3+F(1)\), take \(y=3\). Here \(3+F(1)\le F(3)<\max(3+F(1),4)\) forces \(k<4\). In the remaining case take the first crossing of \(F(t)\) with \(t+F(t-2)\) between 3 and \(13/4\). Such a crossing must occur. Otherwise the second line of (4) holds through \(13/4\), and (2) with \(a=5/2\), \(b_0=13/4\) is a contradiction because \(7-F(5/2)\ge7/2\). At this crossing \(k=y+F(y-2)\le y+2\) and \(F(y+2)=7\). In both subcases \(k-F(5/2)\ge y-5/2\) because \(F(5/2)<5/2+F(1/2)\). The remaining inequalities follow immediately.
+\end{itemize}
+
+In particular \(F(t+2)-F(t)\ge5-t\) throughout \([5/2,y]\) if \(y>5/2\). In the case \(y=5/2\), the same inequality at the single point follows from (1).
+
+\subsection{3. Put the middle mass on both scores}
+
+Define \fitdisplay{m=\min_{y-2\le z\le y}\{F(z+2)-F(z)\}}{} and fix a minimizer \(z\). We will use its position as well as its value. Let \(p=k-m\) and \(q=k+m\). The two endpoints in this minimum show \(F(y-2)\le p\le k\le q\le F(y+2)\). Moreover \(p\le F(z)\) and \(F(z+2)\le q\).
+
+Choose threshold cuts \(a,b_0\) with \(F(a)=p\), \(F(b_0)=q\), \(y-2\le a\le z\) and \(z+2\le b_0\le y+2\). Such choices exist by continuity. Cuts may fall just outside the support. The groups are early \(t<a\), middle \(a\le t\le b_0\), and late \(t>b_0\). The middle group has mass \(2m\), with \(m\) on each side of \(y\). On this group use score \((h+g)/2\). On the early group use \(h\) with weights between \(1/2\) and 1. On the late group use \(g\) with weights in the same range.
+
+For an early weight function \(w(t)\) we require \fitdisplay{\int_{y-2<t<a}w(t)\,dF(t)\ \ge\ y-m.}{(5)} The late condition is exactly its reflection. In that orientation replace \(F,y,k,z,a\) by \(\widehat F,5-y,7-k,3-z,5-b_0\). The minimum \(m\) is the same. We first check the central rows assuming these two conditions.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(a\le r\le y\) the middle contributes at most the mass of its present points minus \(m\). Every early threshold in (5) still pays its weight when absent and cannot gain when present. A present point there costs one unit of the available rank. The late group cannot score positively. Thus the total is at most \(r-m-(y-m)\le0\).
+\item
+  For \(y\le r\le y+2\), neither outer group can score positively. In the middle a label can contribute \(+1/2\) only if it has \(t\ge r\) and is present, or has \(t<r-2\) and is absent. All remaining labels contribute \(-1/2\). If both types of eligible labels occur in the middle then \([r-2,r]\) is contained in \([a,b_0]\) up to empty intervals of thresholds. The mass in this window is at least \(m\) by definition. If just one type occurs, its mass is at most \(m\) by the split at \(y\). Both cases give nonpositive score.
+\item
+  The rows from \(y+2\) to \(b_0+2\) follow from the first bullet by reflection.
+\end{itemize}
+
+Only ranks below the early cut and their reflected counterparts remain. We can choose the two outer weight functions independently.
+
+\subsection{\texorpdfstring{4. The outer rows when the minimizer is at most \(5/2\)}{4. The outer rows when the minimizer is at most 5/2}}
+
+In this section we may be using either orientation. For the reflected one the local \(y\) lies between \(7/4\) and \(5/2\), and the local \(k\) satisfies \(k\ge y\), \(k\ge2y-2\) and \(k\ge y+F(y-2)\) by (3) and its accompanying bound. In the original orientation use (3) as written. In both orientations \(a\le z\).
+
+Put \(c=F(y-2)\) and \(u=p-c\ge0\). With unit weights, (5) holds since \(k\ge y+c\). We will keep weight 1 through \(y-2\) and use the following weight above it in the early group. \fitdisplay{w=\max\{1/2,(y-m)/u\}}{} when \(u>0\), and \(w=1/2\) on an empty part otherwise. We have \(w\le1\) and \(wu\ge y-m\), as required.
+
+For \(r\le y-2\) the score is at most \(2r-c-wu-m\le2r-y\le0\). Here \(r\le y-2\le5/4\) so no early label has expired. For \(y-2<r<a\) the early thresholds through \(y-2\) can gain at most one per present point. The remaining early thresholds can gain at most \(2w\) per present point. All early thresholds above \(y-2\) are active. There are \(u\) of them by mass, of which at most \(r\) can be present. Thus the score is at most \fitdisplay{r-m-c+F(r-2)-wu+(2w-1)\min(r,u).}{(6)} The baseline is the score with no membership bits set at this fixed rank. The middle group costs \(m\) on that baseline and can gain at most one per present bit. The late group cannot score positively.
+
+If \(w=1/2\), (6) is at most \(r-y-c+F(r-2)\le0\). If \(w>1/2\) then \(wu=y-m\) and (6) is at most \fitdisplay{\min(2wr-y-c,\ r+y-k-m)+F(r-2).}{(7)} The identity \((y+c)(k-m-c)-k(y-m)=(m+c)(k-y-c)\ge0\) shows \(wk\le y+c\). Thus the first bound in (7) suffices when \(r\le2\) and \(2r\le k\).
+
+In the remaining cases put \(Y=\min(y,5/2)\). Both orientations have \(k-F(z)\ge y-Y\) and \(k\ge2Y-2\), by (3), the extra bound following it and \(z\le\min(y,5/2)\). We have \(F(z+2)\ge1+2z\) by (1) if \(z\ge1\). If \(z<1\), the remaining case has \(z\ge r>k/2\ge7/8\). Only the reflected orientation is possible since the original \(k\) is at least 3. In the reflected orientation \(F(5/2)\ge7/2\), so \(F(z+2)\ge1+2z\) here as well.
+
+Use \(m=F(z+2)-F(z)\) and \(F(r-2)\le2\max(0,z-2)\) in the second bound of (7). It is at most \fitdisplay{Y-z-1+2\max(0,z-2).}{} For \(z\ge2\) this is at most \(z-5/2\le0\). For \(z<2\) we have \(z\ge r>k/2\ge Y-1\). This proves the required bound.
+
+\subsection{5. The outer rows for a larger minimizer}
+
+Suppose \(z>5/2\). Only the original orientation is possible. Use unit early weights, which satisfy (5). At \(r<a\) the row score is at most each of \fitdisplay{2r-k+F(r-2),\qquad r-m-F(r)+F(r-2).}{(8)} Indeed the all-zero baseline costs \(m+p-F(r-2)\). Each present point gains at most two. Only early thresholds at least \(r\) can gain more than one, and these have mass \(p-F(r)\).
+
+From (4) and (1) we have \(m\ge5-z\). If \(z\le3\), this gives \(m\ge2\) and (8) suffices for \(r\le2\). If \(z>3\), then \(m=7-F(z)\ge7-k\), so either \(m\ge2\) or \(k>5\), and one of (8) again suffices for \(r\le2\).
+
+Suppose the second bound of (8) were positive at some \(2<r<a\le z\). We will obtain a direct contradiction with a different weighting using only reflected \(h\). Set \fitdisplay{s=5-r,\qquad v=5-z,\qquad e=7-F(z+2),\qquad
+ x=2\max(3-r,0)-e.}{} Here \(0<v\le s<3\) and \(x\ge0\) by the reflected form of (1), or by \(e=0\) when \(r\ge3\).
+
+In the reflected orientation consider the initial group of thresholds at most \(v\), with mass \(D=7-F(z)=m+e\), and the next group through \(s\), with mass \(C=F(z)-F(r)\). We claim \fitdisplay{s+x<C\le2m.}{(9)}
+
+Indeed the assumed failure in (8) implies \(C>7-e-r-F(r-2)\). For \(r\le3\) use \(F(r-2)\le2(r-2)\). For \(r\ge3\) use \(F(r-2)\le F(5/4)<2\) because this is the case \(y>3\) of Section 2. Both give the strict lower bound. For \(z\le3\), (4) and \(r>2\ge z-2\) give \(C\le\max(z,2z-2)\le4\le2m\). For \(z>3\) the second line of (4) gives \(C\le z\le13/4\) and \(2m\ge2(5-z)\ge7/2\). This proves (9).
+
+Give weight \(w_*=\max(1,(s+x)/m)\le2\) to reflected \(h\) in the first group, weight 1 in the next group and zero elsewhere.
+
+\begin{itemize}
+\tightlist
+\item
+  At reflected ranks \(\sigma\le v\), at most mass \(e\) of the first group has expired, because the expired reflected thresholds are below \(\sigma-2\le v-2\). The second group is all active. The score is at most \(2w_*v-w_*m-C\). This is negative since \(w_*v\le s+x<C\) and \(v\le m\).
+\item
+  For \(v<\sigma\le s\), at least \(m-x\) of the first group is still active by (1). No first-group label can gain more than \(w_*\le2\) over its baseline. All the second group is active because \(s-v=z-r<2\). Hence the score is at most \(2s-w_*(m-x)-C\). We have \(w_*(m-x)\ge s+x-2x=s-x\) since \(w_*m\ge s+x\) and \(w_*\le2\). The score is strictly negative.
+\item
+  Above \(s\), no label of either group can score positively.
+\end{itemize}
+
+The contradiction proves the desired row bound. Combining the early weights with the independently chosen reflected early weights on the late group, and the specified middle score, gives nonpositive score for every row and strictly positive score in total. This is impossible. Therefore some point admits the sorted matching with rank increase at most two in our units. In the original units the sizes are integers, giving the floor in the theorem.
+
+\subsection{What the proof uses}
+
+Two aggregate comparisons do the work. A gap in a sorted list gives a whole interval of conflicting threshold counts. For each point the same interval can be charged from either end, since the full list of sources fits into the target list. The central choice above balances these two charges. The final argument also explains why merely summing every point\textquotesingle s first deficient count can fail. A rank in the middle can contribute with both signs, depending on which threshold the point chose.
+
+No step uses the ability to take unions or intersections. Those operations are essential to checking that the examples in the accompanying construction (D11, §3) fall in the intended class.
+
+
+\section{Four ranks attaining the bound asymptotically}
+\textbf{Claim.} Among separating union-closed families on \(n\) points in which every point is abundant, the greatest possible forced decrease in size is \((2/7+o(1))n\). The upper bound is a separate counting proof (D11, §2). Here we prove the lower bound for all sufficiently large \(n\).
+
+The construction gives more. Given \(\eta>0\), for all sufficiently large \(n\) there is such a family of size \(O_\eta(n)\) in which, for \textbf{every} point and \textbf{every} injection, at least a proportion \(c_\eta>0\) of the whole family must decrease by at least \((2/7-\eta)n\) points. No uniform lower bound for \(c_\eta\) as \(\eta\) tends to zero is asserted.
+
+Work as usual with the intersection-closed family \(\mathcal L\) of complements. Every point must be present in at most half its rows. The objective is to force some rows containing the selected point to be paired with much larger rows omitting it. The four main ranks as fractions of \(n\) approach
+
+\fitdisplay{\frac1{14},\quad\frac5{14},\quad\frac9{14},\quad\frac{13}{14}.}{}
+
+An early three-rank attempt gave only \(1/4\). The extra rank allows the group with the latest positive count to become scarce again at the very end.
+
+\subsection{1. The required membership counts}
+
+Choose a small rational \(0<\varepsilon<1/100\) and a large integer \(k>\varepsilon^{-1}\). We will take \(\varepsilon\) small and \(k\) large depending only on \(\eta\). Use four classes of indices numbered \(1,2,3,4\) of sizes respectively
+
+\fitdisplay{l,\quad kl,\quad kl,\quad l.}{}
+
+Take \(l\) a sufficiently large common multiple to make every required count below integral. The total number of indices is \(a=2(k+1)l\), a constant independent of \(n\).
+
+Most of the points belong to three groups \(A,C,B\) in proportions \(1:5:1\). Each such point is required at the following \textbf{fraction of the indices} within each class, and absent at all other indices.
+
+\begin{disctable}\begin{tabular}{lrrrr}\toprule
+{\sffamily\bfseries\color{deep}Point group} & {\sffamily\bfseries\color{deep}1} & {\sffamily\bfseries\color{deep}2} & {\sffamily\bfseries\color{deep}3} & {\sffamily\bfseries\color{deep}4}\\
+\midrule
+\(A\) & \(1/2+\varepsilon\) & \(0\) & \(1-(1+3\varepsilon)/(2k)\) & \(1\)\\
+\(C\) & \(0\) & \(1/2+\varepsilon\) & \(1/2-\varepsilon-\varepsilon^2\) & \(1\)\\
+\(B\) & \(0\) & \((1+\varepsilon)/(2k)\) & \(1\) & \(1/2-\varepsilon\)\\
+\bottomrule\end{tabular}\end{disctable}
+
+Use all possible subsets of indices of these sizes in equal numbers within each group, up to bounded rounding. In detail, for each group repeat its finite list of all patterns, ending with an arbitrary partial list. All individual point counts are then exact. The number of points required at each index has a bounded rounding error depending only on these fixed parameters.
+
+For a given point define the surplus in a prefix of classes as the number of indices requiring it minus the number omitting it. In units of \(l\), the resulting numbers are
+
+\begin{disctable}\begin{tabular}{llrr}\toprule
+{\sffamily\bfseries\color{deep}Point} & {\sffamily\bfseries\color{deep}Chosen prefix} & {\sffamily\bfseries\color{deep}Surplus there} & {\sffamily\bfseries\color{deep}Surplus overall}\\
+\midrule
+\(A\) & 1 & \(2\varepsilon\) & \(-\varepsilon\)\\
+\(C\) & 1, 2 & \(2k\varepsilon-1\) & \(-2k\varepsilon^2\)\\
+\(B\) & 1, 2, 3 & \(\varepsilon\) & \(-\varepsilon\)\\
+\bottomrule\end{tabular}\end{disctable}
+
+All prefix surpluses are positive and all final surpluses are negative. The ranks arising from these points in the four classes are, in units of \(n/7\) up to an error tending to zero,
+
+\fitdisplay{\begin{aligned}
+  1/2+\varepsilon,\qquad
+  5/2+5\varepsilon+(1+\varepsilon)/(2k),\\
+  9/2-5\varepsilon-5\varepsilon^2-(1+3\varepsilon)/(2k),\qquad
+  13/2-\varepsilon.
+ \end{aligned}}{}
+
+The least adjacent gap in units of \(n/7\) is \fitdisplay{2-10\varepsilon-5\varepsilon^2-(1+2\varepsilon)/k.}{} Choose the parameters so this exceeds \(2-7\eta\) strictly. The additional points used below contribute \(o(n)\) uniformly to every rank.
+
+\subsection{2. Replace each index by many rows}
+
+At each index \(i\) add its own disjoint group of \(d\) optional points. An optional point may occur or not at its own index. At other indices it has a prescribed membership pattern, as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  Half of the group at \(i\) is required at \(3l/5\) indices of class 1, excluding \(i\) itself, and nowhere else.
+\item
+  The other half is required at \(5kl/8\) indices of class 2, excluding \(i\) itself, and nowhere else.
+\end{itemize}
+
+For each kind, distribute these choices equally over the allowed subsets. We mean an absolute count \(3l/5\) or \(5kl/8\) even when one of the eligible indices has been removed. Choose \(d\) divisible by twice each of the finitely many possible numbers of choices. Increase \(l\) first as needed so each sampling ratio among eligible indices is at most \(2/3\), even when its own index is excluded.
+
+The family \(T_i\) consists of the \(2^d\) distinct rows with the required points at \(i\), with all choices of its \(d\) optional bits. In units of \(2^d\) rows, an optional point contributes zero surplus at its own index. For the first kind the surplus through class 1 is at least \(l/5\) and its full surplus is \(2(3l/5)+1-a<0\). For the second kind the surplus through classes 1 and 2 is at least \((k/4-1)l>0\), and its full surplus is \(2(5kl/8)+1-a<0\). Thus these extra points also have a usable positive prefix and strictly negative final surplus.
+
+For precision about the scale, let \(\gamma>0\) be the minimum of the positive prefix surpluses and the absolute final surpluses in \textbf{units of \(2^d\) rows}, including the factors \(l\) in the first table of surpluses. Use the lower bounds just given for optional points. All these quantities are fixed before choosing \(d\). In fact one can use \(\gamma=\varepsilon l\) since \(k>1/\varepsilon\). Take the least allowed positive multiple \(d\) with \(2^d\ge 8n/\gamma\). Then \(d=O_\eta(\log n)\) and \(2^d=O_\eta(n)\). There are \(ad=o(n)\) optional points. Use exactly \(n-ad\) points for the three groups in Section 1, with bounded rounding of their proportions. All the pattern lists are eventually represented.
+
+The main families \(T_i\) are pairwise disjoint. Classes are distinguished by their different limiting ranks. Within each class at least one of the three point groups has a required fraction strictly between zero and one. Its full list of choices distinguishes the two indices. The optional bits cannot change these memberships.
+
+\subsection{3. The cost of taking intersections}
+
+Take all nonempty finite intersections of the main rows. Add the empty set and all \(n\) singletons. This gives an intersection-closed separating family. Overlaps of multiple rows from one index give rows already in \(T_i\), by taking the intersection of the optional choices. Thus it suffices to count the intersections of rows from a fixed set of \(q\ge2\) distinct indices.
+
+Only a point optional at one of the chosen indices can vary. Its \(q-1\) partners must all require it. At a fixed chosen index this is possible only if all partners are in class 1, or all are in class 2. In either case at most half of the optional bits are candidates. For a fixed partner set, the fraction of the relevant required subsets containing all partners is at most \((2/3)^{q-1}\) by sampling without replacement. Therefore the number of free bits is at most \fitdisplay{\tfrac d2 q (2/3)^{q-1}\ \le\ 2d/3,}{} where the maximum is attained at \(q=2,3\). The number of additional rows before the singletons and empty set is at most \(2^a2^{2d/3}=o(2^d)\) for fixed parameters.
+
+The total number of rows outside all \(T_i\) is at most \(n+1+o(2^d)<(\gamma/2)2^d\) for sufficiently large \(n\). Thus the overall frequency at every point remains less than half. For its chosen prefix, at least \((\gamma/2)2^d\) sources are still left over even after assigning all possible targets among the prefix and \textbf{all} extra rows, wherever those occur in the size order. These sources must be assigned to main rows in later classes.
+
+Every such pair increases by at least \((2/7-\eta)n\) in the complement family, by the strict rank margin and \(ad=o(n)\). The family has at most \((a+\gamma/2)2^d\) members, giving the fixed positive proportion \(c_\eta=\gamma/(2a+\gamma)\) for these forced pairs. Complementation gives the required union-closed family with all points abundant. In particular it has a nonempty ground set and is separating. This proves the claim.
+
+The proof takes \(n\) large after fixing \(\eta\) and the associated parameters. The divisibility choices make this a large asymptotic construction. The exact finite 23-point example (D10, §1) concerns the weaker hypothesis that at least one element be abundant, and is not an instance of this four-rank construction.
+
+
+\section{Why the exact half endpoint is impossible}
+For any nonempty union-closed family with ground set \([n]\), \(n\ge1\), and every point abundant, the replacement cost satisfies
+
+\fitdisplay{L(\mathcal F)\ \le\ \lfloor(n-1)/2\rfloor.}{}
+
+For odd \(n\) this is the elementary bound (D11, §1). For even \(n=2s\) we improve it by one. In the intersection-closed complement family \(\mathcal L\) every point is scarce. The empty set belongs to \(\mathcal L\) because the union of the full original family is the ground set. Separation is unnecessary.
+
+Assume failure at every point \(x\). The same Hall cut (D11, §5) as before gives \(P\subseteq\mathcal L_x\), \(Q\subseteq\mathcal L_{\bar x}\) such that every pair \(I\in P,\ J\in Q\) has \(|J\setminus I|\ge s\) and
+
+\fitdisplay{|P|+|Q|\ge |\mathcal L_{\bar x}|+1\ge\max(N/2,|\mathcal L_x|)+1,\qquad N=|\mathcal L|.}{}
+
+Choose one cut for each point. Write \(L_0,M,H\) for the rows with size below, equal to and above \(s\), with counts \(\ell,m,h\). We have \(P\subseteq L_0\cup M\), \(Q\subseteq M\cup H\). If both middle parts are nonempty, each has just one set, since a middle-to-middle pair at cost \(s\) must be a pair of exact complements.
+
+For each point define \fitdisplay{a_x=2|(L_0)_x|-\ell,\qquad c_x=2|H_{\bar x}|-h.}{} Both sums over the points are nonpositive by counting row sizes. The first sum is strictly negative because of the empty set.
+
+Partition the points into \(X\) where \(Q_M\) is nonempty, \(Y\) where \(Q_M\) is empty and \(P_M\) nonempty, and \(Z\) where both are empty. Subscripts on the cuts denote their parts in these classes of rows. On \(X\) we have \(|P_M|\le1\), so comparing the cut to the avoiding count gives \(|P_{L_0}|\ge|(L_0)_{\bar x}|\) and \(a_x\ge0\). Outside \(X\), comparing to the containing count yields \(|Q_H|\ge|H_x|+1\) and \(c_x\ge1\). On \(Z\) we also have \(a_x\ge1\). Thus \(X,Y\) are both nonempty.
+
+Set \(p=\max_{x\in X}|P_{L_0}|,\ q=\max_{x\in Y}|Q_H|,\ u=\ell-2p,\ v=h-2q\). The cut comparisons yield
+
+\begin{disctable}\begin{tabular}{ll}\toprule
+{\sffamily\bfseries\color{deep}Points} & {\sffamily\bfseries\color{deep}Bounds}\\
+\midrule
+\(X\) & \(a_x\ge u,\ c_x\ge u-m\)\\
+\(Y\) & \(c_x\ge v+2,\ a_x\ge v+2-m\)\\
+\(Z\) & \(a_x+c_x\ge m+2\)\\
+\bottomrule\end{tabular}\end{disctable}
+
+For the first column of bounds on \(X,Y\) use the two inequalities on \(|P_{L_0}|\) and \(|Q_H|\) above. For their partners use \(p+m+|H_{\bar x}|\ge N/2+1\) on \(X\) and \(q+m+|(L_0)_x|\ge N/2+1\) on \(Y\). On \(Z\) use \(|(L_0)_x|+|H_{\bar x}|\ge N/2+1\).
+
+Let \(A=\{x:a_x\ge u\}\) and \(B=\{x:c_x\ge v+2\}\). At a point \(i\in X\) attaining \(p\), choose \(J\in Q_M\). All its \(p\) low sources avoid every point of \(J\). The empty set is a further low row avoiding those points, as it cannot be a source. Hence \(a_y\le u-2\) on \(J\) and \(A\subseteq J^c\). At a point \(j\in Y\) attaining \(q\), choose \(I\in P_M\). Every one of its \(q\) high targets includes \(I^c\). Thus \(c_y\le v\) there and \(B\subseteq I\). We have \(|X|\le |A|\le s\) and \(|Y|\le |B|\le s\).
+
+If some point lies outside \(A\cup B\), it lies in \(Z\). By parity \(a_x\le u-2\) and \(c_x\le v\). Thus \(u,v>0\) and \(u+v\ge m+4\). It follows that \fitdisplay{2u|X|+2v|Y|\ge 2m\min(|X|,|Y|)\ge m(n-2|Z|).}{} The last inequality uses the two half-size upper bounds. Summing the table now gives \(\sum_x(a_x+c_x)\ge4|Y|+2|Z|>0\), impossible.
+
+So \(A\) and \(B\) partition the points into two equal halves. At \(i\) every middle target equals \(B\), and at \(j\) every middle source equals \(B\). Consider the two cuts together.
+
+\begin{itemize}
+\tightlist
+\item
+  The low sources at \(i\) lie in \(A\). Those at \(j\) contain \(j\in B\). The two lists are disjoint and neither contains the empty set. They contribute at most \(\ell-1\).
+\item
+  The high targets at \(j\) contain \(A\). Those at \(i\) omit \(i\in A\). They contribute at most \(h\).
+\item
+  The cut at \(i\) has one middle target and at most one middle source. The cut at \(j\) has one middle source and no middle target. There are at most three middle incidences.
+\end{itemize}
+
+The combined size is at most \(\ell+h+2\), strictly below the required \(N+2\) because \(m\ge1\). This contradiction proves the bound. It leaves open the optimal scale of the saving below \(n/2\) for the worst single pair without point transitivity.
+
+
+\section{How many pairs can be close to half?}
+In the two-sided construction (D11, §1), when all points are abundant, a fixed positive proportion of the members must pay loss \(n/2-O(\log n)\) in \textbf{every} injection at \textbf{every} point. The logarithm is necessary in this proportional version. We give a quantitative converse here. The transitive case (D11, §6) even admits a linear saving for the worst pair.
+
+Throughout, pass to the family \(\mathcal L\) of complements, of size \(N\). It is intersection-closed on \([n]\). Assume \(|\mathcal L_x|\le|\mathcal L_{\bar x}|\) for each \(x\), where the subscript specifies presence or absence. For each \(x\) we pair the members \(I\) containing \(x\) injectively with members \(J\) avoiding \(x\). The loss is \(|J\setminus I|\).
+
+\textbf{Theorem.} Let \(0<\delta\le1\), \(d>0\) and \(\Delta=\delta N\). Suppose that for every point, every injection has at least \(\Delta\) pairs of loss strictly greater than \(n/2-d\). Then at least one of the following holds.
+
+\fitdisplay{d\ge \delta^2 n/18\quad\text{or}\quad
+ \log_2 N \le (80+320/\delta)d+4\log_2(4/\delta).}{(1)}
+
+For separating families in the original setting, \(N\ge n\) by the elementary argument in the general theorem (D10, §2). Hence for any fixed \(\delta>0\) the hypothesis requires \(d=\Omega_\delta(\log n)\). The construction with \(N=(13+o(1))n\) matches this order for every fixed \(0<\delta<1/13\). The denominator for the proportion is the size of the \textbf{whole} family. If only a fraction of a vanishingly small source class has to pay, that is a different question.
+
+\subsection{1. A counting lemma}
+
+Suppose \(U,V\) partition the ground set. Suppose two subfamilies of \(\mathcal L\), each of size at least \(cN\) for \(0<c\le1\), satisfy the following conditions.
+
+\begin{itemize}
+\tightlist
+\item
+  Each member of the first misses at most \(r\) points of \(U\).
+\item
+  Each member of the second misses at most \(r\) points of \(V\).
+\end{itemize}
+
+Then \fitdisplay{\log_2N\le20r+4\log_2(1/c).}{(2)}
+
+Indeed, consider the distinct omission patterns \(U\setminus I\) of the first subfamily. The union of four such patterns is the omission pattern of an intersection, with at most \(N\) choices. Once this union is given, it has size at most \(4r\), so at most \(2^{16r}\) ordered quadruples could have led to it. There are therefore at most \(N^{1/4}2^{4r}\) distinct patterns. Fix a most frequent one. At least \(cN^{3/4}2^{-4r}\) sets remain, having fixed membership on \(U\). Do the same on \(V\) for the second subfamily.
+
+Intersecting one of each pair preserves all their variable bits except those concealed by the two fixed patterns of omissions. At most \(2r\) bits can be concealed. There are at least \(c^2N^{3/2}2^{-10r}\) distinct intersections, proving (2).
+
+\subsection{2. Cuts at the two rank thresholds}
+
+Call a pair cheap if its loss is at most \(n/2-d\). A maximum matching of cheap pairs extends to a full injection by arbitrary remaining pairs because the source side is smaller or equal. Hall\textquotesingle s deficiency theorem therefore gives, for each \(x\), two classes \(P\subseteq\mathcal L_x\) and \(Q\subseteq\mathcal L_{\bar x}\) such that every pair in \(P\times Q\) is costly and
+
+\fitdisplay{|P|+|Q|\ge|\mathcal L_{\bar x}|+\Delta
+ \ge\max\{N/2,|\mathcal L_x|\}+\Delta .}{(3)}
+
+In detail, take a source subset \(P\) whose cheap neighborhood has size at most \(|P|-\Delta\) and let \(Q\) be its complement on the target side. The deficiency form follows by adding as many universally adjacent targets as the maximum neighborhood shortfall and applying ordinary Hall. Each of \(P,Q\) has size at least \(\Delta\). We fix one such witness for each \(x\).
+
+Write \(L,M,H\) for the low, middle and high sets, of sizes \(\ell,m,h\). Low means \(|I|\le n/2-d\), high means \(|I|\ge n/2+d\), and middle means strictly between. Subscripts on \(P,Q\) take intersections with these classes. Since \(|J\setminus I|\le\min\{n-|I|,|J|\}\), we have \(P\subseteq L\cup M\) and \(Q\subseteq M\cup H\).
+
+Two useful consequences of the cost hold for arbitrary opposite partners.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(J\in Q_M\), then \(|I\cap J|<2d\) for each \(I\in P\).
+\item
+  If \(I\in P_M\), then \(|I^c\setminus J|<2d\) for each \(J\in Q\).
+\end{itemize}
+
+If for some \(x\) both \(|P_M|,|Q_M|\ge\Delta/4\), choose \(J_0\in Q_M\), put \(U=J_0^c\), \(V=J_0\) and choose \(I_0\in P_M\). Every \(I\in P_M\) misses fewer than \(2d\) points of \(U\). Each \(J\in Q_M\) misses fewer than \(4d\) of \(V\), counting \(J_0\cap I_0\) and \(I_0^c\setminus J\). Apply (2) with \(r=4d\), \(c=\delta/4\).
+
+\subsection{3. When the two middle classes are large at different points}
+
+We can now suppose no point has both large middle classes. Partition the points into \(A\) where \(|Q_M|\ge\Delta/4\), \(B\) where \(|P_M|\ge\Delta/4\), and \(C\) consisting of the rest. Define the imbalances
+
+\fitdisplay{a_x=2|L_x|-\ell,\qquad b_x=2|H_{\bar x}|-h.}{}
+
+Their sums over \(x\) are each nonpositive by the size thresholds. If \(x\notin B\), subtract possible nonlow targets from (3) using its first bound. This gives \(|P_L|\ge |L_{\bar x}|+3\Delta/4\) and hence \(a_x\ge3\Delta/4\). If \(x\notin A\), use the bound with \(|\mathcal L_x|\) instead to obtain \(|Q_H|\ge |H_x|+3\Delta/4\) and \(b_x\ge3\Delta/4\). In particular both \(A\) and \(B\) are nonempty.
+
+Set \fitdisplay{p=\max_{x\in A}|P_L|,\quad q=\max_{x\in B}|Q_H|,\quad
+ u=\ell-2p,\quad v=h-2q .}{}
+
+On \(A\), \(a_x\ge u+3\Delta/2\) by the preceding bound on \(P_L\). Also \(p+m+|H_{\bar x}|\ge N/2+3\Delta/4\) by (3), so \(b_x\ge u-m+3\Delta/2\). Dually on \(B\) we have \(b_x\ge v+3\Delta/2\) and \(a_x\ge v-m+3\Delta/2\). On \(C\) the two middle classes together have size less than \(\Delta/2\), so (3) gives \(a_x+b_x\ge m+\Delta\). Summing and weakening the terms in \(\Delta\) gives
+
+\fitdisplay{2(u|A|+v|B|)\le m(n-2|C|)-\Delta n .}{(4)}
+
+Enlarge the two classes to
+
+\fitdisplay{A'=\{y:a_y\ge u+\Delta/2\},\qquad
+ B'=\{y:b_y\ge v+\Delta/2\}.}{}
+
+At a point of \(A\) attaining \(p\), every \(y\in A'\) occurs in at least \(\Delta/4\) of the chosen \(P_L\), since \(|L_{\bar y}|\le p-\Delta/4\). Each \(J\in Q_M\) there meets \(A'\) in at most \(w=8d/\delta\) points. This follows by summing \(|I\cap J|<2d\) over \(I\in P_L\) and using \(p\le N\). At a point of \(B\) attaining \(q\), each \(y\in B'\) is omitted by at least \(\Delta/4\) of the \(Q_H\), since \(|H_y|\le q-\Delta/4\). Summing \(|I^c\setminus J|<2d\) over \(J\in Q_H\) shows that each \(I\in P_M\) there misses at most \(w\) points of \(B'\).
+
+Both middle classes used in these counts are nonempty. Their sizes as subsets of \([n]\) are within \(d\) of half, hence \fitdisplay{|A'|,\ |B'|\le n/2+\rho,\qquad \rho=d+w.}{}
+
+If some \(x\) lies outside \(A'\cup B'\), then \(x\in C\). The inequalities \(a_x,b_x\ge3\Delta/4\) and \(a_x+b_x\ge m+\Delta\) imply \(u,v>0\) and \(u+v>m\). The left side of (4) is at least \(2m\min(|A|,|B|)\ge m(n-2|C|-2\rho)\). Consequently \(\Delta n\le2m\rho\le18Nd/\delta\), proving the first alternative of (1).
+
+Otherwise \(|B'|\ge n/2-\rho\). Take \(U=B'\), \(V=U^c\) and the point attaining \(q\) above. Its \(P_M\) all miss at most \(w\) points of \(U\). A fixed \(I_0\in P_M\) contains at most \(d+\rho+w\) points of \(V\). Each \(J\in Q_H\) misses fewer than \(2d\) points of \(I_0^c\), so misses at most \(3d+\rho+w=4d+2w\) points of \(V\). Here \(|P_M|\ge\Delta/4\) and \(|Q_H|\ge3\Delta/4\). Applying (2) with \(r=4d+2w\) and \(c=\delta/4\) proves the other alternative of (1).
+
+This is a counting argument for finite families. The constant in (1) has not been optimized. The theorem does not preclude a few expensive pairs closer still to half.
+
+
+\section{Symmetry gives a linear saving}
+Let \(\mathcal F\) be separating and union-closed on \(n\) points. Assume every point is abundant and a group of permutations preserving the family acts transitively on its \textbf{points}. The group need not act transitively on the sets. We use the two matching costs (D10, §2), the maximum number of discarded points \(L\) and the maximum positive drop in size \(D\), each minimized over injections and points.
+
+\textbf{Theorem.} Here \(D=0\). There exists an absolute \(\varepsilon>0\) such that, for all sufficiently large \(n\),
+
+\fitdisplay{L\le (1/2-\varepsilon)n .}{}
+
+The same conclusion holds for \textbf{every} point separately. The two cost bounds may use different matchings. Along a sequence of families the two-sided construction (D11, §1) gives \(L/n\to 5/12\). The best constant between \(5/12\) and \(1/2\) is undetermined.
+
+The main idea is that a large concentration of sets near a half-sized set would have equally large translates. Each translate would have to encode nearly all its information outside its own dense part. Intersecting members of two translates would then give more information than the entire family can hold.
+
+\subsection{1. Rank and a deficient cut}
+
+Work with the intersection-closed complement family \(\mathcal L\) of size \(N\). At each point \(x\), sources \(I\) contain \(x\) and targets \(J\) avoid it. The costs become \(|J\setminus I|\) and \(\max(0,|J|-|I|)\). For a given integer \(u\) the excess of sources over targets among sets of size at most \(u\) is independent of \(x\) by transitivity, hence equals its average
+
+\fitdisplay{\frac1n\sum_{I\in\mathcal L,\ |I|\le u}(2|I|-n).}{}
+
+For \(u\le n/2\) this is nonpositive term by term. For larger \(u\) it is at most the total excess, nonpositive by assumption. Pairing by position in increasing order of size therefore gives \(|J|\le |I|\) for every pair. This proves \(D=0\) without using closure.
+
+Suppose for contradiction that some sequence with \(n\to\infty\) requires loss greater than \(n/2-d\) at a point, where \(d>0\) and \(d/n\to0\). Separation gives \(N\to\infty\). As in the Hall argument (D11, §5), at that point there exist source and target subfamilies \(P,Q\) such that
+
+\fitdisplay{|P|+|Q|>|\mathcal L_{\bar x}|\ge\max\{N/2,|\mathcal L_x|\},
+ \qquad |J\setminus I|>n/2-d\quad(I\in P,\ J\in Q).}{(1)}
+
+Again put \(L_0=\{I:|I|\le n/2-d\}\), \(H_0=\{J:|J|\ge n/2+d\}\) and let \(M\) be the intermediate class. We have \(P\subseteq L_0\cup M\), \(Q\subseteq M\cup H_0\). Let \(P_M=P\cap M\) and \(Q_M=Q\cap M\). By subtracting the possible nonlow targets and the possible nonhigh sources, respectively, from (1), one obtains
+
+\fitdisplay{|P_M|>|(L_0)_{\bar x}|-|(L_0)_x|
+   =\sum_{I\in L_0}(1-2|I|/n),
+\qquad
+ |Q_M|>|(H_0)_x|-|(H_0)_{\bar x}|
+   =\sum_{J\in H_0}(2|J|/n-1).}{(2)}
+
+Both middle classes are thus nonempty, even if the matching deficiency is only one.
+
+\subsection{2. A concentration lemma}
+
+Here Hamming distance means \(|A\triangle B|\). We claim that, in a sequence of point-transitive intersection-closed families with \(N\to\infty\), a Hamming ball of radius \(r=o(n)\) around a set \(U\) of size \(n/2+o(n)\) contains \(o(N)\) family members. This lemma uses neither scarcity nor a matching hypothesis.
+
+Suppose instead that a fixed fraction \(\gamma>0\) lies in such a ball along a subsequence. Take all distinct translates of its center under the group. Join centers at distance at most \(2r\). A set of pairwise nonadjacent centers gives disjoint balls, so contains at most \(1/\gamma\) centers. There are at most \(1/\gamma\) connected components. Each has diameter at most \(4r/\gamma\) in Hamming distance, since every other vertex of a shortest path is an independent set of centers. Pass to a subsequence with a fixed number \(k\) of components.
+
+For component \(i\), take \(\mathcal A_i\) to consist of the members of \(\mathcal L\) in the union of its balls and let \(X_i\) be uniform on this family. Then
+
+\fitdisplay{H(X_i)\ge\log_2(\gamma N).}{(3)}
+
+Choose the \(X_i\) independently. Their laws are permuted by the group. Each stabilizer of a component has index \(k\) and its coordinate orbits have size at least \(n/k\), since \(k\) translates of each such orbit cover the ground set. Every sample of \(X_i\) is within \(r+4r/\gamma=o(n)\) of a fixed center of the component. Its marginal probability of membership is constant on each stabilizer orbit. On a given orbit with probability \(p\), at least \(\min(p,1-p)\) of the orbit size is spent in expected errors relative to that center. Hence, uniformly over coordinates and components, each marginal is within \(o(1)\) of zero or one.
+
+Let \(W_i\) consist of the coordinates where the marginal exceeds \(1/2\). It differs from the chosen center in \(o(n)\) places, since a disagreement costs at least \(1/2\) in expected error. The \(W_i\) are permuted equivariantly. Every coordinate belongs to the same integer number of these \(k\) indexed sets, equal to \(\sum_i |W_i|/n=k/2+o(1)\). Thus \(k\) must be even and each coordinate belongs to exactly \(k/2\) of them for all sufficiently large \(n\).
+
+\subsubsection{Information inside the dense part}
+
+Write \(X[S]\) for the random membership bits on \(S\). We have
+
+\fitdisplay{H(X_i[W_i])=o(\log_2 N).}{(4)}
+
+To see this, apply the independent-union entropy argument of Section 3 of the general proof (D10, §2) to the bits of \(W_i\setminus X_i\). For any fixed integer \(m\ge2\), all their one-bit probabilities are eventually at most \(1/(8m^3)\). The union of \(m\) independent copies belongs to a family with at most \(N\) outcomes, since it is \(W_i\) minus an intersection in \(\mathcal L\). The conditional-bit proof therefore gives \(H(X_i[W_i])\le(8/m)\log_2N\). It uses only independence of copies and the bound on the number of union outcomes. It does not require \(\mathcal A_i\) to be intersection-closed or the projected patterns to be uniform. Take \(m\) arbitrarily large.
+
+\subsubsection{An intersection encodes two projections}
+
+For \(i\ne j\) put \(S_{ij}=W_j\setminus W_i\), \(B_i=X_i[W_i]\) and \(Z=X_i\cap X_j\). Given \(B_i,B_j\), the projection \(Z[S_{ij}]\) retains precisely those bits of \(X_i[S_{ij}]\) whose positions are present in \(B_j\), setting the other positions to zero. Its counterpart on \(S_{ji}\) does the reverse. These two blocks are conditionally independent. If \(\eta=o(1)\) is a uniform bound on the errors of the marginals relative to their \(W_i\), then
+
+\fitdisplay{\begin{aligned}
+ \log_2 N &\ge H(Z)\ge H(Z\mid B_i,B_j)\\
+ &\ge (1-\eta)
+ \left[H(X_i[S_{ij}]\mid B_i)+H(X_j[S_{ji}]\mid B_j)\right].
+\end{aligned}}{(5)}
+
+The last step follows by the entropy chain rule in a fixed coordinate order. Condition on a given retained subset. For a retained bit, conditioning only on previous retained bits gives at least the conditional entropy obtained from all previous bits. The subset chosen by the other sample is independent of the vector and its own core, and retains each bit with probability at least \(1-\eta\). No independence between positions of a sample is required.
+
+Average (5) over ordered distinct pairs. For fixed \(i\) every coordinate outside \(W_i\) belongs to \(S_{ij}\) for exactly \(k/2\) of the \(k-1\) partners. The same chain-rule argument gives
+
+\fitdisplay{\frac1{k-1}\sum_{j\ne i} H(X_i[S_{ij}]\mid B_i)
+ \ \ge\ \frac{k}{2(k-1)}H(X_i[W_i^c]\mid B_i).}{}
+
+By (3) and (4) the entropy on the right before the factor is \((1-o(1))\log_2 N\). We deduce \(1\ge(1-o(1))k/(k-1)\), impossible for fixed \(k\ge2\). This proves the concentration lemma.
+
+\subsection{3. Apply the lemma twice}
+
+Choose \(J_0\in Q_M\) and \(I_0\in P_M\). Each \(I\in P_M\) is within \(4d\) of \(J_0^c\), since \(|I\cap J_0|<2d\) and \(|I^c\setminus J_0|<2d\). Each \(J\in Q_M\) is likewise within \(4d\) of \(I_0^c\). Both centers have size \(n/2+O(d)\), so the lemma gives \(|P_M|,|Q_M|=o(N)\).
+
+Now (2) says that the sum of the absolute normalized rank deviations over \(L_0\cup H_0\) is \(o(N)\). The intermediate class contributes at most \(2dN/n=o(N)\). In particular all but \(o(N)\) members have size \(n/2+o(n)\) uniformly. For example, take the square root of the mean absolute normalized deviation as a width in units of \(n\), and apply Markov\textquotesingle s inequality.
+
+At least one of \(P,Q\) has more than \(N/4\) members. If it is \(P\), then all but \(o(N)\) of those members have nearly half the points and meet \(J_0\) in fewer than \(2d\) points. They lie within \(o(n)\) of \(J_0^c\), by \fitdisplay{|I\triangle J_0^c|=|J_0^c|-|I|+2|I\cap J_0|.}{} If it is \(Q\), then all but \(o(N)\) of its members have nearly half the points and miss fewer than \(2d\) points of \(I_0^c\). These are within \(o(n)\) of \(I_0^c\). Either case contradicts the lemma. This proves the theorem, including the worst single pair.
+
+The proof supplies a uniform positive gap but makes no useful numerical estimate of its size. The transitivity and the intersection closure are used in the concentration lemma. The elementary bound \(D=0\) only uses the rank counts and the ability to match every point.
+
+\subsection*{Reproduction and scope of the checks}
+Run \texttt{node check.mjs} and \texttt{node lemmas.mjs} in \texttt{evidence/matching}. Compare their outputs to \texttt{checked.json} and \texttt{lemmas.json}, respectively. These checks include finite instances of the constructions and selected rank inequalities. The constant \(2/7\) and the transitive saving rely on the written universal arguments.
+\begin{thebibliography}{99}
+\bibitem{func3} W. T. Gowers. \href{https://gowers.wordpress.com/2016/02/13/func3-further-strengthenings-and-variants/}{\emph{FUNC3: Further strengthenings and variants, February 2016}}.
+\bibitem{func4} W. T. Gowers. \href{https://gowers.wordpress.com/2016/02/22/func4-further-variants/}{\emph{FUNC4: Further variants, February 2016}}.
+\bibitem{hall} P. Hall. \href{https://doi.org/10.1112/jlms/s1-10.37.26}{\emph{On representatives of subsets}}.
+\bibitem{reimer} D. Reimer. \href{https://doi.org/10.1017/S0963548302005230}{\emph{An average set size theorem}}.
+\bibitem{rodaro} E. Rodaro. \href{https://arxiv.org/abs/1208.5371}{\emph{Union-closed vs upward-closed families of finite sets}}. arXiv:1208.5371.
+\end{thebibliography}
+
+\disclosure
+\end{document}

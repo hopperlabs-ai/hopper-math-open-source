@@ -1,0 +1,604 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-10.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Six consecutive runners with variable starting phases}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D06}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Six consecutive runners}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Six consecutive runners with variable starting phases}{paper}
+\eyebrow{DIOPHANTINE APPROXIMATION \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newsavebox{\discwide}
+\newenvironment{disctable}{%
+\begin{center}\small\setlength{\tabcolsep}{4.8pt}\renewcommand{\arraystretch}{1.16}\begin{lrbox}{\discwide}}{%
+\end{lrbox}\ifdim\wd\discwide>\linewidth\typeout{TABLE fitted \the\wd\discwide\space on line \the\inputlineno}\resizebox{\linewidth}{!}{\usebox{\discwide}}\else\usebox{\discwide}\fi\end{center}}
+\newcommand{\fitdisplay}[2]{%
+\begingroup\setbox0=\hbox{\small#2}\dimen0=\dimexpr\linewidth-2\wd0-6pt\relax
+\setbox2=\hbox{\ensuremath{\displaystyle #1}}%
+\par\addvspace{6pt}\noindent\makebox[\linewidth][c]{%
+\ifdim\wd2>\dimen0\typeout{FORMULA fitted \the\wd2\space on line \the\inputlineno}\resizebox{\dimen0}{!}{\box2}\else\box2\fi}%
+\ifdim\wd0>0pt\hspace*{-\wd0}\box0\fi\par\addvspace{6pt}\endgroup}
+\hypersetup{hypertexnames=false}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\color{ink}
+\discoverytitle{Six consecutive runners with\\ variable starting phases}{Exact certificates and geometric proofs}{For speeds \(1,\ldots,6\), we determine the best guaranteed gap from a stationary observer when every initial phase may change by at most \(R\) after a common shift of time. The first strict improvement over the common start requires \(R>17/105\). Two decreasing segments, separated by a plateau at \(5/37\), lead to the known unconstrained value \(9/67\) at \(R=63/268\). A continuous path from the common start to any better configuration must reach gap \(1/6\), and this peak suffices. We classify the sublevel components below \(1/7\) and compute the least jumps between optimal configurations in two metrics.}
+
+\statusbox{This treats one velocity vector with adjustable starts. The real box profile has an archived formal proof. The component enumeration and jump calculations also require the finite tests and the geometric arguments specified below.}
+
+\noindent{\small\emph{Numbering.} Equation and proof-step numbers are local to each main section.}\par
+
+\section{The optimal gap as a function of the radius}
+
+
+A runner of integer speed \(i\) is at \(it+u_i\) on a circle of circumference one. Write \(\|x\|\) for the distance to the nearest integer. Define
+
+\fitdisplay{F_m(u)=\max_{t\in \mathbb R/\mathbb Z}\min_{1\le i<m}\|it+u_i\|,\qquad
+R_m(u)=\min_{\tau\in\mathbb R/\mathbb Z}\max_i\|u_i+i\tau\|.}{}
+
+Time translation preserves \(F_m\). Reducing the translated phases to nearest representatives therefore gives
+
+\fitdisplay{G_m(R)=\min_{R_m(u)\le R} F_m(u)=\min_{|u_i|\le R} F_m(u).}{}
+
+All optima are attained by compactness. The running metaphor hides two opposing choices. We place six hands on a dial as unfavorably as possible within the budget \(R\). The observer then chooses the best time. \(G_7\) is the best gap the observer can guarantee in that game.
+
+\textbf{Proposition.} With speeds \(1,2,3,4,5,6\), the entire profile is
+
+\begin{disctable}\begin{tabular}{ll}\toprule
+{\sffamily\bfseries\color{deep}Budget \(R\) in turns} & {\sffamily\bfseries\color{deep}\(G_7(R)\)}\\
+\midrule
+\([0,17/105]\) & \(1/7\)\\
+\([17/105,59/333]\) & \((20-45R)/89\)\\
+\([59/333,173/740]\) & \(5/37\)\\
+\([173/740,63/268]\) & \((9-20R)/32\)\\
+\([63/268,\infty)\) & \(9/67\)\\
+\bottomrule\end{tabular}\end{disctable}
+
+The infimum of radii giving a \textbf{strict} decrease below \(1/7\) is \(17/105\). Equality still holds there. The radius \(63/268\) \emph{is} attained by a global minimizer. The intermediate flat stretch rules out the hypothesis that every increase of the budget between these two thresholds buys a smaller best gap.
+
+\href{https://hexagonmath.org/pdf/2611.01186v1\#page=2}{Chengyi Fang, §2, pp. 2--3} asks for the first strict decrease in the prime case. At 7 the stated obstruction gives \(R\le4/35\), so the threshold above is \(17/12\) times as large. The unconstrained value \(9/67\) was already proved by \href{https://arxiv.org/pdf/2603.24784\#page=37}{Blanco, Criado and Santos, Proposition 5.12(2)}. Their interval and difference-constraint method in §5 is important prior work. Our question adds a radius budget and follows its optimum continuously. The result concerns one fixed velocity vector with adjustable starts. It leaves the classical conjecture for arbitrary velocities open. Priority for the constrained profile remains to be checked.
+
+\subsection{Interval covers and certificates of optimality}
+
+Put \(z_i=-u_i/i\). Whenever runner \(i\) is within \(W\) of the observer the time lies in one of the intervals
+
+\fitdisplay{I_{ik}=\left[z_i+\frac{k-W}{i},z_i+\frac{k+W}{i}\right],\quad k\in\mathbb Z.}{}
+
+Imagine six sliding combs of paper strips. Increasing \(R\) lets each comb slide by up to \(R/i\). Decreasing \(W\) narrows each strip. A \textbf{closed} cover proves \(F_7\le W\). A time outside all the \textbf{open} strips proves \(F_7\ge W\). The distinction matters at every breakpoint.
+
+\subsubsection{Upper bounds by two moving chains}
+
+A list of consecutive overlapping strips from \(I_{10}\) to \(I_{11}\) covers a full period by connectedness. The concatenated digits \(ik\) below denote speed and translate. Set \(W\) equal to the line in the corresponding row of the proposition.
+
+On the first declining segment take \(d=1-7W\), \(b=7R=17/15+89d/45\), and
+
+\fitdisplay{7z=\left(-\frac9{10},\frac b2,-\frac{17}{60}-\frac{97d}{90},
+-\frac b4,-\frac1{30}-\frac{2d}{45},\frac1{15}+\frac{29d}{90}\right).}{}
+
+The chain is
+
+\fitdisplay{10,\ 60,\ 20,\ 61,\ 41,\ 31,\ 62,\ 52,\ 42,\ 63,\ 21,\ 64,\ 43,\ 11.}{}
+
+On the second declining segment take \(R=(9-32W)/20\) and
+
+\fitdisplay{z=\left(\frac{11}{120}-\frac{9W}{10},\frac R2,\frac{37}{120}-\frac{32W}{15},
+\frac9{40}-\frac{31W}{20},\frac1{40}-\frac W{10},-\frac R6\right).}{}
+
+The chain is
+
+\fitdisplay{10,\ 20,\ 51,\ 41,\ 62,\ 31,\ 52,\ 63,\ 42,\ 21,\ 32,\ 43,\ 54,\ 11.}{}
+
+For each family check \(-R\le i z_i\le R\) and both inequalities for overlap of consecutive strips at the two endpoints. Every inequality is affine, so it holds throughout. The function ``upper'' in the checker (\texttt{check.mjs}) scales each triple \((1,W,R)\) to integers, then multiplies by 2520 to clear all formula denominators. The four endpoints have respectively 5, 6, 4 and 5 touching pairs within their chains. The checker also evaluates the four maxima directly by the slope test below.
+
+\subsubsection{Lower bounds by six simultaneous safe intervals}
+
+Write \(Z_i=60z_i\), \(A_i=60/i\), \(Z_0=0\), and \(X=60t\). For a six-tuple \(K=(k_1,\ldots,k_6)\) of integers consider
+
+\fitdisplay{Z_i+A_i(k_i+W)\ \le X\ \le Z_i+A_i(k_i+1-W)\qquad (1\le i\le6).}{}
+
+Any common \(X\) proves \(F_7\ge W\). Conversely, if \(F_7<W\) then \textbf{every} tuple fails. Since the maximum left endpoint must exceed the minimum right endpoint, some ordered pair \(i,j\) in each tuple must obey
+
+\fitdisplay{Z_i-Z_j>A_j(k_j+1)-A_i k_i-(A_i+A_j)W.}{(1)}
+
+We only need a finite selection of tuples to refute this. The first two refutations assume \(-A_iR\le Z_i\le A_iR\) and \(Z_1\le0\). Reflection of all phases preserves the objective and justifies the last sign. For the unrestricted bound at \(W=9/67\), translate time to set \(Z_1=0\), choose \(0\le Z_i\le A_i\) for \(i>1\) modulo their periods, and reflect and reduce once more to ensure \(Z_2\le15\). This covers every unrestricted position.
+
+\textbf{Certificate semantics.} The data (\texttt{certificates.json}) contain three arrays of cuts and one tree per array. A node consists of a zero-based cut index followed by ordered children, each a pair of a two-digit code \(10i+j\) and a subtree. A code assumes (1) and refutes that case recursively. After it is refuted, later cases can assume its weak reverse. At each node the checker also rules out \textbf{every omitted pair} including the diagonal. No exhaustive list of all possible tuples is needed because a single safe tuple suffices.
+
+The edge \(i\to j\) with weight \(c\) means \(Z_i-Z_j\ge c\) or \(>c\). Add inequalities along a walk. An omitted strict edge of weight \(c\) is impossible when a reverse walk has weight at least \(-c\). The checker stores the two endpoint weights of the \textbf{same walk}, retaining nondominated pairs. Each endpoint is scaled by its own positive denominator. It only combines pairs by concatenating walks, and it discards a path only when another is at least as strong at both ends. An impossible strict cycle at both ends stays impossible on the entire segment by affinity. Separate, unrelated refutations at two sampled points would leave a gap in that argument.
+
+\begin{disctable}\begin{tabular}{llrrrr}\toprule
+{\sffamily\bfseries\color{deep}Regime} & {\sffamily\bfseries\color{deep}Endpoints \((T,TW,TR)\)} & {\sffamily\bfseries\color{deep}Cuts} & {\sffamily\bfseries\color{deep}Nodes} & {\sffamily\bfseries\color{deep}Leaves} & {\sffamily\bfseries\color{deep}Exclusions}\\
+\midrule
+First decline & \((105,15,17),(333,45,59)\) & 10 & 70 & 35 & 2,451\\
+Second decline & \((740,100,173),(268,36,63)\) & 13 & 135 & 72 & 4,726\\
+Unrestricted & \((67,9,0)\), radius unused & 56 & 330 & 152 & 11,551\\
+\bottomrule\end{tabular}\end{disctable}
+
+The last column counts omitted ordered pairs proved impossible. As a concrete first cut on the first segment take \(K=(0,0,0,0,1,1)\). The box and reflection alone leave the possible failures \(Z_5-Z_3>8-32W\), \(Z_5-Z_4>3-27W\), \(Z_6-Z_4>5-25W\). For example, the pair \(1,2\) would need \(Z_1-Z_2>30-90W\), whereas \(Z_1-Z_2\le30R<30-90W\). The tree continues separately from each surviving case. The checker recomputes all inequalities from the tuples. The data contain no trusted weights or solver results.
+
+\textbf{Completing the flats.} \(G_7\) is nonincreasing. At common start the seven points \(0,t,\dots,6t\) have two cyclically consecutive points at distance at most \(1/7\) and equality is attained at \(t=1/7\). Thus the lower bound at \(17/105\) settles the first flat. The first family ends at \(5/37\) and the second lower bound begins at the same value. Monotonicity fills the intervening interval. The last family ends at \(9/67\), where the unrestricted lower bound fills the rest. This proves the proposition subject to the finite certificate replay.
+
+\subsection{Checks on the profile}
+
+Run \texttt{node\ check.mjs} from the relevant evidence subdirectory. It has no package dependencies or network calls. Compare the JSON with the saved result (\texttt{checked.json}). The test suite removes a branch from each tree, raises each lower bound and breaks both chains. All eight corruptions must be rejected. This is a check on fault detection. Its success alone would give no proof.
+
+For a direct check of a fixed rational \(u\), the function \(t\mapsto\min_i\|it+u_i\|\) is continuous and piecewise linear, with no flat intervals. At a maximum, two active slopes have opposite signs or one runner attains a cusp. In either case \((i+j)t+u_i+u_j\) is integral for some \(i\le j\), allowing \(i=j\). Searching the \(i+j\) residues for each pair evaluates the maximum exactly, as in \href{https://hexagonmath.org/pdf/2611.01186v1\#page=3}{Fang, verification section}. This direct check concerns individual phases. The lower-bound tree is what handles a continuum of starts.
+
+\textbf{General observation.} For any fixed finite list of positive integer speeds the profile is nonincreasing, continuous, piecewise affine with rational breakpoints, and 1-Lipschitz in \(R\). Clipping each phase to a smaller box changes every distance by at most the radius difference. For piecewise affinity restrict to \(0\le R,W\le1/2\). On \(0\le t\le1\) only finitely many translated strips can appear. A closed cover is equivalent to a connected chain meeting 0 and 1, with a finite list of possible chains after removing repetitions. The feasibility conditions for a fixed chain are linear in the phases, \(R\) and \(W\). Project each rational polytope to the \((R,W)\) plane. The lower boundary of the finite union gives the assertion. Beyond \(1/2\) the full torus is available. This reduction suggests a reusable exact procedure. The number of chains can grow rapidly.
+
+\subsection{Independent checks}
+
+An independent reader kept only the three lists of 10, 13 and 56 integer tuples and reconstructed the exclusions in Python, using a different search order and simple paths. The three checks visited 50, 86 and 356 states. They rejected three intentionally false changes. A different valid first chain began 10, 50, 20. That review verified the Lean source identities and read the semantics. It did not perform a second Lean build.
+
+The formal proof in \texttt{Exact.lean} establishes the real box optimum and both transition statements. The archived verification receipt gives the environment, the axiom report and what remains outside the formal statement. Uniqueness concerns the optimal \textbf{value}. The component analysis (D06, §4) and barrier theorem (D06, §2) address the positions realizing that value.
+
+
+\section{The least peak on a continuous path}
+A common start gives the observer a best gap of \(1/7\). By choosing the starts separately we can reduce this to \(9/67\). Can we move the starts \textbf{continuously} from the common start to an improvement without first making the gap worse?
+
+\textbf{The least possible peak is exactly \(1/6\).} One can reach a global minimizer at that cost. No route to \emph{any} improvement can stay below that peak. There is no speed limit on the adjustments. The obstruction is to continuity itself.
+
+\subsection{The coordinate that detects a crossing}
+
+For phases \(u=(u_1,\ldots,u_6)\) on the circle let \(F(u)=\max_t\min_{1\le i\le6}\|it+u_i\|\). The symbol \(\|\cdot\|\) is distance to the nearest integer. Consider
+
+\fitdisplay{b=30\|u_2-2u_1\|,\qquad H(b)=\min_{u:\,30\|u_2-2u_1\|=b}F(u).}{}
+
+The difference in \(b\) is unchanged when the clock is moved, and the norm allows reflection. If runner 1 starts at the origin and runner 2 starts a sixth of a turn away then \(b=5\). Runners 3 through 6 remain entirely free. This is a different experiment from restricting every start to a box.
+
+\textbf{Theorem.} The least gap at a fixed value of this coordinate is
+
+\begin{disctable}\begin{tabular}{ll}\toprule
+{\sffamily\bfseries\color{deep}Interval of \(b\)} & {\sffamily\bfseries\color{deep}\(H(b)\)}\\
+\midrule
+\([0,10/7]\) & \(1/7\)\\
+\([10/7,310/97]\) & \((b+20)/150\)\\
+\([310/97,345/97]\) & \(15/97\)\\
+\([345/97,5]\) & \((b+15)/120\)\\
+\([5,582/67]\) & \((24-b)/114\)\\
+\([582/67,15]\) & \(9/67\)\\
+\bottomrule\end{tabular}\end{disctable}
+
+In particular an improvement exists on the fiber precisely when \(b>54/7\), or \(\|u_2-2u_1\|>9/35\). Any continuous path from the common start to an improvement crosses \(b=5\), where \(F\ge H(5)=1/6\). A direct geometric argument (D06, §3) proves this last bound independently.
+
+\subsubsection{Verification for the continuum}
+
+The scale is the one in the radius proof (D06, §1). Set \(Z_i=-60u_i/i\), \(A_i=60/i\). Move time to make \(Z_1=0\), then use lifts and reflection to arrange \(Z_2=b\), \(0\le Z_i\le A_i\) for \(i=3,\ldots,6\).
+
+For a lower bound at \(W=H(b)\) use the six simultaneous safe intervals of the radius proof. Every cut \(k\) fails only if at least one pair satisfies \fitdisplay{Z_i-Z_j>A_j(k_j+1)-A_i k_i-(A_i+A_j)W.}{} The difference graph now includes \(Z_2-Z_1=b\) in both directions. For each of the six lines, the checker proves impossibility with one tree. For an omitted strict edge it requires a reverse walk whose sum with that edge is nonnegative at both endpoints. The walk stays the same at the two tests. Its weight is affine throughout the segment. The certificate (\texttt{certificates.json}) contains only integer cuts, the trees, upper witnesses and a path. All bounds are recomputed.
+
+\begin{disctable}\begin{tabular}{rrrr}\toprule
+{\sffamily\bfseries\color{deep}Piece in order} & {\sffamily\bfseries\color{deep}Tuples} & {\sffamily\bfseries\color{deep}Tree nodes} & {\sffamily\bfseries\color{deep}Omitted ordered pairs refuted}\\
+\midrule
+1 & 25 & 61 & 2,136\\
+2 & 42 & 123 & 4,306\\
+3 & 42 & 121 & 4,236\\
+4 & 44 & 169 & 5,916\\
+5 & 43 & 235 & 8,226\\
+6 & 44 & 245 & 8,576\\
+\bottomrule\end{tabular}\end{disctable}
+
+For the upper direction each row lists the coordinates \((T,TW,TZ_2,TZ_3,TZ_4,TZ_5,TZ_6)\) at two ends. Divide by each endpoint\textquotesingle s own \(T\) before interpolating linearly. The initial plateau needs two overlapping constructions. No continuous selection across all the rows is assumed.
+
+\begin{disctable}\begin{tabular}{lll}\toprule
+{\sffamily\bfseries\color{deep}Left endpoint} & {\sffamily\bfseries\color{deep}Right endpoint} & {\sffamily\bfseries\color{deep}Word}\\
+\midrule
+\((7,1,0,0,0,0,0)\) & \((7,1,8,12,12,8,0)\) & P\\
+\((7,1,6,26,10,6,0)\) & \((7,1,10,30,10,6,0)\) & Q\\
+\((7,1,10,30,10,6,0)\) & \((97,15,310,530,190,138,80)\) & Q\\
+\((97,15,310,1932,1125,84,530)\) & \((97,15,345,1932,1125,84,530)\) & S\\
+\((97,15,345,1932,1125,84,530)\) & \((6,1,30,116,75,0,26)\) & S\\
+\((6,1,30,5,0,0,35)\) & \((67,9,582,197,177,156,622)\) & U\\
+\((67,9,582,197,177,156,622)\) & \((67,9,1005,620,600,579,1045)\) & V\\
+\bottomrule\end{tabular}\end{disctable}
+
+\begin{itemize}
+\tightlist
+\item
+  P uses 10, 61, 51, 41, 31, 52, 21, 53, 32, 43, 54, 65, 11.
+\item
+  Q uses 10, 61, 51, 41, 62, 31, 21, 53, 64, 32, 43, 65, 11.
+\item
+  S uses 10, 40, 61, 30, 52, 41, 21, 31, 42, 64, 54, 11.
+\item
+  U uses 10, 20, 51, 41, 61, 31, 52, 62, 42, 21, 32, 43, 54, 11.
+\item
+  V uses 10, 30, 20, 51, 41, 61, 31, 52, 62, 42, 21, 32, 43, 54, 11.
+\end{itemize}
+
+Here \(ik\) is the interval of half-width \(A_iW\) centered at \(Z_i+A_i k\). Each next left endpoint lies at or before its predecessor\textquotesingle s right endpoint. Such a word covers \([0,60]\) by the first right endpoint reaching a given point. Check at both ends of the row, then interpolate. The checker (\texttt{check.mjs}) also recomputes all fourteen individual maxima by testing opposite slopes. It rejects 20 corruptions, including a missing child and a raised lower bound on every piece. See the exact output (\texttt{checked.json}).
+
+\subsection{A route that attains the peak}
+
+Take the following four successive vectors \(402Z\). Use linear interpolation \textbf{of these lifts} along each of the three legs, then take \(u_i=-Z_i/A_i\) modulo one.
+
+\begin{disctable}\begin{tabular}{ll}\toprule
+{\sffamily\bfseries\color{deep}Stage} & {\sffamily\bfseries\color{deep}\(402(Z_1,\dots,Z_6)\)}\\
+\midrule
+Start & \((0,0,0,0,0,0)\)\\
+Move 3 and 6 & \((0,0,-335,0,0,1675)\)\\
+Move 2 & \((0,-2010,-335,0,0,1675)\)\\
+Finish & \((0,-3780,-1620,-1350,-1224,0)\)\\
+\bottomrule\end{tabular}\end{disctable}
+
+At width \(1/6\) the three legs have the following covering words.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  10, 51, 41, 31, 52, 21, 53, 32, 43, 54, 11.
+\item
+  10, 51, 41, 31, 52, 21, 42, 63, 32, 43, 54, 11.
+\item
+  10, 51, 41, 31, 21, 42, 63, 53, 32, 43, 54, 22, 11.
+\end{enumerate}
+
+At the finish insert 64 between 32 and 43 in the third word. This works at width \(9/67\). Each assertion follows from the same two-endpoint test. The second waypoint has \(b=5\), confirming that the peak is attained. This construction proves sharpness in the unrestricted phase space. It makes no assertion that the path stays inside the smallest box containing an optimum.
+
+\subsubsection{The entire continuous route}
+
+The maximum gap attained \textbf{along this particular route}, writing \(s\) for the leg parameter from 0 to 3, is
+
+\fitdisplay{\min\left(\tfrac17+\tfrac{5s}{84},\ \tfrac16,\ \tfrac16-\tfrac{13(s-2)}{402}\right).}{}
+
+This refinement can be proved with the same interval test. From 0 to \(2/5\) use the chain 10, 61, 51, 41, 31, 52, 21, 53, 32, 43, 54, 65, 11. From \(2/5\) to 1 use the first chain above. From 1 to 2 use the second. From 2 to 3 use the third with 64 inserted. Test each at the two endpoints with the proposed width. Both gap inequalities on each intersection are affine on the segment.
+
+For a matching lower bound from 0 to 2 take \(t\) equal to the proposed gap. All six lifted locations are between that gap and one minus it, with no integer shifts. From 2 to 3 take \(t=(6-u_2-u_5)/7\) and subtract the integers \(0,1,2,3,4,4\) from the six locations respectively. Again every location lies between the two bounds. Only the endpoints need checking. At \(s=2\) both times are optimal. The phase path is continuous even though the displayed choice of best observation time changes. The short integer test (\texttt{route.mjs}) verifies all these endpoint inequalities. The three-leg roof and the forced crossing are formalized separately. This exact value \textbf{along} the chosen route is an additional pencil proof.
+
+\subsection{What continuity costs if we start at zero}
+
+Let \(L\ge0\). For any continuous choice of phases with \(R(u(r))\le r\) for \(0\le r\le L\), measure excess over the ideal radius profile (D06, §1) by \(\max_r(F(u(r))-G_7(r))\). The smallest possible excess equals
+
+\fitdisplay{1/7-G_7(L).}{}
+
+If the last gap is at least \(1/7\), evaluate the excess there. If it is smaller, the path crosses \(b=5\) because radius zero forces \(b=0\). At that point the excess is at least \(1/6-1/7=1/42>4/469\). But \(1/7-G_7(L)\le1/7-9/67=4/469\). Holding the common start fixed achieves the claimed bound by monotonicity.
+
+This objective punishes the largest shortfall at any budget. It does not penalize the time spent on a detour or compare average losses. If we begin \textbf{on} the intermediate plateau, the smaller sharp cost is two parts in 2,479 (D06, §4).
+
+
+\section{A geometric proof of the crossing bound}
+A hand proof for the crossing in the path barrier (D06, §2). No finite search or formal proof library is needed in this argument.
+
+\textbf{Claim.} For the six consecutive speeds, if \(\|u_2-2u_1\|=1/6\) then there is a time when all six are at distance at least \(1/6\) from the observer. This is sharp even if the start of runner 6 is left arbitrary.
+
+Normalize by changing time and reflecting so \(u_1=0,\ u_2=-1/6\). Write \(X=18t-3\). Speeds 1 and 2 are both safe precisely on \([0,6]\cup[9,12]\) in the range under consideration. Split that set into three blocks
+
+\fitdisplay{A(x)=x,\qquad B(x)=3+x,\qquad C(x)=9+x,\qquad 0\le x\le3.}{}
+
+Call a point red for speed \(j\) if the corresponding distance is \textbf{strictly} below \(1/6\). In the \(X\) coordinate, its red bands have period \(18/j\) and length \(6/j\). Two points at circular separation at least this length in the corresponding period cannot both be red for that speed. The entire proof uses just these lengths and the fact that an interval is connected.
+
+\begin{disctable}\begin{tabular}{lrr>{\raggedright\arraybackslash}p{0.47\linewidth}}\toprule
+{\sffamily\bfseries\color{deep}Speed} & {\sffamily\bfseries\color{deep}Period} & {\sffamily\bfseries\color{deep}Red length} & {\sffamily\bfseries\color{deep}Consequence}\\
+\midrule
+3 & 6 & 2 & B and C coincide in phase. A is opposite.\\
+4 & \(9/2\) & \(3/2\) & A and C coincide. A red point there rules out B.\\
+5 & \(18/5\) & \(6/5\) & Red on C rules out both A and B.\\
+6 & 3 & 1 & All blocks have the same safe arc of length 2 modulo 3.\\
+\bottomrule\end{tabular}\end{disctable}
+
+Suppose there is no safe point. Wherever 6 is safe and 3 is safe on B and C, those two blocks must be covered by 4 and 5. There are exactly two possible assignments.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{I} has 4 red on A and C and 5 red on B.
+\item
+  \textbf{II} has 4 red on B and 5 red on C.
+\end{itemize}
+
+The sets of parameters giving these assignments are disjoint and relatively open. On any connected interval satisfying the premise, the assignment stays constant. Wherever 3 is also safe on A, assignment II is impossible because it would leave A safe for everyone.
+
+\subsection{A safe arc that fits in one block}
+
+Translate the three parameter intervals together so the sixth-safe arc is \([0,2]\). This only changes their starting point. Let \(Q\) be the parameters in that interval where 3 is red on B and C. They come from a single open band of length 2. If \(Q\) is empty, speed 4 would have to stay red in one block for the full length 2, impossible. Otherwise at least one endpoint is outside \(Q\). At the first boundary of \(Q\) from such an endpoint, 3 is safe on A as well, since it is opposite a boundary phase. Hence I holds all the way back to that endpoint.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(0\notin Q\), take \(y\in Q\cap[1,2]\). The separation of \(A(3/2)\) from \(B(y)\) modulo 6 is at least \(5/2\), so 3 is safe at \(A(3/2)\). Assignment I at zero makes 4 red on \(A(0)\) and 5 red on \(B(0)\). Their separations from \(A(3/2)\) for the respective speeds are both \(3/2\), sufficient for safety.
+\item
+  If \(2\notin Q\), take \(y\in Q\cap[0,1]\). The separation of \(A(0)\) from \(B(y)\) modulo 6 is at least 2. Assignment I at 2 makes 4 red on \(A(2)\) and 5 red on \(B(2)\). Their respective circular separations from \(A(0)\) are 2 and \(7/5\).
+\end{itemize}
+
+In each case the chosen A point is safe for all speeds. If a safe arc has an endpoint at the cut between blocks, we may use this case, even if the same endpoint has a second representative.
+
+\subsection{A safe arc split by the cut}
+
+The remaining possibility is \([0,h]\cup[h+1,3]\) with \(0<h<2\). The points \(X=0,6,12\) are all safe for 6. They have the same phase for 3. Speeds 4 and 5 can each cover at most one, because their respective pairwise circular separations are \(3/2\) and \(6/5\). Thus 3 must be red at all three.
+
+Let \(\lambda\in(0,2)\) be the right endpoint of the 3-red band through \(A(0)\). For \(0\le x\le3\), speed 3 is red on A exactly for \(x<\lambda\) and red on B and C exactly for \(x>\lambda+1\).
+
+If \(h\ge\lambda\), assignment I holds at \(\lambda\) and hence on \([0,\min(h,\lambda+1)]\). If \(h<\lambda\), it holds at \(\lambda+1\) and hence all the way back to \(h+1\). Assignment II on \([0,h]\) would then make 4 red at both \(B(h)\) and \(A(h+1)\) at separation 2. This is impossible. Again I holds on \([0,\min(h,\lambda+1)]\).
+
+In particular 4 is red at \(A(0)\) and at either \(A(\lambda)\) or \(A(\lambda+1)\). A red point at zero rules out every separation in \([3/2,3]\) for that speed, forcing \(\lambda<3/2\). Take \(x=3/2\) if that parameter is sixth-safe. Otherwise take \(x=h+1\). Then \(3/2\le x\le5/2\), and \(y=x-3/2\) lies in \([0,\min(h,1)]\). Now \(A(x)\) is safe for 3 because \(x>\lambda\), for 4 by its separation from \(A(0)\), and for 5 by its separation \(3/2\) from the 5-red point \(B(y)\). It is also safe for 1, 2 and 6. This is the required contradiction.
+
+\subsection{A sharp example}
+
+Take \((u_1,\ldots,u_6)=(0,-1/6,1/30,1/10,0,v)\) with any \(v\). The first five runners alone give a closed cover at \(1/6\). In the strip notation (D06, §1) use the word
+
+\fitdisplay{10,\ 51,\ 41,\ 31,\ 52,\ 42,\ 21,\ 32,\ 43,\ 54,\ 11.}{}
+
+The first five coordinates in units \(6Z\) are \((0,30,-4,-9,0)\). For each adjacent \(ik,jh\) check \(6Z_i+A_i(6k+1)\ge6Z_j+A_j(6h-1)\). The word covers one period. The lower bound just proved gives equality for every \(v\).
+
+
+\section{Sublevel components and the change of optimizer}
+The radius profile (D06, §1) is continuous. The positions realizing it have to jump. Here is an explanation using the geometry of the phase space. The result combines a short finite computation and proofs below. The original Lean profile does not assert this classification.
+
+\subsection{Two kinds of improvement}
+
+Let \(F(u)=\max_t\min_{1\le i\le6}\|it+u_i\|\), where the distance is to the nearest integer. Move the origin of time to make \(u_1=0\) and keep the other five phases modulo one. Denote the resulting five-dimensional torus by \(P\). This is the quotient by time translation. We have \textbf{kept} both mirror images.
+
+\textbf{Theorem.} The sublevel \(\{u\in P:F(u)\le W\}\) has the following components.
+
+\begin{disctable}\begin{tabular}{lr>{\raggedright\arraybackslash}p{0.61\linewidth}}\toprule
+{\sffamily\bfseries\color{deep}Level} & {\sffamily\bfseries\color{deep}Components} & {\sffamily\bfseries\color{deep}Geometry after a suitable lift}\\
+\midrule
+\(W<9/67\) & 0 & Empty\\
+\(9/67\le W<5/37\) & 2 & A and its reflection. Each is a star-shaped union of two convex polytopes.\\
+\(5/37\le W<1/7\) & 4 & A and its reflection, plus B and its reflection. Each B is convex.\\
+\bottomrule\end{tabular}\end{disctable}
+
+All the displayed nonempty components are contractible. Restoring the original time parameter takes a product with a circle, since \(u\mapsto(u_1,(u_i-iu_1)_{i=2}^6)\) is a torus isomorphism. The strict upper cutoff matters. At \(1/7\) the common start is feasible and the argument for the separation of the mirrors changes.
+
+The B configurations first appear when a triangle of contacts among speeds 4, 5 and 6 becomes possible. They are easy to reach in terms of the allowed size of the offsets. The A configurations can do better, but require much larger offsets. In the first sentence of this paragraph ``appear'' means increasing the allowed gap \(W\) from its minimum. The radius game travels in the opposite direction.
+
+\subsection{A test using three words}
+
+Put \(A_i=60/i\) and \(Z_i=-A_i u_i\) with \(Z_1=0\). Work in \(X=60t\). The strip \(ik\) has center \(Z_i+A_i k\) and half-width \(A_i W\). Code \(6[-1]\) means speed six with translate \(-1\). For successive letters \(ik,jh\) of a word require only
+
+\fitdisplay{Z_i-Z_j\ \ge\ A_jh-A_ik-(A_i+A_j)W.}{(1)}
+
+The three words are
+
+\begin{disctable}\begin{tabular}{l>{\raggedright\arraybackslash}p{0.78\linewidth}}\toprule
+{\sffamily\bfseries\color{deep}Name} & {\sffamily\bfseries\color{deep}Letters}\\
+\midrule
+A1 & 10, 6{[}\ensuremath{-}1{]}, 30, 20, 51, 41, 61, 31, 52, 62, 42, 21, 32, 43, 54, 11\\
+A2 & 10, 6{[}\ensuremath{-}1{]}, 30, 40, 20, 51, 41, 61, 31, 52, 62, 42, 21, 32, 11\\
+B & 10, 30, 60, 20, 61, 41, 31, 62, 52, 42, 63, 21, 64, 43, 11\\
+\bottomrule\end{tabular}\end{disctable}
+
+For \(0\le W<1/7\), we claim that \(F(u)\le W\) \textbf{if and only if} there are a sign \(s\in\{1,-1\}\) and integer translates \(l_i\) with \(l_1=0\) such that the coordinates \(sZ_i+A_i l_i\) satisfy (1) for one entire word. Thus three explicit systems of linear inequalities, allowing reflection and period changes, are enough.
+
+Sufficiency follows by considering any \(X\in[0,60]\) and the first strip in the word whose right endpoint reaches \(X\). The first strip contains zero. Otherwise (1) puts that strip\textquotesingle s left endpoint no farther right than the preceding right endpoint, which is below \(X\). This proof even allows a reversal of the order of two centers.
+
+\subsubsection{Necessity in two steps}
+
+The standalone checker (\texttt{classify.mjs}) requires only Node. It takes no solver output or input file. The receipt (\texttt{checked.json}) records the counts, the consequences of the difference inequalities at three levels and three corruption tests.
+
+\textbf{Step 1. Enclose every strict improvement in a coarse cell.} Choose representatives in \(0\le Z_i\le A_i\) for \(i>1\) and reflect if needed so \(Z_2\le15\). If \(F<1/7\), then for every integer tuple \(k\), the six closed intervals
+
+\fitdisplay{[Z_i+A_i(k_i+1/7),Z_i+A_i(k_i+1-1/7)]}{}
+
+have empty intersection. At least one ordered pair has its left endpoint strictly above the other\textquotesingle s right endpoint. The checker tries 236 tuples, with \(k_1=0\) and \(k_i\in\{\lfloor ip/60\rfloor-1,\lfloor ip/60\rfloor\}\) for some integer \(0\le p<60\). A subset of necessary conditions suffices.
+
+For each tuple we may split on the failing ordered pair and impose its weak reverse on later branches. A matrix holds lower bounds on differences \(7(Z_i-Z_j)\). Entries \(2n\) mean \(\ge n\), entries \(2n+1\) mean \(>n\). A concatenation adds the integer bounds and retains strictness if either edge was strict. A positive diagonal excludes a branch. The initial matrix expresses the box using \(Z_1=0\). The checker may skip a tuple if one failing pair already follows, or discard an ordered pair contradicted by the reverse bound.
+
+The search visits 414 nodes. At each of the 20 surviving cells a tested sign and translation imply all edges of one word at \(W=1/7\). Five cells fit A1 first, four fit A2 first and eleven fit B. Only successful inclusions are needed, so the search for translations need not recognize all valid choices.
+
+\textbf{Step 2. Restore the actual width.} Take the coarse cell found in step 1, keeping the chosen lift. If \(F\le W\), the corresponding closed strips cover \([0,60]\). The strips at 0 and 60 are widest. Centers outside this interval have their contributions already covered by an end strip. Remove duplicates and contained strips, retaining the ends. In the remaining list, sorted centers, left endpoints and right endpoints have the same order. Adjacent strips must overlap. This gives a simple chain of strictly increasing centers.
+
+For each coarse word, the checker considers every center that could lie between 0 and 60. It explores every simple route on which successive center differences could be positive and at most \((A_i+A_j)/7\). These are necessary tests only. For each route use \textbf{only its own inequalities} (1) at \(1/7\). A positive cycle rules it out there and at every smaller width. Otherwise verify that each edge of a single target word follows by adding the inequalities along a walk.
+
+This last step works at every smaller \(W\). The coefficient of \(-W\) along a walk from \(i\) to \(j\) is \(A_i+A_j\) plus twice the sum of the intermediate weights. Thus when \(W\) decreases the walk bound strengthens at least as quickly as the required edge. This is why the coarse bounds were used to select routes and then dropped when testing implications.
+
+\begin{disctable}\begin{tabular}{lrrrrr}\toprule
+{\sffamily\bfseries\color{deep}Coarse word} & {\sffamily\bfseries\color{deep}Routes} & {\sffamily\bfseries\color{deep}Excluded by cycle} & {\sffamily\bfseries\color{deep}Imply A1} & {\sffamily\bfseries\color{deep}Imply A2} & {\sffamily\bfseries\color{deep}Imply B}\\
+\midrule
+A1 & 600 & 34 & 400 & 166 & 0\\
+A2 & 720 & 32 & 480 & 208 & 0\\
+B & 1,014 & 180 & 0 & 0 & 834\\
+\bottomrule\end{tabular}\end{disctable}
+
+The totals count first successful implications. A surviving route may still have no realization at a particular width. The proof is exhaustive because it requires an implication from every possible route, including extraneous ones. Disabling any one of the three words makes the independent coverage test fail.
+
+\subsection{The locks and the components}
+
+In A1 and A2 use the four directed inequalities from \(20\to51\), \(52\to62\), \(62\to42\), \(42\to21\). They give
+
+\fitdisplay{\begin{aligned}
+Z_2-Z_5&\ge12-42W, & Z_5-Z_6&\ge-4-22W,\\
+Z_6-Z_4&\ge10-25W, & Z_4-Z_2&\ge-45W .
+\end{aligned}}{}
+
+Their sum forces \(0\ge18-134W\), so \(W\ge9/67\). At equality all four inequalities are tight. Both cells contain \(67Z=(0,980,620,575,554,1020)\) at that width. The cells increase with \(W\), so their union is star-shaped around this same point for every larger width. Their intersection is larger than that point.
+
+In B use the triangle \(62\to52\), \(52\to42\), \(42\to63\). Its lower bounds are \(4-22W,6-27W,-25W\), summing to \(10-74W\). We need \(W\ge5/37\). The point \(37Z=(0,580,260,275,362,400)\) works at equality. Every B point there has the same \(37(Z_6-Z_5,Z_5-Z_4,Z_6-Z_4)=(38,87,125)\). These differences are fixed while all three speeds can slide together. This is the lock.
+
+Two time-invariant residues now separate the possibilities. Put \(\lambda=\|u_6-3u_2\|\) and \(\mu=5u_4-4u_5\bmod 1\). In the displayed lifts we have
+
+\begin{itemize}
+\tightlist
+\item
+  In A, \(10-70W\le Z_6-Z_2\le64W-8\) by the four-edge cycle. Thus \(0<Z_6-Z_2<8/7\). Since \(u_6-3u_2=(Z_2-Z_6)/10\), we get \(\lambda<4/35\) and the signed residue \((u_6-3u_2)\bmod 1\) distinguishes A from its mirror.
+\item
+  In B, \(10-40W\le Z_2-Z_6\le40W\) from \(20\to61\) and \(63\to21\). Hence \(\lambda>3/7\). Also \(15/7\le Z_5-Z_4\le19/7\) by the triangle at \(1/7\). Therefore \(\mu=(Z_5-Z_4)/3\in[5/7,19/21]\), disjoint from the reflected interval.
+\end{itemize}
+
+At \(W=5/37\) the separation becomes \(\lambda\in[2/37,12/185]\) in A and \(\lambda\in[17/37,1/2]\) in B. At \(9/67\) only A and its mirror survive and \(\lambda=4/67\).
+
+To check that the torus projections retain the topology, add the bounds within each word at \(1/7\). In A, \(7Z_2,7Z_3,7Z_4\) range over intervals of lengths at most \(86,91,86\) respectively, each strictly less than its period. Once \(Z_2\) is fixed use \(7(Z_5-Z_2)\) and \(7(Z_6-Z_2)\), with lengths at most 8 and 8. In B each individual coordinate has range shorter than its period. The function \texttt{checkEmbedding} verifies these tests. Thus the projections are injective on the indicated lifts. Compactness gives homeomorphisms onto their images. Each convex B cell and each star-shaped A union contracts. The residues separate these compact, path-connected pieces, proving the component count.
+
+For a further description, the dimension at birth is two in A and three in B. For example at \(W=9/67\) set \(x=67Z_2,y=67Z_3\). The forced coordinates are \(67(Z_4,Z_5,Z_6)=(x-405,x-426,x+40)\). The A1 and A2 intersection has \(x\le1260,\ y\ge620,\ 360\le x-y\le385\), which includes a region of positive area. In B at \(5/37\) the three independent parameters can be read from the difference matrix by merging coordinates whose difference is fixed. This dimension count works because a nonforced inequality is strict at some feasible point. Averaging a witness for each of them makes them all strict at once. Extremal differences come from the longest-path potentials, so a pair of opposite bounds summing to zero characterizes a forced difference.
+
+\subsection{Recovering the whole radius profile from the components}
+
+Write \(R(u)=\min_\tau\max_i\|u_i+i\tau\|\). A choice with radius at most \(R\) gives a common real \(X\) and integers \(k_i\) with \(k_1=0\) such that \(|Z_i+A_i k_i-X|\le A_i R\). Subtract two of these inequalities to bound the distance between any two lifted centers.
+
+\textbf{A.} We claim the least radius available in A at level \(W\) is \((9-32W)/20\). For the lower bound suppose \(R\le1/4\), as a larger radius already suffices for the inequality. The coarse cell gives \(45/7\le Z_6-Z_4\le53/7\). If \(k_6=3k_2\), the adjustment \(10k_6-15k_4\) is a multiple of 15. Its addition cannot bring this difference within \(25R\le25/4\) of zero. Therefore the adjustment \(10k_6-30k_2\) is a nonzero multiple of ten. The four-edge bound now gives \(40R\ge10-(64W-8)=18-64W\).
+
+\textbf{B.} The least radius available in B is \((20-89W)/45\). For the lower bound suppose \(R<9/50\), again sufficient. At the coarse level the ranges are
+
+\fitdisplay{\begin{gathered}
+7Z_2\in[81,150],\quad7Z_6\in[51,110],\quad7(Z_2-Z_6)\in[30,40],\\
+7(Z_6-Z_5)\in[6,10],\quad7(Z_6-Z_4)\in[21,25].
+\end{gathered}}{}
+
+The first and third bounds give \(k_2\in\{0,-1\}\) and \(3k_2-k_6\in\{0,-1\}\). If the latter is \(-1\), then either \(k_6=1\), violating \(|Z_6+10|\le70R\), or \(k_6=-2\), violating \(|Z_5-Z_6+12k_5+20|\le22R\) for every integer \(k_5\). Thus \(k_6=3k_2\). Comparing speeds 6 and 4 forces \(k_4=2k_2\). Now \(45R\ge Z_2-Z_4\ge20-89W\), the last bound from \(20\to61\), \(62\to52\) and \(52\to42\).
+
+\textbf{Equality.} Each row below gives integers at an endpoint. Divide all coordinates and \(X\) by \(T\). Use \(k_i=0\) except \(k_6=-1\) for A. Check (1) and the six radius inequalities. Interpolate the divided data within each word. These checks use only affine inequalities and the end at \(1/7\) is included as a limit.
+
+\begin{disctable}\begin{tabular}{lllr}\toprule
+{\sffamily\bfseries\color{deep}Word} & {\sffamily\bfseries\color{deep}\((T,TW,TR)\)} & {\sffamily\bfseries\color{deep}\(T(Z_1,\ldots,Z_6)\)} & {\sffamily\bfseries\color{deep}\(TX\)}\\
+\midrule
+B & \((105,15,17)\) & \((0,1530,680,765,990,1080)\) & 1020\\
+B & \((333,45,59)\) & \((0,5310,2430,2655,3438,3780)\) & 3540\\
+A1 & \((140,20,31)\) & \((0,2640,1740,1740,1800,2800)\) & 1710\\
+A1 & \((268,36,63)\) & \((0,5040,3500,3420,3336,5200)\) & 3150\\
+\bottomrule\end{tabular}\end{disctable}
+
+At any width allowing B it takes less radius to reach B than to reach A. Just below \(5/37\), B ceases to exist. Inverting these two laws recovers exactly the two declining segments, the intermediate plateau and the threshold radii in the first proof (D06, §1). The first proof used a different certificate, so this checks the same numbers by another route.
+
+\subsection{A discontinuity with a price}
+
+Consider the interval of budgets \(I=[59/333,63/268]\). Choose phases continuously with \(R(u(r))\le r\). Define the worst excess over the ideal profile by
+
+\fitdisplay{E(u)=\max_{r\in I}\bigl(F(u(r))-G_7(r)\bigr).}{}
+
+Then \textbf{\(\min E=2/2479\)}. Indeed, holding a B minimizer at radius \(59/333\) fixed has excess at most \(5/37-9/67=2/2479\), with equality at the right endpoint. If the excess were smaller, the gap would stay below \(5/37+2/2479<1/7\) throughout. At the left endpoint it cannot be in A because that requires at least \(31/140\). At the right endpoint it must be in A, since the value is below \(5/37\). Continuity of \(\lambda\) forbids the passage.
+
+At budget \(173/740\) the two mechanisms tie. Immediately to the left in the plateau only B minimizes. Immediately to the right only A does. Even allowing changes of clock and reflection, any left and right limits of minimizers there are at least \(73/740\) apart in maximum circular phase distance. Indeed \(\lambda\) differs by at least \(17/37-12/185=73/185\) and is 4-Lipschitz in that distance. The sharp jump calculation (D06, §5) improves this estimate to \(85/333\) after optimizing the clock and gives \(246/925\) in the original box.
+
+The common-start experiment (D06, §2) has a different answer. Requiring continuity from zero creates a second obstruction before either component can be entered.
+
+
+\section{Sharp displacement at the end of the plateau}
+Fix the last point of the plateau, \(C=173/740\). We measure how far an optimizer must move as the available budget passes through \(C\). More precisely, compare its limiting phases from the left and from the right, allowing separate optimal continuous choices on \([59/333,C]\) and \([C,63/268]\). We allow their values at \(C\) to differ. In the original box each phase has its representative in \([-C,C]\). We also consider a version in which we can choose a new clock and reflect the starts before comparing them.
+
+\begin{disctable}\begin{tabular}{>{\raggedright\arraybackslash}p{0.62\linewidth}r}\toprule
+{\sffamily\bfseries\color{deep}Comparison} & {\sffamily\bfseries\color{deep}Smallest attainable jump}\\
+\midrule
+Largest absolute change of one start in the original box & \(246/925\)\\
+Same comparison on the circle, after optimizing over clock changes and reflection & \(85/333\)\\
+\bottomrule\end{tabular}\end{disctable}
+
+For the first comparison all differences are less than half a turn, so taking circular distances gives the same answer. For the second comparison the result is actually the separation of the \textbf{whole} two families at \(W=5/37\). The minimizers at the transition attain it.
+
+\subsection{Working units}
+
+Use \(a=37Z^A\), \(b=37Z^B\) in the orientations of the three words in the component theorem. Subtracting the clock leaves \(a_1=b_1=0\). The following bounds follow by adding inequalities (1) there. A difference in this note always means a difference of coordinates in these scaled units.
+
+Choose a side of the switch. Immediately to the left only B and its mirror minimize. Immediately to the right only A and its mirror minimize. Each limiting point belongs to the corresponding closed family at \(W=5/37\) and has radius at most \(C\). We give sharp bounds over these two sets, then exhibit limiting paths.
+
+\subsection{The fixed clock}
+
+For a given \(z=a\) or \(b\), write the phases as
+
+\fitdisplay{u_i=-\frac{z_i+37 A_i k_i-X}{37 A_i},\qquad k_1=0,}{}
+
+where \(A_i=60/i\) and \(X\) is in the same scaled units. Simultaneously negating the six phases gives the mirror. The radius bound requires
+
+\fitdisplay{20|z_i-z_j+37(A_i k_i-A_j k_j)|\le173(A_i+A_j).}{(1)}
+
+The only possible integer translates are \((0,0,0,0,0,-1)\) for A and all zeros for B. This tiny discrete step is included in the checker (\texttt{classify.mjs}). It takes the extrema for each pair of coordinates, uses \(j=1\) to bound each integer and excludes a tuple only when another inequality (1) is impossible even over the enclosing interval. Thus it works also when the actual set is nonconvex.
+
+In A we have \(20\le a_6-a_2\le24\). After subtracting the period 370, the two speeds just fit the available difference \(40\cdot173/20=346\). This forces \(u^A_2=-C\), \(u^A_6=C\) and \(a_6-a_2=24\). Since \(a_2-a_4\le225\), the fourth phase obeys \(u^A_4\le-34.5/555\).
+
+Write \(x=b_6-X_B\). The B lock gives \(u^B_4=(125-x)/555\) and \(u^B_6=-x/370\). Hence \(x\ge-4.75\) by the radius bound. Also \(b_2-b_6\ge170\), so \(u^B_2\le-165.25/1110\). Reflecting B alone already costs at least \(C+165.25/1110>246/925\) in speed two.
+
+In the other orientation a jump of size \(\delta\) must obey both
+
+\fitdisplay{370\delta\ge370C+x,\qquad555\delta\ge159.5-x.}{}
+
+They add to \(925\delta\ge246\). Equality will hold with \(x=11.9\).
+
+\subsection{Changing clocks}
+
+Suppose the second distance is strictly less than \(85/333\). For some sign \(s\) and integers \(k_i\) with \(k_1=0\), the six quantities
+
+\fitdisplay{a_i-sb_i-37A_i k_i}{}
+
+must lie within \(37A_i(85/333)\) of a common real number, with strict inequality for each \(i\). For any pair of speeds, put \(D_{ij}=(a_i-a_j)-s(b_i-b_j)\), \(g_{ij}=\gcd(A_i,A_j)\) and \(m_{ij}=(A_i k_i-A_j k_j)/g_{ij}\). Then
+
+\fitdisplay{|D_{ij}-37g_{ij}m_{ij}|<37(A_i+A_j)\frac{85}{333}.}{}
+
+The table gives intervals enclosing \(D_{ij}\) and all the possible integers \(m_{ij}\) for the pairs used. All multiples of the periods are included. The program recomputes the table from the three words.
+
+\begin{disctable}\begin{tabular}{lrllll}\toprule
+{\sffamily\bfseries\color{deep}Pair} & {\sffamily\bfseries\color{deep}\(37g_{ij}\)} & {\sffamily\bfseries\color{deep}\(D\), same sign} & {\sffamily\bfseries\color{deep}\(m\), same sign} & {\sffamily\bfseries\color{deep}\(D\), opposite sign} & {\sffamily\bfseries\color{deep}\(m\), opposite sign}\\
+\midrule
+42 & 555 & \([70,104]\) & 0 & \([-550,-516]\) & \(-1\)\\
+62 & 370 & \([190,224]\) & 0, 1 & \([-180,-146]\) & \(-1,0\)\\
+64 & 185 & \([120,124]\) & 0, 1 & \([370,374]\) & 1 to 3\\
+65 & 74 & \([216,220]\) & 1 to 5 & \([292,296]\) & 2 to 6\\
+61 & 370 & \([-212,415]\) & \(-2\) to 2 & \([643,1270]\) & 0 to 5\\
+54 & 111 & \([-100,-96]\) & \(-3\) to 1 & \([74,78]\) & \(-1\) to 2\\
+63 & 370 & \([70,135]\) & 0, 1 & \([355,420]\) & 1\\
+\bottomrule\end{tabular}\end{disctable}
+
+Set \(p=k_4-2k_2\), \(q=k_6-3k_2\), \(r=2k_5-5k_2\). The seven \(m\) values, in order down this table, are \fitdisplay{p,\ q,\ 2q-3p,\ 5q-3r,\ k_6,\ 2r-5p,\ k_6-2k_3.}{}
+
+\begin{itemize}
+\tightlist
+\item
+  Same sign gives \(p=0\) and then \(q=0\) by row 64. Row 65 forces \(r=-1\). Thus \(k_2\) is odd, and \(k_6=3k_2\) cannot be in \([-2,2]\).
+\item
+  Opposite signs give \(p=-1\) and \(q\in\{-1,0\}\). Row 54 forces \(r\le-2\). Row 65 now allows just \((q,r)=(-1,-3)\) or \((0,-2)\). In both cases \(k_6=q+3k_2\) is even because \(k_2\) and \(r\) have the same parity. Row 63 demands an odd integer.
+\end{itemize}
+
+This proves the second lower bound.
+
+\subsection{Realizing both bounds}
+
+Take
+
+\fitdisplay{a=(0,326,111,101,92,350),\quad b=(0,580,260,275,362,400).}{}
+
+The first satisfies A1, the second B. With the fixed-clock translates above, \(X_A=66.5\) and \(X_B=388.1\), all starts are in the box. The maximum absolute difference is exactly \(246/925\) with equality at speeds 4 and 6. For the second metric choose \(s=-1\) and \(k=(0,1,1,1,2,3)\). The adjusted coordinates are
+
+\fitdisplay{(0,-204,-369,-179,-434,-360).}{}
+
+Taking the common offset \(-962/3\) gives a maximum distance of \(85/333\) at speeds 4 and 5. All finite decimals here are exact rationals.
+
+To approach B from the left, interpolate its centers and clock linearly from the B witness at \(59/333\) in the component note. To leave A on the right interpolate to the A1 witness at \(63/268\). In each interpolation first divide every coordinate by its own scaling denominator. Keep the same translates. The radius constraints and the appropriate word inequalities are affine. The target profile is constant on the first interpolation and affine on the second. The profile theorem (D06, §1) proves optimality along both paths. Thus these are actual jumps of optimizing selections.
+
+\subsection*{Reproduction and scope of the checks}
+Run \texttt{node check.mjs} inside each of \texttt{evidence/profile} and \texttt{evidence/barrier}, and \texttt{node classify.mjs} inside \texttt{evidence/topology}. Compare each JSON output with its local \texttt{checked.json}. In the barrier folder also compare \texttt{node route.mjs} with \texttt{route.json}. All four comparisons were repeated for this edition. The archived Lean 4.34.1 receipt records 48 selected axiom reports over 18 modules. The source files have been matched to that manifest. No fresh proof build is claimed here.
+\begin{thebibliography}{99}
+\bibitem{fang} C. Fang. \href{https://hexagonmath.org/pdf/2611.01186v1}{\emph{A sharp phase neighbourhood for consecutive lonely runners}}.
+\bibitem{bcs} M. Blanco, F. Criado and F. Santos. \href{https://arxiv.org/abs/2603.24784}{\emph{Coloopless zonotopes and counterexamples to the Shifted Lonely Runner Conjecture}}. arXiv:2603.24784.
+\end{thebibliography}
+
+\disclosure
+\end{document}

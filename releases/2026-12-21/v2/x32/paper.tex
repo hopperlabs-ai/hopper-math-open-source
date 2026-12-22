@@ -1,0 +1,366 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-23.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=15pt,headsep=19pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,booktabs,xcolor,graphicx,tikz,fancyhdr}
+% Make scalable mathematical fences searchable in the PDF.
+\ifdefined\pdfglyphtounicode
+\pdfgentounicode=1
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{floorleftbig}{230A}
+\pdfglyphtounicode{floorrightbig}{230B}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{ceilingleftbig}{2308}
+\pdfglyphtounicode{ceilingrightbig}{2309}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{floorleftBig}{230A}
+\pdfglyphtounicode{floorrightBig}{230B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{ceilingleftBig}{2308}
+\pdfglyphtounicode{ceilingrightBig}{2309}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{floorleftBigg}{230A}
+\pdfglyphtounicode{floorrightBigg}{230B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{ceilingleftBigg}{2308}
+\pdfglyphtounicode{ceilingrightBigg}{2309}
+\fi
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{132E42}
+\definecolor{deep}{HTML}{006958}
+\definecolor{soft}{HTML}{E5F3EF}
+\definecolor{quiet}{HTML}{46596A}
+\definecolor{ruleline}{HTML}{A1B6BE}
+\hypersetup{colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,
+pdftitle={Teaching disjunctions of positive modular tests},pdfauthor={HopperLabs research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet}HopperLabs \enspace / \enspace Discrete mathematics}
+\fancyhead[R]{\small\sffamily\color{deep}Working research draft}
+\fancyfoot[L]{\small\sffamily\color{quiet}Teaching modular rules \enspace $\cdot$ \enspace 21 December 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{d_2}
+\newcommand{\ds}{d_0}
+\newcommand{\pair}[2]{\left(#1,#2\right)}
+\newcommand{\ct}[1]{\left[#1\right]}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\word}[1]{\texttt{#1}}
+\newcommand{\eyebrow}[1]{\noindent{\small\bfseries\sffamily\color{deep}#1}\par}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2.2pt}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+\begin{document}
+\color{ink}
+\eyebrow{RESEARCH NOTE \quad / \quad COMBINATORIAL LEARNING}
+\vspace{0.55em}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont
+\noindent Teaching disjunctions of\\[2pt] positive modular tests\par}
+\vspace{0.8em}
+\noindent{\large\sffamily HopperLabs \quad\textcolor{quiet}{Working manuscript for independent review}}\par
+\vspace{0.55em}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}
+
+\noindent\textbf{Abstract.}
+We study how many labelled examples determine an integer rule that combines positivity and divisibility. Two targets differ in one linear form. In dimension $d$ the first has a smallest teaching set of size $d(d+1)$ once the coefficient bound is large enough and one extra term is allowed. For the second, increasing the permitted width gives successive orders $1,M^2,M^6,M^{12},\ldots$ up to $M^{d(d-1)}$, where $M$ bounds the coefficients. The proof separates the individual terms that can give a false positive from a covering problem in a simplex. The examples arose from least periods of four-bit table counts.
+
+\section{The two targets}
+
+Fix a prime $p$ and dimension $d\ge2$. Use inputs
+\[
+ x=(u,t_1,\ldots,t_{d-1})\in\mathbb Z_{\ge0}^d\setminus\{0\},
+ \qquad |x|=u+\sum_i t_i .
+\]
+Write $[z]_p$ for the truth value of $z>0$ and $p\nmid z$. A term is $[f(x)]_p$ with $f(x)=au+\sum b_i t_i$ an integral linear form. A rule is a disjunction of terms. Its width is its list length and its height is the largest absolute coefficient. Zero and repeated forms are allowed. Define
+\begin{equation}\label{targets}
+ W=\bigvee_i[u-t_i]_p,\qquad
+ C=W\vee[u-2t_1]_p,\qquad F=W\vee[u]_p .
+\end{equation}
+
+A teaching set for a given target is a list of inputs labelled by that target. Every competing rule agreeing on the list must then agree on the whole domain. The teaching number is its minimum length. This is a target-specific version of the teaching problem of Goldman and Kearns \cite{gold}. For a related problem with ordinary threshold functions on finite grids see Zamaraeva \cite{zam}. Here the domain is infinite, the coefficient bound is finite, and a positive multiple of $p$ fails the test. We also minimize the largest input weight required, called the radius. These two minima need not use the same list.
+
+\begin{theorem}[Size and radius]\label{main}
+Let the competitors have height at most $M$ and width at most $k\ge d$. Allow $k=\infty$ to mean any finite list.
+
+For $C$, if $M\ge3p$ and $k\ge d+1$, the teaching number is exactly $d(d+1)$. Its radius is $\Theta(M)$ for every $k\ge d$.
+
+For $F$ put $s=\min(d,k-d+1)$. Then
+\[
+ \text{teaching number}=\Theta(M^{s(s-1)}),\qquad
+ \text{radius}=\Theta(M^{\min(s,d-1)}).
+\]
+The implicit constants can be chosen using just $d,p$. The asymptotics are for increasing $M$.
+\end{theorem}
+
+Both targets have minimum width $d$. If a correct list is supplied and one may only delete terms, the sharp worst-case widths are $d$ for $C$ and $2d-1$ for $F$. Thus a small sublist certifying correctness need not give a small set of teaching examples.
+
+\section{Eliminating false positives}
+
+Write $n=d-1$, $S=a+\sum_i b_i$, and let $e_i$ be a coordinate vector in the $t$ variables. A term is sound when it implies the target. A form with every coefficient divisible by $p$ is silent. We use the condition
+\begin{equation}\label{side}
+ b_i\le0\ \text{for every }i,\qquad
+ p\nmid b_i\ \Longrightarrow\ a+b_i\le0 .
+\end{equation}
+
+\begin{lemma}[Individual terms]\label{individual}
+For $F$ a term is sound exactly when all $b_i$ are divisible by $p$ or \eqref{side} holds. For $C$ it is sound exactly when it is silent or it satisfies \eqref{side} and
+\begin{equation}\label{sumtest}
+ p\nmid S\ \Longrightarrow\ 2a+b_1\le0 .
+\end{equation}
+A fixed number of negative examples of weight $O(M)$ forces all these necessary conditions.
+\end{lemma}
+\begin{proof}
+Choose the first multiple $N$ of $p$ above $(d+1)M+2$. Use the following inputs, with $\mathbf 1$ the all-ones vector of length $n$.
+\begin{equation}\label{neg}
+\begin{array}{cll}
+ & (u,t)&\text{indices}\\ \hline
+ 1 &(0,e_i)&1\le i\le n\\
+ 2 &(0,Ne_i+e_j)&i\ne j\\
+ 3 &(1,\mathbf 1+(N-1)e_i)&1\le i\le n\\
+ 4 &(N,(N+1)e_i)&1\le i\le n\\
+ 5 &(2N+1,\mathbf 1+Ne_1)&
+\end{array}
+\end{equation}
+All are negative for $C$. For $F$ use rows 1, 2 and 4 only, all negative. If some $b_j$ is nonzero modulo $p$, row 1 forces $b_j\le0$. For $i\ne j$, row 2 forces $b_i\le0$ since $Nb_i+b_j$ has nonzero residue. Row 4 forces the remaining implications in \eqref{side} from $(a+b_i)N+b_i$. If every $b_i$ is divisible by $p$ but $p\nmid a$, row 3 for $C$ forces $b_i\le0$ for every $i$. Finally row 5 has value $(2a+b_1)N+S$. This proves necessity.
+
+For sufficiency take a point where $W$ fails. Under \eqref{side}, if $f(x)>0$ then every $i$ with $p\nmid b_i$ has $t_i<u$. Otherwise the sum is at most $(a+b_i)u\le0$. Hence $t_i\equiv u\pmod p$ at all such indices, and
+\begin{equation}\label{res}
+ f(x)\equiv Su\pmod p .
+\end{equation}
+The congruence also holds when all $b_i$ are divisible by $p$. A firing term therefore implies $[u]_p$, which suffices for $F$. For $C$ it implies $p\nmid S$ and $2a+b_1\le0$. If $2t_1\ge u$, then $2f(x)\le(2a+b_1)u\le0$. Thus $u>2t_1$. Failure of $W$ gives $t_1\equiv u\pmod p$, so $u-2t_1\equiv-u\not\equiv0\pmod p$ as required.
+\end{proof}
+
+A positive example for each $i$ now forces a term proportional to $u-t_i$ with positive multiplier prime to $p$. Indeed, take $u=N$, $t_i=N-1$, and $t_j=N$ otherwise. The firing term has value $NS-b_i$. Thus $p\nmid b_i$ and \eqref{side} implies $S\le0$. Positivity forces equality, so $a=-b_i>0$ and every other $b_j$ vanishes.
+
+For $C$ take one further positive input $(2N-1,(N-1)\mathbf 1)$. A firing term has value $N(2a+\sum b_i)-S$. Hence $p\nmid S$, and \eqref{sumtest} forces $2a+b_1=0$ and $b_j=0$ for $j>1$. The value is $a>0$. We have forced all $d$ required terms. Together with the $d^2$ negative inputs in \eqref{neg}, this gives the asserted upper bound and the deletion result for $C$. The same necessity argument applies to any finite correct list by taking its actual height for $M$.
+
+\section{An exact lower bound}
+
+Suppose $M\ge3p$ and $k\ge d+1$. Deleting each of the $d$ terms of $C$ in turn shows that a teaching set must have $d$ positive examples. Each must fire one specified term alone. Conversely adding any unsound term of allowed height to $C$ forces a negative example where that term fires.
+
+Fix $i$ and consider the region $t_i>2(u+\sum_{j\ne i}t_j)$. Every nonzero coefficient vector modulo $p$ has a lift with
+\[
+ 1\le b_i\le p,\qquad
+ -3p\le a,b_j\le-2p-1\quad(j\ne i).
+\]
+The lift is unsound by Lemma \ref{individual}. Its positive region lies in the indicated region. Fewer than $d$ negative examples there would admit a nonzero common annihilator over the field with $p$ elements. Its lift would escape detection. The $d-1$ regions are disjoint. This accounts for $d(d-1)$ negative examples.
+
+For every $i$ also add, separately, the test of the form
+\[
+ (3p-1)u-(2p-1)t_i-3p\sum_{j\ne i}t_j .
+\]
+This violates \eqref{side}. On a negative example detecting it, $u-t_i$ is nonzero modulo $p$. Thus $t_i>u$. Positivity gives $t_i<2u$ and $\sum_{j\ne i}t_j<u/3$. Each $i$ needs its own negative example outside the first regions.
+
+Finally add $(p+1)u-2pt_1-3p\sum_{j>1}t_j$, which violates \eqref{sumtest}. To fire it needs $u>0$ and every $t_i<u$. This last negative example is separate from all the others. Altogether the minimum is at least
+\[
+ d+d(d-1)+(d-1)+1=d(d+1).
+\]
+This argument also applies when $p=2$.
+
+To see why coefficient height matters, replace the first wall $u-t_1$ of $C$ by
+\[
+ (pK+1)(u-t_1)-pt_1,\qquad K\ge1.
+\]
+All input weights at most $K$ pass unchanged. At $u=K+2,\ t_1=K+1,\ t_j=u$ for $j>1$, the replacement loses the only true test. This gives the linear lower bound on radius by choosing $K$ of order $M$ with $pK+p+1\le M$. No single finite set works with unbounded height, even for lists of minimum width.
+
+\section{Covering the positive orthant}
+
+Assume every term is sound for $F$, and that all $d-1$ wall terms have been forced as in Section 2. Remove one copy of each. From the remaining list keep the forms with $p\nmid S$ in a list $L$. The wall forms themselves have $S=0$.
+
+\begin{lemma}[Cover criterion]\label{cover}
+The original rule computes $F$ if and only if there is no solution to
+\begin{equation}\label{strict}
+ x>0,\qquad f(x)<0\quad(f\in L)
+\end{equation}
+in real vectors. Here $x>0$ means strict positivity of every coordinate.
+\end{lemma}
+\begin{proof}
+A solution implies an integral one by openness, rational approximation and scaling. Multiply by a sufficiently large multiple of $p$ and add one to every coordinate. All strict negative inequalities persist. Every term with $p\mid S$ is now false by its residue. All walls fail and $[u]_p$ holds. Thus the rule misses a positive example.
+
+Conversely, suppose the rule misses an input. Then $[u]_p$ holds and all walls fail. In particular $u>0$ and each $t_i>0$, since $t_i=0$ would fire a wall. Take $f\in L$ and suppose $f(x)\ge0$. If $p\nmid b_i$ then $t_i>u$ would give strict negativity by \eqref{side}, since $b_i<0$. Thus $t_i\le u$ for every such index. The failed walls again imply \eqref{res}, including at equality. The value has nonzero residue, so it is positive and fires, a contradiction. The missed input itself solves \eqref{strict}.
+\end{proof}
+
+Normalize $\sum_j x_j=1$, where coordinate zero denotes $u$. Intersect each open halfspace with the open simplex. Helly's theorem in dimension $d-1$ \cite{hel} shows that if the family has empty intersection, some at most $d$ members already have empty intersection. Reattaching the wall forms proves the bound $2d-1$. The list $L$ must be nonempty for correctness, giving the minimum width $d$. With only one remaining term its coefficients must all be nonnegative. In that case soundness and $p\nmid S$ imply $p\mid b_i$ for all $i$, and $a$ is positive and prime to $p$.
+
+For sharpness use the walls together with
+\[
+ pt_i-(p-1)u\quad(1\le i\le n),\qquad (pn+1)u-p\sum_i t_i .
+\]
+The latter $d$ forms are all congruent to $u$ and their sum is $du$. If $[u]_p$ holds, at least one fires. At $u=p+1$ and $t_i=1$ for every $i$, only the last fires. Raising just one $t_i$ far enough leaves just its own term firing. The wall examples in Section 2 need their respective wall alone. Thus every one of these $2d-1$ terms is indispensable.
+
+\section{Upper bounds and delayed failures}
+
+\subsection{Few available terms}
+First suppose $s<d$. After the initial negative and wall examples there are at most $s$ forms in $L$. Suppose \eqref{strict} has a solution. On the closed simplex maximize $\epsilon$ subject to
+\[
+ f(x)+\epsilon\le0\quad(f\in L),\qquad 0\le\epsilon\le M+1 .
+\]
+If $L$ is nonempty the maximum is positive and the upper bound is inactive. Take an optimal vertex and let $j$ be its support size in the $x$ coordinates. The $j$ positive coordinates and $\epsilon$ are determined by the sum equation and $j$ independent tight forms, so $j\le s$. In Cramer's rule for the $x$ coordinates a determinant column is the right-hand side and another is the column of coefficients of $\epsilon$. Clearing the common denominator thus gives an integral vector $y\ge0$ with
+\[
+ 0< |y|\le j\cdot j!\,M^{j-1},\qquad f(y)\le-1\quad(f\in L).
+\]
+For empty $L$ take any coordinate unit vector.
+
+Use as teaching examples
+\begin{equation}\label{lift}
+ p(dM+1)y+\mathbf 1
+\end{equation}
+for all such support sizes and all nonnegative integer $y$ of that support and weight bound, irrespective of the unknown forms. Here the ones vector has length $d$. At the vector obtained above every listed form in $L$ is strictly negative after the lift because $|S|\le dM$. The remaining terms vanish modulo $p$. Thus a failure is detected. For each $j$ the number of these examples is $O(M^{j(j-1)})$ and their weight is $O(M^j)$. The initial examples fit the same bounds.
+
+\subsection{Arbitrary width}
+For $s=d$ we use a uniform reduction. In fact take any finite list of forms of height at most $M\ge1$ and any input. Adjoin the coordinate forms and reverse signs to make all values nonnegative at that input. The cone defined by all these weak inequalities is pointed. Every extreme ray has an integral generator with each coordinate at most $(d-1)!M^{d-1}$, by taking signed minors of $d-1$ independent tight rows. This also works for lower-dimensional cones, since the tight rows include all equations on their span.
+
+By conic Carathéodory \cite{ito} the input is a positive combination of at most $d$ such generators. Reduce each positive real coefficient into $(0,p]$ by subtracting a nonnegative integer multiple of $p$. The result is integral, is congruent to the input coordinatewise, and preserves the signs of every form, including zeros. Indeed each oriented value was a sum of nonnegative contributions and exactly the same contributions remain positive. Its weight is at most
+\[
+ p d^2(d-1)!\,M^{d-1}.
+\]
+Applying this simultaneously to two lists gives a distinguishing example within the bound whenever the two rules differ. Testing all points up to that weight uses $O(M^{d(d-1)})$ examples, as desired.
+
+\subsection{The radius really grows}
+Let $j=\min(s,d-1)$ and $K\ge1$. Retain all wall terms. Replace $[u]_p$ by the terms of the forms
+\begin{equation}\label{chain}
+ (p(K-1)+1)u-pt_1,\qquad
+ u+pKt_{i-1}-pt_i\quad(2\le i\le j).
+\end{equation}
+All have residue $u$. A disagreement requires $u\ge1$, $p\nmid u$ and strict negativity of every displayed form. Hence $t_1\ge K$ and $t_i\ge Kt_{i-1}+1$. There is a disagreement at $u=1$, $t_1=K$, $t_i=Kt_{i-1}+1$ through $j$, and every other $t_i=1$. All walls then fail. Setting $K=\lfloor M/p\rfloor$ gives the matching lower bound. In particular no fixed finite set suffices with unbounded height. Multiplying any one row by a positive integer prime to $p$ has no effect, so the conclusions about teaching numbers also hold if each competing row must be primitive. Silent terms can just be omitted.
+
+\section{Many narrow regions}
+
+The remaining task is to prove the lower bound on the number of examples for $F$. For $s=1$ it is immediate. Fix $2\le s\le d$ and put $m=s-1$. A constant in this section may depend on $s,p$ and on the fixed boxes below. We work with the variables
+\[
+ Y=(u,pt_1,\ldots,pt_m)
+\]
+and give every additional coordinate coefficient zero. The aim is to build many different ways a candidate can fail, with each input detecting only a bounded number of them.
+
+\subsection{The integral matrices needed}
+Call an $m$ by $s$ integer matrix primitive here if the gcd of its maximal minors is one. This is the rectangular unimodularity condition studied in \cite{mz}. We need a local version with one column prescribed modulo a prime.
+
+\begin{lemma}[A local count]\label{count}
+Let each of the $ms$ entries vary in its own open bounded interval of positive length, dilated by $R$. Require every entry of the first column to be $1$ modulo $p$. There are $\Theta(R^{ms})$ primitive matrices with these restrictions.
+\end{lemma}
+\begin{proof}
+Primitivity is equivalent to full row rank modulo every prime. For a fixed finite list of primes containing $p$, the Chinese remainder theorem gives an asymptotic positive density. At $p$ the first column condition is compatible with an identity matrix in the remaining $m$ columns. At another prime $\ell$ the proportion of full-rank matrices is
+\[
+ \prod_{i=0}^{m-1}(1-\ell^{i-s}).
+\]
+These densities have a positive product over all primes since the missing proportions are $O(\ell^{-2})$.
+
+For completeness let $B$ be a fixed constant larger than one and larger than twice every absolute endpoint. For primes $L<\ell\le BR$ the number of bad matrices is $O(R^{ms}/\ell^2)$ per prime. Indeed each residue occurs $O(R/\ell)$ times per entry, with the constant allowed to depend on $B$. Their total is $O(R^{ms}/L)$.
+
+Primes $\ell>BR$ give $O(R^{ms-1})$ bad matrices in all, by induction on $m$. Write the columns as $H,b,c$ with $H$ having $m-1$ columns. If $H$ drops rank modulo any such prime, apply the induction bound to its transpose and allow arbitrary $b,c$. For $m=1$ this case is empty. Otherwise $H$ has full column rank over the rationals. The determinant of $(H,b)$ is zero for $O(R^{m-1})$ choices of $b$ at fixed $H$, since one nonzero linear equation determines one entry. When nonzero it has size $O(R^m)$ and only a bounded number of prime divisors larger than $BR$. For each of these primes the vector $c$ must lie in the column span of $H$ modulo that prime. This determines one entry modulo $\ell$ and therefore permits $O(R^{m-1})$ choices of $c$. The claimed bound follows, including the base case. Taking $L$ large and then $R$ large proves the lemma.
+\end{proof}
+
+\subsection{A bounded-overlap family}
+Choose the boxes of Lemma \ref{count} close to the successive difference rows $e_i-e_{i+1}$ in $s$ coordinates. Order the signs of the cofactor vector $v$ so that at the centre before dilation it points towards the all-ones vector. By continuity every component of $v$ is positive and comparable to $R^m$. Write $b_1,\ldots,b_m$ for the resulting rows, with $b_i\cdot v=0$. Primitivity gives an integral row $h$ with $h\cdot v=-1$.
+
+The orthogonal projection of $h$ onto the row span is a linear combination of the $b_i$. By adding integral multiples of them we may arrange
+\begin{equation}\label{last}
+ h=-\sum_{i=1}^m \alpha_i b_i-\frac{v}{\|v\|^2},
+ \qquad 1\le\alpha_i\le p+2,\qquad h_1\equiv1\pmod p .
+\end{equation}
+Indeed first put all $\alpha_i$ in $[1,2)$, then subtract between zero and $p-1$ copies of $b_1$. Every entry of $h$ is $O(R)$. Fix one such choice per matrix. The $s$ rows $b_1,\ldots,b_m,h$ have determinant of absolute value one.
+
+Adjoin the $s$ tests of these rows on $Y$ to the $d-1$ walls. Each value is congruent to $u$ modulo $p$, and the height is at most $M$ on choosing $R=cM$ with a sufficiently small fixed $c>0$. These rules have no false positives. Each has a false negative. In fact at $Y=v$ the first $m$ values vanish and $h\cdot Y=-1$. Perturb $Y$ slightly to make the first $m$ values negative, which is possible by independence, keeping all coordinates positive and the last value negative. In the original coordinates this is an open cone. Rational approximation, scaling, extending with positive coordinates and the lift in \eqref{lift} give an input with all coordinates one modulo $p$ missed by the new rule.
+
+Fix any input detecting one of these failures and normalize its $Y$ to a unit vector $y$. Necessarily $p\nmid u$ and every added form is strictly negative there. From \eqref{last},
+\[
+ 0<\sum_i\alpha_i |b_i\cdot y|<\frac{v\cdot y}{\|v\|^2}=O(R^{-m}),
+ \qquad |h\cdot y|=O(R^{-m}).
+\]
+Consider all the matrices detected by this same input. Any $s$ rows drawn from any of their augmented matrices have determinant $O(1)$. To see this, use $y$ as the first vector of an orthonormal basis and expand in that column. Its entries are $O(R^{-m})$, and the other $m$ columns have entries $O(R)$. Fix one detected unimodular matrix. By Cramer's rule every other detected row has bounded integral coordinates in that basis. Thus only a bounded number of ordered matrices can be detected by one input.
+
+There are $\Omega(M^{ms})$ matrices. Every teaching set must detect each one. This proves the required $\Omega(M^{s(s-1)})$ lower bound and finishes Theorem \ref{main}.
+
+\section{Application to four-bit tables}
+
+Take four labelled binary variables $A,B,C,D$ with the four pair tables $AC,AD,BC,BD$ uniform and each entry equal to $Q>0$. Prescribe $Q+x$ and $Q+y$ as the joint one-counts in $AB,CD$, with $|x|,|y|\le Q$. Put $a=\max(|x|,|y|)$, $b=\min(|x|,|y|)$. Let the sequence count the nonnegative integral sixteen-cell tables after multiplying all six reports by the same integer $n\ge0$. A quasiperiod is a positive integer for which the count on each residue class agrees with a polynomial.
+
+The companion manuscript \emph{Counting four-bit tables with two prescribed offsets} derives the following least-period rule. In coordinates $(u,t_1,t_2)=(Q-a,b,a-b)$, the factor two occurs exactly for $F$ at $p=2$, and the factor three exactly for $C$ at $p=3$. There are no other factors. Every nonzero nonnegative input occurs and its weight is exactly $Q$. The height in this paper always refers to the three independent coordinates. For instance $Q-2a+b$ has height one here.
+
+These two factors illustrate the different costs of testing rules for the very same sequence. As $M$ increases, the orders from Theorem \ref{main} are as follows. The entry 12 is exact for $M\ge9$.
+\[
+\begin{array}{c|cc|cc}
+ k&\text{examples for }2&\text{radius for }2&\text{examples for }3&\text{radius for }3\\ \hline
+ 3&\Theta(1)&\Theta(M)&\Theta(1)&\Theta(M)\\
+ 4&\Theta(M^2)&\Theta(M^2)&12&\Theta(M)\\
+ \ge5&\Theta(M^6)&\Theta(M^2)&12&\Theta(M)
+\end{array}
+\]
+For factor two, at width four and height $2K$, the forms $u-t_1,u-t_2,(2K-1)u-2t_1,u+2Kt_1-2t_2$ first fail at weight $K^2+K+2$. The input $(1,K,K^2+1)$ attains it. So even an exhaustive test at every weight through $K^2+K+1$ can miss a four-term rival.
+
+\subsection{Checking a formula by reading it}
+
+For $F$ at $p=2$ in three dimensions, a short certificate takes the place of many labelled examples. Check soundness by Lemma \ref{individual}, find the two required wall terms, and retain the rows with odd sum in $L$ as in Lemma \ref{cover}.
+
+\begin{theorem}[Integer certificate]\label{dual}
+At height $M\ge1$ the remaining check is equivalent to exhibiting at most three rows in $L$ and nonnegative integer weights with positive sum at most $2M^2$ such that the weighted row sum is coordinatewise nonnegative. The zero vector is allowed as a sum. If every row in $L$ has even last two entries, $M^2$ suffices. Both leading constants are best possible.
+\end{theorem}
+
+\begin{proof}
+Such a certificate precludes \eqref{strict}. Conversely take at most three rows precluding \eqref{strict} by Helly and repeat rows if necessary. Their convex hull must meet the closed nonnegative orthant. Otherwise strict separation gives a nonnegative vector pairing negatively with each row, and a small positive perturbation gives \eqref{strict}. Rows strictly negative throughout the positive orthant may be discarded before applying Helly.
+
+Write the three weights in the unit simplex. Impose nonnegativity on any two chosen coordinates of the sum, and maximize the remaining coordinate. The maximum is nonnegative. At an optimal vertex take the cross product of two independent tight rows of constraints, oriented along the weights. Two coordinate constraints on the weights cost one. One such constraint and one on the sum cost at most $2M$. With two constraints on the sum the total weight is the absolute signed double area of the triangle of the three rows projected to the chosen coordinate plane. A rectangle of side lengths $A,B$ gives bound $AB$, by moving each vertex to a corner in turn.
+
+Choose the last two coordinates if at least two rows have even tails. The area bound is $4M^2$, and all cross product entries are divisible by two, or by four when all three tails are even. Divide accordingly. In the all-even case an intersection with just one weight constraint also permits division by two.
+
+Otherwise at least two rows have an odd entry in their last two positions. Write these rows as $(u,-p',-q')$ and $(v,-r',-s')$, with $M\ge u\ge v\ge0$ and nonnegative primed parameters. This uses \eqref{side} and the preliminary discarding step. By interchanging the last coordinates assume $p'\ge u$. Write the third row as $(-z,x,y)$. Choose the first two coordinates. If $z<0$ or $x<0$, one range is at most $M$. Otherwise the signed double area in one orientation is
+\[
+ x(u-v)+r'(z+u)-p'(z+v).
+\]
+This lies between $-2M^2$ and $M(u-v)+M(z+u)-u(z+v)$. Subtract the latter from $2M^2$ to get $(2M-z)(M-u)+v(M+u)\ge0$.
+
+For even $M\ge4$ use the two rows $(1-M,M,M-2)$ and $(1,-M,M-2)$. Put $D=M(M-2)$. Take either third row in the following display, with its corresponding weights in list order.
+\[
+\begin{array}{c|ccc|c}
+ \text{third row}& i&j&k&i+j+k\\ \hline
+ (M-1,2-M,-M)&D/2+1&M-1&D/2&M^2-M\\
+ (M-1,1-M,1-M)&(M-1)^2&M-1&D&2M^2-3M
+\end{array}
+\]
+All three rows are sound with odd sum and vanish at $(2,1,1)$. Any nonnegative output must therefore be zero. The first two rows are linearly independent. The displayed weights give zero and have $i-k=1$, so all integral solutions are integer multiples. Adjoining both wall terms gives actual rules for $F$ with precisely these active rows.
+\end{proof}
+
+\subsection{Scope of verification}
+The three-variable specialization has a Lean 4.35.0 development. It links both predicates to the actual table counts, checks the minimal and deletion widths, the 12-example theorem including its lower bound, the four-term example and the integer certificate bounds. It also gives a uniform $48M^2$ radius for comparing any two rules of height at most $M\ge1$ for these primes. The proofs for general dimension, including the asymptotic lower bound using primitive matrices, are written arguments. We have not established priority. The lower bounds concern identifying a specified Boolean function from labelled inputs. They place no lower bound on verifying a given formula by reading its coefficients.
+
+\begin{thebibliography}{99}
+\bibitem{gold} S. A. Goldman and M. J. Kearns. \href{https://doi.org/10.1006/jcss.1995.1003}{\emph{On the complexity of teaching}}. Journal of Computer and System Sciences 50 (1995), 20--31.
+
+\bibitem{zam} E. Zamaraeva. \href{https://arxiv.org/abs/1502.04340}{\emph{On teaching sets of k-threshold functions}}. Teaching sets on finite integer cubes.
+
+\bibitem{hel} D. Raban. \href{https://pillowmath.github.io/Math%20206A/Lec2.pdf\#page=1}{\emph{Math 206A, Lecture 2}}. Radon and Helly theorems, Section 1.
+
+\bibitem{mz} G. Maze, J. Rosenthal and U. Wagner. \href{https://arxiv.org/abs/1005.3967}{\emph{Natural density of rectangular unimodular integer matrices}}. Density of matrices admitting a unimodular completion.
+
+\bibitem{ito} M. Ito and B. F. Lourenço. \href{https://arxiv.org/abs/1608.07170}{\emph{A bound on the Carathéodory number}}. Conic Carathéodory bounds.
+\end{thebibliography}
+\end{document}

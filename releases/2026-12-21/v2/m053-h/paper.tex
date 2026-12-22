@@ -1,0 +1,328 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-16.md for review status.
+\newcommand{\ArticleTitle}{What the integer class reveals in the Villain model}
+\newcommand{\RunningTitle}{Conditioned Villain correlations}
+\newcommand{\SeriesLabel}{ABELIAN LATTICE FIELDS  /  OBSERVATIONS}
+\newcommand{\ArticleAbstract}{On a finite spatial torus with free time ends, we compare two correlations of the same real plaquette fields. At small coupling their unconditional maximal correlation decays exponentially at a volume-independent rate. After conditioning on the complete integer class, a transverse Gaussian mode gives a coefficient at least \(\exp(-2\pi t/L)\) at time separation \(t\) and spatial period \(L\). The bounds can approach zero and one along the same sequence. We prove exact invariance under independent local lifts and compute the residual projector for arbitrary real linear observations. No infinite-volume conditioning is required.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M053-H \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\rank}{\operatorname{rank}}
+\section{A contrast on one finite lattice}
+
+The Villain interaction has two useful descriptions. Summing over integer lifts produces a compact plaquette model. Fixing an integer class instead leaves a translated Gaussian on exact forms. These operations have very different effects on correlations. We compare them for the \emph{same} observations and the same finite time interval.
+
+Let space be \((\ZZ/L\ZZ)^d\) with \(d\ge2,\ L\ge3\). Time consists of \(T\ge2\) slices numbered \(0,\ldots,T-1\), with free ends. Use the Euclidean inner product on real cochains, one chosen orientation per cell, and write \(D\) for the coboundary from links to plaquettes. Give the link angles \(\theta\) Haar measure modulo \(2\pi\) and the plaquette integers \(n\) counting measure. Use the joint weight
+\begin{equation}\label{eq:v}
+        \exp(-\beta\|F\|^2/2),\qquad F=D\theta-2\pi n,\quad \beta>0.
+\end{equation}
+Representatives of the angles can be chosen in \([0,2\pi)\). Changing a representative changes the integer label by an integer coboundary. Thus
+\[
+        C=[n]\in\ZZ^{\#\text{plaquettes}}/D\ZZ^{\#\text{links}}
+\]
+is well defined. It records both the defect data and the residual integral class. The probability measure in \eqref{eq:v} is finite after normalization by Gaussian summability on a bounded set of angles.
+
+For \(s<t\), let \(A_s\) be the plaquettes contained in the time region through \(s\), and \(B_t\) those entirely at or after \(t\). We write \(\rho(U,V)\) for the supremum of correlations in absolute value between centered unit \(L^2\) functions of the two observations. Its value on a trivial test space is zero. Conditional correlations are evaluated in the corresponding regular conditional laws.
+
+\begin{theorem}[Two different correlations]\label{th:contrast}
+Let \(r=e^{-1/(2\beta)}\), \(c_0=2r/(1-r^3)\), \(N=6(d-1)\), and suppose \(c_0(N+2)<1\). Put
+\[
+ x=1/c_0-N,\qquad q=\frac2{x+\sqrt{x^2-4}},\qquad
+ \lambda_L=2\arsinh(\sin(\pi/L)).
+\]
+Then
+\begin{align}
+ \rho(F_{A_s},F_{B_t})
+  &=\rho(e^{iF_{A_s}},e^{iF_{B_t}})\le q^{\,t-s},\label{eq:upper}\\
+ \rho(F_{A_s},F_{B_t}\mid C=c)
+  &\ge e^{-\lambda_L(t-s)}
+   \ge e^{-2\pi(t-s)/L}\label{eq:lower}
+\end{align}
+for every class \(c\) of positive probability. The equality in \eqref{eq:upper} and all of \eqref{eq:lower} hold for every \(\beta>0\).
+\end{theorem}
+
+For example, in four space-time dimensions, \(\beta=1/8\) and \(L=128\) give
+\[
+       \rho(F_{A_s},F_{B_t})<0.07^{t-s},\qquad
+       \rho(F_{A_s},F_{B_t}\mid C=c)>0.95^{t-s}.
+\]
+Indeed \(e^4>54\) by the Taylor sum through degree eleven. Substitution gives \(x>0.07+1/0.07\). On the other side \(1-2\pi/128>0.95\). This example is uniform in the time interval, including when the observed slices are the endpoints.
+
+\plate[Wheat]{\textbf{Scope.} The lower bound concerns real lifted plaquette fields after the entire integer class has been revealed. It is a finite-volume result with a nonuniform conditional decay rate. The compact theory is a different observation problem. The lower bound makes no assertion of a physical massless phase at small \(\beta\).}
+
+The decomposition behind this comparison is classical. The dual and defect description appears in Banks, Myerson and Kogut \cite{bmk}. Garban and Sepúlveda \cite{gs} give a detailed modern treatment of the decoupling in the Villain model. Here we use a finite-dimensional lattice unfolding that keeps every class, give the exact conditional projection for arbitrary linear measurements, and pair a free-end mode with a conditional independence identity for the lifts.
+
+\section{Unobserved integer lifts are local randomization}
+
+First consider any subset of distinct plaquettes. Conditional on the complete compact link configuration, the integers at the plaquettes are independent. For \(\phi_p=\arg e^{iF_p}\), the conditional probability of \(F_p=\phi_p+2\pi j\) is
+\begin{equation}\label{eq:lift}
+       K_{\phi_p}(j)=
+       \frac{\exp[-\beta(\phi_p+2\pi j)^2/2]}
+       {\sum_{\ell\in\ZZ}\exp[-\beta(\phi_p+2\pi\ell)^2/2]} .
+\end{equation}
+The choice of angular branch permutes the labels. In particular the kernel only uses the local phase.
+
+\begin{lemma}[Preservation of maximal correlation]\label{lem:noise}
+For disjoint plaquette sets \(A,B\), put \(U=e^{iF_A}, V=e^{iF_B}\). Then
+\[
+                  \rho(F_A,F_B)=\rho(U,V).
+\]
+The equality also holds almost surely after conditioning on a measurable observation of the compact links. It still holds if that observation is supplemented by real lifts outside \(A\cup B\).
+\end{lemma}
+\begin{proof}
+The phases are functions of the lifts, giving one inequality. For the converse take centered unit tests \(f(F_A),g(F_B)\). Their conditional means given the links are functions \(f_0(U),g_0(V)\), by \eqref{eq:lift}. Their conditional product mean factors by independence. Hence
+\[
+ |\EE(fg)|=|\EE(f_0g_0)|\le \rho(U,V)\|f_0\|_2\|g_0\|_2\le\rho(U,V).
+\]
+If a compact observation is fixed, the posterior law of the links changes but the two local kernels do not. Sampling lifts on disjoint outside plaquettes first also leaves these kernels unchanged. Disintegrate the same calculation, using countable generating tests and density for simultaneous almost sure statements.
+\end{proof}
+
+This equality is about the observed plaquettes. Winding holonomies on a spatial torus need additional link data. Conversely, the full integer class in Theorem~\ref{th:contrast} involves lifts inside the observed sets, so Lemma~\ref{lem:noise} cannot be applied after revealing it.
+
+\subsection{The compact upper bound}
+Summing \eqref{eq:v} over the lifts gives one weight
+\[
+ V_\beta(\phi)=\sum_{\ell\in\ZZ}e^{-\beta(\phi-2\pi\ell)^2/2}
+\]
+per plaquette. Unfolding the integral for its Fourier coefficients under normalized Haar measure gives
+\[
+ \sqrt{2\pi\beta}\,V_\beta(\phi)=
+     1+2\sum_{j\ge1}e^{-j^2/(2\beta)}\cos(j\phi).
+\]
+Because \(j^2\ge 1+3(j-1)\) for \(j\ge1\), the nonconstant sum has absolute value at most \(c_0\). For \(c_0<1\) the log oscillation of this weight is at most \(\log((1+c_0)/(1-c_0))\). A one-factor change of an external variable therefore changes a single-link conditional law by total variation at most
+\[
+       \tanh\!\left(\tfrac12\log\frac{1+c_0}{1-c_0}\right)=c_0 .
+\]
+This is the one-factor tilt estimate in \cite{sc}, obtained by bounding the likelihood ratio between its minimum and maximum.
+
+Free time boundaries allow temporal gauge. Fix the transformation at time zero and determine its later values successively along each vertical chain so that temporal links become one. For fixed temporal links the spatial link transformation preserves product Haar measure by translation. Plaquette phases are unchanged and no temporal winding remains. Integrating over the original temporal links therefore contributes a constant factor. The spatial variables now have spatial-square weights and one temporal interaction between the same spatial link in consecutive slices.
+
+Apply the finite comparison of \cite{sc} with blocks of size one. To recall its scalar calculation, a single discrepancy at a slice produces an influence source of total size at most \(c_0\) at the next slice. The sum \(z_j\) of the comparison bounds \(j\) steps later is majorized by the positive supersolution \(q^j\) because
+\[
+       q^j=c_0(q^{j-1}+Nq^j+q^{j+1}),\qquad q^0=1 .
+\]
+The comparison matrix contracts in column sum since \(c_0(N+2)<1\). A missing far neighbor only decreases the bound. Applying the estimate in both directions bounds the two conditional kernels in Hamming Lipschitz seminorm by \(q^{t-s}\). The positive operator obtained by composing the kernels gives the same bound on maximal correlation, as proved in \cite{sc}. The slice Markov property gives the half-line estimate. Both compact plaquette regions are measurable on their respective sides. Restriction and Lemma~\ref{lem:noise} prove \eqref{eq:upper}.
+
+\section{Unfolding on the exact subspace}
+We now retain the integer class. Write \(E=\ran D\) in the real plaquette space and \(P\) for its orthogonal projector. The following finite-dimensional argument works for any integer matrix \(D\). It avoids choosing a gauge or a basis for the harmonic forms.
+
+\begin{proposition}[Exact part and class]\label{prop:fold}
+For a representative \(n_c\) of \(c\), set \(m_c=-2\pi(I-P)n_c\). Under \eqref{eq:v} we have
+\[
+        F=Z+m_C,\qquad Z\ \text{independent of } C,\qquad
+        Z\sim\mathcal N(0,\beta^{-1}P),
+\]
+and \(\Pr(C=c)\) is proportional to
+\(\exp(-\beta\|m_c\|^2/2)\).
+\end{proposition}
+\begin{proof}
+The integer image \(D\ZZ^{\#\text{links}}\) is a discrete lattice spanning \(E\). Put \(\Gamma=2\pi D\ZZ^{\#\text{links}}\). The linear map induced by \(D\) from the compact link torus to \(E/\Gamma\) is a surjective group homomorphism. It pushes normalized Haar measure to normalized Haar measure. In particular \(D\theta\bmod\Gamma\) is uniform, regardless of the dimension of the kernel.
+
+Fix \(c\). The sum over its representatives is a sum over distinct lattice vectors of \(\Gamma\), each once. For a bounded nonnegative test \(f\), its unnormalized contribution is
+\[
+ \frac1{\operatorname{covol}\Gamma}\int_E
+      f(u-2\pi n_c)\exp[-\beta\|u-2\pi n_c\|^2/2]\,du .
+\]
+Indeed the translates of a fundamental region tile \(E\) up to null faces. Translate \(u\) by \(2\pi P n_c\) and use the orthogonal splitting. The remaining Gaussian integral on \(E\) is independent of \(c\), and \(m_c\) is well defined because \(I-P\) kills the integer image. Normalizing proves the assertion.
+\end{proof}
+
+The class can be refined as a defect \(dn\) on three-cells and an integral cohomology choice after selecting a representative for that defect. The quotient notation does not presume that the defect by itself determines the harmonic contribution. It is also unnecessary to assume the absence of torsion for Proposition~\ref{prop:fold}.
+
+\subsection{Conditioning on real linear observations}
+Take any real matrix \(B\) on the plaquette coordinates and let \(Y=BF\). Superscript \(+\) denotes the Moore--Penrose inverse. Define
+\[
+ P_B=P-PB^{\mathsf T}(BPB^{\mathsf T})^+BP .
+\]
+\begin{theorem}[The conditional coefficient]\label{th:linear}
+For a fixed class \(c\) and \(y\in Bm_c+BE\), the Gaussian version of the conditional law of \(F\) given \(C=c,Y=y\) has mean and covariance
+\begin{align*}
+    m_c+PB^{\mathsf T}(BPB^{\mathsf T})^+(y-Bm_c),
+    \qquad \beta^{-1}P_B .
+\end{align*}
+Here \(P_B\) projects onto \(E\cap\ker B\). If \(R_1,R_2\) are two regional restriction matrices and \(G_{ij}=R_iP_BR_j^{\mathsf T}\), the corresponding conditional maximal correlation equals
+\begin{equation}\label{eq:canon}
+       \big\|(G_{11}^{+})^{1/2}G_{12}(G_{22}^{+})^{1/2}\big\|_{2\to2}.
+\end{equation}
+It is independent of \(\beta,c,y\) at fixed geometry and fixed observation matrix.
+\end{theorem}
+\begin{proof}
+Choose an orthonormal basis of \(E\) and split it orthogonally into the kernel of the restriction of \(B\) and its complement. The isotropic Gaussian has independent coordinates on these two summands. The observation fixes the second component uniquely. Its minimum-norm solution is the displayed mean shift, as follows by singular-value decomposition of \(BP\). The first component retains its law. The same decomposition gives the projector formula even for linearly dependent observations.
+
+Subtracting the means and dividing by the common standard-deviation factor leaves the correlation unchanged. Whiten on each covariance support and diagonalize the cross covariance by two orthogonal maps. This gives independent matched standard Gaussian pairs with correlations \(\sigma_j\), the singular values in \eqref{eq:canon}, and possibly unmatched variables. For a matched pair the normalized Hermite polynomials of degrees \(p,q\) have cross expectation \(\mathbf1_{p=q}\sigma_j^p\), by their generating function. Tensor products of these polynomials form a complete orthonormal system in each Gaussian space. The largest nonconstant coefficient is \(\max_j\sigma_j\), attained by linear tests. This proves the result including singular marginals with the trivial-space convention.
+\end{proof}
+
+\begin{corollary}[When strict contraction fails]\label{cor:intersect}
+Let \(S_i=\ran(P_BR_i^{\mathsf T})\). The coefficient in \eqref{eq:canon} equals one exactly when \(S_1\cap S_2\ne\{0\}\).
+\end{corollary}
+\begin{proof}
+Linear tests correspond to vectors in \(S_i\). Their standardized correlation is the cosine between their representing vectors in the Gaussian space. In finite dimensions the maximum is attained when both spaces are nonzero. Equality in Cauchy--Schwarz characterizes a shared line.
+\end{proof}
+
+Even disjoint observations can become identical on a fibre. For independent standard normals \(X,Y\), observation of \(X-Y\) makes the centered residuals of \(X,Y\) identical. Thus \eqref{eq:canon} is a formula for an input to a multiscale estimate. It supplies neither a universal strict constant nor a proof that the chosen conditioning preserves Markov separation across layers. For compact observations \(e^{iBF}\) multiple real fibres can occur, and Theorem~\ref{th:linear} cannot be applied to their mixture by substituting a single value of \(BF\).
+
+\section{A transverse mode with free time boundaries}
+
+We next prove \eqref{eq:lower} without an infinite-volume Fourier integral. Let \(p=2\pi/L\), \(m^2=|e^{ip}-1|^2=4\sin^2(\pi/L)\). For each time \(j\) take the spatial Fourier component of the \(12\)-plaquette field at momentum \((p,0,\ldots,0)\). A cosine component with unit spatial norm suffices. It belongs to the real observation on just that slice.
+
+\begin{lemma}[One-dimensional covariance]\label{lem:trans}
+Under any fixed class, the covariance matrix of the chosen normalized real components is
+\begin{equation}\label{eq:path}
+            \frac{m^2}{\beta}\left(m^2 I+\nabla^{\mathsf T}\nabla\right)^{-1},
+\end{equation}
+where \((\nabla u)_j=u_{j+1}-u_j\) for \(0\le j<T-1\).
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{prop:fold} only the exact field matters. Its temporal link potential can be set to zero by successively choosing a scalar potential along time. This is linear gauge fixing of the \emph{real} exact subspace, and does not change its image. The spatial Fourier transform diagonalizes spatial differences. At the chosen momentum the only nonzero difference symbol is \(e^{ip}-1\) in direction one. The component of the link potential in direction two contributes precisely the \(12\) field through multiplication by this symbol and the temporal \(02\) field by forward differencing in time. No other potential at this momentum contributes to those two components. Other momenta and directions give orthogonal summands.
+
+For the two real sine and cosine coordinates, multiplication by the complex symbol is a rotation times \(m\). Rotating the potential coordinates, a normalized real mode is therefore the image of \(u\in\RR^T\) with norm squared
+\[
+               m^2\sum_{j=0}^{T-1}u_j^2+
+                       \sum_{j=0}^{T-2}(u_{j+1}-u_j)^2 .
+\]
+The coordinate map is injective since \(m>0\). The Gaussian on this image pulls back to the Gaussian with the displayed quadratic form times \(\beta\) as precision. Its spatial plaquette coordinate is \(m u\), proving \eqref{eq:path}.
+\end{proof}
+
+\begin{proposition}[Free-end Green function]\label{prop:neumann}
+Let \(\lambda>0\) satisfy \(2\cosh\lambda=2+m^2\), and put
+\[
+             u_j=\cosh((j+\tfrac12)\lambda).
+\]
+For \(s\le t\) the entries of the inverse matrix in \eqref{eq:path} are proportional, by a common positive constant, to \(u_s u_{T-1-t}\). Thus the correlation of the two normalized components is
+\begin{equation}\label{eq:mode}
+         \left(\frac{u_s}{u_t}\,
+                    \frac{u_{T-1-t}}{u_{T-1-s}}\right)^{1/2}
+                  \ge e^{-\lambda(t-s)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The sequence satisfies \(u_{j+1}+u_{j-1}=(2+m^2)u_j\) in the interior and \(u_1=(1+m^2)u_0\) at the left end. Its reflection satisfies the right equation. In the proposed symmetric inverse the equations off the diagonal therefore vanish. On the diagonal the residual is the constant
+\[
+      u_{j+1}u_{T-1-j}-u_j u_{T-2-j},
+\]
+using the reflected endpoint equation when necessary. The recurrence makes this independent of \(j\), and it is positive by monotonicity. Dividing by the residual gives the inverse. The correlation follows by normalization. Finally \(\cosh(x+h)\le e^h\cosh x\) for \(x,h\ge0\), proving the lower bound.
+\end{proof}
+
+Here \(\lambda=2\arsinh(\sin(\pi/L))\le 2\pi/L\). The conditional means contributed by \(m_c\) can be subtracted separately in each class. Since the two real components are admissible tests for the respective regions, \eqref{eq:mode} proves \eqref{eq:lower} and completes Theorem~\ref{th:contrast}. \(\square\)
+
+\subsection{Which limit is controlled}
+With fixed time separation the conditional coefficient tends to one along increasing \(L\), uniformly in the two ends and the chosen integer class. It tends to one also when \(t-s\to\infty\) and \((t-s)/L\to0\). In the latter regime and at the specified small couplings, the unconditional coefficient tends to zero. There cannot be a bound \(A e^{-\delta(t-s)}\) for the class-conditional real fields with \(A<\infty,\delta>0\) uniform in volume and all separations. This conclusion uses finite models alone. It does not identify a conditional law at a single infinite defect configuration.
+
+\section{Verification and boundaries of the comparison}
+
+The projector formula has a practical advantage. If \(D\) is a real curl matrix for a finite complex, the matrix \(DD^+\) is the exact-space projector. For an additional linear constraint \(B\), \eqref{eq:canon} can be evaluated by either the Schur complement in Theorem~\ref{th:linear} or the null space of the stacked matrix
+\[
+                          \begin{pmatrix}I-P\\B\end{pmatrix}.
+\]
+Both keep the same residual subspace. An estimate close to one should be tested for an actual intersection, near-collinearity and sensitivity to the singular-value cutoff.
+
+The supplied \texttt{evidence/villain.py} carries out the following checks.
+\begin{enumerate}
+\item For \(L=3,4,6\), \(m^2=3,2,1\) respectively. Dividing the Green function sequence by \(u_0\) gives an integer sequence starting at \(1,1+m^2\). Exact matrix multiplication verifies the free-end inverse and 3,420 distinct two-time comparisons, over \(2\le T\le19\). Rational bisection encloses the smaller root of \(q+1/q=2+m^2\) for each comparison.
+\item For \(L=3,4,5\) and \(T=3,4,5\) the program constructs all spatial curl and temporal difference rows in two spatial dimensions, projects by a numerical pseudoinverse, and extracts the real Fourier component directly. The largest entrywise discrepancy from \eqref{eq:path} at unit precision parameter was below \(10^{-12}\). It also tests the two formulae for a linearly dependent measurement matrix.
+\item In 640 finite distributions it appends independent label noise to each observation with probabilities depending on the local observation. The two centered singular values before and after the enlargement agreed within \(10^{-12}\). The monotone examples in the introduction are checked separately by rational arithmetic.
+\end{enumerate}
+The numerical tests concern the linear algebra and the conditional independence principle. They do not simulate a continuum field. The archived periodic Maxwell examples use different time boundaries. Their decimals describe particular real linear observations, and should not be interpreted as uniform contractions of compactly observed gauge orbits.
+
+The theorem explains a risk in a multiscale argument. Giving a proof access to a complete defect class can simplify the residual distribution exactly while destroying a strong uniform estimate that holds before conditioning. To transfer a bound, one must specify the observation field and verify the conditional coefficients for it. A decomposition into independent summands by itself does not compare conditional and unconditional maximal correlations in the required direction.
+
+\begin{thebibliography}{9}
+\bibitem{bmk} T. Banks, R. Myerson and J. Kogut. \href{https://doi.org/10.1016/0550-3213(77)90129-8}{Phase transitions in Abelian lattice gauge theories}. \emph{Nucl. Phys. B} 129 (1977), 493--510.
+\bibitem{gs} C. Garban and A. Sepúlveda. \href{https://arxiv.org/abs/2107.04021}{Improved spin-wave estimate for Wilson loops in \(U(1)\) lattice gauge theory}. See Proposition 5.2 of the preprint for the decoupling and the stated boundary conditions. \href{https://doi.org/10.1093/imrn/rnac356}{Published version}, \emph{Int. Math. Res. Not.} (2023), 18142--18198.
+\bibitem{sc} HopperLabs Mathematics. \emph{Strong coupling with observations on separated slices}. Working companion M053-G, 2026. See the single-site tilt, column comparison and conditional kernel argument.
+\bibitem{corr} HopperLabs Mathematics. \emph{Maximal correlation across scales with incomplete observations}. Working companion M053-E, 2026. See the missing end information and the aligned layer hypotheses.
+\end{thebibliography}
+
+\end{document}

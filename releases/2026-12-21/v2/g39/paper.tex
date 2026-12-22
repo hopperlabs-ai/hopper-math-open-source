@@ -1,0 +1,321 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-15.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Reduced images of Abel products and the semigroup of a reflected sheet},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont EFFECTIVE CYCLES\quad / \quad \textbf{G39}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Reduced images of Abel products and the semigroup of a reflected sheet}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Reduced images of Abel products and the semigroup of a reflected sheet\par}
+\separator
+\kicker{Abstract}
+For a matrix of integer columns we determine the dimension, translation stabilizer, generic degree and conormal degree of the image of a product of one curve in a power of its Jacobian. The proof splits off a saturated factor and treats all remaining directions simultaneously.
+\kicker{Scope of the result}
+On the square of a genus-three Jacobian the nonnegative multiples of one reflected sheet class generated by reduced three-dimensional images form exactly \(\langle3,10,11\rangle\). Thus the smallest positive multiple is three, and every integer from nine onward occurs. The generators include unequal multiples of the same primitive direction.
+\kicker{A point to check}
+The boundary computation identifies a sharp cost cutoff of 882 for the first additional primitive type. It gives all normalized decompositions through multiple 32. We compare with the integral marking of a cyclic triple Prym. This lattice comparison supplies neither a deformation of the cycles nor a minimum for unrestricted effective classes.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · Dimensions and degrees of Abel images}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · The reflected class on a Jacobian square}\par}
+{\small\sffamily\hyperlink{entry3}{Part III · A sharp cost cutoff and the triple-cover marking}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · Dimensions and degrees of Abel images}
+\subsection{1. Statement}
+
+Write \(q(v)\) for the pushed Abel curve class under the homomorphism with integral column \(v\), and take Pontryagin products in integral homology. Put \(q(v)^{[r]}=q(v)^{*r}/r!\). This is an integral pushforward from a symmetric power. Let \(P_d\) be the additive monoid generated by products of these divided powers of total weight \(d\). We identify \(v\) with \(-v\) in products of classes, since \(q(-v)=q(v)\).
+
+For weighted sums into one Jacobian, compare the conormal description in \href{https://arxiv.org/pdf/1811.01072\#page=12}{Krämer, §§3.b and 4.b, Lemmas 3.3 and 4.3}. Here we handle simultaneous lists of directions, the dimension and multiplicity of each reduced image, and the monoid they generate.
+
+Let \(C\) be a smooth connected projective complex curve, \(g\ge2\), \(j:C\to J\) an Abel embedding. For \(s\ge1\) and integral columns \(v_i\in\mathbb Z^s\) form the \textbf{reduced} image
+\fitmath{Y=\left\{\sum_{i=1}^n v_i j(x_i):x_i\in C\right\}
+                         \subset J^s.}
+ For \(I\subseteq\{1,\dots,n\}\) put
+\fitmath{r(I)=\dim_{\mathbb Q}\langle v_i:i\in I\rangle,\qquad
+  e(I)=|I|-g r(I),\qquad \delta=\max_I e(I).}
+ The empty set is allowed. Let \(B\) be the largest maximizer, \(U=\operatorname{span}_{\mathbb Q}(v_i:i\in B)\cap\mathbb Z^s\), \(b=\operatorname{rank}U\). Let \(UJ\) denote the copy of \(J^b\) given by an integral basis of \(U\).
+
+\textbf{Theorem A.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\dim Y=n-\delta\). The full translation stabilizer of \(Y\) is \(UJ\), even as regards finite components.
+\item
+  After a unimodular change of coordinates \(Y=J^b\times Y'\). The second factor uses the remaining columns in \(\mathbb Z^s/U\). Its list satisfies
+\fitmath{|I|<g r(I)\quad\text{for every nonempty sublist }I.     \qquad(1)}
+ The empty remaining list gives a point.
+\item
+  For any list satisfying (1) the map from the ordered product to its image is generically finite of degree \(\prod_v m_v!\), where \(m_v\) counts identical integral columns, counting opposite columns together only when \(C\) is hyperelliptic. It is birational from the corresponding product of symmetric powers after aligning signs by the hyperelliptic involution when applicable.
+\item
+  For each \(d\) the additive monoid of reduced \(d\)-dimensional image classes is the monoid \(P_d\) of all products of divided powers of the pushed curve bivectors. In particular if \(\operatorname{End}(J)=\mathbb Z\) it describes all classes generated by subvarieties dominated by powers of \(C\). For \(d=0\) take \(P_0\) generated by the point.
+\end{enumerate}
+
+\textbf{Theorem B.} For a nonempty list satisfying (1), group its columns into rational directions \(a\), of multiplicity \(b_a\). Use the closure of the ordinary conormal bundle of the smooth locus, without projectivization. The degree of the projection of this conormal variety of \(Y\) to the space of invariant differentials on \(J^s\) is
+\fitmath{\frac{1}{\prod_v m_v!}
+       \begin{cases}
+          \prod_a (2g-2)_{\underline{b_a}} & C\text{ nonhyperelliptic},\\
+          \prod_a 2^{b_a}(g-1)_{\underline{b_a}} & C\text{ hyperelliptic},
+       \end{cases}                                                 \qquad(2)}
+ where \(m_{\underline j}=m(m-1)\cdots(m-j+1)\). For a general list the projection is not dominant precisely when \(b>0\), or equivalently when (1) fails \textbf{after discarding zero columns}. If \(b=0\), apply (2) to the nonzero list, with degree one for the empty list. Zero columns affect the dimension of the source only.
+
+\subsection{2. The dimension calculation}
+
+In a vector space let \(L_i\) be finitely many subspaces. Independent representatives \(z_i\in L_i\) exist if and only if \(\dim\sum_{i\in I}L_i\ge|I|\) for each sublist. Necessity is clear. For sufficiency use induction on the length, the empty list and length one being immediate. If a nonempty proper subset attains equality, solve there and then solve for the remaining spaces in the quotient by its sum. The requisite inequality downstairs follows by adjoining the equality subset. Otherwise all nonempty proper subsets have at least one unit of slack. Choose a nonzero representative for one index, quotient by its span, and apply induction to the others.
+
+It follows that the maximum rank is \(n-\max_I(|I|-\dim\sum_{i\in I}L_i)\). The upper bound is immediate. For the lower bound add a common direct summand of dimension that maximum to every space, choose independent representatives in the enlargement and project back.
+
+Apply this to \(L_i=v_i\otimes V,\ V=T_0J\), including the zero space for a zero column. The maximum rank is \(n-\delta\). The canonical tangent vectors of the Abel curve span \(V\), so a nonzero minor can still be realized when each representative is a tangent column \(v_i\otimes dj_{x_i}\). In fact a minor is multilinear in those columns it uses. This gives the generic rank on \(C^n\), hence the dimension of the image in characteristic zero.
+
+The function \(e\) is supermodular by submodularity of vector-space rank. The union of any two maximizers is again a maximizer, giving \(B\). On \(B\) alone the dimension calculation gives \(|B|-\delta=gb\). Its image, closed in the irreducible \(UJ\), therefore fills \(UJ\). The saturated sublattice \(U\) is a direct summand. After splitting it off, varying the \(B\)-coordinates fills the entire first factor for every tuple from the remaining list. This proves the direct product assertion. For each nonempty remaining subset \(I\), \(e(B\cup I)<e(B)\) is exactly (1) for the quotient columns. This operation includes every zero column in \(B\).
+
+\subsection{3. A simultaneous choice of canonical sections}
+
+We now assume (1), so each \(b_a\le g-1\), the columns are nonzero and the ordered map has generic rank \(n\). Fix a primitive vector \(u_a\) in each direction. Write \(W=(V^*)^s\). An element \(\Omega\) of this space is a list of holomorphic differentials. Put
+\fitmath{\omega_a=\sum_j (u_a)_j\Omega_j\in V^* .}
+ For a point \(x\) of the rank-\(n\) open set, the condition that \(\Omega\) annihilate the differential of the map is that \(\omega_a(x_i)=0\) at every slot with direction \(a\).
+
+Over this open set the incidence of such \((x,\Omega)\) is a vector bundle of rank \(gs-n\), of total dimension \(gs\). For general \(x\) its fiber is not contained in \(\{\omega_a=0\}\) for any \(a\). Indeed append a further copy of \(u_a\). All the weak inequalities in §2 for independence hold, by the original strict inequalities, including the one-element test on the extra copy alone. Thus at general \(x\) the original tangent space does not contain \(u_a\otimes V\). The finitely many proper subspaces can be avoided simultaneously.
+
+On the locus where every \(\omega_a\ne0\), each projection fiber over \(\Omega\) is finite, since every slot is a zero of a specified nonzero differential. By dimension, the incidence projects dominantly onto \(W\). The same argument applies after any nonempty open restriction on the input tuples. We restrict them to the preimages of smooth points of \(Y\) over which every preimage is a full-rank tuple. This is possible by properness, generic finiteness and the dimension of the discarded locus.
+
+\subsection{4. Independence of the label permutations}
+
+Let \(W^0\subset W\) be the open set for which every \(\omega_a\) has simple zeros. For nonhyperelliptic \(C\), one differential has full symmetric monodromy on its \(2g-2\) zeros by \href{https://arxiv.org/pdf/1809.07293\#page=1}{Kadets, Proposition 1.1} applied to the canonical embedding. Passing from the projective space of sections to the nonzero affine cone does not change the permutation group, since the fiber is connected.
+
+For hyperelliptic \(C\), a canonical divisor consists of the inverse images of \(g-1\) points of \(\mathbb P^1\). With simple zeros the points are distinct and avoid the branch set. Permutations of the points are obtained by moving them in the punctured sphere, and moving one around a branch point reverses that pair alone. The monodromy is the entire group of signed permutations of the \(g-1\) pairs, including for \(g=2\).
+
+The joint monodromy on \(W^0\) is the direct product of these groups, even when the number of directions is larger than \(s\). Here is a proof.
+
+\begin{itemize}
+\tightlist
+\item
+  For one direction, the map \(W\to V^*\) is a surjective linear projection. Pulling the complement of its bad set back gives a product with affine space. Removing other proper algebraic closed subsets still induces a surjection on fundamental groups since loops can be perturbed off subsets of real codimension at least two. Thus the joint group projects onto each individual group.
+\item
+  For two different directions the joint map \(W\to V^*\oplus V^*\) is surjective by their linear independence. Consequently no divisorial component of the bad set for one is a component for the other. A small loop around a general smooth point of a bad divisor affects at most one direction.
+\item
+  The complement of a proper complex algebraic subset in an affine space has fundamental group normally generated by these small loops over its divisorial components. To see this, fill a loop by a disk in the affine space. Perturb the interior relative to the boundary to avoid the singular strata, intersections and components of complex codimension at least two and to meet the smooth open divisor strata transversely. This uses ordinary relative transversality on a finite smooth stratification. Cutting out small disks around the intersection points expresses the loop as a product of conjugates of meridians and their inverses.
+\end{itemize}
+
+Thus the joint group is generated by elements supported on single factors. Surjectivity of each projection proves the assertion. In particular the finite étale cover ordering the zeros in every direction, and in the hyperelliptic case ordering the pairs and choosing one lift in each, is connected and irreducible.
+
+\subsection{5. Multiplicities and stabilizers}
+
+For a general \(\Omega\), assign to the \(b_a\) slots in a direction distinct zeros of \(\omega_a\), requiring distinct pairs in the hyperelliptic case. Duplicate canonical points in one direction would violate the rank condition. The choices form one orbit by §4. All assignments are good over a dense open of \(W^0\). In detail, at least one assignment is good at the generic point by §3. The variety of these assignments is an irreducible finite étale cover by transitivity. Its bad closed subset has smaller dimension, whose image can be removed. Every good assignment gives a conormal point over \(\Omega\).
+
+Suppose \(Y+\tau=Y\), allowing \(\tau=0\). The tangent space at a general value is unchanged by translation to the second value. Shrink the good open in §3 so that both values and all their preimages satisfy the required hypotheses. The second tuple must therefore be one of the finite assignments over the \textbf{same} \(\Omega\). Fix an assignment of the first tuple on the simultaneous ordering cover of §4. On this irreducible cover only identities between assignments can hold densely, since all choices are finite and the equations are closed.
+
+For a nonhyperelliptic curve subtract the two sums in a putative identity. With zeros \(p_{a,l}\) and absent slots assigned column zero, the result is
+\fitmath{\sum_{a,l} c_{a,l}\,j(p_{a,l})=\tau .}
+ Swap any two labels in one direction and subtract. Their difference in the Jacobian is killed by the difference of the corresponding columns. Any ordered pair of labels in this direction varies dominantly in \(C^2\), as follows. The incidence of two distinct points of the canonical curve and a hyperplane through both is a projective bundle over \(C^2\) off the diagonal, since canonical points are separated. Each fiber is a projective space of dimension \(g-3\), including a point in genus three. The open subset of reduced sections is nonempty, hence projects densely to \(C^2\). A general assignment of the two labels on the ordering cover runs through this incidence by the permutation result and the surjective linear projection for one direction. Removing additional bad loci leaves the same dense image. A nonzero integer column has finite kernel on \(J\), so these two columns agree. Thus \(c_{a,l}\) is constant within the direction. Its sum there is zero because the same list of columns occurs on the two sides. All differences vanish.
+
+For a hyperelliptic curve take a Weierstrass base point and fix one lift in each labelled pair. Write the column at a pair with the sign of its chosen lift, using \(j(\iota p)=-j(p)\). Flip one pair in the identity and subtract. A nonzero difference column would force the moving point of \(C\) into the kernel of a nonzero integer column multiplied by two, which is finite. Therefore all the signed differences vanish.
+
+In both cases \(\tau=0\). The remaining choices are exactly permutations within equal columns, with sign changes realized by the involution precisely in the hyperelliptic case. This proves the degree in Theorem A. The product decomposition now proves the claimed full stabilizer. All counts are of general geometric fibers in characteristic zero.
+
+For (2), the total number of assignments is its numerator. The conormal incidence over the good open is dense in the conormal variety, of dimension \(gs\). Its complement in the closure has smaller dimension and thus contributes nothing over a general \(\Omega\). Dividing by the degree just proved gives (2). With a positive-dimensional stabilizer every conormal differential vanishes on that stabilizer, so the projection is not dominant. The set of zero columns lies in \(B\). If \(b=0\) it is all of \(B\), leaving a strict list or the point, whose conormal projects isomorphically to \(W\). Conversely if the list is strict after zero columns are removed, adjoining any nonzero columns to the zero set strictly decreases \(e\).
+
+\subsection{6. The monoid in arbitrary degree}
+
+For a list satisfying (1), divide the ordered pushforward \(\prod_i q(v_i)\) by its degree in Theorem A. This gives a product of divided powers, with nonnegative integer binomial factors if one now groups opposite columns on a nonhyperelliptic curve. For a general image the filled factors contribute \(q(e_j)^{[g]}\) for a basis of the saturated span. Indeed \(\mathrm{Sym}^g C\to J\) is birational by Riemann--Roch. A product basis computes the class of the entire filled factor with multiplicity one. An integral change of coordinates carries each such generator to another of the same form. Conversely a product of divided powers is a proper pushforward from a product of symmetric powers. Its class is either zero in the specified dimension or a positive integral multiple of the class of its reduced image. This proves the monoid assertion.
+
+For \(1\le d\le g\) every primitive-direction generator is itself the class of one reduced image. Use one primitive column with a fixed sign for each direction. If the list is strict this follows from the degree formula. If it is not, it must consist of \(g\) identical columns in a single direction, and the preceding Abel calculation applies. Higher dimensions need a restriction. For \(s=2,d=2g\) the product \(q(e_1)^{[g]}q(e_1+2e_2)^{[g]}\) has primitive slope vectors but is \(2^{2g}[J^2]\), by the degree of the corresponding isogeny. Only \([J^2]\) is the class of a single reduced full-dimensional image.
+
+More explicitly, for a single primitive direction \(u\) and \(n\ge g\) nonzero columns \(m_i u\), the image is \(uJ\), since \(u\) has an integral left inverse and the tangent calculation gives dimension \(g\). At \(n=g\) the ordered degree is \(g!\prod_i m_i^2\) by the top divided-power formula. At \(n>g\) the map has positive-dimensional generic fibers. If \(n>g\) with at least two directions, the dimension is at least \(g+1\). Indeed take two independent columns and \(g-1\) other columns. Use the same canonical line for the first two and successively independent lines for the rest. These \(g+1\) tensor columns are independent.
+
+Reduction to primitive generators uses \(q(mu)=m^2q(u)\) and the integral multinomial coefficients for combining divided powers of \(q(u)\). Unequal positive multiples are distinct columns in the generic degree formula, even if they become integral multiples of one bivector in the homology calculation.
+
+If \(\mathrm{End}(J)=\mathbb Z\), an arbitrary rational map \(C^N\dashrightarrow J^s\) extends by Weil\textquotesingle s extension theorem. After a translation, restriction to the coordinate curves, the Jacobian universal property and rigidity give a homomorphism \(J^N\to J^s\), necessarily an integer matrix. See \href{https://www.jmilne.org/math/CourseNotes/AV110.pdf\#page=18}{Milne, Abelian Varieties, Theorems 3.2 and 3.4} and \href{https://www.jmilne.org/math/xnotes/JVs.pdf\#page=19}{Jacobian Varieties, Proposition 6.1}. This proves the asserted scope for dominated subvarieties. For other endomorphism rings the monoid assertion concerns only integer columns.
+
+\subsection{7. Two consequences and a check}
+
+For a list in (1), the product of the appropriate symmetric powers is a smooth proper birational model of \(Y\). Its irregularity is \(g\) times the number of distinct signed columns, ignoring opposite signs only in the hyperelliptic case. Indeed holomorphic one-forms on \(\mathrm{Sym}^m C\) inject by pullback into the permutation invariants on \(C^m\), of dimension \(g\). All \(g\) forms are supplied by the Abel sum. For a general image add \(gb\) to the irregularity computed for the quotient list. This statement concerns a smooth birational model.
+
+As a test take \(s=2\), \(g=3\) and the directions \(e_1,e_2,e_1+e_2\) with multiplicities \(2,2,1\), all columns primitive and equal within each direction. The five-column list satisfies (1), even though five exceeds the genus. Its image is a divisor with no translation stabilizer, of ordered degree four. Formula (2) gives \(12\cdot12\cdot4/4=144\) for a nonhyperelliptic curve and \(8\cdot8\cdot4/4=64\) for a hyperelliptic curve. Repeating the last column once more fills \(J^2\), which has a positive-dimensional stabilizer. This change of behavior is exactly the equality case of the rank inequality.
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · The reflected class on a Jacobian square}
+\subsection{1. The result and its scope}
+
+Let \(C\) be a smooth connected complex projective curve of genus three and \(J=J(C)\). Identify the lattice of integer columns of height two with the Eisenstein integers \(\mathbb Z[w]\), where \(w^2+w+1=0\). This just labels the two copies of \(J\). For \(\alpha=a+bw\), write \(q(\alpha)\) for the class of the Abel curve pushed under \(z\mapsto(az,bz)\) to \(J^2\). We use integral homology, its Pontryagin product and divided powers \(q^{[m]}=q^{*m}/m!\). A divided power is the proper pushforward from a symmetric power of \(C\).
+
+Put \(u_0=1,\ u_1=1+w,\ u_2=w,\ \pi=1+2w,\ h_i=\pi u_i\). Use subscripts modulo three and set
+\fitmath{Z_j=\sum_{a+b+c=3,\ b+2c\equiv j\ (3)}
+    q(u_0)^{[a]}q(u_1)^{[b]}q(u_2)^{[c]},\qquad
+ X=-Z_0+2Z_1+2Z_2 .}
+ Thus \(X\) is already a signed algebraic class. Let \(P\) be the \textbf{additive monoid} generated by all products of divided powers of \(q(\alpha)\) of total weight three, with nonzero integral \(\alpha\). There is no subtraction in \(P\).
+
+\textbf{Theorem.}
+\fitmath{\boxed{\{k\in\mathbb Z_{\ge0}: kX\in P\}
+            =\langle3,10,11\rangle
+            =\{0,3,6\}\cup\{k:k\ge9\}.}                           \qquad(1)}
+ The least positive multiple is three. Its expression below is unique up to ordering, signs, and grouping copies of the same generator, with the convention of one divided power per slope up to sign.
+
+By Part I, §6, the same semigroup results when the generators are \textbf{reduced three-dimensional images} of arbitrary integer maps from powers of \(C\) to \(J^2\). If \(\operatorname{End}(J)=\mathbb Z\) this covers every irreducible threefold dominated by a power of \(C\). The proof of (1) for the pushforward monoid is independent of the geometric degree argument. Neither assertion classifies unrestricted effective cycles or supplies a deformation to a general Prym.
+
+\subsection{2. Two evaluations and a short proof of the minimum}
+
+With a symplectic basis indexed by three handles, on each handle the curve class is represented by the rank-one symmetric block \((a,b)^t(a,b)\). Indeed the Abel map identifies the first homology with the lattice of the Jacobian, and the fundamental bivector is the sum of the symplectic handle pairs. Consequently we can calculate with
+\fitmath{q(a+bw)=a^2 A+abB+b^2 C',\qquad
+   U_i=q(u_i),\quad S=\sum_i U_i,\quad H_i=q(h_i)=2S-3U_i .}
+ Here \(A,B,C'\) are the two diagonal and the summed off-diagonal handle bivectors, summed over the three handles. The last equality is direct substitution. Comparing homogeneous cubics in the three formal variables is valid. Project onto one bivector in each handle and choose a diagonal term of either kind, or a specified one of the two off-diagonal terms, in each handle. This recovers each cubic coefficient times a nonzero product of factorials. The basis change \(U_0=A,\ U_1=A+B+C',\ U_2=C'\) is unimodular.
+
+Multiply every class by six when writing its polynomial. For \(X\) it is
+\fitmath{6X=-\sum_i U_i^3+6\sum_{i\ne j}U_i^2U_j-6U_0U_1U_2.       \qquad(2)}
+ For a multiset \(T\) of three slopes grouped up to sign with multiplicities \(r_\alpha\), the corresponding generator \(G(T)\) satisfies
+\fitmath{6G(T)=b_T\prod_{\alpha\in T} q(\alpha),\qquad
+    b_T=6/\prod_\alpha r_\alpha! .}
+ Splitting a repeated slope into several divided powers only introduces an integer multinomial multiplier.
+
+At \((A,B,C')=(1,-1,1)\) the value is the cost \(c_T=b_T\prod N(\alpha)\) where \(N(a+bw)=a^2-ab+b^2\). At \((1,2w,w^2)\) the value is \(b_T(\prod\alpha)^2\) of the same absolute value. For (2) these two readings are \(27,-27\), since the \(U_i\) specialize to \(1,1,1\) and \(1,w,w^2\). Thus a representation of \(kX\) has total cost \(27k\). Equality in the triangle inequality forces \textbf{every} product of three slopes to be purely imaginary, equivalently to be \(\pi m,\ m\in\mathbb Z\setminus\{0\}\). Its norm product is \(3m^2\).
+
+A separate short congruence test proves the lower bound on the minimum. The \(A^3\) coefficient of \(6kX\) is \(10k\). Modulo three, only triples repeated three times with \(3\nmid a\) contribute. Each contributes \(a^6\equiv1\). A contributing triple costs at least 27 since the cube of a unit is real and norm two is impossible. For \(k=1,2\) at least \(k\) such triples are required, exhausting the budget. All their norms must be three. At norm three \(|a|\) is one or two, hence the sum of \(k\) such sixth powers cannot be \(10k\). Section 3 supplies \(3X\).
+
+\subsection{3. Constructing the three generating multiples}
+
+Use the following four kinds, displayed after multiplication by six. Denote their nonnegative integral multiplicities respectively by \(a_i,b_i,r_i,d\).
+\fitmath{\begin{array}{c|c|c}
+       &6G&\text{cost}\\ \hline
+ A_i&3U_i^2H_i&9\\
+ B_i&6U_{i+1}U_{i+2}H_i&18\\
+ R_i&H_i^3&27\\
+ D&6H_0H_1H_2&162 .
+ \end{array}}
+ These \(A_i,B_i\) label generators, distinct from the bivectors \(A,B\). Put \(r=\sum_i r_i\). The sum of these polynomials equals \(6kX\) precisely when
+\fitmath{a_i=(k+8r)/3-3r_i-8d,\qquad
+          b_i=(k-r)/3-3r_i+d.                                   \qquad(3)}
+ Indeed the \(U_i^3\) coefficient is \(-3a_i+8r-9r_i-24d\). Equating it to \(-k\) gives the first equation. For distinct \(i,j,l\) the \(U_i^2 U_j\) coefficient is
+\fitmath{6a_i+12 b_l+6r_i-12r_j+24r_l+36d.}
+ Substituting the first equation and equating this to \(6k\) gives the second. The last coefficient is \(-6\sum_i b_i-24r+18d=-6k\), as required.
+
+Take \(d=0\) and the following multiplicities.
+\fitmath{\begin{array}{c|ccc}
+ k &(a_0,a_1,a_2)&(b_0,b_1,b_2)&(r_0,r_1,r_2)\\ \hline
+3 &(1,1,1)&(1,1,1)&(0,0,0)\\
+10&(3,6,6)&(0,3,3)&(1,0,0)\\
+11&(6,6,9)&(0,0,3)&(1,1,0)
+\end{array}}
+ Thus \(3,10,11\) occur, and so do \(6\) and every integer at least nine.
+
+\subsection{4. Excluding the gaps without a search}
+
+Suppose \(k\le8\). First take every slope primitive in \(\mathbb Z^2\). This loses nothing because \(q(n\alpha)=n^2q(\alpha)\) and divided powers of proportional vectors combine by an integral multinomial coefficient. If an input decomposes after this replacement, each new term still has the required phase and cost at most \(216\).
+
+A primitive Eisenstein integer has norm \(1,3\), or norm divisible by a prime at least seven. Indeed the binary norm has no nontrivial zero modulo two or five, and divisibility by nine would force both coordinates divisible by three, using \(4N=(2a-b)^2+3b^2\). If a prime \(p\ge7\) occurs in the norm product \(3m^2\), a triple with at least two different slopes costs at least \(3\cdot3\cdot7^2>216\). An all-equal one costs at least \(7^3>216\). Hence only the three unit directions \(u_i\) and three norm-three directions \(h_i\) remain.
+
+The product condition forces one or three norm-three factors. Since \(u_i^2=w^i\) and \(\pi^2=-3\), the remaining condition is that the three subscripts sum to zero modulo three. This means either all equal or all different. We have exactly the four kinds in §3, including \(D\) at cost 162.
+
+If \(d=0\) and \(k\) is not divisible by three, (3) gives \(r\equiv k\bmod3\) and \(r_i\ge1\) for some \(i\). Its \(b_i\ge0\) implies \(k\ge r+9\), impossible. If \(d\ge1\), cost forces \(d=1,\ 6\le k\le8,\ r\le k-6\). For \(k=7,8\) the congruence forces \(r=k-6\). Choose \(r_i>0\). Then \(a_i\le(k+8r)/3-11<0\). This excludes every gap. For \(k=3\), \(d=0\), the same \(b_i\) inequality excludes every \(r_i>0\), and (3) fixes all six multiplicities to one. No unnormalized slope can occur, since its replacement would give a repeated copy. This proves (1) and the uniqueness assertion. \(\square\)
+
+In fact the first part of this argument describes the entire face of the generated monoid below cost \(343\) using just the ten types in §3. The upper bound refers to total cost on the specified negative phase, meaning equality of the two evaluations up to the sign.
+
+\clearpage
+\hypertarget{entry3}{}
+\section{Part III · A sharp cost cutoff and the triple-cover marking}
+\subsection{1. A sharp threshold for the ten primitive types}
+
+Keep the genus-three notation of Part II. A normalized generator consists of a multiset of three primitive slopes up to sign, using just one divided power per repeated slope. A normalized decomposition records the multiplicity of each such generator. It forgets the presentation before clearing scalar multiples and combining proportional factors. Different decompositions can give the same homology class.
+
+\textbf{Proposition.} On the negative phase of Part II, every normalized generator of cost strictly below 882 is among the ten types \(A_i,B_i,R_i,D\). There is an additional primitive type of cost 882.
+
+By the norm argument of Part II, any new type must have a prime \(p\ge7\) dividing a slope norm. If the slopes are distinct up to sign then the cost is \(6\cdot3m^2\), with \(p\mid m\). This is at least 882. Equality occurs for the primitive triple
+\fitmath{3+w,\qquad 3+w^2=2-w,\qquad 1+2w.}
+ The first two norms are seven and their product as numbers is seven.
+
+To handle repeated slopes, a primitive \(\alpha=a+bw\) with norm divisible by \(p\) has \(b\) invertible modulo \(p\). Thus the polynomial \(z^2+z+1\) has a root \(-a/b\) modulo \(p\), and its two roots are distinct. One of the corresponding evaluations of \(\alpha\) in the prime field is zero and the other is nonzero. The same observation applies to any primitive slope whose norm is divisible by this prime.
+
+For \(\alpha^3=\pi m\) with \(p\mid m\), reduction under both evaluations would force \(\alpha\) to vanish twice, impossible. For \(\alpha^2\gamma=\pi m\), first suppose \(\alpha\) is nonzero at both roots. Then \(\gamma\) must vanish at both, again impossible. Thus \(\alpha\) vanishes at one root, and \(\gamma\) vanishes at the other. At least \(p^3\) divides \(N(\alpha)^2N(\gamma)=3m^2\), so in fact \(p^4\) divides it. Such a repeated pair costs at least \(9p^4\). This proves the proposition.
+
+The phrase ``additional primitive type'' refers to the slope data. This argument does not assert that the resulting class is an indecomposable element of the homology monoid.
+
+\subsection{2. Counting decompositions on the reflected ray}
+
+For \(0\le k\le32\), the total cost \(27k\) is less than 882. Every generator in a decomposition must have the negative phase by the equality argument, so the proposition applies to each. Write \(r=r_0+r_1+r_2\) and \(d\) for the multiplicity of \(D\). Nonnegative cost imposes \(r+6d\le k\), and Part II (3) imposes \(r\equiv k\bmod3\). For every such pair set
+\fitmath{R_{k,r,d}=\left\lfloor\frac13\min\left(
+         \frac{k+8r}{3}-8d,\frac{k-r}{3}+d\right)\right\rfloor.}
+ The normalized decompositions are in bijection with these pairs together with triples \(0\le r_i\le R_{k,r,d}\) summing to \(r\). Necessity is the nonnegativity of the two multiplicities in (3) at each index. Conversely (3) gives all the remaining multiplicities integrally and the cubic coefficient check proves equality.
+
+For \(R\ge0\) let \(F_R(r)\) be the coefficient of \(z^r\) in \((1+z+\cdots+z^R)^3\), and put \(F_R=0\) otherwise. The count is therefore
+\fitmath{\sum_{\substack{r,d\ge0,\ r+6d\le k\\r\equiv k\ (3)}}
+                       F_{R_{k,r,d}}(r).}
+ Including the empty decomposition at zero, the values are
+\fitmath{\begin{array}{c|rrrrrrrrrrr}
+ k&0&1&2&3&4&5&6&7&8&9&10\\ \hline
+ \text{count}&1&0&0&1&0&0&1&0&0&2&3\\
+ k&11&12&13&14&15&16&17&18&19&20&21\\ \hline
+ \text{count}&3&3&3&3&3&3&6&10&9&12&17\\
+ k&22&23&24&25&26&27&28&29&30&31&32\\ \hline
+ \text{count}&15&15&19&18&21&32&30&33&45&42&45
+\end{array}}
+ For example \(9X\) has one decomposition with \(r=d=0\), and another with \(r_i=1\) for all \(i\) and \(d=1\). No quotient by the symmetry of the three labels has been taken.
+
+\subsection{3. Identification with the marked sheet lattice}
+
+The two symbols for the copies of a Jacobian in Part II also describe the augmentation coordinates of a cyclic triple cover. We make the comparison integrally. Use G01, Part I, §5 with \(m=3\), writing \(u_i',v_i'\) for the two augmentation vectors in each of six slots. The integral marking sends the \(i\)-th member of the first symplectic lattice to \(u_i'\) and that of the second to \(v_i'\). The alternating form has cross block
+\fitmath{B=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}}
+ for each ordered handle. The sum \(U_0+U_1+U_2\) of Part II has cross block \(\operatorname{adj}B\). Thus \(\sum_j Z_j=(U_0+U_1+U_2)^{[3]}\) agrees with \(\sum_s Y_s\) in G01.
+
+For a primitive cubic root \(\zeta\), Fourier evaluation gives
+\fitmath{\sum_j\zeta^j Z_j=(U_0+\zeta U_1+\zeta^2 U_2)^{[3]} .}
+ The block of the bivector being cubed is
+\fitmath{\begin{pmatrix}1+\zeta&\zeta\\ \zeta&-1\end{pmatrix}
+   =(1+\zeta)\binom{1}{1+\zeta}(1,\ 1+\zeta).}
+ It has rank one, so its individual handle bivectors square to zero. The third divided power selects one term on every handle. Since \((1+\zeta)^3=-1\), this gives
+\fitmath{-\bigwedge_{i=1}^{6}\big(u_i'+(1+\zeta)v_i'\big)
+                =-\sum_s\zeta^s E_s}
+ in the notation of G01. That paper\textquotesingle s sign formula \(3Y_s=\sum_jY_j-(3E_s-\sum_jE_j)\) after cyclic relabelling now gives the same value for \(\sum_s\zeta^sY_s\). Conjugation supplies the last Fourier mode. The three equations imply \(Z_s=Y_s\) after the stated marking and cyclic labelling, integrally by torsion freeness.
+
+It follows that \(X\) maps to the reflected vector \(-Y_0+2Y_1+2Y_2\) in G23. The two minimum questions have different allowed cycles. In G23 the operations start with sheets on the Prym and use Eisenstein operations, giving minimum nine in dimension six. Here the generators are reduced images of powers of a genus-three curve on the special product and the minimum is three. Identifying the lattices does not transport those effective cycles to another complex structure. A deformation argument would have to supply that further step.
+\end{document}

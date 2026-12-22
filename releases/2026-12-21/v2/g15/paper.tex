@@ -1,0 +1,291 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-13.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Projective eigenspaces in the exceptional groups of types E6, E7 and E8},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont FINITE GROUPS\quad / \quad \textbf{G15}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Projective eigenspaces in the exceptional groups of types E6, E7 and E8}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Projective eigenspaces in the exceptional groups of types E6, E7 and E8\par}
+\separator
+\kicker{Abstract}
+We bound the largest eigenspace of a projective operator implementing a nonidentity automorphism on a nontrivial irreducible complex module for a finite simple group of type \(E_6,{}^2E_6,E_7\) or \(E_8\). The relative codimension is at least \(3/26\). In the two groups of type \(E_6\) over the binary field an ordinary character table argument gives the stronger strict bound \(5/28\). The other proofs use moved root groups, commutators and the distribution of characters on a unipotent radical.
+\kicker{Scope of the result}
+An automorphism enters only when it is implemented on the specified module. The proof uses the cited group structure and character tables. Exact root and constant checks are included in the accompanying evidence. They check finite inputs to the argument.
+\kicker{A point to check}
+The difference \(3/26-1/9=1/234\) is small and positive. The strict inequality matters when a branch count is deduced from the support estimate. Multiplication of an implementing operator by an arbitrary scalar leaves the largest eigenspace dimension unchanged, so the estimate survives the choice of a projective lift.
+\separator
+{\small\sffamily\hyperlink{entry53}{Part I · A projective eigenspace estimate in both types E6 over fields of size at least three}\par}
+{\small\sffamily\hyperlink{entry75}{Part II · Projective eigenspaces for both forms of E6 over the field of two elements}\par}
+{\small\sffamily\hyperlink{entry54}{Part III · A uniform eigenspace bound in types E7 and E8}\par}
+
+\clearpage
+\hypertarget{entry53}{}
+\section{Part I · A projective eigenspace estimate in both types E6 over fields of size at least three}
+Let \(S=E_6(q)\) or \({}^2E_6(q)\) be simple, \(q=p^f\ge3\), and let \(V\) be a nontrivial irreducible complex projective representation. For any \(T\) that implements a nonidentity automorphism of \(S\), write \(u(T)=1-\max_\lambda\dim\ker(T-\lambda I)/\dim V\).
+
+\textbf{Proposition.} One has
+\fitmath{u(T)\ge3/26,\qquad \dim V\ge q^{10}.}
+ The companion ordinary table argument (Part II) treats \(q=2\). We give the root and Fourier details needed to use the E\({}_{7}\) and E\({}_{8}\) proof (Part III) in these two additional types. No assumptions on the order or innerness of the automorphism are needed.
+
+\subsection{1. The commutator and its radical}
+
+We use rational highest-root lines. In the split case they are the orbit of a root line in the Chevalley Lie algebra. In the twisted case use fixed vectors of the diagram-field Frobenius in the split algebra over \(\mathbb F_{q^2}\) and take the orbit of the highest line there. The absolute roots fixed by the order-two diagram automorphism are exactly the long roots of the folded system \(F_4\), a \(D_4\) subsystem with its split root groups. See \href{https://mahalex.net/about/publications/f4ine6.pdf\#page=4}{the explicit folding in §3} and \href{https://www.math.utah.edu/~ptrapa/math-library/steinberg/steinberg-yale-notes.pdf}{Steinberg's lectures on Chevalley groups} for the twisted root groups and Bruhat decomposition. The rational Weyl group acts transitively on these long roots. The highest-root parabolic is rational in both cases. There is no exceptional multiplier here by \href{https://www.math.colostate.edu/~hulpke/lectures/m601/ATLASClip.pdf\#page=7}{the ATLAS introduction, Tables 5--6}. Thus we can use the simply connected finite group. Inner, diagonal, diagram and field actions preserve the rational line geometry, acting semilinearly on the rational algebra. Diagonal actions are the adjoint torus actions, and the diagram and field actions commute with the defining Frobenius.
+
+Two rational lines can be placed simultaneously on roots by the rational Bruhat decomposition, as in §2 of the E\({}_{7}\) and E\({}_{8}\) proof (Part III). In the twisted case the Weyl representatives there now place them on long roots. Opposite lines have nonzero pairing for the normalized form, and all other pairs have zero pairing. A line adjacent to one of an opposite pair cannot be adjacent to the other by the same root-string argument over the algebraic closure. Every line lies in a rational plane of mutually adjacent lines from a split \(A_3\) subsystem. Such a subsystem exists even inside the long \(D_4\). Therefore the Chevalley--Warning argument there still gives a moved nonopposite pair for any nonidentity automorphism. The normalized form descends to the fixed algebra since the diagram action preserves it.
+
+For any two distinct nonopposite roots there is a root \(b\) of pairing one with each. In the twisted case use \(D_4\) alone. In the model \(\{\pm e_i\pm e_j\}\) use the sum of the pair when their pairing is \(-1\), take the shared signed coordinate and an unused coordinate when it is \(1\), and for pairing zero take one signed coordinate from each disjoint support or the shared signed coordinate and an unused coordinate for coincident supports. For split \(E_6\) the pair counts for \(-1,0,1\) are \(1,6,9\). Equivalently, put the first root at the highest root. Its perpendicular roots form \(A_5\), and its grade-one roots are the triples of six indices. For a perpendicular root \(e_i-e_j\) the desired triples contain \(i\) and omit \(j\), giving six choices. For a grade-one root one replaces one of its three indices, giving nine. For pairing \(-1\) the sum is the unique possibility by equality of squared lengths.
+
+Use the radical \(U\) of the highest-root parabolic placed at \(b\), with \(Z=X_b\) and \(Y=U/Z\). If \(x\) is the automorphism, choose a nonidentity root element \(t\) on the moved line. Then \(x(t)t^{-1}\) lies in \(U\) and is nonzero modulo \(Z\), by its two distinct grade-one coordinates. Hence
+\fitmath{2u(T)\ge u(x(t)t^{-1}).}
+ Here and below lifts can differ by scalars.
+
+The pairing \(Y\times Y\to Z=\mathbb F_q\) from commutation is a perfect alternating pairing by the complementary root strings. Perfection in the twisted case follows after scalar extension. The order is \(|U|=q^{21}\). A nontrivial central character occurs on \(V\) by faithfulness of the projective action. On its summand the irreducible \(U\)-types have degree \(q^{10}\), since the twisted group algebra of \(Y\) for that character has scalar center and dimension \(q^{20}\). This proves the dimension bound.
+
+\subsection{2. Exterior cubes and their rational orbits}
+
+The semisimple Levi acts on \(Y\) through the exterior cube of a six-space, split or unitary. We use the derived Levi action only, so any additional central torus is immaterial. See \href{https://doi.org/10.1007/s40879-026-00895-4}{\emph{Minimal generation of finite simple groups of Lie type by regular unipotent elements}, Lemma 5.20}. Over a splitting field this follows directly from the grade-one root weights of type \(A_5\), with highest weight the third fundamental weight. The alternating pairing is the wedge pairing up to a scalar. In the unitary case we use the 20-dimensional rational form, as detailed next.
+
+Write the six-space as \(I\oplus J\) of dimensions three and three. In the unitary case take a hyperbolic basis, so \(I,J\) are totally isotropic and dual by the Hermitian form. Write \(*\) for conjugate transpose. The rational structure on the exterior cube is the semilinear Hodge star given, up to scalar, by Hermitian duality followed by exterior complement. Indeed this map commutes with \(\mathrm{SU}_6\), has square scalar, and after normalization gives the descent involution by absolute irreducibility (a norm equation over the finite fields). On decomposable lines it sends a plane to its Hermitian perpendicular. It preserves each of the four spaces of wedges with \(i=0,1,2,3\) factors in \(J\), of dimensions \(1,9,9,1\). We work throughout in rational vectors of these layers. For example on \(I\otimes\bigwedge^2 J\) it is scalar times \(Z\mapsto Z^*\) in the matrix coordinates from \(\bigwedge^2J\simeq J^*\otimes\det J\). This follows by taking complements of basis triples, or by equivariance under the block \(\mathrm{SL}_3(\mathbb F_{q^2})\) and the absolute tensor representation. After rescaling, the fixed matrices are Hermitian, with action \(Z\mapsto gZg^*\). In the split case the layer is the full matrix space with independent left and right \(\mathrm{SL}_3(q)\) actions.
+
+Let \(O_0\) be the nonzero rational decomposable vectors. They form one orbit. In the split case any three-plane can be moved to \(I\) and the determinant corrected on a complement. In the unitary case these are exactly the maximal isotropic planes. Witt extension and correction of determinant on their stabilizer give transitivity. Indeed the stabilizer in the full unitary group contains \(\operatorname{diag}(g,(g^*)^{-1})\) with determinant \(t/\bar t,\ t=\det g\), covering the norm-one group. Requiring \(t\in\mathbb F_q^\times\) then gives all scalings on \(\bigwedge^3 I\) inside the special group.
+
+Let \(e,f_0\) generate the first and last rational lines. Counting planes gives
+\fitmath{A:=|O_0|/q^{10}=
+ \begin{cases}
+ (1+t^2)(1-t^5)(1+t^3),&\text{split},\\
+ (1-t^2)(1+t^3)(1+t^5),&\text{unitary},
+ \end{cases}
+ \qquad t=1/q .}
+ For split planes multiply the Gaussian binomial \({6\brack3}_q\) by \(q-1\). For unitary planes multiply \((q+1)(q^3+1)(q^5+1)\) by \(q-1\). To obtain the latter count recursively, count incident isotropic lines and maximal isotropic subspaces in a split Hermitian \(2j\)-space. Its isotropic line count is \((q^{2j}-1)(q^{2j-1}+1)/(q^2-1)\), by summing on the two hyperbolic halves. A maximal isotropic subspace contains \((q^{2j}-1)/(q^2-1)\) lines, and the quotient at a line is the previous Hermitian space.
+
+In particular \(11/12\le A\le15/13\). The split upper bound follows from \((1+t^2)/(1-t^3)\le15/13\), and the split lower bound is at least one. In the unitary case \((1+t^3)(1+t^5)\le1/(1-t^2)\), and the lower bound follows from \(1-t^2\ge15/16\) for \(q\ge4\) and \((8/9)(28/27)>11/12\) at three.
+
+A vector of \(O_0\) with first coordinate a specified \(a\ne0\) corresponds to the graph of a map \(I\to J\), skew-Hermitian in the unitary case. There are \(q^9\) choices. The lower unipotent block acts by translation on these maps. Acting on an arbitrary vector of first coordinate \(a\) it changes layer two by the same linear bijection times \(a\), since only the first coordinate can contribute new terms there. This gives unique reduction to
+\fitmath{a e+Z+c f_0 .}
+ Here \(Z\) is in the third layer. Every nonzero orbit can meet this patch by irreducibility. If \(Z=0\) and \(c\ne0\), a rank-one upper unipotent block gives \(Z\ne0\), no second-layer term and no change of first coordinate, by expansion of the exterior cube. Skew-Hermitian maps of rank one exist also in characteristic two. The case \(Z=c=0\) belongs to \(O_0\).
+
+For fixed \(a\) a nonzero \(Z\) gives at least \(q^4\) reduced vectors. In the split case move a nonzero entry to position \(11\) and add multiples of the first row and first column to the other two of each, reading off four independent parameters. In the Hermitian case first move a vector of nonzero norm to the first position, with determinant correction on the others. Such a vector exists by polarization over \(\mathbb F_{q^2}\), also in characteristic two. Lower unitriangular changes in the first column then give two independent \(\mathbb F_{q^2}\) parameters read off in that column. Thus every other nonzero orbit \(O\) has
+\fitmath{|O|\ge(q-1)q^9 q^4\ge54q^{10}.}
+ The factors use scaling of the first coordinate and the free choice of layer two.
+
+\subsection{3. Character estimate}
+
+Identify the additive dual of \(Y\) by its commutator pairing and any nontrivial additive character of \(\mathbb F_q\). The normalized Fourier average of an orbit \(O\ne0\) on any \(y\ne0\) has squared modulus at most \(q^{20}/(|O||O_y|)\) by Parseval and invariance. If one of the two orbits differs from \(O_0\), this is at most \(1/(54\cdot11/12)<1/49\). Otherwise move \(y\) to \(f_0\), so the pairing reads the first coordinate up to a nonzero scalar. The \(q^9\) vectors at each nonzero first coordinate give average \(1-1/A\), of absolute value at most \(\max(1/11,2/15)<1/7\).
+
+We can now apply the central root calculation (Part III), §4. Opposite radicals are conjugate and generate the central cover. At least a fraction \(s\ge1/2\) of the module is nontrivial on \(U\). If a fraction \(a\) of the whole has nontrivial central character, then on an off-center element the deficit is at least \((6s+a)/14\). A nonzero element of the central root subgroup is conjugate to an element of a grade-one long-root subgroup by the split long-root Weyl action. It fixes the fraction \(1-a\), hence \(13a\ge6s\ge3\). Applying the bound to the commutator in §1 now gives \(u(T)\ge3/26\), as claimed.
+
+\clearpage
+\hypertarget{entry75}{}
+\section{Part II · Projective eigenspaces for both forms of E6 over the field of two elements}
+Let \(S={}^2E_6(2)\) or \(E_6(2)\) be simple. Let \(\rho\) be a nontrivial irreducible complex projective representation on \(V\) of dimension \(d\). For an invertible matrix \(A\) set
+\fitmath{u(A)=1-\frac{1}{d}\max_{z\in\mathbb C}\dim\ker(A-zI).}
+ This quantity is unchanged by multiplying \(A\) by a nonzero scalar.
+
+\textbf{Theorem.} If \(T\) implements a nonidentity automorphism \(x\) of \(S\), so that \(T\rho(s)T^{-1}=\rho(x(s))\) projectively for all \(s\in S\), then
+\fitmath{u(T)>\frac5{28}.}
+ This includes every multiplier and every implemented outer automorphism.
+
+\subsection{A commutator of order greater than two}
+
+Identify \(S\) with its inner automorphisms and write \(x^g=g^{-1}xg\). Put \(y_g=x^{-1}x^g\in S\) for \(g\in S\). Some \(y_g\) has order greater than two. Indeed, if all square to one, then every
+\fitmath{y_a^{-1}y_b=(x^a)^{-1}x^b=(y_{ba^{-1}})^a}
+ also squares to one. Thus the \(y_g\) commute pairwise. They generate an abelian normal subgroup of \(S\), since \(y_g^a=y_a^{-1}y_{ga}\). Simplicity forces this subgroup to be trivial. Then \(x\) centralizes all inner automorphisms, forcing \(x=1\) because \(S\) is centerless.
+
+Choose such an \(h=y_g\) of order greater than two. A lift \(G\) of \(\rho(g)\) gives a lift \(H=T^{-1}G^{-1}TG\) of \(\rho(h)\). Scale \(T\) so that \(\operatorname{rank}(T-I)=d\,u(T)\). Then
+\fitmath{d\,u(H)\le\operatorname{rank}(H-I)
+ =\operatorname{rank}(G^{-1}TG-T)\le 2d\,u(T).                 \qquad(1)}
+
+
+\subsection{A bound from the ordinary tables}
+
+For every nonprincipal ordinary irreducible character \(\chi\) of \(S\) and every \(h\) of order greater than two,
+\fitmath{|\chi(h)|<\chi(1)/13.                   \qquad(2)}
+ Here are the data to check this directly in the GAP Character Table Library, version 1.3.11. The \href{https://sources.debian.org/src/gap-ctbllib/1.3.11-1/data/ctotwis2.tbl/\#L1614}{twisted table} has identifier \texttt{2E6(2)} and the \href{https://sources.debian.org/src/gap-ctbllib/1.3.11-1/data/ctoexce1.tbl/\#L54}{split table} has identifier \texttt{E6(2)}. In both, the square map sends precisely the first four columns to column one. Read the maximum centralizer order \(C\) in columns five onward and the least degree \(D\) after the trivial row and the seven rows below.
+
+\fittable{\begin{tabular}{@{}lcc@{}}\toprule
+Group & \(C\) & \(D\)\\\midrule
+\({}^2E_6(2)\) & 42,278,584,320 & 2,909,907\\
+\(E_6(2)\) & 126,835,752,960 & 8,655,975\\
+\bottomrule\end{tabular}}
+
+For each of the seven smallest nonprincipal rows take \(n=\chi(1)\) and the maximum absolute entry \(M\) in columns five onward. All these rows have integer entries.
+
+\fittable{\begin{tabular}{@{}lccc@{}}\toprule
+\href{https://sources.debian.org/src/gap-ctbllib/1.3.11-1/data/ctotwis2.tbl/\#L1671}{Twisted} \(n\) & \(M\) & \href{https://sources.debian.org/src/gap-ctbllib/1.3.11-1/data/ctoexce1.tbl/\#L140}{Split} \(n\) & \(M\)\\\midrule
+1,938 & 50 & 2,482 & 82\\
+48,620 & 300 & 137,020 & 764\\
+554,268 & 508 & 443,548 & 764\\
+815,100 & 860 & 1,384,956 & 2,012\\
+1,322,685 & 797 & 1,693,965 & 1,133\\
+1,828,332 & 972 & 2,000,492 & 972\\
+2,089,164 & 876 & 2,941,900 & 2,732\\
+\bottomrule\end{tabular}}
+
+In each pair \(13M<n\). For every remaining row column orthogonality gives \(|\chi(h)|\le\sqrt C\). For the twisted group \(\sqrt C<206000\) and \(13\cdot206000=2678000<D\). For the split group \(\sqrt C<357000\) and \(13\cdot357000=4641000<D\). This proves (2).
+
+The source of the twisted simple table is discussed in \href{https://www.math.rwth-aachen.de/~Thomas.Breuer/ctbllib/doc/ctblatlas.pdf\#page=23}{Breuer, §4.1}. The split table incorporates \href{https://www.math.rwth-aachen.de/~Thomas.Breuer/ctbllib/doc2/manual.pdf\#page=13}{Unger\textquotesingle s correction for elements of order 91}.
+
+\subsection{Passing to projective representations}
+
+Conjugation on \(\operatorname{End}(V)\) is an ordinary representation of \(S\), since scalars cancel. Its trivial constituent occurs exactly once by Schur\textquotesingle s lemma. As \(d>1\), the remaining part is nonzero. The smallest nonprincipal ordinary degree above gives \(d^2\ge1+1938>14^2\).
+
+Rescale \(H\) to have finite order, possible since its projective image has finite order. Its eigenvalues have modulus one. The trace of conjugation by \(H\) is \(|\operatorname{tr}H|^2\), so (2) yields
+\fitmath{\frac{|\operatorname{tr}H|^2}{d^2}
+ <\frac1{13}+\frac{12}{13d^2}
+ <\frac1{13}+\frac{12}{13\cdot14^2}=\frac4{49}.}
+ If the largest eigenspace has dimension \(m\), the triangle inequality gives \(2m-d\le|\operatorname{tr}H|<2d/7\). Consequently \(u(H)>5/14\), and (1) gives \(u(T)>5/28\). \(\square\)
+
+\clearpage
+\hypertarget{entry54}{}
+\section{Part III · A uniform eigenspace bound in types E7 and E8}
+Let \(S=E_7(q)\) or \(E_8(q)\) be simple over a finite field of order \(q=p^f\). Let \(V\) be a nontrivial irreducible complex projective representation of \(S\). For an implementing operator \(T\) write
+\fitmath{u(T)=1-\max_{z\in\mathbb C}\frac{\dim\ker(T-zI)}{\dim V}.}
+
+
+\textbf{Theorem.} If conjugation by \(T\) induces a nonidentity automorphism of \(S\) in this action, then
+\fitmath{u(T)\ \ge\ \frac{3}{26}\ >\ \frac19.}
+ This includes field and diagonal automorphisms whenever they are implemented. There is no restriction on the order of the automorphism or on \(p\).
+
+We use one commutator landing off the center of a Heisenberg radical. The main estimate is a Fourier bound on orbits of the 32- and 56-dimensional spaces in those radicals. The first pass loses too much at \(q=2\) in type \(E_7\). A second pass using the same estimate on the central root repairs the loss. The numerical result is sufficient for the cover application (G11, Part II). No sharpness or priority claim is made.
+
+\subsection{1. Root data and conventions}
+
+Use the simply connected Chevalley group, which is the universal finite central cover here, and lift the projective representation to it. There is no exceptional multiplier in these types. For the standard group data see the \href{https://www.math.colostate.edu/~hulpke/lectures/m601/ATLASClip.pdf\#page=6}{ATLAS introduction, §3 and Tables 5--6}. We use the simply laced Chevalley relations, Bruhat decomposition and automorphism description of \href{https://www.math.utah.edu/~ptrapa/math-library/steinberg/steinberg-yale-notes.pdf}{Steinberg, \emph{Lectures on Chevalley Groups}, §§3--4, 8--10}. Neither diagram has a nonidentity graph automorphism. Automorphisms act semilinearly on the Chevalley Lie algebra in the adjoint action, with diagonal automorphisms rescaling the root vectors, and they carry the associated root subgroups along with the root lines. We use lines of highest-root vectors and their conjugates by the finite group. The invariant form used on this algebra is the reduction of the \textbf{normalized integral form}, pairing opposite root vectors by units and other root pairs by zero. It need not be nondegenerate on the Cartan subalgebra. In particular no division by a bad characteristic in the Killing form is intended. Invariance follows from the integral Chevalley action and the polynomial identity in characteristic zero.
+
+Normalize all roots to squared length two. For a root \(b\), grade roots by \((b,\alpha)\). For the parabolic of the highest root \(b\) let \(U\) be the product of the groups of positive grade. The grading description for any other \(b\) is its Weyl conjugate. Grade two consists only of \(b\), and
+\fitmath{Z=X_b,\qquad Y=U/Z,\qquad
+      (Y\text{ has one coordinate for each grade-one root}).}
+ Addition on \(Y\) is vector addition over \(\mathbb F_q\). Its commutator pairing into \(Z\cong\mathbb F_q\) is nondegenerate alternating. Indeed the grade-one roots occur in pairs \(\alpha,b-\alpha\) with commutator coefficient \(\pm1\), and all other pairs commute. Thus \(Z=Z(U)\), also in characteristic two. The semisimple Levi action on \(Y\) preserves this form. Denote this group, generated by the root groups of grade zero, by \(L\). On the indicated basis a Levi root group of root \(r\) adds \(\pm t e_{\alpha+r}\) to \(e_\alpha\) exactly when \((\alpha,r)=-1\). These length-one strings give all the transformations used below. We can identify the additive dual using the pairing and a nontrivial additive character \(\psi\).
+
+The finite root counts needed in the proof are displayed together. Take the lexicographically largest grade-one root \(e\) for a positive system on the grade-zero subsystem. Put \(f_0=b-e\). The layers are indexed by \((e,\alpha)=2,1,0,-1\), from the \(e\)-line to the \(f_0\)-line.
+
+\fittable{\begin{tabular}{@{}lcccccc@{}}\toprule
+type & roots & Levi type & \(h=\dim Y\) & four layer sizes & roots orthogonal to \(b,e\) & lowering directions in layer three\\\midrule
+\(E_7\) & 126 & \(D_6\) & 32 & 1,15,15,1 & \(A_5\) & 8\\
+\(E_8\) & 240 & \(E_7\) & 56 & 1,27,27,1 & \(E_6\) & 16\\
+\bottomrule\end{tabular}}
+
+The last column counts, for each root \(w\) in layer three, the roots \(r\) orthogonal to \(b,e\) with \((w,r)=-1\). Also for each pair of distinct nonopposite roots with inner product \(-1,0,1\), respectively, the counts of roots having inner product one with both are \(1,8,15\) in \(E_7\) and \(1,12,27\) in \(E_8\).
+
+These facts can be checked simply by listing the roots \(\pm e_i\pm e_j\) for \(i<j\) and \((\pm1/2,\ldots,\pm1/2)\) of even minus parity in eight orthonormal coordinates, taking a root perpendicular slice for \(E_7\). The short integer check (checks/exceptional-controls.py) does this, including Weyl transitivity and the length polynomials below. Its saved output (checks/exceptional-controls.json) is a finite check of root combinatorics. The Lie and representation arguments are separate.
+
+\subsection{2. A nonopposite moved root line}
+
+Two root lines in the orbit can be placed simultaneously in the root system, by Bruhat decomposition for the highest-root parabolic. To see the stabilizer, use the Borel that fixes the highest line. An element in a Bruhat cell preserves the line exactly when its Weyl representative does, since the two Borel factors preserve it. The same parabolic preserves the root subgroup. Thus after simultaneous placement, opposite lines are characterized by \textbf{nonzero} pairing in the normalized form. Relative inner product \(1\) between the roots will be called adjacency.
+
+No root line can be adjacent to two opposite ones. Here is a check that includes characteristic two. For a conjugate adjacent pair \(a,v\) of root vectors, \([a,v]=0\) and \(v\in\operatorname{im}(\operatorname{ad}a)\), since in root coordinates the second vector brackets out of a root string with coefficient \(\pm1\). For \(a=e_\alpha\), that image lies in the sum of the grade-one spaces for \(\alpha\), the \(e_\alpha\)-line and the \(h_\alpha\)-line. Commutation with \(e_{-\alpha}\) forces the grade-one part to vanish by its string maps, and the \(e_\alpha\) coefficient to vanish by \([e_{-\alpha},e_\alpha]=-h_\alpha\ne0\). A nonzero multiple of \(h_\alpha\) is impossible, since its adjoint action has eigenvalue a nonzero scalar on a grade-one space whereas the adjoint action of a root vector is nilpotent.
+
+A nonidentity automorphism \(x\) must move some root line. The simple group acts faithfully on this orbit, so an automorphism acting trivially on every line would centralize its entire permutation image. If one moved line goes to an opposite, put it in a projective plane all of whose points are root lines, pairwise adjacent. Such a plane is obtained in an \(A_3\) subsystem from \(E_{12},E_{13},E_{14}\). Its nonzero combinations are conjugate root vectors and independent pairs are carried by the last-three-coordinate linear group to such a pair, allowing scalars. Root transitivity puts the specified line there.
+
+On its three-dimensional vector space the equation
+\fitmath{(v,xv)=0}
+ is at most \(f\) quadratic equations in \(3f\) variables over \(\mathbb F_p\). Semilinear maps are linear over the prime field. By Chevalley--Warning there is a nonzero solution. That line differs from the original line. If it were fixed, it would be adjacent to both original and opposite, which is impossible. Thus \(x\) always moves some line to a \textbf{distinct nonopposite} line.
+
+Choose a nonidentity root element \(t\) there. Place its line and the image line simultaneously. By the common-root counts of §1 both subgroups lie in grade one for some \(b\). Hence \(h_x=x(t)t^{-1}\in U\) has nonzero image in \(Y\), because those two coordinates differ. A lift to matrices may introduce a scalar, irrelevant for \(u\). Rescale \(T\) to fix its largest eigenspace. Rank subadditivity in the commutator gives
+\fitmath{u(T)\ge \tfrac12 u(h_x).              \qquad(1)}
+
+
+\subsection{3. A Fourier estimate on the Levi module}
+
+For every nonzero \(y\in Y\) and every nonzero \(L\)-orbit \(O\) in the dual, we claim
+\fitmath{\left|\frac1{|O|}\sum_{w\in O}\psi(\langle w,y\rangle)\right|
+                              \le\frac17.                   \qquad(2)}
+ Here we identify the module and its dual by the symplectic form, and the displayed coefficients are orbit averages of additive characters. We prove the bound without a classification of all the orbits.
+
+Put \(M=h/2-1\) and \(O_0=L\,e_e\), using \(e_e\) for the coordinate vector of the chosen root \(e\). All coordinate vectors and all their nonzero scalar multiples are in \(O_0\) by Levi Weyl transitivity and a Levi coroot with pairing one. The orbit of lines has parabolic stabilizer for the highest weight, by the same Bruhat argument as before. Its points count by the length polynomial of the shortest coset representatives. Thus
+\fitmath{|O_0|=(q-1)\sum_{w}q^{\ell(w)}
+ =\begin{cases}
+ (q^3+1)(q^5+1)(q^8-1),& E_7,\\
+ (q^5+1)(q^9+1)(q^{14}-1),& E_8 .
+ \end{cases}                                               \qquad(3)}
+ In the sum the cosets correspond to the \(h\) weights. The accompanying code computes their lengths by shortest paths under simple reflections, checking these identities coefficient by coefficient. Writing \(A=|O_0|/q^{h/2}\), one has
+\fitmath{1\le A\le (1+2^{-3})(1+2^{-5})<7/6 .}
+ The lower inequality follows directly by multiplying \(1+q^{-3}\) by \(1-q^{-8}\), or \(1+q^{-5}\) by \(1-q^{-14}\).
+
+We need the size of the open coordinate patch and a lower bound on all other orbits. Use the Levi roots \(r\) with \((e,r)=-1\). Their groups commute since the sum of two would have pairing \(-2\) and would have to be \(-e\), outside this Levi. On a vector with nonzero first coordinate \(a\), the \(M\) independent parameters adjust its second layer by all translations, as \(e+r\) runs once over that layer. The first coordinate stays \(a\). Other terms from repeated operators lie in lower layers. Thus exactly one such operation kills the second layer.
+
+In \(O_0\) the vectors with nonzero first coordinate are exactly the translates of the \(a e_e\) by these operations. For a direct check use the opposite Borel and the Bruhat cells of the highest line flag. Negative Levi root operators cannot create the highest coordinate from a different weight. Hence only the cell through the highest line can meet this patch. It consists of the stated translates, with the same-line torus scalings. For each \(a\ne0\) there are \(q^M\) such vectors.
+
+Any nonzero orbit can first be moved into the patch by a Weyl transformation. Reduce a representative to \(a e_e+z+c e_{f_0}\), with \(z\) in layer three. If \(z=c=0\), we are in \(O_0\). If \(z=0,\ c\ne0\), an opposite root group with \((e,r)=1\) adds a nonzero layer-three coordinate from \(f_0\) and does not affect the first two layers. We may now suppose \(z\ne0\).
+
+Choose a weight \(w\) with nonzero coefficient in \(z\). In the group generated by roots perpendicular to both \(b,e\), use the roots \(r\) with \((w,r)=-1\). Their \(8\) or \(16\) parameters independently vary the coefficients at \(w+r\) through all values. Indeed the \(w\)-coordinate is the only coordinate of pairing two with \(w\), so only that coordinate can contribute new terms of pairing one. This operation fixes the first two layers and the last line. It gives at least \(q^8\) reduced representatives for the fixed \(a\). Scaling the first coordinate by the Levi torus, and then restoring the free second layer, proves
+\fitmath{|O|\ge(q-1)q^{M+8}\ge128\,q^{h/2}
+                         \quad(O\ne O_0,\ O\ne\{0\}).        \qquad(4)}
+
+
+The Fourier average in (2) is constant on the orbit \(O_y\) of \(y\). Parseval bounds its squared modulus by \(q^h/(|O|\,|O_y|)\). If either orbit differs from \(O_0\) this is at most \(1/128<1/49\). For the remaining pair, move \(y\) to \(e_{f_0}\). Pairing with it reads the first coordinate up to a nonzero scalar. The patch count gives Fourier average
+\fitmath{\frac{|O_0|-(q-1)q^M+q^M\sum_{a\ne0}\psi(a)}{|O_0|}
+          =1-\frac{q^{M+1}}{|O_0|}=1-\frac1A<\frac17 .}
+ This proves (2).
+
+\subsection{4. Using the center twice}
+
+The opposite radicals \(U,U^-\) generate the universal group. Their common Levi normalizes their generated subgroup, so the latter is normal in the group generated by opposite parabolics, which is the whole group. Its image in the simple group is nontrivial, and the central cover is perfect. Moreover these radicals are conjugate by a Weyl representative sending \(b\) to \(-b\). Consequently \(V^U,V^{U^-}\) have equal dimension and zero intersection. Let \(s\ge1/2\) be the fraction of \(V\) on nontrivial \(U\)-types, of which a fraction \(a\) of the \textbf{whole space} has nontrivial \(Z\)-character.
+
+For \(h'\in U\setminus Z\), all its powers \(1,\ldots,p-1\) have nonzero \(Y\)-label. The linear nontrivial types occur with equal multiplicities within the Levi orbits. By (2) each such orbit contributes an eigenspace deficit at least \((1-1/p)(1-1/7)\) of its own dimension, by Fourier projection on the order-\(p\) image. On any irreducible type with nontrivial central character, the traces of those powers vanish. Indeed conjugating multiplies the trace by the value of the central character on the commutator, which can be chosen different from one. Even if the order exceeds \(p\), the \(p\)-th power is scalar there, so all eigenspaces have fraction at most \(1/p\). Therefore
+\fitmath{u(h')\ \ge\ (1-1/p)\left(s-\frac{s-a}{7}\right)
+                         \ \ge\ \frac3{14}.                 \qquad(5)}
+
+
+The bound \(3/28\) obtained by applying (1) immediately would fall below \(1/9\). But a nonidentity element of \(Z=X_b\) is a root element and is conjugate to a grade-one root element, with a possibly changed nonzero parameter. Applying (5) to that conjugate shows that \(a\ge3/14\), since the entire trivial-central-character part is fixed by the chosen central element. Inserting this in (5) gives
+\fitmath{u(h')\ge\tfrac12\left(\tfrac12-\frac{1/2-3/14}{7}\right)
+              =\frac{45}{196}.}
+ One can do slightly better. Apply the first inequality of (5) to the same conjugate, retaining the unknown \(a\). Then
+\fitmath{a\ge(6s+a)/14,\qquad 13a\ge6s\ge3,\qquad
+ u(h')\ge(3+3/13)/14=3/13 .}
+ Apply (1) to obtain \(3/26\). The rational check records the intermediate bound \(45/392\) before this final improvement. In particular the proof never assumes a nontrivial \(Z\)-character is faithful as an additive character of a nonprime field. Only the surjectivity of the commutator pairing against a nonzero label is needed.
+
+\subsection{Reproduction and limits}
+
+Use Python 3 with assertions enabled to run \texttt{python3\ -B\ -I\ exceptional-controls.py}. No extra packages or input data are needed. At \(q=2\) the two minimal orbit sizes are 75,735 and 277,347,807. The corresponding Fourier averages are \(10199/75735\) and \(8912351/277347807\). These controls check finite root data and rational constants. The full theorem depends on the mathematical arguments above.
+\end{document}

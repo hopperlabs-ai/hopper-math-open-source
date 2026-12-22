@@ -1,0 +1,167 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-14.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={The split Weil plane, effective cycles and first-order deformation},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont EXPLICIT CONSTRUCTIONS\quad / \quad \textbf{G25}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{The split Weil plane, effective cycles and first-order deformation}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright The split Weil plane, effective cycles and first-order deformation\par}
+\separator
+\kicker{Abstract}
+On a product of two equal powers of a Gaussian or Eisenstein elliptic curve, let the quadratic field act by conjugate embeddings on the two blocks. Sums of unit graphs with fixed determinant yield effective middle cycles after a coordinate correction. We compute the exact sublattice of the saturated Weil plane produced by the resulting differences. Its index is \(q^{m-1}\), where \(q=4\) or \(3\) respectively. We also compute the first-order deformations preserving each graph and the simultaneous deformation space of the displayed components.
+\kicker{Scope of the result}
+These are cycle constructions at a split product point of each specified polarized family. The index measures the chosen phase sums. All integral Hodge classes at the product are algebraic by G24. The resulting class stays Hodge under the compatible variations, while deformation of its effective representative is a separate question.
+\kicker{A point to check}
+For two blocks of length three and the Eisenstein action, the construction uses nine graphs and twelve additional coordinate threefolds, each of the latter with multiplicity nine. At unit weights the tangent spaces preserving individual graphs span all nine directions. The tangent space preserving every displayed component is zero. Spanning by different partial deformations cannot be used as simultaneous deformation.
+\separator
+{\small\sffamily\color{mute}\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The split product · 2. An integral coordinate on the Weil plane · 3. Fixed determinants and the exact index · 4. An effective cycle with a nonzero Weil part · 5. The tangent calculation · 6. Verification and remaining geometric question
+\end{enumerate}\par}
+
+\clearpage
+\hypertarget{entry12}{}
+\section{Saturated split classes and the tangent space of a graph}
+\subsection{1. The split product}
+
+Let \(K=\mathbb Q(\tau)\) where \(\tau=i\) or a primitive cube root of unity in the upper half-plane. Set \(\mathcal O=\mathbb Z[\tau]\), \(\delta=\tau-\bar\tau\), \(q=|\delta|^2\) and \(\mu=\langle\tau\rangle\). Thus \(|\mu|=q\) is four or three. Use \(E=\mathbb C/\mathcal O\) and
+\fitmath{A=E^m\times E^m .}
+ Use the action of \(K\) on rational homology that acts by the ordinary scalar on the first block and by its conjugate on the second. We call this the split \textbf{product} point to specify the underlying complex torus. Its polarized Hermitian form need not be split.
+
+For positive integers \(d_j,d'_j\) give the factors the product polarization
+\fitmath{\theta=\sum_j d_j[\mathrm{pt}]_j+\sum_j d'_j[\mathrm{pt}]'_j .}
+ The Hermitian form has diagonal \(d_1,\ldots,d_m,-d'_1,\ldots,-d'_m\) after a common normalization. Thus the signed discriminant is the norm class of \(\prod_jd_jd'_j\). Every positive rational norm class occurs for these two fields, since multiplication by a positive rational square can clear denominators. The compatible variations of this fixed polarized datum have tangent dimension \(m^2\).
+
+We use middle homology and write \(W_{\mathbb Q}\) for the rational space whose complexification is the sum of the top exterior lines of the two field eigenspaces in first homology. Its integral lattice \(W_{\mathbb Z}\) is its intersection with \(H_{2m}(A,\mathbb Z)\). We distinguish this intersection from the image of any one construction of cycles. For background on polarized Weil data and their extra classes, compare \href{https://arxiv.org/abs/2108.02087}{van Geemen} and \href{https://arxiv.org/abs/2502.03415}{Markman}. The constructions below use the particular product point, including the additional endomorphisms present there.
+
+\subsection{2. An integral coordinate on the Weil plane}
+
+Order the \(2m\) slots in pairs \(1,1',2,2',\ldots,m,m'\). In each let \(x\) denote the lattice element \(1\) and let \(y\) denote the action of \(\tau\) on \(x\). Thus \(y\) is the ordinary vector \(\tau\) in the first block and the ordinary vector \(\bar\tau\) in the second. All these pairs are integral bases. In the second block their orientation is opposite to the complex orientation.
+
+Put \(u=y-\bar\tau x\), a vector with eigenvalue \(\tau\) for the field action. Let \(U\) be the wedge of the \(2m\) such \(u\)\textquotesingle s in the stated order. Write \(\operatorname{Tr}(cU)=cU+\bar c\bar U\) for \(c\in K\).
+
+\textbf{Lemma 1.} The map
+\fitmath{\mathcal O\longrightarrow W_{\mathbb Z},\qquad
+                  a\longmapsto\operatorname{Tr}((a/\delta)U)       \qquad(1)}
+ is an isomorphism of free abelian groups.
+
+\emph{Proof.} The rational plane consists of the traces \(\operatorname{Tr}(cU)\), since \(U,\bar U\) are linearly independent and conjugate. The monomial coefficients of \(U\) in the integral exterior basis are products of \(1,-\bar\tau\), up to signs. In particular they contain \(1\) and \(-\bar\tau\). Their integral span is exactly \(\mathcal O\). The trace is integral if and only if \(\operatorname{Tr}_{K/\mathbb Q}(c\mathcal O)\subset\mathbb Z\). The trace-dual of the monogenic quadratic order is \(\delta^{-1}\mathcal O\). Directly, \(\operatorname{Tr}(1/\delta)=0\), \(\operatorname{Tr}(\tau/\delta)=1\), and \(\operatorname{Tr}(\tau^2/\delta)=\tau+\bar\tau\), so the pairing in these bases has determinant \(-1\). This proves (1). \(\square\)
+
+\subsection{3. Fixed determinants and the exact index}
+
+For \(\zeta=(\zeta_1,\ldots,\zeta_m)\in\mu^m\), let \(\Gamma_\zeta\) be the graph of the diagonal endomorphism with entries \(\zeta_j\) from the first block to the second, using the ordinary complex coordinates. For subsets \(I,J\) of \(\{1,\ldots,m\}\), let \(A_{I,J}\) be the coordinate subproduct with first slots \(I\) and second slots \(J\), and all other coordinates zero. Write
+\fitmath{R=\sum_I[A_{I,I^c}],\qquad
+ W_\eta=\sum_{\prod_j\zeta_j=\eta}[\Gamma_\zeta]-q^{m-1}R
+           \quad(\eta\in\mu).}
+
+
+\textbf{Theorem 2.} Every \(W_\eta\) belongs to \(W_{\mathbb Z}\). Its coordinate in (1) is
+\fitmath{a_\eta=(-1)^m(q/\delta)^{m-1}\bar\eta .}
+ The subgroup generated by all these classes has index \(q^{m-1}\) in \(W_{\mathbb Z}\).
+
+\emph{Proof.} The graph is the product of the \(m\) individual elliptic graphs in the indicated pairs of slots. Its class is their exterior product. In a single pair the two pure coordinate terms of the elliptic graph have coefficient one, because the two projections have degree one. The remaining terms lie in the tensor product of the two degree-one factors. Over \(K\) these mixed terms are the two conjugate eigenlines of maximal field type in the pair. This can also be seen directly by projecting to the field eigenvectors, as follows.
+
+In the \(\tau\)-eigenspace the projection of \(x\) is \(u/\delta\). For an ordinary scalar \(\zeta_j\) in the second block its coefficient in this eigenspace is \(\bar\zeta_j\). The image of the oriented lattice basis \(1,\tau\) under the graph, projected to the two \(\tau\)-eigenlines in the pair, has matrix
+\fitmath{\delta^{-1}\begin{pmatrix}
+                       1&\tau\\ \bar\zeta_j&\bar\tau\bar\zeta_j
+                      \end{pmatrix}.}
+ Its determinant is \(-\bar\zeta_j/\delta\). The other mixed coefficient is its conjugate. There are no mixed terms pairing opposite field eigenvalues in this pair. Indeed their two columns are then proportional, since ordinary multiplication by \(\tau\) acts by the same scalar on those two chosen lines. This last point is where using the conjugate action on the second block matters.
+
+In the exterior product, the phase of any term is a monomial in the \(\zeta_j\) with exponents from \(\{-1,0,1\}\). Summation over the kernel of the product map kills all characters except those having equal exponents modulo \(q\). To see necessity, vary two entries by mutually inverse roots of unity. Since the three exponents are distinct modulo \(q\), the survivors have all exponents zero, all \(+1\), or all \(-1\). For \(m=1\) the same conclusion is immediate. The zero terms are exactly \(q^{m-1}R\). The other two are conjugate top wedges, with coefficient of \(U\) equal to
+\fitmath{q^{m-1}(-1)^m\bar\eta/\delta^m .}
+ This proves the coordinate formula. Finally \(\mu\) spans \(\mathcal O\) additively, and \(q/\delta=-\delta\) has norm \(q\). Thus the resulting ideal is \(\delta^{m-1}\mathcal O\) up to a unit and has the claimed index. \(\square\)
+
+The index concerns the fixed-determinant sums after subtraction of their common coordinate part. In particular it should not be interpreted as an obstruction to representing a primitive integral Weil class by other signed combinations of abelian subvarieties. G24, Theorem 1 supplies such integral combinations on the entire product.
+
+\subsection{4. An effective cycle with a nonzero Weil part}
+
+Let \(\Theta\) be the homological Poincaré dual of \(\theta^m/m!\). Its coordinate expansion is
+\fitmath{\Theta=\sum_{|I|+|J|=m}
+       \left(\prod_{j\notin I}d_j\prod_{j\notin J}d'_j\right)[A_{I,J}] .}
+ Indeed only square-free products of the coordinate point classes survive, and each occurs \(m!\) times in the undivided power. The coefficients after subtraction of \(R\) are nonnegative integers. Consequently the effective cycle
+\fitmath{Z_\eta=\sum_{\prod\zeta_j=\eta}\Gamma_\zeta+
+                         q^{m-1}(\Theta-R)                     \qquad(2)}
+ has class \(q^{m-1}\Theta+W_\eta\). In (2) we mean the explicit coordinate cycle representing \(\Theta-R\). No operation of subtraction on an unknown effective representative is needed.
+
+Taking \(m=3,q=3\) and unit weights yields nine graphs. Among the twenty coordinate threefolds, eight occur in \(R\), leaving twelve with multiplicity nine. The two contributions are effective, and \(W_\eta\) is nonzero by (1). In a locally marked deformation preserving the field action and polarization, the class \(\Theta\) stays Hodge. Each top field eigenspace has \(m\) holomorphic and \(m\) antiholomorphic directions, so the determinant line stays of middle Hodge type as well. This accounts for persistence of the class. We next examine persistence of the actual displayed subvarieties.
+
+\subsection{5. The tangent calculation}
+
+Let the two holomorphic tangent spaces be \(X,Y\), with the corresponding antiholomorphic spaces \(\bar X,\bar Y\). A first-order variation preserving the field action can be written as the graph of a map from \(X\oplus Y\) into \(\bar X\oplus\bar Y\) with off-diagonal blocks
+\fitmath{(x,y)\longmapsto (Ny,Mx).}
+ The block \(M:X\to\bar Y\) is arbitrary. Writing \(D=\operatorname{diag}(d_j)\), \(D'=\operatorname{diag}(d'_j)\), the first-order isotropy for the fixed polarization reads
+\fitmath{DN=M^{\mathsf t}D'.                         \qquad(3)}
+ This follows by evaluating the alternating form on the sum of a holomorphic vector and its infinitesimal variation against a second such vector. The matrix of the polarization times the variation must be symmetric. In particular (3) uses a transpose, keeping the parameter complex linear.
+
+\textbf{Proposition 3.} For \(U=\operatorname{diag}(\zeta_j)\), the fixed rational graph remains a complex subtorus to first order precisely when
+\fitmath{M=\bar U D^{-1}M^{\mathsf t}D' U.                \qquad(4)}
+ The coordinate product \(A_{I,J}\) remains one precisely when \(M_{J^c,I}=0\) and \(M_{J,I^c}=0\).
+
+\emph{Proof.} A fixed real subspace that is initially complex stays complex to first order exactly when the variation maps its holomorphic part to its antiholomorphic part. For the graph, \((x,Ux)\) maps to \((NUx,Mx)\), which is in the conjugate graph if and only if \(Mx=\bar U NUx\). Use (3). For a coordinate product the two conditions are that \(M\) sends \(X_I\) into \(\bar Y_J\) and \(N\) sends \(Y_J\) into \(\bar X_I\). The diagonal weights in (3) do not change the specified zero pattern. \(\square\)
+
+A diagonal entry is allowed by (4) only if \(d_j=d'_j\). A nonzero mixed pair requires \(d_jd_k=d'_jd'_k\), by applying the equation twice. Thus the simple dimension count for unit polarizations does not automatically transfer to unequal weights.
+
+\textbf{Corollary 4.} For unit weights and \(m\ge2\), each graph has a space of preserving directions of dimension \(m(m+1)/2\). Over all graphs with one fixed determinant, the intersection of these spaces consists of the diagonal matrices and their linear span is all \(m\)-by-\(m\) matrices. For \(m\ge3\), preserving every component of (2) forces \(M=0\). The last conclusion holds for arbitrary positive integral weights.
+
+\emph{Proof.} With unit weights, (4) reads \(M_{jk}=\bar\zeta_j\zeta_k M_{kj}\). The diagonal entries are arbitrary and each unordered off-diagonal pair supplies one free coordinate. Within the fixed-determinant set the ratio \(\bar\zeta_j\zeta_k\) takes at least two values. Indeed multiplying these entries by \(\tau,\tau^{-1}\) changes the ratio by \(\tau^{-2}\ne1\). The corresponding distinct lines in each two-dimensional off-diagonal coordinate plane have zero intersection and span the plane. By taking matrices supported on each pair separately the two assertions follow. With arbitrary weights the ratio is scaled by a fixed nonzero number for any given entry, so the common space is still contained in the diagonal.
+
+For \(m\ge3\) and each \(j\), choose distinct \(i,k\) also different from \(j\). Take \(I=\{1,\ldots,m\}\setminus\{k\}\) and \(J=\{i\}\). This coordinate product has positive coefficient in \(\Theta-R\), since \(J\ne I^c\). The condition \(M_{J^c,I}=0\) kills \(M_{jj}\). This proves the assertion for all weights. In the unit-weight case \(m=2\) the two remaining coordinate products are the two paired slots, which impose no further diagonal condition. \(\square\)
+
+\subsection{6. Verification and remaining geometric question}
+
+The accompanying \emph{checks/check-elliptic.py} enumerates the character patterns in §3 for \(q=3,4\) and \(1\le m\le5\). It also tests the variability of the ratios, counts the extra coordinate components and checks the surviving simultaneous directions for unit weights. The output is recorded in \emph{checks/elliptic.json}. The argument in §3 gives the lattice index without a numerical rank computation.
+
+Corollary 4 concerns the specified components as fixed rational subtori. A smoothing of their union or an object built by extensions can have a different obstruction space. Even vanishing of a first-order obstruction for a proposed object would require an argument at higher orders before concluding persistence of a cycle. No deformation of this kind is constructed here. The restrictions on two-term complexes examined in G21 provide a separate test for certain proposed presentations.
+\end{document}

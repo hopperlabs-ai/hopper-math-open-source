@@ -1,0 +1,701 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-16.md for review status.
+\newcommand{\ArticleTitle}{How many squares can transmit a sign?}
+\newcommand{\RunningTitle}{The critical window for disjoint squares}
+\newcommand{\SeriesLabel}{LATTICE MODELS  /  ENDPOINT CONDITIONING}
+\newcommand{\ArticleAbstract}{We optimize maximal correlation across a time slab in a temporal-gauge sign model on \(M\) disjoint squares. At each end we may observe arbitrary functions of disjoint sets of at most \(k\) links and condition on a positive-probability outcome. For every positive coupling and every positive integer separation \(b\), the optimum is \(\tanh(MJ_b)\) up to a relative error exponentially small in \(k\), uniformly in the volume. Here \(J_b\) is an exact one-square log ratio with \(J_b\sim C\lambda^b\). We identify \(C\) and \(\lambda\) by a sixteen-state calculation. A sparse expanding graph joins the observations. Each square contributes both to alignment within a time slice and to transmission between the two ends. No relation between the rates of growth of \(b\) and \(k\) is required.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M053-J \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mc}{\mathcal R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\artanh}{\operatorname{arctanh}}
+\newcommand{\osc}{\operatorname{osc}}
+\section{The endpoint problem}
+For independent copies of a pair of random variables, taking more copies does not improve unconditioned maximal correlation \cite{wits}. Endpoint observations can change the answer. An unlikely event at either end can restrict a large product space to a few effective states. The important restriction here is that each observation may access only a specified number of coordinates.
+
+We consider elementary squares that share no links. In the sign model the one-square kernel is small enough to diagonalize explicitly. A bound from its largest cross ratio permits conditioning on arbitrary endpoint events. To approach the same bound under the block constraint, one has to realize a common sign without imposing one event on the whole slice.
+
+\plate[Wheat]{\textbf{Scope.} This is a preliminary finite-lattice result. Blocks can be disconnected and the observations can read temporal-gauge link signs. The selected event can be very rare. We make no assertion about local gauge-invariant decimation, a connected spatial lattice, or a continuum mass gap.}
+
+\subsection{Model}
+Write \(\mathcal S=\{-1,1\}^4\), let \(p(x)=\prod_{i=1}^4 x_i\) and put \(e=(1,1,1,1)\). On one square let \(x_t\in\mathcal S\) be its four link signs at integer times \(0\le t\le b\). Give a path probability proportional to
+\begin{equation}\label{eq:path}
+ \exp\left\{\beta\sum_{t=0}^{b}p(x_t)+
+ \beta\sum_{t=0}^{b-1}\sum_{i=1}^4 x_{t,i}x_{t+1,i}\right\},
+ \qquad \beta>0 .
+\end{equation}
+Take \(M\ge1\) independent copies and write \(X,Y\) for the full first and last slices. The spatial graph can be realized by placing \(M\) squares far apart in the square lattice and keeping only their edges. There are no additional plaquette terms. The time boundaries are free.
+
+An admissible event is \(X\in A,\ Y\in B\). At each end partition the \(4M\) links into blocks of size at most \(k\). The partitions may differ. Each of \(A,B\) is a Cartesian product of nonempty subsets of the corresponding block spaces. Such subsets are fibres of indicator observations, and conversely all positive-probability data of separate block observations are of this form. No observation uses both times or an intermediate slice.
+
+For a joint law the maximal correlation is the supremum of \(|\EE fg|\) over centered variance-one functions of the two arguments separately. Set it to zero if either variable is constant. Let \(\mc_\beta(b,k,M)\) be the maximum of this coefficient under the conditional law over all admissible events. This optimization makes no charge for their probability.
+
+\subsection{Statement}
+Set \(c=\tanh\beta\), \(D(x)=1+c\,p(x)\). Give \(\mathcal S\) uniform probability measure. Kernels act by averaging in the second variable. Define
+\begin{equation}\label{eq:T}
+ K(x,y)=\prod_{i=1}^4(1+cx_i y_i),\qquad
+ T=D^{1/2}KD^{1/2},\qquad
+ J_b=\frac12\log\frac{T^b(e,e)}{T^b(e,-e)} .
+\end{equation}
+The actual unnormalized endpoint weight of one square, up to a common scalar, is
+\begin{equation}\label{eq:W}
+ W_b(x,y)=D(x)^{1/2}T^b(x,y)D(y)^{1/2}.
+\end{equation}
+The extra factors implement the full endpoint plaquettes in \eqref{eq:path}. They cancel in \(J_b\) but affect the probability of disagreements inside a slice.
+
+\begin{theorem}[Uniform endpoint bound]\label{th:main}
+For every \(\beta>0\), every positive integer width \(b\), every \(M\ge1\) and every \(k\ge192\),
+\begin{equation}\label{eq:bound}
+ \left(1-48\exp(1-\beta k/384)\right)\tanh(MJ_b)
+ \ \le\ \mc_\beta(b,k,M)\ \le\ \tanh(MJ_b).
+\end{equation}
+The upper bound holds for every \(k\). It is exact when \(4M\le k\). The lower bound uses only observations of signs relative to one distinguished sign in each block. Furthermore, there are explicit \(C>0\) and \(0<\eta<\lambda<1\) such that
+\begin{equation}\label{eq:J}
+ J_b=C\lambda^b+O_\beta(\eta^b).
+\end{equation}
+\end{theorem}
+
+The constants in the error of \eqref{eq:bound} are conservative. If its left coefficient is negative the inequality is vacuous. The asymptotic information is the exponential dependence on \(k\) with no volume factor. Section~\ref{sec:fourier} gives \(C,\lambda,\eta\). Section~\ref{sec:every} proves the diameter and endpoint estimates uniformly at all positive widths.
+
+\begin{corollary}[Critical window]\label{cor:window}
+Let \(b,k\to\infty\) at arbitrary relative rates. Uniformly over positive integer volumes,
+\[
+ \frac{\mc_\beta(b,k,M)}{\tanh(CM\lambda^b)}\longrightarrow1 .
+\]
+If \(M\lambda^b\to0\), the optimum is asymptotic to \(CM\lambda^b\). If \(M\lambda^b\to t\in(0,\infty)\), it tends to \(\tanh(Ct)\). It tends to one if and only if \(M\lambda^b\to\infty\).
+\end{corollary}
+
+\begin{proof}
+Increasing concavity and vanishing at zero imply that \(\tanh(au)/\tanh u\) lies between \(1\) and \(a\), in either order, for every \(a,u>0\). Apply this with \(a=J_b/(C\lambda^b)\). The comparison is relative even when \(M\lambda^b\) is arbitrarily small. For necessity in the last assertion take a bounded subsequence if the parameter fails to diverge.
+\end{proof}
+
+\subsection{Relation to earlier methods}
+Birkhoff's projective contraction theorem gives the cross-ratio factor used for the upper bound \cite[Theorem 2.9]{ln}. We give its finite probabilistic proof in Section~\ref{sec:upper}. The distinction between unconditioned products and conditioned endpoint laws matters here. The two-tree construction in the companion paper \cite[Section 6]{layers} already produces correlations approaching one when \(k=b\) and volume is unrestricted. The present question asks for the optimal volume scale and the limiting value at that scale.
+
+Our lower bound uses the standard principle that a ferromagnetic system on an expanding graph pays a boundary cost proportional to the minority volume \cite{jkp}. Here the graph encodes the endpoint partition, while each physical square remains independent before conditioning. We need the concentration estimate for a pair of spin configurations weighted also by a hyperbolic cosine of a joint statistic. We prove that estimate directly. No threshold for infinite-volume phase coexistence is used.
+
+\section{A finite cross-ratio bound}\label{sec:upper}
+For a strictly positive rectangular array \(H\), form the logarithmic diameter
+\[
+ \Delta(H)=\max_{i,i',j,j'}
+  \log\frac{H(i,j)H(i',j')}{H(i,j')H(i',j)} .
+\]
+Deleting rows or columns cannot increase it. Multiplying rows and columns by positive constants leaves it unchanged. The diameter of a tensor product is the sum of the diameters, since the maximizing indices can be chosen independently.
+
+\begin{lemma}\label{lem:diameter}
+The maximal correlation of the probability law proportional to \(H\) is at most \(\tanh(\Delta(H)/4)\).
+\end{lemma}
+\begin{proof}
+Let \(P\) map column tests to their conditional expectations given a row, and \(R\) map row tests in the opposite direction. For any two rows the likelihood ratio of their conditional laws lies in some interval \([a,A]\) with \(A/a\le\exp(\Delta(H))\). Its mean under the second law is one. When it is nonconstant, bounding \((t-1)_+\) by its chord on this interval bounds total variation by
+\[
+ \frac{(1-a)(A-1)}{A-a}\le
+ \frac{\exp(\Delta(H)/2)-1}{\exp(\Delta(H)/2)+1} .
+\]
+For the inequality, maximize first in \(A\) at \(a\exp(\Delta(H))\) and then in \(a\) at \(\exp(-\Delta(H)/2)\). The constant case has zero variation. Thus \(\osc(Pf)\le q\osc(f)\) with \(q=\tanh(\Delta(H)/4)\), and the same holds for \(R\).
+
+On the centered spaces \(P\) and \(R\) are adjoints. The largest eigenvalue of \(PR\) is the square of the maximal correlation by the variational characterization of the operator norm. Applying the two oscillation contractions to a nonconstant eigenvector bounds this eigenvalue by \(q^2\). The convention for a constant variable handles the remaining cases.
+\end{proof}
+
+The matrix \(T\) is strictly positive entrywise and positive definite. Indeed the Walsh functions \(\chi_S(x)=\prod_{i\in S}x_i\) form an orthonormal basis and \(K\chi_S=c^{|S|}\chi_S\). The two properties persist for \(T^b\). Define
+\begin{equation}\label{eq:normalized}
+ F_b(x,y)=\frac{T^b(x,y)}{\sqrt{T^b(x,x)T^b(y,y)}},\qquad
+ d_b=\min_{x,y} F_b(x,y).
+\end{equation}
+Cauchy--Schwarz gives \(0<d_b\le F_b(x,y)\le1\), with strict upper inequality for unequal arguments. Diagonal scaling removes the two endpoint factors from \eqref{eq:W}. It follows that
+\begin{equation}\label{eq:exactdiam}
+ \Delta(W_b)=-2\log d_b .
+\end{equation}
+The upper bound by \(-2\log d_b\) uses the range of \(F_b\), and equality uses the two diagonal entries corresponding to a minimizing pair and their off-diagonal entries. Conditioning on any admissible event restricts the product matrix to a rectangle. Even arbitrary positive weights on each end would leave the diameter bound valid.
+
+We will show \(d_b=F_b(e,-e)=e^{-2J_b}\) for every positive width. Lemma~\ref{lem:diameter} and \eqref{eq:exactdiam} then give the upper bound in Theorem~\ref{th:main}. If \(4M\le k\), take a single block at each end and require all signs to agree. The remaining symmetric two-by-two law has equal diagonal entries and equal off-diagonal entries in ratio \(e^{2MJ_b}\). Its two sign variables have correlation \(\tanh(MJ_b)\), proving exact attainment in this case.
+
+\section{The four dominant modes}\label{sec:fourier}
+\subsection{Two-dimensional blocks}
+Multiplication by \(p(x)\) exchanges \(\chi_S\) and \(\chi_{S^c}\). There are eight complementary pairs. Write \(d=\min(|S|,4-|S|)\) for their types \(0,1,2\), with multiplicities \(1,4,3\). Order the basis of a pair with a smaller set first. In that basis multiplication by \(D^{1/2}\) is the matrix
+\[
+ L=\begin{pmatrix}a&u\\u&a\end{pmatrix},\qquad
+ a=\frac{\sqrt{1+c}+\sqrt{1-c}}2,\quad
+ u=\frac{\sqrt{1+c}-\sqrt{1-c}}2 .
+\]
+The block of \(T\) is \(L\diag(c^d,c^{4-d})L\). Its trace is \(s_d=c^d+c^{4-d}\) and its determinant is \(q=c^4(1-c^2)>0\). Write
+\[
+ \Lambda_d=\frac{s_d+\sqrt{s_d^2-4q}}2,\qquad
+ \Lambda_d'=\frac q{\Lambda_d} .
+\]
+All blocks have a positive off-diagonal entry. The strict order of the traces gives
+\[
+ \Lambda_0>\Lambda_1>\Lambda_2>\sqrt q>
+       \max_d\Lambda_d'.
+\]
+For \(d=0,1\), the unit top eigenvector is \((\cos\theta_d,\sin\theta_d)\) in this ordered Walsh basis. It satisfies
+\begin{equation}\label{eq:angle}
+ \tan(2\theta_d)=
+ \frac{c}{\sqrt{1-c^2}}\,
+ \frac{1+c^{4-2d}}{1-c^{4-2d}},\qquad
+ 0<\theta_0<\theta_1<\frac\pi4 .
+\end{equation}
+This follows by dividing twice the off-diagonal entry by the difference of the two diagonal entries. Put \(z_d(p)=\cos\theta_d+p\sin\theta_d\) and \(w(p)=z_1(p)/z_0(p)\) for \(p=\pm1\). In particular
+\[
+ w(+1)>1>w(-1)>0.
+\]
+An orthonormal family of leading eigenfunctions consists of the positive principal eigenfunction \(\Omega(x)=z_0(p(x))\) and the four functions \(x_i z_1(p(x))\). Thus the constants in \eqref{eq:J} are
+\begin{equation}\label{eq:constants}
+ \boxed{\displaystyle
+ \lambda=\frac{\Lambda_1}{\Lambda_0},\qquad
+ C=4w(+1)^2,\qquad
+ \eta=\max\!\left(\lambda^2,\frac{\Lambda_2}{\Lambda_0}\right).}
+\end{equation}
+
+\subsection{Extremal directions}
+Define \(f(x)=w(p(x))\,x\in\mathbb R^4\). Spectral expansion on a fixed finite set gives, uniformly in \(x,y\),
+\begin{equation}\label{eq:expansion}
+ \frac{T^b(x,y)}{\Lambda_0^b\Omega(x)\Omega(y)}
+ =1+\lambda^b f(x)\cdot f(y)
+   +O_\beta((\Lambda_2/\Lambda_0)^b).
+\end{equation}
+There is no factor of sixteen in front of the principal term because the kernel uses uniform probability measure. Taking logarithms and normalizing by the diagonal gives
+\begin{equation}\label{eq:expnorm}
+ -\log F_b(x,y)=\frac{\lambda^b}{2}\|f(x)-f(y)\|^2
+       +O_\beta(\eta^b).
+\end{equation}
+The largest squared distance is \(4C\). Equality requires both points to have maximum length and opposite directions. Hence the maximizing pairs are exactly \(y=-x\) with \(p(x)=+1\). Multiplying all signs at a fixed link by the same prescribed sign throughout time, with the product of the four prescribed signs equal to one, preserves the kernel. All maximizing pairs therefore have identical \(F_b\) for every \(b\). The finite set of other pairs has a strict gap in the leading coefficient of \eqref{eq:expnorm}. Since \(\eta<\lambda\), the minimum of \(F_b\) is attained at \((e,-e)\) for every sufficiently large \(b\). This proves \eqref{eq:J}. The next section settles the diameter at the remaining widths.
+
+\section{The diameter at every positive width}\label{sec:every}
+
+We now remove the lower cutoff on the width from the spectral
+argument. At equal endpoint parity we compare the antipodal values
+using the real zeros of a Chebyshev polynomial. At opposite parity
+we need a bound on the off-diagonal entries of the transfer blocks.
+
+\subsection{A common determinant}
+
+In this section use the scalar parameters
+\[
+ r=\frac{1-c}{1+c},\quad x=\frac{c+c^{-1}}2=\frac{1+r^2}{1-r^2},
+ \quad X=2x^2-1,\qquad
+ M(t)=\begin{pmatrix}
+ t&\sqrt{r(t^2-1)}\\
+ \sqrt{r(t^2-1)}&rt
+ \end{pmatrix}.
+\]
+Thus \(0<r<1\) and \(x>1\). Write
+\[
+       M(t)^b=\begin{pmatrix}A_t&B_t\\ B_t&H_t\end{pmatrix}.
+\]
+In each complementary Walsh pair change basis to the sum and the
+difference divided by \(\sqrt2\). These functions are the first
+character times \(\sqrt2\) on the even and odd words respectively
+and vanish off the indicated parity. In this basis the three
+transfer blocks of types \(0,1,2\) are \(c^2(1+c) M(t)\) at
+\(t=X,x,1\), respectively. Indeed the diagonal averages before
+multiplication by \(D^{1/2}\) are \((c^d+c^{4-d})/2=c^2 t\),
+and the off-diagonal differences are \(c^2\sqrt{t^2-1}\).
+All \(M(t)\) have determinant \(r\).
+
+In the next table remove the common factor \(2[c^2(1+c)]^b\)
+from \(T^b\). The distance is Hamming distance of the words.
+Put \(A_t^+=A_t\), \(A_t^-=H_t\). In particular
+\(A_1=1,\ H_1=r^b,\ B_1=0\).
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Distance&Parity&Entry\\
+\midrule
+0&same, sign \(s\)&\(P_s+4A_x^s,\quad P_s=A_X^s+3A_1^s\)\\
+2&same, sign \(s\)&\(A_X^s-A_1^s\)\\
+4&same, sign \(s\)&\(P_s-4A_x^s\)\\
+1&opposite&\(B_X+2B_x\)\\
+3&opposite&\(B_X-2B_x\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four singleton characters have signed sum \(4-2d\) at
+distance \(d\). For equal parities the three complementary
+two-set pairs contribute \(3,-1,3\) at distances \(0,2,4\).
+This proves the table. In either parity the distance-two entry
+exceeds the distance-four entry by \(4(A_x^s-A_1^s)>0\).
+
+
+\subsection{Which antipodal pair?}
+
+Put \(Z_t=(A_t+H_t)/2\), \(p_t=(A_t-H_t)/(2Z_t)\).
+Write \(T_b\) for the Chebyshev polynomial satisfying
+\(T_b(\cos u)=\cos(bu)\), and put \(z_t=(1+r)t/(2\sqrt r)>1\).
+By the two eigenvalues, or the quadratic matrix identity,
+\begin{equation}\label{eq:cheb}
+  Z_t=r^{b/2}T_b(z_t),\qquad
+  p_t=\frac{1-r}{1+r}\frac{z_t T_b'(z_t)}{bT_b(z_t)} .
+\end{equation}
+For the second identity, the traceless part of \(M(t)^b\)
+is the traceless part of \(M(t)\) multiplied by
+\(r^{(b-1)/2}T_b'(z_t)/b\), the divided difference of
+the power function at the two eigenvalues.
+
+We claim
+\begin{equation}\label{eq:chebclaim}
+ p_1\ge p_x\ge p_X,\qquad
+ Z_X(p_x-p_X)\ge 3 Z_1(p_1-p_x).
+\end{equation}
+The zeros of \(T_b\) are
+\(\cos((2j-1)\pi/(2b))\), \(1\le j\le b\).
+Pairing opposite zeros in the logarithmic derivative gives
+\[
+ \frac{zT_b'(z)}{bT_b(z)}
+       =1+\frac2b\sum_{\alpha>0}\frac{\alpha^2}{z^2-\alpha^2},
+\]
+where the sum uses all positive zeros. Hence the expression
+is decreasing for \(z>1\), strictly for \(b\ge2\).
+For each positive zero, \(T_b(z)/(z^2-\alpha^2)\) is nondecreasing
+on \(z>1\) by the remaining factors. In the two differences in
+\eqref{eq:chebclaim} the residual common denominator for that zero
+is \(z_x^2-\alpha^2\). Term by term we can therefore compare
+the numerators using
+\[
+      \frac{z_X^2-z_x^2}{z_x^2-z_1^2}
+             =4x^2-1>3 .
+\]
+This proves the claim, strictly for its last comparison if \(b\ge2\).
+
+The second comparison says that \(p_x\) is at least the relative
+difference of \(P_+\) and \(P_-\). Equivalently,
+\(A_x/P_+\ge H_x/P_-\). Since \((1-u)/(1+u)\) decreases,
+the even antipodal pair minimizes the normalized entry among
+equal-parity pairs. The first comparison also gives
+\begin{equation}\label{eq:diagbound}
+ \frac{P_-+4H_x}{P_++4A_x}\le H_X/A_X .
+\end{equation}
+Indeed this ratio is a weighted average of the three corresponding
+diagonal ratios, each at most \(H_X/A_X\).
+
+
+\subsection{Opposite parities}
+
+For \(b=1\) the diagonal normalization cancels \(D\), giving
+\(r^d\) at distance \(d\). Assume \(b\ge2\).
+By \eqref{eq:diagbound} and the table it suffices to prove
+\begin{equation}\label{eq:crossgoal}
+ B_X-2B_x > h\sqrt{H_X/A_X},\qquad h=A_X-4A_x+3>0.
+\end{equation}
+The positivity of \(h\) follows from the positive kernel at a
+pair of even antipodes.
+
+Define \(U_0(t)=0,\ U_1(t)=1\), and
+\[
+ U_{j+1}(t)=(1+r)tU_j(t)-rU_{j-1}(t),\qquad
+ \delta_j(t)=U_{j-1}(t)/U_j(t).
+\]
+The matrix identity gives, writing \(U(t)=U_b(t)\),
+\[
+ \begin{split}
+ B_t&=\sqrt{r(t^2-1)}\,U(t),\\
+ A_t&=g(t)U(t),\qquad g(t)=t-r\delta_b(t).
+ \end{split}
+\]
+For \(t\ge1\), the recursion
+\(\delta_{j+1}=((1+r)t-r\delta_j)^{-1}\) gives by induction
+\[
+  0\le\delta_j(t)\le1/t,\qquad U_j(t)\ge t^{j-1},\qquad
+  0\le-\delta'_j(t)\le(1+r)/(1-r)=1/c .
+\]
+For the last bound use
+\(-\delta'_{j+1}=\delta_{j+1}^2(1+r-r\delta'_j)\).
+Also \(A_t\ge t^b\) by keeping the first diagonal path in the
+matrix product.
+
+Since \(X^2-1=4x^2(x^2-1)\), one has
+\(2B_x/B_X=U(x)/(xU(X))\). Put
+\[
+ R=\frac{g(X)}{xg(x)},\qquad
+ F=4A_x-3-2B_x A_X/B_X=(4-R)A_x-3 .
+\]
+Multiplying \eqref{eq:crossgoal} by \(A_X/B_X\) and using
+\(A_X H_X=B_X^2+r^b\), it remains to prove
+\[
+ F>h\left(\sqrt{1+r^b/B_X^2}-1\right).
+\]
+We show the stronger inequality \(F>E:=hr^b/(2B_X^2)\).
+For \(b=2\), substitution gives
+\[
+ h=(1+r)(X-1)^2,\qquad F=(X-1)(1+r-r/X),\qquad
+ E=\frac{r(X-1)}{2(1+r)(X+1)X^2}<X-1 .
+\]
+For \(b\ge3\) the bounds \(A_X\le XU(X)\), \(U(X)\ge1\)
+and \(r^2=(x-1)/(x+1)\) give
+\begin{equation}\label{eq:crosserror}
+ E\le\frac{h}{A_X}\frac{r^{b-1}}{4(x^2-1)}
+      \le \frac1{4(x+1)^2}\le \frac1{16}.
+\end{equation}
+
+For \(x\ge17/15\), use \(R\le(2x^2-1)/(x^2-r)\).
+The following table gives enough slack for \eqref{eq:crosserror}.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Interval&Upper bound on \(R\)&Upper bound on \(3/A_x\)\\
+\midrule
+\(17/15\le x\le6/5\)& \(2-25/108\)&\(3(15/17)^3\)\\
+\(6/5\le x\le5/3\)& \(2\)&\(3(5/6)^3\)\\
+\(5/3\le x\)& \(2+9/16\)&\(3(3/5)^3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed in the first range \(r\le1/3\), so
+\((1-2r)/(x^2-r)\ge25/108\).
+In the second \(r\le1/2\). In the last use \(r<1\) and
+\(1/(x^2-1)\le9/16\). Each sum in the last two columns is
+less than \(4-1/16\). Thus \(F>A_x/16\ge E\).
+
+Finally, for \(1<x\le17/15\), we have \(r\le1/4,\ c\ge3/5\).
+The derivative bound on \(\delta_b\) gives
+\[
+ x\delta_b(x)-\delta_b(X)
+       \le (x-1)+(X-x)/c .
+\]
+Consequently
+\[
+ R-1\le(x-1)
+ \frac{x+1+r\{1+(2x+1)/c\}}{x^2-r}
+ \le5(x-1).
+\]
+Here one can replace \(x,c,r\) in the numerator by
+\(17/15,3/5,1/4\), and the denominator by \(3/4\).
+As \(3(x^{-1}+x^{-2}+x^{-3})>7\), it follows that
+\[
+ F/A_x\ge3(1-x^{-3})-5(x-1)>2(x-1).
+\]
+
+For comparison, let \(\rho\) be the larger eigenvalue of \(M(X)\),
+so \(\rho\ge X>1\) and \(\rho+r/\rho=(1+r)X\).
+It follows that
+\(\rho-1\le (X-1)(1+r)/(1-r)=(X-1)/c\).
+Using \(A_X\le\rho^b\) and \(h\le A_X-1\), we obtain
+\[
+      h/A_X\le1-\rho^{-b}\le b(X-1)/c .
+\]
+Keeping the first factor in \eqref{eq:crosserror}, this gives
+\[
+ E\le\frac{b r^{b-1}}{2c}
+      \le\frac{3r^2}{2c}\le \frac54(x-1)< F,
+\]
+since \(b\ge3\) and \(r\le1/4\). This proves
+\eqref{eq:crossgoal} and hence the diameter formula at every
+positive width.
+
+\begin{proposition}\label{prop:allb}
+The minimum in \eqref{eq:normalized} is \(e^{-2J_b}\) for all
+integers \(b\ge1\). At width one all antipodal pairs minimize.
+At every width \(b\ge2\) the minimizers are exactly the antipodal
+pairs of even parity.
+\end{proposition}
+
+
+
+\subsection{The cost of opposite signs in a slice}
+For \(p=\pm1\) let \(u_p=(1,1,1,p)\). For \(p,q\in\{\pm1\}\) set
+\begin{align}
+ A_{pq}&=\sqrt{W_b(u_p,u_q)W_b(u_p,-u_q)},\label{eq:A}\\
+ J_{pq}&=\frac12\log\frac{W_b(u_p,u_q)}{W_b(u_p,-u_q)}.\label{eq:Jpq}
+\end{align}
+The dependence on \(b\) is suppressed. Simultaneous inversion of both arguments leaves \(W_b\) unchanged. For arbitrary signs \(s,t\),
+\begin{equation}\label{eq:spin}
+ W_b(su_p,tu_q)=A_{pq}\exp(J_{pq}st).
+\end{equation}
+By the diameter bound on the two rows and columns \(\pm u_p,\pm u_q\), respectively,
+\begin{equation}\label{eq:pair}
+ J_{++}=J_b>0,\qquad |J_{pq}|\le J_b
+\end{equation}
+for all \(b\ge1\). In particular the argument does not require \(J_{pq}\) to be nonnegative.
+
+The endpoint disagreement cost admits an estimate at every
+width, using a pair of paths rather than a limiting eigenvector.
+We claim
+\begin{equation}\label{eq:cost}
+ \frac{A_{pq}}{A_{++}}\le
+ \exp\!\big\{-2\beta(\one_{\{p=-1\}}+\one_{\{q=-1\}})\big\}.
+\end{equation}
+To prove it, consider two copies of the path sum defining
+\(A_{pq}^2=W_b(u_p,u_q)W_b(u_p,-u_q)\).
+Write their configurations as \(z\) and \(sz\) with pointwise
+multiplication of signs. The endpoints of \(s\) are \(e,-e\)
+independently of \(p,q\). For a fixed path \(s\), every interaction
+in the sum of the two exponents has coefficient \(0\) or \(2\beta\)
+on the corresponding monomial in \(z\). This follows from
+\(\chi(z)+\chi(sz)=(1+\chi(s))\chi(z)\) for any product of signs
+\(\chi\).
+
+Remove the two fixed endpoint plaquette terms, whose combined
+factor is \(e^{2\beta(p+q)}\). With those terms removed, the
+interior sum at fixed \(s\) is maximized when all boundary signs
+of \(z\) are positive. Indeed expand each factor as
+\(\cosh(t)(1+\tanh(t)\chi(z))\), \(t\ge0\). Summing the interior
+signs eliminates terms with odd interior degrees. All remaining
+coefficients of boundary monomials are nonnegative. This comparison
+is valid for each \(s\) with the same endpoints. Sum over \(s\),
+restore the endpoint factors, and take square roots to get
+\eqref{eq:cost}.
+
+Combining this comparison with Proposition~\ref{prop:allb} gives
+all three one-square estimates used below at every positive
+integer width.
+\section{A partition that uses every square}\label{sec:graph}
+An auxiliary directed multigraph specifies the endpoint observations. Its vertices are blocks. Each directed edge uses a different physical square. We allow loops, counting one outgoing and one incoming incidence at their common endpoint. They will represent squares whose four signs belong to the same block.
+
+\subsection{A graph with bounded degrees}
+We include a short existence argument using the permutation construction for expanders \cite{hlw}. For a vertex set \(S\), let \(\partial S\) count all directed edges with exactly one endpoint in \(S\), with multiplicity.
+
+\begin{lemma}\label{lem:perms}
+For every \(n\ge2\) there exist eight permutations of \(n\) vertices whose directed edges \(i\to\pi(i)\) satisfy \(|\partial S|\ge |S|/4\) whenever \(1\le |S|\le n/2\).
+\end{lemma}
+\begin{proof}
+Choose eight permutations independently and uniformly. If a set \(S\) of size \(s\) has fewer than \(s/4\) boundary edges, every image of \(S\) lies inside \(S\) together with some fixed \(r=\lfloor s/4\rfloor\) outside vertices. For fixed sets the probability of this event is at most \(((s+r)/n)^{8s}\), by sampling each image without replacement. Union bounding over choices at a given \(s\) yields
+\[
+ \binom ns\binom{n-s}r\left(\frac{5s}{4n}\right)^{8s}
+ \le
+ \left[
+ e(4e)^{1/4}(5/4)^8(s/n)^{8-5/4}
+ \right]^s .
+\]
+Here \(e\) in the numerical expression is the base of natural logarithms. Use the monotonicity of \((en/t)^t\) up to \(t=n\) for the second binomial bound, also when \(r=0\). At \(s/n\le1/2\) the bracket is at most \(e(4e)^{1/4}2^{5/4}(5/8)^8<1/2\). The sum over all \(s\) is strictly below one.
+\end{proof}
+
+Suppose now that \(4M>k\) and \(k\ge192\). Put
+\begin{equation}\label{eq:sizes}
+ n=\left\lceil\frac{8M}{k}\right\rceil,\qquad
+ m=\left\lfloor\frac M{8n}\right\rfloor.
+\end{equation}
+Then \(n\le12M/k\), so \(m\ge k/96-1\ge k/192\). Repeat the edges of Lemma~\ref{lem:perms} \(m\) times. Distribute the remaining \(M-8nm<8n\) edges as loops as evenly as possible. This gives precisely \(M\) edges and preserves the expansion bound
+\begin{equation}\label{eq:exp}
+ |\partial S|\ge (m/4)\min(|S|,n-|S|).
+\end{equation}
+Every vertex has both indegree and outdegree at most \(d_*=8m+8\). We will use
+\begin{equation}\label{eq:deg}
+ 4d_*\le4M/n+32\le k,\qquad nd_*/M\le 1+8n/M\le2 .
+\end{equation}
+
+\subsection{Reading the endpoint observations}
+For edge \(i\to j\) assign the first three links of its square to block \(i\) and the fourth link to block \(j\). Use the same partition at both ends. The block at a vertex uses three links per outgoing edge and one per incoming edge, so \eqref{eq:deg} verifies the required size bound. Within each block, observe every sign relative to one reference link and require all these products to equal \(+1\). These restrictions have positive probability. They identify a free sign \(\sigma_i\) at time zero and \(\tau_i\) at time \(b\). The signs are ordinary functions of the two endpoint configurations under conditioning.
+
+For edge \(a=(i,j)\), set \(p_a=\sigma_i\sigma_j\), \(q_a=\tau_i\tau_j\). Its two local sign words are \(\sigma_i u_{p_a}\) and \(\tau_i u_{q_a}\). The interior of each square can be integrated separately. The conditional weight of the pair of spin configurations is exactly
+\begin{equation}\label{eq:joint}
+ \left(\prod_a A_{p_a q_a}\right)\,
+  \exp\left\{\sum_{a=(i,j)}J_{p_a q_a}\sigma_i\tau_i\right\}.
+\end{equation}
+There is no additional multiplicity. Given the free signs there is a unique assignment to all constrained endpoint links. This explicit weight preserves the inter-end interaction of every square, including those enforcing agreement between vertices.
+
+\section{A uniform estimate for the two spin configurations}
+\subsection{Symmetrization}
+Write \(L=MJ_b\), and let
+\[
+ X_*=\frac1M\sum_{a=(i,j)}\sigma_i\tau_i,\qquad
+ V=\frac1M\sum_{a=(i,j)}\frac{J_{p_a q_a}}{J_b}\sigma_i\tau_i .
+\]
+Both quantities lie in \([-1,1]\) by \eqref{eq:pair}. Let \(\mu\) denote the normalized law \eqref{eq:joint}. Define another probability law \(\nu\) by normalizing weights
+\begin{equation}\label{eq:nu}
+ w(\sigma,\tau)=
+ \left(\prod_a\frac{A_{p_aq_a}}{A_{++}}\right)
+       \frac{\cosh(LV)}{\cosh L}.
+\end{equation}
+Flipping the entire first configuration preserves the \(A\) factors and negates \(X_*,V\). Averaging over this flip in numerator and denominator of the expectation gives
+\begin{equation}\label{eq:tilt}
+ \EE_\mu X_*=\EE_\nu\big[X_*\tanh(LV)\big].
+\end{equation}
+Simultaneous reversal of both configurations preserves \(\mu\), so each individual sign is centered with variance one. Hence \(\EE_\mu X_*\), an average of admissible correlations, is a lower bound on \(\mc_\beta(b,k,M)\). Using \(V\) itself as a trial correlation would need justification, since each coefficient in \(V\) can depend on both endpoints.
+
+\subsection{Minority fraction}
+In each configuration choose a majority sign, resolving ties by a deterministic rule. Let \(r_\sigma,r_\tau\) be the fractions of vertices differing from these signs, and write \(\delta=\EE_\nu[(r_\sigma+r_\tau)/2]\). We claim
+\begin{equation}\label{eq:delta}
+ \delta\le\exp(1-\beta m/2).
+\end{equation}
+
+Indeed the four pairs of constant configurations have \(w=1\). All weights are at most one. Since \(\cosh(LV)\le\cosh L\), the penalty \eqref{eq:cost} and expansion \eqref{eq:exp} give
+\[
+ -\log w\ \ge\ \frac{\beta m n}{2}(r_\sigma+r_\tau).
+\]
+Using natural logarithms, the entropy of \(\nu\) therefore satisfies
+\begin{equation}\label{eq:entropy}
+ H(\nu)=\log\sum w-\EE_\nu\log w
+ \ \ge\ \log4+\beta mn\delta .
+\end{equation}
+For the upper bound, encode the two majority signs and the \(2n\) indicators of disagreement with them. These data determine both configurations. Entropy is subadditive and binary entropy \(h\) is concave, so
+\[
+ H(\nu)\le \log4+2n h(\delta).
+\]
+No independence of the minority indicators is assumed. Combining this inequality with \eqref{eq:entropy} and \(h(t)\le t(1-\log t)\) proves \eqref{eq:delta} when \(\delta>0\). The remaining case is immediate.
+
+\subsection{From agreement to a measured correlation}
+Call an edge bad if at either end of the time interval at least one of its two vertices is in the minority. Denote the fraction of bad edges by \(B\). By the degree bound \eqref{eq:deg},
+\[
+ B\le\frac{2d_*n}{M}(r_\sigma+r_\tau),\qquad
+ \EE_\nu B\le8\delta .
+\]
+On every good edge one has \(p_a=q_a=+1\). Its contributions to \(V\) and \(X_*\) equal the product \(\epsilon\) of the two majority signs. Every contribution on a bad edge is bounded by one in absolute value. It follows that
+\[
+ |X_*-V|\le2B,\qquad |V-\epsilon|\le2B,\qquad V^2\ge1-4B .
+\]
+For \(|v|\le1\) and \(L\ge0\), concavity of \(\tanh\) on the positive half-line gives \(v\tanh(Lv)\ge v^2\tanh L\). Applying this in \eqref{eq:tilt} yields
+\begin{align*}
+ \EE_\mu X_*&
+ \ge \tanh L\,\EE_\nu\!\left[V^2-|X_*-V|\right]\\
+ &\ge \tanh L\,(1-6\EE_\nu B)
+ \ge \tanh L\,(1-48\delta).
+\end{align*}
+Substituting \eqref{eq:delta} and \(m\ge k/192\) gives the asserted lower bound, completing Theorem~\ref{th:main}. \(\square\)
+
+The use of the symmetrized weight in \eqref{eq:nu} is important at both ends of the volume range. It has the same four aligned weights for every \(L\). It also retains the factor \(\tanh L\) on the error term in the last display. An additive estimate alone would lose the small-volume equivalent in Corollary~\ref{cor:window}.
+
+\section{An example and finite verification}
+For \(\beta=(\log3)/2\) we have \(c=1/2\). From the three traces and their common determinant,
+\[
+ \Lambda_0=\frac{17+\sqrt{241}}{32},\qquad
+ \Lambda_1=\frac{5+\sqrt{13}}{16},\qquad \Lambda_2=\frac38 .
+\]
+Using \(z_d(+1)^2=1+\sin(2\theta_d)\), formula \eqref{eq:angle} gives
+\[
+ \lambda=\frac{2(5+\sqrt{13})}{17+\sqrt{241}},
+ \qquad C=4\,\frac{1+5/(2\sqrt{13})}{1+17/(2\sqrt{241})}.
+\]
+Numerically \(\lambda\) is about \(0.529179\) and \(C\) is about \(4.376967\). The log ratio at modest widths already distinguishes \(C\) from a count of the four modes alone.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Width \(b\)& \(J_b\) & \(J_b/\lambda^b\)\\
+\midrule
+ 2 & 1.1148080366 & 3.981028406\\
+ 4 & 0.3319375516 & 4.232985272\\
+ 8 & 0.0268855746 & 4.372200448\\
+12 & 0.0021105326 & 4.376865207\\
+16 & 0.0001655052 & 4.376964734\\
+20 & 0.0000129784 & 4.376966659\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The accompanying \texttt{evidence/endpoint.py} starts from the path law, without eigenvectors. When \(Q=\exp(2\beta)\) is integral, assign weight \(Q\) to each equal temporal pair and to each positive plaquette, and unit weight otherwise. Sum over the sixteen possible words per intermediate slice, retaining the initial and terminal words. This gives an integer matrix proportional to \(W_b\). The squared normalized-entry test in \eqref{eq:normalized} and the upper bounds in \eqref{eq:pair} and \eqref{eq:cost} reduce to integer products after squaring when needed.
+
+For \(Q=2,3,4,5,7,13,25\) and \(1\le b\le20\) the tests compared all 35,840 ordered pairs with the even antipodal value. At \(b=1\) every antipodal pair minimizes the normalized entry. At each of the other tested widths only even antipodal pairs do. These finite checks agree with Proposition~\ref{prop:allb}. A second calculation in \texttt{evidence/parity.py} independently powers the parity blocks with integer scaling. It checks the opposite-parity inequality in 10,980 cases, using 183 rational parameters \(r\) and all widths from one to sixty. It checks the stronger intermediate bound \(F>E\) at the 10,797 cases with \(b\ge2\).
+
+An additional 54 tests used small graphs built from eight cyclic permutations with multiplicities one and two, followed by one extra loop. The tests summed over 6,048 assignments of the two endpoint configurations, evaluating the product of the complete physical one-square arrays. They compared the actual weighted average of the correlations to both \(\tanh(MJ_b)\) and the lower bound \((1-6\EE_\nu B)\tanh(MJ_b)\). For this last comparison, the symmetrized law was evaluated by adding the weights at a configuration and at its first-end reversal. This directly handles ties in the majority sign. The checks used exact rational arithmetic. The displayed logarithms are numerical illustrations.
+
+\subsection{A finite volume with a certified interval}
+Take \(Q=3,\ b=20,\ M=50{,}000,\ k=24{,}576\). Here \(k<4M\), so a single endpoint block cannot enforce a common sign. The tested one-square conditions are sufficient at this particular width. The endpoint ratio from the integer summation is
+\[
+ R=\frac{W_b(e,e)}{W_b(e,-e)}
+   =\frac{191795148127439073470225}{191790169801143284295441}.
+\]
+Thus the upper bound is \((R^M-1)/(R^M+1)\). The relative error in the lower bound is at most \(48\exp(1)/3^{32}<144/3^{32}\). We obtain
+\[
+ 0.5709426972296<\mc_\beta(20,24576,50000)<0.5709426972297 .
+\]
+For an exact check put \(x=R-1>0\). Sum the first 21 terms of the binomial expansion of \((1+x)^M\), starting at degree zero. Each ratio after the degree-20 term is at most \(x(M-20)/21<1\), so a geometric tail gives an upper endpoint. The two bounds on the correlation then follow by rational comparison.
+
+\paragraph{Limits.}
+The result concerns the best attainable correlation given a permitted event. It places no lower bound on the frequency of a useful event. It leaves open the sharp conditional correlation at fixed small \(k\), the cost of imposing geometric connectivity on blocks, and the effect of interactions among adjacent spatial squares. In particular the proof relies on a product of independent squares before observation. The expanding graph is realized by the partition of the links, not by the physical geometry.
+
+\begin{thebibliography}{9}
+\bibitem{hlw} S. Hoory, N. Linial and A. Wigderson.
+\href{https://webusers.imj-prg.fr/~julien.marche/Ref_GL_GT/LinialHooryWigderson_expander_survey.pdf}{\emph{Expander graphs and their applications}}.
+Bulletin of the AMS 43 (2006), 439--561. See pp.\ 58--59 of the linked text for the permutation model.
+\bibitem{jkp} M. Jenssen, P. Keevash and W. Perkins.
+\href{https://arxiv.org/abs/1807.04804}{\emph{Algorithms for \#BIS-hard problems on expander graphs}}.
+See the discussion of the monochromatic configurations of the ferromagnetic Potts model on pp.\ 6--7.
+\bibitem{ln} B. Lemmens and R. Nussbaum.
+\href{https://arxiv.org/pdf/1304.7921\#page=9}{\emph{Birkhoff's version of Hilbert's metric and its applications in analysis}}.
+Theorem 2.9 and the subsequent matrix formula.
+\bibitem{wits} H. S. Witsenhausen.
+\href{https://doi.org/10.1137/0128010}{\emph{On sequences of pairs of dependent random variables}}.
+SIAM Journal on Applied Mathematics 28 (1975), 100--113.
+\bibitem{layers} HopperLabs Mathematics.
+\emph{Strong coupling with observations on separated slices}.
+Working companion M053-G, 21 December 2026. Section 6 gives the two-tree example.
+\end{thebibliography}
+
+\end{document}

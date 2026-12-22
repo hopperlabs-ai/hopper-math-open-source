@@ -1,0 +1,1028 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-03.md for review status.
+\newcommand{\ArticleTitle}{Quadratic Markov width of three-row grids}
+\newcommand{\RunningTitle}{Markov width of three-row grids}
+\newcommand{\SeriesLabel}{ALGEBRAIC STATISTICS  /  STRIP GRAPHS}
+\newcommand{\ArticleAbstract}{How many rows of a binary table must we be able to replace at once if we are to connect all tables with the same edge margins on a \(3\times k\) grid? We prove that the Markov width lies between \(k^2/30\) and \(Ck^2\) for an absolute constant \(C\). In our lower bound a sequence of exchanges makes an unobserved count take just two values a linear distance apart. A second sequence spreads this choice over disjoint sets of rows, so that changing it requires replacing the entire table. For the upper bound we use weighted Hamming transport to restrict how the two unobserved counts of a column can change along the grid. We lift these restrictions to integer moves by separating rare transitions from those present in sufficient multiplicity. The proofs are independent of the accompanying finite checks.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M028 \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{Two counts across a cut}
+
+Consider a row of binary answers, one answer at each site of a rectangular
+grid. We know the number of rows and how often each neighbouring pair of
+sites receives each of its four possible pairs of answers. Many different
+multisets of rows can have these same counts. How many rows must we be
+allowed to replace at a time to pass between any two such multisets?
+
+For a finite simple graph \(G\), a \emph{table} is a multiset of words in
+\(\{0,1\}^{V(G)}\). We call the number of words \(N\), the counts \(c(x)\)
+of ones at each vertex \(x\), and the counts \(c(xy)\) of joint ones on
+each edge \(xy\) the \emph{report}. They give the full binary edge
+margins. The \emph{fibre} of a report consists of all tables with that
+report. The Markov width \(\mu(G)\) is the least \(D\) such that replacing
+at most \(D\) rows at a time, preserving the report, connects every fibre.
+This is the binary graph model of Develin and Sullivant~\cite{tr:ds}.
+Their Problem~2.6 asks for a study of the grid family.
+
+\begin{theorem}\label{tr:main}
+Write \(R_k=P_3\square P_k\) for the three-row grid of length \(k\).
+There is an absolute constant \(C\) such that for every \(k\geq 2\),
+\[
+ \frac{k^2}{30} \ \leq\ \mu(R_k)\ \leq\ Ck^2 .
+\]
+\end{theorem}
+
+For comparison, a two-row grid has width at most four. It has no
+\(K_4\) minor, so this follows from Kr\'al', Norine and
+Pangr\'ac~\cite[Theorem~7]{tr:knp}. The first height allowing unbounded
+width is therefore three.
+
+Both bounds turn on what one can see in a column of three bits.
+Once its two edge margins are known, two further counts specify the
+entire column distribution. For the lower bound we use one of them to
+record a choice between two possibilities. We make the other count
+grow by one at each step in just one of the two cases. A second part
+of the grid spreads the resulting discrepancy over many disjoint sets
+of rows.
+
+For the upper bound we must control every report. An arbitrary system
+of linear constraints on two counts could double a discrepancy at
+each step. We show that the constraints arising in a three-row grid
+have a much more restricted form. We first characterize their possible
+linear parts over the reals, then construct integer moves with a
+linear bound on the number of changes at each adjacent pair of
+columns. Summed along the grid, this gives the quadratic upper bound.
+
+\section{A choice that changes every row}\label{tr:lower}
+
+\begin{proposition}\label{tr:family}
+For integers \(M\geq 2\) and \(L\geq 1\), set
+\[
+ k_0=5(M-1)+3L,\qquad N=2M(L+1).
+\]
+There is a report on \(R_{k_0}\) whose fibre splits into two nonempty
+classes. No table in one class shares a row with a table in the other.
+In particular \(\mu(R_{k_0})\geq N\).
+\end{proposition}
+
+\subsection{Exchanging one row in each direction}
+
+Write a column as \((A,B,C)\), from top to bottom. Its middle bit
+partitions the rows into groups \(B=0,1\). In each group we prescribe
+its size \(n\) and the same number \(r\) of ones for each outer bit.
+These data are exactly the vertical margins in this special case.
+If \(h\) rows in the group have both outer bits one, the counts of
+the four outer pairs in order \(00,01,10,11\) are
+\[
+ (n-2r+h,\ r-h,\ r-h,\ h).
+\]
+We call \(h\) the hidden count of that group.
+
+For each \(1\leq m<M\) put \(P=N-2m-2\), so \(P\geq 2\).
+Use two kinds of columns with the following data.
+\[
+\begin{array}{c@{\qquad}cc}
+ \toprule
+ & B=0\quad(n,r)& B=1\quad(n,r)\\
+ \midrule
+ H_m &(2m+P,m)&(2,1)\\
+ K_m &(2m,m)&(2+P,1)\\
+ \bottomrule
+\end{array}
+\]
+Write \(x,y\) for the respective hidden counts of groups zero and one.
+Thus \(0\leq x\leq m\) and \(y\in\{0,1\}\). The only difference between
+the two kinds of column at given \(x,y\) is the location of \(P\)
+extra copies of \(00\).
+
+The first part of the grid consists of stages of five columns each,
+in increasing order of \(m\). Their pattern is
+\[
+ H_m,\quad H'_m,\quad K_m,\quad K'_m,\quad R^{*}_m .
+\]
+A prime repeats the vertical margins. We specify the horizontal
+edges by their joint counts. In particular a copy \(p=q\) is imposed
+by \(c(pq)=c(p)=c(q)\), and \(p\leq q\) by \(c(pq)=c(p)\).
+Both implications hold on each individual row.
+
+Between either unprimed column and its primed copy, copy both outer
+bits and require \(c(BB')=c(B)-1\). One row leaves each group and
+one enters. The outer pairs on these two rows must agree, because
+the number of ones of each outer bit in each group is unchanged.
+Thus both hidden counts are preserved. Such a transition is possible
+if and only if the two groups share an outer pair.
+
+At \(H_m\), when \(y=0\) the second group consists of \(01,10\),
+and a common pair exists exactly when \(x<m\). When \(y=1\), both
+groups contain \(00\). At \(K_m\), when \(y=1\) the second group
+contains only \(00,11\), so a common pair exists exactly when \(x>0\).
+When \(y=0\) there is always a common pair, since the second group
+contains \(00,01,10\) and the first contains at least one of these.
+
+From \(H'_m\) to \(K_m\) copy the outer bits and impose \(B\leq B'\).
+All \(P\) rows entering group one have pair \(00\), since its counts
+of outer ones are unchanged. There are at least \(P\) such rows in
+group zero. The hidden counts therefore pass unchanged through the
+first four columns of the stage, subject to exactly the two tests
+\[
+ \boxed{\quad y\leq x\leq m-1+y .\quad}
+\]
+In particular \(x=0\) forces \(y=0\) and \(x=m\) forces \(y=1\).
+Both tests matter. At \(m=1\) the first exchange alone admits
+\((x,y)=(0,1)\), and the second alone admits \((1,0)\).
+
+\subsection{Increasing the discrepancy}
+
+For \(m<M-1\), copy the outer bits from \(K'_m\) to \(R^{*}_m\).
+Require the new group one to consist of two rows from the old
+group one, both with pair \(00\). This uses the new vertical counts
+\(c(B')=2\), \(c(A'B')=c(B'C')=0\) and the horizontal count
+\(c(BB')=2\). There are at least \(P\) choices of rows with the
+required pair in the old group one. The new group zero now contains
+all \(m+1\) ones of each outer bit and has hidden count \(x+y\).
+
+From \(R^{*}_m\) to \(H_{m+1}\) keep the middle bit fixed and impose
+\(A\leq A'\), \(C\leq C'\). The counts in group zero force both
+outer bits there to be unchanged. On the two blank rows of group one
+choose one occurrence of each outer bit. The two occurrences may
+coincide or be distinct. Thus the next stage starts with
+\(x_{\rm new}=x+y\) and a fresh choice of its second hidden count.
+
+At \(m=1\) the two tests force \(x=y=\sigma\) for some
+\(\sigma\in\{0,1\}\). Induction gives
+\[
+ x=m\sigma,\qquad y=\sigma
+\]
+at every stage. All the transitions described above can be realized
+for either value of \(\sigma\), by the indicated choices of rows.
+
+\subsection{Passing the choice to a sequence of thresholds}
+
+At the last stage \(m=M-1\), again copy the outer bits to
+\(R^{*}_m\). This time the new middle bit \(a_0\) has count \(2M\).
+Require \(c(Ba_0)=2\) and both new vertical joint counts to be \(M\).
+Thus the marked rows \(a_0=1\) include the entire old group zero,
+two rows of the old group one and every outer one. This is feasible.
+Take \(01,10\) from group one if \(y=0\), and \(00,11\) if \(y=1\).
+The total number of rows with both outer bits one is \(x+y=M\sigma\).
+
+The next column is \((v,a_0,x_0)\), with the middle and bottom bits
+copied. Require the previous top bit to be at most \(v\), and impose
+\[
+ c(v)=M(L+1),\qquad c(va_0)=M .
+\]
+The top bit stays unchanged on the marked rows. On the other \(2ML\)
+rows, choose \(ML\) new ones. All bottom ones are marked, so
+\[
+ c(x_0)=M,\qquad c(vx_0)=M\sigma .
+\]
+The latter count is hidden. This column begins the last \(3L\)
+columns of the grid.
+
+For \(0\leq i<L\), concatenate the blocks
+\[
+ \begin{array}{ccc}
+ v&v&v\\
+ a_i&b_i&b_i\\
+ x_i&x_i&x_{i+1}
+ \end{array}.
+\]
+Adjacent repetitions are copies, including those across successive
+blocks. To specify every remaining edge count, take \(M\) copies of
+each threshold \(j=1,\ldots,2L+2\) and assign the bits
+\[
+ \begin{aligned}
+ x_i&=[j\leq 2i+1],& a_i&=[j\leq 2i+2],\\
+ b_i&=[j\in\{2i+2,2i+3\}],&
+ v&=\begin{cases}\sigma&j\ \text{odd},\\1-\sigma&j\ \text{even}.\end{cases}
+ \end{aligned}
+\]
+The formula for \(x_i\) includes \(x_L\). The first column has exactly
+the state counts obtained above. At \(a_0=1\), the two groups of \(M\)
+rows are distinguished by \(x_0\), and their top bits are forced by
+\(c(vx_0)=M\sigma\) and \(c(va_0)=M\). At \(a_0=0\), the bottom bit is
+zero and there are \(ML\) copies of each top bit. Matching rows within
+each first-column state therefore completes both choices. The reported
+counts are independent of \(\sigma\), since the only affected edges
+are copies of \(v\) or have counts
+\[
+ c(va_i)=M(i+1),\qquad c(vb_i)=M .
+\]
+
+Now take any table in the fibre. The edges in block \(i\) force
+\(x_i\leq x_{i+1}\), \(b_i\leq x_{i+1}\), \(x_i b_i=0\) and
+\(c(x_{i+1})=c(x_i)+c(b_i)\). Hence \(b_i=x_{i+1}-x_i\).
+Also \(x_i\leq a_i\) and \(c(a_i)=c(x_i)+c(a_i b_i)\), so the
+disjoint events \(x_i=1\) and \(a_i b_i=1\) exhaust \(a_i=1\).
+It follows that \(x_i\leq a_i\leq x_{i+1}\).
+
+The sequence \(x_0,a_0,x_1,a_1,\ldots,x_L\) on each row is therefore
+nondecreasing. Its counts run from \(M\) to \((2L+1)M\) in increments
+of \(M\), so every threshold \(j\) occurs exactly \(M\) times,
+including the all-zero case. Let \(t_j\) count rows of threshold
+\(j\) with \(v=1\). Differences between successive even prefix sums
+\(c(va_i)\), with endpoints zero and \(c(v)\), give
+\(t_{2i-1}+t_{2i}=M\) for \(1\leq i\leq L+1\). The counts \(c(vb_i)\)
+give \(t_{2i}+t_{2i+1}=M\) for \(1\leq i\leq L\).
+Since \(t_1=M\sigma\), all odd thresholds have \(v=\sigma\) on
+every row and all even thresholds have \(v=1-\sigma\).
+
+A single row thus determines \(\sigma\). Both classes are nonempty,
+and a path between them must replace all \(N\) rows in some step.
+This proves Proposition~\ref{tr:family}.\hfill\(\square\)
+
+For \(k\geq10\) take
+\[
+ M=1+\lfloor k/10\rfloor,\qquad
+ L=\left\lfloor\frac{k-5(M-1)}{3}\right\rfloor .
+\]
+Then \(k_0\leq k\), \(M>k/10\), and \(L+1>k/6\). Fix any unused
+columns to zero by their singleton counts. This gives
+\(\mu(R_k)\geq k^2/30\). For \(k=8,9\) use \(M=2,L=1\).
+For \(2\leq k\leq7\) the bound follows from \(\mu(R_k)\geq2\).
+Indeed two nonadjacent sites with one occurrence each in two rows,
+and all other entries zero, admit two distinct tables, and a
+one-row move cannot change a table.
+
+\section{From whole rows to adjacent columns}\label{tr:lift}
+
+A column state is \(s=(A,B,C)\in\{0,1\}^3\).
+In addition to the observed \(AB\) and \(BC\) margins, keep
+\[
+ h_b=\#\{A=C=1,\ B=b\},\qquad b=0,1 .
+\]
+At each value of \(B\), one entry of the two-by-two table of \(A,C\)
+and its margins determine every entry. Hence the two hidden counts
+and the report determine the eight state counts of a column.
+
+Call a pair of consecutive columns a \emph{tile}. For states
+\(s=(A,B,C)\), \(t=(D,E,F)\), let \(M\) be the \(18\times64\)
+matrix with one column for each transition \((s,t)\), given by
+\[
+ \begin{aligned}
+ M_{s,t}^{\mathsf T}=\big(&1,A,B,C,D,E,F,AB,BC,DE,EF,AD,BE,CF,\\
+ &AC(1-B),ACB,DF(1-E),DFE\big),
+ \end{aligned}
+\]
+where the line break separates the fourteen observed coordinates from
+the four hidden ones. Denote by \(J(u,w)\) the vector consisting of
+fourteen zeros followed by the two-vectors \(u,w\).
+A tile table lists the nonnegative integer multiplicities of its 64
+transitions.
+
+\begin{lemma}[Lifting changes]\label{tr:lifting}
+Suppose a table has tile counts \(T_i\), \(1\leq i<k\). Let \(m_i\)
+be signed integer vectors with \(T_i+m_i\geq0\) and
+\[
+ M m_i=J(d_i,d_{i+1})\qquad(1\leq i<k)
+\]
+for a common list of two-vectors \(d_j\).
+One move of degree at most \(\sum_i\|m_i^-\|_1\) realizes all these
+changes. Two tables with identical tile counts are connected by moves
+of degree at most two.
+\end{lemma}
+
+\begin{proof}
+For every requested removal in every tile, select a corresponding row
+of the current table. Within each tile use distinct copies. Take the
+union over the tiles, counting a particular copy only once. The selected
+subtable covers all requested removals. After adding \(m_i\) to its tile
+counts, those counts remain nonnegative and agree on the full distribution
+of each shared column. Indeed the observed changes are zero and the
+hidden changes agree there. Match copies of each shared state separately
+from left to right to build replacement rows. This proves the degree
+bound without requiring the negative parts themselves to agree at a
+shared column.
+
+For the second assertion, build one desired row at a time. Starting with
+its first transition, extend its prefix using a row with the desired next
+transition by swapping suffixes at their common state. These swaps
+preserve every tile count. Freeze that completed row and repeat.
+\end{proof}
+
+\section{Which directions can pass through a tile?}\label{tr:local}
+
+Let \(Q\) be the real cone generated by the columns of \(M\). For any
+face \(H\) of \(Q\), including \(Q\) itself, put
+\[
+ W_H=\{(u,w): J(u,w)\in\operatorname{span}H\}.
+\]
+Throughout the proof the allowed linear forms on a two-vector \(z\) are
+\[
+ z_0,\qquad z_1,\qquad z_0+z_1,\qquad z_0-z_1
+\]
+and their negatives.
+
+\begin{lemma}[Local directions]\label{tr:locallemma}
+After possibly interchanging the two coordinates of \(w\) and changing
+their common sign, \(W_H\) is specified by setting some coordinates
+to zero and imposing one of the following options.
+\begin{enumerate}
+\item No further condition.
+\item The identification \(w=u\).
+\item One equation \(\ell(w-u)=0\), with \(\ell\) an allowed form.
+\end{enumerate}
+\end{lemma}
+
+The proof occupies this section. Both exact equality of the described
+spaces and the restricted list of coefficients will matter.
+
+\subsection{A potential on the three-dimensional cube}
+
+A supporting functional of \(H\), evaluated on the transition \((s,t)\),
+has the form
+\[
+ \alpha(s)+\beta(t)+d(s,t)\geq0
+\]
+where \(d\) is a Hamming distance with nonnegative weights. Indeed the
+only cross terms are \(AD,BE,CF\). Flip destination bits independently
+to make their coefficients nonpositive and use
+\(2xy=x+y-|x-y|\). This transformation preserves zero changes of the
+observed margins. In the hidden changes, flipping either \(D\) or \(F\)
+negates both entries of \(w\), and flipping \(E\) interchanges them.
+
+Let \(S,T\) be the incident source and destination states of the zero
+transitions. Set
+\[
+ U(r)=\min_t\bigl(d(r,t)+\beta(t)\bigr).
+\]
+The triangle inequality gives \(|U(s)-U(t)|\leq d(s,t)\), also for
+zero weights. On \(S\), \(U=-\alpha\), by the supporting inequality
+and an incident zero. On \(T\), \(U=\beta\). In fact \(U(t)\leq\beta(t)\)
+and an arriving zero gives the reverse inequality by the Lipschitz bound.
+Thus the transitions on the face are exactly
+\[
+ (s,t)\in S\times T,\qquad U(s)-U(t)=d(s,t).
+ \tag{1}\label{tr:tight}
+\]
+A shortest path flipping the differing bits one by one in any order
+consists entirely of tight edges whenever \eqref{tr:tight} holds.
+
+Call a slice \(b\) active at the source when all four states with
+\(B=b\) occur in \(S\), and similarly at the destination. An inactive
+slice has zero hidden variation since it lacks a cell of the two-by-two
+table with fixed margins. Each slice active at both ends contributes the
+diagonal direction \((e_b,e_b)\) to \(W_H\). Use alternating signs on
+the four identity transitions in that slice. Their observed changes
+all vanish.
+
+Expand the potential uniquely as
+\[
+ U(A,b,C)=t_b+p_b A+q_b C+\eta_b AC .
+\]
+The signed combinations of tight transitions with zero observed change
+all satisfy
+\[
+ \eta\cdot(w-u)=0 .\tag{2}\label{tr:conserve}
+\]
+Indeed the sum of distances is fixed by the horizontal margins, and
+the remaining terms on each side are observed.
+
+\subsection{Nonzero mixed differences of unequal magnitudes}
+
+Suppose \(\eta_0\eta_1\ne0\) and
+\(|\eta_0|\ne|\eta_1|\). We prove \(w=u\).
+Route a signed combination as above along shortest bit-flip paths.
+For each bit the signed totals of flips in each of the two orientations
+vanish separately, by the fixed horizontal margins. We count an increase
+positively in the net flow of a bit. Changes of functions of a state
+telescope along each path. The three weights are positive here. A zero
+outer weight would force both mixed differences to vanish, and a zero
+middle weight would make them equal.
+
+If both \(\eta_b\) are positive, a tight increasing \(A\) flip can occur
+only at \(C=0\) and a tight decreasing one only at \(C=1\). Indeed
+the increasing potential difference \(p_b+\eta_b C\) is strictly
+increasing in \(C\) and lies between the two signed weight bounds.
+For negative mixed differences the two roles reverse. The same applies
+to \(C\) flips. Hence for equal signs the total change of \(AC\)
+is zero. Together with \eqref{tr:conserve} this gives \(w=u\).
+
+For opposite signs, interchange the two slices if necessary and let
+\(\eta_0=P\), \(\eta_1=-R\), with \(P,R>0\), \(P\ne R\).
+Write \(f_A\) for the net increase of \(A\) in slice 1. In a fixed
+orientation there is at most one tight \(A\) edge per slice. Nonzero
+flow in that orientation must therefore use both slices, with equal
+saturated gradients. The two possibilities are as follows.
+\[
+\begin{array}{c c c c}
+ \toprule
+ p_1-p_0 & C\text{ in slice }0 & C\text{ in slice }1 &
+ \text{contribution to }w-u\\
+ \midrule
+ P&1&0&(-f_A,0)\\
+ R&0&1&(0,f_A)\\
+ \bottomrule
+\end{array}
+\]
+For example the first line uses \(p_0+P=p_1\). The two lines cannot
+coexist. Zero \(f_A\) therefore contributes zero.
+The same conclusions hold for \(C\) flips, using \(q\) and \(f_C\).
+
+Let \(g_{ac}\) be the net increase of \(B\) with \((A,C)=(a,c)\).
+The flows sum to zero and have separate zero sums at each saturation
+extreme. Preservation of \(AB,BC\) gives
+\[
+ \sum_{a,c}a g_{ac}=-f_A,\qquad \sum_{a,c}c g_{ac}=-f_C .
+\]
+Their contribution to \(w-u\) is \((-g_{11},g_{11})\).
+Writing \(D'=p_1-p_0\), \(E'=q_1-q_0\), the four increasing
+\(B\) gradients, up to a common constant and in order \(00,10,01,11\),
+are
+\[
+ 0,\quad D',\quad E',\quad D'+E'-P-R .
+\]
+Only repeated extremes can carry nonzero net flow.
+
+If \(f_A=f_C=0\), equation~\eqref{tr:conserve} now forces zero hidden
+change across the tile. Indeed the only possible contribution is
+\((-g_{11},g_{11})\), whose product with \((P,-R)\) is
+\(-(P+R)g_{11}\). If just \(f_A\ne0\), then \(D'\in\{P,R\}\).
+The gradients within \(c=0\) differ by \(D'\), those within \(c=1\)
+by \(P+R-D'\). The flows in each pair sum to zero. Any nonzero pair
+must occupy both saturation extremes, and the separate orientation sums
+then require another such pair. The two differences would be equal,
+contrary to \(P\ne R\). The argument for just \(f_C\ne0\) is symmetric.
+
+Finally suppose both are nonzero. Then \(D',E'\in\{P,R\}\).
+For \(D'=E'\) the only repeated gradient occurs at \(10,01\), so
+\(g_{11}=0\) and \(f_A+f_C=0\). The two outer contributions cancel, since the same row of the
+preceding slope table applies to both and \(f_A=-f_C\).
+For the assertion about repetitions, the two equal gradients are
+\(D'\) and the other two are \(0,2D'-P-R\). The last number is
+\(P-R\) or \(R-P\). It is nonzero and differs from \(D'\).
+For \(D'\ne E'\) the only repetition is at \(00,11\), so
+\(f_A=f_C=-g_{11}\) and all three contributions cancel.
+This proves \(w=u\). The common active diagonal directions show that
+the resulting restricted diagonal is the entire space.
+
+\subsection{The other nonzero mixed differences}
+
+If \(\eta\ne0\) in the remaining cases, it is proportional to an allowed
+form. After deleting the inactive coordinates, \(W_H\) contains the
+common active diagonal directions and is contained in
+\eqref{tr:conserve}. When both ends have both slices active, these two
+bounds have dimensions two and three. When one end has both and the
+other just one, the dimensions are one and two. In either case the
+space is one of the bounds. If both ends have just the same active
+slice, the diagonal and the unrestricted plane are the only options.
+For disjoint active slices there are at most two free coordinates, and
+when there are two the equation is nontrivial. If only one end is
+active, the same observation applies. This proves the claimed list
+for nonzero \(\eta\).
+
+\subsection{Zero mixed differences}
+
+Now \(\eta=0\). For fixed \(B=b,E=e\), maximization of
+\(U(s)-U(t)-d(s,t)\) separates into two independent maximizations
+over the outer bit pairs. Tightness requires each pair to maximize
+its own term, since the whole expression is nonpositive on all pairs
+of states. For the \(A,D\) pair the expression is
+\[
+ p_b A-p_e D-\rho |A-D|,\qquad |p_b|,|p_e|\leq\rho ,
+\]
+where \(\rho\) is the first Hamming weight. If \(p_b>p_e\), only
+\(A=D=1\) maximizes it. If \(p_b<p_e\), only \(A=D=0\) does.
+For equal slopes both identities maximize it, and an off-diagonal
+choice is possible precisely at the corresponding saturation bound.
+The same description applies to \(C,F\) with slopes \(q\).
+
+It is enough to derive zero-coordinate conditions and any number of
+linear equations with coefficients \(0,1,-1\). Indeed the presence of
+\((e_b,e_b)\) at every common active slice forces opposite coefficients
+there. At a slice active at only one end the coefficient of the zero
+coordinate can be chosen freely. Thus each nontrivial equation can be
+written \(\ell(w-u)=0\), and two independent forms impose \(w=u\).
+
+\paragraph{A constant outer slope allowing a flip.}
+Suppose \(q_0=q_1\) and an off-diagonal \(C,F\) choice is allowed
+among the maximizers. Then the maximizing pairs in these two bits
+are independent of all the other bits. For each active source slice
+we can realize a unit change of its hidden count, keeping all destination
+counts fixed and changing at most the observed product \(CF\).
+
+To see this, fix \(A\) in that slice. The two states with \(C=0,1\)
+have a common destination in \(T\). If both directions of flip are
+allowed this follows from a transition of either state. If just one
+direction is allowed, take a transition of the state that can only
+continue by identity in \(C\). It supplies a destination also available
+to the other state. In both cases \eqref{tr:tight} guarantees the proposed
+transition is on the face. Move one unit between these two transitions
+as a signed variation, increasing \(C\) for \(A=1\) and decreasing it
+for \(A=0\). The combined variation changes the desired count by one.
+Its change of \(CF\) is the difference of two bits and so is \(0\)
+or \(\pm1\).
+
+Reversing the construction gives the same result for every active
+destination coordinate. Combining these signed variations realizes at
+least the kernel of one equation with coefficients \(0,1,-1\), the
+equation that their total \(CF\) change be zero. The space is therefore
+that kernel or the full active space. The case of a constant \(p\)
+allowing a flip is symmetric.
+
+\paragraph{Two varying outer slopes.}
+Suppose \(p_0\ne p_1\) and \(q_0\ne q_1\). When \(B\ne E\) both
+outer pairs are pinned to a single choice. The signed multiplicity of
+that transition vanishes because the \(BE\) margin is fixed. In each
+remaining slice \(B=E=b\), the margins of \(A,D\) are now fixed
+separately. At least one of the two off-diagonal entries of this
+two-by-two table is forbidden, since the first weight is positive.
+Thus its four entries are fixed. The same holds for \(C,F\).
+Consequently the two slices can be varied independently. Within each
+slice the possibilities are a common diagonal or a full plane when
+both ends are active, and a free or zero coordinate when just one is
+active. Together these have the required form.
+
+\paragraph{No outer flips.}
+If both outer slopes are constant and neither permits a flip,
+\(A=D\) and \(C=F\). The sum of the two hidden counts is preserved.
+The same dimension argument as for \eqref{tr:conserve} applies.
+
+\paragraph{One varying slope and one copied bit.}
+It remains to take \(p_0\ne p_1\) and \(C=F\), or its transpose.
+The total signed change on each transition \((A,B)\longrightarrow(D,E)\),
+summed over \(C\), is zero. For \(B\ne E\) this follows from the pinned
+\(A,D\) pair and the fixed \(BE\) margin. In each \(B=E\) slice the
+\(AD\) table then has zero margin changes and at least one forbidden
+cell, as above.
+
+Form a bipartite graph on source pairs \((A,B)\) and destination pairs
+\((D,E)\). Use an edge exactly when that transition is allowed at
+\emph{both} values of the copied bit. The changes on the \(C=1\) layer
+form a signed flow on these edges, while the \(C=0\) layer must take
+its negative. For a given \(b\), the two row sums at \(A=0,1\)
+are \(-u_b,u_b\). The two column sums for each \(e\) are
+\(-w_e,w_e\). Conversely any such signed flow and its negative realize
+the prescribed hidden variations, since the copied bit and all observed
+margins are preserved.
+
+Existence is equivalent to equality of the specified source and
+destination sums on each connected component. Necessity follows by
+summing, and sufficiency by solving from the leaves of a spanning tree
+with zero flow on the other edges. Each component equation has
+coefficients \(0,1,-1\), since the two occurrences of any one variable
+have opposite signs. This finishes the proof of
+Lemma~\ref{tr:locallemma}.\hfill\(\square\)
+
+\section{Propagation along a path}\label{tr:path}
+
+The next lemma isolates the role of the linear order on the columns.
+Consider \(k\) two-vectors \(d_1,\ldots,d_k\). Impose on each adjacent
+pair one of the systems in Lemma~\ref{tr:locallemma}, allowing the
+indicated permutations and signs. Additional single coordinates may
+be set to zero anywhere. Use exactly these normalized equations when
+measuring right-hand sides.
+
+\begin{lemma}[Path estimates]\label{tr:estimates}
+Suppose the homogeneous solution space has dimension one. It has a
+nonzero integral generator whose entries have absolute value at most
+two. If instead the homogeneous space is zero, any consistent choice
+of right-hand sides gives a solution whose largest absolute entry is
+bounded by an absolute constant times the sum of the absolute
+right-hand sides.
+\end{lemma}
+
+\begin{proof}
+Collapse each maximal run of identifications
+\(d_{i+1}=\pm P_i d_i\) to one vector, where \(P_i\) is a permutation
+matrix. With right-hand sides this amounts to a signed permutation
+and a translation at each position. The size of every translation
+in a run is bounded by the sum of the absolute errors on its
+identifications. By consistency retain only one equation for each
+specified coordinate of a collapsed vector. Each run meets at most
+two outside links and retains at most two coordinate equations.
+The new total absolute error is therefore bounded by a constant times
+the old one. Between neighbouring collapsed vectors there is now at
+most one scalar equation equating two allowed forms up to an error.
+
+For dimension one, consider a nonzero homogeneous solution.
+Its nonzero nodes must form one interval connected by scalar links.
+Segments separated by a zero node or a missing link could otherwise be
+varied independently. Take equations against zero neighbours as local
+conditions at the interval ends. For an interval of \(r\) nonzero nodes,
+each node retains at least one local dimension, and the \(r-1\) internal
+links must reduce the total to one. Thus every node retains exactly
+one local dimension. Interior nodes lie on coordinate lines. At the
+two ends a diagonal line is also possible.
+
+In primitive coordinates on these lines, a link must have nonzero
+coefficients on both sides, since vanishing on one side would force
+vanishing on both and leave independent variations. The coefficients
+have absolute value one except that an interval end on a diagonal can
+give two. Set all interior scalar magnitudes to two and choose the
+endpoint magnitudes and signs accordingly. They are one or two. For
+two adjacent endpoints the single ratio is \(1,2\) or \(1/2\) in
+absolute value, and for a single node take a primitive vector on its
+line. This proves the first assertion.
+
+Now suppose the homogeneous solution is zero. Fix and remove nodes
+with both coordinates specified and split at missing links. In each
+remaining \(r\)-node piece, there are at most \(r-1\) internal links
+and two equations from removed neighbours. Each node has at least one
+free coordinate. Full rank implies there can be at most one node with
+two free coordinates. Call it \(z\) if it exists.
+
+Substitute all specified coordinates. In each scalar link between
+one-coordinate nodes, the coefficients belong to \(\{0,1,-1\}\).
+If both are nonzero, the link transports a scalar up to a sign and
+addition of the local error. Group the one-coordinate nodes into
+maximal runs joined by such links. Each run must have a further
+equation fixing its scale, either at a single node or at an edge
+to \(z\). Otherwise the homogeneous system would have a free
+parameter. It follows by substitution along the run that each scalar
+is an allowed form of \(z\), or zero, plus an error bounded by a
+constant times the sum of the absolute right-hand sides.
+If \(z\) exists, the remaining equations after substitution determine
+it uniquely. Their coefficients are bounded integers, each equation
+having involved at most two nodes before substitution. Two independent
+equations therefore give an inverse of bounded norm by the nonzero
+integer determinant. This bounds \(z\) and hence every variable.
+Undoing the identifications preserves the stated estimate.
+
+Here is one numerical bound, useful for seeing that the constant
+does not depend on the length. Let \(E\) be the original total
+absolute error. Each run of identifications contributes its translation
+to at most two outside links and two retained coordinates, each time
+at most its own sum of absolute errors. Thus the contracted system
+has total at most \(5E\). Substituting all fixed coordinates costs
+at most two further uses per entry, giving \(B=15E\) as a bound.
+Use one anchor equation per scalar run. Following it along the run
+uses each link at most once, giving a scalar error at most \(B\)
+and a coefficient of each component of \(z\) of magnitude at most
+one. Each remaining equation has right side of magnitude at most
+\(3B\), and coefficients of magnitude at most two. Two independent
+rows have integer determinant of absolute value at least one, so
+their inverse has maximum absolute row sum at most four. Hence
+\(\|z\|_\infty\le12B\) when \(z\) occurs. Every reconstructed scalar
+has magnitude at most \(25B\). Adding the original translations
+costs at most \(E\), so \(400E\) suffices in all cases.
+\end{proof}
+
+\section{From real directions to integral moves}\label{tr:integer}
+
+A direction in a real vector space need not give an admissible integer
+move. A proposed move may also need a transition absent from the current
+table. We separate two situations. Transitions available in large enough
+multiplicity support a uniformly bounded step. The remaining transitions
+are charged individually, and the path estimate limits the effect of
+the resulting errors.
+
+For a subset \(I\) of the 64 transition patterns define the rational
+polyhedral cone
+\[
+ Q_I=Q+\operatorname{span}\{M_r:r\in I\},
+\]
+where \(M_r\) denotes column \(r\) of \(M\). This allows signed changes
+on \(I\) and only nonnegative changes elsewhere. Each face of \(Q_I\)
+has the span of some face of \(Q\). Indeed its supporting functional
+is nonnegative on \(Q\) and vanishes on the added span. Its zero face
+on \(Q\) contains every generator of the added span.
+
+Choose a positive integer \(D\) as follows. For every subset \(I\)
+and every integral pair \((u,w)\) with entries of absolute value at
+most two and \(J(u,w)\in Q_I\), fix a rational expression for
+\(J(u,w)\) in the columns of \(M\), with negative coefficients
+allowed only on \(I\). Such expressions exist by rational linear
+algebra, for example by replacing signed coefficients by differences
+of two nonnegative ones and choosing independent generators.
+There are finitely many expressions. Take \(D\) to clear all
+denominators and let \(K\geq1\) bound the absolute values of all
+resulting integer coefficients. Both are absolute constants.
+
+\begin{proposition}[An integral step or a small discrepancy]\label{tr:step}
+Let \(X,X^*\) have the same report and let \(\Delta_j\) be the hidden
+counts of column \(j\) in \(X^*\) minus those in \(X\).
+Either a move of degree \(O(k)\) decreases
+\(\sum_j\|\Delta_j\|_1\) strictly, or
+\(\max_j\|\Delta_j\|_\infty=O(k)\).
+All implied constants are independent of the report.
+\end{proposition}
+
+\begin{proof}
+In tile \(i\), let \(I_i\) consist of the patterns occurring at least
+\(K\) times in \(X\). Consider a cone of hidden displacements
+\(d=(d_1,\ldots,d_k)\) together with nonnegative auxiliary variables
+collectively denoted by \(z\). Use the following constraints.
+\begin{enumerate}
+\item Each component of \(d\) has the weak sign of its corresponding
+component of \(\Delta\), and is zero if that component is zero.
+\item For every component with \(0<|\Delta_{j,b}|\leq2D\), impose
+\(d_{j,b}=\operatorname{sgn}(\Delta_{j,b})\,z_{j,b}^{\,*}\)
+with its own nonnegative variable.
+\item For tile \(i\) introduce a nonnegative vector \(z_i\) on the
+patterns outside \(I_i\), extended by zero on \(I_i\). Require
+\[
+ J(d_i,d_{i+1})+M z_i\in Q_{I_i}.
+\]
+\end{enumerate}
+These homogeneous conditions form a pointed polyhedral cone, since all
+variables have specified weak signs. The actual displacement \(d=\Delta\)
+is feasible with \(\|z\|_1=O(k)\). Use the absolute small discrepancies
+in the second condition, and the current tile counts outside \(I_i\)
+in the third. The displayed vector becomes the target tile vector minus
+the contribution of the current patterns in \(I_i\). Each tile uses
+at most \(64K\) total auxiliary mass.
+
+Consider a nonzero point on an extreme ray. With \(z\) fixed, impose
+the tight sign equalities and require the tile images to lie in the
+linear spans of their minimal faces in \(Q_{I_i}\). The homogeneous
+equations for \(d\) are precisely of the types in
+Lemma~\ref{tr:estimates}. Moreover their normalized right-hand sides
+have total absolute value \(O(\|z\|_1)\). To see this in a tile,
+write the linear equations for its face span and substitute
+\(J(d_i,d_{i+1})+M z_i\). The normalized equations for its homogeneous
+kernel can be obtained as fixed linear combinations of these equations,
+since their row spaces agree. The coefficients multiplying \(z_i\)
+are uniformly bounded, as the faces and sets \(I_i\) range over finite
+lists. Tight sign conditions and the second condition above give
+only single-coordinate equations.
+
+If \(z\ne0\), the homogeneous kernel in \(d\) must be zero. Otherwise
+a nonzero variation with \(z\) fixed would perturb the ray in both
+directions, contrary to extremality. Such small perturbations are
+valid since a point lies in the relative interior of its minimal face
+and all other inequalities have slack. It follows that
+\[
+ \max_j\|d_j\|_\infty \leq C_0\|z\|_1
+ \tag{3}\label{tr:ray}
+\]
+for an absolute \(C_0\). One coarse explicit choice is
+\[
+ C_0=400(1+6\cdot4\cdot24\cdot18\,(17!)^4).
+\]
+Indeed the span of a proper tile face has a basis of columns of
+rank at most 17. Use a nonsingular minor to express all other rows
+in terms of pivot rows. Clearing its determinant gives annihilating
+equations with coefficients at most \(B_0=17!\), by expansion of
+zero--one minors (including the rank-zero case). Restrict these
+equations to the four hidden entries. Each required normalized
+row, with coefficients of absolute value at most one, is a linear
+combination of at most four independent restrictions with multipliers
+at most \(24B_0^3\) by Cramer's rule. Each original equation applied
+to \(M z_i\) costs at most \(18B_0\|z_i\|_1\). There are at most six
+normalized rows per tile. The full span adds none. The remaining
+single-coordinate errors cost at most their own auxiliary mass.
+Now apply the preceding path estimate.
+If \(z=0\), the same argument allows only the one-dimensional radial
+kernel, which contains \(d\) itself. Lemma~\ref{tr:estimates} gives
+an integral direction on that ray with entries of absolute value at
+most two.
+
+If any nonzero ray with \(z=0\) exists, multiply its small integral
+direction by \(D\). It vanishes at every small discrepancy, has the
+required signs and cannot overshoot the remaining discrepancies. For
+each tile, the fixed integer expressions give a change with negative
+entries only on \(I_i\), each of magnitude at most \(K\). The current
+tile counts cover them. Lemma~\ref{tr:lifting} gives one move of
+degree at most \(64K(k-1)\), decreasing the integer distance strictly.
+
+Otherwise express the actual displacement and its chosen auxiliaries
+as a nonnegative combination of extreme rays. This uses the elementary
+generation theorem for pointed polyhedral cones, or equivalently the
+vertices of a bounded section obtained by setting the sum of the
+sign-adjusted coordinates equal to one. Since the auxiliary variables
+are nonnegative, their one-norms add. Summing
+\eqref{tr:ray} gives the asserted \(O(k)\) bound.
+\end{proof}
+
+\subsection{Completing the path}
+
+Iterate Proposition~\ref{tr:step}. The distance is a nonnegative integer,
+so after finitely many decreases we have
+\(\max_j\|\Delta_j\|_\infty=O(k)\).
+
+We use the following elementary finiteness fact. For a fixed integer
+matrix, every integer kernel vector is a sum of integer kernel vectors
+of uniformly bounded norm, each having the same weak coordinate signs
+as the original vector and zero wherever it vanishes.
+Indeed in each orthant the absolute values of the nonzero minimal vectors
+under componentwise order form a finite set by Dickson's lemma.
+For completeness, in any infinite sequence of nonnegative integers
+there is an infinite nondecreasing subsequence, by taking repetitions
+of a value or choosing successively larger terms. Applying this in each
+of finitely many coordinates rules out an infinite antichain. Repeatedly
+subtract a dominated minimal vector in the same orthant to obtain the
+claimed decomposition.
+
+For each tile let \(m\) be target minus current transition counts and
+\(q=(\Delta_i,\Delta_{i+1})\). The integer pair \((m,q)\) is in the
+kernel of the fixed matrix \([M\mid -J]\). Use the preceding decomposition
+and retain just the pieces with nonzero hidden part. There are at most
+\(\|q\|_1\) such pieces by agreement of signs. Their sum realizes the
+desired hidden change, and its negative entries in the transition
+coordinates are covered by the current counts. This costs \(O(k)\)
+removals per tile. Lemma~\ref{tr:lifting} therefore realizes all the
+target hidden counts in one move of degree \(O(k^2)\).
+
+The remaining tile differences belong to the kernel of \(M\) separately.
+Decompose them with the same finiteness fact and lift each bounded piece
+in its own tile, with zero changes elsewhere. The signs ensure that
+every removal remains available. After the tile counts agree,
+degree-two suffix swaps finish the path. This proves the upper bound
+and completes Theorem~\ref{tr:main}.\hfill\(\square\)
+
+\section{Checks and questions}\label{tr:checks}
+
+The argument uses no enumeration as a premise. Two JavaScript programs
+supply additional checks. Run them in \texttt{evidence/}. The
+separate finite proof below uses Python 3.9 or later. None of the
+three programs needs an external package.
+\begin{verbatim}
+node --no-addons check-quadratic.mjs
+node --no-addons check-face-spaces.mjs
+\end{verbatim}
+
+The first constructs two tables and compares their full reports. It
+then works directly from the report, enumerating every possible column
+histogram and testing every pair of successive histograms for an
+integer transport. When every horizontal margin has a zero cell, its
+support and endpoint counts determine that margin. The program tests
+all Hall inequalities on the eight source states. Otherwise the two
+outer bits are copied and four independent two-by-two tables give
+the possible interval of middle overlaps. Counts of admissible
+histogram sequences are accumulated using integer arithmetic.
+
+All six examples, ranging up to \(k=60\) and \(N=154\), have exactly
+two sequences of column histograms. The program also searches for a
+common row in their last \(3L\) columns. For each prospective transition
+of a common row it reserves that transition in each sequence and
+tests the residual transports. No common path survives. The output
+includes the two mixed pairs admitted when one of the exchanges in
+the first stage is omitted.
+
+The second independently checks the zero mixed-difference case of
+Lemma~\ref{tr:locallemma}. It normalizes the two outer pairs of slopes
+to values in \(\{-1,0,1\}\) preserving their order and which attain
+the signed weight bounds. This is sufficient because the extrema of
+the middle gradient are determined by the signs of the two slope
+differences. The middle offset allows the upper, lower or both extrema
+to saturate, or neither when the weight is larger. The program forms
+the resulting 532 distinct masks of tight transitions. It checks
+48,450 restrictions to incident state sets in four representative
+activity cases by integer elimination with checked intermediates.
+The retained output gives the counts by case. These tests cover
+individual steps of the proof and do not certify its global reasoning.
+
+\subsection{A second proof of the local lemma by restricted normals}
+
+The number of faces is unnecessary for an exhaustive test.
+Write \(n_i\) for an inward facet normal of \(Q\), \(F_i\) for
+the facet and \(a_i=n_iJ\) for the restriction to the four hidden
+coordinates. Since the span of a face is the intersection of its
+active facet hyperplanes,
+\[
+ W_H=\bigcap_{i:H\subseteq F_i}\ker a_i .
+\]
+For clarity, any vector annihilated by those normals can be added
+with either sign and sufficiently small coefficient to a relative
+interior point of \(H\). All inactive inequalities remain strict.
+This proves the less immediate inclusion.
+
+Both the full space and zero are permitted. Any violation therefore
+has restricted rank one, two or three. Choose facets whose restricted
+normals form a basis for the restrictions above. Put \(I\) equal
+to their intersection. We have \(H\subseteq I\) and
+\[
+ W_H\subseteq W_I\subseteq\bigcap_{\text{chosen }i}\ker a_i=W_H.
+\]
+It suffices to eliminate just those choices that initially predict
+a forbidden kernel \(W\). For each such tuple the program finds
+another facet containing \(I\) whose restriction is nonzero on \(W\).
+This contradicts equality. Containment is tested on generators by
+intersecting the sets of zero columns of the chosen normals.
+
+Run \texttt{python3 -IB restricted\_normals.py}. The program starts
+with eighteen independent columns and inserts the remaining columns
+by double description in the dual cone. Intersecting with one
+half-space keeps the feasible old rays and adds the intersections
+of its boundary with two-faces crossing it. Two rays span a two-face
+exactly when no third ray vanishes on their common active columns.
+This test works because the dual is pointed and those common
+equalities describe the smallest face containing both rays.
+Two insertion orders give the same 196 primitive normals. The
+program also enumerates the facets of each facet in its own span,
+checking 8,476 ridge incidences and their pairing. The nonzero
+restrictions span 16 distinct lines. Reducing the systems in the
+lemma to canonical row spaces gives 76 allowed subspaces.
+\[
+\begin{array}{r|rrr}
+ \text{rank}&\text{independent line sets}&
+ \text{forbidden kernels}^{*}&\text{facet tuples excluded}\\ \hline
+ 1&16&0&0\\
+ 2&120&38&6736\\
+ 3&528&188&289536
+\end{array}
+\]
+Here the starred column counts line sets giving forbidden kernels,
+with repetitions of a kernel counted separately. All computations
+use exact integers or rational numbers. The controls include the
+forbidden equation \(w_0=2u_0\) and the forbidden equation
+\(w_0=u_0+u_1\). This second argument concerns the local lemma
+alone. The path and integer lifting steps still require their proofs.
+
+\subsection{A question on the leading constant}
+The leading constant in the growth of \(\mu(R_k)\) remains to be
+determined. In particular, does \(\mu(R_k)/k^2\) have a limit?
+The proof of the upper bound uses the particular two hidden counts
+of a three-row grid. It does not give a polynomial estimate for
+arbitrary graphs of pathwidth three.
+
+\begin{thebibliography}{9}
+\bibitem{tr:ds}
+M.~Develin and S.~Sullivant.
+\href{https://arxiv.org/abs/math/0308280}{Markov bases of binary graph models}.
+\emph{Annals of Combinatorics} 7 (2003), 441--466.
+Numbering follows the first arXiv version.
+
+\bibitem{tr:knp}
+D.~Kr\'al', S.~Norine and O.~Pangr\'ac.
+\href{https://arxiv.org/abs/0810.1979}{Markov bases of binary graph models
+of \(K_4\)-minor free graphs}.
+\emph{Journal of Combinatorial Theory, Series A} 117 (2010), 759--765.
+\end{thebibliography}
+
+\end{document}

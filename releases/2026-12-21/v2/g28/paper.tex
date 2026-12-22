@@ -1,0 +1,218 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-12.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Degree bounds and split quotients for cycles on covering Jacobians},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont INTEGRAL CYCLES\quad / \quad \textbf{G28}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Degree bounds and split quotients for cycles on covering Jacobians}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Degree bounds and split quotients for cycles on covering Jacobians\par}
+\separator
+\kicker{Abstract}
+For a very general finite cover with base genus \(g\) in the large-monodromy range, we determine the annihilators of cycle cokernels through each codimension on every power of the Jacobian. In particular, after inverting the deck order, all Hodge classes through codimension and cycle dimension \(g+1\) are algebraic. We describe a direct summand of the entire cokernel in terms of Fermat character ideals. In other multidegrees an integral pairing gives upper and lower bounds. At a fixed Fermat level a single family of abelian covers of genus-four curves tests the common annihilator in every dimension.
+\kicker{Scope of the result}
+The degree and summand statements depend on the two-way determinant comparison and integral invariant bases in G27. In the one-family theorem the size of the covering group can grow with the level. Identifying a test variety does not establish the vanishing of its cycle quotient. On an arbitrary fibre only the prescribed invariant lattice is considered.
+\kicker{A point to check}
+The transpose of a complementary generator extracts the desired coordinate exactly for complete exterior slots. In a mixed exterior degree the corresponding Gram matrix may be nonunimodular. Part II gives a concrete instance with nonunit Gram determinant even though the geometric quotient vanishes.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · Degree thresholds and complementary invariant lattices}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · The exact pairing for one spread determinant}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · Degree thresholds and complementary invariant lattices}
+We use the notation and hypotheses of the powers theorem (G27, Part II). In particular \(C\to B\) is a finite Galois cover, \(J=J(C)\), \(D\) is the group order, \(s\ge1\), and \(R\) is the localization of a splitting number field\textquotesingle s integers at a prime away from \(D\). Write \(g=g(B)\) and \(h_J=\dim J\). The statements about all Hodge classes assume \(g\ge 2r+2\) in the étale case and \(g>\max(2r+1,r^2)\) otherwise, where \(r\) is the largest irreducible dimension. This is (1) of that theorem. They also assume a very general cover. On a fixed fibre use the invariant Hodge lattice modulo its intersection with the cycle image. The same arguments apply to that quotient.
+
+In G27, Part II, choose a representative of each non-self-dual pair of positive multiplicity. Its dimension on the representation side is \(e_\rho\) and its multiplicity is \(n_\rho\). Its word \(\beta_\rho\) lists the nontrivial inertia eigenarguments. A signed vector \(z\) prescribes the multiplicities of these words in \(T_z\), with negative coefficients negating the letters. The lattice \(K\) consists of vectors giving diagonal type at all embeddings. The power needed to fit them is \(b(z)=\max_\rho\lceil|z_\rho|/e_\rho\rceil\), zero for an empty index set. The ideal \(\mathfrak a(z)\) consists of multiples of the corresponding Fermat line represented by algebraic cycles with \(R\)-coefficients.
+
+\subsection{1. Exact degree thresholds}
+
+Set
+\fitmath{d(z)=\sum_{\rho\in I} n_\rho|z_\rho|.}
+ Write \(Q_{\le k}(J^s)\) for the sum of the cycle cokernels through codimension \(k\). Then
+\fitmath{\operatorname{Ann}_R\big(Q_{\le k}(J^s)\otimes R\big)
+       =\bigcap_{\substack{z\in K,\ b(z)\le s\\ d(z)\le 2k}}\mathfrak a(z).   \qquad(1)}
+ The answer is identical for the sum through \textbf{cycle dimension} \(k\). Indeed the sum of exterior degrees in any multidegree of weight \(z\) is at least \(d(z)\). The proof of equation (5) (G27, Part II) gives one inclusion. The product of just \(|z_\rho|\) full slots of each indicated sign has exactly degree \(d(z)\) and gives the other. The degree exchange on a product of Jacobians is an integral algebraic isomorphism in complementary degrees by the mixed Poincaré divided powers, giving the dimension assertion.
+
+\textbf{Corollary.} With coefficients in \(\mathbb Z[1/D]\), the integral Hodge conjecture holds on every \(J^s\) through both codimension and dimension \(g+1\), with no condition on the inertia beyond (1) of the powers article.
+
+Indeed for every contributing nonreal block \(n_\rho=(2g-2)e_\rho+|\beta_\rho|\), so
+\fitmath{d(z)=(2g-2)\sum_\rho e_\rho |z_\rho| + |T_z|.           \qquad(2)}
+ If \(\mathfrak a(z)\ne R\), the word is nonempty and has length at least six. Length two is on points and length four is of divisor type on a Fermat surface. Thus \(d(z)\ge2g+4\). At equality the only possible obstruction comes from a single linear character with exactly six nonzero branch entries. If the abelianization has exponent at most two, any nonempty obstruction has \(d(z)\ge4g+2\), so the guaranteed bound improves to \(2g\). More generally in (2) one can use the least dimension of a nonreal irreducible and the least length of a remaining Tate word at the given level. An absent nonreal block means that every invariant Hodge class is accounted for in all degrees.
+
+\subsection{2. A direct summand of the actual cokernel}
+
+In the exterior lattice of \(H^1(J^s,R)\) call each copy of a multiplicity space a slot. Let \(h\) count the positive-rank self-dual slots, including their repetitions. The module below splits off \(Q(J^s)\otimes R\).
+\fitmath{\bigoplus_{\substack{z\in K\\ b(z)\le s}}
+        \left(R/\mathfrak a(z)\right)^{
+                    2^h\prod_{\rho\in I}\binom{2s e_\rho}{s e_\rho+z_\rho}} .
+                                                                    \qquad(3)}
+ For clarity, the exponent counts selections of full slots, whether or not the associated quotient vanishes. A zero ideal gives a free summand.
+
+Choose a set \(A\) of slots and put the top exterior volume in each selected slot and the unit elsewhere. Denote the resulting basis vector by \(w_A\) and its signed count by \(z(A)\). Suppose \(z(A)\in K\). By the transfer (G27, Part I), adding opposite pairs and pulling back along diagonals, an algebraic correspondence \(F_A\) takes a generator of \(L_{T_{z(A)}}\) to \(w_A\) up to a unit. It is defined before one knows whether the generator is a cycle. Self-dual slot volumes use only opposite pairs. For the complementary set \(A^c\) we have \(z(A^c)=-z(A)\), and the corresponding \(F_{A^c}\) uses the opposite line. Order the words compatibly and use the diagonal-group projector on that source.
+
+Transposing \(F_{A^c}\) extracts the \(w_A\) coordinate up to a unit. Indeed \(w_A w_{A^c}\) integrates to a unit by the direct lattice decomposition, all other exterior basis monomials of that degree pair to zero, and the opposite Fermat lines pair perfectly. Normalize by this unit. The composite is a Betti projector with algebraic coefficients in \(R\). The projectors are pairwise orthogonal and preserve the cycle image. Their images on the cokernel are precisely \(R/\mathfrak a(z(A))\), by the two maps on the selected lines. There are two choices per self-dual slot. For each paired block, the coefficient of \(x^{z_\rho}\) in \((1+x)^{se_\rho}(1+x^{-1})^{se_\rho}\) gives the binomial in (3). This proves the formula.
+
+This proof also shows that a failure surviving in one word would give many independent copies on larger powers. It supplies no example with nonunit ideal.
+
+\subsection{3. Bounds and exact factors for mixed exterior degrees}
+
+Let \(\mathbf a\) list arbitrary degrees in the slots. Let \(\mathbf a^c\) be the complementary list, \(L_{\mathbf a}\) the invariant lattice in that multidegree, and \(A_{\mathbf a}\) its sublattice of algebraic classes. Use only multidegrees with nonzero invariants of diagonal type at every embedding. They have \(z\in K\). Let
+\fitmath{B_{\mathbf a}:L_{\mathbf a}\longrightarrow
+                   L_{\mathbf a^c}^\vee,\qquad
+                  x\longmapsto\big(y\mapsto\int_{J^s}xy\big).}
+ Then
+\fitmath{\mathfrak a(z)L_{\mathbf a}\ \subseteq\ A_{\mathbf a}\
+         \subseteq\ B_{\mathbf a}^{-1}
+                    \big(\mathfrak a(z)L_{\mathbf a^c}^\vee\big).        \qquad(4)}
+ Moreover the cycle cokernel splits by these multidegrees.
+
+For the splitting, first project to ordinary cohomological degree using the integral Fourier exchanges of the lower-degree article (G03, Part I). Identify that degree exterior power with homology using the principal form. The linear projections back to the individual cohomology slots are mixed divisor maps as in the transfer theorem, §4 (G27, Part I). Use one between a source and a target copy of \(J^s\) for each slot, taking its divided power of the listed order. Integrate their product against the input. Applied to a wedge of slot basis vectors this gives zero unless every slot has the listed degree. Otherwise it returns that wedge up to one fixed sign. All correspondence coefficients lie in \(R\). This proves splitting on the integral image after extension, even if the slot projections are not individually rational.
+
+The lower inclusion in (4) is §4 of the powers theorem (G27, Part II). Each basis vector of the complementary invariant lattice is the image of a generator of \(L_{-T_z}\) under a correspondence. Indeed the construction there uses the algebraicity of a multiple only at the last application. All joins, opposite pairs, formal mixed maps and evaluations leading from that line to the generator are algebraic operations. Transpose each such map and project to \(L_{T_z}\). An algebraic input must give coefficients in \(\mathfrak a(z)\) by the perfect pairing of opposite Fermat lines. This is the upper inclusion.
+
+Over characteristic zero the form \(B_{\mathbf a}\) is perfect by complete reducibility and the perfect exterior pairing. In particular if \(\mathfrak a(z)=0\) then \(A_{\mathbf a}=0\). Otherwise take a uniformizer \(\varpi\), write \(\mathfrak a(z)=(\varpi^u)\) and let \(\varpi^{b_1},\ldots,\varpi^{b_l}\) be the elementary divisors of \(B_{\mathbf a}\), up to units. We have surjections
+\fitmath{(R/\varpi^u)^l\ \twoheadrightarrow\ L_{\mathbf a}/A_{\mathbf a}
+       \ \twoheadrightarrow\
+                    \bigoplus_i R/(\varpi^{\max(0,u-b_i)}).             \qquad(5)}
+ Thus a unit determinant gives the exact quotient \((R/\mathfrak a(z))^l\). A unit elementary divisor always gives a split copy of \(R/\mathfrak a(z)\), by the corresponding Smith coordinates in (4). In particular the distinction between the two bounds in (5) is algorithmically detectable from the invariant bases alone. A nonunit elementary divisor need not indicate any failure of algebraicity.
+
+\subsubsection{A sufficient prime bound in the first possible degree of a word}
+
+Assume the total exterior degree of \(\mathbf a\) is the minimum \(d(z)\) for its nonzero signed count. In each active block this leaves only copies of \(V\), or only copies of \(U\), according to the sign. The other slots are empty. Put \(n=n_\rho\), \(t=s e_\rho\) and \(k=|z_\rho|\) in that block. If the rational prime below \(R\) satisfies
+\fitmath{p>n+\min(k,t-k)-1
+                   \quad\text{for every block with }0<k<t,          \qquad(6)}
+ then \(B_{\mathbf a}\) is perfect and the quotient there is exactly \((R/\mathfrak a(z))^l\). The same is true if we replace the minimum by the smaller count after discarding already full and empty slots and making the corresponding adjustment to \(k,t\).
+
+Indeed we can complement exterior degrees within all copies of the active side, changing \(k\) to \(t-k\), using a generator of its full determinant. This operation is integral and equivariant for the special linear group. It exchanges the relevant perfect-pairing question with its transpose. We may ignore pure full and empty slots by their determinant pairings. Write \(k'\) for the smaller remaining count. A zero count is immediate. In the tensor power of degree \(N=n k'\), the symmetric group projector for the rectangle \(\lambda=((k')^n)\) has coefficients
+\fitmath{\frac{f^\lambda}{N!}\chi^\lambda(\sigma^{-1})
+              = \frac{\chi^\lambda(\sigma^{-1})}
+                        {\prod_{x\in\lambda} h(x)} .}
+ Here \(f^\lambda\) is the Specht dimension and \(h(x)\) the hook length. This is the ordinary character projector and hook-length formula. Its coefficients are integral at \(p>n+k'-1\). By Schur--Weyl duality it retains exactly the special linear invariants in characteristic zero. It commutes with the permutations for the individual exterior factors, so preserves their alternating tensor lattices. These are the images of unnormalized exterior alternation, also in small residue characteristics by torsion freeness. Thus the invariant projector on the multidegree is integral. Its equivariance over the fraction field implies that any invariant covector vanishes on the projector\textquotesingle s kernel. Hence every integral functional on the invariant lattice extends to an integral invariant functional by the projector. Exterior complementation realizes these functionals and proves perfectness. The proof uses permutation representation theory for the lattice bound alone and requires no algebraic realization of the symmetric group projector on \(J^s\).
+
+\subsubsection{A finite bound in every multidegree}
+
+For a mixed special linear block, first replace each exterior power of \(U\) by the complementary power of \(V\) as in the powers theorem, §3 (G27, Part II). This is an integral special-linear isomorphism. It identifies the duality problem with the same one for \(2t\) slots and count \(t+z_\rho\), up to a determinant generator. The preceding test, with these replacements, applies. Full and empty slots may again be discarded.
+
+For a symplectic or orthogonal block of rank \(2h\), put \(t=s e_\rho\). For \(p>2\) a sufficient bound is
+\fitmath{\begin{array}{ll}
+       p>h t(t+h+1) & \text{in the symplectic case},\\
+       p>h t(t+h-1) & \text{in the orthogonal case}.
+ \end{array}                                                        \qquad(7)}
+ One may use the number of partially occupied slots for \(t\). Here is a direct integral projector argument. On the Lie algebra of the isometry group take the form \(\operatorname{tr}(XY)/2\). This is unimodular since the trace pairing on all matrices is unimodular, the adjoint involution is an isometry, and its two eigenspaces split at odd primes. Let \(\Omega\) be the sum of products of a basis with its dual basis, acting by the Lie algebra operators on the exterior tensor space. It preserves the lattice. Over an algebraic closure, the eigenvalue on a highest weight \(\lambda\) in the standard torus coordinates is
+\fitmath{c(\lambda)=\sum_{i=1}^h \lambda_i(\lambda_i+2h+2-2i)
+       \quad\text{or}\quad
+ c(\lambda)=\sum_{i=1}^h \lambda_i(\lambda_i+2h-2i),}
+ respectively. Indeed the invariant quadratic tensor commutes with the Lie algebra. In a split basis the diagonal Cartan basis is orthonormal for the chosen form. For each positive root, the two terms of the pair of dual root vectors contribute the commutator on a highest weight vector, hence the scalar product of \(\lambda\) with that root. Summing the roots \(e_i\pm e_j\), \(i<j\), and additionally \(2e_i\) in the symplectic case gives the two formulas. For \(\operatorname{SO}_2\) only the Cartan term remains.
+
+The weights have integral coordinates of absolute value at most \(t\), since each exterior slot uses each of the two weights \(\pm e_i\) at most once. Dominance makes \(c(\lambda)\) positive for nonzero highest weights, also when the last orthogonal coordinate is negative. The upper bounds are exactly the right sides of (7). Thus the product of \(1-\Omega/c\) over the distinct nonzero eigenvalues is an integral projector for the connected group invariants in this range. One may also test the finitely many possible integer eigenvalues individually for being units. Tensoring the projectors across all groups proves equality in (4) whenever these sufficient tests pass. Small primes can instead be treated by the Gram calculation itself.
+
+\subsection{4. One Fermat hypersurface and one covering Jacobian for each level}
+
+Fix \(M\ge2\) and invert \(M\). Let \(\mathcal I\) consist of nonempty even subsets of
+\fitmath{S(M)=\{p\text{ odd prime}:p\mid M\}\cup\{4:4\mid M\}.}
+ For \(I\in\mathcal I\) put \(d_I=\prod_{i\in I}i\), and choose a test word \(E_I\) of least denominator \(d_I\) as in the distribution theorem, §10 (G09, Part IV). Use the length bound (17) there. The construction here needs only existence of those test words. Omit the seven solved pairs in (1) of that theorem, or any generators known algebraic over the chosen ring. Write \(\mathcal J\) for the remaining index set. Put
+\fitmath{N=\max\{2,\sum_{I\in\mathcal J}|E_I|\},\qquad
+         N_0=\max\big(\{2\}\cup\{|E_I|:I\in\mathcal J\}\big).}
+
+
+\textbf{Theorem.} The common annihilator of the Hodge cycle cokernels of all finite products of all Fermat hypersurfaces of degrees dividing \(M\), over \(\mathbb Z[1/M]\), is the annihilator for the single hypersurface \(F_M^{N-2}\). It is also the annihilator for \textbf{each} positive power of the Jacobian of a very general member of one explicit family of abelian covers of a genus-four curve. To test vanishing alone one can replace \(N\) by \(N_0\).
+
+Work over \(R\) at every allowed prime as above. Any Tate word at degree \(M\) is equal modulo pairs and distributions to a binary sum of the \(E_I\), by the elimination and doubling in §§6 and 10 (G09, Part IV). Adding or removing a word with algebraic generators of both signs preserves the whole ideal in (4) of the powers theorem. In one direction concatenate with one sign. In the other concatenate with the other sign and cancel. Hence the list of all ideals is obtained from the at most \(2^{|\mathcal J|}\) binary concatenations. Conversely each such concatenation is itself a Tate word. Raise it to level \(M\) and pad by opposite pairs to length \(N\). All operations preserve the ideal. Ambient classes and joins handle the products, since the projectors split the integral cycle image over \(R\). This proves the assertion for \(F_M^{N-2}\). For the vanishing test only the individual generators are needed.
+
+For the Jacobian take the abelian group
+\fitmath{G=C_M\times\prod_{I\in\mathcal J} C_{d_I},
+             \qquad C_d=\mathbb Z/d\mathbb Z .}
+ On a genus-four base send one handle generator to a generator of the first factor and the other handle generators to zero. For each \(I\) take distinct branch points labeled by \(x\in E_I\), with inertia displacement \(d_I x\) in the corresponding coordinate and zero elsewhere. Each such block sums to zero. Its entries generate the coordinate because their least common denominator is \(d_I\). Thus we have a surjective homomorphism respecting the surface relation, defining a connected cover by Riemann existence. Its total group order has exactly the prime divisors of \(M\). Each of the coordinate characters of the factors indexed by \(\mathcal J\) has the required branch word, is nonreal, and no two are inverse. The kernel (2) in the powers theorem (G27, Part II) contains the corresponding coordinate vectors, with every binary sum of them already of bound at most one. All other character words of the cover also have level dividing \(M\). Apply (5) there with \(r=1,\ g=4\). This proves equality for every positive power, including the Jacobian itself. If all generators are omitted the construction is simply an étale cyclic cover. To descend over \(\mathbb Z[1/M]\), observe first that the single test hypersurface is itself in the collection. For the reverse inclusion take an element annihilating its quotient. For each individual target the comparison shows that this same element kills the target quotient at every allowed prime after the faithfully flat local extension. It therefore kills that target over the original ring. This argument applies separately to each target and never exchanges localization with an infinite intersection. The comparison between the two individual test varieties descends in both directions by the same local argument.
+
+In particular the element of this family and its powers are \textbf{tests} for the corresponding Fermat assertion. The construction does not assume those Jacobians already satisfy the desired conclusion. A smaller apparatus can be used when only some of the obstructions are under study. For one remaining generator the cyclic cover with its word alone suffices, localizing at the primes of \(M\).
+
+\subsection{5. What the bounds measure}
+
+Annihilators record a common multiplier for every Hodge class, with zero ideal possible if the rational assertion fails. Formula (3) supplies a direct summand. Formula (5) controls the remaining elementary divisors in terms of a Gram matrix and the word ideals, exactly under the unit tests. The tensor-square identity that makes the list finite is an assertion on a product of varieties. It gives no bound of two for the additive order of a single missing cycle. The proofs concern Betti classes and algebraic correspondences. They do not identify Chow groups or provide a formal verification of the geometric inputs.
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · The exact pairing for one spread determinant}
+\subsection{1. A rank-one Gram formula}
+
+Fix an active special linear factor of rank \(n\), and place total degree \(n\) across its \(t\) slots on one side. Write the degrees as \(a_1,\ldots,a_t\), allowing zero and \(n\). We work on this representation factor with full and empty determinant lines in the other slots understood. The invariant lattice has rank one. Its generator in the exterior algebra is the coefficient of \(X_1^{a_1}\cdots X_t^{a_t}\) in
+\fitmath{\bigwedge_{j=1}^{n}\left(\sum_{i=1}^t X_i v_{ij}\right).}
+ Here \(v_{ij}\) is basis vector \(j\) of copy \(i\). To see uniqueness, an invariant in the degree-\(n\) tensor power of the standard representation is a determinant tensor by Schur--Weyl duality. It is alternating on each group of positions, so it gives the same line in the product of exterior factors. In the wedge expression every ordered partition of \(\{1,\ldots,n\}\) of sizes \(a_1,\ldots,a_t\) occurs with coefficient \(1\) or \(-1\), giving primitivity over the local ring.
+
+Consider the same expression in the dual basis. The product pairing of wedges sends equal ordered partitions to one and unequal partitions to zero. The two occurring signs are identical. The dual invariant is again primitive by the same support argument. Identifying dual wedges with complementary wedges by the full volume in each slot changes at most an overall sign. Thus the elementary divisor of the pairing is
+\fitmath{B=\frac{n!}{a_1!\cdots a_t!}               \qquad(8)}
+ up to a unit. This is a computation of the integral pairing on the representation factor. A geometric Hodge component can require several factors with opposite weight defects.
+
+For the rational prime \(p\) below \(R\), the valuation of (8) is the sum
+\fitmath{\sum_{r\ge1}\left(
+    \left\lfloor\frac{n}{p^r}\right\rfloor-
+    \sum_{i=1}^t\left\lfloor\frac{a_i}{p^r}\right\rfloor
+                   \right) .}
+ Indeed each multiple of \(p^r\) in a factorial contributes once to the \(r\)-th summand. These differences are the carries across the digit boundaries on adding the \(a_i\) in base \(p\), counted with multiplicity. Over a ramified coefficient extension multiply by the ramification index to obtain the uniformizer valuation. This gives an exact prime test for the representation pairing in this rank-one case. It can allow primes far below the general sufficient bound of Part I.
+
+\subsection{2. A nonunit pairing with a zero quotient}
+
+Return to \(S_3\times C_5\) in G27, Part III, and its very general cover of genus-six base. Use \(s=2\) and the signed count \((\delta,0)\) with \(\delta=(1,-1,0)\). The two participating multiplicity ranks are seventeen. Place the positive degree as eight and nine on the two available slots, and place the negative degree entirely on a single dual slot. This multidegree has degree thirty-four, equal to its minimum. The only partially occupied side has Gram factor
+\fitmath{\binom{17}{8}=24310=2\cdot5\cdot11\cdot13\cdot17.}
+ All remaining factors give unit pairings. Thus at \(11,13,17\), all away from the deck order, the integral pairing is nonunimodular. Every residual letter cancels for this signed count. The ideal is \(R\) and (4) of Part I forces the quotient to vanish. Using Gram divisibility as a lower bound on a geometric obstruction without first controlling the word ideal would give a false conclusion.
+
+For an independent count at \(s=1\), each of the two three-column blocks has dimensions \((1,1,2)\). A full-slot selection has signed count \((x,y,z)\) satisfying \(x+y+2z=0\) exactly when the block has zero Hodge imbalance. For \(z=0\) there are \(24\) selections with \(x=y=0\) and \(12\) with \(x=-y\ne0\). For \(z=\pm1\) there are eight more in total. No other \(z\) occurs. The positive-rank self-dual slots have dimensions on the representation side \(1,1,2\), giving four such slots. Consequently
+\fitmath{2^4(24+12+8)^2=30\,976}
+ full-slot choices give diagonal Hodge type. Each indexed quotient in (3) is zero for this example. The count is of selected generators before taking the quotient.
+
+\subsection{3. Background and numerical audit}
+
+For the character projection used in Part I, §3 see \href{https://math.mit.edu/~etingof/reprbook.pdf\#page=130}{Etingof et al., \emph{Introduction to Representation Theory}, Theorem 5.17.1} and \href{https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf\#page=148}{Etingof, \emph{Lie Groups and Lie Algebras}, Theorem 27.3}. For the quadratic central element see \href{https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf\#page=99}{§18.3 of the same notes}. The normalization and eigenvalue bounds needed here are derived in Part I. G27 gives the explicit external inputs for the cycle correspondences and monodromy, with the designation of the supported integral ranks.
+
+The associated check enumerates full-slot selections independently of the binomial product, compares the determinant pairing to a signed expansion, and tests the extremal weights in the sufficient Casimir bounds at small ranks. These controls cover arithmetic identities. The identification of cycle images still depends on the geometric inputs.
+\end{document}

@@ -1,0 +1,619 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-13.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Fermat character lattices, distribution relations and an exceptional transfer},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont CORRESPONDENCES\quad / \quad \textbf{G09}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Fermat character lattices, distribution relations and an exceptional transfer}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Fermat character lattices, distribution relations and an exceptional transfer\par}
+\separator
+\kicker{Abstract}
+We revisit an exceptional Fermat eigenspace on the degree-110 fourfold. A quadratic parametrization and two push-pull identities give algebraicity over \(\mathbb Z[1/110,\zeta_{110}]\), in particular retaining the prime three. We then study a separate criterion using counts of curves with prescribed covering patterns. A leading-digit argument and finite certificates force divisibility for several exceptional characters in arbitrary curve degree. The positive transfer and the negative counting test concern different constructions. Parts III and IV develop integral tuple operations and reduce mixed levels to a parity test on their prime supports. In particular the listed pair condition applies to each degree separately, even for a product whose least common multiple falls outside the list.
+\kicker{Scope of the result}
+The first result concerns the displayed character, its unit orbit and coordinate permutations. The second restricts the separated patterns defined in Part II. Divisibility of every count in that class does not entail divisibility of every geometric representative. Part IV gives all seven required parity witnesses under its pair condition. The finite test for other mixed degrees in §10 still needs the corresponding geometric representatives. Section 10 also treats external products of conjugates, an input to the smaller obstruction group in G27.
+\kicker{A point to check}
+The comparison is clearest at three. Although three divides the order of a permutation group arising in the quotient calculation, it does not divide \(110\). A projector obtained by averaging over that whole permutation group could therefore lose the desired local conclusion. The two explicit identities in Part I retain it. This is also why the exact numerical checks are kept separate from the geometric push-pull argument.
+\separator
+{\small\sffamily\hyperlink{entry82}{Part I · An integral transfer for the exceptional Fermat character of conductor 55}\par}
+{\small\sffamily\hyperlink{entry83}{Part II · Prime divisibility of counts of covering curves for Fermat characters}\par}
+{\small\sffamily\hyperlink{entry107}{Part III · Integral operations on Fermat character lines}\par}
+{\small\sffamily\hyperlink{entry106}{Part IV · Cyclic determinants, distribution relations and products of Fermat hypersurfaces}\par}
+
+\clearpage
+\hypertarget{entry82}{}
+\section{Part I · An integral transfer for the exceptional Fermat character of conductor 55}
+\subsection{Statement}
+
+Let \(X=X^4_{110}\) be the complex Fermat fourfold \(\sum_{i=0}^5 x_i^{110}=0\), with diagonal group \(G=\mu_{110}^6/\Delta\). Write \(\mathrm{Alg}^4(X)\) for the image of integral codimension-two cycles in Betti cohomology. Put
+\fitmath{\alpha=(1,31,81,91,71,55),\qquad R=\mathbb Z[1/110,\zeta_{110}].}
+
+
+\textbf{Theorem.} For every unit \(u\) modulo \(110\), the entire \(u\alpha\)-eigenline in \(H^4(X,R)\) lies in \(\mathrm{Alg}^4(X)\otimes R\). The same holds after any coordinate permutation. In particular this includes the prime \(3\).
+
+The character, permutation quotient and conic equation are due to \href{https://rstation.ai/problems/hodge_conjecture/papers/180}{lelong\_ridge, rStation 180, v2, §§3--5}. That argument proves rational algebraicity. Here a quadratic parametrization controls the integral index on a resolution of the quotient. Projecting the integral transfer onto a single character removes the factor \(5!\) from the multiplier.
+
+\subsection{The character and the quotient}
+
+All Galois conjugates of \(\alpha\) have age \(3\). Indeed the first five entries are \(1\) modulo \(10\) and run through the nonzero squares modulo \(11\). After multiplication by \(u\) they lie over \(c=u\bmod 10\) and run through the squares or nonsquares modulo \(11\). Write their least positive representatives as \(c+10j\) with \(0\le j\le10\). For \(c=1,3,7,9\), the sums of the five values of \(j\) are respectively \(27,26,24,23\) in either case, by listing the squares \(1,3,4,5,9\). The five entries therefore sum to \(275\). The final entry is \(55\). By the residue description of primitive Fermat cohomology, the rational sum of the conjugate lines is of type \((2,2)\).
+
+Use the subgroup \(K\subset G\) generated by the images of
+\fitmath{\{g\in\mu_{10}^6\mid g_0g_1g_2g_3g_4g_5^5=1\}
+\quad\text{and}\quad
+\{(1,1,1,1,1,z)\mid z^{11}=1\}.}
+ The first image has order \(10^4\) after dividing by scalars. The second has order \(11\), so \(|K|=110000\). Both act trivially on the character \(\alpha\) and all its conjugates. The group \(S_5\) permuting the first five coordinates normalizes \(K\). Set \(H=K\rtimes S_5\).
+
+Here is a direct check of the quotient field in \href{https://rstation.ai/problems/hodge_conjecture/papers/180}{rStation 180, Prop. 3.2}. On the torus put \(t=\prod_{i<5}x_i\), \(n=t^2\), \(z_i=x_i^{10}/n\) and \(w=t x_5^{55}/n^6\). The \(K\)-invariants \(z_i,w\) satisfy
+\fitmath{\prod_{i<5}z_i=1,\qquad w^2=-\sum_{i<5}z_i^{11}.}
+ Normalize \(n=1\) by a projective scaling. For generic \(z_i,w\), the five tenth roots can be chosen in \(2\cdot10^4\) ways with \(t^2=1\), since their product must be \(1\) or \(-1\). Then \(x_5^{55}=w/t\) has \(55\) choices. Dividing by the remaining ten scalars gives \(110000\) points, exactly one free \(K\)-orbit. Passing to elementary symmetric functions \(e_j\) of the \(z_i\) divides out the remaining free permutation orbit on the locus of distinct roots. Here \(e_5=1\).
+
+Thus the quotient is birational to the affine hypersurface
+\fitmath{w^2+P_{11}(e_1,e_2,e_3,e_4,1)=0,}
+ where \(P_{11}\) is the eleventh power sum. Over \(F=\mathbb C(e_1,e_2,e_3)\) write \(P_{11}=Ae_4^2+Be_4+C\). Newton\textquotesingle s identities, or the coefficient of \(s^{11}\) in \(-11\log(1-e_1s+e_2s^2-e_3s^3+e_4s^4-s^5)\), give
+\fitmath{A=11(2e_1^3-3e_1e_2+e_3),\qquad P_{11}(0,0,1,e_4,1)=11(e_4^2+1).}
+ The specialization proves that the generic projective conic is smooth, hence geometrically integral. Adjoin \(v\) with \(v^2=-A\). This extension has degree two by the simple zero of \(A\) as a linear polynomial in \(e_3\), and \(F(v)=\mathbb C(e_1,e_2,v)\) is rational. The conic now has the point \([w:e_4:h]=[v:1:0]\) at infinity, so projection from it identifies the function field with \(F(v)(s)\) for a transcendental \(s\). Geometric integrality ensures that the extension of the conic function field still has degree two. Consequently every smooth projective model \(Y\) of \(X/H\) admits a dominant rational map from \(\mathbb P^4\) of degree two.
+
+\subsection{Two integral push-pull identities}
+
+First, \(2\,\mathrm{Hdg}^4(Y,\mathbb Z)\subseteq\mathrm{Alg}^4(Y)\). Resolve the parametrization into a generically finite morphism \(g\) of degree two from successive blowups of \(\mathbb P^4\) in smooth centers. The integral blowup formula in degree four adds only \(H^2\) and \(H^0\) of centers with their corresponding Tate twists. All new integral Hodge classes are algebraic by the integral Lefschetz \((1,1)\) theorem and the algebraic blowup correspondences. Thus \(g^*x\) is algebraic for each integral Hodge class \(x\) on \(Y\), and \(g_*g^*x=2x\).
+
+Second, take \(Y\) to be a resolution \(\mu\) of the actual quotient \(V=X/H\) and let \(\pi\) denote its quotient map from \(X\). Resolve the graph of \(X\dashrightarrow Y\) by \(b\colon W\to X\) birational and \(f\colon W\to Y\) generically finite, with \(\pi b=\mu f\). Put \(T=f_*b^*\) and \(T^\dagger=b_*f^*\). These are integral algebraic correspondences. Then
+\fitmath{T^\dagger T=\sum_{h\in H}h^*\quad\text{on }H^4(X,\mathbb Z).}
+ Indeed, the graph cycle is \(H\)-invariant on its \(X\)-factor, so \(Th^*=T\). Over \(\mathbb Q\) each invariant \(x\) is \(\pi^*\beta\) for a class \(\beta\) on \(V\). This finite quotient fact follows by taking invariants in \(\pi_*\mathbb Q_X\) and using proper base change for the finite fibers. Now \(b^*x=f^*\mu^*\beta\) gives \(Tx=|H|\mu^*\beta\), hence \(T^\dagger Tx=|H|x\). On arbitrary rational classes average over \(H\) first. The resulting identity is between integral operators and \(H^4(X,\mathbb Z)\) is torsion-free by weak Lefschetz and the universal coefficient theorem. This proves the integral identity even at primes dividing \(|H|\).
+
+For \(a=u\alpha\), let \(e_a\) be the character projector in \(R[G]\), whose denominator divides \(|G|=110^5\). The sum of these projectors over the Galois orbit is defined over \(\mathbb Z[1/110]\) and has rational image of Hodge type \((2,2)\). Clearing denominators shows that each \(x\in e_aH^4(X,R)\) belongs to \(\mathrm{Hdg}^4(X,\mathbb Z)\otimes R\). Therefore \(2T^\dagger Tx\) is algebraic over \(R\). The five permuted entries of \(a\) are distinct. Applying \(e_a\) kills every nonidentity permutation term, giving
+\fitmath{e_a(2T^\dagger Tx)=2|K|x=220000x .}
+ Since \(220000=2^5\,5^4\,11\) is a unit of \(R\), this proves the theorem.
+
+\subsection{Identification and further consequences}
+
+Up to permutation, \(-\alpha\) is \((19,29,39,79,109,55)\) modulo \(110\). Removing the half-period gives the representative of \(\xi_{55}\) in \href{https://arxiv.org/pdf/2609.27301\#page=37}{Lengths of Hodge characters in Fermat varieties, Table 4}.
+
+There is also a direct check that the character lies outside the inverse-pair and distribution relations. Let \(I(x)\) indicate \(x\equiv\pm1\bmod 5\) and \(x\equiv\pm1\bmod 11\), with the signs independent. Over \(\mathbb F_2\) set \(D(x)=I(x)+(x\bmod2)I(2x)\). It kills inverse pairs and the half-period. In a distribution relation with prime \(5\) or \(11\), the translated entries run over the corresponding residue field with parity and the other residue fixed, so each indicator contributes an even number of times. The final multiple of that prime contributes zero. For the prime \(2\) the sum \(D(x)+D(x+55)=I(2x)\) cancels \(D(-2x)\). Finally \(\sum_i D(\alpha_i)=1\). Only \(55\) indexes an exceptional generator at level \(110\).
+
+\textbf{Conditional corollary.} Using the integral propagation results in \href{https://hexagonmath.org/pdf/2612.00291v2}{Amichis Luengo, The Piggy Bank Theorem, text version 3, Prop. 4.2, Cor. 7.2 and Thms. 1--3}, the exceptional generator \(\xi_{55}\) is settled at every odd prime \(\ell\nmid m\) whenever \(55\mid m\). In particular, for any finite product of Fermat varieties with degrees \(m_i=2^{\epsilon_i}3^{a_i}5^{b_i}11^{c_i}\ge3\) and \(\epsilon_i\in\{0,1\}\), all integral Hodge classes become algebraic over \(\mathbb Z_\ell\) for every odd prime \(\ell\nmid \prod_i m_i\).
+
+Indeed take the common level \(L=\mathrm{lcm}(2,m_1,\ldots,m_s)\). Its only possible exceptional generators are \(15,33,55\). The first two are covered by the cited results, and the last by the theorem and level propagation. Apply the same-degree product theorem at \(L\) and descend by the coordinate power maps of exponents \(L/m_i\). Their product has degree \(\prod_i (L/m_i)^{n_i+1}\) for dimensions \(n_i\), a unit at \(\ell\). This deduction leaves the prime \(2\) at odd levels containing \(55\) open.
+
+The proof of the single-character theorem is independent of the propagation preprint. The accompanying arithmetic checker verifies the age sums, the detector, the order calculation and the two Newton identities. The geometric steps remain subject to independent mathematical review.
+
+\clearpage
+\hypertarget{entry83}{}
+\section{Part II · Prime divisibility of counts of covering curves for Fermat characters}
+\subsection{Scope}
+
+\href{https://hexagonmath.org/pdf/2612.00291v2}{Amichis Luengo, The Piggy Bank Theorem, text version 3, §§7.6--7.8 and Appendix A.2} uses separated covering patterns to control integral algebraicity. For each of the five listed exceptional generators one of its displayed blocks forces \textbf{every} such count to be divisible by the remaining primes allowed at the displayed level. This holds in all curve degrees. We extend the exclusion to all choices of blocks at eight levels, give a direct positive example at level \(35\), and treat arbitrary five-entry blocks at \(2\) and \(3\).
+
+These are restrictions on a sufficient criterion. They give no lower bound on the index of algebraic cycles in the Hodge lattice.
+
+\subsection{A bound from the leading digit}
+
+Let \(a=(a_1,\ldots,a_s)\) be nonzero entries modulo \(m\) with \(\sum a_i=0\). Write \(\mathbf1\) for the all-ones vector. A root vector \(v\) is a nonzero vector of nonnegative integers with \(\min_i v_i=0\). Call it ordinary when \(a\cdot v=0\bmod m\) and special otherwise. A covering pattern of degree \(d\ge1\) consists of \(d\) ordinary and two special root vectors summing to \(d\mathbf1\). It is separated if every submultiset \(B\) of at least two occurrences satisfies
+\fitmath{\min_i\sum_{v\in B}v_i\le |B|-2.}
+ For multiplicities \(n_v\) of all types, let \(N=d!/\prod_v n_v!\). For \(s=5\) this is the count in the cited proposition under its hypotheses.
+
+\textbf{Proposition.} Let \(\ell\nmid m\) be prime. Suppose the pattern is separated and \(v_\ell(N)=0\). Write \(P\) for the largest power of \(\ell\) at most \(d\) and \(r=\lfloor d/P\rfloor\). For any nonnegative weights \(y_i\) such that
+\fitmath{y\cdot v\ge1\quad\text{for all nonzero }v\in\mathbb Z_{\ge0}^s\text{ with }a\cdot v=0\bmod m,
+\qquad(1)}
+ we have
+\fitmath{r\left(\sum_i y_i-1\right)\ge1,\qquad 1\le r<\ell .
+\qquad(2)}
+ Condition (1) includes vectors with every coordinate positive.
+
+\textbf{Proof.} The two special residues sum to zero. If the special vectors coincide then \(m\) is even, so their factorial \(2!\) is a unit at \(\ell\). Consequently the multinomial coefficient on the ordinary multiplicities is a unit. By the factorial valuation formula the sum of the ordinary multiplicities in base \(\ell\) has no carries. In particular \(\sum_{v\ {\rm ordinary}}\lfloor n_v/P\rfloor=r\).
+
+Select \(r\) groups of \(P\) identical ordinary vectors from those multiplicities. Let \(v_1,\ldots,v_r\) record one vector per group. Since \(P\sum_j v_j\le d\mathbf1\), the vector
+\fitmath{u=r\mathbf1-\sum_{j=1}^r v_j}
+ is nonnegative. It pairs to zero modulo \(m\) with \(a\). It is nonzero since for \(r\ge2\) separation on the selected representatives gives \(\max_i u_i\ge2\), and for \(r=1\) the root vector has a zero coordinate. Applying (1) to all \(r+1\) vectors gives \(r\sum_i y_i\ge r+1\), as asserted. \(\square\)
+
+The argument only uses the factorial expression and the pattern axioms. It applies unchanged under a unit scaling, permutation or level lift that preserves the congruence on vectors and the prime condition.
+
+\subsection{Exact certificates}
+
+In the table \(y=w/D\). The final column is the lower bound \(D/(\sum_i w_i-D)\) for \(r\). The labels refer to \href{https://hexagonmath.org/pdf/2612.00291v2\#page=20}{Appendix A.2 of the same preprint}, using its unscaled representatives for the second blocks. The last row is an additional six-entry example from \href{https://rstation.ai/problems/hodge_conjecture/papers/167}{rStation 167, §0.2}. It concerns the factorial expression alone.
+
+\fittable{\begin{tabular}{@{}lccccc@{}}\toprule
+Block & Level & \(a\) & \(w\) & \(D\) & Minimum \(r\) required\\\midrule
+35a & 70 & 2, 6, 10, 56, 66 & 14, 7, 5, 7, 7 & 35 & 7\\
+44a & 44 & 1, 5, 8, 33, 41 & 11, 11, 4, 11, 11 & 44 & 11\\
+51a & 102 & 1, 7, 51, 60, 85 & 53, 48, 153, 18, 51 & 306 & 18\\
+51b & 102 & 1, 34, 44, 56, 69 & 43, 68, 56, 62, 9 & 204 & 6\\
+52a & 52 & 1, 5, 16, 37, 45 & 48, 45, 14, 47, 41 & 182 & 14\\
+52b & 52 & 1, 6, 14, 34, 49 & 55, 70, 42, 50, 95 & 260 & 5\\
+57a & 114 & 39, 57, 63, 80, 103 & 75, 114, 51, 34, 11 & 228 & 4\\
+57b & 114 & 1, 25, 43, 57, 102 & 241, 211, 217, 684, 72 & 1368 & 24\\
+35six & 70 & 1, 20, 24, 42, 61, 62 & 11, 10, 19, 14, 6, 17 & 70 & 10\\
+\bottomrule\end{tabular}}
+
+\textbf{Verification.} For each row the least positive cost \(w\cdot v\) of a nonnegative vector returning to residue zero is exactly the displayed \(D\). One can compute it as a shortest nonempty closed walk from \(0\) in the residue graph with steps \(a_i\) of costs \(w_i\). A second verification uses sets of residues of exact cost. Starting with \(R_0=\{0\}\), compute
+\fitmath{R_c=\bigcup_{i\ \mathrm{with}\ w_i\le c}(a_i+R_{c-w_i})\pmod m,\qquad c=1,\ldots,D.}
+ Deleting one step proves this recurrence by induction because the weights are positive. In every row \(0\notin R_c\) for \(1\le c<D\) and \(0\in R_D\). This verifies (1) with no cutoff on the entries of \(v\). The companion file \texttt{check\_odd\_transfer.py} implements this recurrence using integer arithmetic, with the input data included. Optimality of the weights is unnecessary.
+
+\textbf{Consequence.} For the five displayed choices of blocks, the primes \(\ell\nmid m\) excluded by (2) include the following sets, respectively.
+
+\fittable{\begin{tabular}{@{}lcc@{}}\toprule
+Exceptional generator & Forcing block & Primes dividing every count on this block at the displayed level\\\midrule
+\(\xi_{35}\) & 35a & 3\\
+\(\xi_{44}\) & 44a & 3, 5, 7\\
+\(\xi_{51}\) & 51a & 5, 7, 11, 13\\
+\(\xi_{52}\) & 52a & 3, 5, 7, 11\\
+\(\xi_{57}\) & 57b & 5, 7, 11, 13, 17, 23\\
+\bottomrule\end{tabular}}
+
+These exhaust the prime exclusions in the cited Theorem 5 after removing primes dividing the respective carrier levels. In particular taking a greatest common divisor over all separated patterns on the same blocks cannot eliminate any of these primes. At conductor \(35\), \(51\) or \(57\), the prime \(2\) is already unavailable at the even carrier level.
+
+\subsection{All choices of blocks at eight levels}
+
+\textbf{Computational theorem.} Fix one row of the following table. At its level \(m\) consider Hodge tuples representing the indicated \(\xi_q\) modulo inverse pairs, the half-period and distribution relations. For the \(5+3\) or \(5+5\) criterion of Proposition 7.6 of \href{https://hexagonmath.org/pdf/2612.00291v2\#page=11}{Amichis Luengo}, the last column gives exactly the eligible primes \(\ell\nmid m\) for which some choice of such blocks and separated patterns works. In particular the excluded primes persist through all changes of representative at the specified level. The table does not cover changes to a different level.
+
+\fittable{\begin{tabular}{@{}lccccccc@{}}\toprule
+\(q\) & \(m\) & Detector prime \(p\) & Block orbits & Mixed signatures & Orbits in mixed signatures & \(M\) & Eligible primes\\\midrule
+35 & 35 & 5 & 285 & 15 & 52 & \(8/7\) & \(\ell\ge11\)\\
+35 & 70 & 5 & 3,539 & 126 & 2,555 & \(8/7\) & \(\ell\ge11\)\\
+44 & 44 & 11 & 923 & 17 & 252 & \(12/11\) & \(\ell\ge13\)\\
+51 & 51 & 3 & 711 & 0 & 0 & --- & None\\
+51 & 102 & 3 & 8,458 & 129 & 1,496 & \(19/18\) & \(\ell\ge19\)\\
+52 & 52 & 13 & 1,277 & 20 & 270 & \(15/14\) & \(\ell\ge17\)\\
+57 & 57 & 19 & 875 & 0 & 0 & --- & None\\
+57 & 114 & 19 & 10,395 & 195 & 4,563 & \(25/24\) & \(\ell\ge29\)\\
+\bottomrule\end{tabular}}
+
+\textbf{Reduction to a finite enumeration.} Let \(\nu_p(a)\) be the parity of the entries of order \(p\) in \(a/m\). This is the detector of \href{https://rstation.ai/problems/hodge_conjecture/papers/9}{rStation 9, §3}. Here \(p\) is odd and occurs to exponent one. Inverse pairs and half-periods have zero parity. For a distribution relation of prime \(t\ne p\) the \(t\) translates contain one order-\(p\) term exactly when the final multiple has order \(p\), and otherwise none. For \(t=p\) there are none, since \(px\ne0\) and \(p\) occurs only once in the level. Thus the parity descends to the quotient. It equals one on the indicated generators, either by evaluating the representatives in Appendix A.2 and the level-35 tuple below, or by the Legendre-symbol test in rStation 9. A lift preserves orders. Only this necessary parity condition is used in the exclusion.
+
+For a five-entry zero-sum block define its age at a unit \(t\) by \(h_a(t)=\sum_i\langle ta_i\rangle_m/m\), using least positive residues. If a unit count exists, every age must be \(2\) or \(3\). Indeed an age one would give feasible weights \(y_i=\langle ta_i\rangle_m/m\) of total one in (1), contradicting (2). Age four gives age one after negation.
+
+Two five-entry blocks \(a,b\) form a Hodge tuple precisely when \(h_a=h_{-b}\). We may therefore group the binary functions \(h_a-2\) up to translation of the argument by units. A signature is mixed if both values of \(\nu_p\) occur. A \(5+3\) tuple fits this same test after adjoining an inverse pair to the triple. For the padded block, every feasible \(y\) has total at least two since it pairs to at least one with each of the two complementary zero-sum subsets.
+
+Let \(\sigma(a)\) be the minimum total of feasible weights in (1). For each mixed signature form the maximum \(\sigma\) on each parity side and take the smaller of these two maxima. The largest of these minima over signatures is \(M\). For any qualifying pair, (2) requires
+\fitmath{M\ \ge\ 1+\frac{1}{\ell-1}.}
+ This also holds for the padded triple by the preceding bound of two. The values in the table give the exclusions, and absence of mixed signatures excludes all such pairs.
+
+\textbf{Reproduction and completeness.} \texttt{classify\_coverings.py} uses only exact integer and rational arithmetic. Every block orbit under units and permutations has a sorted representative starting with \(g=\min_i\gcd(a_i,m)\), since units act transitively on residues of a given gcd. The program tries every such proper divisor, every nondecreasing choice of the next three entries with gcd at least \(g\), and the unique residue making the sum zero. It checks the final ordering and gcd, removes duplicates by testing all unit multipliers sending some coordinate to \(g\), checks ages at all units and groups the signatures as above.
+
+For each required \(\sigma\) the program divides out the common gcd of \(a\) and \(m\), which leaves the vector congruence unchanged. It constructs a nonnegative rational combination of nonzero zero-sum vectors adding to \(\mathbf1\). Its total coefficient is a lower bound for \(\sigma\) by (1). For the matching upper bound it checks integer weights \(w_i>0\) and potentials \(f\) on all residues with
+\fitmath{f(0)=0,\quad f(j+a_i)\le f(j)+w_i,\quad f(-a_i)+w_i\ge D .}
+ Telescoping all steps except the last in a nonempty return proves (1) for \(w/D\). Equality with the lower bound certifies each value used. The simplex search for these data can only succeed after both certificates pass. A signature\textquotesingle s second side can be skipped once its first maximum is at most the bound already attained. A starting bound of one follows from testing \(\mathbf1\) in (1). The output gives a maximizing pair whenever \(M>1\).
+
+\textbf{Positive witnesses.} For \(m=70,44,102,52,114\) the patterns of Appendix A.2 have maximum degree \(7,11,18,16,24\), respectively. Each listed prime exceeds those degrees, so the factorials are units. The remaining coefficients divide powers of \(m\) and hence are units too. The checker tests ages, parity, balance, special roots, a singleton type, separation on every submultiset and the counts at the smallest eligible prime.
+
+For level \(35\) take the split
+\fitmath{(1,2,16,21,30)\ \big|\ (17,22,31).}
+ This is the degree-35 representative of \href{https://arxiv.org/pdf/2609.27301\#page=36}{Lengths of Hodge characters in Fermat varieties, Table 2}. Use degree ten with the following multiplicities.
+
+\fittable{\begin{tabular}{@{}lcc@{}}\toprule
+Type & Multiplicity & Role\\\midrule
+\((1,1,2,0,0)\) & 5 & Ordinary\\
+\((1,2,0,0,1)\) & 2 & Ordinary\\
+\((3,1,0,0,1)\) & 1 & Ordinary\\
+\((0,0,0,5,0)\) & 2 & Ordinary\\
+\((0,0,0,0,1)\) & 1 & Special\\
+\((0,0,0,0,6)\) & 1 & Special\\
+\bottomrule\end{tabular}}
+
+The special residues are \(30\) and \(5\) modulo \(35\). The count is \(10!/(5!\,2!\,2!)=7560\). The checker verifies all \(425\) nontrivial submultisets. For a short direct check, take the complementary selection of size \(T\le10\) with multiplicities \(n,t,u,r,b,c\) in table order. Separation requires at least one coordinate sum at least \(T\). If all are smaller, \(5r<T\) gives \(r\le1\). If \(c=1\), the fifth coordinate forces \(n+r>5\), so \(n=5\), contradicting \(2n<T\). Thus \(c=0\). Now the first three coordinates give \(2u<r+b\), \(t<r+b\) and \(n<t+u+r+b\). For \(r+b=1\) this forces \(t=u=n=0\), contradicting the coordinate of the lone selected root. For \(r+b=2\) it gives \(u=0,t\le1,n\le2\), contradicting \(5r<T\). The case \(r+b=0\) is immediate. This completes the positive direction.
+
+\subsection{What happens at 2 and 3 on any five-entry block}
+
+Assume \(s=5\) and that \(a\) contains no inverse pair. Equivalently it has no nonempty proper zero-sum subset, by taking complements. Thus no ordinary root vector has only entries \(0,1\).
+
+At \(\ell=2\) and \(m\) odd, a unit count would give \(r=1\) and \(v_1\le\mathbf1\) in the proof above. This is impossible. At \(\ell=3\) and \(3\nmid m\) a unit count must give \(r=2\). Write \(v,w\) for the representatives and \(u=2\mathbf1-v-w\). Each of \(v,w\) has a coordinate equal to two, and \(u\) does as well by separation. All three pair to zero with \(a\).
+
+For the next argument identify residues with fractions of denominator \(m\) in \(\mathbb Q/\mathbb Z\). Work in the formal tuple group modulo inverse pairs, the half-period and the standard duplication relation
+\fitmath{(x)+(x+1/2)+(-2x)+(1/2)=0}
+ when all entries are nonzero. This is the prime-two distribution relation at level \(\mathrm{lcm}(2,m)\), which remains prime to \(3\).
+
+Group the five positions by the columns \((v_i,w_i,u_i)\). Every column is a permutation of \((2,0,0)\) or \((1,1,0)\). Call these three vertex types and three edge types according to the corresponding triangle. All three vertex groups occur. Each nonempty group has nonzero total weight, as it is a proper subset of the positions.
+
+\begin{itemize}
+\tightlist
+\item
+  If two edge types occur, each of the five groups is a singleton. Name the two outer vertex weights \(A,B\) and the common vertex weight \(F\). The two outer pairing equations give edge weights \(-2A,-2B\). The total sum gives \(F=A+B\). Applying duplication twice reduces the block to the zero-sum triple \((1/2-A,1/2-B,A+B)\).
+\item
+  If one edge type occurs, combine the weights within each group. The isolated vertex has weight \(1/2\). Writing \(A\) for one endpoint, the edge has weight \(-2A\) and the other endpoint \(A+1/2\). The four combined weights form a duplication relation. There is exactly one doubled group. Restoring its entries \(x,y\) adds the zero-sum triple \((x,y,-x-y)\) modulo inverse pairs.
+\item
+  With no edges all three vertex weights would be \(1/2\), contradicting their total sum.
+\end{itemize}
+
+Thus at \(3\) any five-entry block with a unit count reduces to a triple. A block containing an inverse pair reduces to a triple directly. For a Hodge tuple of the form \(5+3\) or \(5+5\) satisfying the counting criterion at \(3\), the result is a Hodge tuple of two zero-sum triples. The formal relations preserve the centered age condition. The corresponding class on a product of curves is already algebraic by the integral Lefschetz \((1,1)\) theorem. Using the integral join and distribution rules of the cited preprint therefore gives no additional case at \(3\) through this criterion. At \(2\) an odd-level block with a unit count must already contain an inverse pair, with the same conclusion.
+
+The last argument is independent of the numerical certificate table. It leaves open other geometric constructions and counts outside the separated-pattern hypotheses.
+
+\clearpage
+\hypertarget{entry107}{}
+\section{Part III · Integral operations on Fermat character lines}
+The aim is to manipulate a product of lines of which only the \textbf{whole tensor} has diagonal Hodge type. We give the lattice details used by the distribution argument (Part IV). The geometric decompositions go back to \href{https://doi.org/10.2748/tmj/1178229881}{Shioda and Katsura}. The integral join multiplier is in \href{https://hexagonmath.org/pdf/2612.00291v2\#page=17}{Amichis Luengo, Theorem 3 and its proof}. We include its calculation to specify the normalization. No priority claim is made.
+
+\subsection{1. Primitive character lattices}
+
+Write \(F_M^d=\{\sum_{i=1}^{d+2}x_i^M=0\}\subset\mathbb P^{d+1}\) over \(\mathbb C\), \(M\ge2\), \(d\ge0\). A letter is a nonzero element of \(\frac1M\mathbb Z/\mathbb Z\). A word \(\alpha=(a_i/M)_i\) of length \(d+2\) and sum zero in \(\mathbb Q/\mathbb Z\) denotes the pullback character \(\prod z_i^{a_i}\) for the coordinate scalings \(\mu_M^{d+2}/\mu_M\). A tensor of words refers to an exterior product of cohomology classes on the corresponding factors.
+
+Work locally over \(R=\mathcal O_{E,\mathfrak p}\), for a number field containing \(\mu_M\) and a prime not over \(M\). Write \(L_\alpha\) for the character summand in \(H^d(F_M^d,R)\). It is a free line. All its projectors are \(R\)-linear combinations of graphs. The cohomology is torsion free by integral weak Lefschetz, the universal coefficient theorem and duality. The primitive part over \(\mathbb C\) is given by the residues with numerator \(\prod x_i^{a_i-1}\), \(1\le a_i<M\), times the standard homogeneous form, and pole order \(j=\sum_i a_i/M\). Indeed the Jacobian ring has monomial relations \(x_i^{M-1}=0\), and homogeneity imposes the indicated pole order. This is the usual Griffiths description. It gives one line of type \((d+1-j,j-1)\). The remaining part is generated rationally by ambient classes. At dimension zero the nontrivial characters on \(M\) points give exactly the words of length two. Poincaré duality pairs opposite lines perfectly over \(R\), since an invariant pairing vanishes between nonopposite characters and the decomposition is integral. The ambient pieces have algebraic generators at these primes since the top hyperplane power has integral \(M\).
+
+A word is \textbf{Tate} when for each \(u\in(\mathbb Z/M)^\times\)
+\fitmath{\sum_i \left(\{ua_i/M\}-\tfrac12\right)=0.        \qquad(1)}
+ For products apply the test to the concatenation. This is exactly diagonal type at every embedding, by the formula above. If \(E\) is larger, restriction onto embeddings of the cyclotomic subfield is surjective. By an algebraic line we mean that its \textbf{entire lattice} is represented by \(R\)-linear combinations of cycles. For a whole product the line lies in the tensor of the indicated middle cohomologies, with all other components zero.
+
+The distinction about embeddings also gives an elementary descent device. If a class over \(R\) in the free integral cohomology of a smooth projective variety is of type \((1,1)\) for every embedding, it is an \(R\)-linear combination of integral divisor classes. Multiply by an element outside \(\mathfrak p\) to make all coefficients global integers of \(E\). Expand in an integral basis of \(\mathcal O_E\). The matrix of its values under all embeddings is invertible in characteristic zero, so each ordinary integral component has type \((1,1)\). Apply integral Lefschetz and undo the unit. The reasoning also applies in a mixed Künneth component of degree two. No unit discriminant assumption on the basis is involved.
+
+\subsection{2. Level change and concatenation}
+
+For \(N\mid M\) the coordinate powers \(x_i\mapsto x_i^{M/N}\) give a finite map \(F_M^d\to F_N^d\) of degree \((M/N)^{d+1}\), counted over the open torus. Pullback lands in the line specified by the same fractions. Pushforward after pullback is multiplication by that degree, a unit. The ranks are one, so the maps are mutually inverse after scaling the latter. This permits either level, also in dimension zero.
+
+For two words on \(A=F_M^a\), \(B=F_M^b\), let \(X=F_M^{a+b+2}\) on the two blocks of variables. Let \(J\) be the family of projective lines joining the two disjoint coordinate copies of \(A,B\) in \(X\). Its parameter space is the bundle of lines in \(\mathcal O_A(-1)\boxplus\mathcal O_B(-1)\) over \(A\times B\). Write \(\pi\) for the bundle projection and \(i\) for the map to \(X\). Then \(\Gamma=i_*\pi^*\) takes the two lines to the concatenated line, raising bidegrees by \((1,1)\), and
+\fitmath{\Gamma^t\Gamma=-M                \qquad(2)}
+ on their tensor. To see this, blow up \(X\) along the two coordinate copies. The strict transform of the locus where each block separately sums to zero in degree \(M\) is precisely the bundle above. The direction recorded by the blowup at an endpoint recovers the other marked point. Its divisor class is \(M(H-E_A-E_B)\), with \(H\) the pulled back hyperplane. At each endpoint the local equation in the vanishing block is its Fermat polynomial in normal coordinates. The vanishing order is exactly \(M\). Thus the normal line has degree \(-M\) on a fiber. Every exceptional cohomology summand comes from the corresponding endpoint times invariant tautological powers. The unused coordinate block acts trivially there and the concatenated character is nontrivial on it. The blowup introduces no term in that character. Self-intersection in the blowup and integration on the line now give (2), including when either endpoint variety is finite. In particular the inverse \(-\Gamma^t/M\) is algebraic over \(R\).
+
+\subsection{3. Cancellation and reduction to triples}
+
+One may insert or delete any opposite pair in a word while preserving algebraicity in both directions, with Tate shifts understood. Indeed its length-two line is supplied by the points above, and its dual by the opposite points with perfect pairing. Apply (2) and evaluate on the dual if deleting. The empty word is the tensor unit. Permutations are induced by coordinate changes. On a pure product of Fermat varieties, coordinatewise complex conjugation gives a homeomorphism whose pullback on singular cohomology leaves the coefficients in \(R\) fixed. It conjugates each coordinate scaling to its inverse. It sends the class of a codimension-\(t\) subvariety to \((-1)^t\) times the class of its conjugate, by the orientation on the complex normal bundle at smooth points. Hence an algebraic line gives the negative word over the \textbf{same} local ring. Conjugating cycles therefore preserves the integral cycle ideal. It does not furnish an algebraic graph of that homeomorphism.
+
+In particular, suppose a collection of zero-sum Tate words is known algebraic with both signs. In the free abelian group on the letters modulo \([a]+[-a]=0\), every positive zero-sum word in the subgroup they generate is algebraic. To verify this, realize a signed sum by concatenating the appropriate positive words with the appropriate signs on their letters. Equality in the group means just that opposite pairs can be inserted and deleted to reach the desired multiplicities. This includes parity for the order-two letter. Equations (1) and the sum in \(\mathbb Q/\mathbb Z\) are unchanged by these cancellations. No subtraction of a cycle inside a tensor product is being assumed.
+
+For a direct reduction to curves, first split off any proper zero-sum subword by (2). For a minimal zero-sum word of length at least four, divide it into two lists of lengths \(a+1,b+1\ge2\), with sums \(s,-s\) and \(s\ne0\). Append \(-s,s\) respectively. This too is a reversible step, by (2) with an extra opposite pair. Each new list is shorter. Iteration reduces to length two and length three. This argument only uses joins and pair cancellation, and applies with arbitrary other factors present.
+
+One can also do the last split at fixed total dimension \(a+b\). From \(F_M^a\times F_M^b\) use
+\fitmath{([X:Z],[Y:W])\dashrightarrow [WX:\xi ZY],
+                                \qquad \xi^M=-1 .}
+ Blow up \(Z=W=0\), a smooth product of hyperplane sections, to resolve it. Over points with nonzero block sums, put \(Z=W=1\) and choose a common scale such that the first block sums to \(-1\) in degree \(M\). There are \(M\) choices. The pullback of the original line has the appended characters, because scaling \(Z\) scales the second target block and scaling \(W\) the first. On the exceptional summand these two scalings fix the center and the tautological class. The pulled back line is therefore in the ordinary product summand, and push after pull gives the unit \(M\). This is a second proof of the split.
+
+\subsection{4. A short low-degree criterion}
+
+If \(\varphi(M)\le4\), every Tate tensor of Fermat character lines at levels dividing \(M\) is algebraic at the indicated primes, in all dimensions. Raise the level and reduce to curves. Each triple has a function of the embeddings recording twice its defect in (1). Its values are \(+1,-1\), with negation under complex conjugation. For \(M=2\) there are no triples. Otherwise choose one embedding from each conjugate pair. There are at most two positions. Up to sign the possible vectors are \((1)\) in one position, and \((1,1),(1,-1)\) in two positions. In either case the representatives are linearly independent. Vanishing of the sum forces equal counts of each vector and its negative. Pair the corresponding triples. Each pair gives a class in degree two of a product of curves with type \((1,1)\) for every embedding. Section 1 gives an integral algebraic generator locally. Apply the inverse correspondences to the whole product.
+
+Consequently all Hodge classes on arbitrary products of Fermat varieties with degrees dividing such \(M\) are algebraic over \(\mathbb Z[1/M]\). Indeed start with a Hodge class over \(\mathbb Z[1/M]\) and project it to its character and ambient parts after scalar extension. The projectors and all their conjugates preserve the Hodge decomposition, so every occurring tensor passes (1). Work at each prime away from \(M\) as above, descend by faithful flatness, then localize the finitely generated integral cycle cokernel. The larger ranges in the distribution note (Part IV) require additional Tate relations.
+
+\clearpage
+\hypertarget{entry106}{}
+\section{Part IV · Cyclic determinants, distribution relations and products of Fermat hypersurfaces}
+A cyclic cover of a projective line gives an algebraic generator for every standard distribution relation after inverting the Fermat degree. The construction works for composite distribution indices too. An ordered projection on an exterior determinant leaves just one permutation. We then give a reduction by prime supports using odd Dirichlet characters and elementary integral linear algebra. This treats mixed products, including ones whose common level has many more prime factors than any of their individual degrees.
+
+\subsection{1. Statement and relation to earlier work}
+
+Write \(F_m^d\) for the complex hypersurface \(\sum_{i=0}^{d+1} z_i^m=0\) in \(\mathbb P^{d+1}\), with \(m\ge2\) and \(d\ge0\). For a positive integer \(b\) put
+\fitmath{S(b)=\{p\text{ odd prime}\mid p\mid b\}\ \cup\
+      \begin{cases}\{4\}&4\mid b,\\ \varnothing&4\nmid b.\end{cases}}
+ Use the following seven numbers
+\fitmath{\mathcal E=\{12,15,20,21,28,33,39\}.                \qquad(1)}
+
+
+\textbf{Theorem.} Let \(X=\prod_i F_{m_i}^{d_i}\) and \(M=\operatorname{lcm}_i m_i\). Suppose for each \(i\) that every two distinct members of \(S(m_i)\) have product in \(\mathcal E\). In every codimension \(j\),
+\fitmath{\operatorname{cl}\bigl(\mathrm{CH}^j(X)\bigr)\otimes\mathbb Z[1/M]
+      =\operatorname{Hdg}^{2j}(X,\mathbb Z)\otimes\mathbb Z[1/M].       \qquad(2)}
+ Here \(\operatorname{Hdg}\) means integral Betti classes of type \((j,j)\). In particular one may take \textbf{any mixture} of prime powers, twice prime powers and degrees from the families
+\fitmath{2^a3^b5^c,\qquad 2^a3^b7^c,\qquad
+ 2^\epsilon3^b11^c,\qquad 2^\epsilon3^b13^c
+       \quad (a,b,c\ge0,\quad \epsilon\in\{0,1\}).}
+ For instance \(20,21,33\) may occur together even though \(S(\operatorname{lcm}(20,21,33))\) contains the pair \(5,7\).
+
+There is a sharper assertion for a single tensor at arbitrary levels. In its primitive Fermat characters, apply the pair condition to the order of \textbf{each entry separately}. If this holds and every simultaneous Galois conjugate has diagonal Hodge type, then the whole character lattice is algebraic over \(R=\mathbb Z[\zeta_M,1/M]\). We call such simultaneous diagonal type the Tate condition. All statements concern cycle classes on complex varieties.
+
+Section 10 gives an unrestricted reduction. If (2) holds separately in every dimension at each of a finite set of degrees, it holds on arbitrary products of varieties of those degrees after inverting their least common multiple. A bounded recurrence constructs one test tuple per nonempty even subset of each degree\textquotesingle s support. At all degrees the external tensor square of every rational Tate character orbit is algebraic over \(\mathbb Z[1/M]\).
+
+For the rational prime-power and twice-prime-power cases, the standard cycles and the formal reduction, see \href{https://doi.org/10.2969/jmsj/03930385}{Aoki} and \href{https://arxiv.org/pdf/2609.27301\#page=24}{Miranda, Movasati, Rufino and Villaflor, §§3--4}. The common-degree integral results for the families in (1) already appear in \href{https://hexagonmath.org/pdf/2612.00291v2\#page=3}{Rafael Amichis Luengo, \emph{The Piggy Bank Theorem}, Hexagon 2612.00291v2, Theorems 2 and 3}. Its Proposition 4.1 computes the pairing of Aoki\textquotesingle s cycle. Its Propositions 7.4 and 7.5 treat the classes at 39 and 33. That preprint labels itself unrefereed. We make no priority claim. Our proof uses an ordered cyclic incidence for the distributions and derives the needed parity bound directly. We include the level-33 transfer with its specific attribution below. Two companion arguments are used, Fermat operations (Part III) and the genus-zero case of the determinant comparison (G08, Part I).
+
+\subsection{2. Lattices and permitted tuple operations}
+
+Write \(A_M=(\frac1M\mathbb Z)/\mathbb Z\), use additive notation and put
+\fitmath{h=1/2\pmod{\mathbb Z},\qquad B(x)=\{x\}-1/2\quad (x\ne0).}
+ Thus \(B(-x)=-B(x)\) and \(B(h)=0\). A nonempty character tuple \(T\) of level \(M\) consists of nonzero members of \(A_M\) summing to zero. It labels the character \(\prod_i z_i^{M t_i}\) of the diagonal scalings modulo common scaling, with the pullback convention. Denote the corresponding line in \(H^{|T|-2}(F_M^{|T|-2},R)\) by \(L_T\). It is projective of rank one and paired perfectly with \(L_{-T}\). We say a line is algebraic when its entire lattice is contained in the image of cycles with \(R\) coefficients. The empty tuple denotes the unit. This convention avoids assuming a chosen basis for each projective module.
+
+For a product of primitive lines, concatenate their tuples and keep multiplicities. By the Fermat Hodge type formula, the Tate condition is precisely
+\fitmath{\sum_{x\in T} B(ux)=0
+                   \qquad (u\in U_M=(\mathbb Z/M)^\times).              \qquad(3)}
+ Indeed the two Hodge indices for one block are \(\sum\{t_i\}-1\) and \(\sum\{-t_i\}-1\), up to their order. A zero-sum tuple satisfying (3) has even length by taking \(u=1\). Conversely even length and (3) imply zero sum. We use multisets freely because coordinate permutations are algebraic.
+
+We recall the precise consequences of Fermat operations (Part III) used here.
+
+\begin{itemize}
+\tightlist
+\item
+  Raising the degree from a divisor of \(M\) to \(M\), retaining each fractional entry, is an isomorphism on the lines over \(R\) by coordinate powers and normalized trace.
+\item
+  Joining blocks of sum zero identifies the tensor with the concatenated character up to Tate twist. The transpose with a unit scalar gives the reverse operation. Thus algebraicity transfers in either direction.
+\item
+  A pair \((x,-x)\) is the character of a finite set of points. It can be inserted or removed. Its line and its dual are algebraic, and the pairing is perfect. The same holds for \((h,h)\).
+\end{itemize}
+
+In particular if \(E\) and \(-E\) are algebraic, adjoining \(E\) to \(T\) preserves algebraicity in both directions. To go back, adjoin \(-E\) and remove opposite pairs. All algebraic examples below have algebraic negatives, also by conjugating coefficients. When manipulating formal differences of multiplicities, a negative copy of a known relation can therefore be implemented by its entrywise negative followed by pair cancellations. The argument uses integral multisets throughout. The local assertions of the companion apply at every maximal ideal of \(R\), which suffices for equality of the global cycle images and the indicated lattices.
+
+\subsection{3. An algebraic distribution at every index}
+
+Let \(k\ge2\) divide \(M\) and choose \(a\in A_M\) with \(ka\ne0\). Put
+\fitmath{D_k(a)=\{a+j/k\mid 0\le j<k\}\ \sqcup\ \{-ka\}
+           \ \sqcup\ \begin{cases}\{h\}&2\mid k,\\
+                                     \varnothing&2\nmid k.\end{cases} \qquad(4)}
+ Every entry is nonzero. The lifts sum to \(ka+(k-1)/2\) modulo one, so (4) has sum zero and even length. The elementary identity
+\fitmath{\sum_{j=0}^{k-1} B(a+j/k)=B(ka)                     \qquad(5)}
+ follows by listing the fractions as \((\{ka\}+j)/k\). Multiplication by any unit permutes the increments \(j/k\), proving (3).
+
+\textbf{Distribution lemma.} The line of (4) is algebraic over \(R\).
+
+\subsubsection{The two covers}
+
+Write \(a=b/l\), \(1\le b<l\), \((b,l)=1\). On the \(x\)-line take the smooth projective normalization
+\fitmath{C\colon y^l=\left(\frac{x^k}{1-x^k}\right)^b .}
+ The displacement character \(\chi\) sends \(y\mapsto\xi y\) to \(\xi\). The equation is pulled back along \(t=x^k\) from the same equation with \(x^k\) replaced by \(t\). Its displacements on the \(x\)-line are
+\fitmath{\eta=(ka,\underbrace{-a,\ldots,-a}_{k})}
+ at zero and the \(k\) roots of unity. Infinity is unramified. A root of unity has full inertia because \((b,l)=1\), so the cover is connected and the least common multiple of its inertia orders is \(l\). The \(\chi\)-space \(V=H^1(C,R)_\chi\) has rank \(n=k-1\) by the punctured-line Euler characteristic.
+
+Use the rescaled Fermat curve \(P\colon u^M+v^M=1\). The map \(\rho:P\to C\) is given on the common open set by
+\fitmath{x=u^{M/k},\qquad y=(u/v)^{Mb/l}.}
+ These functions satisfy the equation and extend to a morphism of smooth projective curves. On scaling \((u,v)\) by \((\zeta_M^r,\zeta_M^s)\) the two multipliers are \(\zeta_k^r\) and \(\zeta_l^{b(r-s)}\). All pairs occur. The degree over the \(t\)-line of \(C\) is \(kl\), so \(\rho\) is the quotient by the kernel of this map on scalings, of order \(M^2/(kl)\). Pullback identifies the invariant lattices after inverting \(M\), by the two norm identities for the finite curve quotient.
+
+The extensions of \(\chi\) across the first multiplier have characters
+\fitmath{J_j=(a+j/k,-a,-j/k)\qquad (0\le j<k).}
+ For \(j=0\) the last entry vanishes and this character has no \(H^1\). For \(1\le j<k\) the first entry cannot vanish since \(ka\ne0\). Consequently
+\fitmath{\rho^*V=\bigoplus_{j=1}^{k-1} L_{J_j} .                  \qquad(6)}
+ The summands are distinct even when \(k\) and \(l\) have common prime factors.
+
+\subsubsection{The ordered incidence}
+
+Use the notation of the determinant comparison, §§2--4 (G08, Part I) with base genus zero, \(k+1\) branch points and both its inertia level and cover degree equal to \(l\). Write \(F=F_l^n\) and \(Q:C^n\to Z\) for the quotient by the kernel of total displacement in \(\mu_l^n\rtimes\mathfrak S_n\). There is a lift \(f:F\to Z\) over \(\operatorname{Sym}^n\mathbb P^1\). Indeed the linear system \(|\omega_{\mathbb P^1}(D)|\) for the reduced branch divisor \(D\) is the entire symmetric power. In residue coordinates \(w_i\) it is the hyperplane \(\sum w_i=0\). The displacement torsor has equation given, up to choice of frame and constant, by the \(l\)-th root of \(\prod w_i^{c_i}\), where \(c_i/l=\eta_i\) modulo one. After \(w_i=z_i^l\) the monomial \(\prod z_i^{c_i}\) supplies that root. This gives the lift on the open locus and normality extends it across the boundary as in the comparison. It is finite of degree \(l^n\), since \(F\) and \(Z\) have degrees \(l^{n+1}\) and \(l\) over the symmetric power.
+
+In the comparison \(B_\chi=f^*\) and \(Q^*=\operatorname{Alt}J_\chi\). In particular
+\fitmath{Q^*(f^*)^{-1}=\operatorname{Alt}P_\chi^{-1}
+        \quad\text{on }L_\eta,\qquad
+        P_\chi^{-1}:L_\eta\xrightarrow{\sim}\bigwedge^n V .           \qquad(7)}
+ Here \(L_\eta\) is initially at level \(l\) and scalars are extended to \(R\). To see the unit in (7) directly, \(f\) is the quotient by the kernel of \(\eta\) on the coordinate scalings, as follows from equivariance, its degree and normality of \(Z\). This kernel has unit order, so \(f^*\) identifies the indicated lattices by finite pushforward and the invariant projector. Over the fraction field the quotient \(Q\) gives the alternating tensors because each slot has degree one and character \(\chi\). The unnormalized alternating map identifies the exterior lattice with the integral alternating submodule, by checking local bases and using torsion freeness for repeated indices. Comparing the integrals of paired pullbacks under \(Q\) and \(f\) gives a degree ratio \(n!l^{n-1}/l^n=n!/l\). Pairing on alternating tensors contributes \((-1)^{\binom n2}n!\) times the determinant pairing. Cancelling the scalar \(n!\) gives multiplier \((-1)^{\binom n2}/l\) for \(P_\chi^{-1}\). By perfect opposite pairings the two integral maps for the inverse characters are isomorphisms locally at every prime. This proves the needed form of (7) independently of any algebraicity assertion for Fermat Tate lines.
+
+Take the cycle \(W\) of the dominating components of \(F\times_Z C^n\), with generic multiplicities, on the smooth product \(F\times C^n\). Its action from \(F\) to \(C^n\) satisfies
+\fitmath{W_* f^*z=l^n Q^*z .                             \qquad(8)}
+ The pullbacks of \(z\) agree on the incidence and its projection to \(C^n\) has generic degree \(l^n\). Equation (8) is the projection formula on fundamental cycles. It requires no pushforward in ordinary cohomology of a singular quotient.
+
+Pull back the target by \(\rho^n\) and apply the ordered projectors \(J_1,\ldots,J_n\) to the separate factors of \(P^n\). Under (6) the map from \(\bigwedge^n V\) to \(\bigotimes_{j=1}^n L_{J_j}\) obtained this way from \(\operatorname{Alt}\) is an isomorphism. In ordered local bases only the identity permutation survives. Hence (7)--(8) give an algebraic isomorphism of the two lines, with the unit \(l^n\) removable in \(R\). The source projector on the correspondence class selects \(-\eta\) by cup duality. The projected class generates
+\fitmath{L_{-\eta}\otimes\bigotimes_{j=1}^n L_{J_j}}
+ because it represents an isomorphism of rank-one modules under a perfect pairing. This step introduces no denominator from \(n!\).
+
+\subsubsection{Cancellation}
+
+Raise the first factor to level \(M\) and concatenate. The \(k\) copies of \(a\) from \(-\eta\) cancel the \(k-1\) copies of \(-a\) from the Jacobi lines, leaving one \(a\). Among \(-j/k\) for \(1\le j<k\) all opposite pairs cancel, leaving just \(h\) when \(k\) is even. The other entries are \(-ka\) and \(a+j/k\) for \(1\le j<k\). These are precisely (4), proving the lemma. This includes \(k=2\), when \(n=1\).
+
+\textbf{Signed form.} In the group on nonzero letters with \([z]+[-z]=0\), both signs of
+\fitmath{\sum_{j=0}^{k-1}[(x+j)/k]-[x]+\mathbf1_{2\mid k}[1/2]}
+ are represented by algebraic Tate words whenever \(x\ne0\) and \(k\operatorname{ord}(x)\mid M\). Use any rational lift of \(x\), take \(a=x/k\) in (4), and use \(-a\) for the other sign. The multiset of lifts is independent of the initial choice. For \(k=1\) use an opposite pair.
+
+\subsection{4. The odd Fourier coefficient}
+
+For \(N>2\) let \(\psi\) be an odd character of \(U_N\) induced by the primitive character \(\psi_0\) of conductor \(f\mid N\). Extend Dirichlet characters by zero at nonunits. Then
+\fitmath{\begin{aligned}
+ b_N(\psi)&=\sum_{v\in U_N}\psi(v)B(v/N)\\
+           &=\prod_{p\mid N,\ p\nmid f}(1-\psi_0(p))\,
+             \frac{-\tau(\psi_0)}{\pi i}\,L(1,\overline{\psi_0}),
+ \end{aligned}                                                       \qquad(9)}
+ where \(\tau(\psi_0)=\sum_{v\bmod f}\psi_0(v)e^{2\pi i v/f}\). In particular the coefficient is nonzero whenever every prime of \(N\) divides \(f\).
+
+Here are the details of the conductor issue. Summing over all lifts of a unit modulo \(f\), allowing the extra primes of \(N\), gives the value at level \(f\) by (5). Excluding multiples of each extra prime by inclusion-exclusion multiplies this by the displayed Euler factors. In fact, for a squarefree product \(d\) of extra primes, substituting \(v=dw\) contributes \(\psi_0(d)b_f(\psi_0)\) before the inclusion-exclusion sign. For the primitive calculation use
+\fitmath{B(t)=-\frac1\pi\sum_{r\ge1}\frac{\sin(2\pi rt)}r
+                  \quad(t\notin\mathbb Z).}
+ The finite exponential sum at frequency \(r\) equals \(\overline{\psi_0}(r)\tau(\psi_0)\). For a unit this is substitution. At a nonunit it vanishes by multiplying by a unit congruent to one modulo \(f/\gcd(r,f)\) on which \(\psi_0\) is nontrivial, using primitivity. Finite Fourier orthogonality gives \(|\tau(\psi_0)|^2=f\). Oddness gives (9) by summing the sine series, and \href{https://math.berkeley.edu/~ltomczak/notes/Mich2022/AnaNT_Notes.pdf\#page=20}{Dirichlet nonvanishing, Theorem 4.8} gives the conclusion. The sums over characters here are tests of exact equalities of integers. They do not act on cycle lattices.
+
+For any function \(c:U_N\to\mathbb Z\), multiplying \(\sum_v c(v)B(uv/N)\) by \(\psi(u)\) and summing in \(u\) gives
+\fitmath{b_N(\psi)\sum_v c(v)\overline{\psi}(v).            \qquad(10)}
+ For a prime power \(N\), every odd character meets the nonvanishing hypothesis. At twice an odd prime power the extra factor at two may vanish. The next step deals with this before applying Fourier analysis.
+
+\subsection{5. A direct proof for prime powers and twice prime powers}
+
+Two reversible changes of entries follow from (4).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(x\) has order \(2d\), \(d>1\) odd, replace it by
+\fitmath{-(x+h),\quad 2x,\quad h.                   \qquad(11)}
+ Add \(-D_2(x)\) and cancel the old \(x\). The first two new entries have odd order \(d\).
+\item
+  If \(z\) has order divisible by a prime \(q\) and \(q\operatorname{ord}(z)\mid M\), choose \(qa=z\). Replace \(z\) by all \(q\) preimages \(a+j/q\), together with \(h\) for \(q=2\). Add \(D_q(a)\) and cancel the old \(z\). Every preimage has order \(q\operatorname{ord}(z)\).
+\end{enumerate}
+
+First apply (11) whenever applicable. At level \(2q^e\) for odd \(q\) this leaves odd-order entries and isolated copies of \(h\). More generally it reduces level \(2N\) to level \(N\) for every odd \(N\). Indeed the remaining entries other than \(h\) have odd denominator, so their sum cannot equal \(h\) and the number of copies of \(h\) is even. They cancel, and the reduction \(U_{2N}\to U_N\) is onto.
+
+For \(N=q^e>2\), raise each order strictly between two and \(N\) to \(N\) by the second operation. Leave \(h\) alone if present. The procedure terminates by processing increasing exponents, and the extra copies of \(h\) never require raising. Let \(c(v)\) count the residues \(v/N\), \(v\in U_N\). By (3), (9) and (10) all odd Fourier coefficients of \(c\) vanish. Thus \(c(v)=c(-v)\), so these entries cancel in pairs. Even total length gives even multiplicity of \(h\). At level two there are only pairs of \(h\) to begin with. Reversing the changes proves the assertion in all these cases, including powers of two.
+
+For arbitrary mixed prime powers and twice prime powers one can perform (11) first, then raise each order within its own prime to the full exponent in \(M\). Equation (3) is now a sum of functions on independent unit groups and hence each function is constant by the Chinese remainder theorem. Each is odd and therefore zero. The preceding argument applies to each separately.
+
+\subsection{6. Reduction by the prime factors of each entry}
+
+We give an integral extension of the argument. Index the prime-power factors of \(M\) of size greater than two by \(i\), writing
+\fitmath{A_i=q_i^{e_i},\qquad
+                a_i=\begin{cases}q_i&q_i\text{ odd},\\4&q_i=2.\end{cases}}
+ The \(q_i\) are distinct. Identify a set of indices with its labels \(a_i\). The support of \(x\) means \(S(\operatorname{ord}(x))\), so \(h\) has empty support. Use (11) even when \(4\mid M\), then raise every active prime exponent to \(e_i\) as in §5. Each step preserves the support of the entry it treats, except for extra copies of \(h\). Thus each remaining entry other than \(h\) has exact order \(N_I=\prod_{i\in I}A_i\) for some nonempty support \(I\). Write it uniquely as
+\fitmath{x=\sum_{i\in I} v_i/A_i,
+                   \qquad v_i\in U_{A_i}.}
+ The bijection to numerators of denominator \(N_I\) is multiplication in each CRT component by the unit \(N_I/A_i\).
+
+Fix one maximal support \(I\) under inclusion. Let \(m\) be the array of multiplicities on \(\prod_{i\in I}U_{A_i}\). Let \(\iota\) negate all indices simultaneously. Write
+\fitmath{P_i=\mathbb Z^{U_{A_i}},\qquad
+ C_i=P_i/\mathbb Z\mathbf1_i,\qquad
+ C_I=\bigotimes_{i\in I}C_i,\qquad
+ \pi:\bigotimes_{i\in I}P_i\longrightarrow C_I .}
+ Here \(\mathbf1_i\) is the all-ones vector.
+
+\textbf{Claim.} The element \(\pi(m)\) is fixed by \(\iota\).
+
+Choose any nonprincipal character on every \(U_{A_i}\) for \(i\in I\), with odd product, and extend the product trivially at the other primes. Sum (3) against this character. Every other support misses a member of \(I\) by maximality, so its contribution vanishes. In (10) for \(N_I\), the conductor of the product is divisible by every \(q_i\) since every local character is nonprincipal. The CRT numerator change contributes only a nonzero phase. Hence all the odd Fourier coefficients of \(m\) using nonprincipal characters in every coordinate vanish. These characters test precisely the odd part of \(C_I\otimes\mathbb C\). The quotient \(C_I\) is free abelian, so the claim follows integrally.
+
+For \(|I|=1\) this already makes \(m\) symmetric. Its difference from its negative-index array is a constant odd function, hence zero. For larger supports we need two integral facts.
+
+\subsubsection{A parity test for the quotient}
+
+On \(C_I\) put \(\mathcal N=1+\iota\). Then
+\fitmath{C_I^{\iota}/\mathcal N C_I\simeq
+       \begin{cases}
+          0& |I|\text{ odd},\\
+          \mathbb Z/2& |I|\text{ even}.
+       \end{cases}                                                  \qquad(12)}
+ Indeed the free involution \(v\mapsto-v\) on each \(U_{A_i}\) gives \(P_i\) as a direct sum of copies of the regular module \(\mathbb Z[\mathbb Z/2]\). Choose the sum of one basis representative per orbit as the first generator of a new regular basis and keep all but the first old generator. The all-ones vector is the norm of this first generator. Thus \(C_i\) is a sign module plus regular modules. A tensor with a regular factor and any free abelian involution module is regular in copies, by pairing \(e_+\otimes v_j\) with \(e_-\otimes\iota v_j\) for an integral basis \(v_j\). Its invariants are norms. The remaining tensor of sign modules has sign \((-1)^{|I|}\), proving (12).
+
+For even \(|I|\), choose any \(v_i^0\in U_{A_i}\). The obstruction in (12) is
+\fitmath{\sum_{v_i\in\{v_i^0,-v_i^0\}\ (i\in I)}
+                              m((v_i))\pmod 2 .                       \qquad(13)}
+ In fact the sum kills constant vectors in any one coordinate modulo two, and it kills norms. It takes value one on the tensor of the chosen first generators projecting to the sign factors, which is invariant for even \(|I|\). This proves the formula and its independence of the chosen box for invariant classes.
+
+\subsubsection{Removing a full row}
+
+The kernel of \(\pi\) is generated over the integers by arrays with one coordinate ranging over all its units and all others fixed. This follows by splitting off each primitive vector \(\mathbf1_i\) as an abelian-group summand. We can add any such row with lower-support corrections by an algebraic relation. Fix \(i\in I\), \(|I|\ge2\), and write \(A=A_i\), \(q=q_i\), \(z=\sum_{j\ne i}v_j/A_j\) over the other indices of \(I\). The tuple
+\fitmath{\{z+v/A\mid v\in U_A\}
+                \ \sqcup\ \{-Az,(A/q)z\}                              \qquad(14)}
+ is obtained from \(D_A(z)\) and \(-D_{A/q}(z)\) by cancellations. Use \(D_1(z)=(z,-z)\). The increments divisible by \(q\) cancel, and when \(q=2\) both indices are even because \(A\ge4\). The last two entries in (14) are nonzero and have exactly the support \(I\setminus\{i\}\). All entries remain at level \(M\).
+
+Suppose now that \(\pi(m)\) is a norm. Lift a preimage to an integer array \(w\). Then \(m-\mathcal Nw=\sum_j c_j R_j\) for rows \(R_j\) and integers \(c_j\). For \(c_j>0\) add \(c_j\) copies of the negative of (14) for the row \(R_j\). For \(c_j<0\) add \(-c_j\) copies of (14). The new array on \(I\) equals
+\fitmath{\mathcal N w+\sum_{c_j>0}c_j\mathcal N R_j .}
+ It is nonnegative by construction and symmetric. Cancel its opposite pairs. Only entries on smaller supports have been created. When (13) was one, it suffices first to adjoin a known algebraic tuple with no supports outside \(I\) and with value one in (13) after normalization. The resulting parity is zero and the same removal applies.
+
+These steps decrease the number of nonempty supports in descending lexicographic order by cardinality, recording the number at each size. At the end all entries are copies of \(h\), with even total length. This proves a general sufficient criterion. For every nonempty even-sized subset of any initial support, it suffices to supply one algebraic tuple supported there with odd value in (13). The argument assumes no such tuple when a required case is unknown.
+
+\subsection{7. Seven explicit tuples}
+
+For clarity we produce all seven cases of (1) by the same arithmetic calculation. Take \(A=3\) or \(4\), write \(q=3\) or \(2\) respectively, and let \(p\) be an odd prime coprime to \(A\). Put \(x=1/A\), \(c=A/q\), and take \(T\) consisting of one representative of each sign pair of \(U_p\). Use the mixed entries \(x+y/p\) for \(y\in T\). Add \(x\) if \(p\equiv-1\pmod A\), and add \(cy/p\) for \(y\in T\setminus qT\), with multiplication taken modulo \(p\). Append \(h\) for odd length in the two even-level cases that need it.
+
+These choices can be checked before computing any residues. For every unit \(u\) modulo \(Ap\), put \(b(z)=B(uz)\). Then
+\fitmath{2\sum_{y\in T} b(x+y/p)
+     = b(px)-b(x)+\sum_{y\in T}\bigl(b(Ay/p)-b(cy/p)\bigr).           \qquad(15)}
+ Indeed the sum over all nonzero \(y\) is \(b(px)-b(x)\). The difference of the sums over \(T\) and \(-T\) is the sum over \(T\) of \(b(x+y/p)+b(-x+y/p)\). Use the two units modulo \(A\) and subtract the nonunit increments in (5) to obtain the last term of (15). The first difference on the right is either zero or \(-2b(x)\), and the sum there is \(-2\sum_{y\in T\setminus qT}b(cy/p)\) by the transversal property. This proves (3). The even lengths in the table imply zero sum. In its last column all entries have denominator \(Ap\).
+
+\fittable{\begin{tabular}{@{}lcccc@{}}\toprule
+\(Ap\) & \(A\) & \(T\) & \(T\setminus qT\) & Numerators\\\midrule
+12 & 4 & 1 & 1 & 7, 3, 8, 6\\
+15 & 3 & 1, 3 & 1 & 8, 14, 5, 3\\
+20 & 4 & 1, 2 & 1 & 9, 13, 8, 10\\
+21 & 3 & 1, 3, 2 & 1 & 10, 16, 13, 3\\
+28 & 4 & 1, 2, 4 & empty & 11, 15, 23, 7\\
+33 & 3 & 1, 3, 9, 5, 4 & empty & 14, 20, 5, 26, 23, 11\\
+39 & 3 & 1, 3, 9, 2, 6, 5 & empty & 16, 22, 1, 19, 31, 28\\
+\bottomrule\end{tabular}}
+
+The mixed entries occur exactly once in each box (13). This persists when raising active exponents. In fact, a step raising the order by \(q_i\) replaces a fraction by all preimages under multiplication by \(q_i\). For any fixed sign box at the higher order, multiplication by \(q_i\) maps it bijectively to a box at the old order. On the raised component it reduces a unit numerator modulo the old prime power, and on the other components it multiplies by a unit. The two signs remain distinct since each old component has order greater than two. The extra \(h\) and lower-support entries contribute nothing to this box. Processing a given prime uniformly on the mixed entries therefore preserves the odd parity at all higher exponents.
+
+The first five lines of the table are surface characters of type \((1,1)\) throughout their Galois orbits. The integral Lefschetz theorem on \((1,1)\) classes gives the full lattices, by the descent observation below. At 39 the triples \((16,22,1)\) and \((19,31,28)\) have sums \(39\) and \(78\). Join in reverse to obtain a \((1,1)\) line on a product of two curves and apply the same theorem. This is the mechanism of \href{https://hexagonmath.org/pdf/2612.00291v2\#page=8}{\emph{The Piggy Bank Theorem}, Proposition 7.4}. We treat 33 separately.
+
+\subsection{8. The cubic at 33}
+
+We use \href{https://arxiv.org/pdf/2609.12759\#page=25}{Favero and Kelly, §4.3} and the integral transfer of \href{https://hexagonmath.org/pdf/2612.00291v2\#page=8}{\emph{The Piggy Bank Theorem}, Proposition 7.5}. The following check uses localization on the product to discard boundary terms.
+
+The negative of the row at 33 can be ordered as \(\alpha=(19,7,13,10,28,22)\) in numerator notation. Let \(X_0=F_{33}^4\) and let \(Y\) be the cubic fourfold
+\fitmath{\sum_{j=0}^4 y_j^2 y_{j+1}+y_5^3=0 ,}
+ with cyclic indices modulo five in the sum. It is smooth. The gradient forces \(y_5=0\) at any singularity, and a zero in the cycle forces every preceding coordinate zero. When all five are nonzero, multiplying \(y_{j-1}^2=-2y_jy_{j+1}\) gives the impossible equality \(1=(-2)^5\).
+
+Use the exponent matrix \(A\) with these monomials as rows, and \(D=33A^{-1}\). The five-cycle block has determinant \(2^5+1=33\) and the other block is \((3)\). Thus \(D\) is integral, \(D\mathbf1=11\mathbf1\), and the monomial map \(y=x^D\) is a projective torus isogeny of degree \(\det(D)/11=33^4\). The divisor 11 is the degree on the common scaling torus. Each target monomial pulls back to the corresponding \(x_i^{33}\). Hence on the open coordinate tori the restriction \(U\to V\) of the map from \(X_0\) to \(Y\) is the base change of the isogeny and is a torsor under its kernel \(H\). Applying the monomials of \(A\) to a common scaling shows \(H\) lies in \((\mu_{33})^6/\mu_{33}\).
+
+The character \(\alpha\) kills \(H\). Indeed
+\fitmath{A^t\alpha/33=w=(2,1,1,1,2,2)^t .}
+ The vector \(w-9e_5\) has sum zero, so it defines a genuine projective torus character. Its pullback has exponent vector \(D^t(w-9e_5)=\alpha-99e_5\), agreeing with \(\alpha\) on the finite diagonal group.
+
+Let \(\Gamma\) be the graph closure. The convolution \({}^t\Gamma\circ\Gamma\) restricted to \(U\times U\) is the sum of the graphs of \(H\). Both outer points are in the domain of the morphism, the intermediate point is in \(V\), and the fiber product is étale over \(U\). By localization in Chow groups the difference on \(X_0\times X_0\) is supported on the boundary of one or both factors. Each irreducible boundary term has a coordinate identically zero on one factor, so its class is fixed by every scaling of that coordinate. Projection to \(-\alpha\) on the first factor and \(\alpha\) on the second kills it, since all entries are nonzero modulo 33. For the corresponding endomorphism on \(L_\alpha\) we obtain
+\fitmath{e_\alpha\,{}^t\Gamma_*\Gamma_*\,e_\alpha
+                              =33^4 e_\alpha .                        \qquad(16)}
+ The integral Hodge theorem for smooth cubic fourfolds is due to Voisin, with a further proof in \href{https://sites.unimi.it/stellari/Research/Papers/SurveyCubics.pdf\#page=54}{Macrì and Stellari, Proposition 5.17}. The orbit of \(L_\alpha\) has type \((2,2)\) by (15), so \(\Gamma_*\) maps its rational Hodge lattice into the algebraic lattice on \(Y\) after extension of coefficients. The unit in (16) gives the assertion for \(L_\alpha\) and hence for the row at 33.
+
+\subsection{9. Descent and completion of the proof}
+
+We spell out the lattice observation used in §§7--8. For an integral torsion-free cohomology group \(H\) and a rational subspace \(W\) of diagonal Hodge type, the lattice \(H\cap W\) extends over \(R\) to \((H\otimes R)\cap (W\otimes_{\mathbb Q}\mathbb Q(\zeta_M))\). This follows by taking the kernel of the map to \(H_{\mathbb Q}/W\) and using flatness. For a character with all conjugates of diagonal type, their sum is defined over \(\mathbb Q\) by the orbit projector and is such a \(W\). Every algebraic correspondence carrying integral Hodge classes to a variety satisfying the integral Hodge theorem in that degree therefore carries the entire extended orbit lattice to cycle classes. This justifies use of the integral theorems in the two preceding sections.
+
+Under the pair condition (1) no support has four members. Indeed the labels 11 and 13 can be accompanied only by 3, and among \(3,4,5,7\) the pair \(5,7\) is missing. Every required nonempty even subset in §6 is therefore one of the seven pairs in §7. Their algebraicity and parity have been proved. The reduction proves the assertion for every Tate tensor satisfying the entrywise condition.
+
+Finally the primitive character decomposition and the ambient powers of the hyperplane give the full cohomology over \(R\), by Fermat operations, §1 (Part III). Ordinary Künneth applies since the integral cohomology groups are torsion free. Hyperplane powers give the ambient lattices after inverting each degree by their complementary pairing. The diagonal-group projectors are algebraic over \(R\). An integral Hodge class decomposes only on Tate tensors and ambient twists thereof. Indeed a nonzero component lies in the required Hodge bidegree, and conjugating its coefficient projector gives a nonzero component of the same rational class at each conjugate character, also of that bidegree. Each entry in a block of degree \(m_i\) has order dividing \(m_i\). This proves algebraicity after extending to \(R\) and then (2) by faithful flatness of \(R\) over \(\mathbb Z[1/M]\). No integer prime beyond the divisors of \(M\) was inverted.
+
+\subsection{10. A finite criterion for arbitrary mixed degrees}
+
+We give a self-contained existence argument for the formal test tuples used in §6. For related exceptional-tuple reductions see \href{https://arxiv.org/pdf/2609.27301\#page=32}{Miranda et al., §4.2} and \href{https://hexagonmath.org/pdf/2612.00291v2\#page=6}{Amichis Luengo, §§5--6}. Only odd box parity is needed here. The recurrence below constructs a Hodge tuple, leaving its algebraicity as the geometric question.
+
+Let \(D\) be any ordered set of \(s>0\) distinct labels from \(\{4,3,5,7,11,\ldots\}\), where \(s\) is even. Use the minimal level \(d=\prod_{i\in D}a_i\) with \(a_i\) the label and \(q_i\) its prime divisor. We will find a tuple \(E_D\) at level \(d\) satisfying (3), having odd box sum on full support, and of length at most
+\fitmath{s!\prod_{i\in D}\left(1+\frac{\varphi(a_i)}2\right).  \qquad(17)}
+
+
+For a subset \(I\subseteq D\), let \(P_I\) be the free abelian group on the fractions of exact order \(\prod_{i\in I}a_i\), written in the coordinates of §6. Take \(P_\varnothing=\mathbb Z[0]\) as a formal starting symbol. At stage \(r\) use the direct sum of copies \((P_I,J)\) indexed by disjoint \(I,J\subseteq D\) with \(|J|=r\). Define a map \(\partial\) to stage \(r-1\) by summing over \(j\in J\), with sign \((-1)^{\#\{i\in J\mid i<j\}}\), the operation
+\fitmath{([z],J)\longmapsto
+ \left(\sum_{v\in U_{a_j}}[z+v/a_j]-[a_jz]+[(a_j/q_j)z],
+                  J\setminus\{j\}\right).                          \qquad(18)}
+ The sum enters support \(I\cup\{j\}\) and both other terms have support \(I\). At \(z=0\) these last two terms cancel. Distinct unsigned operations commute. In fact the multipliers for one label permute all unit increments of a different label. The alternating signs therefore give \(\partial^2=0\), and \(\partial\) commutes with negation \(\iota\) of fractions.
+
+Put \(d_r=1-(-1)^r\iota\). Start with \(m_s=([0],D)\), so \(d_s m_s=0\). Given \(m_r\) for \(r>0\), put \(y=\partial m_r\). In every nonempty support choose from each sign pair the member whose least indexed coordinate is represented in \((0,a_i/2)\). Obtain \(m_{r-1}\) by retaining only the coefficients of \(y\) at those members. All supports in \(y\) are nonempty, because the first step cancels its two zero terms and supports never shrink. Inductively
+\fitmath{d_r y=0,\qquad d_{r-1}m_{r-1}=y .}
+ The first identity follows from commutation and \(\partial^2=0\) after the starting step. The second holds on each sign pair since the coefficients of \(y\) there are equal for even \(r\) and opposite for odd \(r\).
+
+At stage zero, \((1-\iota)m_0=\partial m_1\). Every output of (18) from a nonzero fraction is annihilated by the linear functional \([z]\mapsto B(uz)\) for each unit \(u\), by (14) and oddness. Consequently twice the value on \(m_0\) is zero. Replace each negative coefficient by positive copies of the opposite entry. This preserves (3). If \(d\) is odd the length is already even by (3) at \(u=1\). For even \(d\), append \(h\) if the length is odd. We have a zero-sum tuple. To bound its length, each retained half has exactly half the coefficient \(\ell^1\)-norm of its input \(y\). For a fixed order of removing labels from \(J\) each unsigned operation costs at most \(\varphi(a_j)+2\) in that norm. More explicitly, if the norm at a given \(J\) is \(b_J\), summing over its support indices, then
+\fitmath{b_K\le\frac12\sum_{j\notin K}
+                           (\varphi(a_j)+2)b_{K\cup\{j\}}}
+ at the next stage. Iteration gives (17), which is even, so rounding an odd length up by one is allowed.
+
+To verify parity, the terms on full support must use the sum in (18) at every step. Modulo two each ordering \(i_1,\ldots,i_s\) of the labels contributes once at a given point of a sign box if and only if the coordinate at \(\min(i_1,\ldots,i_t)\) is positive for every \(1\le t\le s\). This follows directly from the retention rule. The number of sign choices meeting those conditions is odd precisely when every coordinate occurs as such a minimum. Only the strictly decreasing order has this property. Replacing negative coefficients by opposite entries preserves parity on the box, and \(h\) has empty support. This proves the assertion for \(E_D\).
+
+\textbf{Mixed-degree criterion.} Fix a finite set of degrees \(m_i\) and \(M=\operatorname{lcm}_i m_i\). The following conditions are equivalent with coefficients localized away from the prime divisors of \(M\), meaning that the coefficient ring is \(\mathbb Z[1/M]\) and its extension \(R\) for character lines.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every product with factors of the listed degrees satisfies (2) in all dimensions and codimensions.
+\item
+  Each listed degree separately satisfies (2) in every dimension.
+\item
+  For every nonempty even subset \(D\) of any one \(S(m_i)\), the single line of the constructed \(E_D\) at \(d=\prod_{j\in D}a_j\) is algebraic over \(R\).
+\end{enumerate}
+
+The first condition gives the second by taking one factor. For the second to imply the third, \(d\mid m_i\), so raise \(E_D\) to \(m_i\), use its rational orbit as in §9 and trace back with a unit. For the converse, at arbitrary exponents lift the full-support portion of \(E_D\) by the uniform preimage operations of §7. All proper supports stay proper and the box parity remains one. Section 6 applies to every occurring tensor. Descent as in §9 finishes the proof.
+
+\textbf{Tensor squares at every degree.} Let \(L_T\) be a Tate character line on a product \(X\) at arbitrary levels. Its external square \(L_T\boxtimes L_T\) on \(X\times X\) is algebraic over \(R\). The formal exponent-two phenomenon goes back to Kubert and Aoki, as reviewed in \href{https://arxiv.org/pdf/2609.27301\#page=34}{Miranda et al., Theorem 4.3}. Here is the integral argument. Work in the group on letters modulo opposite pairs from §3. The array \(m_0\) represents \(E_D\) up to the possible addition of \(h\). Since \(2[h]=0\),
+\fitmath{2[E_D]=[(1-\iota)m_0]=[\partial m_1].}
+ All terms of \(m_1\) have nonempty support. Thus the right side is an integer combination of the rows (14), each represented by algebraic tuples of both signs. The elimination in §6, regarded simply as an equality in the group on letters, expresses \([T]\) using rows, distributions and these \(E_D\). Indeed one can adjoin the formal \(E_D\) at every odd parity step, recording it in the equality, without presuming algebraicity. Exponent raising uses only distributions. Doubling the equality expresses \(2[T]\) by algebraic words of both signs. By Fermat operations, §3 (Part III), concatenate two copies of \(T\) and split back to the product to obtain the asserted algebraic lattice.
+
+In fact \(L_T\boxtimes L_{uT}\) is algebraic for every \(u\in U_M\). Let \(u\) multiply all fractions in (18). It commutes with \(\partial\) because it permutes unit increments. Set \(\Delta_r=u m_r-m_r\). Then \(\Delta_s=0\) and \(d_r\Delta_r=\partial\Delta_{r+1}\) for \(0\le r<s\). Starting with \(b_s=0\), descend to obtain arrays \(b_r\) on nonempty supports with
+\fitmath{\Delta_r=d_{r+1}b_r+\partial b_{r+1}
+                            \qquad(0\le r<s).}
+ Indeed \(d_r(\Delta_r-\partial b_{r+1})=0\) by the preceding step and \(\partial^2=0\). On nonempty supports every sign pair is free, so \(\ker d_r=\operatorname{im}d_{r+1}\) there. At \(r=0\) the first term is a norm, which vanishes modulo opposite pairs. The optional \(h\) is fixed by units. Hence \([uE_D]-[E_D]\) is a sum of signed rows. Applying this to the same elimination equality and observing that units preserve the family of distributions gives the result for \([T]+[uT]=2[T]+([uT]-[T])\).
+
+Let \(W\) be the rational sum of the distinct conjugate lines of the given Tate tensor, and let \(\Lambda=H^*(X,\mathbb Z)\cap W\) in its cohomological degree. Over \(R\) its lattice splits into those lines by the projectors. The preceding result for all pairs of conjugates shows that the image of \((\Lambda\otimes\Lambda)\otimes\mathbb Z[1/M]\) under external product is algebraic on \(X\times X\), by faithful flatness. This gives no division by two on \(X\) and implies no algebraicity assertion for an individual \(L_T\) beyond the cases proved above.
+
+Thus larger prime sets created only by taking products introduce no further tests. An affirmative answer at unspecified individual degrees still requires their geometric input. We make no assertion at the primes dividing \(M\), about equality of Chow motives or about formal verification.
+
+\end{document}

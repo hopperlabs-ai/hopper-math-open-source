@@ -1,0 +1,638 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-06.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Exact periods for six binary pair margins}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D05}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Six binary margins}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Exact periods for six binary pair margins}{paper}
+\eyebrow{ALGEBRAIC STATISTICS \quad / \quad PUBLIC REVIEW}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newsavebox{\discwide}
+\newenvironment{disctable}{%
+\begin{center}\small\setlength{\tabcolsep}{4.8pt}\renewcommand{\arraystretch}{1.16}\begin{lrbox}{\discwide}}{%
+\end{lrbox}\ifdim\wd\discwide>\linewidth\typeout{TABLE fitted \the\wd\discwide\space on line \the\inputlineno}\resizebox{\linewidth}{!}{\usebox{\discwide}}\else\usebox{\discwide}\fi\end{center}}
+\newcommand{\fitdisplay}[2]{%
+\begingroup\setbox0=\hbox{\small#2}\dimen0=\dimexpr\linewidth-2\wd0-6pt\relax
+\setbox2=\hbox{\ensuremath{\displaystyle #1}}%
+\par\addvspace{6pt}\noindent\makebox[\linewidth][c]{%
+\ifdim\wd2>\dimen0\typeout{FORMULA fitted \the\wd2\space on line \the\inputlineno}\resizebox{\dimen0}{!}{\box2}\else\box2\fi}%
+\ifdim\wd0>0pt\hspace*{-\wd0}\box0\fi\par\addvspace{6pt}\endgroup}
+\hypersetup{hypertexnames=false}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\color{ink}
+\discoverytitle{Exact periods for six binary pair\\ margins}{Analytic proofs and a separate formal derivation}{Dilation of six consistent pair histograms on four binary variables gives a family of lattice-point counts. For every nonempty real fibre the least quasiperiod equals the least common multiple of the vertex denominators. Only \(1,2,3,6\) occur. We isolate the two possible sources of oscillation, an alternating linear term from edges and a third-root term from vertices. Each can be detected directly from the report. We give a perturbed cone calculation and sharp coefficient bounds, including reports on the boundary.}
+
+\statusbox{The archived formal derivation covers the counting law, period criterion and sharp denominators. Independent checks of the perturbation at nonsimple vertices in Section 2 and strict reciprocity in Section 3 remain open. This edition uses the archived receipts.}
+
+\noindent{\small\emph{Numbering.} Equation and proof-step numbers are local to each main section.}\par
+
+\section{A criterion for equality of period and denominator}
+
+
+Fix consistent integral two-bit histograms on all six pairs of four labelled binary variables. Consistency means agreement of the totals and all shared one-bit marginals. Assume the nonnegative real fibre \(P\) is nonempty. We include zero entries, boundary reports, nonsimple vertices, singleton fibres and reports without any integral table at scale one. Step 2 below gives an exact real-feasibility test.
+
+Count integer multiplicity tables, with each 16-cell vector counted once. Put \(L(n)=\#(nP\cap\mathbb Z^{16})\), including \(L(0)=1\).
+
+\textbf{Theorem.} Each individual vertex has least denominator 1, 2 or 3. The least quasiperiod of \(L(n)\) equals the least common multiple of all vertex denominators. Every value in \(\{1,2,3,6\}\) occurs, even for reports admitting an integer table. Every proper boundary fibre of dimension below five has integral vertices.
+
+There is a polynomial \(p\) of degree at most five and a particularly small periodic correction. Define \(w(0)=-1,\ w(1)=1,\ w(2)=0\), with arguments taken modulo three. Steps 3 and 4 below give direct integer tests for four numbers.
+
+\begin{itemize}
+\tightlist
+\item
+  \(E\) counts certain edges on affine lines avoiding the lattice, and \(H\) is the sum of twice their primitive lengths. Every summand in \(H\) is a positive odd integer.
+\item
+  \(V_1,V_2\) count the vertices of denominator three in two residue classes.
+\end{itemize}
+
+Then for all nonnegative integers \(n\),
+
+\fitdisplay{L(n)=p(n)+\frac{(-1)^n}{64}(nH+2E)
+       +\frac{V_1 w(n)+V_2 w(2n)}{27}.}{(1)}
+
+The period is \(2^{[E>0]}3^{[V_1+V_2>0]}\). In particular the coefficients of degrees two through five are constant, the linear coefficient can have period two, and the constant coefficient has the full least period. Subtracting the correction at \(0,\ldots,5\) determines \(p\) by ordinary interpolation. Thus five counts at positive scales and the fixed value \(L(0)=1\) recover the entire count function once the four geometric numbers are known.
+
+\subsubsection{1. Integral offsets and the lattice}
+
+For a binary word let \(T\) be its set of ones. Record the moments \(m_S=\sum_{T\supseteq S}x_T\) for \(|S|\le2\). These are the population, the four one-counts and the six joint 11-counts. The other entries of every pair table follow by subtraction. Set the remaining moments equal to zero and invert the Boolean subset sums,
+
+\fitdisplay{b_T=\sum_{S\supseteq T}(-1)^{|S|-|T|}m_S.}{}
+
+This supplies a signed integral reference for any consistent integral data, including the classical binary \(K_4\) hole.
+
+Write the four bit signs as \(a_1,\ldots,a_4\), with \(a_i=(-1)^{1_{\{i\in T\}}}\), and set \(s=\prod_i a_i\). Label the cell by
+
+\fitdisplay{g=(s a_1,s a_2,s a_3,s a_4,s).}{}
+
+The labels are exactly the 16 vectors \(G=\{g\in\{\pm1\}^5:\prod g_i=1\}\). The inverse uses \(a_i=g_i g_5\). The columns of this sign matrix are the four triple and one quadruple Walsh characters. They are independent and have zero sums on every fixed pair. The moment parametrization has rank eleven by Möbius inversion, so these five columns span the full real kernel. In the new coordinates the table entries are
+
+\fitdisplay{x_g=b_g+g\cdot u,\qquad g\in G,\quad u\in\mathbb R^5.}{(2)}
+
+All inequalities are \(x_g\ge0\). This polytope is bounded because the table entries have fixed sum and the parametrization is injective.
+
+The row lattice is \(M=2\mathbb Z^5+\mathbb Z{\bf1}\), of index 16 in \(\mathbb Z^5\). Indeed the all-ones label and its two-sign flips generate \(2(e_i+e_j)\) by subtraction. The \(e_i+e_j\) generate the lattice of integer vectors with even coordinate sum, using differences and doubles of unit vectors. The all-ones vector has odd sum, so adjoining its double gives all of \(2\mathbb Z^5\). The reverse containment holds by parity of the entries. The potential lattice is its dual
+
+\fitdisplay{\Lambda=\{u\in\tfrac12\mathbb Z^5:\ \sum_i u_i\in\mathbb Z\}.}{}
+
+For any \(n\), use offset \(nb\) in (2). The integer tables then correspond exactly to \(u\in\Lambda\). Consequently denominators computed in this lattice are the original table denominators.
+
+For any five independent rows \(B\), use \(G_B\) for their real matrix. Its image \(G_B\Lambda\) in \(\mathbb Z^5\) has index \(d_B=|\det G_B|/16\). Hadamard\textquotesingle s inequality bounds the numerator by \(5^{5/2}<64\). Hence \(d_B\in\{1,2,3\}\). Every vertex is cut out by some such basis, including vertices on a lower-dimensional fibre. Its denominator divides \(d_B\) by the index bound.
+
+\subsubsection{2. Testing feasibility}
+
+Let \(F_i\) flip all signs except coordinate \(i\), and \(T_{ij}=F_iF_j\) flip only coordinates \(i,j\). The following 16 and 40 distinct expressions must be nonnegative.
+
+\fitdisplay{P_t=3b_t+\sum_{i=1}^5 b_{F_i t},\qquad
+ Q_{tij}=b_t+b_{F_i t}+b_{F_j t}+b_{T_{ij}t}.}{(3)}
+
+There are four descriptions of each four-row sum. The signs of each expression are independent of the reference, since the identical combination of Gale rows is zero.
+
+Here is a short completeness proof. By Farkas\textquotesingle{} lemma it suffices to check the extreme rays of nonnegative relations among the rows. Each has support at most six, because a support with more than six has a kernel of dimension at least two and allows perturbation of a positive relation in both directions.
+
+Choose a maximal coefficient \(c>0\) at \(t\). Call the coefficients at \(F_i t\) and \(T_{ij}t\) respectively \(a_i\) and \(d_{ij}\). They account for every other label. Write \(B=\sum_{i<j}d_{ij}\) and let \(\deg_i(d)=\sum_{j\ne i}d_{ij}\). Dividing each coordinate equation by \(t_i\) gives a common number \(z\) with
+
+\fitdisplay{a_i=\deg_i(d)+z,\qquad c=B+3z,\qquad \sum_i a_i=2c-z.}{}
+
+If \(z<0\), every index needs an incident positive \(d_{ij}\), hence at least three are positive. Also \(\sum a_i>2c\), so at least three of the \(a_i\) are positive by maximality of \(c\). This would require support at least seven. Thus \(z\ge0\) and the relation is exactly \(z\) times the first pattern of (3) plus the sum of the second patterns weighted by \(d_{ij}\). This proves sufficiency. These inequalities are the familiar cut-polytope facets under the binary correlation correspondence, as discussed in the literature note.
+
+If (3) fails, the real fibre is empty. Its positive dilations have zero count. We make no assertion about a least Ehrhart period of an empty fibre.
+
+\subsubsection{3. Denominator three}
+
+If \(d_B=3\), the determinant magnitude is 48. Any two rows at Hamming distance four have inner product \(-3\) and span a parallelogram of area 4. The determinant would then be bounded by \(4\cdot5^{3/2}<48\). Hence every pair of rows of \(B\) is at distance two.
+
+Multiply coordinates by the signs of one row so that it becomes all ones. The other four rows correspond to four pairwise intersecting two-subsets of five indices. They form a star. Indeed if two intersecting edges do not have a common vertex with a third, the three make a triangle and a fourth distinct edge cannot meet them all. Flipping all coordinates except the star\textquotesingle s centre now gives the rows \(2e_i-{\bf1}\) for \(1\le i\le5\), of determinant magnitude \(3\cdot2^4\). Undoing the changes, the possible bases are precisely
+
+\fitdisplay{B_t=\{F_i t:1\le i\le5\},\qquad t\in G.}{}
+
+For uniqueness, their vector sum equals \(-3t\). The image lattice for such a basis is the integer vectors whose coordinate sum is divisible by three. Containment follows from that row sum, and both sublattices have index three.
+
+Solve the active equations with \(S=t\cdot u\). Then \(2t_i u_i=S-b_{F_i t}\) and \(3S=\sum_i b_{F_i t}\). The remaining eleven entries are
+
+\fitdisplay{x_t=P_t/3,\qquad x_{T_{ij}t}=Q_{tij}-P_t/3 .}{}
+
+Therefore the exact test for a denominator-three vertex of residue \(\rho\) is
+
+\fitdisplay{\rho=P_t\bmod 3\ne0,\qquad P_t>0,\qquad
+ 3Q_{tij}>P_t\quad\text{for every }i<j .}{(4)}
+
+Each successful test increments \(V_\rho\). Every remaining entry is strictly positive. The vertex is simple and the fibre is full dimensional, since we can move into the region where the five basis constraints become strict.
+
+\subsubsection{4. Denominator two and the edge tests}
+
+Let \(v\) be a vertex of exact denominator two and put \(\alpha=2v\in\Lambda\). A row gives an integral table entry at \(v\) precisely when \(g\cdot\alpha\) is even. Write \(g={\bf1}-2{\bf1}_S\), with \(|S|\) even. If \(I\) indexes the half-odd-integral coordinates of \(\alpha\), then \(|I|\) is even and
+
+\fitdisplay{g\cdot\alpha\equiv \sum_i\alpha_i-|S\cap I|\pmod2 .}{}
+
+If \(|I|=0\), all rows or none are integral, inconsistent with an exact half vertex. If \(|I|=2\), the integral rows satisfy \(g_k=\pm g_l\) with a common choice of sign. They cannot contain an independent basis of five. Thus \(|I|=4\) and the integral rows are exactly one slice \(g_i=\sigma\). Moving in direction \(\sigma e_i\) increases every active entry, so this case also forces full dimension.
+
+The eight rows in that slice have, on the remaining four coordinates, four orthogonal directions with their negatives. Each distinct nonopposite pair differs in two signs. Five independent active rows therefore select all four directions and include the opposite mate of precisely one chosen row.
+
+For any such basis the image has index two, since the vertex has denominator two. There is a unique nontrivial character modulo that image. Its support is a nonempty subset \(C\subseteq B\) whose row sum belongs to \(2M\). The support size is even by the fixed coordinate. A pair cannot work, since the half-sum of two distinct rows mixes zero and odd entries, contrary to membership in \(M\). Thus \(|C|=4\). These four cannot include both members of an opposite pair in the four remaining coordinates. In that case the other two would give odd entries in the half-sum, while the fixed coordinate is even.
+
+Consequently the four remaining-coordinate vectors are orthogonal, and their vector sum has squared norm 16. Each coordinate of this sum is divisible by four, since the half-sum must have the same even parity as the fixed coordinate. Just one coordinate is therefore \(\pm4\). We have proved that \(C\) consists of the four rows with two prescribed signs
+
+\fitdisplay{C=\{g:g_i=\sigma,\ g_j=\tau\}, \qquad i<j .}{}
+
+There are 40 possible slices. They also describe the test without knowing a vertex in advance.
+
+\textbf{Direct edge test.} For each \(C\) write
+
+\fitdisplay{B_C=\sum_{h\in C} b_h,\quad
+ a_i=\min_{h\in C}(b_h+b_{F_i h}),\quad
+ a_j=\min_{h\in C}(b_h+b_{F_j h}),\quad
+ \ell_C=a_i+a_j-B_C/2 .}{}
+
+Record the edge if and only if
+
+\fitdisplay{B_C\text{ is odd},\qquad
+ 2(b_{T_{ij}h}-b_h)+B_C>0\quad(h\in C),\qquad
+ 2\ell_C>0.}{(5)}
+
+Increase \(E\) by one and \(H\) by \(2\ell_C\) for each recorded edge.
+
+To see why this works, impose equality on \(C\) and put \(K=\sigma u_i+\tau u_j\), \(D=\sigma u_i-\tau u_j\). The four equations determine \(K=-B_C/4\) and the other three coordinates uniquely. Their coefficient rows on these four unknowns are orthogonal sign rows with first coordinate one. The twelve remaining entries, over \(h\in C\), are
+
+\fitdisplay{\begin{aligned}
+ x_{T_{ij}h}&=b_{T_{ij}h}-b_h+B_C/2,\\
+ x_{F_i h}&=b_{F_i h}+b_h+D-B_C/4,\\
+ x_{F_j h}&=b_{F_j h}+b_h-D-B_C/4.
+\end{aligned}}{}
+
+Thus the allowed \(D\) range is \([B_C/4-a_i,\ a_j-B_C/4]\) when the first row of inequalities is satisfied. A unit change of \(D\) is the primitive vector \(r=(\sigma e_i-\tau e_j)/2\in\Lambda\). Every edge recorded by (5) has positive odd half-integral length \(\ell_C\). When \(B_C\) is odd, weak feasibility automatically gives the strict tests in (5), since the first entries and the putative length are half-odd integers.
+
+The four rows of \(C\) have sum in \(2M\). Adding any row of nonzero slope along \(r\) to those four gives rank five and even index, hence exactly two. The image is characterized by an even sum on \(C\). Thus odd \(B_C\) excludes lattice points anywhere on the affine line. At either endpoint, one may choose any tight transverse row to obtain a basis of index two. Both endpoints have exact denominator two. Conversely the character support at every denominator-two vertex above has odd \(B_C\), as otherwise the basis equations would have an integral lattice solution. It therefore supplies one of the recorded edges.
+
+The relative interior of a recorded edge has exactly \(C\) active. At its lower endpoint, all additional active entries are from the \(F_i h\) group, with derivative \(+1\). At the upper endpoint they are from the \(F_j h\) group, with derivative \(-1\). This description will account for ties, even when up to eight constraints are active at a single half vertex.
+
+\subsubsection{5. The counting argument}
+
+We use the rational version of \href{https://arxiv.org/pdf/math/0506466\#page=3}{Brion\textquotesingle s vertex-cone formula}. The perturbation below supplies simple cones even at degenerate reports.
+
+For \(n\ge1\) relax each inequality to \(nb_g+g\cdot u\ge-\varepsilon_g\), with fixed small generic positive rational \(\varepsilon_g<1\). Integer table counts are unchanged. The relaxed polytope is bounded and full dimensional. Indeed its recession cone is zero, since the rows sum to zero and span five dimensions, and every initially feasible point is now strictly feasible.
+
+For a basis \(B\), let \(v_B=-G_B^{-1}b_B\). Its perturbed point is \(nv_B-G_B^{-1}\varepsilon_B\). Every other slack at that point is \(n\) times an unperturbed slack plus a linear form in \(\varepsilon\). For the finitely many nonzero unperturbed slacks we preserve the sign already at \(n=1\). For zero slacks avoid the finitely many hyperplanes where the linear forms vanish. Each form is nontrivial because the outside row has its own perturbation coordinate. This yields a fixed set of feasible simple bases for every \(n\ge1\), each coming from an original vertex.
+
+For a linear form \(\xi\) nonzero on every cone ray write \(r_i=G_B^{-1}e_i\), with indices local to \(B\). In the tangent cone, use slack coordinates \(s=G_Bu+nb_B\). For lattice points, the relaxed inequalities are exactly \(s_i\ge0\) because the slacks are integers. The remaining constraint is membership of \(s\) in the coset \(nb_B+G_B\Lambda\).
+
+Applying the finite character indicator to this coset gives the cone contribution
+
+\fitdisplay{\frac{e^{nz\xi(v_B)}}{d_B}
+ \sum_{\chi\in(\mathbb Z^5/G_B\Lambda)^\vee}
+ \chi(-nb_B)\prod_{i\in B}
+ (1-\chi(e_i)e^{z\xi(r_i)})^{-1}.}{(6)}
+
+This follows from five geometric series in slack coordinates, first where each converges, then as a rational-function identity. One may take an integral generic \(\xi\) and clear denominators of exponents before the substitution. Brion\textquotesingle s formula sums (6) over the feasible perturbed bases. Its Laurent constant term at \(z=0\) is \(L(n)\). Each character trivial on \(b_B\) contributes an ordinary polynomial in \(n\) of degree at most five, since the pole order is at most five and the \(n\)-dependence is exponential with linear exponent. These terms form \(p(n)\).
+
+\paragraph{5.1. Third roots}
+
+A basis with a nonconstant third-root contribution corresponds to a vertex passing (4). Its active set is simple, so it is retained exactly once. The image condition from Section 3 gives the two characters with all weights equal to \(\omega\) or \(\bar\omega\), where \(\omega=e^{2\pi i/3}\). They have no poles at zero. Their combined constant term is
+
+\fitdisplay{\frac23\,\Re\left(\frac{\omega^{-n\rho}}{(1-\omega)^5}\right)
+ =\frac{w(n\rho)}{27}.}{}
+
+In particular both residues contribute the same negative value on multiples of three.
+
+\paragraph{5.2. The order-two terms, including nonsimple endpoints}
+
+Every nonconstant order-two contribution comes from a half vertex and has support \(C\) as in (5). Conversely each recorded \(C\) yields precisely two feasible perturbed bases with that support, one at each end. To verify this, impose the four perturbed equalities of \(C\). Their solution line translates parallel to itself. The four zero-slope inequalities outside \(C\) stay strict. The other eight inequalities give lower and upper bounds with slopes \(+1,-1\). The positive gap persists for all \(n\ge1\) after a sufficiently small perturbation. The two extrema each have a unique attaining row by genericity. Reducing the perturbation if necessary, that row was among the original tied extrema. There are only finitely many slices. This also proves that a nonsimple vertex cannot cause a missing or duplicated contribution for any one support. Different supports may share a vertex.
+
+Consider the lower basis with fifth row \(k\), where \(r_k=r\). Denote by \(h_B=G_B^{-1}{\bf1}=\sum_{i\in B}r_i\). The character is negative on each of the four support coordinates and positive on the fifth. The phase is \((-1)^n\). The cone product has a simple pole, from the fifth factor. Use
+
+\fitdisplay{(1-e^x)^{-1}=-1/x+1/2+O(x),\qquad
+ (1+e^x)^{-1}=\tfrac12(1-x/2+O(x^2)).}{}
+
+Its contribution from (6) to the constant term is
+
+\fitdisplay{\frac{(-1)^n}{32}\,
+ \frac{-n\xi(v_B)+\xi(h_B)/2}{\xi(r)}.}{(7)}
+
+For the upper basis \(B'\) replace \(r\) by \(-r\). The unperturbed endpoints satisfy \(v_{B'}-v_B=\ell_C r\). Every lower basis row has sign \(\sigma\) on coordinate \(i\), so \(h_B=\sigma e_i\). Likewise \(h_{B'}=\tau e_j\). Therefore \(h_B-h_{B'}=2r\), regardless of which tied row was selected. The paired total is
+
+\fitdisplay{\frac{(-1)^n}{32}(n\ell_C+1).}{}
+
+This proves (1) at positive integers. At zero it follows from the Ehrhart quasipolynomial theorem, since a period dividing six is already supplied by the denominator bound. Equality of the two polynomials on the positive multiples of six extends to zero.
+
+\subsubsection{6. Why the period cannot drop}
+
+From Sections 3 and 4 the polytope denominator is exactly \(2^{[E>0]}3^{[V_1+V_2>0]}\). The constant coefficient in (1) contains \((-1)^n E/32\) and a period-three function of mean zero that at \(n=0\) equals \(-(V_1+V_2)/27\). Each is nonconstant precisely when its corresponding denominator is present.
+
+For clarity, compare the six coefficient polynomials on the residue classes modulo six. Adding three to the residue flips the order-two terms and preserves the order-three terms. Adding two preserves the order-two terms and cycles the order-three terms. Thus no factor present can disappear. If an alleged period \(k\) does not divide six, comparison on the infinitely many points in each common residue class forces the modulo-six coefficient polynomials to agree under translation by \(k\), hence by \(\gcd(k,6)\). This proves the least-period assertion without any restriction on competing periods.
+
+\textbf{Every coefficient reaches its face-index bound.} For integral margins let \(p_j\) denote the least positive dilation making the affine hull of every \(j\)-face meet the table lattice. These are the indices in \href{https://arxiv.org/pdf/math/0702242\#page=2}{McMullen\textquotesingle s bound, stated in Beck--Sam--Woods, Theorem 1}. Write \(D\) for the polytope denominator. For dimensions that exist, the exact indices are
+
+\fitdisplay{p_0=D,\qquad p_1=2^{[E>0]},\qquad p_j=1\quad(j\ge2).}{}
+
+Indeed if all vertices are integral, every nonempty face already contains an integral vertex. Otherwise the fibre is full dimensional by Sections 3 and 4. Choose a vertex of the given face and extend \(5-j\) independent rows defining its affine hull to a basis active at that vertex. If the vertex is integral the claim for that face is immediate. For a fractional vertex, the basis image in \(\mathbb Z^5\) has exactly one congruence, with support of size four or five. If an omitted row is in the support, projecting to the chosen coordinates is surjective, since its omitted coordinate can satisfy the congruence for arbitrary fixed integer values of the others. This proves the assertion for \(j\ge2\). On an edge the only possible exception is the order-two character with support exactly the four retained rows. Its affine equations have an odd right-hand-side sum and doubling clears the obstruction. These and only these are the edges recorded by (5).
+
+In (1), the linear coefficient has an alternating part of amplitude \(H/64\), positive exactly when \(E>0\). Together with the constant-coefficient argument and the constant higher coefficients, this proves simultaneous attainment for all \(j\) through the dimension of the fibre.
+
+\textbf{Rational margins.} Let \(t\) be the least positive common denominator of the entries of a nonempty rational report \(R\). In this case there is no absolute bound on the vertex denominators independent of \(t\). Every integral table has integral margins, so a dilation yielding an integral vertex must be a multiple of \(t\). Thus each vertex denominator for \(R\) is \(t\) times its counterpart at \(tR\). Similarly \(L_R(n)=0\) for \(t\nmid n\) and \(L_R(tm)=L_{tR}(m)\). Any quasiperiod \(k\) must be divisible by \(t\). Otherwise the zero residue class modulo \(k\) contains infinitely many zeros and infinitely many positive values, the latter from multiples of a vertex denominator, which is impossible for a polynomial on that class. On multiples of \(t\), the period is governed by the integral result. The least quasiperiod and denominator therefore agree here as well and both multiply by \(t\).
+
+\subsubsection{7. Sharp examples and smallest populations}
+
+Let \(U\) have all four entries of every pair histogram equal to one. For a word \(t\) write \(E_t\) for the report of one copy of it. Bit flips translate any sign label to any other, preserving \(U\).
+
+The report \(U\) is real feasible by the table having all entries \(1/4\). It has no integral table. Four binary columns of four observations would give four nonzero, pairwise orthogonal balanced sign vectors inside a three-dimensional subspace. This is the classical hole of the binary \(K_4\) marginal semigroup, also discussed in \href{https://arxiv.org/pdf/0906.1784\#page=5}{Sullivant, Lemma 2.6}.
+
+At \(U\), setting any \(B_t\) to zero gives a table with \(2/3\) at \(t\) and \(1/3\) at its ten distance-two neighbours. Each slice \(C\) gives an edge of length \(1/2\), with half-odd entries at both endpoints. These calculations follow by using the constant real reference \(1/4\) in the linear equations preceding (4) and (5). The geometric equations apply for real offsets. The residue tests themselves use an integral signed reference.
+
+There is a useful description of the entrywise fractional part at any nonintegral vertex.
+
+\begin{itemize}
+\tightlist
+\item
+  At denominator two, the fractional part is \(1/2\) on the eight labels outside one fixed-sign slice, and zero elsewhere. Its report is \(U\), since this vector differs from the constant vector \(1/4\) by a scalar multiple of one Gale column.
+\item
+  At a third vertex with \(\rho=2\), the fractional part is the table for \(U\) at \(B_t\) just described. At \(\rho=1\) swap \(1/3\) and \(2/3\) in that support. This is twice the first pattern minus the unit cell at \(t\), with report \(2U-E_t\) and mass seven.
+\end{itemize}
+
+These alternatives follow from (4) and the parity analysis. In every case subtracting the fractional part leaves a nonnegative integer table, namely the cellwise floor.
+
+For an integer table \(z\) supported on at most three cells, the report \(U+\operatorname{report}(z)\) retains at least one half vertex and at least one third vertex. A particular added word lies in exactly ten of the forty slices \(C\) and in exactly five of the sixteen active sets \(B_t\). Hence there are both a slice and a third active set missing the added support. The latter remains a third vertex after adding \(z\). The slice keeps its four zero entries and its nonintegral affine line, translated by the addition of \(z\). The surviving interval has positive length, and (5) or the transverse endpoint argument shows that its endpoints are half vertices.
+
+The following smallest populations concern reports admitting at least one integer table. The four variables stay labelled.
+
+\begin{disctable}\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.53\linewidth}}\toprule
+{\sffamily\bfseries\color{deep}Least period} & {\sffamily\bfseries\color{deep}Minimum population} & {\sffamily\bfseries\color{deep}A table realizing the minimum}\\
+\midrule
+1 & 0 & Empty table. A single word works for positive population.\\
+6 & 5 & One copy each of 1111, 1000, 0100, 0010, 0001\\
+3 & 7 & One copy of each nonzero even-parity word\\
+2 & 8 & The population-five table plus 1000, 0100, 1100\\
+\bottomrule\end{tabular}\end{disctable}
+
+\textbf{Why these are minimal.} Through population four the only report with a fractional vertex is \(U\), which has no integral realization. The population-five example has report \(U+E_{0000}\) and period six. At populations five and six every report with a fractional vertex has the form \(U+\operatorname{report}(z)\), with \(z\) of mass one or two. Such reports have period six. At population seven a half vertex still forces that form with at most three added words, so period two alone remains impossible.
+
+The seven nonzero even words have report \(2U-E_{0000}\). A third vertex of residue one was constructed above. If there were a half vertex, its floor would have report \(U-E_{0000}\). Adding back the deleted word would realize \(U\), a contradiction. Thus the period is three.
+
+For the eight-word example, the report is \(U+\operatorname{report}(z)\) where \(z\) consists of all four words having \(C=D=0\). In sign coordinates this support is \(Z=\{t,F_1t,F_2t,T_{12}t\}\) with \(t={\bf1}\). At least one four-row slice avoids all four words, because each word belongs to ten slices and \(t,T_{12}t\) share a slice. Hence a half vertex survives.
+
+No third vertex of residue one is possible here, since in a report \(2U-E_s+E_w\) all four one-counts would be at least three, whereas those of \(C,D\) are two. At a third vertex of residue two the integer floor would necessarily be \(z\). The zero one-counts on \(C,D\) in the residual report and its prescribed \(AB\) histogram force that unique table. But every \(B_s\) meets \(Z\). Indeed the four sets \(Z,F_3Z,F_4Z,F_5Z\) are disjoint cosets of the sign-flip subgroup generated by \(F_1,F_2\) and exhaust the labels. Within \(Z\), applying \(F_1\) stays in \(Z\), and on the other cosets the corresponding flip returns to \(Z\). Consequently the floor cannot vanish on the five required rows. This proves period two.
+
+The population-five example simultaneously attains vertex denominator three and polytope denominator six. The checks give 30 recorded edges with \(H=30\), eleven third vertices of residue two and the initial counts \(1,1,11,22,62,122\).
+
+\subsubsection{8. Evidence and scope}
+
+The analytic proof uses finite-dimensional linear algebra, Farkas\textquotesingle{} lemma, Brion\textquotesingle s formula, elementary character orthogonality and the ordinary Ehrhart theorem. No assumption of generic input or simplicial original cones is needed. Perturbing the inequalities is used solely to evaluate the generating function without changing the integer points.
+
+The accompanying test script enumerates normalized minors and positive circuits, compares the short tests to exhaustive vertices and a separate uniform-case calculation, and counts tables by eliminating cells directly in binary coordinates. The README documents the coverage and the independent checks. The proof concerns labelled cells and all six pair reports. It gives no result for quotients by relabelling, other hierarchical models or unlabelled arrays. Literature and priority limits are in the separate reference note.
+
+
+\section{Direct coefficient formulas by cone expansion}
+
+
+Fix the six labelled binary two-variable histograms of four variables, with agreeing one-variable histograms and total. For now assume integral input. At dilation \(n\ge0\) count the nonnegative \textbf{integer} vectors of 16 labelled cell multiplicities giving the dilated report, each vector once. The real fibre must be nonempty. The construction below also detects emptiness, handles zero margins, lower-dimensional fibres, tied constraints and reports missing an integer table at scale one, and extends to rational reports.
+
+A single compilation over a fixed family of at most 3,008 bases gives six polynomial coefficients, two alternating coefficients and two counts of third-root contributions. The resulting formula can be evaluated directly at any \(n\). The number of arithmetic operations is bounded independently of population and dilation. Their bit cost naturally grows with the input and the output. This is a specialization of the rational vertex-cone formula, without a claim of a new general counting method.
+
+\subsubsection{1. Integer coordinates}
+
+Use the moment vector \(m=(N,A,B,C,D,AB,AC,AD,BC,BD,CD)\), where each letter records its count of ones and each pair records its count of joint ones. To recover the four entries of any pair table, subtract the joint count from the two individual counts and obtain the 00-count by the total. The moment coordinates therefore encode exactly the consistent data.
+
+For each word \(T\subseteq\{1,2,3,4\}\), set
+
+\fitdisplay{b_T=\sum_{S\supseteq T}(-1)^{|S|-|T|}m_S}{}
+
+with \(m_S=0\) for \(|S|>2\). This signed integer vector realizes the moments by Boolean inversion. It applies even to the classical missing integral semigroup element of the binary \(K_4\) model.
+
+Let \(a_i=(-1)^{1_{i\in T}}\), \(s=\prod_i a_i\) and \(g=(sa_1,\ldots,sa_4,s)\). The labels \(g\) form the 16 sign vectors of length five with product one, indexed lexicographically with \(-1<1\). The columns of the resulting sign matrix are the triple and quadruple Walsh characters. They are independent, vanish on summation at any fixed pair, and span the kernel because the 11 retained moments are independent. The sign rows generate \(2\mathbb Z^5+\mathbb Z{\bf1}\). Indeed subtracting two-flip labels from the all-ones label gives \(2(e_i+e_j)\). The \(e_i+e_j\) generate the even-sum lattice, and \({\bf1}\) has odd sum. This proves the claimed lattice by adjoining \(2{\bf1}\) and using parity for the reverse containment.
+
+Its dual lattice consists of half-integer vectors with integral sum. An ordinary integer parameter \(y\in\mathbb Z^5\) represents the dual-lattice point \(u=(y_1/2,\ldots,y_4/2,y_5-\sum_{i=1}^4 y_i/2)\). Write
+
+\fitdisplay{A_g=\big((g_1-g_5)/2,\ldots,(g_4-g_5)/2,g_5\big).}{}
+
+All integer tables of the required report have exactly the form
+
+\fitdisplay{x_g=nb_g+A_gy,\qquad y\in\mathbb Z^5,\qquad x_g\ge0.}{}
+
+The same parametrization over the reals describes the real fibre. The recession cone is zero since the rows span and sum to zero. Changing the signed integral reference amounts to translating \(y\) by a lattice vector.
+
+\subsubsection{2. A concrete perturbation valid for every scale}
+
+For a five-row independent subset \(B\), take \(M=A_B\), \(d=|\det M|\), and \(K=dM^{-1}\). The change of coordinates above has determinant \(1/16\), so Hadamard\textquotesingle s inequality gives \(d\le 5^{5/2}/16<4\). The integer \(d\) is 1, 2 or 3.
+
+Choose any ordering of the 16 labels and assign perturbations \(\epsilon_i=8^{-j}\) to the label in position \(j=1,\ldots,16\). A basis is \textbf{selected} when for every row \(i\notin B\)
+
+\fitdisplay{d(b_i+\epsilon_i)-A_iK(b_B+\epsilon_B)>0 .}{(1)}
+
+Use exactly these selected bases for all positive integral \(n\). The inequalities \(nb_i+A_iy\ge-\epsilon_i\) preserve the integer points since each original slack is integral on the lattice. At the perturbed basis point the outside slack, multiplied by \(d\), is
+
+\fitdisplay{n\big(db_i-A_iKb_B\big) + d\epsilon_i-A_iK\epsilon_B .}{}
+
+Each coefficient of the perturbation is an integer of magnitude at most 3. For the entries of \(A_iK\) this follows by replacing one row of \(M\) by \(A_i\) and applying the same determinant bound. The coefficient at the outside row itself is \(d\), so the perturbation is nonzero. Its first nonzero term dominates the rest, since the remainder is at most \(3/7\) of the power of eight in that first term. Its absolute size is less than \(3/7\) in total. Consequently the perturbation preserves the sign of every nonzero integer slack and resolves every zero slack by a fixed, nonzero sign. This proves (1) works uniformly for all \(n\ge1\). The code clears the denominators by multiplying by \(8^{16}\).
+
+For a nonempty real fibre, every original feasible point is strict after the outward perturbation. The enlarged polytope is bounded, full dimensional and simple. Its vertices are exactly the selected bases, each once. Conversely a selected basis has an unperturbed feasible point by sign preservation. Thus no selected basis means the original real fibre is empty. The procedure requires no regularity at its original vertices or edges.
+
+\subsubsection{3. The image congruence for each basis}
+
+In slack coordinates the lattice image is \(M\mathbb Z^5\) of index \(d\). A vector \(s\in\mathbb Z^5\) is in this lattice exactly when \(Ks\equiv0\bmod d\). When \(d\) is prime the image modulo \(d\) is a hyperplane. Indeed the quotient has order \(d\), so it is cyclic and the image contains \(d\mathbb Z^5\). The rows of \(K\) modulo \(d\) span the one-dimensional annihilator. This also identifies the congruence when the original vertex is integral.
+
+\begin{itemize}
+\tightlist
+\item
+  At index one there is no condition.
+\item
+  At index two the unique nonzero congruence is \(\sum_{i\in C}s_i=0\bmod2\), where \(C\) comprises the nonzero columns of \(K\bmod2\), indexed within \(B\). Its size must be even, by the last coordinate \(g_5\) of each row. It cannot have size two. Such a pair of distinct \(A_g\) rows would be equal modulo two. But their first four entries modulo two specify all four bit signs \(g_i g_5\), hence the entire label. Therefore \(C\) has size four, and we denote the remaining basis index by \(k\).
+\item
+  At index three the sign matrix of the five basis rows has determinant magnitude 48. Two sign rows at Hamming distance four span area 4 and would bound this determinant by \(4\cdot5^{3/2}<48\). Thus every pair has distance two. Multiplying coordinates by the first row leaves four pairwise intersecting two-subsets. They form a star, since a triangle admits no fourth distinct two-subset meeting all three edges. Flipping all coordinates except the centre transforms the five labels into the rows \(2e_i-{\bf1}\). Undoing these transformations, the sum of the five sign rows is \(-3t\) for an even sign label \(t\). Hence the sum of the corresponding \(A\) rows is \(-3A_t\). The index-three congruence is precisely \(\sum_{i\in B}s_i=0\bmod3\).
+\end{itemize}
+
+Write \(\beta=\sum_{i\in C}b_i\bmod d\) at index two and \(\beta=\sum_{i\in B}b_i\bmod d\) at index three. The translated slack lattice at dilation \(n\) has the same congruence with right-hand side \(n\beta\).
+
+\subsubsection{4. A formula using integers and rational fractions}
+
+Take the integral linear form \(\xi=(1,32,32^2,32^3,32^4)\) on \(y\). For a selected basis, use the following data, now with the index running over its five coordinates.
+
+\fitdisplay{\alpha_i=\xi\, K e_i,\quad S_j=\sum_i\alpha_i^j,\quad
+ \lambda=\sum_i\alpha_i(2nb_i+1),\quad
+ w(0)=-1,\quad w(1)=1,\quad w(2)=0.}{}
+
+The argument of \(w\) is always reduced modulo three. Every \(\alpha_i\) is nonzero. Each column of \(K\) is nonzero and has integral entries bounded in magnitude by 16 by the four-row cofactor bound. Its highest nonzero base-32 term strictly dominates the sum of all lower terms.
+
+\textbf{Basis formula.} From every selected basis take
+
+\fitdisplay{\frac{3\lambda^5-10S_2\lambda^3+(5S_2^2+2S_4)\lambda}
+      {11520\,d\prod_i\alpha_i}.}{(2)}
+
+At index two add
+
+\fitdisplay{(-1)^{n\beta}\frac{\lambda}{64\,\alpha_k}.}{(3)}
+
+At index three add
+
+\fitdisplay{\frac{w(n\beta)}{27}.}{(4)}
+
+The sum is the exact table count. In (3) and (4) include terms with \(\beta=0\) as well. Those terms are part of the ordinary polynomial. Dropping them gives incorrect answers at degenerate and integral examples.
+
+\paragraph{Proof by cone expansion}
+
+Use the rational \href{https://arxiv.org/pdf/math/0506466\#page=3}{Brion vertex-cone formula} for the perturbed polytope. At the selected vertex let the unperturbed slack coordinates be \(s=My+nb_B\). The lattice points of its tangent cone are exactly \(s_i\ge0\) on the translated slack lattice. In particular the perturbed vertex contributes no perturbation to the generating function. Only the basis selection depends on \(\epsilon\).
+
+The exponential specialization \(\exp(z\xi y)\) counts these lattice points by their projection. The vertex-cone equality is an equality of rational functions, so the Laurent constant term of the sum at zero counts the polytope\textquotesingle s lattice points. Individual cones need not converge under a common specialization. Expand their generating functions first on their respective convergence regions and use the resulting rational-function identities. Because \(\xi\) is nonzero on each ray, this specialization has well-defined meromorphic germs. For each separate cone replace \(z\) by \(dz\) when extracting its constant term. This leaves that term unchanged and clears the inverse matrix denominator.
+
+With \(U=\sum_i\alpha_i b_i\), the unrestricted cone term after the finite congruence filter is
+
+\fitdisplay{\frac{e^{-nzU}}{d}\prod_{i=1}^5(1-e^{\alpha_i z})^{-1}.}{}
+
+For each nontrivial \(d\)th root \(\omega\) there is also the term with phase \(\omega^{-n\beta}\) and with \(e^{\alpha_i z}\) multiplied by \(\omega\) on precisely the support indices of the congruence. These expressions follow at once from the indicator \(d^{-1}\sum_{\omega^d=1}\omega^{\sum_{i\in C}s_i-n\beta}\), using \(C=B\) at index three.
+
+For the unrestricted term put \(H=nU+S_1/2=\lambda/2\). The expression equals
+
+\fitdisplay{\frac{-e^{-Hz}}{d z^5\prod_i\alpha_i}
+ \prod_i\frac{\alpha_i z}{2\sinh(\alpha_i z/2)}.}{}
+
+Using \(x/(2\sinh(x/2))=1-x^2/24+7x^4/5760+O(x^6)\), the product in the numerator is
+
+\fitdisplay{1-S_2z^2/24+(5S_2^2+2S_4)z^4/5760+O(z^6).}{}
+
+Extracting the constant term gives \(\big(H^5/120-S_2H^3/144+(5S_2^2+2S_4)H/5760\big)/(d\prod\alpha_i)\), which is (2).
+
+At index two the four support factors are \((1+e^{\alpha_i z})^{-1}=\tfrac12(1-\alpha_i z/2+O(z^2))\). The fifth is \(-1/(\alpha_k z)+1/2+O(z)\). Together with the exponential and the factor \(1/2\), the constant term is \((-1)^{n\beta}H/(32\alpha_k)\), yielding (3).
+
+At index three both nontrivial terms are regular at zero. For \(\omega=e^{2\pi i/3}\), their sum is \((2/3)\operatorname{Re}(\omega^{-n\beta}/(1-\omega)^5)\). Evaluating the three residues gives (4).
+
+This proves the formula for positive \(n\). Every vertex denominator divides some \(d\), so ordinary Ehrhart theory gives a period dividing six. The right side also has period dividing six in its coefficients. Agreement on the positive multiples of six implies agreement at \(n=0\), including for fibres of dimension below five.
+
+\subsubsection{5. Compiling the formula}
+
+The evaluator expands the odd powers in (2) by the binomial theorem, using exact rational arithmetic. After grouping all terms, its representation is
+
+\fitdisplay{L(n)=\sum_{j=0}^5 p_j n^j + (-1)^n(c_0+c_1 n)
+       +\frac{V_1 w(n)+V_2w(2n)}{27}.}{}
+
+All four nonpolynomial parameters are computed directly from (3) and (4). The ordinary polynomial receives every term (2) and all trivial-phase instances of (3) and (4). There is no enumeration at any scale in the evaluator. The older geometric tests enter only in the independent audit.
+
+The least period equals \(2^{[(c_0,c_1)\ne(0,0)]}3^{[V_1+V_2>0]}\). A nonzero alternating polynomial has period two in its coefficients. The third-root part has mean zero and takes value \(-(V_1+V_2)/27\) at multiples of three. Shifting a residue by three isolates the former part and shifting by two isolates the latter. If a candidate period does not divide six, restricting to common arithmetic progressions forces the six coefficient polynomials to agree under its shift, hence under its greatest common divisor with six.
+
+For geometric interpretation, the companion no-collapse proof gives \(c_0=E/32\) and \(c_1=H_{\rm edges}/64\), where \(E\) counts the edges on affine lines missing the lattice and \(H_{\rm edges}\) sums twice their primitive lengths. It also proves equality with the vertex-denominator least common multiple. Here the formula itself is independent of that characterization.
+
+For a rational report let \(t\) be the least common denominator of the eleven moments, equivalently of all margin entries. The program compiles the integral report \(tR\). At dilation \(n\) the answer is zero unless \(t\mid n\), in which case use this formula at \(m=n/t\). Any proposed quasiperiod must be divisible by \(t\), since otherwise its zero residue would contain infinitely many zero counts and infinitely many positive counts from multiples of a vertex denominator. Thus the integralized least period is multiplied by \(t\).
+
+\subsubsection{6. Two checks that stress the formulas}
+
+For the population-five report with moment vector \((5,2,2,2,2,1,1,1,1,1,1)\), the ordinary coefficients in order from \(n^0\) through \(n^5\) are
+
+\fitdisplay{(203/432,\ 83/96,\ 25/36,\ 65/216,\ 5/72,\ 1/144).}{}
+
+The remaining parameters are \(c_0=15/16,\ c_1=15/32,\ V_1=0,\ V_2=11\). The result starts \(1,1,11,22,62,122\) and has least period six.
+
+\paragraph{Separating the two oscillations in the five-row example.}
+Write \(R(n)=L(n)-p(n)\) with the displayed polynomial \(p\).
+Two short differences isolate the terms without fitting six independent polynomials,
+\[
+\begin{aligned}
+ R(n+3)-R(n)&=-(-1)^n(30n+105)/32,\\
+ R(n+2)-R(n)-(-1)^n15/16
+     &=\tfrac{11}{27}\bigl(w(2n+1)-w(2n)\bigr).
+\end{aligned}
+\]
+The first shift eliminates the third-root term. The second shift preserves parity, so subtracting the known linear increment leaves a nonconstant period-three sequence. Any quasiperiod of the count is also a quasiperiod of these differences. The first forces a factor of two by its alternating slope. The second forces a factor of three since a bounded polynomial on any infinite arithmetic progression is constant there. Formula (1) of Section 1 supplies the matching upper bound.
+
+For an independent count, use \(t,a_1,\ldots,a_4\) from Section 3. At scale \(n\) each pair has \(n\) joint ones. Once \(0\le t\le n\) is fixed, enumerate nonnegative \(a_i\) subject to
+\[
+ a_i+a_j\le n-t\ (i<j),\qquad
+ \sum_{j\ne i}a_j\ge n-2t\ (\text{all }i),\qquad
+ \sum_i a_i\le 3n-3t .
+\]
+These are the nonnegativity tests for the six pair-only cells, the four singletons and the empty cell, respectively. The next seven counts, at scales six through twelve, are
+\(243,423,723,1144,1774,2624,3805\). This enumeration tests the coefficients on the example. The argument for the least period uses the identities for every scale.
+
+For the zero report the chosen perturbation selects 29 bases of index one, 16 of index two and one of index three. All original cells are forced to zero. The entire sum simplifies to the constant 1. The lower-dimensional uniform-cross case \(Q=2,A=2,B=0\), with one-counts all four and pair counts \(4,2,2,2,2,2\), gives \(1+2n\). These examples illustrate why restricting the input to simple five-dimensional fibres would omit important cases.
+
+The calculations concern labelled multiplicities. They give no claim for equivalence under permutations or arrangements of individual observations. The separate formal proof of the counting law uses a finite shift identity. It does not verify this section’s perturbation argument.
+
+
+\section{Sharp arithmetic of the coefficients}
+
+
+Let \(R\) be a consistent integral report of all six pair histograms on four labelled bits, with a nonempty nonnegative real fibre. The population can be zero. Write \(L_R(n)\) for the number of integer tables at dilation \(n\). The ordinary monomial variable in all coefficient statements is \(n\), including on a residue class. We never reparametrize its argument as \((n-r)/6\).
+
+The period criterion in §1 gives
+
+\fitdisplay{L_R(n)=p(n)+(-1)^n\left(\frac E{32}+\frac{nH}{64}\right)
+        +\frac{V_1w(n)+V_2w(2n)}{27},
+ \qquad (w(0),w(1),w(2))=(-1,1,0),}{(1)}
+
+where \(w\) is periodic modulo three, \(p\) has degree at most five, and \(E,H,V_1,V_2\) are nonnegative integers determined by the report. In particular \(V_j\) counts the denominator-three vertices of residue \(j\). Let \(q_r(n)\) denote the polynomial obtained by fixing the periodic factors in (1) to their values on \(n\equiv r\bmod6\). The polynomial \(p\) is the average of the six \(q_r\).
+
+A universal denominator of one coefficient is a positive integer clearing that coefficient on every report just described. The entries in the following table are the \textbf{least} such integers. Every entry remains sharp if the domain is restricted to reports with a nonnegative integer realization at dilation one.
+
+\begin{disctable}\begin{tabular}{lllllll}\toprule
+{\sffamily\bfseries\color{deep}Polynomial} & {\sffamily\bfseries\color{deep}constant} & {\sffamily\bfseries\color{deep}linear} & {\sffamily\bfseries\color{deep}quadratic} & {\sffamily\bfseries\color{deep}cubic} & {\sffamily\bfseries\color{deep}quartic} & {\sffamily\bfseries\color{deep}quintic}\\
+\midrule
+\(p\) & 864 & 960 & 72 & 432 & 144 & 1440\\
+\(q_0\) & 1 & 30 & 72 & 432 & 144 & 1440\\
+\(q_1\) & 432 & 480 & 72 & 432 & 144 & 1440\\
+\(q_2\) & 27 & 30 & 72 & 432 & 144 & 1440\\
+\(q_3\) & 16 & 480 & 72 & 432 & 144 & 1440\\
+\(q_4\) & 27 & 30 & 72 & 432 & 144 & 1440\\
+\(q_5\) & 432 & 480 & 72 & 432 & 144 & 1440\\
+\bottomrule\end{tabular}\end{disctable}
+
+Thus \(8640\) is the least simultaneous clearing factor for \(p\), while \(4320\) is the least simultaneous clearing factor for all actual Ehrhart constituents. A single integrally realizable report of population six attains every bound on \(p\) and \(q_1\) at once. The proof below also gives
+
+\fitdisplay{\begin{aligned}
+ L_R(12k)&\equiv 1,\\
+ L_R(12k+4)&\equiv 1+V_2,\\
+ L_R(12k+8)&\equiv 1+V_1
+ \end{aligned}
+ \qquad\pmod 2\qquad(k\ge0).}{(2)}
+
+These arithmetic statements concern integral margins. There is no such absolute coefficient bound on all rational inputs with unbounded denominators.
+
+\subsection{1. The interpolation bounds}
+
+Use \(I\) for interpolation by a polynomial of degree at most five on \(0,1,\ldots,5\). If \(f\) has integral values there, the coefficients of \(I(f)\) have denominators dividing
+
+\fitdisplay{(1,60,24,24,24,120)}{}
+
+in ascending degree. This follows from \(I(f)=\sum_{j=0}^5\Delta^j f(0)\binom nj\). Apply this to \(L_R\). To get \(p\), subtract the interpolated periodic correction. The four interpolation columns, prior to multiplication by \(E,H,V_1,V_2\), are
+
+\begin{disctable}\begin{tabular}{lllll}\toprule
+{\sffamily\bfseries\color{deep}degree} & {\sffamily\bfseries\color{deep}\((-1)^n/32\)} & {\sffamily\bfseries\color{deep}\((-1)^n n/64\)} & {\sffamily\bfseries\color{deep}\(w(n)/27\)} & {\sffamily\bfseries\color{deep}\(w(2n)/27\)}\\
+\midrule
+0 & \(1/32\) & \(0\) & \(-1/27\) & \(-1/27\)\\
+1 & \(-8/15\) & \(-31/64\) & \(1/10\) & \(-13/60\)\\
+2 & \(5/6\) & \(7/8\) & \(1/36\) & \(35/72\)\\
+3 & \(-11/24\) & \(-25/48\) & \(-17/216\) & \(-8/27\)\\
+4 & \(5/48\) & \(1/8\) & \(1/36\) & \(5/72\)\\
+5 & \(-1/120\) & \(-1/96\) & \(-1/360\) & \(-1/180\)\\
+\bottomrule\end{tabular}\end{disctable}
+
+Each column can be checked by substitution at the six interpolation nodes. Taking rowwise least common multiples with the integer-data bounds proves the assertions for \(p\) as upper bounds. Adding back the residue values affects just the first two coefficients. The constant of \(q_r\) is
+
+\fitdisplay{1+\frac{((-1)^r-1)E}{32}
+   +\frac{(w(r)+1)V_1+(w(2r)+1)V_2}{27},}{}
+
+and its linear coefficient is
+
+\fitdisplay{[n]I(L_R)+\frac{8E}{15}+\frac{31+(-1)^r}{64}H
+            -\frac{V_1}{10}+\frac{13V_2}{60}.}{(3)}
+
+This gives every displayed upper bound except the linear coefficient at even \(r\), for which the immediate bound is 60. For even \(r\) let \(a\) denote that coefficient. Multiplying (3) by 60 and using the linear coefficients of the six Lagrange polynomials gives
+
+\fitdisplay{60a\equiv 1+L_R(4)+V_2\pmod2.}{(4)}
+
+Indeed the six linear coefficients multiplied by 60 are \((-137,300,-300,200,-75,12)\), and \(L_R(0)=1\). The next argument makes the right side of (4) zero.
+
+\subsection{2. Proof of the parity law}
+
+Recall the 16 sign labels \(g\) of product one in five coordinates, the flip \(F_i\) of all signs except coordinate \(i\), and \(T_{ij}=F_iF_j\). With any signed reference table \(b\) for \(R\), set
+
+\fitdisplay{P_t=3b_t+\sum_i b_{F_i t},\qquad
+ Q_{tij}=b_t+b_{F_i t}+b_{F_j t}+b_{T_{ij}t}.}{}
+
+Their values are reference independent. The companion proof shows that nonnegativity of these expressions characterizes real feasibility. The contribution to \(V_\rho\), \(\rho=1,2\), indexed by \(t\) occurs precisely if
+
+\fitdisplay{P_t\equiv\rho\pmod3,\qquad P_t>0,\qquad
+ 3Q_{tij}>P_t\quad\text{for every }i<j.}{(5)}
+
+At the corresponding vertex the entries are \(P_t/3\) at \(t\), zero on \(F_i t\), and \(Q_{tij}-P_t/3\) at \(T_{ij}t\). Let \(U\) be the report with every pair entry equal to one. It has population four. The constant reference with all 16 entries \(1/4\) gives \(P_t(U)=2,\ Q_{tij}(U)=1\).
+
+We prove \(L_R(4)\equiv1+V_2(R)\bmod2\) by induction on the population.
+
+\textbf{Boundary.} If some \(P_t=0\), its six nonnegative summands vanish and the active rows include an independent five-row set. If some \(Q_{tij}=0\), its four cells vanish and their rows span dimension three. For the latter, multiply coordinates by \(t\) and use columns \(i,j\) and a third coordinate. The rows \(t,F_i t,F_j t\) are independent on these columns. Consequently every boundary fibre has dimension at most two. All its vertices are integral by the period argument. Its count polynomial has degree at most two and is integer-valued. In the Newton expansion \(\binom41\) and \(\binom42\) are even, so \(L_R(4)\equiv1\), with \(V_2=0\). This includes the zero report.
+
+\textbf{Interior.} Suppose every \(P_t,Q_{tij}\) is positive. The fibre has dimension five, since subtracting a sufficiently small positive real multiple of \(U\) preserves feasibility and adding the constant reference back yields an everywhere positive point.
+
+Evaluate (1) at \(4\) and \(-4\), with negative arguments taken by quasipolynomial extension. Modulo two we may reduce rational numbers with odd denominators. The contributions of odd powers other than the third-root wave to \(L_R(4)-L_R(-4)\) are \(8a,\ 128[n^3]p,\ 2048[n^5]p\). Each has even numerator over an odd denominator by the preliminary bounds \(60,432,1440\). The third-root difference is \((V_1-V_2)/27\). Hence
+
+\fitdisplay{L_R(4)-L_R(-4)\equiv V_1(R)+V_2(R)\pmod2.}{(6)}
+
+By \href{https://arxiv.org/pdf/math/0504230\#page=2}{Ehrhart--Macdonald reciprocity} the value \(L_R(-4)\) is the negative of the number of strictly positive tables with margins \(4R\). Positivity is precisely the relative interior condition here since the fibre has full dimension in the five potential coordinates. Subtracting one from every cell removes the report \(4U\). Thus \(L_R(-4)=-L_{R-U}(4)\), interpreted as zero for an empty subtracted fibre.
+
+If \(R-U\) is feasible, its \(P\)\textquotesingle s are the old \(P\)\textquotesingle s minus two and its \(Q\)\textquotesingle s are the old \(Q\)\textquotesingle s minus one. In this case \(V_1(R)=V_2(R-U)\). Indeed a passing \(P_t\) of residue one must be at least four and the positive difference \(3Q_{tij}-P_t\) is at least two by its residue. Subtraction preserves the strict tests (5) and changes residue one to residue two. Conversely addition takes every passing index of residue two back to residue one. The induction hypothesis at population four less and (6) now imply \(L_R(4)\equiv1+V_2(R)\).
+
+If \(R-U\) is infeasible then some \(P_t=1\), since all \(Q_{tij}\ge1\). Such an index passes (5). At this vertex \(x_t=1/3\) and all ten \(T_{ij}t\) entries are at least \(2/3\). Every other \(P_s\) is at least two. For \(s=T_{ij}t\) use \(3x_s\), and for \(s=F_i t\) use \(x_t\) and the four \(T_{ij}t\) terms. Thus \(P_t=1\) occurs exactly once. No other index can contribute to \(V_1\). If it did, \(P_s\ge4\) and subtracting \(U\) would give a passing residue-two test at that index. The displayed vertex formula would construct a feasible table for \(R-U\), a contradiction. Consequently \(V_1(R)=1\), so (6) proves the assertion again.
+
+This finishes the induction. Equation (4) now shows \(30a\) is integral. Applying the parity result to the scaled report \(mR\) gives (2), since \(V_2(mR)\) equals \(0,V_2(R),V_1(R)\) as \(m\) has residue \(0,1,2\) modulo three. This last identity follows immediately from the strict homogeneous tests (5), with the zero dilation handled separately.
+
+\subsection{3. Two reports give all the sharpness examples}
+
+For the first report take one copy of each word \(1111,1000,0100,0010,0001,1100\). Its moment vector in the order \(N,A,B,C,D,AB,AC,AD,BC,BD,CD\) is
+
+\fitdisplay{(6,3,3,2,2,2,1,1,1,1,1).}{}
+
+This report is \(U\) plus the contributions of \(0000,1100\). Its parameters are \((E,H,V_1,V_2)=(23,23,0,8)\). Here is a geometric check. The two added labels differ in two signs. Each belongs to ten of the forty fixed-two-sign slices, and they share three. Thus 23 slices miss both. Each such slice retains its edge of length \(1/2\) from \(U\), since the two extra entries cannot lift all four bounds in either group. A slice containing exactly one label loses the parity obstruction. A slice containing both has negative candidate length by the edge test. For the third vertices, the two added labels each lie in five of the sixteen zero sets and have two zero sets in common. Eight avoid them both. The residual two-word report is uniquely realized since the last two one-counts vanish and the first-pair histogram is prescribed. Hence a residue-two vertex must avoid both of those added rows in its zero set. Residue one would require population at least seven.
+
+The initial counts are \((1,2,13,30,79,160)\). Applying the first interpolation table gives the ascending coefficient vectors
+
+\fitdisplay{\begin{aligned}
+ p&=(499/864,\ 1063/960,\ 65/72,\ 169/432,\ 13/144,\ 13/1440),\\
+ q_1&=(-61/432,\ 359/480,\ 65/72,\ 169/432,\ 13/144,\ 13/1440).
+ \end{aligned}}{}
+
+The six constant coefficients in residue order are \(1,-61/432,43/27,-7/16,35/27,67/432\). The two linear coefficients are \(22/15\) on the even residues and \(359/480\) on the odd residues. This attains every entry of the claimed bounds except the even linear entry. A smaller integrally realizable population cannot attain all the \(p\) denominators simultaneously. The companion proof shows that through population five the only such report with period six, up to bit flips, is \(U\) plus a single word. Its \(p\) constant has denominator 432. The presence of both a nonzero order-two contribution and a nonzero order-three contribution is necessary to reach denominator 864 in that constant.
+
+For the remaining entry use the preceding six words plus \(1000,0100\), allowing repetition. The moment vector is \((8,4,4,2,2,2,1,1,1,1,1)\). The geometric tests give \((E,H,V_1,V_2)=(6,6,0,0)\). The initial counts \((1,4,16,44,107,224)\) yield the ordinary linear coefficient \(739/480\). The even linear coefficient is \(739/480+6/64=49/30\). Thus the listed denominators are optimal even for integrally realizable input.
+
+\subsubsection{A small direct count certificate}
+
+For either witness one may verify the small counts without vertex calculations. Let \(N,r_i,p_{ij}\) be the dilated population, one-counts and 11-counts. Write \(t=x_{1111}\) and let \(a_i\) be the multiplicity of the word with just its \(i\)-th bit zero. Loop \(0\le t\le\min p_{ij}\) and \(0\le a_i\le\min_{j,k\ne i,\ j<k}(p_{jk}-t)\). Count a tuple once exactly when each of these remaining entries is nonnegative,
+
+\fitdisplay{\begin{aligned}
+ x_{\{i,j\}}&=p_{ij}-t-a_k-a_l\qquad(\{i,j,k,l\}=\{1,2,3,4\}),\\
+ x_{\{i\}}&=r_i-\sum_{j\ne i}p_{ij}+2t+\sum_{j\ne i}a_j,\\
+ x_{\varnothing}&=N-\sum_i r_i+\sum_{i<j}p_{ij}-3t-\sum_i a_i .
+ \end{aligned}}{}
+
+These recover every cell, proving the certificate by direct substitution. The script uses triangular-number inclusion-exclusion for the last two \(a_i\) to accelerate this bounded count. It compares against a separate Brion calculation for all eight test reports and every scale from 0 through 35.
+
+\subsection{Scope}
+
+All statements concern the labelled integer multiplicity count on a fixed integral report. For rational data with no bound on common denominators, even a leading coefficient can have arbitrarily large denominator by rescaling a full-dimensional report. The finite interpolation and reciprocity tools are classical. A targeted literature check did not establish priority for these specialized arithmetic conclusions. See the literature notes in the evidence directory for background.
+
+\subsection*{Reproduction and scope of the checks}
+For the eight finite comparisons run \texttt{python3 -B coefficients.py} in a working copy of \texttt{evidence}. A separate formal derivation in \texttt{evidence/wave} proves the counting law, period criterion and sharp denominators. The Lean 4.35 receipt covers 165 modules and 1,542 names including definitions. Lean's export checker and Nanoda accepted the same 27 selected roots with dependencies. The accompanying review identifies the statements and the limits of these checks.
+\begin{thebibliography}{99}
+\bibitem{sul} S. Sullivant. \href{https://arxiv.org/abs/0906.1784}{\emph{Normal binary graph models}}. arXiv:0906.1784.
+\bibitem{br} M. Beck, C. Haase and F. Sottile. \href{https://arxiv.org/abs/math/0506466}{\emph{Theorems of Brion, Lawrence, and Varchenko on rational generating functions for cones}}. arXiv:math/0506466.
+\bibitem{be} M. Beck and R. Ehrenborg. \href{https://arxiv.org/abs/math/0504230}{\emph{Ehrhart--Macdonald reciprocity extended}}. arXiv:math/0504230.
+\bibitem{bsw} M. Beck, S. Sam and K. Woods. \href{https://arxiv.org/abs/math/0702242}{\emph{Maximal periods of (Ehrhart) quasi-polynomials}}. arXiv:math/0702242.
+\end{thebibliography}
+
+\disclosure
+\end{document}

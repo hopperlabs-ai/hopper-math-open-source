@@ -1,0 +1,433 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-13.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Two parities and the shortest four-prime Fermat character},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont INTEGRAL CYCLES\quad / \quad \textbf{G31}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Two parities and the shortest four-prime Fermat character}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Two parities and the shortest four-prime Fermat character\par}
+\separator
+\kicker{Abstract}
+For \(M=2^a3^b5^c7^d\) divisible by 420, a Tate word with an odd number of entries of order \(3^i5^j\), \(i,j>0\), has length at least sixteen. We show that both possible exceptional classes modulo surface words attain this length. After inverting 210 the annihilator of the cycle cokernel on the degree-420 Fermat fourteenfold is therefore the common annihilator for all products of Fermat hypersurfaces whose degrees have prime divisors in this set. Through total word length fourteen the cokernel vanishes.
+\kicker{Scope of the result}
+The formal parity quotient is classical. Peterson obtained the bound and two examples at level 420. We treat higher exponents by weighted character identities. After a separate degree-35 calculation using the construction of Amichis Luengo, the common annihilator is the ideal of any one exceptional length-sixteen line. Its value remains open.
+\kicker{A point to check}
+Two entries with denominator divisible by a high power of two may together contribute a 2-adic unit. Part II deals separately with this possibility. In Part III, the two length-sixteen examples from Peterson yield the same parity pair. A different representative tests the second class before the degree-35 calculation.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · Subset generators and exact multiplicities}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · Sharp length at arbitrary exponents}\par}
+{\small\sffamily\hyperlink{entry3}{Part III · Two parities and a single test hypersurface}\par}
+{\small\sffamily\hyperlink{entry4}{Part IV · The conductor-35 calculation with a degree-ten family}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · Subset generators and exact multiplicities}
+\subsection{Conventions and the recurrence}
+
+For \(M\ge2\) write \(U_M=(\mathbb Z/M)^\times\) and \(S(M)\) for the set of odd prime divisors of \(M\), with 4 added when \(4\mid M\). A letter is a nonzero member of \(\frac1M\mathbb Z/\mathbb Z\). A word is a multiset of letters of sum zero. We say it is Tate if, for every unit \(u\), the sum of \(B(ux)=\{ux\}-1/2\) over its letters is zero. In particular its length is even. In the free abelian group on letters impose opposite-pair cancellation and
+\fitmath{[x]=\sum_{kt=x}[t] \qquad (k\,\operatorname{ord}(x)\mid M).}
+ If \(k\) is even, add \(h=1/2\) on the right. This last convention preserves the sum of the letters, as well as the centered fractional parts. The formal group used here is the image of Tate words in this quotient. This is distribution (4) in G09, Part IV. Negative multiplicities can be replaced by positive ones at the opposite letter.
+
+We recall the recurrence in G09, Part IV, §10. For a set \(D\) of even positive cardinality use the least level containing its labels \(a_i\), so \(q_i\) denotes the prime below label \(a_i\). The coordinates of a letter supported on \(I\subseteq D\) are its additive components in the direct sum of the prime-primary groups. Start at \(m_s=([0],D)\), \(s=|D|\). The symbol \([0]\) occurs only as a starting term. On a term \(([z],J)\) of stage \(r=|J|\), the differential deletes one \(i\in J\) with alternating sign in the order on \(J\), replacing its fraction by
+\fitmath{\sum_{v\in U_{a_i}}[z+v/a_i]-[a_i z]+[(a_i/q_i)z].       \qquad(18)}
+ For each nonempty sign orbit retain one member of the pair \(\{x,-x\}\) with its coefficient in \(\partial m_r\) to obtain \(m_{r-1}\). The rule for this choice is fixed below. The unsigned deletions commute, so \(\partial^2=0\). With \(\iota\) negation, \(d_r=1-(-1)^r\iota\), induction gives \(d_{r-1} m_{r-1}=\partial m_r\) since \(d_r\partial m_r=0\). In particular \(2m_0\) is a sum of rows modulo opposite pairs. A row on a nonempty support has centered fractional part sum zero under every unit, by distribution at \(a_i\) minus distribution at \(a_i/q_i\). Replace negative coefficients in \(m_0\) by opposite letters. Append \(h\) for odd length at an even level. At an odd level zero centered sum already forces even length. The result is the generator \(E_D\).
+
+We sharpen the length estimate in §10 of \emph{Cyclic determinants, distribution relations and products of Fermat hypersurfaces}, give a direct independence proof for its generators, and record an integral refinement of §8. Equation numbers in parentheses here refer to G09, Part IV. The parity group is classical. See \href{https://arxiv.org/pdf/2609.27301\#page=33}{Miranda et al., Theorems 4.2--4.3} on Aoki and Kubert, and \href{https://hexagonmath.org/pdf/2612.00291v2\#page=6}{Amichis Luengo, §5} on the further quotient by surface classes.
+
+\subsection{1. Exact multiplicity and a length bound}
+
+Order the labels in an even nonempty set \(D\) of size \(s\). Each label \(a_i\) is \(4\) or an odd prime, with prime divisor \(q_i\). Set \(w_i=\varphi(a_i)/2\) and \(Q_I=\prod_{i\in I}w_i\). Fix any transversal of the pairs \(\{v,-v\}\) in \(U_{a_i}\) and call its members positive. In (18) retain the member positive at the least index of its support.
+
+\textbf{Claim.} In each full sign box the final signed array has precisely one nonzero coefficient. It is \(+1\) at the successive signs \(+,-,+,-,\ldots\).
+
+Indeed, on full support only the row sums in (18) can occur. At a fixed point with signs \(\epsilon\), group the orders of insertion by the last inserted index \(j\). The contribution is
+\fitmath{f_t(\epsilon)=\mathbf1_{\epsilon_1=+}
+     \sum_{j=1}^t(-1)^{t-j} f_{t-1}(\epsilon\text{ with position }j\text{ deleted}),
+ \qquad f_0=1 .}
+ The sign counts inversions involving the last index. An alternating sequence beginning with \(+\) admits only deletion of the last position to preserve that pattern. In a sequence beginning with \(+\) that fails to alternate, a successful deletion must remove one of a unique pair of equal adjacent signs. Either member then works and the contributions cancel. This proves the claim by induction. For a partial set of insertions with no other operations, unprocessed labels contribute a common shuffle sign.
+
+For \(t\ge1\) put
+\fitmath{B(t,0)=1,\qquad B(t,k)=k\sum_{j=1}^t\binom tj(t+k-j-1)!\quad(k>0).}
+ Then before a possible final \(1/2\) the tuple has length at most
+\fitmath{\sum_{\varnothing\ne I\subseteq D} Q_I B(|I|,s-|I|).}
+ Round up to even if necessary. At a component \((P_I,J)\) of the recurrence let \(K=D\setminus(I\cup J)\), \(t=|I|\), \(k=|K|\). We bound its coefficient norm by \(Q_I B(t,k)\). The claim handles \(k=0\) and empty support contributes zero after the first step. Retention halves the norm of each incoming component after summing its contributions, since the two members of every sign pair have equal absolute coefficient. A last insertion \(i\in I\) costs \(2w_i\) before halving. A last label in \(K\) contributes at most twice the previous norm. This gives
+\fitmath{B(t,k)=t B(t-1,k)+k B(t,k-1),\qquad B(0,k)=0\quad(k>0).}
+ Equivalently count orders starting with a nonempty increasing run of inserted labels up to the first discarded label. Choosing that run of length \(j\), the first discarded label and the remaining order gives the formula. For \(s=4\) the bound is \(e_4+10e_3+10e_2+6e_1\) in the elementary symmetric functions of the \(w_i\). At level \(420\) this is \(388\), compared with \(1152\) in (17).
+
+For example the order \(4,3,5,7\) with positive representatives below half the local modulus gives a word of length \(40\) at level \(420\). Its numerators are
+\fitmath{\begin{array}{rrrrrrrrrr}
+9&13&15&32&49&60&68&69&73&77\\
+81&100&116&120&152&156&168&188&205&228\\
+236&240&240&245&249&276&288&289&308&325\\
+329&332&336&349&368&373&396&409&416&417 .
+\end{array}}
+ A direct check takes the sum of the least positive residues after multiplication by each unit modulo \(420\). All \(96\) sums are \(8400\). The six numerators prime to \(420\) occupy the six sign boxes once each.
+
+\textbf{Two labels.} For labels \(a,b\) write \(c_i=i/q_i\) for \(i=a,b\). Take sign transversals \(X,Y\) modulo \(a,b\). Using \(X,-Y\) as positive sets in this order gives the tuple
+\fitmath{\{x/a+y/b\mid (x,y)\in X\times Y\}
+ \sqcup\{c_b x/a\mid x\in X\setminus q_bX\}
+ \sqcup\{c_a y/b\mid y\in Y\setminus q_aY\},}
+ with the usual parity correction. Indeed the two lower terms are differences of transversals, since \(q_bX\setminus X=-(X\setminus q_bX)\) and likewise for \(Y\). The smallest possible first correction count is zero if \(-1\notin\langle q_b\rangle\) modulo \(a\), and \(\varphi(a)/\operatorname{ord}_a(q_b)\) otherwise. In the first case choose whole orbits from opposite pairs. In the second each orbit needs at least one break, attained by a consecutive half orbit. The second correction is independent and has the analogous minimum.
+
+\subsection{2. Independence and the unit action}
+
+Let \(T_M\) be the group of zero-sum Tate words at level \(M\) modulo opposite pairs and the signed distributions (4). Negating every entry gives the inverse. Then
+\fitmath{T_M \simeq \bigoplus_{\substack{\varnothing\ne D\subseteq S(M)\\ |D|\ {\rm even}}}
+                         \mathbb F_2 [E_D]}
+ with trivial action of \(U_M\). The \(E_D\) are the minimal-level words of §10. Consequently for \(M\mid M'\) retaining the same fractions identifies the old group with the direct summand on the old subsets.
+
+Sections 6 and 10 of G09, Part IV give generation and exponent two. We prove independence by first constructing the same number of independent words using full prime powers \(A_i=q_i^{e_i}>2\) in \(M\). Replace \(a_i\) by \(A_i\) throughout (18), with its prime \(q_i\) unchanged. Write \(N_I=\prod_{i\in I}A_i\), and let \(P_I\) be free on fractions of exact order \(N_I\), including the formal symbol \([0]\) for \(I=\varnothing\). Set
+\fitmath{C_r=\bigoplus_{\substack{I\cap J=\varnothing\\ |J|=r}} (P_I,J).}
+ The differential \(\partial\) uses the alternating signs of (18) on deleting \(i\in J\), with unsigned operator
+\fitmath{[z]\longmapsto
+ \sum_{v\in U_{A_i}}[z+v/A_i]-[A_i z]+[(A_i/q_i)z].}
+ The unsigned operators commute since each multiplier permutes the other unit increments. The construction in §10 applies verbatim by (14), giving full-power Tate words \(E_D^*\) and arrays \(m_r^D\) with
+\fitmath{d_r m_r^D=\partial m_{r+1}^D,\qquad d_r=1-(-1)^r\iota ,}
+ where \(\iota\) negates fractions. Use a common order and set the arrays to zero above \(|D|\). Only \(m_{|D|}^D=([0],D)\) uses empty support.
+
+\textbf{Exactness in positive degree.} Filter by \(|I\cup J|\). For fixed \(I\cup J\) the associated graded complex is the tensor product over its labels of
+\fitmath{\mathbb Z \longrightarrow P_{\{i\}},\qquad
+                    1\longmapsto\sum_{v\in U_{A_i}}[v/A_i]}
+ in degrees one and zero. Each image is a primitive direct summand. Splitting each factor gives homology only in degree zero. The finite filtration gives the same vanishing in positive degrees for \(C_\bullet\).
+
+\textbf{A map detecting relations.} Put
+\fitmath{H=C_0/\big((1+\iota)C_0+\partial C_1\big).}
+ Map \(h=1/2\) to zero when present. For \(x\ne0\) of odd order or order divisible by four let \(I=S(\operatorname{ord}x)\), identifying labels with indices, and \(L=N_I/\operatorname{ord}x\). Put
+\fitmath{\nu(x)=\sum_{Lw=x,\ \operatorname{ord}w=N_I}[w]\in H .}
+ For \(y\) of nontrivial odd order set \(\nu(h+y)=\nu(2y)-\nu(y)\) when the level is even. This respects opposite pairs.
+
+We verify \(\sum_{p t=x}\nu(t)=\nu(x)\) for primes \(p\) with \(p\operatorname{ord}(x)\mid M\). Iteration then treats all distributions. At \(x=h\) the lifts cancel under negation, with any fixed point sent to zero. For odd \(p\) and \(x=h+y\) use the formula for the odd targets \(y,2y\), since translation by \(h\) and doubling on the odd part identify the respective lift sets. For \(p=2\) and odd-order \(x\), the two lifts \(z,h+z\) give the identity directly. If \(p\) is already active in \(I\), all lifts have order \(p\operatorname{ord}(x)\) and the sums partition the defining sum for \(\nu(x)\).
+
+For a new odd \(p\) and a target \(x\) of odd order or order divisible by four, write \(A=p^{e}\) for its full power. Let \(pz=x\) with \(z\) of the same order as \(x\). The other lifts are \(z+j/p\), \(1\le j<p\). Their images sum to the unit rows at \(A\) over the fractions \(w\) of order \(N_I\) satisfying \(L(A/p)w=z\). Indeed multiplication by \(L(A/p)\) sends the unit increments modulo \(A\) onto the nonzero increments modulo \(p\). The row relation gives
+\fitmath{\sum_w\big([Aw]-[(A/p)w]\big)=\nu(x)-\nu(z),}
+ since the multipliers are units on the old support.
+
+Finally for \(p=2,\ x=h+y\) choose \(z\) of odd order with \(2z=y\). With \(I,L\) formed from \(y\) and \(A=2^e\ge4\), the lifts \(z+1/4,z+3/4\) give the unit rows over \(L(A/4)w=z\) at order \(N_I\). Their sum is \(\nu(4z)-\nu(2z)=\nu(x)\). This proves that \(\nu\) descends to \(T_M\). It sends each \(E_D^*\) to the class of \(m_0^D\).
+
+\textbf{Independence.} Suppose \(\sum_D c_D[E_D^*]=0\). Put \(m_r=\sum_D c_Dm_r^D\). In \(C_0\) we have \(m_0=d_1 b_0+\partial b_1\). Inductively
+\fitmath{m_r=d_{r+1}b_r+\partial b_{r+1}.}
+ Indeed applying \(d_r\) gives \(\partial(m_{r+1}-d_{r+2}b_{r+1})=0\), so positive-degree exactness gives the next step. At even \(r=|D|\) the coefficient of \(([0],D)\) on the left is \(c_D\). On the right \(d_{r+1}=1+\iota\) contributes an even integer and \(\partial\) contributes zero. Thus all \(c_D\) are even. The independent full-power words attain the upper bound, proving that the original generators are a basis as well.
+
+\textbf{Units.} Multiplying by \(u\in U_M\) commutes with \(\partial\) and fixes each starting symbol. For the difference \(\Delta_r=u m_r^D-m_r^D\) one can therefore solve
+\fitmath{\Delta_r=d_{r+1}b_r+\partial b_{r+1}}
+ downwards from \(b_{|D|}=0\). Indeed \(d_r(\Delta_r-\partial b_{r+1})=0\) by the preceding step and \(d_{r+2}=d_r\). On nonempty supports every sign orbit is free, so \(\ker d_r=\operatorname{im}d_{r+1}\) there. At stage zero this leaves a norm and rows on nonempty supports, which vanish modulo pairs and distributions. The optional \(h\) is fixed. The argument works equally for the minimal-level generators. It also shows independence of the chosen transversals by taking the difference of two runs. Reordering the labels changes the chain coordinates by the permutation sign on each \(J\). Match the starting symbols by an overall sign, which disappears in the group of exponent two.
+
+\textbf{Changing exponents.} In fact \([E_D^*]=[E_D]\). From the minimal complex to the full-power complex send a symbol in \((P_I,J)\) to
+\fitmath{\Phi[z]=\sum_{L_{I,J}w=z,\ \operatorname{ord}w=N_I}[w],
+       \qquad L_{I,J}=\prod_{i\in I\cup J}A_i/a_i .}
+ This commutes with negation and \(\partial\). In a row insertion \(j\) the product \(L_{I,J}\) stays fixed and the increments lift to all unit increments at \(A_j\). For the two lower terms use \(L_{I,J\setminus\{j\}} A_j=L_{I,J}a_j\) and the same equality divided by \(q_j\). Both multipliers are units on the old support. The starting symbol is fixed. The descending difference argument thus identifies the two images in \(H\), since \(\Phi\) agrees with \(\nu\) at stage zero on nonempty supports. The independence argument proved injectivity into \(H\).
+
+This calculation concerns formal words. By G09, Part IV, §§2--3, any list of individually Tate words whose classes sum to zero in \(T_M\) has algebraic external product, even after independent unit changes. Faithful flatness gives the same conclusion for the product of their integral orbit lattices over \(\mathbb Z[1/M]\). Equal formal classes suffice for a pair. A nonzero formal class alone gives no obstruction to algebraicity.
+
+\subsection{3. The integral orbit at 33}
+
+For \(X=F_{33}^4\) and \(\alpha=(19,7,13,10,28,22)/33\), let \(N\) be the intersection of \(H^4(X,\mathbb Z)\) with the rational orbit subspace of \(\alpha\). The localization argument of G09, Part IV, §8 gives the integral conclusion
+\fitmath{33^4 N\subseteq \operatorname{cl}(\mathrm{CH}^2(X))}
+ of \href{https://hexagonmath.org/pdf/2612.00291v2\#page=8}{Amichis Luengo, Proposition 7.5}.
+
+Indeed the monomial map of \href{https://arxiv.org/pdf/2609.12759\#page=25}{Favero and Kelly, §4.3} intertwines the full Fermat diagonal group with its image under \(g\mapsto g^D\). Here \(D=33A^{-1}\) uses the exponent matrix of G09, Part IV, §8. The equality \(D\mathbf1=11\mathbf1\) makes the action projective, and \(AD=33\,\mathrm{Id}\) makes it preserve each cubic monomial for representatives in \(\mu_{33}^6\). Equivariance extends to the closed graph \(\Gamma\). Thus \({}^t\Gamma_*\Gamma_*\) preserves each character, and (16) of G09, Part IV acts as multiplication by \(33^4\) on the entire orbit subspace. Torsion freeness gives the same identity on \(N\) integrally. Since \(\Gamma_*N\) consists of integral Hodge classes on a smooth cubic fourfold, \href{https://sites.unimi.it/stellari/Research/Papers/SurveyCubics.pdf\#page=54}{Voisin's theorem, as proved by Macrì and Stellari, Proposition 5.17}, supplies cycles. Applying the transpose gives the asserted inclusion.
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · Sharp length at arbitrary exponents}
+\subsection{1. Result}
+
+Let \(M=2^a3^b5^c7^d\) be divisible by \(420\). Use nonzero letters \(x\in\frac1M\mathbb Z/\mathbb Z\), and let \(T\) be a multiset of such letters summing to zero modulo one. Say it is Tate if
+\fitmath{\sum_{x\in T}\big(\{ux\}-1/2\big)=0
+                             \qquad (u\in U_M=(\mathbb Z/M)^\times).
+                                                                    \qquad(1)}
+ Its length is even. Write \(m(x)\) for the exact order, \(N(x)=\gcd(m(x),420)\) and \(x=y/m(x)\) in lowest terms. Use
+\fitmath{n_N=\#\{x:N(x)=N\}.}
+ In particular \(n_{15}\) counts entries of order \(3^i5^j\), \(i,j\ge1\), with no other prime divisor.
+
+\textbf{Theorem.} If \(n_{15}\) is odd, then \(|T|\ge16\). This is attained at every such level by retaining the fractions of a single word at 420.
+
+The result at \(M=420\), including the two length-sixteen examples, is \href{https://github.com/mobiusresearch/THE-HODGE-CONJECTURE-FOR-FERMAT-VARIETIES-OF-DEGREE-35/blob/v1.2/paper/main.tex\#L715}{T. Peterson, v1.2, §8}. We adapt his Fourier identities. The extra prime powers change the coefficients to rational weights. In particular a parity reduction of every identity at level 420 would not be legitimate. The new work below is to control these weights at arbitrary exponents. For the structural consequence for cycles see Part III below. No geometric nonalgebraicity follows from a lower bound on word length.
+
+For brevity write
+\fitmath{A=n_{15},\quad B=n_{35},\quad C=n_{105},\quad H=n_{60},
+              \quad I=n_{140},\quad F=n_{420},
+              \quad R_0=|T|-A-B-C-H-I-F,\quad Q=H+R_0 .}
+ A full entry means \(N(x)=420\).
+
+\subsection{2. Weighted equations}
+
+For an odd primitive character \(\chi\) of conductor \(f\mid M\), the odd Fourier coefficient in (1) gives
+\fitmath{\sum_{x:\,f\mid m(x)}\chi(y)
+       \frac{\varphi(f)}{\varphi(m(x))}
+       \prod_{\substack{p\mid m(x)\\p\nmid f}}
+                        (1-\overline{\chi}(p))=0.                \qquad(2)}
+ Indeed sum against \(\bar\chi(u)\) on \(U_M\). A term vanishes unless the character factors through \(U_m\). Changing variables by \(y\) gives the indicated character factor, with \(\varphi(M)/\varphi(m)\) equal lifts. Inclusion and exclusion on the extra primes gives the Euler product and the nonzero primitive odd Bernoulli sum. See the distribution proof, §4 (G09, Part IV) or \href{https://github.com/mobiusresearch/THE-HODGE-CONJECTURE-FOR-FERMAT-VARIETIES-OF-DEGREE-35/blob/v1.2/paper/main.tex\#L776}{Peterson, §8}.
+
+For \(f\mid420\) write
+\fitmath{s_N(\chi)=\sum_{N(x)=N}\frac{\chi(y)}{m(x)/N}.}
+ The proportion follows from \(\varphi(m)/\varphi(N)=m/N\). Let \(\chi_3,\chi_4\) be the nonprincipal characters at 3 and 4, \(\epsilon_5,\epsilon_7\) the quadratic characters at 5 and 7. Put \(\theta(3)=\zeta\) for the character of order three modulo seven, \(\zeta\) a primitive cube root. Equation (2) gives the following rows, with each \(s\) evaluated at that row\textquotesingle s character.
+\fitmath{\begin{array}{rl}
+ \chi_3:& 2s_3+4s_6+2s_{12}+s_{15}+2s_{30}+s_{60}=0,\\
+ \chi_3\epsilon_5:&3s_{15}+s_{105}=0,\\
+ \epsilon_7:& 2s_7+2s_{21}+s_{35}+s_{105}=0,\\
+ \epsilon_5\epsilon_7:& s_{35}+2s_{70}+s_{140}=0,\\
+ \chi_4\epsilon_5\theta:& 2s_{140}+(1-\bar\zeta)s_{420}=0 .
+\end{array}                                                       \qquad(3)}
+ For example the second character is one at 2 and minus one at 7. The ratio at 105 to that at 15 is \(2/\varphi(7)=1/3\). In the last row the character has value \(\zeta\) at 3. It is important that the numerator is taken at its \textbf{own} denominator.
+
+By the second and third rows, \(A,B,C\) are all odd, since these terms have odd denominators. In the fourth row \(s_{35}\) is a 2-adic unit and \(2s_{70}\) is even, so \(I\ge1\). In the first row the entries with subscripts \(3,6,30\) have odd denominators. Thus \(H+n_{12}\ge1\). In particular \(Q\ge1\) and \(n_{210}\le Q-1\).
+
+\subsection{3. A count in the six sign boxes}
+
+Throughout this part the minimal level is 420. At that level the full letters are grouped by the independent pairs of signs of their reduced numerators modulo \(4,3,5,7\). The first two factors each have just one sign pair. There are two choices at 5 and three at 7, making six boxes.
+
+\textbf{Lemma 1.} In each of these six boxes, counting full letters by their own numerators, we have
+\fitmath{\sum_{x\text{ in the box}}\frac{420}{m(x)}
+                                  \ \ge\ 1 .                      \qquad(4)}
+ If a box contains a letter whose order is divisible by nine it contains at least three letters.
+
+First \(n_{15}\bmod2\) is invariant under negation, pair cancellation and the signed distribution relations of §3 of the distribution article (G09, Part IV). Indeed in the list of \(p\) lifts of a nonzero letter \(z\), if \(p\) divides its order then all \(p\) orders acquire another factor of \(p\). If \(p\) is new, one lift has the old order and the other \(p-1\) acquire the new factor. These counts give the assertion also for \(p=2\), since an even order never contributes. Half letters never contribute. Composite distributions follow by iteration.
+
+Lift the entries to maximal exponents within their supports by distributions, first removing orders twice an odd number by the order-two relation. The parity of the count in each full sign box at maximal exponents is independent of the box, by the row argument, §6 (G09, Part IV). That argument uses additive CRT coordinates. The conversion to numerator coordinates of the full denominator multiplies each component by a unit, permuting the boxes. If the common parity were even, row elimination would reduce the word to proper supports. For those supports the only possible nonempty even subsets are pairs of labels, by the subset argument, §10 (G09, Part IV). At minimal levels all pairs have even \(n_{15}\). The only pair requiring a check is \(\{3,5\}\), whose two full sign boxes each have odd count and whose other entries have smaller support. This contradicts the parity just established. Hence at maximal exponents \textbf{every} full box has odd count.
+
+Each original full entry of order \(m\) now contributes \(M/m\) lifted letters, all with numerator congruent to \(y\bmod m\). These letters meet distinct sign boxes because the two local signs remain distinct already at the old prime powers. They lie over the same minimal sign box. Each minimal box has \(M/420\) boxes over it, all with odd count. No proper-support letter enters these boxes. In particular a letter of twice odd order was reduced entirely to odd orders and a possible half letter. Counting gives (4). If one of two entries alone covers the entire box, the other would destroy odd parity in at least one of its lifts. If neither does and one has an extra factor three, their weights sum to at most \(1/2+1/3\). This proves the last assertion. In particular \(F\ge6\), and \(F=6\) forces all full entries to be of order 420.
+
+\subsection{4. Two constraints on the order-140 terms}
+
+Suppose for a contradiction that \(|T|\le14\).
+
+\textbf{Lemma 2.} We cannot have \(I=1\). Nor can we have \(I=2\) and \(F=6\).
+
+Write \(\mathfrak l=(1-\zeta)\) in the Eisenstein integers and normalize its valuation by \(v_{\mathfrak l}(1-\zeta)=1\). If \(I=1\), the corresponding \(s_{140}\) in the last row of (3) is a unit there, as the order has no factor three. Thus \(v_{\mathfrak l}(s_{420})=-1\). On the other hand \(F\le9\) by \(A+B+C+Q\ge4\). Each box having an entry with an extra factor three needs at least two entries beyond its first, so at most one box has any such denominator. On that box \(\theta(y)\) is constant, since this character is even at 7. Thus its contribution to \(s_{420}\) is one cube root times a rational number. A negative valuation of that contribution has to be even. All other boxes contribute integral terms at \(\mathfrak l\). Their addition cannot produce valuation \(-1\).
+
+Now assume \(I=2,\ F=6\), and call the two order-140 terms \(x_1,x_2\), where ``order-140'' means \(N(x_i)=140\). Put \(d_i=m(x_i)/140\). In the fourth row of (3), \(s_{140}\) is a 2-adic unit. Thus
+\fitmath{v_2(d_1)=v_2(d_2)=e\ge1.}
+ Unequal valuations would give a negative valuation for the sum, and two odd denominators give an even sum. Take an odd primitive character \(\eta\) of conductor \(2^{e+2}\). It exists since \(e+2\ge3\), and \(\eta\chi_4\) has the same conductor. Apply (2) for
+\fitmath{\eta\epsilon_5\theta,\qquad
+                \eta\chi_4\epsilon_5\epsilon_7\theta .}
+ Both characters are odd. Only \(x_1,x_2\) contribute because every full term has order exactly 420. Both contributions have no extra prime Euler factor. Their absolute values force \(d_1=d_2\). Dividing the two cancellation identities shows \(\chi_4\epsilon_7\) has the same value on \(y_1,y_2\). The nonzero fourth-row sum implies their \(\epsilon_5\epsilon_7\) signs agree. Hence the \(\chi_4\epsilon_5\) signs agree as well. In the final row, \(s_{140}\) is then a unit at \(\mathfrak l\), since the two cube roots reduce to 1 and \(3\nmid d_i\). This contradicts integrality of \(s_{420}\) there. \(\square\)
+
+\subsection{5. The higher powers of three}
+
+The remaining short cases are now very restricted. From Lemmas 1--2,
+\fitmath{I+F\ge9,\qquad I\ge2,\qquad F\ge6 .}
+ Since \(A+B+C\) is an odd sum of three positive odd integers and \(Q\ge1\), a length at most 14 forces
+\fitmath{A=B=C=1,\qquad Q\le2,\qquad F\le8,\qquad
+                           F=8\ \Longrightarrow\ Q=1.             \qquad(5)}
+ Let \(x_A,x_C\) be the respective unique entries and put \(d_x=m(x)/N(x)\). The second row of (3) gives \(d_A=3d_C\) by absolute values. Thus
+\fitmath{k=v_3(m(x_A))=1+v_3(m(x_C))\ge2 .}
+
+
+For each \(k\le j\le b\) choose compatible odd primitive characters \(\psi_j\) of conductor \(3^j\) with \(\psi_{j-1}=\psi_j^3\) under inflation. For instance use the generator \(2\bmod3^j\) and send it to \(\exp(2\pi i/(2\cdot3^{j-1}))\). The order assertion follows by induction from \(v_3(4^{3^r}-1)=r+1\), by cubing. Put \(\xi_j=\psi_j\epsilon_5\). In particular \(\xi_j(2)\) has order \(3^{j-1}\). For this paragraph and the next use the notation
+\fitmath{s_N^{(j)}(\chi)=
+                 \sum_{\substack{N(x)=N\\3^j\mid m(x)}}
+                                      \frac{\chi(y)}{d_x}.}
+
+
+Among retained entries of types \(210,420\), the value of \(\theta(y)\) is common if there are any entries. Indeed for \(F\le7\) no full letter can have an extra three by Lemma 1, and there is at most one 210 entry by \(n_{210}\le Q-1\). For \(F=8\) there are no 210 entries, and the retained full letters lie in a single sign box by the same lemma. Choose \(r=1\) or \(2\) with \((\xi_j\theta^r)(2)\ne1\), possible since the two choices give distinct values. Apply (2) to this odd character. Type 105 cannot occur at the retained exponents. Only types 210 and 420 can contribute. Cancel the common factor from \(\theta^r\), the nonzero Euler factor at two, and the common rational factor coming from the conductor. We obtain
+\fitmath{s_{210}^{(j)}(\xi_j)+\tfrac12 s_{420}^{(j)}(\xi_j)=0.
+                                                                    \qquad(6)}
+ This identity also holds for the empty selection.
+
+Apply (2) for \(\xi_j\) itself. The contribution with a factor seven is a multiple of (6), since \(x_C\) again lies below the cutoff. The remaining terms give
+\fitmath{\mathbf1_{j=k}\frac{\xi_k(y_A)}{d_A}
+                  +(1-\overline{\xi_j(2)})T_j=0,\qquad
+        T_j=s_{30}^{(j)}(\xi_j)+\tfrac12 s_{60}^{(j)}(\xi_j).       \qquad(7)}
+ Here in both equations the coefficient ratio \(1/2\) is from the ratio of the totients of the two minimal denominators. In (7) the common omitted factor is \(3^{j-1}\). No terms can come from types without both 3 and 5.
+
+If any entry in \(T_k\) has 3-exponent greater than \(k\), choose the largest such exponent \(j\). Then \(T_j=0\). There are at most two entries of types 30 and 60 in the entire word, by (5). Thus both occur at that highest exponent with equal positive rational weights and opposite character values. Raising their character values to the odd power \(3^{j-k}\) preserves opposition and gives \(\xi_k\), so \(T_k=0\). This contradicts (7).
+
+Otherwise \(3^{k-1}T_k\) is integral at every prime above three. Multiply (7) for \(j=k\) by \(3^{k-1}\). The first term is a unit there since \(v_3(d_A)=k-1\). The second term vanishes in the residue field, as \(\xi_k(2)\) has 3-power order. This is the final contradiction.
+
+\subsection{6. Sharpness}
+
+Use Peterson\textquotesingle s first word at denominator 420, with numerators
+\fitmath{56,69,176,191,193,199,204,209,210,236,243,253,257,267,296,301 .}
+ For each of the 96 units the sum of the least positive representatives is \(3360=8\cdot420\), and \(56\) is its only entry of order 15. These finite checks and a second example are in the accompanying arithmetic certificate. At larger \(M\) all equalities remain true for the same fractions, since the unit reductions are onto. This proves sharpness. \(\square\)
+
+The condition concerns the part of the formal relation group detected by \(n_{15}\). The proof does not assert that the other six possible two-label generators vanish formally. Part III treats their cycle ideals separately.
+
+\clearpage
+\hypertarget{entry3}{}
+\section{Part III · Two parities and a single test hypersurface}
+\subsection{1. Two explicit coordinates}
+
+Work now with \(420\mid M=2^a3^b5^c7^d\). Define
+\fitmath{\sigma(T)=n_{15}\bmod2,\qquad
+       \eta(T)=(n_7+n_{21})\bmod2 .}
+ All counts use \(N(x)=\gcd(\operatorname{ord}(x),420)\). In particular \(n_{21}\) counts all orders \(3^i7^j\) with \(i,j>0\). Each of these three counts modulo two is unchanged by the relations. Indeed, a new odd prime produces an even number of lifts of the enlarged support and one with the previous support. At an already active odd prime the number of lifts is odd. At two there is exactly one odd-order lift of an odd-order target and none of an even-order target. The half-letter correction is invisible.
+
+Write \(U\) for the subgroup of \(T_M\) generated by the five surface words at levels \(12,15,20,21,28\) from G09, Part IV, §7. For reference their numerators are respectively
+\fitmath{(7,3,8,6),\quad(8,14,5,3),\quad(9,13,8,10),\quad
+ (10,16,13,3),\quad(11,15,23,7).}
+ Each represents the generator for that pair of labels. At its own level every full sign box has odd count, whereas a row relation meets such a box an even number of times. For a newly inserted odd label the two signs occur together. For label 4 the two fourth-order lifts of a twice-odd target also occur together. This detects the nonzero element of the one-dimensional pair group and Part I carries it to level \(M\). Both \(\sigma,\eta\) vanish on these five words. At level 21, for instance, there are three entries of order 21 and one of order 7.
+
+\textbf{Proposition.} The pair \((\sigma,\eta)\) induces an isomorphism \(T_M/U\longrightarrow\mathbb F_2^2\). The shortest lengths of the classes \((0,1),(1,0),(1,1)\), in that order, are \(6,16,16\).
+
+The dimension is \(7-5=2\) by Part I. Peterson\textquotesingle s words
+\fitmath{\beta=(1,2,16,21,30,17,22,31)/35,\qquad
+ \gamma=(1,20,24,42,61,62)/70}
+ each give \((0,1)\), and the first word \(w\) of Part II, §6 gives \((1,0)\). These values prove the isomorphism. For the last class we find the following representative \(v\), at denominator 420,
+\fitmath{28,52,60,97,148,149,157,181,207,233,243,312,328,363,389,413.}
+ There is also a representative \(v'\) with \(n_{21}=1\) in place of \(n_7=1\), with numerators
+\fitmath{20,28,33,67,127,149,164,171,237,312,317,319,329,352,356,379.}
+ The two have \(n_{15}=n_{35}=n_{60}=1\), \(n_{105}=n_{140}=3\) and \(n_{420}=6\). Here and below the symbol at a smaller denominator denotes the same fractions at \(M\). For a direct certificate, loop over integers from 1 to 419 prime to 420. For both new lists the sum of residues is always 3360. The accompanying finite calculation also tests the two shorter words, the five surface words and both lists in Peterson\textquotesingle s §8. Those two older lists have \(\eta=0\).
+
+Part II rules out lengths below sixteen when \(\sigma=1\). It remains to justify the lower bound for the other class. The assertion for lengths two and four needs a separate argument because an algebraic word may still have nonzero formal coordinates.
+
+Suppose that \(\sigma=0,\eta=1\) at length at most four. The second and third rows of Part II, (3), show that \(n_{105}\) and \(n_{35}\) are even. Moreover \(s_7+s_{21}\), evaluated at \(\epsilon_7\), is a 2-adic unit. Thus the third row requires at least two letters of types 35 or 105. With \(\eta=1\) the only possibility is one type 7 or 21 and two letters of the same type \(N=35\) or \(105\). Three letters now have odd order. The sum-zero condition makes the fourth odd as well, so no other letter with order divisible by 35 can occur.
+
+Choose a faithful quartic character \(\lambda\) modulo five and a faithful character \(\kappa\) modulo seven. Apply Part II, (2) with
+\fitmath{\lambda\kappa^2,\qquad\epsilon_5\kappa .}
+ Both are primitive odd of conductor 35, with value different from one at 3. In each identity only the two type-\(N\) letters contribute. The common Euler factor is nonzero. Cancellation forces equal rational weights and opposite character values. For the first character the cubic and quartic factors have coprime orders. Consequently their numerators differ by a sign modulo seven and are opposites modulo five. The second character therefore forces the negative sign modulo seven. Their contributions to \(s_N(\epsilon_7)\) cancel, contradicting the third row. This proves the proposition.
+
+\subsection{2. Cycle ideals}
+
+Write \(F_m^d\) for \(\sum_{i=0}^{d+1}X_i^m=0\) in complex projective space. Work with
+\fitmath{\mathcal A=\mathbb Z[1/210],\qquad
+      Q(X)=\bigoplus_j\operatorname{coker}
+      \big[\mathrm{CH}^j(X)\longrightarrow
+      \operatorname{Hdg}^{2j}(X,\mathbb Z)\big]\otimes\mathcal A .}
+ The Hodge classes are integral classes of type \((j,j)\). For an orbit of a Tate word let \(I(T)\subseteq\mathcal A\) be the annihilator of its integral orbit lattice modulo the intersection with the cycle image, after extension to \(\mathcal A\). The orbit lattice means integral cohomology intersected with the sum of the rationally conjugate lines. In a product we allow the individual factors of a tensor character to have nondiagonal type.
+
+\textbf{Lemma.} If two Tate words have the same pair \((\sigma,\eta)\), their ideals \(I(T)\) agree. This also holds for tensors with those concatenated letters.
+
+Here are the geometric inputs. Enlarge the common level to a multiple of 420 supported on the four primes. At a local ring \(R\) of its cyclotomic integers above a prime of \(\mathcal A\), the character projector is an \(R\)-linear combination of graphs, because the diagonal group order is a unit. Each nonambient primitive character gives a free line. Level change is reversible by push-pull and the degree of the coordinate power map. Joining two disjoint blocks gives the concatenated line, with inverse on the character furnished by the transpose divided by the negative level. These statements, including the intersection calculation for the join, are proved in G09, Part III, §§1--3. They imply equality of the ideals of multiples of the full lines carried by cycles. Opposite pairs are reversible by the length-two construction on points.
+
+Now the difference of the words in the opposite-pair group is a signed sum of distributions and the five surface words. Both signs of a distribution are algebraic over \(R\) by G09, Part IV, §3. Both signs of each surface word are algebraic by integral Lefschetz in type \((1,1)\). Thus if a scalar times the first line is algebraic, tensor with the requisite signed words, join and cancel opposite pairs. The scalar times the second line is algebraic as well. Reversing the roles gives equality. This argument uses a given scalar only once, even for long expressions. Since all conjugates have the same parities, the equality holds on the orbit sums. The cyclotomic extension is faithfully flat over \(\mathcal A\), and the projectors split the orbit lattices after this extension. Checking each prime above a given prime of \(\mathcal A\) proves equality downstairs.
+
+\textbf{Theorem.} Let \(\mathcal F\) consist of all finite products of the \(F_m^d\) with \(m\ge2\) supported on the primes \(2,3,5,7\), with no restriction on dimensions. Put \(I_{01}=I(\gamma), I_{10}=I(w), I_{11}=I(v)\). Then
+\fitmath{\bigcap_{X\in\mathcal F}\operatorname{Ann}_{\mathcal A} Q(X)
+   =\operatorname{Ann}_{\mathcal A} Q(F_{420}^{14})
+   =I_{01}\cap I_{10}\cap I_{11}.}
+ If \(\mathcal F_{\le14}\) is the subcollection with \(\sum_i(d_i+2)\le14\), then
+\fitmath{\bigcap_{X\in\mathcal F_{\le14}}\operatorname{Ann}_{\mathcal A} Q(X)
+  =\operatorname{Ann}_{\mathcal A} Q(F_{70}^{4})
+  =I_{01}.}
+ In either display the single test degree can be replaced by any multiple of 420 in the family.
+
+Indeed, after the character splitting, ambient factors have dual generators from powers of the hyperplane with top intersection a unit. The remaining tensor characters are Tate exactly when the concatenation is Tate at every embedding. This follows either by the residue type formula or by G09, Part III, §1. Thus the rightmost intersection annihilates every indicated quotient, one variety at a time. The class \((0,0)\) has unit ideal by the lemma and the empty word. Part II removes the two \(\sigma=1\) classes from the short collection. Conversely, each prescribed single test contains all the indicated lines. At length sixteen use \(w,v\) and pad \(\gamma\) with five opposite pairs. The single test itself belongs to the collection, so both equalities follow. This avoids any interchange of localization with an infinite intersection.
+
+\subsection{3. Reduction to a single cycle ideal}
+
+Part IV below proves that \(I_{01}=\mathcal A\) by constructing the line of \(\beta\) and its opposite. Their coordinates equal those of \(\gamma\). Hence \(I_{11}=I_{10}\). Indeed one may tensor by \(\beta\) and cancel algebraic words reversibly using the proof of the lemma. The common annihilator for \(\mathcal F\) is \(I_{10}\), the ideal of any single word with \(\sigma=1\). Every product of total word length at most fourteen has vanishing cokernel over \(\mathcal A\).
+
+The same vanishing holds without any length bound for products in which no individual degree is divisible by 420. In that case every letter has proper support, whereas \(\sigma=1\) would force a full letter by Part II, Lemma 1. In particular an arbitrary mixture of the degrees of different factors creates no additional four-label test. The comparison makes no assertion of geometric nonalgebraicity at length sixteen.
+
+The two representatives \(v,v'\) were located by a finite search restricting the order counts. Their verification needs only the listed residues and does not rely on the search procedure. For context, rational algebraicity of the degree-35 line is also in \href{https://github.com/mobiusresearch/THE-HODGE-CONJECTURE-FOR-FERMAT-VARIETIES-OF-DEGREE-35/blob/v1.2/paper/main.tex\#L71}{Peterson, v1.2, §§1--6}. Part IV gives the precise coefficient localization used here.
+
+\clearpage
+\hypertarget{entry4}{}
+\section{Part IV · The conductor-35 calculation with a degree-ten family}
+\subsection{1. The word}
+
+Let \(F_m^d\) denote the degree-\(m\) Fermat hypersurface of dimension \(d\). In fractions with denominator 35 take the two words
+\fitmath{a=(1,2,16,21,30),\qquad b=(17,22,31).}
+ Both sums are zero modulo 35. Their concatenation has diagonal Hodge type at every embedding. The sums of the least positive numerators after multiplication by a unit total \(140\) in each of the 24 cases. Its six full-order entries occupy the six different pairs of sign pairs at 5 and 7. This verifies the exceptional parity of the distribution article, §6 (G09, Part IV).
+
+\textbf{Proposition.} Over \(R=\mathbb Z[\zeta_{35},1/420]\) the entire character line of \((a,b)\) on \(F_{35}^6\) is algebraic, and so is its opposite.
+
+This is a specific application of \href{https://hexagonmath.org/pdf/2612.00291v2\#page=11}{Amichis Luengo, \emph{The Piggy Bank Theorem}, Proposition 7.6 and §7.7}. We give the argument for the explicit pattern used here, so the conclusion can be checked without accepting all assertions of that unrefereed preprint. In counting we keep scheme lengths and need no reducedness argument. See the covering-count note (G09, Part II) for a restriction on this method and the arithmetic certificate for this article for the finite data. The result at 35 concerns the stated coefficient ring. It gives no information at 2, 3, 5 or 7 by this proof.
+
+Use the root vectors and multiplicities below.
+
+\fittable{\begin{tabular}{@{}lcc@{}}\toprule
+Vector & Multiplicity & Dot product with \(a\) modulo 35\\\midrule
+\((1,1,2,0,0)\) & 5 & 0\\
+\((1,2,0,0,1)\) & 2 & 0\\
+\((3,1,0,0,1)\) & 1 & 0\\
+\((0,0,0,5,0)\) & 2 & 0\\
+\((0,0,0,0,1)\) & 1 & 30\\
+\((0,0,0,0,6)\) & 1 & 5\\
+\bottomrule\end{tabular}}
+
+Their componentwise sum with multiplicity is \(10\mathbf1\). For any submultiset \(B\) of at least two roots,
+\fitmath{\min_i\sum_{j\in B}v_{ji}\ \le\ |B|-2 .       \qquad(1)}
+ There are just \(6\cdot3\cdot2\cdot3\cdot2\cdot2-7=425\) choices to check.
+
+\subsection{2. Counting through a generic point}
+
+In \(\Pi=\{\sum x_i=0\}\subset\mathbb P^4\) take a generic point \(x\) with every coordinate nonzero. Seek parameters \(r_j\) for the 12 root occurrences such that
+\fitmath{\sum_i U_i(z)=0,\qquad
+              U_i(z)=x_i\prod_{j=1}^{12}(z-r_j)^{v_{ji}} .}
+ Consider them modulo translation of all \(r_j\), then homothety. The coefficients below the leading term give ten homogeneous equations of degrees 1 through 10 on \(\mathbb P^{10}\), for instance by setting one fixed root to zero first.
+
+We recall a dimension bound with its proof. For a pattern of degree \(d>0\), with \(k\) distinct root positions, nonzero root vectors each of minimum zero and sum \(d\mathbf1\), such an identity through generic \(x\) requires \(k\ge d+2\). The \(U_i\) have no common zero and define a nonconstant map from the parameter line. On that line take
+\fitmath{E=\ker\!\left(\mathcal O\otimes(\mathbb C^5/\mathbb C\mathbf1)
+                      \longrightarrow\mathcal O(d),\quad
+                 (\xi_i)\longmapsto\sum U_i\xi_i\right).}
+ All bundles here can be taken over an algebraically closed extension of the generic point field. The map is onto. The logarithmic derivative of the \(U_i\), taken modulo the common coordinate, embeds the vector fields vanishing at the \(k\) positions as a subsheaf of \(E\). It is regular there since the residues are the root vectors, regular at infinity after using the common degree, and injective as a sheaf by nonconstancy in characteristic zero. Its quotient \(N\) has rank two and degree \(k-d-2\), counting torsion.
+
+For any infinitesimal variation \(\dot x\) tangent to \(\Pi\), extend the corresponding derivation of the generic point field to the field of an alleged solution. This is possible by choosing a transcendence basis and using separability. The differentiated identity gives a rational section of \(E\) with coordinates
+\fitmath{\dot x_i/x_i-\sum_j v_{ji}\dot r_j/(z-r_j).}
+ Its image extends to \(N\), since at each root the pole is canceled by adding the logarithmic derivative applied to the constant vector field \(\dot r_j\partial_z\), a section of the source off that root. The values at infinity of these variations span the fiber of \(E\) there, and hence generate the fiber of the torsion-free quotient of \(N\). Taking the wedge of two such sections nonzero at infinity gives a nonzero section of that quotient\textquotesingle s determinant. Its degree is nonnegative. This proves \(k\ge d+2\).
+
+At a collision group \(B\) remove the common factor of order \(m_B=\min_i\sum_{j\in B}v_{ji}\). The reduced identity has degree \(d'=10-\sum m_B\) and at most \(12-\sum(|B|-1)\) remaining roots, ignoring zero vectors. A collision would make this count strictly less than \(d'+2\) by (1). If \(d'=0\) then every group has zero reduced vector and size at least two. There are at least two groups in projective space, whence \(10=\sum m_B\le12-4\), impossible. Thus no collision occurs.
+
+The common zero locus is zero dimensional, since any positive-dimensional projective subvariety would meet a collision hyperplane. The complete-intersection length is \(10!\) by Bézout. Fix the last two roots at zero and one using the affine group. This is possible everywhere since they are distinct and of different unique types. The action permuting labeled roots of identical type now has no fixed geometric point for any nonidentity permutation. At the generic point we obtain a finite scheme of unordered solutions of length
+\fitmath{N=10!/(5!\,2!\,2!)=7560 .}
+ One can take the quotient by symmetric functions in each group. On the distinct-root locus this is a finite étale torsor of the indicated factorial degree, also over nonreduced bases. Over a residue field of the quotient, each \(U_i\) is defined since it is invariant. The lengths with residue-field degrees give the stated total. In particular all assertions hold after extension to \(\mathbb C(F^3_{35})\) via the map \(x_i=z_i^{35}\).
+
+\subsection{3. From the count to a correspondence}
+
+Write \(X=F^3_{35}\) and let \(K\) be the kernel of \(a\) in its diagonal group. The quotient \(X/K\to\Pi\) is generically the Kummer cover specified by adjoining a 35th root of the monomial with exponents \(a_i\), made degree zero by dividing by the corresponding power of one coordinate. Indeed the monomial in the original coordinates transforms by the surjective character \(a\), and its 35th power is the specified function.
+
+Work over \(F=\mathbb C(X)\) with generic point \(\eta\) and over a residue field \(L\) of an unordered solution after this base change. On the rational curve just constructed the monomial has orders congruent to \(a\cdot v_j\) modulo 35 at its roots. Its order at infinity is zero. The normalized cover on the parameter line thus has only two branch positions. Take the component through the point above infinity specified by the image of \(\eta\) in \(X/K\). It is geometrically connected, since this is a rational point in the étale locus and geometrically distinct components of the normalization are disjoint. Over an algebraic closure the component has degree seven and both special positions are totally ramified, by the two nonzero residues of order seven. Riemann--Hurwitz and the rational point make the component a projective line over \(L\). The unique point above the last position is also rational, and maps to the locus of last coordinate zero.
+
+Pull the relation between these two points on the line to the normalized finite cover induced by \(X\to X/K\), using the components over the generic point of the line. This map of curves is finite flat, and its fiber at the first point consists of the distinct \(k\eta\) for \(k\in K\), since the action is free there. The map to \(X\) extends by properness. Pushing to \(X_L\) makes \(\sum_{k\in K}[k\eta]\) rationally equivalent to a zero-cycle on the coordinate surface \(S\subset X\). Push down to \(F\) and sum over residue fields with their scheme multiplicities. Then spread from the generic fiber using localization. We obtain
+\fitmath{N\sum_{k\in K}\Gamma_k=Z_1+Z_2\quad
+                                \text{in }\mathrm{CH}^3(X\times X)}
+ with \(Z_1\) supported on \(X\times S\) and \(Z_2\) on \(D\times X\) for a divisor \(D\) in the first factor.
+
+Act from the second factor to the first in degree three. The first term is zero since \(H^3(S,\mathbb Z)=0\) by Lefschetz and duality. The second acts by a correspondence into \(H^1(\widetilde D,\mathbb Z)\) followed by the proper push to \(X\), with \(\widetilde D\) a disjoint union of smooth projective resolutions of the components of \(D\). Indeed components dominating a divisor lift by strict transform. Those projecting into a subset of dimension at most one act through degree-three cohomology with that support, zero by duality with third homology of the subset. Thus on the character \(a\) the scalar \(N|K|\) factors by algebraic maps through degree one of a smooth projective surface.
+
+Tensor with the degree-one \(b\)-line of \(F^1_{35}\). The product is in the extended integral Hodge lattice since every conjugate has diagonal type and the orbit projector is integral over \(R\). Its intermediate image is in the extended integral \((1,1)\) lattice on \(\widetilde D\times F^1_{35}\). Lefschetz gives divisors there. Push back, noting that \(N\mid420^3\) and that \(|K|\) has only primes 5 and 7. This realizes the entire product line over \(R\). Apply the unit join of Fermat operations (G09, Part III) and conjugate coefficients for the opposite. \(\square\)
+
+The proof verifies this particular input to the four-prime reduction. The covering family and the diagonal argument are applications of the cited work. Since 210 and 420 have the same prime divisors, this proves the assertion about the unit ideal in Part III, §3. They make no assertion of new priority or of algebraicity for the remaining full-support class.
+\end{document}

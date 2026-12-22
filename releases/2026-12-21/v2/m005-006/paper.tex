@@ -1,0 +1,527 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-01.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={The Markov degree of K(3,q) is six for q at least three}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Revision \enspace M005--006}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Six-row paths and a 24-row obstruction}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\interdisplaylinepenalty=10000
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\articletitle}[3]{%
+\pdfbookmark[0]{The Markov degree of K(3,q) is six for q at least three}{paper}
+\eyebrow{ALGEBRAIC STATISTICS \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newtheorem{theorem}{Theorem}[section]
+
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\cue}[1]{\par\noindent\textbf{\color{deep}#1}\enspace}
+\newcommand{\case}[2]{\par\noindent\textbf{\color{deep}#1.\;#2}\enspace}
+\newcommand{\checkref}[1]{{\small\ttfamily #1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\colword}[1]{\texttt{#1}}
+\newcommand{\tabhead}[1]{\textcolor{deep}{\sffamily\small\bfseries #1}}
+\newcommand{\fn}[1]{\textnormal{\texttt{\small#1}}}
+
+\newcommand{\capacity}{\operatorname{cap}}
+\newcommand{\need}{\operatorname{need}}
+\newcommand{\obs}{\operatorname{obs}}
+\newcommand{\CubeTypes}{0 & 000 & 000000 & 1 & 0 & 1 & $1$\\
+1 & 100 & 010001 & 4 & 1 & 0 & $-4$\\
+2 & 010 & 110010 & 1 & 1 & 0 & $-1$\\
+3 & 110 & 111001 & 3 & 0 & 1 & $3$\\
+4 & 001 & 000011 & 6 & 0 & 1 & $6$\\
+5 & 101 & 001011 & 5 & 1 & 0 & $-5$\\
+6 & 011 & 100111 & 2 & 1 & 0 & $-2$\\
+7 & 111 & 011111 & 2 & 0 & 1 & $2$\\}
+\newcommand{\Slopes}{1 & $-1$ & $-3$ & $5$ & $-2$\\
+2 & $-2$ & $3$ & $4$ & $-4$\\
+3 & $-5$ & $4$ & $2$ & $2$\\
+4 & $-4$ & $-1$ & $3$ & $3$\\
+5 & $-1$ & $-2$ & $2$ & $4$\\
+6 & $-2$ & $3$ & $1$ & $3$\\}
+\newcommand{\InverseRows}{1 & 0 & 0 & 0 & 0 & -1 & -1 & 1 \\
+0 & -1 & -1 & 0 & 1 & 2 & 2 & -4 \\
+0 & 0 & 0 & 0 & 0 & 1 & 0 & -1 \\
+0 & 1 & 1 & 0 & -1 & -2 & -1 & 3 \\
+0 & 1 & 2 & -1 & -2 & -3 & -2 & 6 \\
+0 & -1 & -2 & 1 & 1 & 3 & 2 & -5 \\
+0 & 0 & -1 & 0 & 1 & 1 & 1 & -2 \\
+0 & 0 & 1 & 0 & 0 & -1 & -1 & 2}
+\newcommand{\SmallA}{000001\quad 001000\quad 010010\quad 100100\quad 100100\quad 111111}
+\newcommand{\SmallB}{000000\quad 000000\quad 011011\quad 100101\quad 101100\quad 110110}
+\newcommand{\PairsHere}{9, 3, 9, 3}
+\begin{document}
+\color{ink}
+
+\articletitle{The Markov degree of \(K_{3,q}\) is six\\ for every \(q\ge3\)}{M005--006 and M009--012\enspace / \enspace Revised from the 19 December preprint}{For a finite simple graph with a vertex cover of size at most three, any two binary tables with equal edge and singleton counts can be joined by replacing at most six rows at a time. Given one pattern in advance, the path can keep every change in its multiplicity at most two. Both bounds are exact when the graph contains a \(K_4\) minor. We give an exact integer selection test on the three-cube and a sharp discrepancy bound for prescribed column allocations. For \(K_{4,6}\) we exhibit a report with only two tables, disjoint and of mass 24. This contradicts the bipartite degree bound proposed by Develin and Sullivant.}
+
+\section{The model and the claims}
+Let \(G=(V,E)\) be a finite simple graph. A table \(D\) is a multiset of words in \(\bits^V\), with no structural zeros. Its report comprises the mass \(n\), the singleton counts \(a_i\) and the numbers \(a_{ij}\) of joint ones on edges \(ij\). In particular, a triangle specifies three pair tables. The mass and the singletons of isolated vertices are retained. In the order \(00,01,10,11\) an edge table is
+\[
+         (n-a_i-a_j+a_{ij},\ a_j-a_{ij},\ a_i-a_{ij},\ a_{ij}).
+\]
+Conversely it recovers the mass and both singleton counts. A \emph{fibre} consists of all nonnegative integer tables with the same report. Order of rows is immaterial.
+
+A move of degree at most \(D_0\) replaces at most \(D_0\) rows by the same number of rows, preserving the report. After cancellation of all common words, the direct cost between tables \(A,B\) is \(\tfrac12\|A-B\|_1\). The Markov degree \(\mu(G)\) is the least uniform budget connecting every fibre. This is the generating degree in the binary edge model by the fibre connectivity criterion \cite[Theorem~1.2]{DS}.
+
+\begin{theorem}[Three covering vertices]\label{th:cover}
+If some set of at most three vertices meets every edge, then \(\mu(G)\le6\). Fix any word \(p\) on all vertices. Two tables in one fibre admit a path of moves of degree at most six along which the multiplicity of \(p\) changes by at most two per move. When \(G\) has a \(K_4\) minor both bounds are sharp.
+\end{theorem}
+
+\begin{corollary}\label{cor:k3}
+For \(q\ge3\), \(\mu(K_{3,q})=6\). In every fibre the successive attainable counts of a chosen word are at distance at most two, and distance two occurs. The same holds for the number of rows containing at least one \(1\).
+\end{corollary}
+
+\begin{theorem}[A four-by-six obstruction]\label{th:24}
+There is a report on \(K_{4,6}\) with exactly two tables. Each has 24 rows, and their supports are disjoint. The least degree connecting that pair is exactly 24.
+\end{theorem}
+
+\clearpage
+The last example alone implies \(\mu(K_{4,6})\ge24>2^4\), contrary to \cite[Conjecture~3.8]{DS}. A later companion \cite{ladder} gives a different 26-row example. Neither calculation determines the exact width of \(K_{4,6}\). The construction here is retained because the entire obstruction can be read off two small matrices.
+
+\statusbox{\textbf{Proof status.} The supplied Lean developments constitute the formal proofs for the six-row theorem and the two-table obstruction. Sections~\ref{sec:local}--\ref{sec:lift} give a separate expanded mathematical argument. Its supporting-line and step-selection arguments differ from the formal route. Section~\ref{sec:evidence} records the exact scope of the archived checks. This is a working preliminary revision without a priority or external referee decision.}
+
+\subsection*{What changes at three covering vertices}
+Rauh and Sullivant \cite[Theorem~1 and Section~6]{RS} proved \(\mu(K_{3,q})\le12\) and reported degree six computationally at \(q=3\). The uniform upper bound in Theorem~\ref{th:cover} halves twelve, permits missing edges and includes edges inside the cover. No general edge-deletion principle is used. The lower bound six for a \(K_4\) minor is already in \cite[Section~2 and Corollary~4.2]{DS} and \cite[proof of Theorem~7]{KNP}. The latter also characterizes width at most four by exclusion of \(K_4\) as a minor.
+
+Finiteness for a fixed cover size already follows from the gluing theorem of Draisma and Oosterhof \cite[Theorem~1]{DO}. To see why their clique formulation applies, replace each edge \(ab\) within the cover by a fresh outside vertex attached to \(a,b\). Force its bit to equal \(a\) by zero off-diagonal counts. Its edge to \(b\) reads the original \(ab\) count. This gives a bijection on fibres preserving direct costs. The resulting bipartite graph is formed by gluing stars along an independent cover, with one star type for each possible neighbourhood, including the empty one. For a graph consisting only of isolated cover vertices the claim is immediate by swaps. The gluing result supplies no numerical constant here.
+
+\subsection*{The projection argument}
+The upper bound must control both missing edges and the positions of repeated rows. For example, six rows may admit many ways of attaching the right columns even when the distribution of the left bits is unique. Pairwise counts prescribe a separate selection problem for each right column. One can therefore change placements one column at a time. The difficult step is to change the shared distribution of the three left bits while preserving feasibility of every selection. A projected histogram records the three cover bits. First we connect all placements over a fixed histogram. Then we characterize feasible histograms, walk between them, and lift each short projected change back to a move respecting the full report. A separate estimate in Section~\ref{sec:alloc} gives the exact threshold when the allocations of a whole right column are specified.
+
+
+\clearpage
+\section{A forced move of size 24}\label{sec:24}
+\begin{proof}[Proof of Theorem~\ref{th:24}]
+Write the left bits as \(X,Y,Z,T\), and the right bits as \(H_1,\ldots,H_6\). Every left bit is paired with every right bit. The two tables are specified in eight groups. Repeat the full word in each group the indicated number of times. Only the \(T\) column changes. The last column is the change in the number tagged \(T=1\).
+\begin{center}
+\begin{tabular}{@{}rccrrrr@{}}
+\toprule
+\(i\)&\(XYZ\)&\(H_1\ldots H_6\)&\tabhead{Rows}&\(T\) in I&\(T\) in II&\(v_i\)\\
+\midrule
+\CubeTypes
+\bottomrule
+\end{tabular}
+\end{center}
+For the pair \(T,H_1\), the four counts are \((\PairsHere)\) in both tables. The joint ones arise from groups 2 and 6 in I and group 3 in II. More generally, writing \(h_j\) for the vector of values of \(H_j\), the table gives
+\[
+ \one^{\mathsf T}v=0,\qquad h_j^{\mathsf T}v=0\quad(1\le j\le6).
+\]
+Thus the \(T\) singleton and its intersections are unchanged. All other reported counts agree by construction.
+
+\cue{Eliminating unwanted words.}
+Set \(s_j=a_j+b_jX+c_jY+d_jZ\) with the coefficients below. On the right we list the sum of the positive scores for each group.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(j\)&\(a_j\)&\(b_j\)&\(c_j\)&\(d_j\)\\\midrule
+\Slopes
+\bottomrule
+\end{tabular}
+\hspace{18pt}
+\begin{tabular}{@{}crr@{}}
+\toprule
+\(XYZ\)&\(\sum_j(s_j)_+\)&\(2X+7Y+4Z\)\\
+\midrule
+000&0&0\\100&2&2\\010&7&7\\110&9&9\\
+001&4&4\\101&6&6\\011&11&11\\111&13&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution also shows that each \(s_j\ne0\) at every vertex and that its sign is positive precisely where the displayed \(H_j\) is one. Thus every word has nonnegative loss
+\[
+     2X+7Y+4Z-\sum_j H_js_j
+      =\sum_j\big((s_j)_+-H_js_j\big).
+\]
+The singleton totals for \(X,Y,Z\) are \(14,8,15\). The first three terms sum to \(144\) over the rows. The score term sums to \(144\) on table I and depends only on the \(H_j\) singletons and the cross intersections. Every competitor therefore has total loss zero. Each individual loss must vanish, forcing all six \(H_j\) bits at each \(XYZ\). Exactly 16 types out of \(1\,024\) remain possible.
+
+\cue{One free tag count.}
+Let \(B\) have column \((1,H_1,\ldots,H_6,Z)^{\mathsf T}\) for each group, in the order above. Direct multiplication verifies
+\[
+ \setlength{\arraycolsep}{5pt}
+ B^{-1}=\begin{pmatrix}\InverseRows\end{pmatrix}.
+\]
+The mass and singletons determine all eight group sizes by this inverse. For the eight counts tagged one, the report fixes the first seven components after multiplication by \(B\). The last component counts \(T=Z=1\), an unobserved same-side pair. The remaining kernel is the span of the last column of \(B^{-1}\), which is \(v\). Every possible tag vector is therefore \(v^-+\lambda v\), where \(v^-_i=\max(0,-v_i)\) is the first table's vector. Group 0 has size one and \(v^-_0=0,\ v_0=1\), so integrality and the box bound force \(\lambda=0\) or \(1\). Both work. No row is common and no third multiset exists. Any connecting path has a step replacing all 24 rows.
+\end{proof}
+
+\begin{remark}
+In the binary graph ideal the two monomials in this fibre are relatively prime. A generator of smaller degree could only give an edge between the two after multiplication by a nonconstant common monomial. This is impossible here. Thus the binomial is indispensable up to scaling in any binomial generating set, an immediate application of the connectivity criterion.
+\end{remark}
+
+\section{Sharpness on a four-clique minor}\label{sec:sharp}
+The following known degree-six obstruction also exhibits the missing intermediate count. For four bits \(A,B,C,D\) prescribe singleton counts \((3,2,2,2)\), mass six and all six overlaps one. The two solutions are
+\[
+\begin{array}{cccccc}
+1111&1000&1000&0100&0010&0001\\
+0111&0000&0000&1100&1010&1001 .
+\end{array}
+\]
+Indeed, in the absence of a triple \(BCD\) row, the three pair rows consume all six incidences of \(B,C,D\). Every row then has even \(BCD\) weight. The sum of those weights over the \(A=1\) rows would be even, whereas it is
+\(\card{A\cap B}+\card{A\cap C}+\card{A\cap D}=3\).
+A triple must occur. It accounts for all three pair overlaps among \(B,C,D\). The remaining five words on those bits are the three unit words and two zeros. The \(A\)-rows must select either the triple with both zeros or all three units. This proves exhaustiveness.
+
+For any \(K_4\) minor, choose four disjoint connected branch sets with at least one edge between any two sets. Copy a bit throughout each set and assign zero outside them. An edge inside a branch has
+\(a_i+a_j-2a_{ij}=0\), the number of disagreements. Connectivity forces agreement row by row. All six original intersections are observed between branches. Extra edges repeat these constraints or meet a fixed zero. Restricting to branch roots therefore gives a bijection of fibres, and disjointness is preserved.
+
+On \(K_{3,3}\) use order \(ABCA'B'D\) and force \(A'=A\), \(B'=B\) by zero off-diagonal counts. The two solutions read
+\[
+ \begin{array}{l}\SmallA\\ \SmallB\end{array}
+\]
+with empty counts zero and two. Additional right bits can be fixed at zero. Thus \(\mu(K_{3,q})\ge6\) for \(q\ge3\). The exact gap of two survives passage to any graph with a \(K_4\) minor. Flipping the coordinates where a fixed word \(p\) equals one carries the zero pattern to \(p\), simply permuting observed pair cells and complementing the corresponding singleton totals. This proves both sharpness statements independently of the cover assumption.
+
+
+\section{Connecting tables over a fixed histogram}\label{sec:local}
+From here through Section~\ref{sec:lift}, fix the report and a cover of size at most three. Pad it to three vertices with isolated bits forced to zero. Complement bits first so the prescribed pattern is the zero word, and choose zero on any padding. Write \(x\in\bits^3\) for the cover bits in a row and \(u_x\) for their multiplicity. We call \(u\) the left histogram. An even word has an even number of ones. The vertices outside the cover, called right vertices, have no edges among themselves. Each edge inside the cover prescribes one left overlap.
+
+For a right vertex \(j\), group the rows by their projection on its actual neighbours. The rows with bit \(j=1\) form a selection of fixed mass \(m\) and fixed singleton counts on these neighbours. Within each projected cell the selection count must lie between zero and the cell capacity. Conversely all such integral choices are allowed. Any choices for distinct right vertices can be combined, since no pair of right bits is reported.
+
+\begin{lemma}\label{le:local}
+All tables over one feasible left histogram are connected by moves of degree at most six, with each move changing the empty count by at most two.
+\end{lemma}
+\begin{proof}
+Align the rows by their left words. Fix all but one right bit. Within a group having the same neighbour word, interchanging two entries of this bit preserves the report. Such swaps connect placements with the same selected group counts and change the empty count by at most one. It remains to adjust those counts.
+
+With zero or one neighbour the counts are fixed. With two, let \(A,B\) be the selected first counts. In cell order \(00,10,01,11\), the selected counts are
+\begin{equation}\label{eq:n}
+          n(t)=(m-A-B+t,\ A-t,\ B-t,\ t).
+\end{equation}
+The box bounds give an integer interval for \(t\). Each unit step flips one bit on one row of each cell. Only the first cell can affect the empty count.
+
+With three neighbours let \(w\) be the desired change in selected counts. It has zero total and zero first moments. Pair the four even words \(e_i\) with their bitwise complements \(\bar e_i\). For some integers \(a_i,k\),
+\begin{equation}\label{eq:pairs}
+   (w_{e_i},w_{\bar e_i})=(a_i,a_i-k),\qquad
+                   \sum_{i=1}^4a_i=2k .
+\end{equation}
+Indeed the four differences \(w_{e_i}-w_{\bar e_i}\) are orthogonal to the three sign columns \((-1)^{(e_i)_j}\), \(1\le j\le3\). These are nonzero, mutually orthogonal and orthogonal to the constant column. The differences must be constant, and the total gives the second equality. Conversely these relations give all four moment constraints.
+
+We find a nonzero step with the same zero moments, each coordinate between \(0\) and \(w_x\) in the appropriate order. When \(k=0\) take both entries of a positive pair up by one and both entries of a negative pair down by one. If \(k<0\), reverse \(w\) for the construction and then restore the sign. For \(k>0\) choose a step of the form~\eqref{eq:pairs} with parameter one. Its even entries are as follows.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\tabhead{Condition}&\tabhead{Even entries of the step}\\
+\midrule
+Three \(a_i\le0\)& \(2\) at the other index, zero elsewhere\\
+Three \(a_i\ge k\)& \(-1\) at the other index, \(1\) elsewhere\\
+Otherwise& \(1\) at the two largest, zero elsewhere\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first two cases the exceptional entry of \(a\) is at least \(2k\) or at most \(-k\), respectively. In the third case the two largest entries are positive and the other two are below \(k\). Subtracting one from each chosen even step entry gives the complementary step entries required by~\eqref{eq:pairs}. Thus the step is coordinatewise directed toward the target. Its absolute sum is at most six and no entry has magnitude above two.
+
+The step can be made by flipping that many bits, since both endpoint selections fit their cells and no cell overshoots. The sum of the remaining absolute discrepancies strictly decreases. Only the cell \(000\) can change the empty count. Once the counts agree, swaps give the required placement. Proceed one right bit at a time, leaving every earlier bit unchanged.
+\end{proof}
+
+\section{An integer selection test on the cube}\label{sec:test}
+For one right bit, call the selected and unselected groups \(G=1,0\). A cylinder \(C\) specifies values on any subset of the neighbours, possibly the empty subset. Write \(d_C(x)\) for the number of mismatches with these values. The report determines the sum of any affine function of the neighbour bits in either group. In particular define
+\[
+ \need_G(C)=\sum_{\text{rows in }G}(1-d_C(x)),
+ \qquad
+ \capacity_u(C)=\sum_{x\in C}u_x .
+\]
+The left side is evaluated from the prescribed mass and moments of the group, before a selection has been made. The right side is computed from the candidate left histogram. Since \(1-d_C(x)\le\one_C(x)\), the necessary tests are
+\begin{equation}\label{eq:test}
+                \need_G(C)\le\capacity_u(C)
+                    \qquad (G=0,1,\ \text{all }C).
+\end{equation}
+A histogram is \emph{mixed} if it contains a word of each parity. Here parity means the parity of the Hamming weight on all three cover bits.
+
+\begin{lemma}[Selection criterion]\label{le:test}
+For at most two neighbours the tests~\eqref{eq:test} suffice. For three neighbours they suffice whenever \(u\) is mixed.
+\end{lemma}
+\begin{proof}
+The free cylinder gives both masses between zero and the whole mass. For each literal the two group counts add to the known overall count of that literal. Each is at most that overall count by the corresponding one-bit test for its group, so both are nonnegative. Applying this to a bit and its complement bounds each selected first count by its group mass. This settles zero or one neighbour.
+
+\cue{Two coordinates.}
+For two or three neighbours, start with the first two. Write \(U_i\) for their four cell capacities in the order used in~\eqref{eq:n}. A selection on these bits is possible precisely for the integers \(l\le t\le h\), where
+\[
+\begin{aligned}
+ l&=\max(0,A+B-m,A-U_{10},B-U_{01}),\\
+ h&=\min(A,B,U_{11},U_{00}-m+A+B).
+\end{aligned}
+\]
+To check \(l\le h\), the following table gives the reason each lower term is at most each upper term. An entry \(C_{ij}\) means the selected test on that pair cell, \(S\) the selected mass and singleton bounds, \(U\) the unselected singleton bounds, and \(+\) a nonnegative capacity.
+\[
+\begin{array}{c|cccc}
+  &A&B&U_{11}&U_{00}-m+A+B\\\hline
+ 0&S&S&+&C_{00}\\
+ A+B-m&S&S&C_{11}&+\\
+ A-U_{10}&+&C_{10}&U&U\\
+ B-U_{01}&C_{01}&+&U&U
+\end{array}
+\]
+For instance \(A-U_{10}\le U_{00}-m+A+B\) says that the selected zero count \(m-B\) on the second bit fits its full capacity \(U_{00}+U_{10}\). This settles two neighbours.
+
+\cue{The third coordinate.}
+Split \(U_i=r_i+s_i\) into counts at third bit zero and one. Given \(t\), the possible selected third counts fill every integer in
+\[
+ [f(t),g(t)],\qquad
+ f(t)=\sum_i\max(0,n_i(t)-r_i),\qquad
+ g(t)=\sum_i\min(s_i,n_i(t)).
+\]
+Each cell contributes an independent integer interval. Let \(D\) be the required third count. We show that \(D\) lies between the global extremes and that adjacent intervals skip no integer.
+
+\cue{Affine inequalities.}
+For an integer affine form \(L\) with nonconstant coefficients in \(\{-1,0,1\}\), the tests imply
+\begin{equation}\label{eq:affine}
+ \sum_{\rm selected}L(x)\le \sum_x u_x\max(0,L(x)).
+\end{equation}
+Indeed \(L=M-d_C\) after orienting its nonzero coefficients. If \(M\le0\), its selected sum is nonpositive by the literal bounds. If \(M\ge k\), where \(k\) is the number of specified bits, write \(L\) as \(M-k\) plus the number of matches. Its unselected sum is nonnegative. For \(M=1\) use~\eqref{eq:test}. The only remaining possibility is \(M=2,k=3\). Then \(-L=1-d_{C'}\) for the opposite word. Apply the unselected test for \(C'\) and add the full sum of \(L\). This gives~\eqref{eq:affine}, because \(L\) is negative only at \(C'\), where it equals \(-1\).
+
+\cue{A supporting line for the lower endpoint.}
+Let \(\sigma=(1,-1,-1,1)\) be the slopes of \(n_i(t)\). Write
+\[
+ f(t)=\max_S f_S(t),\quad
+ f_S(t)=\sum_{i\in S}(n_i(t)-r_i),\quad
+ k_S=\sum_{i\in S}\sigma_i .
+\]
+The maximum runs over the subsets of the four cells. Choose an integer minimizer \(t_*\in[l,h]\) of \(f\). It also minimizes \(f\) on the real interval, since all breakpoints are integral and each unit interval is affine. At this point choose an active set \(S\) whose own linear function is minimized there. To justify the choice, include every strictly positive term, exclude every negative term and choose freely among terms tied at zero. Their slopes are \(1\) or \(-1\), so every integer between the one-sided slopes is possible. Choose slope zero in the interior, a nonnegative slope at \(l\), or a nonpositive slope at \(h\). When \(l=h\) any active set works.
+
+Put \(k=k_S\). For \(k>0\), take a cell \(j\) defining the left endpoint. At this cell \(n_j(t_*)=0\) for \(\sigma_j=1\) and \(n_j(t_*)=U_j\) for \(\sigma_j=-1\). For \(k<0\) use a cell defining the right endpoint with the two roles reversed. This choice also works on a singleton interval. For \(k=0\) choose any \(j\). Define
+\[
+        \eta=k\sigma_j,\qquad
+        \alpha=\one_S-\eta\one_{\{j\}}.
+\]
+Then \(\alpha\cdot\sigma=0\), so the four values of \(\alpha\) are affine on the first two bits. Each of its slopes has magnitude at most one, since an edge in each direction avoiding \(j\) still has Boolean endpoint values. Apply~\eqref{eq:affine} to \(\alpha-x_3\). Affineness lets us evaluate the selected sum on the first two bits with \(n(t_*)\). For \(\one_S-x_3\) the positive-part sum is \(\sum_{i\in S}r_i\). The change at \(j\) increases it by at most \(\max(0,-\eta)U_j\). Consequently
+\[
+ \sum_i\alpha_i n_i(t_*)-D\le
+       \sum_{i\in S}r_i+\max(0,-\eta)U_j .
+\]
+Adding \(\eta n_j(t_*)\) to both sides cancels the allowance exactly, since \(n_j(t_*)=0\) for \(\eta>0\) and \(n_j(t_*)=U_j\) for \(\eta<0\). This proves \(f(t_*)=f_S(t_*)\le D\). For the unselected group use counts \(U_i-n_i(t)\), with parameter \(U_{11}-t\). Its lower endpoint equals \(\sum_i s_i-g(t)\). The corresponding inequality gives \(D\le\max g\).
+
+\cue{Adjacent intervals.}
+Across \(t\) to \(t+1\), a rising cell's new minimum minus its old maximum is at most one, or at most zero if \(r_i>0\). Indeed \(n_i(t)+1\le r_i+s_i\), so the new minimum is at most \(s_i\) and at most \(n_i(t)+1-r_i\) when positive. In a falling cell \(n_i(t)\ge1\). The difference is at most zero, and at most \(-1\) if \(s_i>0\), since then both \(s_i\) and \(n_i(t)\) exceed the new minimum by at least one. The even capacity \(r_{00}+r_{11}+s_{10}+s_{01}\) is positive. It improves one of the two rising or two falling bounds by one, giving \(f(t+1)\le g(t)+1\). The reverse direction uses positive odd capacity and gives \(f(t)\le g(t+1)+1\). The union is an integer interval containing \(D\).
+\end{proof}
+
+\begin{remark}[Why both hypotheses matter]
+One copy each of \(000,100,010,001\) passes the selected tests for requested mass two and first counts \(1,1,1\). The unselected group would need two copies of \(000\). Only one is available. As a second example, one copy of each even word passes both sets of tests for the same request. It contains no complementary pair. The same failure occurs with all four odd words.
+\end{remark}
+
+
+\section{A walk between feasible histograms}\label{sec:walk}
+Assume the fixed mass is positive. At mass zero the fibre is a singleton. For fixed mass and first counts there is at most one histogram supported on each parity class. A difference within a single parity has all complementary entries on the other parity zero, so~\eqref{eq:pairs} forces all entries zero. Test each of these two possible histograms directly. If a pure candidate fails a selection, require positive mass on the opposite parity. The two exclusions can both be necessary. All mixed candidates are governed by Lemma~\ref{le:test}.
+
+With mass and first counts fixed, the capacities of three-bit cylinders are the eight entries \(u_x\). Two-bit capacities are fixed constants plus or minus the corresponding overlap \(P_{ij}\). The zero- and one-bit tests are constant. Each internal edge fixes one \(P_{ij}\). Thus feasibility amounts to lower bounds on the eight entries, including nonnegativity, and intervals on \(P_{12},P_{13},P_{23}\) and on the even mass \(E\). The interval on \(E\) enforces the exclusions above. Independent choices of right columns suffice by Section~\ref{sec:local}.
+
+\subsection{An integral coordinate system}
+Write \(\Delta\) for target minus current and put \(\chi_i=(-1)^{x_i}\). Define
+\[
+ d=(\Delta P_{12},\Delta P_{13},\Delta P_{23},\Delta E/2),
+ \qquad b(x)=(\chi_1\chi_2,\chi_1\chi_3,\chi_2\chi_3,\chi_1\chi_2\chi_3).
+\]
+Orthogonality of the eight sign characters gives
+\begin{equation}\label{eq:walsh}
+                   2\Delta u_x=b(x)\cdot d .
+\end{equation}
+Indeed the constant and singleton coefficients vanish. The pair sums change by \(4\Delta P_{ij}\) and the triple sum changes by \(2\Delta E\). Fourier inversion divides by eight. The parity of \(E\) is determined by the mass and the sum of the three singleton counts, since the latter has the parity of the number of odd rows. The vector \(d\) is therefore integral. Its entries sum to an even number by~\eqref{eq:walsh} at \(000\). Conversely, any integral step of even sum gives integral differences by~\eqref{eq:walsh}, preserving mass and singleton counts, with the indicated changes in \(P_{ij},E/2\).
+
+\begin{lemma}\label{le:walk}
+Any feasible left histograms with the same report are connected through feasible histograms whose individual word counts change by at most one per step. The steps may be chosen from the following list, up to permutations and flips of the cover bits.
+\begin{center}\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+\tabhead{Coordinates advanced}&\tabhead{Rows per side}&\tabhead{Exchanged words}\\
+\midrule
+One pair and the fourth&2&The two diagonals of a square face\\
+Two pairs&2&Two pairs of opposite words\\
+Fourth alone&4&The even and odd classes\\
+One pair alone&4&Equality and inequality of two bits\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}
+If just one \(d_i\) is nonzero, its magnitude is at least two. Take a step of two in its direction. Otherwise take a step of one toward the target in two coordinates of largest absolute value. When all four magnitudes are equal and positive, include coordinate four if \(d_1d_2d_3>0\), and exclude it otherwise.
+
+Each coordinate stays between its endpoints. By~\eqref{eq:walsh} each word count changes by at most one. A decrease in the one-coordinate case is plainly toward a smaller target. In the two-coordinate case a decrease requires both chosen contributions to be negative. Their combined magnitudes exceed those of the other two unless all four magnitudes tie. In the tie case, a nonnegative net target difference would require both unchosen contributions positive. Since \(b_1b_2b_3=1\), including the fourth coordinate would then force \(d_1d_2d_3<0\). Excluding it would force \(d_1d_2d_3>0\). Each possibility contradicts the rule. Consequently every decrease respects the word lower bounds. The sum \(\sum_i|d_i|\) drops by two per step, ensuring termination.
+
+For the list, a pair character plus or minus the triple character restricts to a face, where its signs alternate. Two distinct pair characters agree or disagree on a set of four words closed under complementation. Each nonzero sign occurs on a complementary pair. A doubled triple character separates the parities and a doubled pair character separates agreement from disagreement on that pair. These evaluations of~\eqref{eq:walsh} give exactly the listed changes.
+\end{proof}
+
+\begin{remark}
+The tie convention cannot simply be discarded. For \(d=(1,1,1,1)\), advancing coordinates 1 and 2 would lower \(u_{011}\) even though its target difference is zero. For \(d=(-1,1,1,1)\), advancing 1 and 4 would lower \(u_{111}\) with the same defect. Taking the negative and positive parts of the difference in~\eqref{eq:walsh} as endpoints gives examples where the offending entry starts at zero.
+\end{remark}
+
+\section{Lifting a projected step}\label{sec:lift}
+For consecutive histograms write \(u=c+p\), \(u'=c+p'\), where \(c\) is their entrywise minimum. Here \(p,p'\) denote the two disjoint sets of extra words, regarded as indicator vectors. It suffices to find one pair of lifts joined by a degree-six move with empty-count change at most two. Lemma~\ref{le:local} connects such lifts at each intermediate histogram to the ones needed for the next step.
+
+\subsection{First handle the exceptional exchange}
+If at most six rows are present, go directly to the residual coupling below. The order matters. For example one copy of each word with \(x_1=x_2\) and one copy of each with \(x_1\ne x_2\) give the same singleton counts. With no observed left edges and right bits all zero, their reports agree. The capacity of the cylinder \(x_1=x_2=0\) changes from two to zero.
+
+If the mass is above six, split each equality-versus-inequality exchange through \(c\) plus one parity class. Choose the parity opposite to some word in \(c\), which exists since four words are exchanged. The intermediate is mixed and dominates \(c\), so every word lower bound holds. It has the same first counts. Each pair count lies between the endpoint counts, so all specified overlaps are respected. The criterion of Section~\ref{sec:walk} gives feasibility directly. Its even mass need not lie between the endpoint even masses. This insertion follows the completed walk and needs no separate decrease of its potential.
+
+Each half is a diagonal exchange on a face. Indeed the agreement set of the chosen pair intersects a parity class at one diagonal, and the two differences lie on a common face. Recompute the common minimum for each half. In every remaining large step all cylinder capacities change by at most one. This follows for three-bit cylinders from the individual word bound and for two-bit cylinders from the pair changes. Smaller cylinders have fixed capacities.
+
+\begin{lemma}[A common row can be removed]\label{le:peel}
+For a remaining step with more than six rows, one full word can be deleted from suitable realizations on both sides. The two reduced histograms remain feasible for the same reduced report and have the same extras \(p,p'\).
+\end{lemma}
+\begin{proof}
+We need a common word \(x\) on the left that repeats on one side, called the source, while the other side remains mixed after deletion.
+
+For a face or parity exchange the \(k=2\) or \(k=4\) extras on each side occupy opposite pure parities. The common mass is at least five or three, respectively. Some parity accounts for at least three or two common copies. On the side with extras of this parity there are more than four copies in its four positions. A repeated word must be common because the extra entries are indicators. The other side retains a common copy of the chosen parity somewhere, as well as all its extras of the opposite parity.
+
+For an exchange of opposite pairs, the sum \(c+p+p'\) has mass at least nine on eight words. The extras are disjoint indicators. A repeated word is common and repeats on one side. Both sides retain two extra words of opposite parities. This gives the required choice in all cases.
+
+Fix one right bit and take realizing selections on the two sides. If some value at \(x\) is shared, delete that value on both sides. Otherwise every source copy at \(x\) has the same value \(\varepsilon\). Deleting it decreases the slack \(\capacity_u(C)-\need_\delta(C)\) of test~\eqref{eq:test} by
+\[
+ h=\one_C(x)-\one_{\delta=\varepsilon}(1-d_C(x))\ge0 .
+\]
+Each actual row contributes nonnegative slack by the same formula. The source has at least \(2h\). The two reports agree and the capacities differ by at most one, so the other side has at least \(2h-1\). For \(h>0\) this is at least \(h\) by integrality. For \(h=0\) no slack is needed. All reduced tests therefore hold on the other side after the prescribed deletion. Its reduced histogram is mixed. Lemma~\ref{le:test} gives a realization with the reduced report. On the source the deletion was literal.
+
+Perform the choice independently for every right bit at this same left word. The reduced selections can be assigned to the remaining rows simultaneously because the right vertices have no mutual edges. Appending the chosen full row to both reduced tables restores their respective histograms and all observations, including the left internal edges. The common histogram drops by one copy at \(x\), leaving the extra indicators intact.
+\end{proof}
+
+\subsection{Coupling the residual tables}
+Iterate Lemma~\ref{le:peel} until at most six rows remain. All cylinder differences are unchanged by identical deletions. In particular the two numbers \(u_0,u'_0\) of zero-left rows differ by at most one, including in the unsplit small case. The following argument applies even when a right vertex has only a proper subset of the three neighbours.
+
+For each \(j\) choose a realizing assignment. Let \(r_j\) be the number of rows where \(j=0\) and every neighbour of \(j\) is zero. Permute the values of this column within the zero-neighbour group so that \(j=0\) on the first \(z_j=\min(r_j,u_0)\) zero-left rows in a fixed order. If there are surplus zeros they fit on the remaining rows of that group. Do this for every right column with the same order, and independently on the other side. The empty count is now \(\min_j z_j\), or \(u_0\) when no right columns exist.
+
+Suppose \(z_j\ge z'_j+3\). Since \(u'_0\ge z_j-1\), we have \(z'_j=r'_j\) and \(r_j\ge r'_j+3\). Among rows where \(j=0\), let \(k,k'\) count the rows with a nonzero neighbour word. Equal group sizes imply \(k'\ge k+3\). The total neighbour incidences within this group agree, since the count for a neighbour \(i\) is \(a_i-a_{ij}\). Each nonzero neighbour word contributes between one and three, so \(k'\le3k\). Hence \(k\ge2\) and \(k'\ge5\). Also \(u'_0\ge2\). These zero-left rows are disjoint from the \(k'\) rows, requiring at least seven rows. This contradicts the residual budget. Reversing the sides gives \(|z_j-z'_j|\le2\). Taking minima preserves this bound.
+
+\begin{proof}[Completion of Theorem~\ref{th:cover} and Corollary~\ref{cor:k3}]
+The coupled residual tables have the same report. Replace one by the other in a single move. Restore the previously deleted rows identically on both sides, leaving both the move budget and the change in empty count unaltered. Concatenate the lifted steps with the fixed-histogram paths of Lemma~\ref{le:local}. Undo the coordinate flips and discard any padding. The resulting path controls the chosen pattern. It may depend on that choice.
+
+A path crossing consecutive attainable counts must take a step at least as large as their difference. Applying this to the chosen pattern gives the gap bound. Subtracting the zero count from the fixed mass gives the union size as a corollary. Section~\ref{sec:sharp} supplies the lower examples. The three-vertex side of \(K_{3,q}\) is a cover, completing the proof.
+\end{proof}
+
+
+\section{A sharp threshold for prescribed allocations}\label{sec:alloc}
+This section concerns a single column adjacent to all three cover vertices. It separates the changes possible for two \emph{specified} selections from gaps forced in a whole fibre. Write \(\obs(a)\) for the mass and three singleton counts of a histogram \(a\) on the left cube.
+
+\begin{theorem}\label{th:alloc}
+For nonnegative integers \(n,d\), there exist histograms \(a,b\) of mass \(n\) and prescribed selections \(0\le y\le a,\ 0\le z\le b\) with
+\[
+ \obs(a)=\obs(b),\qquad \obs(y)=\obs(z),\qquad
+ |a_0-b_0|\le1,\qquad
+ |(a_0-y_0)-(b_0-z_0)|=d
+\]
+if and only if \(3d\le n+1\). Subscript zero denotes the word \(000\).
+\end{theorem}
+\begin{proof}
+Consider two groups of equal mass \(N\) and the same three first counts. Write \(k,k'\) for the numbers of nonzero words. If \(k'\ge k\), incidence counting gives \(k'\le3k\), so \(3(k'-k)\le2k'\le2N\). The symmetric estimate holds in the other order. This bounds three times the absolute discrepancy at \(000\) by \(2N\).
+
+Apply this to the unselected and selected groups separately. The former discrepancy has absolute value \(d\). The latter has absolute value at least \(d-1\) by \(|a_0-b_0|\le1\). Summing gives \(6d-3\le2n\), hence \(3d\le n+1\) by integrality.
+
+For \(d=0\) take identical histograms supported at zero and empty selections. For \(d>0\) write \(d=2t+r+1\) where \(r\in\{0,1\}\), and \(p=n-3d+1\ge0\). Use the following table. Coordinates are ordered by the integer \(X+2Y+4Z\).
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(XYZ\)&\(a\)&\(b\)&\(y\)&\(z\)\\
+\midrule
+000&\(2t+r+1+p\)&\(2t+r+p\)&0&\(2t+r\)\\
+100&\(t+r\)&\(t+1\)&\(t+r\)&0\\
+010&\(t+r\)&\(t+1\)&\(t+r\)&0\\
+110&\(1-r\)&\(r\)&0&\(r\)\\
+001&\(t\)&\(t+r\)&\(t\)&0\\
+101&0&0&0&0\\
+011&0&0&0&0\\
+111&\(t+r\)&\(t\)&0&\(t\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each selection fits its histogram. The common selected moments are \((3t+2r,t+r,t+r,t)\), and the whole histograms have common moments \((n,2t+r+1,2t+r+1,2t+r)\). Their zero counts differ by one. Their unselected zero counts are \(2t+r+1+p\) and \(p\), as required.
+\end{proof}
+
+In particular, discrepancy three for a fully observed column needs eight rows, and eight suffice. The seven-row necessity in Section~\ref{sec:lift} is a weaker bound for a different setting that allows partial neighbourhoods. To see why adjacency of the capacities matters, take the histograms
+\[
+       (3,0,0,1,0,0,0,1),\qquad (0,2,2,0,1,0,0,0)
+\]
+and empty selections. The moments agree and a discrepancy of three is possible on five rows. Theorem~\ref{th:alloc} does not assert that the displayed selections are forced by the report.
+
+
+\section{Reading and reproducing the evidence}\label{sec:evidence}
+\subsection{Formal statements}
+The accompanying archives are \fn{Evidence/k3q/lean.zip} and \fn{Evidence/k46/lean.zip}. They use the core Lean 4.35.0 distribution. Their words are sites, tables are lists with repetition, and list permutation is free. In the bipartite files \fn{Edges} compares all four states of every cross edge. For \(q>0\) on \(K_{3,q}\) this recovers the mass and every singleton. In the general graph files \fn{Report} includes them explicitly. These conventions are essential when a vertex is isolated.
+
+\begin{itemize}
+\item \textbf{M006.} In \fn{SurveyThreeExact.lean}, \fn{Three.exact\_degree} states that for every \(q\ge3\) and every natural \(D\), universal connectivity in moves of size at most \(D\) is equivalent to \(6\le D\). Its upper part requires only \(q>0\). The file proves projected connectivity, applies fixed-histogram moves and lifts the projected walk. The numerical criterion has a separate pure-parity test. The files ending in \fn{Bounds}, \fn{Interval} and \fn{LayerFill} use explicit inequalities and integer intervals. Section~\ref{sec:test} here uses an affine supporting line.
+\item \textbf{M009 and M010.} In \fn{CoverBound.lean}, \fn{CoverBound.upper} uses a finite roster and a vertex cover of size at most three. There is no minor assumption for this upper bound. The theorem \fn{CoverBound.step\_two} supplies the path for one prescribed pattern. The \fn{Native} namespace in \fn{SurveyCoverSharp.lean} gives the three exact statements \fn{K4Minor.exact\_degree}, \fn{exact\_gap} and \fn{exact\_union} with the additional minor hypothesis.
+\item \textbf{M011 and M012.} In \fn{SurveyThreeGapLiftSharp.lean}, \fn{Sharp.attains\_iff} is the fixed-allocation assertion of Theorem~\ref{th:alloc}. In \fn{SurveyThreeGap.lean}, \fn{Gap.exact\_gap} and \fn{Gap.union\_example} concern complete fibres. The file \fn{SurveyThreeGapRefine.lean} refines a path by controlling the moving rows.
+\item \textbf{M005.} In \fn{SurveyCubeFibre.lean}, \fn{Cube.fibre} proves the two-table description, \fn{Cube.threshold} says this particular pair is connected exactly at budgets \(D\ge24\), and \fn{Cube.separated} specializes to the proposed bound \(2^{\min(4,6)}\).
+\end{itemize}
+
+The 21 December archived rebuild records 69 distinct source modules and 205 audited declarations for \fn{k3q}, and seven modules and 26 audited declarations for \fn{k46}. The reported axiom sets are contained in \fn{propext}, \fn{Classical.choice} and \fn{Quot.sound}. A separate 19 December check against 37 matching source files restated the \(K_{3,q}\) theorem in terms of four margin cells, recorded a successful kernel replay and rejected both a five-row substitution and a specialization violating \(q\ge3\). A second check covered 68 files, omitting the later \fn{CoverBound.lean} wrapper, and rejected a proposed five-row bound on \(K_4\). We matched the corresponding source bytes and read those logs. No new Lean run was performed for this revision. The narrower checks cannot certify an independent kernel replay of both complete archives.
+
+\subsection{An enumeration directly from the margins}
+Run \fn{python3 -IB check.py} from the manuscript directory on Python 3.9 or later. The Python standard library suffices. The JSON output should agree with \fn{Tests.json}. For Theorem~\ref{th:24} the starting file is \fn{Evidence/k46/counts.csv}, listing the 96 cells. The enumeration initially uses neither the slopes nor \(B^{-1}\).
+
+For a histogram on \(XYZ\), loop over counts at \(111,110,101,011\). The three singletons and mass determine the rest. A right bit's selected histogram must fit this histogram and have its specified first moments. After imposing the six bits in order, a single left histogram survives. Every compatible right selection is then unique and takes either zero or full capacity at each word. This last fact precludes multiple couplings. The tag search is therefore only over the eight bounded counts at \(T=1\).
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\tabhead{Candidates}&\tabhead{Initial}&\(H_1\)&\(H_2\)&\(H_3\)&\(H_4\)&\(H_5\)&\(H_6\)\\
+\midrule
+Left histograms &849&140&8&2&1&1&1\\
+Tag vectors after mass &3\,354&912&204&34&10&4&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The checker also exhausts the six-row copy example, tests \(36\,472\) selection requests on \(1\,036\) mixed histograms through mass five and checks \(3\,280\) nonzero integral displacements in \([-4,4]^4\) of even sum. It exhausts prescribed allocations through mass seven and constructs \(1\,683\) positive-discrepancy examples through mass 100. The tests include failures of the one-family test, the pure-parity extension and both incorrect tie choices. These are finite challenges to the reasoning. The universal claims rest on the proofs.
+
+\disclosure
+\begin{thebibliography}{9}
+\bibitem{DS} M. Develin and S. Sullivant.
+\emph{Markov bases of binary graph models}.
+Annals of Combinatorics \textbf{7} (2003), 441--466.
+\href{https://arxiv.org/pdf/math/0308280v1}{Preprint, version 1}. The theorem and conjecture numbers here refer to this version.
+
+\bibitem{KNP} D. Král', S. Norine and O. Pangrác.
+\emph{Markov bases of binary graph models of \(K_4\)-minor free graphs}.
+Journal of Combinatorial Theory, Series A \textbf{117} (2010), 759--765.
+\arxiv{0810.1979}.
+
+\bibitem{RS} J. Rauh and S. Sullivant.
+\emph{The Markov basis of \(K_{3,N}\)}. Preprint (2014).
+\arxiv{1406.5936}.
+
+\bibitem{DO} J. Draisma and F. M. Oosterhof.
+\emph{Markov random fields and iterated toric fibre products}. Preprint (2016).
+\arxiv{1612.06737}.
+
+\bibitem{ladder} HopperLabs Mathematics.
+\emph{Large moves and gaps in binary bipartite tables}. Working companion manuscript, M031--032, 21 December 2026. The separate 26-row example is cited only for context.
+\end{thebibliography}
+\end{document}

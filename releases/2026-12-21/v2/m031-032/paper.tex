@@ -1,0 +1,598 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-03.md for review status.
+\newcommand{\ArticleTitle}{Large moves and gaps in binary bipartite tables}
+\newcommand{\RunningTitle}{Lower bounds on bipartite Markov width}
+\newcommand{\SeriesLabel}{ALGEBRAIC STATISTICS  /  FIBRES AND DIVISIBILITY}
+\newcommand{\ArticleStatus}{The sharper asymptotic estimate uses a recent preprint. Its primitive relation awaits independent review.}
+\newcommand{\ArticleAbstract}{Cross-pair counts can force two distinct kinds of large moves in binary tables. On \(K_{4,6}\) we exhibit a report with exactly two tables. Their union sizes differ by six, yet connecting them requires changing all 26 rows. A second construction imposes simultaneous divisibility constraints on a hidden count and gives a lower bound above \(2^{927}\) on \(K_{28,105}\). With an unrestricted right side we compare the two growth rates using the companion upper bound and separate the elementary leading term from the sharper estimate that depends on a recent primitive relation.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC REVIEW}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M031-032\quad / \quad Research manuscript, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip
+ \noindent{\sffamily\small\color{Dim}\textbf{Status.} \ArticleStatus\par}
+ \ruleline}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\K}{K_{p,q}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\plus}[1]{\left[#1\right]_+}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\fh}{\tfrac12}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\expo}[1]{\operatorname{sgn}(#1)}
+\newcommand{\ph}{\Phi}
+\newcommand{\score}{\mathcal S}
+\newcommand{\word}{\mathcal W}
+
+\section{Two questions about the same data}
+
+Each of \(N\) respondents supplies one bit at every vertex of the complete bipartite graph \(\K\). We know the full two-by-two count table at each edge, with no joint counts taken within either part. We call this information the report. For \(p,q\ge1\) it is equivalent to knowing \(N\), each individual bit total and the joint ones count on each edge. A table is a multiset of full rows, and the fibre comprises all tables with the given report.
+
+A degree-\(k\) step replaces \(k\) full rows while preserving the report. Let \(\mu(p,q)\) be the least bound on the degree that suffices to connect every fibre. This is Markov width by the connectivity criterion of Develin and Sullivant \cite[Theorem 1.2 and Definition 1.5]{ds}. We also ask which union sizes occur, viewing each bit as the indicator of a set of respondents. Write \(J(p,q)\) for the largest step between consecutive distinct attainable union sizes in any one fibre, with step zero for a singleton set of sizes. The union size is \(N\) minus the multiplicity of the completely zero row. A step changing it by \(h\) costs at least \(h\) rows. Thus
+\[
+        J(p,q)\le\mu(p,q),\qquad
+        \sup_q J(p,q)\le \sup_q\mu(p,q)<\infty .
+\]
+Finiteness for fixed \(p\) follows from Draisma and Oosterhof \cite[Theorem 1 and Example 2]{do}, by gluing copies of \(K_{p,1}\) along the same independent vertices.
+
+\begin{theorem}\label{growth}
+Write \(\ph(p)=\tfrac12p\log p-p\), with all logarithms to base two. For \(F=J\) or \(\mu\),
+\[
+          \log\log\sup_{q\ge1}F(p,q)
+                    =\ph(p)+O(p^{0.525}\log p).
+\]
+For some absolute \(C>0\) and all sufficiently large \(p\), throughout
+\[
+                 2^p\le q\le 2^{\ph(p)-C p^{0.525}\log p}
+\]
+we also have
+\[
+ q\big[\ph(p)-O(p^{0.525}\log p)\big]\le\log F(p,q)
+   \le q\ph(p)+O\big(q\log p+2^p\log(q+1)\big).
+\]
+\end{theorem}
+
+The upper bounds come from the companion paper \cite{upper}. The sharper lower bound uses a primitive relation of Prajapati \cite[Lemma~4.1]{praj} and the prime interval theorem of Baker, Harman and Pintz \cite[Theorem~1]{bhp}. Section~\ref{sec:elementary} gives a direct fallback proving the leading term \(\tfrac12p\log p+O(p)\) in the double logarithm without these two inputs.
+
+\begin{theorem}[Finite examples]\label{finite}
+For each pair \((q,N)\) below, there is a report on \(K_{4,q}\) with precisely two tables of size \(N\), sharing no full row.
+\[
+\begin{array}{c|rrrrrrrrr}
+ q&6&7&8&9&10&11&12&13&14\\\hline
+ N&26&40&54&66&78&88&98&106&112
+\end{array}
+\]
+For \(s\ge0\) and \(1\le k\le2^s\), the graph \(K_{s+4,8k-2}\) admits such a report of size \(24(9^k-8^k)\). Table~\ref{large} gives larger two-table examples. A separate construction gives
+\[
+ \begin{aligned}
+     \mu(14,24)&\ge144\,403\,552\,893\,600,\\
+     \mu(20,73)&>2^{362},\\
+     \mu(28,105)&>2^{927}.
+ \end{aligned}
+\]
+In the last three examples there are exactly two attainable union sizes. Several tables can have the same size of union.
+\end{theorem}
+
+When a fibre contains just two tables with disjoint supports, its degree is exactly their common number of rows. The \(26\)-row example strengthens the earlier \(24\)-row obstruction to the proposed \(2^{\min(p,q)}\) bound in \cite[Conjecture~3.8]{ds}. We use that earlier design as a starting point for a different extension. Every bound here is a lower bound on the invariant over all reports. Setting extra variables identically zero preserves the entire original fibre and its union sizes, so the bounds carry to larger graphs.
+
+\section{Twenty-six rows with one free bit}
+
+Let \(X,Y,Z,T\) be the four left bits and \(H_1,\ldots,H_6\) the right bits. Encode \(v=X+2Y+4Z\) and \(h=\sum_{j=1}^6 2^{j-1}H_j\). For each column of the following array use \(|g|\) copies of its \((v,h)\). Table \(A\) sets \(T=1\) on negative entries of \(g\), and table \(B\) sets it to one on the positive entries.
+\[
+\begin{array}{c|rrrrrrrr}
+ v&0&0&1&2&3&4&5&6\\
+ h&0&1&6&26&46&29&55&60\\
+ g&-6&5&3&1&-2&-3&-2&4
+\end{array}
+\]
+For the matrix \(M\) with these eight rows \((1,H_1,\ldots,H_6)\), expansion of the signed maximal minors gives \(g\) up to an overall sign. Equivalently multiplication gives \(M^{\mathsf T}g=0\) and deleting the fourth row gives a determinant of magnitude one. Thus the two tables agree in every reported count, including the \(TH_j\) counts. The other left bits did not change.
+
+To exclude additional row types, write a tuple \((a,b,c,d)\) for \(a+bX+cY+dZ\). Use \(B_0=5X+9Y+12Z\) and the following six forms \(s_j\) in order, reading across rows.
+\[
+\begin{array}{rrr}
+(0,-1,-8,7)&(-1,5,2,-3)&(-1,2,0,2)\\
+(-1,-6,8,2)&(-1,-2,2,4)&(-8,7,7,7)
+\end{array}
+\]
+On any row,
+\[
+    B_0-\sum_j s_j H_j\ \ge\ B_0-\sum_j\plus{s_j},
+                \qquad \plus{a}=\max(0,a).
+\]
+The right side takes the values \(0,0,0,0,0,0,0,1\) at \(v=0,\ldots,7\). Among the first seven vertices the sole zero score is \(s_1(0)\). Equality to zero on the left therefore allows just the listed eight pairs. The sum over all rows of the left side is determined by the report because each form is affine in left bits. The sum is zero on \(A\), so every competing row must give equality.
+
+Write \(n\) for the multiplicities of these pairs. The right totals and the total size give \(M^{\mathsf T}n=M^{\mathsf T}|g|\). Thus the difference is a multiple of \(g\). Its scalar product with \(X\) vanishes by the report, whereas \(X\cdot g=-1\). Hence \(n=|g|\). For counts \(z\) with \(T=1\), the report similarly gives
+\[
+                z=g^-+\lambda g,\qquad g_i^-=\max(-g_i,0).
+\]
+The fourth group has capacity one and \(z_4=\lambda\), counting from one. The only possibilities are \(0,1\), and each gives one of the original tables. All \(2^{10}\) possible row types were available to competitors in this argument.
+
+\paragraph{What a union count certifies.}
+The completely zero row can occur only in the first group
+\((v,h)=(0,0)\). In that group \(z_1=6-6\lambda\), so its
+zero-row multiplicity is \(6\lambda\). The two outcomes are
+\[
+\begin{array}{c|r|r|r}
+ \lambda & T=1\text{ in group 1}&\text{zero rows}&\text{union size}\\ \hline
+ 0&6&0&26\\
+ 1&0&6&20
+\end{array}
+\]
+Consequently this report witnesses a gap of six in union size.
+Projecting a path to that statistic can certify a step of at least
+six. The stronger degree of \(26\) uses two further facts. For each
+choice of \(\lambda\) every group has a fixed tag on all its rows,
+and every tag reverses when \(\lambda\) changes. There is thus a
+single table at each endpoint, with no row in common. Any path
+between them must cross in one step. In the divisibility argument
+below several tables can share a union size, so the gap argument
+continues to apply even when this last inference is unavailable.
+
+\section{Splitting a group at a tied score}\label{sec:splits}
+
+We record the mechanism for a larger family. Let \(d\ge3\), \(m=2^d\), and \(x\in\{0,1\}^d\) have index \(v=\sum_{i=1}^d 2^{i-1}x_i\). The left bits are \(x\) and a tag \(T\). Suppose there are \(m-2\) affine forms \(s_j(x)\), another affine form \(B_0(x)\), and an integer vector \(g\) with the following properties.
+\begin{enumerate}
+\item No \(s_j(x)\) vanishes and \(\sum_j\plus{s_j(x)}=B_0(x)\) on the cube.
+\item With \(h_j(x)=\one_{\{s_j(x)>0\}}\), the \(m\) rows \((1,h(x))\) have rank \(m-1\). Their unique relation up to scale is \(g\), with relatively prime entries, all nonzero.
+\item Some coordinate \(x_i\) has \(x_i\cdot g\ne0\).
+\end{enumerate}
+We call these data a strict design. Use \(|g_v|\) copies at \(x,h(x)\), with the two opposite assignments of the tag from Section~2. The same argument fixes the allowed pairs, then their multiplicities, then the tag counts up to a multiple of \(g\). That multiple is integral by coprimality and lies in \([0,1]\) by any positive group. The reports thus have exactly two tables. More generally, for any inventory on the displayed pairs, the report fixes it and permits only integral multiples of \(g\) as differences in tag counts.
+
+\begin{lemma}\label{split}
+Add one right bit for each of several affine forms \(S\), each vanishing at exactly one cube vertex, with all these vertices distinct. For a form tied at \(v\), replace \(g_v\) by the entries
+\[
+       a=g_v-b,\qquad b=-\sum_{u:\,S(u)>0}g_u
+\]
+on the two children with the new bit zero and one, respectively. Elsewhere use the positive sign of \(S\) as the bit. When all children are nonzero, the new signed vector again gives a two-table report with disjoint supports.
+\end{lemma}
+\begin{proof}
+The signed sums on previous columns are unchanged, and the new signed sum is zero by construction. Hence the two opposite tag assignments agree in every reported count. Projecting away the new bits fixes each total at the original cube vertices. These totals may exceed \(|g_v|\) where a split was made, which is why we stated the arbitrary-inventory observation above.
+
+The reported sum of \(S\) times its new bit is maximal for this fixed inventory. Equality forces the bit at every untied word. Its total fixes the number of ones at the tie. As no two forms tie at the same word, this fixes the entire refined inventory. A change of tag counts projects to \(\lambda g\) with integer \(\lambda\). Its joint count with the new bit forces changes \(\lambda b,\lambda a\) at the tie. Again a positive entry confines \(\lambda\) to \([0,1]\).
+\end{proof}
+
+\subsection{The eight prefixes}
+
+For the earlier \(24\)-row design take \(d=3\), \(B_0=2X+7Y+4Z\) and the forms
+\[
+\begin{array}{rrr}
+(-1,-3,5,-2)&(-2,3,4,-4)&(-5,4,2,2)\\
+(-4,-1,3,3)&(-1,-2,2,4)&(-2,3,1,3).
+\end{array}
+\]
+Their positive sets have masks \(\sum_v 2^v h_j(v)\) equal to \(76,142,168,192,244,250\). Checking eight vertices gives the first condition. Elimination gives rank seven with primitive relation
+\[
+                 g=(1,-4,-1,3,6,-5,-2,2),\qquad X\cdot g=-4 .
+\]
+Apply Lemma~\ref{split} to successive prefixes of Table~\ref{prefix}. This proves the other eight entries for four left vertices in Theorem~\ref{finite}.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{@{}rcrrrr@{}}
+\toprule
+\(q\)&\(S\)&Tied vertex&\(a\)&\(b\)&Rows\\\midrule
+7&\((0,-2,3,1)\)&0&9&\(-8\)&40\\
+8&\((2,-3,2,-1)\)&7&9&\(-7\)&54\\
+9&\((1,-3,2,1)\)&3&9&\(-6\)&66\\
+10&\((2,-3,-2,-1)\)&2&6&\(-7\)&78\\
+11&\((1,-3,-2,1)\)&6&5&\(-7\)&88\\
+12&\((2,-2,2,-1)\)&1&5&\(-9\)&98\\
+13&\((1,-2,2,1)\)&5&4&\(-9\)&106\\
+14&\((1,-2,3,-1)\)&4&9&\(-3\)&112\\\bottomrule
+\end{tabular}
+\caption{Each row adds one right bit, splitting a different original vertex.}\label{prefix}
+\end{table}
+
+\section{Joining several copies of a design}
+
+Let a strict design have mass \(N_0=\sum_v|g_v|\). Take two nowhere-zero forms \(F_0,F_1\) with the same linear part. Suppose the sums
+\[
+                 a=\sum_{F_0(v)>0}g_v,\qquad
+                 b=\sum_{F_1(v)>0}g_v
+\]
+are nonzero and coprime.
+
+\begin{proposition}\label{layers}
+For \(s\ge0,\ 1\le k\le2^s\), there is a report on \(K_{d+1+s,mk-2}\) with exactly two tables, disjointly supported, of size
+\[
+                   N_0\sum_{i=0}^{k-1}|a|^i |b|^{k-1-i}.
+\]
+\end{proposition}
+\begin{proof}
+Take \(k\) distinct \(s\)-bit words \(u_0,\ldots,u_{k-1}\) with consecutive words differing in one position, for example the first \(k\) words of the reflected binary Gray code. This code is formed recursively by prefixing zero to a shorter code and adjoining its reversal prefixed by one. Use these words as additional left bits distinguishing the \(k\) layers.
+
+In layer \(i\), attach the signed weights \(w_i g_v\), where \(w_i=(-a)^i b^{k-1-i}\). As before use the absolute weights and opposite tag assignments. The right side consists of \(m-2\) bits per layer, one marker at each noninitial layer and one link for each pair of consecutive layers. This totals \(mk-2\). A layer's local bits give its strict design, and are zero elsewhere. Marker \(i\) is the indicator of \(u_i\). Link \(i\) uses the signs of \(F_0,F_1\) on layers \(i,i+1\) and is zero elsewhere. The tag change has zero total on each layer and zero intersections with the local bits. On a link, its signed change is \(aw_i+bw_{i+1}=0\).
+
+For any competing table, the address-marker counts imply that a marker can appear only at its designated word. Distinct markers are disjoint. Subtracting their known contributions from the address totals forces every unmarked row to have the initial word. Marker intersections recover the local left totals on all marked layers, and subtraction recovers those at the initial one. Address intersections force each local bit to vanish outside its own layer. Thus its full within-layer report is known. The strict design fixes all local untagged counts.
+
+A link can be active only at its two addresses, since every other word differs on a position shared by those addresses. Write \(D\) for disagreement with the first address at the single differing bit. The form \(F_0+(F_1-F_0)D\) is affine in the left bits. Its sum against the link reaches the maximum allowed by the known counts. Neither score vanishes on those two layers, so the link is forced everywhere.
+
+The changes in tag counts from the first table are \(t_i g\) with \(t_i\in\Z\). The links give \(a t_i+b t_{i+1}=0\). Thus \(t_i=z w_i\) over the rationals, and coprimality of the two endpoint weights implies \(z\in\Z\). A positive group gives \(0\le z\le1\), leaving just the two stated tables. Summing the absolute weights gives the size.
+\end{proof}
+
+For the \(24\)-row design, use \(F_0=1-4X+6Y+2Z\) and \(F_1=F_0-2\). Their sums are \(9,8\). The geometric sum gives \(24(9^k-8^k)\). One may also add different numbers of tied forms on the different layers, each bit zero off its layer. With \(r_i\) splits there, and \(D_{r_i}\) the corresponding size in Table~\ref{prefix} with \(D_0=24\), the new parameters are
+\[
+       q=8k-2+\sum_i r_i,\qquad
+       N=\sum_{i=0}^{k-1}D_{r_i}\,9^i8^{k-1-i}.
+\]
+Indeed the changes projected to the original vertices are still \(t_i g\). Each link sees only those vertices, and Lemma~\ref{split} fixes all refined changes.
+
+\subsection{Eight larger reports}
+
+Table~\ref{large} applies the same proof to larger cubes. Each line refers to data in \texttt{designs.json}, indexed by \(p,q\). Only the integer forms, their affine sum of positive parts, the primitive signed vector and the tied forms are needed. The verification enumerates the \(2^{p-1}\) vertices, so very large multiplicities never require expansion into individual observations.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}rr r r@{}}
+\toprule
+\(p\)&\(q\)&Ties&Rows required\\\midrule
+5&14&0&\(7\,532\)\\
+5&30&16&\(60\,802\)\\
+6&30&0&\(15\,884\,941\,788\)\\
+6&62&32&\(205\,709\,024\,112\)\\
+7&62&0&\(1\,857\,218\,154\,857\,371\,471\,111\,776\)\\
+7&126&64&\(44\,517\,916\,810\,212\,747\,614\,875\,216\)\\
+8&126&0&\(1\,437\,651\,746\,012\,785\,253\,849\,477\,141\,417\,716\,124\,438\,497\,905\,120\)\\
+8&254&128&\(16\,538\,025\,125\,547\,104\,514\,698\,673\,822\,292\,719\,380\,823\,629\,338\,856\)\\
+\bottomrule
+\end{tabular}
+\caption{Each row gives a separate two-table report. The base used with ties need not be the untied example immediately above it.}\label{large}
+\end{table}
+
+For the \(p=7,q=62\) entry use \(F_0=(-17,8,4,-2,10,2,6)\) and \(F_1=F_0+2\). Their two sums are
+\[
+        a=460\,295\,930\,061\,174\,466\,444\,812,\qquad
+        b=313\,792\,855\,498\,426\,311\,075\,433.
+\]
+They are coprime. Proposition~\ref{layers} at \(k=2\) gives the size displayed at \(p=8,q=126\). Its own strict-design record permits direct checking and a further \(128\) splits. The two constructions give the same size here. We use the direct certificates for both eight-bit entries.
+
+\section{Combining divisibility conditions}\label{sec:combine}
+
+The next construction asks only that the attainable values of a statistic split into two levels. This relaxation permits many independent divisibility constraints on one parameter. We first isolate the exact linear algebra needed by each constraint.
+
+Let the left coordinates begin with \(R,G,E\). The other coordinates will encode binary equations. A finite list \(\word\) of distinct left words with \(R=G=0\) serves as a common reserve. For a signed function \(\lambda\) on these words, its affine moments are
+\[
+             M\lambda=\sum_{x\in\word}\lambda_x(1,x).
+\]
+Write \(e_E\) for the unit vector at coordinate \(E\) among these moments. For each positive integer \(a\) in a nonempty finite set \(\T\), assume the following.
+\begin{enumerate}
+\item There is a linear form \(L_a\) in the coordinates \emph{after} \(R,G,E\), zero on a subset \(S_a\) of the reserve and nonzero on every other reserve word.
+\item On \(S_a\), the real solutions of the equations setting all affine moments except \(E\) to zero form a line with primitive integer generator \(\lambda_a\), extended by zero off \(S_a\), satisfying \(M\lambda_a=a e_E\).
+\end{enumerate}
+
+\begin{lemma}\label{lcm}
+Put \(L=\lcm(\T)\). Using the stated left coordinates and \(|\word|+|\T|\) right bits, some report has exactly two union sizes differing by \(L\) and requires moves of degree at least \(2L\).
+\end{lemma}
+\begin{proof}
+Give each reserve word \(x\) a fixed multiplicity
+\[
+                 m_x=1+\max_{a\in\T}\frac La|\lambda_a(x)|.
+\]
+Outside the reserve take four words with \(R=1\), coordinates \((G,E)\in\{0,1\}^2\), and all other bits zero. Their multiplicities are
+\begin{equation}\label{rectangle}
+  \begin{array}{c|cc}
+   &E=0&E=1\\\hline
+   G=0&t&L-t\\
+   G=1&L-t&t
+  \end{array}
+                   \qquad 0\le t\le L .
+\end{equation}
+Use one right marker for each reserve word, equal to one on exactly its copies. For each \(a\) add a right bit \(Y_a\) with score
+\[
+                       \ell_a(x)=2G(x)-R(x)+L_a(x).
+\]
+Set it to one where the score is positive and to zero where negative. At score zero, precisely the words \(S_a\) among the displayed words, give it active multiplicities \((L/a)\lambda_a^+\) at \(t=0\) and \((L/a)\lambda_a^-\) at \(t=L\). Here the positive and negative parts are both nonnegative. The chosen capacities suffice. Assigning the ones independently for each right bit within each left word realizes both tables.
+
+The changes in \eqref{rectangle} preserve all left totals and marker counts. On the four special words \(Y_a=G\), so the change in the affine moments of rows with \(Y_a=1\) there is \(L e_E\). On \(S_a\) it is \(-L e_E\). This verifies the full cross reports.
+
+In an unrestricted competitor the marker intersections force every occurrence of a marker to have exactly its designated left word. Distinct markers cannot coincide, and their totals exhaust all \(R=0\) rows. They therefore fix the entire reserve. The remaining coordinates after \(R,G,E\) have already reached their measured totals, so the remaining rows must be the special words. Their \(G,E\) totals force \eqref{rectangle} for an integer \(t\).
+
+For every \(a\), the sum of \(\ell_a Y_a\) is measured. Its upper bound, the sum of the positive scores, is independent of \(t\), since exactly \(L\) special rows have \(G=1\). The exhibits attain that bound. Thus every competitor has the prescribed \(Y_a\) off \(S_a\). Relative to \(t=0\) the change on \(S_a\) must have affine moment \(-t e_E\), and is therefore \(-(t/a)\lambda_a\). Primitivity forces \(a\mid t\) for all \(a\), leaving precisely \(t=0,L\).
+
+At those two levels the \(2L\) special rows have disjoint left supports. Every path changing levels must therefore replace at least \(2L\) rows in a single step. Finally the special word with \(G=E=1\) has all \(Y_a=1\) and all markers zero. Its complete pattern occurs exactly \(t\) times. Complement \(R,G,E\) and all \(Y_a\). These bit relabellings preserve the fibre structure and degrees while making that pattern the zero word. The two union sizes now differ by \(L\).
+\end{proof}
+
+\section{A compact binary construction}\label{sec:pairs}
+
+We implement Lemma~\ref{lcm} using only pairs of columns and ordinary binary expansion. The same extra bit selects variants for every digit. We then share a marker between the variants of each column.
+
+\begin{theorem}\label{bits}
+Let \(k\ge1\) and \(\varnothing\ne\T\subseteq\{1,\ldots,2^k-1\}\). Put \(L=\lcm(\T)\). Then at
+\[
+                    p=2k+4,\qquad q=2k+3+|\T|
+\]
+we have \(J(p,q)\ge L\) and \(\mu(p,q)\ge2L\).
+\end{theorem}
+\begin{proof}
+The left bits are \(R,G,E,S,P_1,\ldots,P_k,D_1,\ldots,D_k\). Take words \(X_i^s,Y_i^s\) for \(1\le i\le k,\ s=0,1\), and a single pair \(X_0^0,Y_0^0\). Set \(R=G=0\) on all of them. Their remaining bits are
+\[
+\begin{array}{c|cccc}
+         &E&S&P_j&D_j\\\hline
+ X_i^s&s&s&\one_{\{i=j\}}&\one_{\{i<j\}}\\
+ Y_i^s&0&s&\one_{\{i=j\}}&\one_{\{i=j\}} .
+\end{array}
+\]
+The \(P,D\) patterns identify each of the \(2k+2\) groups before superscripts are considered. In particular \(X_0^0,Y_0^0\) have all \(P\) bits zero, and respectively all \(D\) bits one or zero.
+
+For \(a=\sum_{i=1}^k\eta_i2^{i-1}\) take
+\[
+                      L_a=S-\sum_{i=1}^k\eta_i P_i.
+\]
+This linear form vanishes exactly on the two words with superscript \(\eta_i\) at each \(i>0\), together with the initial pair. Write \(x_i,y_i\) for signed weights there. The \(P_i\) equations give \(y_i=-x_i\) for \(i>0\). The affine sum gives the same at zero. The \(D_i\) equations then give
+\[
+                 x_i=\sum_{j<i}x_j,\qquad
+                 x_i=2^{i-1}x_0\quad (1\le i\le k).
+\]
+The \(S\) equation holds automatically. Choosing \(x_0=1\) gives a primitive generator, and its \(E\) moment is exactly \(a\). This proves both hypotheses of Lemma~\ref{lcm} on \(4k+2\) reserve words.
+
+To reduce the marker count, use one marker per \(P,D\) group and one further right bit \(C\) copying \(S\). Use the table and counts from Lemma~\ref{lcm} with this change. The report forces \(C=S\) row by row, since their separate totals and their intersection coincide. Group markers force their designated \(P,D\) patterns and \(R=G=0\). They are disjoint and still exhaust the \(R=0\) rows. Their \(S\) intersections exhaust the total of \(S\), so \(S=0\) on the special rows.
+
+Within a \(Y_i\) group the reported \(E\) count is zero. Within each \(X_i\) group the \(S,E\) totals are equal. Moreover the measured \(CE\) count is exactly the sum of the \(E\) totals in the \(X_i\) groups. Since neither \(Y_i\) groups nor special rows can contribute, every occurrence of \(E=1\) within an \(X_i\) group has \(S=1\). Equality of the group totals forces \(E=S\) there. Thus the two variant counts in every group are fixed just as with separate markers. The extra bit \(C\) is zero on the special rows, so the same complementation gives the same union sizes. The construction uses \(2k+3\) right bits in addition to the \(|\T|\) tests.
+\end{proof}
+
+For \(k=5,8\) take the highest power of every prime at most \(2^k-1\) that is at most \(2^k-1\). Their least common multiple is \(\lcm(1,\ldots,2^k-1)\). The two sets have sizes \(11,54\). At \(k=5\) the set is
+\[
+                \{16,27,25,7,11,13,17,19,23,29,31\}.
+\]
+At \(k=12\) take the largest \(78\) primes below \(4096\), from \(3469\) to \(4093\). Their product is \(L\). Integer multiplication gives the following checks, completing Theorem~\ref{finite}.
+\[
+  \begin{array}{c|rrrc}
+       k&p&q&\lfloor\log(2L)\rfloor&\text{decimal digits of }2L\\\hline
+       5&14&24&47&15\\
+       8&20&73&362&110\\
+       12&28&105&927&280
+  \end{array}
+\]
+
+\section{Many moduli on one left set}\label{sec:many}
+
+The preceding construction uses \(O(\log a)\) left bits to support every modulus up to \(a\). To approach the upper bound in Theorem~\ref{growth}, the number of left bits must instead be of order \(\log a/\log\log a\). We obtain this by starting from one large primitive relation and allowing several variants of each column.
+
+Let \(B\) be an \(h\times(h+1)\) binary matrix of rank \(h\) with an all-ones row. Let \(c\) generate its integral kernel and \(W=\norm c_\infty>1\). Its columns are nonzero and distinct. Indeed two identical columns would give a primitive difference of two unit vectors in the one-dimensional kernel. Set
+\[
+       k=\lceil\log(4h+8)\rceil,\qquad K=2^k,\qquad V=\lfloor W/K\rfloor .
+\]
+Assume \(V\ge1\).
+
+\begin{lemma}\label{digit}
+For any integer \(1\le a\le V\) there exist two rows \(\alpha,\beta\) with entries in \(\{0,\ldots,K-1\}\) such that
+\[
+                        \alpha c=a,\qquad \beta c=Ka .
+\]
+\end{lemma}
+\begin{proof}
+Apply the rounded Bézout construction of \cite[Lemma~5.1]{praj}. For \(0\le t\le W\) choose an integer row \(b\) with \(bc=t\), possible by primitivity. The vector \(b-tc^{\mathsf T}/(c^{\mathsf T}c)\) lies in the real row span of \(B\). Round the coefficients of a row expansion to nearest integers and subtract that integer combination of rows from \(b\). The dot product remains \(t\). Each resulting entry has magnitude at most \(1+h/2\) since \(t\le W\) and all rows of \(B\) are binary. Adding \(h+2\) to every entry preserves the dot product by the ones row, and puts all entries in the required range. Apply this at \(t=a,Ka\).
+\end{proof}
+
+\begin{proposition}\label{reservoir}
+The hypotheses of Lemma~\ref{lcm} can be realized simultaneously for every \(1\le a\le V\), with
+\[
+     p_0=h+9k+4\quad\text{left bits},\qquad
+     U=(h+1)K^2+9k+1\quad\text{reserve words}.
+\]
+Consequently \(J(p_0,U+|\T|)\ge L\) and \(\mu(p_0,U+|\T|)\ge2L\) for every nonempty \(\T\subseteq[ V ]\) and \(L=\lcm(\T)\).
+\end{proposition}
+\begin{proof}
+We describe the reserve as the columns of a binary matrix. A row encoding a homogeneous equation has a one precisely on the columns appearing in its sum. Column names also denote their formal signed weights. As before all reserve columns have \(R=G=0\).
+
+For each column \(i\) of \(B\) use the \(K^2\) variants \(X(i,f,g)\), \(0\le f,g<K\). The \(h\) rows of \(B\) are repeated on the variants of their original columns. Other, auxiliary columns have zeros in these \(h\) positions. For each of the two digit fields \(b=f,g\), let \(S_j(b)\) be the sum of the \(X\)'s with bit \(j\) of \(b\) set, numbering from zero. Introduce separate triples \(u_j(b),v_j(b),w_j(b)\) in descending order \(j=k-1,\ldots,0\). Impose the binary equations
+\[
+ \begin{aligned}
+        u_j(b)+v_{j+1}(b)+w_{j+1}(b)+S_j(b)&=0,\\
+                u_j(b)+v_j(b)=u_j(b)+w_j(b)&=0,
+ \end{aligned}
+\]
+where the next-level terms are absent at \(k-1\). Thus \(v_0(b)=w_0(b)=-u_0(b)\) is the weighted sum of field \(b\) across the original columns.
+
+Starting with \(V_0=v_0(f),W_0=w_0(f)\) as aliases, introduce \(k\) more triples by
+\[
+       U_i+V_{i-1}+W_{i-1}=0,\qquad
+       U_i+V_i=U_i+W_i=0\qquad(1\le i\le k).
+\]
+They give \(V_k=K v_0(f)\). Add a final binary equation \(V_k+u_0(g)=0\). Set the output bit \(E\) to one on \(v_0(f)\) alone. Include a further column \(o\) with every bit zero to balance the affine sum.
+
+There are \(9k\) auxiliary columns and \(9k\) defining rows before the last equation. Their square submatrix is invertible, since the three equations in each triple determine it successively with unit coefficients. Thus the auxiliary columns are distinct and nonzero. The first \(h\) rows distinguish the original indices from one another and from auxiliary columns, and the digit rows distinguish variants. Counting the three leading bits, the rows of \(B\), the defining rows and the final equation gives exactly \(p_0\).
+
+Fix \(a\) and choose the rows of Lemma~\ref{digit}. Retain just \(X(i,\alpha_i,\beta_i)\) for each \(i\), all auxiliary columns, and \(o\). On this set \(S_a\) the first \(h\) equations give a multiple of \(c\). The defining rows then force all triples, the last equation is automatic since \(K\alpha c=\beta c\), and the affine sum forces \(o\). Starting with \(c\) itself yields a primitive integer vector, since its original coordinates are relatively prime. Its \(E\) moment is \(\alpha c=a\).
+
+It remains to expose precisely these selected variants by one score. Eliminate the auxiliary variables from \(V_k+u_0(g)\) by the defining equations. The resulting row is a linear combination of the available bits after \(R,G,E\), has coefficient \(Kf-g\) on each \(X(i,f,g)\), and vanishes on all auxiliary columns and \(o\). The row with entries \(K\alpha_i-\beta_i\) annihilates \(c\), so belongs to the row span of \(B\). Subtract its expansion using the repeated \(B\) rows. On \(X(i,f,g)\) the new form is
+\[
+                  L_a=(Kf-g)-(K\alpha_i-\beta_i).
+\]
+The map \((f,g)\mapsto Kf-g\) is injective on the given integer square, since a difference of two \(g\)'s has magnitude less than \(K\). This proves the required zero set and both hypotheses of Lemma~\ref{lcm}.
+\end{proof}
+
+\paragraph{Which estimates depend on the primitive relation?}
+A large determinant alone gives a large cofactor before division
+by the common divisor of the maximal minors. The reservoir uses
+the size of a \emph{primitive} coefficient. If that common divisor
+is \(D\), then a cofactor of size \(M\) contributes only \(M/D\).
+This is where the coprimality hypothesis in the next argument
+enters. The finite two-table construction and the elementary
+asymptotic argument in Section~\ref{sec:elementary} can be read
+independently of that input. The upper estimates use the companion
+manuscript M033~\cite{upper}.
+
+\section{Asymptotics of the simultaneous constraints}
+
+\begin{proof}[Proof of Theorem~\ref{growth}]
+The external input \cite[Lemma~4.1]{praj} gives, for every odd prime \(s\) and \(h=2(s+1)\), a binary \(h\times(h+1)\) matrix with first row all ones, coprime maximal minors and a maximal minor of magnitude at least \(c_0 h^{h/2}2^{-h}\) for an absolute \(c_0>0\). Its signed cofactor vector is primitive. In particular one may use \(W\ge c_0 h^{h/2}2^{-h}\) in Proposition~\ref{reservoir}.
+
+For sufficiently large \(p\), set
+\[
+             x=\frac{p-9\lceil\log(4p+8)\rceil-4}{2}-1 .
+\]
+By \cite[Theorem~1]{bhp}, there is a prime \(s\in[x-x^{0.525},x]\). Thus \(h=p-O(p^{0.525})\) and \(p_0\le p\). Proposition~\ref{reservoir} gives
+\[
+             U=O(p^3),\qquad
+             \log V\ge\ph(p)-O(p^{0.525}\log p).
+\]
+The error from replacing \(h\) by \(p\) follows by differentiation of \(\ph\), and \(K=O(p)\). Hadamard's inequality also gives \(\log V=O(p\log p)\).
+
+For the supremum take all moduli \(1,\ldots,V\). Each \(\binom{V}{j}\) divides their least common multiple \(L\). Indeed every prime-power contribution in the factorial valuation difference is zero or one, and only powers at most \(V\) contribute. Since the largest binomial coefficient is at least \(2^V/(V+1)\), we obtain \(\log\log L\ge\log V-O(1)\). This proves the lower estimate for the supremum.
+
+For finite \(q\), write \(\pi(V)\) for the number of primes at most \(V\). The same inequality together with \(L\le V^{\pi(V)}\) implies
+\[
+              \pi(V)\ge\frac{V-\log(V+1)}{\log V}.
+\]
+In particular at least \(\lfloor V/(4\log V)\rfloor\) distinct primes lie between \(V/(4\log V)\) and \(V\) for all large \(V\), by bounding the number below the interval by its lower endpoint. For
+\(U<q\le U+\lfloor V/(4\log V)\rfloor\), choose \(q-U\) such primes as the moduli. Their product is their least common multiple. Consequently
+\[
+              \log J(p,q)\ge(q-U)(\log V-\log(4\log V)).
+\]
+The range in the theorem lies inside this interval for a sufficiently large \(C\) since \(U=O(p^3)\). There \(q\ge2^p\), so absorbing the term \(U\log V\) gives the stated lower estimate. Extra left bits are fixed to zero as needed.
+
+The upper estimates are Theorems~1.1 and 1.2 of \cite{upper} and \(J\le\mu\). The error \(O(\log p)\) there for the double logarithm is absorbed by the displayed two-sided error.
+\end{proof}
+
+\section{An elementary leading term}\label{sec:elementary}
+
+We supply a construction that avoids reliance on the recent primitive-relation estimate for the leading term. Let \(d\ge8\) be a power of two and \(b=d/4\). The Sylvester sign matrix is obtained from the one-entry matrix \((1)\) by replacing \(H\) repeatedly with
+\(\left(\begin{smallmatrix}H&H\\H&-H\end{smallmatrix}\right)\).
+Its rows are orthogonal. The plus sets of its \(d-1\) nonconstant rows have size \(2b\), and any two meet in \(b\) positions. Name them \(A_*,A_0,\ldots,A_{d-3}\).
+
+Using variables \(x_0,\ldots,x_{d-3},y_0,\ldots,y_{d-1},w\), impose the binary equations
+\[
+ \begin{aligned}
+       y_j+\sum_{i:\,j\in A_i} x_i&=0 &&(0\le j<d),\\
+       w+\sum_{j\in A_*}y_j&=0,\\
+       x_{i+1}+w+\sum_{j\in A_i}y_j&=0 &&(0\le i\le d-4).
+ \end{aligned}
+\]
+Put \(S=\sum_i x_i\). The intersections give \(w=bS\), and
+\(\sum_{j\in A_i}y_j=-b(S+x_i)\). Thus \(x_{i+1}=b x_i\). The \(2d-2\) equations determine every variable from \(x_0\), and the output \(x_{d-3}\) equals \((d/4)^{d-3} x_0\).
+
+Take the largest multiple \(m\) of eight at most \((p-9\lceil\log(4p+8)\rceil-4)/2\), and write \(m=\sum d_i\) as a sum of distinct powers of two. All are at least eight. Use one block for each \(d_i\) and identify its output with the next input. Add one free balancing variable and a single row of all ones. The resulting matrix has
+\[
+               h=1+\sum_i(2d_i-2)
+\]
+rows and \(h+1\) columns. The input determines the entire solution, with the balancing variable fixed last. Input one gives a primitive integer vector whose final output is \(\prod_i (d_i/4)^{d_i-3}\). This matrix fits in Proposition~\ref{reservoir} with \(p_0\le p\).
+
+Writing \(b_0=\lfloor\log m\rfloor\), a summand \(d_i=2^{b_0-j}\) contributes at most \(2^{b_0-j}(j+1)\) to \(\sum_i d_i\log(m/d_i)\). Their sum is \(O(m)\). The three omitted powers at each block cost \(O(\log^2 m)\) in the logarithm. As \(m=p/2-O(\log p)\), we obtain
+\[
+        \log W\ge\tfrac12p\log p-O(p).
+\]
+Using all available moduli and the preceding binomial argument now proves
+\(\log\log\sup_q F(p,q)=\tfrac12p\log p+O(p)\)
+with the companion upper bound. This argument isolates the dependence of the finer second term on \cite{praj,bhp}.
+
+\section{Verification and scope}
+
+The program \texttt{check.py} uses \texttt{designs.json} and the Python standard library. Running \texttt{python3 -IB check.py} reproduces \texttt{check.json}. For the \(26\)-row report it tests every possible untagged pattern against the affine inequality. For the other two-table examples it checks the score identities, coprimality, a nonzero left moment, tie locations, split sizes and all four cells of each edge at the two endpoints. Reduction modulo the prime \(65\,537\) proves a lower bound on rank, and an exact integer relation proves the matching upper bound.
+
+For the examples of Theorem~\ref{bits}, the program forms every reserve word and selected relation, checks the dimension and all moments, and reconstructs the projected reports for both levels, including the shared markers. The rank and saturation arguments in the text rule out intermediate levels. Comparing the two exhibited reports alone could not exclude such levels.
+
+The finite certificates are independent of the analytic estimates in Theorem~\ref{growth}. No assertion is made about uniqueness of the largest two-table report, or about two-table fibres attaining the asymptotic result. The final construction guarantees two union sizes and does not require unique couplings of the right bits.
+
+\paragraph{Manuscript status.}
+HopperLabs Mathematics prepared this working research draft with AI assistance.
+Independent proof review, attribution and publication priority remain open.
+
+\begin{thebibliography}{9}
+\bibitem{bhp}
+R.~C.~Baker, G.~Harman and J.~Pintz,
+\href{https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf}{The difference between consecutive primes, II},
+\emph{Proceedings of the London Mathematical Society} \textbf{83} (2001), 532--562, Theorem 1.
+\bibitem{ds}
+M.~Develin and S.~Sullivant,
+\href{https://arxiv.org/abs/math/0308280}{Markov bases of binary graph models},
+arXiv:math/0308280, Theorem 1.2, Definition 1.5 and Conjecture 3.8.
+\bibitem{do}
+J.~Draisma and F.~M.~Oosterhof,
+\href{https://arxiv.org/abs/1612.06737}{Markov random fields and iterated toric fibre products},
+arXiv:1612.06737, Theorem 1 and Example 2.
+\bibitem{upper}
+HopperLabs Mathematics, \emph{A denominator bound for binary bipartite Markov width}, working companion manuscript, 21 December 2026, Theorems~1.1 and 1.2.
+\bibitem{praj}
+J.~Prajapati,
+\href{https://arxiv.org/abs/2612.28495v1}{Positive discrepancy and the denominators of binary matrices},
+arXiv:2612.28495v1 (2026), Lemmas 4.1 and 5.1.
+\end{thebibliography}
+
+\end{document}

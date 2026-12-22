@@ -1,0 +1,294 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-09.md for review status.
+\newcommand{\ArticleTitle}{Exact ambiguity counts from two atom totals}
+\newcommand{\RunningTitle}{Three-species inventory counts}
+\newcommand{\SeriesLabel}{DISCRETE INVERSE PROBLEMS  /  COUNTING NOTE}
+\newcommand{\ArticleAbstract}{We count nonnegative integer inventories of three molecular species compatible with exact totals of atoms and oxygen atoms. At fixed positive atom count \(A\), the number of oxygen totals admitting exactly \(j\) inventories is a coefficient of \((1+X^3+X^6+X^9)^2/(1-X^2)\). This gives the maximum multiplicity, a period-twelve law for its frequency, and a list of at most sixteen candidate digit pairs per level. Each admissible pair decodes an entire fibre. A rational interval measurement then selects a contiguous block of inventories by integer arithmetic.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M040 \quad / \quad Counting note, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{What two totals determine}
+
+An inventory is a triple \((w,c,z)\) of nonnegative integers with
+\(n=w+c+z>0\). Use the labels water, carbon dioxide and molecular
+nitrogen to remember the two linear observations
+\[
+          A=3w+3c+2z,\qquad O=w+2c .
+\]
+Inventories are unordered. We assume that these are the only species
+and both observations are exact integers. This is a finite counting
+problem. There is no sampling law, error model or chemical inference.
+
+At \(A=24\), eight values of \(O\) admit one inventory, seven admit two
+and one admits three. To explain these numbers we first fix both
+observations and then allow \(O\) to vary.
+
+\begin{theorem}\label{inv:decode}
+Let \(A>0\), \(D=A-O\), and put
+\[
+ B=\max\{\lceil A/3\rceil,\lceil D/2\rceil\},\qquad
+ U=\lfloor(2A-O)/4\rfloor .
+\]
+There is exactly one inventory for each integer \(n\in[B,U]\), given by
+\[
+        (w,c,z)=(2A-O-4n,\ 2n-D,\ 3n-A).
+\]
+Thus \(N_A(O)=(U-B+1)_+\), with \(x_+=\max(x,0)\).
+For \(A\le0\) the count is zero.
+\end{theorem}
+\begin{proof}
+Eliminating the three unknowns from the observations and the total
+gives the displayed triple. Its entries are nonnegative exactly under
+the three bounds. Conversely these entries sum to \(n\) and give
+both observations. The lower bound on \(n\) is positive. Positive
+molecule counts always require positive \(A\).
+\end{proof}
+
+Successive inventories differ by the vector \((-4,2,3)\). Thus the
+order by \(n\) is strict and neither repeats nor omits a solution.
+The \(i\)-th entry of the descending list, indexed from zero, is
+obtained by substituting \(n=U-i\) for \(0\le i<N_A(O)\).
+
+\section{The whole ambiguity distribution}
+
+For \(j\ge1\) write \(H_A(j)=\#\{O:N_A(O)=j\}\).
+The zero bin is deliberately omitted because infinitely many
+integer totals are impossible. Let \(P(r)\) count all nonnegative
+solutions of \(3w+3c+2z=r\), including the zero triple at weight
+zero, with \(P(r)=0\) for \(r<0\).
+
+\begin{theorem}\label{inv:hist}
+For \(A>0,\ j\ge1,\ r=A-12(j-1)\),
+\[
+\begin{split}
+H_A(j)&=P(r)-2P(r-12)+P(r-24)\\
+      &=[X^r]\frac{(1+X^3+X^6+X^9)^2}{1-X^2}.
+\end{split}
+\]
+A coefficient at negative degree is zero. Equivalently \(H_A(j)\)
+is the number of digit pairs
+\[
+       0\le p,b<4,\qquad 3p+3b\le r,\qquad
+                         r-3p-3b\equiv0\pmod2.
+\]
+\end{theorem}
+\begin{proof}
+In a fibre of size \(h\) there are \((h-j+1)_+\) consecutive runs
+of length \(j\). The first inventory of such a run in increasing
+order of \(n\) has \(w\ge4(j-1)\). Subtract \(4(j-1)\) waters.
+The residual triple has weight \(r\). Conversely any such triple
+starts a run after restoring the waters. Its \(j-1\) steps preserve
+both totals and never make an entry negative. At \(j=1\) the
+original positive weight excludes the zero inventory. For \(j>1\)
+a zero residual is allowed.
+
+Summing over fibres gives
+\(\sum_O(N_A(O)-j+1)_+=P(r)\).
+The second forward difference in \(j\) of each summand is the
+indicator of \(N_A(O)=j\). This proves the first formula.
+The generating function for \(P\) is
+\((1-X^3)^{-2}(1-X^2)^{-1}\). Multiplication by \((1-X^{12})^2\)
+and cancellation give the coefficient expression, and expansion
+gives the two-digit count.
+\end{proof}
+
+\begin{corollary}\label{inv:peak}
+At \(A\ge2\), the largest multiplicity is
+\[
+          M=\lfloor A/12\rfloor+1-\mathbf1_{\{A\equiv1\pmod {12}\}}.
+\]
+The number \(W\) of oxygen totals attaining it is
+\[
+\begin{array}{c|rrrr}
+A\bmod 12&0,2,4&3,5,7&6,8,10&1,9,11\\\hline
+W&1&2&4&6
+\end{array}
+\]
+At all positive levels below \(M\) the count is eight except at
+\(j=M-1\) when \(W=1\), where it is seven. The least period of
+\(W\) for \(A\ge2\) is twelve.
+\end{corollary}
+\begin{proof}
+A run exists just when \(P(r)>0\), that is, \(r=0\) or \(r\ge2\),
+since two and three generate every integer at least two. This
+locates the peak. The possible values of \(p+b\) from zero to
+six have multiplicities \(1,2,3,4,3,2,1\). Keep only sums with
+the right parity and at most \(r/3\). At the peak this gives
+the displayed table, using residual \(13\) in residue class one.
+One level down, \(r\) increases by twelve. Only the even residuals
+\(12,14,16\) still omit a sum of the right parity, namely six.
+Two levels down all sums of the required parity occur.
+A period must stabilize the set of residues giving one. Of the
+twelve translations only the identity fixes \(\{0,2,4\}\).
+\end{proof}
+
+\section{Decoding the sixteen candidate pairs}
+
+The coefficient formula can be read as an explicit enumeration
+of the oxygen totals, without searching over \(O\). Let \(k=j-1\)
+and choose a digit pair of Theorem~\ref{inv:hist}. Define
+\[
+ t=(r-3p-3b)/2,\qquad
+ (c_0,z_0)=
+ \begin{cases}
+ (b,t)&b<2,\\
+ (b+2\lfloor t/3\rfloor,\ t\bmod3)&b\ge2 .
+ \end{cases}
+\]
+Output \(O=p+4k+2c_0\) and, for \(0\le h\le k\), the inventories
+\[
+             (p+4(k-h),\ c_0+2h,\ z_0+3h).
+\]
+The first entry of this list has \(c_0<2\) or \(z_0<3\), so there
+is no predecessor. The last has \(p<4\) waters, so there is no
+successor. The weights and oxygen totals are constant.
+Thus the fibre has exactly \(j\) entries.
+
+Conversely take any fibre of size \(j\). In its first inventory
+the number of waters is \(p+4k\) for a unique \(0\le p<4\).
+Write the other two counts as \(c_0,z_0\). If \(c_0<2\), recover
+\(b=c_0,t=z_0\). Otherwise \(z_0<3\), and one recovers
+\[
+           b=2+(c_0\bmod2),\qquad
+           t=z_0+3(\lfloor c_0/2\rfloor-1).
+\]
+The two maps are inverse, including at \(r=0\). In particular
+the enumeration gives each oxygen total once.
+
+\section{Exact fraction windows}
+
+Suppose \(B\le U\). The carbon dioxide fraction is
+\(c/n=2-D/n\). Here \(D=2w+c+2z>0\), so the fraction is strictly
+increasing with \(n\). For \(0\le p/q\le r/s\le1\) with positive
+denominators, the inclusive measurement window selects precisely
+the totals
+\[
+ L=\max\left(B,\left\lceil\frac{Dq}{2q-p}\right\rceil\right),
+ \qquad
+ H=\min\left(U,\left\lfloor\frac{Ds}{2s-r}\right\rfloor\right),
+ \qquad L\le n\le H .
+\]
+Indeed the two inequalities follow by multiplying by positive
+denominators. A nonempty window on the real line can thus select
+an empty list. For \(A=32,O=14\), the totals \(11,12\) yield
+\(4/11,1/2\). Exact measurement \(2/5\) rejects both.
+
+For \(L\le H\), in descending order the retained ranks form the
+half-open interval \([U-H,U-L+1)\). In ascending order they form
+\([L-B,H-B+1)\). For an empty window return no rows.
+Two nonempty blocks \([a,a+h)\), \([b,b+k)\) intersect in a block
+starting at \(\max(a,b)\) with length
+\((\min(a+h,b+k)-\max(a,b))_+\). In the first block the additional
+drop is \((b-a)_+\). This proves order independence and identifies
+the retained original rows, even when the two blocks only touch.
+For \(A=24,O=8\), the fractions are \(0,2/9,2/5\). The two windows
+\([0,1/5]\) and \([1/6,2/5]\) overlap, each selects a row, and their
+intersection selects none. Replacing the two inner endpoints by
+\(2/9\) selects exactly the inventory at \(n=9\).
+
+\section{Checks and boundaries}
+
+The accompanying archive has 240 distinct declarations in 21
+Lean sources. Of these, 201 concern the inventory model and 39
+concern list positions. They include supporting lemmas. The record
+identifies the source by digest and locates each declaration in a
+named report. The two window reconstruction programs check their
+archived inputs, including \(25\,424\) two-window examples in both
+orders. The present edition checks those records without rerunning
+the Lean compiler. The coefficient proof given here is a mathematical
+derivation of the same count.
+
+For an independent finite test run
+\texttt{python3 -I -B check\_inventory.py} in the evidence directory.
+It builds the nonnegative triples directly through \(A=180\).
+It checks \(16\,830\) pairs of totals and reconstructs \(10\,624\)
+positive fibres by the digit map. It also tests \(14\,407\) fraction
+windows through \(A=50\), including exact endpoints and empty
+answers. The accompanying note on shifted indices studies a separate
+shortcut for list selection. The rarefaction paper concerns a
+different inference problem.
+
+\end{document}

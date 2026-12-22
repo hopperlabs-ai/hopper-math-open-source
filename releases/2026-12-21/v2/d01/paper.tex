@@ -1,0 +1,575 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-06.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Distances and counting laws for binary four-cycle tables}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D01}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Distances on four-cycle tables}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Distances and counting laws for binary four-cycle tables}{paper}
+\eyebrow{ALGEBRAIC STATISTICS \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{d_2}
+\newcommand{\ds}{d_0}
+\newcommand{\pair}[2]{\left(#1,#2\right)}
+\newcommand{\ct}[1]{\left[#1\right]}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\word}[1]{\texttt{#1}}
+
+\begin{document}
+\color{ink}
+\discoverytitle{Distances and counting laws for\\ binary four-cycle tables}{Selected formal results and written proofs}{Fix the four two-bit histograms on a cycle and allow a move to replace two words. For tables with \(N\ge 2\) words, the largest finite number of moves is \(N\) if \(4\mid N\) and \(N-1\) otherwise. We obtain the distance by centering eight integral potentials at a median. We count the extremal pairs and their reports, then derive a rational series for every finite distance. For deficit \(j\) from \(N\), the count of ordered pairs has least eventual period four beginning at \(5j+1\). The unnormalized moments of every nonnegative integer order have least quasiperiod \(60\). We also give a limit distribution with an exact upper tail. The metric, extremal distance and extremal pair count have formal proofs. The series and its analytic consequences use the arguments below.}
+
+\section{What the distance measures}
+Write each word as $ABCD$. A report fixes the four tables of joint counts
+on $AC,AD,BC,BD$. Equivalently it records $N$, four single-bit counts and four joint-one counts. A \emph{fibre} consists of all tables with a given report. Labels and bit values are fixed. Repeated words are allowed, and the order of the words is immaterial.
+
+For tables $X,Y$ in one fibre let $\ds(X,Y)$ be the smallest number of words that must be replaced in a single unrestricted step. Let $\dd(X,Y)$ be the shortest length of a path whose steps each replace at most two words while preserving the report. Give disconnected pairs distance $\infty$. For word multiplicities $X_e,Y_e$,
+\[
+\ds(X,Y)=N-\sum_e\min(X_e,Y_e)=\tfrac12\sum_e|Y_e-X_e|.
+\]
+The following chain keeps all four histograms uniform. Each arrow exchanges exactly two words. The distance between the endpoints is four.
+\begin{center}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}c c c c c c c c c@{}}
+\word{0001}&&\word{0000}&&\word{0000}&&\word{0011}&&\word{0100}\\
+\word{0010}&$\to$&\word{0011}&$\to$&\word{0011}&$\to$&\word{0100}&$\to$&\word{0111}\\
+\word{1101}&&\word{1101}&&\word{1100}&&\word{1000}&&\word{1000}\\
+\word{1110}&&\word{1110}&&\word{1111}&&\word{1111}&&\word{1011}\\
+\end{tabular}
+\end{center}
+A step changes at most one of the two unreported joint-one counts on $AB$ and $CD$, and changes it by at most one. Here the first decreases by two and the second increases by two. This proves optimality of the displayed path.
+
+\section{The network and the metric}
+Index four rows by $i=AB$ and four columns by $j=CD$. Put
+$\epsilon_{00}=\epsilon_{11}=1$ and $\epsilon_{01}=\epsilon_{10}=-1$.
+Identify a word with the edge $R_iC_j$ of $K_{4,4}$ and orient it from $R_i$ to $C_j$ when $\epsilon_i\epsilon_j=1$, in reverse otherwise. Each vertex has two incoming and two outgoing edges. This parity orientation appears in Bernstein and O'Neill's signed-bond representation \cite[Prop.~5.1]{bernstein}.
+
+\begin{center}
+\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ccc}
+\colorbox{soft}{\strut Rows \word{00}, \word{11}} & \(\longrightarrow\) &\colorbox{soft}{\strut Columns \word{00}, \word{11}}\\
+\(\uparrow\)&\small\textcolor{quiet}{Four edges per arrow}&\(\downarrow\)\\
+\colorbox{soft}{\strut Columns \word{01}, \word{10}} &\(\longleftarrow\)&\colorbox{soft}{\strut Rows \word{01}, \word{10}}\\
+\end{tabular}\par\smallskip
+{\small A simple directed cycle visits the four classes once or twice.}
+\end{center}
+
+\begin{lemma}[Potential representation]\label{potential}
+Two nonnegative integer tables have the same report exactly when integer potentials $p$ exist with
+\[
+Y_e-X_e=p_u-p_v\qquad(e=u\to v).
+\]
+The potentials are unique up to a common additive integer.
+\end{lemma}
+\begin{proof}
+Set $H_{ij}=\epsilon_i\epsilon_j(Y_{ij}-X_{ij})$. If $i,i'$ differ in one bit and $j,j'$ differ in one bit, the corresponding rectangle is one cell of a reported histogram. Its four cell differences $Y-X$ sum to zero. Flipping either index reverses parity, so
+$H_{ij}-H_{i'j}-H_{ij'}+H_{i'j'}=0$.
+Telescoping along paths in the two binary squares extends this equation to every rectangle. Take
+\[
+p_{R_i}=H_{i,00},\qquad p_{C_j}=H_{00,00}-H_{00,j}.
+\]
+Then $H_{ij}=p_{R_i}-p_{C_j}$. Reversing the calculation gives all histogram equalities. The difference between any two representations is constant on each edge and the graph is connected.
+\end{proof}
+
+A positive unit firing at a vertex consumes one word from each incoming cell and adds one to each outgoing cell. A negative firing reverses the change. These moves are the two diagonals of a binary square at fixed $AB$ or $CD$. To see that they exhaust the nontrivial moves, look at the varying bits in two selected words. The single counts identify which bits vary. If bits vary on both sides of the bipartition, the four reported pairs prescribe agreement or disagreement along a connected graph on those bits. Thus both words are fixed up to exchange. If the varying bits are on one side only, a nontrivial change requires both bits there to vary and gives exactly the diagonal exchange.
+
+\begin{theorem}[Exact distance]\label{metric}
+Call a reported edge deterministic when its bits agree on every word or disagree on every word. Distinct endpoints in a fibre with a deterministic edge have infinite quadratic distance. For a fibre without such an edge and any integer median $m$ of the eight potentials,
+\[
+\boxed{\displaystyle \dd(X,Y)=\min_{c\in\Z}\sum_v |p_v-c|=\sum_v |p_v-m|.}
+\]
+Every finite-distance pair satisfies $\lceil \ds/2\rceil\le\dd\le\ds$.
+\end{theorem}
+
+\begin{proof}
+For a deterministic edge we may relabel or complement a bit to get $B=D$. Deleting $D$ leaves three bits with all three pair margins. The differences alternate in sign along every edge of the binary cube, so they are an integer multiple of the parity vector. A nonzero difference uses at least four words in each direction. Conversely, a difference of $t$ parity blocks can be traversed in $|t|$ four-word steps. Every intermediate count lies between the endpoint counts. Thus the minimum connecting move size for a nonsingleton deterministic fibre is four.
+
+For the remaining fibres, a path records the net number of signed firings at each vertex. This vector differs from $p$ by a common shift, by Lemma~\ref{potential}. Its $\ell^1$ norm bounds path length from below. Pairing the smallest and largest potentials, then the next smallest and largest, shows that a median achieves the minimum.
+
+There is a feasibility issue at empty cells. The sum of edge counts around a directed cycle is invariant, so a cycle with zero sum stays empty throughout every legal path. The potentials are constant on it. For distinct endpoints, an empty simple directed eight-cycle is impossible since it would make all potentials equal. Each simple directed four-cycle uses a pair of opposite-parity rows and a pair of opposite-parity columns. Its edges form one cell of a reported histogram. Two disjoint directed four-cycles would use complementary such pairs, fixing the same bit positions to opposite values in both parts. If both were empty, the corresponding edge would be deterministic.
+
+Consequently any two empty simple cycles intersect and all have one common potential value. When present, that value occurs at least four times and is a median. Choose it for $m$ when executing the path. In the absence of an empty cycle use any median. The numerical formula is independent of this choice.
+
+Let $Z=X$ initially and let $r_v=p_v-m$ be the remaining net changes. Maintain $Y_e=Z_e+r_u-r_v$ on $e=u\to v$. A vertex with $r_v>0$ can fire positively if both incoming cells are positive. If an incoming cell $u\to v$ is empty, feasibility gives $r_u\ge r_v>0$. Following blockers backward must end at a permitted step. Otherwise a positive residual occurs on an empty cycle, impossible because every presently empty cycle was initially empty and we never act at a zero residual. Negative residuals use outgoing blockers and $r_w\le r_v<0$ along $v\to w$. Each permitted step maintains feasibility and removes one unit of residual norm. At norm zero the table is $Y$. This proves the distance formula. The lower inequality follows because a step changes at most two words. The upper inequality follows from the cut calculation below.
+\end{proof}
+
+The proof uses a marked-graph firing argument of the kind in Murata's criterion as presented in \cite[Thm.~1]{comeau} and is related to integer potentials and legal pushes on bounded tensions \cite{felsner}. A tied median can give the right number but an unexecutable net vector. For example, assign potential one to rows with $A=1$ and columns with $C=1$, zero elsewhere. Use its disjoint incoming and outgoing cut tables and add one common word \word{1111}. The common word breaks the forced opposition of $A,C$. The cell $AC=00$ stays empty. Both zero and one are medians, but the shift by one would require a nonzero firing on this empty cycle. Keeping the empty-cycle restriction in the construction is essential.
+
+
+\section{Sharp distances and the endpoint census}
+
+For each integer level $\min p<t\le\max p$ write $S_t=\{v:p_v\ge t\}$.
+For a nonempty proper subset $S$ with $a$ rows and $b$ columns put
+\[
+ w(S)=2(a+b)-ab=\tfrac12|\partial S|,\qquad
+ k(S)=\min(a+b,8-a-b).
+\]
+The boundary uses undirected edges. Both numbers are unchanged on replacing $S$ by its complement. Each edge difference contributes one for each separating level. The median norm similarly counts the smaller side of each level cut. Thus for finite-distance pairs,
+\begin{equation}\label{coarea}
+\ds=\sum_t w(S_t),\qquad \dd=\sum_t k(S_t).
+\end{equation}
+The second identity follows by counting vertices separated from the median at each level. With $a,b$ now taken on the smaller side, $k=a+b\le4$ and $ab\le k^2/4\le k$. Hence $k\le w\le2k$. The first equality $k=w$ for a proper cut requires $a=b=2$. This is a discrete total-variation argument of the kind in \cite{szlam}.
+
+\begin{theorem}[Diameter and extremizers]\label{diameter}
+Let $D_N$ be the largest finite distance across reports for $N\ge2$, and $E_N$ the number of unordered pairs attaining it. Then
+\[
+ D_N=\begin{cases}
+ N & N\equiv0\pmod4,\\
+ N-1&\text{otherwise}.
+ \end{cases}
+\]
+For $N=2,3,4,5$ the respective counts are $8,16,10,240$. For $N\ge6$ the counts are
+\[
+\begin{array}{c|rrrr}
+N\bmod 4&0&1&2&3\\ \hline
+E_N&10&224&144&144 .
+\end{array}
+\]
+At every positive multiple of four the ten pairs belong to a single fibre. Each of its four histograms is uniform.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{coarea} gives $\dd\le\ds\le N$. If $\dd=N$, each level set splits the vertices into two rows and two columns on either side. Such sets are nested and have equal size. They must coincide, so $4$ divides $N$. To attain the bound, take $r$ copies of the four-word example for $N=4r+s$. For $s=1$ append a common word. For $s=2$ append the pair
+\[
+ \{\word{0001},\word{0010}\}\longrightarrow\{\word{0000},\word{0011}\}.
+\]
+For $s=3$ append
+\[
+ \{\word{0001},\word{0010},\word{1100}\}\longrightarrow
+ \{\word{0011},\word{0100},\word{1000}\}.
+\]
+Here the arrows indicate the paired endpoint tables. The increments in the two unreported joint-one counts are $(0,1)$ and $(-1,1)$ respectively. They reinforce the four-word change $(-2,2)$. Each pair preserves all reported histograms and has no deterministic edge, so the increments prove the required lower bounds.
+
+We count the cases $N=4r>0$ geometrically. The single high set $S$ of the potentials has two rows and two columns. The potential gap is $r$, and the endpoints are disjoint. The ordered pair places multiplicity $r$ respectively on each edge entering and leaving $S$. There are $\binom42^2=36$ choices. On either side four index pairs fix one bit and two are diagonals of the binary square. When both chosen pairs fix a bit, the cut forces equality or opposition on those two bits. This excludes $16$ choices. Otherwise suppose the row pair is diagonal, interchanging the two parts if needed. Each column has two crossing edges pointing the same way relative to the cut. The two columns contributing to either table are opposite corners, and their two contributing rows differ in both bits. Every reported two-bit cell therefore has count $r$. The remaining 20 choices give 10 unordered pairs by complementation.
+
+Here is a direct count for the remaining sizes. Put $h=N-\ds$ and let a level's defect be $w-k$. For distance $N-1$, either $h=1$ with only balanced cuts, or $h=0$ and one level has defect one. In the first case $N=4r+1$, $r\ge1$. Each of ten good unordered balanced cores can take any of 16 common words. Each of eight excluded unordered cores needs one of the eight words violating its forced relation. The parity block already realizes all four cells on every other reported edge, so any such word suffices. This gives $160+64=224$.
+
+In the second case the exceptional smaller side has type $(1,0),(1,1),(2,1)$ or $(3,1)$ up to exchange. The third type gives $4\mid N$ and so cannot be extremal here. A $(3,1)$ level cannot coexist with a balanced level because both have size four. This gives only $N=5$ and $32/2=16$ additional pairs. Their support union has ten cells, exceeding a deterministic support's eight. For the remaining types orient the ordered pair uniquely so that the smaller exceptional side is high. For $N=2,3$ it alone gives $8,16$ choices. When balanced levels are present, their common high set can be any of $36$ choices. The exceptional singleton or mixed pair must be contained in that set and has four choices. Nested levels make the contributions on each edge have the same sign whenever nonzero. Thus all edges of the exceptional cut lie in the support union. That cut has a row or column meeting at least three opposite indices, precluding a deterministic edge. Thus there are $36\cdot4=144$ unordered pairs in each case.
+\end{proof}
+
+\begin{corollary}[Reports attaining the diameter]\label{reports}
+For $q\ge1$ and $N=4q+s$, the number of reports supporting an extremal pair is $1,80,72,80$ for $s=0,1,2,3$, respectively. When $s>0$, exactly 64 such reports support just one extremal pair each. The other reports support ten each for $s=1,2$ and five each for $s=3$, except that at $N=5$ the ten become eleven. At $N=2,3$ the extremal pairs all have distinct reports.
+\end{corollary}
+\begin{proof}
+Colour the vertices of a level cut high or low. Each cell of a reported histogram is a directed four-cycle. Its contribution is half the number of colour changes on that cycle. Thus a cell gets one if either of its two row colours or its two column colours differ. If both sides are constant, the contribution is zero for equal colours and two for opposite colours.
+
+Let $U$ be the report with all cells one, $D_w$ the report of a single word, and $T_v$ the report from a singleton high vertex $v$. In each histogram $T_v$ marks the two cells in the stripe selected by the corresponding bit of $v$. The contribution from a high row $i$ and a high column $j$ is $U-D_{\bar i\bar j}$, with bars denoting bitwise complement. One high row $i$ with all columns high except $j$ instead gives $U+D_{\bar i\bar j}$. All these formulas follow by the cycle rule. Any three histograms recover the word in $D_w$ or the vertex in $T_v$. They still exhibit every bit position, and the direction of the stripes identifies the part containing $v$.
+
+Over the uniform base $qU$, the extra word has 16 choices, each admitting ten pairs. At $N=5$ the cut with one high row and three high columns gives one more pair for each of those same reports. For $s=2$ each of eight vertices belongs to exactly ten of the twenty oriented uniform bases by complementation. For $s=3$ each choice of a high row and column belongs to $3\cdot3-2\cdot2=5$ such bases. With no base present the singleton and mixed pair alone give distinct reports.
+
+The other balanced bases fix a bit on each side. A single distinguished histogram has two zeros and two entries $2q$, while the other histograms have all entries $q$. In the extra-word case the common word must fill one zero. For $s=2$ a stripe meets one zero, and for $s=3$ the two high vertices leave just the low-low cell empty. Exactly one zero remains in the entire report, distinguishing this family and identifying the exceptional histogram. The other three histograms recover the extra contribution. Subtraction now recovers the base up to complement. Each such report specifies one unordered pair, since for $s=2,3$ membership of a specified high vertex also recovers the orientation. For $s=1$ there are eight base pairs and eight admissible words. For $s=2$ there are eight base pairs and eight possible vertices. For $s=3$ there are sixteen oriented bases with four choices each. Hence each nonzero residue receives 64 more reports.
+\end{proof}
+
+\section{One series for the entire distribution}
+
+Let $F_{N,d}$ count \emph{ordered} pairs of tables with a common report and finite distance $d$. Include every identity at distance zero. Counting every ordered pair gives greater weight to reports with many tables. Sampling reports uniformly first gives a different distribution.
+
+\begin{theorem}[Distance enumerator]\label{enumerator}
+For a nonempty proper vertex set $S$, define $R_S=x^{w(S)}y^{k(S)}/(1-x^{w(S)}y^{k(S)})$. Let $\mathcal C$ range over strict chains of nonempty proper subsets of the eight vertices, including the empty chain. Then
+\begin{equation}\label{distribution}
+\boxed{\displaystyle
+ F(x,y)=\sum_{N,d\ge0}F_{N,d}x^N y^d
+ =\frac{\displaystyle\sum_{\mathcal C}\prod_{S\in\mathcal C}R_S}{(1-x)^{16}}
+ -\frac{16x^4y^4}{(1-x)^8(1-x^4y^4)}.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Normalize $\min p=0$. Given the signed difference $\Delta_e=p_u-p_v$ of a potential, every ordered pair realizing it has the unique form
+\[
+ X_e=(-\Delta_e)_++Z_e,\qquad
+ Y_e=(\Delta_e)_++Z_e,\qquad Z_e=\min(X_e,Y_e).
+\]
+The disjoint parts have equal mass because the orientation is balanced. Their common mass is the half-variation $\sum_t w(S_t)$. The nonempty superlevel sets form a chain, with a positive integer gap for each distinct set. Conversely such a chain with gaps determines all potentials. Each unit gap gives the monomial $x^w y^k$ by \eqref{coarea}, using the numerical median norm even when the pair is disconnected. Each of the 16 common multiplicities contributes $(1-x)^{-1}$.
+
+It remains to remove distinct disconnected pairs. Each of the four reported edges and each of its two deterministic signs reduces the fibre to a three-bit cube with fixed pair marginals. For each nonzero multiple $t$ of its alternating vector the two disjoint parts have size $4|t|$. Its median norm is $4|t|$ as well. Indeed the forbidden cells force equality of potentials in two complementary blocks with two rows and two columns each, and the difference between blocks has magnitude $|t|$. There are two orientations and eight choices of common word, each with arbitrary multiplicity. A nonzero parity block has full support on each of the other three reported edges, preventing double counting. This gives the stated subtraction.
+\end{proof}
+
+For a single report, let $z_e$ mark the eight sufficient statistics of a word using the monomial whose exponents are its four bits and four products. In the first term replace each overlap factor by $(1-xz_e)^{-1}$ and multiply the monomial for $S$ by $\prod_{e\text{ entering }S}z_e$ before summing its positive powers. Each entering word belongs to the source endpoint. Replace the deterministic correction by the separate eight signed cases, each in two orientations, marking the four parity words and allowing overlap on its eight allowed cells only. Extracting the specified monomial gives the count in the desired report.
+
+\subsection{A recurrence with small state space}
+Let $P_d(x)=\sum_s a_{s,d}x^s$ denote the coefficient of $y^d$ in the chain sum in \eqref{distribution}. A recurrence computes the sum without enumerating tables. Write $G_{ab}$ for the generating function of all remaining levels inside a fixed allowed set of $a$ rows and $b$ columns. An empty tail contributes one. The next set can repeat the current set except that the full eight-vertex set is forbidden. Thus
+\[
+ G_{ab}=1+
+ \sum_{\substack{0\le i\le a,\ 0\le j\le b\\0<i+j<8}}
+ \binom ai\binom bj x^{2(i+j)-ij}y^{\min(i+j,\,8-i-j)}G_{ij}.
+\]
+The desired sum is $G_{44}$. The empty state is trivial, leaving 24 nonempty states including the initial one. Positive powers of $x$ in every summand make the recurrence well-defined.
+
+\begin{corollary}[The fixed-distance polynomial]\label{polynomial}
+For each $d>0$, the polynomial of degree 15 describing $F_{N,d}$ for sufficiently large $N$ holds from $N=\max(0,2d-15)$ onward, sharply on $N\ge0$. On the domain $N\ge d$ its sharp onset is $\max(d,2d-15)$.
+\end{corollary}
+\begin{proof}
+The cut inequalities imply $d\le s\le2d$. Using the convention that a binomial coefficient is zero when its upper entry is below the lower one, we get
+\[
+ F_{N,d}=\sum_{s=d}^{2d}a_{s,d}\binom{N-s+15}{15}
+ -16\,\mathbf{1}_{4\mid d}\binom{N-d+7}{7}.
+\]
+Replace binomials by falling-factorial polynomials. All relevant upper entries are nonnegative in the asserted range, including the second term when $4\mid d$. The top-degree coefficient is $P_d(1)/15!>0$ by the singleton chains.
+
+For $d\ge9$ at $N=2d-16$ only the $s=2d$ term has a negative upper entry. The polynomial differs by $-a_{2d,d}<0$. At $d=8,N=0$ the correction adds $16$, but the 16 singleton or complementary singleton cuts of gap eight, together with 12 pure two-element cuts of gap four, already give $a_{16,8}>16$. The remaining distances start at zero. For distance zero the identity count is $\binom{N+15}{15}$ for all $N$.
+\end{proof}
+
+
+\section{The top of the distance distribution}
+
+\begin{theorem}[Exact stabilization]\label{deficit}
+Fix an integer $j\ge0$. The counts $F_{N,N-j}$ have least eventual period four. Periodicity starts at $5j+1$, sharply. At $5j>0$ there are exactly 32 more ordered pairs than the periodic continuation predicts.
+\end{theorem}
+
+\begin{proof}
+Give each level weight $z^w q^e$, where $e=w-k$ is its contribution to the deficit $j=N-d$. A common word has weight $zq$. Here are all the possible level weights, with the smaller side chosen and its two parts exchangeable.
+\[
+\begin{array}{c|cccccccc}
+ (a,b)&(1,0)&(1,1)&(2,0)&(2,1)&(3,0)&(2,2)&(3,1)&(4,0)\\ \hline
+ k&1&2&2&3&3&4&4&4\\
+ w&2&3&4&4&6&4&5&8\\
+ e&1&1&2&1&3&0&1&4
+\end{array}
+\]
+Only a balanced set of type $(2,2)$ has zero deficit. A strict chain contains at most one such set. Write $U$ for the sum of chain weights avoiding these sets. For a fixed balanced set, let $H$ sum chains of its nonempty proper subsets. Both sums include the empty chain and use arbitrary positive gaps. Above a given balanced set, taking complements and reversing the chain gives the same sum $H$ on the complementary set. Equation~\eqref{distribution} becomes
+\[
+\begin{aligned}
+ \sum_{N,d} F_{N,d} z^N q^{N-d}
+ &= \frac{U}{(1-zq)^{16}}+\frac{z^4}{1-z^4}B(z,q),\\
+ B(z,q)&=\frac{36 H^2}{(1-zq)^{16}}-\frac{16}{(1-zq)^8}.
+\end{aligned}
+\]
+
+At fixed $j$ the first summand has degree at most $5j$ in $z$ since $w\le5e$ there. For $j>0$ equality requires just one set of type $(3,1)$ or $(1,3)$ and gap $j$. There are $32$ choices. All levels in $H$ have $w\le4e$, so $B_j(z)=[q^j]B(z,q)$ has degree at most $4j$. For $N>4j$ the contribution of the second summand is the sum of the coefficients of $B_j$ whose indices are congruent to $N$ modulo four. This proves the stated stabilization and the discrepancy at $5j>0$. At $N=j=0$ one identity replaces the periodic answer 20.
+
+For least period consider the four positive-gap factors
+\[
+ P=\frac{z^2q}{1-z^2q},\qquad Q=\frac{z^3q}{1-z^3q},\qquad
+ R=\frac{z^4q^2}{1-z^4q^2},\qquad S=\frac{z^4q}{1-z^4q}.
+\]
+A chain without a pair has at most one singleton and one triple, with 12 nested choices when it has both. A chain through a pair has four mixed or two unmixed choices, followed independently by two options for a singleton and two for a triple if present. Hence
+\[
+ H=1+4P+4S+12PS+(4Q+2R)(1+2P)(1+2S).
+\]
+At the fourth roots of unity this simplifies to
+\[
+\begin{aligned}
+ H(1,q)&=(1+q)(1+8q+q^2)/(1-q)^3,\\
+ H(-1,q)&=(1+q)(1+q^2)/(1-q)^3,\\
+ H(i,q)&=(1-iq)^3/((1-q^2)(1+iq)).
+\end{aligned}
+\]
+Use these evaluations on $B_j$ only. Define
+\[
+\begin{aligned}
+ A_j&=[q^j]\left(\frac{36(1+q)^2(1+8q+q^2)^2}{(1-q)^{22}}-\frac{16}{(1-q)^8}\right),\\
+ E'_j&=[q^j]\frac{36(1+q^2)^2/(1-q^2)^6-16}{(1-q)^8},\\
+ J_j&=[q^j]\frac{36/(1-q^4)^2-16}{(1-q)^8}.
+\end{aligned}
+\]
+Then $B_j(1)=A_j$, $B_j(-1)=(-1)^j E'_j$ and $B_j(i)=i^j J_j$. Summing $\rho^{-N}B_j(\rho)/4$ over $\rho^4=1$ selects exactly the required coefficients. For $N>5j$ and $d=N-j$ we obtain
+\begin{equation}\label{four}
+ \boxed{\displaystyle F_{N,d}=\frac{A_j+(-1)^d E'_j+2\cos(\pi d/2)J_j}{4}.}
+\end{equation}
+Since $J_j\ge20\binom{j+7}{7}>0$, the classes $d\equiv0,2$ differ. No shift by one, two or three modulo four is a period. Every eventual period must therefore be a multiple of four. The discrepancy at $5j$ rules out an earlier starting point for any such period.
+\end{proof}
+
+For orientation, the columns below are indexed by the residue of the \emph{distance} $d$, with $N>5j$. Entries count ordered pairs.
+\[
+\begin{array}{c|rrr}
+ j&0\pmod4&1,3\pmod4&2\pmod4\\ \hline
+ 0&20&0&0\\
+ 1&448&288&288\\
+ 2&7200&6336&6480\\
+ 3&82176&78624&79776
+\end{array}
+\]
+For example $F_{10,8}=7200+32=7232$, while $F_{14,12}=7200$.
+
+
+\section{The reduced denominator and all moments}
+
+Define $T_m(N)=\sum_{d\ge0}d^m F_{N,d}$ for an integer $m\ge0$, counting $0^0=1$. These are sums, so division by $T_0(N)$ gives the moments for a uniformly sampled finite ordered pair. Write $D=y\partial_y$.
+
+\begin{theorem}[Moment quasipolynomials]\label{moments}
+Put $a=x^2y$, $b=x^3y^2$, $c=x^4y^3$, $u=x^4y^4$, $v=x^5y^4$. In lowest terms over the rationals, the denominator of $F$ with constant term one is
+\begin{equation}\label{reduced}
+ (1-x)^{16}(1-a)^7(1-b)^2(1-c)^2(1-u)(1-v).
+\end{equation}
+For every $m\ge0$, the series $D^mF(x,1)=\sum_N T_m(N)x^N$ has poles only at roots of unity of the following exact orders.
+\[
+\begin{array}{c|ccccc}
+ \text{order of the root}&1&2&3&4&5\\ \hline
+ \text{order of the pole}&23+m&7+m&2+m&3+m&1+m
+\end{array}
+\]
+Thus $T_m$ is a quasipolynomial of degree $22+m$ and least quasiperiod $60$ on all $N\ge0$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Split the chain at size four.}
+Write $R(t)=t/(1-t)$ and
+\[
+ A=R(a),\qquad B=R(b)(1+2A),\qquad
+ C=R(c)(1+3A+A^2+2B).
+\]
+For a fixed set $I$ of size at most three, let $L(I)$ sum all chains with largest set $I$, including a positive gap there. Put $L(\varnothing)=1$. A pure set of size $r$ has $L(I)=A^r$ because each of the $r$ vertices has an independent positive height, at cost $a$ per unit. A mixed pair has weight $B$, and a mixed triple has weight $C$, by summing the smaller sets inside it. Write $H_{ij}$ for the sum of $L(I)$ over proper subsets of a fixed four-set with $i$ rows and $j$ columns. In particular,
+\[
+\begin{aligned}
+ H_{40}&=(1+A)^4-A^4,\\
+ H_{31}&=1+4A+3A^2+3B+A^3+3C,\\
+ H_{22}&=1+4A+2A^2+4B+4C.
+\end{aligned}
+\]
+Let $W$ be the chain numerator in \eqref{distribution}, before the overlap factor. If a chain omits size four, its lower and complemented upper parts have disjoint maximal sets. Otherwise the middle set identifies the two independent parts exactly. Thus
+\begin{equation}\label{split}
+\begin{aligned}
+ W={}&\sum_{\substack{I\cap J=\varnothing\\ |I|,|J|\le3}}L(I)L(J)
+       +2R(a^4)H_{40}^2\\
+    &+32R(v)H_{31}^2+36R(u)H_{22}^2.
+\end{aligned}
+\end{equation}
+The pure middle term uses
+\[
+ R(a^4)H_{40}^2=\frac{a^4(1+a+a^2+a^3)}{(1-a)^7}.
+\]
+All other products have denominator powers at most $6,2,2$ in $1-a,1-b,1-c$ respectively. Including the correction in \eqref{distribution} proves that \eqref{reduced} is a common denominator.
+
+\textbf{The roots $1$ and $-1$.}
+Take $x=\zeta e^{-s}$ near a root $\zeta$, with $y=1$. Each singular positive-gap factor $R(x^wy^k)$ has leading term $1/(ws)$. At $1$ only full chains of seven sets reach order 23 with the overlap factor. At $-1$ the overlap factor is regular and only seven-set chains with all $w$ even reach order seven. Such chains exist, for example by placing all rows before all columns. In either case every top-order coefficient is positive. The correction has smaller order.
+
+\textbf{The remaining roots.}
+Here are explicit noncancellation checks at $y=1$. The common overlap factor is regular and nonzero at all three kinds of roots.
+At a primitive fourth root, $A=-1/2$ and $B=0$, so $C/R(c)$ tends to $-1/4$. Hence $H_{22}/R(c)$ tends to $-1$. Only the balanced middle term reaches order three.
+
+At a primitive fifth root $\zeta$, put $t=\zeta^2$ and $Z=R(\zeta)$. At the root,
+\[
+ B=-(1+A)(1+2A),\qquad C=(1+Z)(1+3A+3A^2).
+\]
+From $1+\zeta+\cdots+\zeta^4=0$,
+\[
+ (1-t)^3H_{31}=1+t+t^2-2t^3+3Z(1-t^3)=-\zeta^3.
+\]
+Thus $32R(v)H_{31}^2$ gives a simple pole.
+
+At a primitive third root $\zeta$, put $Z=R(\zeta)$. Now $A=-1-Z$ and $Z^2+Z+1/3=0$. The factor $B$ has a simple pole and $C/B$ tends to $2Z$. The ratios $H_{31}/B,H_{22}/B$ tend respectively to $3(1+2Z),4(1+2Z)$. In the disjoint sum in \eqref{split}, the terms that can have order two are
+\[
+ 144B^2+576BC+432C^2.
+\]
+There are 16 possible first mixed pairs, each allowing nine mixed pairs and 18 mixed triples on its complement. A first mixed triple has 48 choices and allows nine mixed triples. Counting the two orders for unlike types gives the displayed coefficients. Consequently
+\[
+\begin{aligned}
+ \lim W/B^2
+ &=144+1152Z+1728Z^2+(288A+576Z)(1+2Z)^2\\
+ &=-336(1+2Z)\ne0.
+\end{aligned}
+\]
+The disconnected correction is regular at primitive third and fifth roots, and has order one at primitive fourth roots. This proves the pole list for $m=0$.
+
+\textbf{Minimality in two variables.}
+The factors $1-a,1-b,1-c,1-v$ are irreducible. A unimodular change of Laurent variables takes the monomial of each primitive exponent vector to one coordinate. Since the binomials have constant term one, passing back to polynomials creates no monomial factors. Primitive third, fourth and fifth roots at $y=1$ force the full powers of $1-b,1-c,1-v$. Only the pure middle term can have order seven at a generic point of $a=1$, and the numerator there gives $2\cdot4$. On any component $xy=\lambda$ with $\lambda^4=1$, take the restriction of $(1-u)F$ and then let $x$ tend to zero. The three quantities $A,B,C$ tend to zero, so the limit is $36-16=20$. Finally $F(x,0)=(1-x)^{-16}$. Thus every factor in \eqref{reduced} is necessary.
+
+\textbf{All powers of the distance.}
+Consider a product having $r$ singular denominator factors at a root, counted with multiplicity. Write $\ell_i=k_i/w_i$ for their slopes. Acting by $D^m$ increases the pole order by at most $m$. At the highest possible order the original leading coefficient is multiplied by
+\[
+ m!\,h_m(\ell_1,\dots,\ell_r),\qquad
+ h_m(\ell_1,\ldots,\ell_r)=\sum_{\substack{j_i\ge0\\\sum j_i=m}}\prod_i\ell_i^{j_i}.
+\]
+Indeed with $y=e^z$ the singular parts are $(w_i s-k_i z)^{-1}$, and extracting $z^m$ gives the identity. At $1,-1$ apply this term by term to the top chains above, using slope zero for overlap factors. Their contributions remain positive. At primitive third, fourth and fifth roots use \eqref{reduced}. The singular slopes are respectively $(2/3,2/3)$, $(3/4,3/4,1)$ and $(4/5)$. The numerator is nonzero there by the base case, so no highest term cancels. No new root can enter upon differentiation.
+
+Every summand of \eqref{distribution} remains proper in $x$ after differentiation and specialization. The gap factors and their derivatives stay bounded at infinity and each overlap factor decays. Partial fractions therefore give a quasipolynomial on all nonnegative indices. A quasipolynomial of period $p$ can have poles only at $p$th roots of unity, by summing each residue class separately. Conversely all listed roots are sixtieth roots, giving least period $\operatorname{lcm}(1,2,3,4,5)=60$.
+\end{proof}
+
+
+\section{Typical distances and their upper tail}
+
+For a permutation $\pi$ of the eight vertices, let $w_i,k_i$ be the weights of its first $i$ vertices for $1\le i\le7$. Use
+\[
+  W_\pi=\prod_{i=1}^7 w_i^{-1},\qquad
+  c_m=m!\sum_{\pi}W_\pi h_m(k_1/w_1,\ldots,k_7/w_7).
+\]
+
+\begin{theorem}[Centering and limit law]\label{limits}
+For fixed $m\ge0$ one has
+\[
+ T_m(N)= c_m\frac{(N+8)^{22+m}}{(22+m)!}+O(N^{20+m}).
+\]
+For a finite ordered pair sampled uniformly at size $N$, identities included,
+\[
+ \mathbb E[\dd]=\frac{21917}{109020}(N+8)+O(N^{-1}).
+\]
+The random fraction $\dd/N$ converges in distribution to a variable $Z$ in $[0,1]$. Its upper tail is exactly
+\begin{equation}\label{tail}
+ \Pr(Z>1-\varepsilon)=\frac{24000}{79}\varepsilon^{22},
+ \qquad 0\le\varepsilon\le1/5.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textbf{Centering.}
+Write $F^*=W/(1-x)^{16}$ before removing the disconnected pairs. Sort the potentials in decreasing order, placing tied labels in increasing order, and normalize the last value to zero. A gap is mandatory precisely at each descent of the permutation. This gives the standard permutation expansion of a partition enumerator \cite{feray},
+\[
+ F^*(x,y)=\frac{1}{(1-x)^{16}}\sum_{\pi}
+ \frac{\prod_{i:\pi_i>\pi_{i+1}} x^{w_i}y^{k_i}}
+ {\prod_{i=1}^7(1-x^{w_i}y^{k_i})}.
+\]
+Inverting both variables swaps mandatory and optional gaps and contributes sign $(-1)^7$. Reversing $\pi$ exchanges ascents with descents while complementing each prefix, which preserves both weights. Hence
+\[
+ F^*(1/x,1/y)=-x^{16}F^*(x,y).
+\]
+For $U_m(x)=(D^mF^*)(x,1)$ this means $U_m(1/x)=(-1)^{m+1}x^{16}U_m(x)$. The Laurent expansion of $e^{-8s} U_m(e^{-s})$ at zero therefore has parity $m+1$. Its top pole is $c_m s^{-23-m}$ by the full chains in Theorem~\ref{moments}. The next power is absent.
+
+For each integer $r\ge0$,
+\[
+ \sum_{N\ge0}(N+8)^r e^{-(N+8)s}
+ =(-\partial_s)^r \frac{e^{-8s}}{1-e^{-s}}
+ =r!s^{-r-1}+O(1).
+\]
+The part of the coefficient quasipolynomial from the pole at one is thus a polynomial in $N+8$ with only powers of parity $m$, before the subtraction. The correction has pole order at most $9+m$ at one. All remaining poles of the finite count have order at most $7+m$. This proves the centered estimate.
+
+\textbf{Small formulas for the constants.}
+Summing $c_m t^m/m!$ replaces each weight $w_i^{-1}$ by $(w_i-t k_i)^{-1}$. Define
+\[
+\begin{aligned}
+ G(t)&=((2-t)(3-2t)(4-3t))^{-1},\\
+ H(t)&=((2-t)(4-2t)(4-3t))^{-1},\\
+ I(t)&=((2-t)(4-2t)(6-3t))^{-1}.
+\end{aligned}
+\]
+These are the three possible products through size three. The first has a mixed pair, the second has a pure pair and mixed triple, and the last a pure triple. For a fixed middle four-set the sums over its 24 orders are
+\[
+ f_{22}=16G+8H,\qquad f_{31}=12G+6H+6I,\qquad f_{40}=24I.
+\]
+For instance in type $(3,1)$ the lone opposite vertex occurs among the first two positions in 12 orders, third in six and last in six. Reversing the outside order makes the two halves independent and of the same type. Thus
+\[
+ \sum_{m\ge0} c_m\frac{t^m}{m!}
+ =\frac{36 f_{22}^2}{4-4t}+\frac{32 f_{31}^2}{5-4t}+\frac{2 f_{40}^2}{8-4t}.
+\]
+At zero the value is $237/20$ and the first derivative is $21917/400$. The quotient of the first two centered estimates now gives the mean.
+
+\textbf{The limiting distribution.}
+Choose $\pi$ with probability $W_\pi/c_0$. Independently, take a uniform point $U$ in the simplex of 23 nonnegative coordinates summing to one, and put
+\[
+ Z=\sum_{i=1}^7(k_i/w_i)U_i.
+\]
+The other 16 coordinates represent common words. By successive integration, a monomial with exponents $j_i$ of sum $m$ has simplex average $22!\prod_i j_i!/(22+m)!$. The multinomial theorem gives
+$\mathbb E[Z^m]=22! c_m/((22+m)! c_0)$.
+These are the limiting moments of $\dd/N$. Polynomial approximation on $[0,1]$ then gives convergence in distribution.
+
+Only a balanced middle set gives slope one. Every other slope is at most $4/5$. For such a balanced flag, eliminate the middle coordinate of $U$ using the sum constraint. The upper-tail condition becomes a simplex inequality on the other 22 coordinates with coefficients $1-k_i/w_i$ for the remaining six cuts and one for each overlap. For $\varepsilon\le1/5$ this smaller simplex already satisfies the original sum bound. Its volume fraction is
+\[
+ \varepsilon^{22}\prod_{i\ne4}\frac{w_i}{w_i-k_i},
+\]
+where $i$ ranges over the seven cut positions. On multiplying by $W_\pi$ the factor becomes $1/(4\prod_{i\ne4}(w_i-k_i))$. On each side of a fixed balanced middle set, 16 orders have a mixed first pair, contributing one each, and eight have a pure first pair, contributing one half each. Singletons and mixed triples cost one unit of deficit. Summing over the 36 balanced middle sets gives
+$36(16+8/2)^2/(4c_0)=24000/79$.
+This proves \eqref{tail}.
+\end{proof}
+
+The probability in \eqref{tail} refers to a limit at fixed $\varepsilon$. It need not approximate counts at a fixed integer deficit near the boundary. Those counts have the exact arithmetic behavior in Theorem~\ref{deficit}.
+
+
+\section{Scope, precedence and verification}
+
+\subsection{Which ingredients are established?}
+The binary model and its Markov bases have a substantial literature \cite{develin}. The obstruction to quadratic connectivity on the four-cycle is already explained by the quartic analysis and prime decomposition in \cite{kahle}. We use that classification as a rediscovery control. The signed complete bipartite representation, marked-graph firing, and the permutation expansion also have predecessors \cite{bernstein,comeau,felsner,feray}. A particularly close precursor is the height-section distance for domino tilings on closed surfaces in \cite{tiling}, including minimization over additive constants. The median principle itself has a precedent in that work. General fibre-distance bounds also appear in \cite{windisch}. The contribution to assess here is the complete finite metric in table coordinates together with its endpoint counts, refined series, exact periods and limiting law. No priority claim has been settled.
+
+There is an exact overlap in the case $N=4$ with uniform $AC$ and $BD$ histograms. Make each of the eight cells of those two histograms a square face of the potential graph. Each word is an edge on one face of each kind. Orient the $AC$ boundaries along the arrows and the $BD$ boundaries against them. Each vertex link is a four-cycle, since fixing either bit on the other side gives the two alternating pairings of its indices. This is a connected closed orientable surface with $8-16+8=0$, hence a torus. The two face types give a checkerboard. Choosing one word at every face is precisely a domino tiling, and each allowed exchange is a flip at a vertex. The two other reported margins are preserved by every flip. The orientation and checkerboard trivialize the height sign system. Theorem 4.1 of \cite{tiling} uses vanishing homology of the difference and identical ladders for connectivity, both necessary for the connected pairs considered here. In the height convention with increments $1$ and $-3$, the difference of two heights changes along an edge by four times the occupancy difference, up to sign. The difference of the two height sections therefore agrees with $\pm4p$ up to a common additive constant. The factor $1/4$ in the flip metric cancels the scale factor four. Thus the connected distance here agrees with the earlier tiling metric. Larger multiplicities correspond instead to integer edge weights with prescribed incident totals on the dual graph.
+
+There is a useful integral interpretation of the two additional margins. Orient each dual edge from its $AC$ cell to its $BD$ cell. Differences preserving both margins are integer circulations. Map a circulation to its $AD$ and $BC$ joint-one differences. All single-bit counts are already fixed. The kernel therefore consists of all four-margin differences, exactly the integer span of the oriented boundaries of the \emph{dual} faces indexed by $AB$ or $CD$. Indeed these signed boundaries are the unit firing vectors up to orientation, so the assertion follows from Lemma~\ref{potential}. The map is onto. Fixing $B=C=0$ and taking the signed difference of the two diagonals in the $(A,D)$ square gives one unit in the first coordinate only. Fixing $A=D=0$ gives a unit in the other. Thus the two remaining joint counts are independent integral coordinates on the quotient by face boundaries, the first homology group of this torus. This linear statement alone does not guarantee a nonnegative path.
+
+Even the leading coefficient in the fixed-distance polynomial has a known geometric interpretation. Number the eight vertices cyclically in any order. Send a potential modulo constants to its successive cyclic differences. This identifies integer potentials modulo integer shifts with the lattice of sum-zero integer vectors. The image of the real unit $\ell^1$ ball is the convex hull of the signed edge vectors of the eight-cycle. For an integer class a real minimum of the norm can be achieved by an integer median. Therefore $P_d(1)$ counts lattice points entering the $d$th dilate of that symmetric edge polytope for the first time. Its univariate count follows from \cite{ohsugi}. Our refinement keeps the extra size variable, the common words and the removal of disconnected pairs. Weighted lattice-point counts are discussed more generally in \cite{bajo}.
+
+\subsection{What was checked?}
+The two finite searches start from labelled word multisets and build adjacency by actual overlap of at least $N-2$ words within a report. Both run breadth-first searches. The first also compares every pair through $N=8$ with the median formula. The second groups by a single margin to save memory and covers $4\le N\le10$. On shared sizes they agree. In the table, pairs are unordered, distinct, and include unreachable pairs. The last column counts pairs at the largest \emph{finite} distance.
+\[
+\begin{array}{r|r r r r r}
+ N&\text{tables}&\text{pairs}&\text{unreachable}&D_N&E_N\\ \hline
+ 2&136&8&0&1&8\\
+ 3&816&144&0&2&16\\
+ 4&3\,876&1\,458&8&4&10\\
+ 5&15\,504&10\,672&64&4&240\\
+ 6&54\,264&62\,656&288&5&144\\
+ 7&170\,544&312\,272&960&6&144\\
+ 8&490\,314&1\,368\,557&2\,648&8&10\\
+ 9&1\,307\,504&5\,400\,144&6\,400&8&224\\
+ 10&3\,268\,760&19\,509\,056&14\,016&9&144
+\end{array}
+\]
+Across sizes, with no duplication from the overlapping checks, this accounts for 26,664,967 pairs. To compare with $F$, double each positive-distance bin and insert the identity term once.
+
+A second check computes the recurrence through size 120 by integer arithmetic. A third sums 40,320 tie-broken permutations, grouped into ten multisets of cut weights, using exact polynomial operations. It finds a reduced numerator with 269 nonzero terms and separate degrees 45 in $x$ and 25 in $y$. The two methods agree on the reduced total and first-moment series. Both depend on the same mathematical model and carry the same correction term. The two breadth-first searches test those inputs independently on the specified finite range.
+
+The archived Lean 4.35.0 package proves the reachability criterion and the minimum in Theorem~\ref{metric} for all nonnegative integer endpoint tables. The declarations \texttt{K22Metric.reachable}, \texttt{K22Metric.metric} and \texttt{K22Metric.exactDistance} give the criterion, the formula for every median and the equivalence for a prescribed minimum. The predicate permits an idle step. A deterministic fibre therefore has no path between distinct endpoints, even though an endpoint may be left unchanged. The declarations \texttt{K22Diameter.overlapBounds} and \texttt{K22Diameter.sharpDiameter} establish the bounds in terms of overlap and the exact maximum, including attainment for every $N\ge 2$. For every positive multiple of four, \texttt{K22Equality.tenPairs}, \texttt{K22Equality.twentyOrdered} and \texttt{K22Equality.uniqueReport} check the endpoint classification and its unique report. For every $N\ge2$, \texttt{K22Classification.allSizes} bounds all finite distances, gives a duplicate-free label list of the stated length, realizes each label by a sharp pair, and shows that each sharp pair has exactly one representing label up to exchange.
+
+The namespace \texttt{K22ReportSummary} collects the results for individual reports. Its theorem \texttt{reportBijection} identifies the list for each report with the actual pairs up to exchange. The theorem \texttt{diameterReports} proves Corollary~\ref{reports}. The reduction uses the populations from two to eleven. Above seven, a cell in the encoded report has the form $qa+b$ with $b\in\{0,1\}$ and $q\ge2$. Equality can therefore be tested at $q=2$. An independent enumeration of level cuts checks the multiplicities for $2\le N\le16$.
+
+The seventeen original modules produced 363 named axiom reports, including one definition. The four later modules added 61. Only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} occur. Both the default Lean kernel and the independent Rust checker Nanoda accepted two exports. The first includes seven selected roots through the all-size theorem. The second also includes the report counts and the bijection. In separate controls, replacing the all-size proof or the report-count proof by its own type caused Nanoda to reject the altered export. The generating series, periods and limit law rely on the written arguments here.
+
+\subsection{Open checks}
+An independent referee should examine the specialization from signed bonds to legal table moves, the uniqueness of the deterministic subtraction and the order-three pole calculation. A separate question is whether related margin models admit similarly explicit metric and counting formulas. Changing the reported edges, the available moves or the sampling of reports can change the answer.
+
+\subsection*{Reproduction}
+Run \texttt{node verify.mjs} in \texttt{evidence} and compare with \texttt{verified.json}. This compares the recorded distance and series data and exercises two negative controls. It does not recompute every stored breadth-first search. The full source and export record for the formal results of D01--D03 is in the shared \texttt{Verification/D01-D03} directory.
+
+\disclosure
+\begin{thebibliography}{99}
+\bibitem{develin} M. Develin and S. Sullivant. \href{https://arxiv.org/abs/math/0308280}{\emph{Markov bases of binary graph models}}. The binary graph model and generators.
+
+\bibitem{kahle} T. Kahle, J. Rauh and S. Sullivant. \href{https://arxiv.org/pdf/1201.2591\#page=17}{\emph{Positive margins and primary decomposition}}. Lemma 5.5 and Theorem 5.6.
+
+\bibitem{bernstein} D. I. Bernstein and C. O'Neill. \href{https://arxiv.org/pdf/1704.09018\#page=10}{\emph{Unimodular hierarchical models and their Graver bases}}. Proposition 5.1.
+
+\bibitem{comeau} M. A. Comeau and K. Thulasiraman. \href{https://www.cs.ou.edu/~thulasi/misc/Marked_directed_graphs.pdf}{\emph{Algorithms on marked directed graphs}}. Canadian Electrical Engineering Journal 9 (1984), 72--79.
+
+\bibitem{felsner} S. Felsner and K. Knauer. \href{https://arxiv.org/pdf/0807.1217\#page=8}{\emph{ULD-lattices and delta-bonds}}. Vertex pushes, Lemma 9.
+
+\bibitem{szlam} A. Szlam and X. Bresson. \href{https://icml.cc/Conferences/2010/papers/233.pdf\#page=3}{\emph{Total variation and Cheeger cuts}}. Theorem 2.3.
+
+\bibitem{feray} V. Féray and V. Reiner. \href{https://arxiv.org/pdf/1106.6235\#page=7}{\emph{P-partitions revisited}}. Propositions 2.4 and 2.5.
+
+\bibitem{ohsugi} H. Ohsugi and A. Tsuchiya. \href{https://arxiv.org/pdf/1906.04719\#page=12}{\emph{The $h^*$-polynomials of locally anti-blocking lattice polytopes and their $\gamma$-positivity}}. Proposition 4.7.
+
+\bibitem{bajo} E. Bajo, R. Davis, J. A. De Loera, A. Garber, S. Garzón Mora, K. Jochemko and J. Yu. \href{https://arxiv.org/abs/2303.09614}{\emph{Weighted Ehrhart theory. Extending Stanley's nonnegativity theorem}}. General perspective on polynomial weights.
+
+\bibitem{tiling} N. C. Saldanha, C. Tomei, M. A. Casarin Jr. and D. Romualdo. \href{https://link.springer.com/content/pdf/10.1007/BF02570703.pdf\#page=19}{\emph{Spaces of domino tilings}}. Theorem 4.1 and proof, pp. 225--227.
+
+\bibitem{windisch} C. Stanley and T. Windisch. \href{https://arxiv.org/pdf/1605.08386\#page=5}{\emph{Heat-bath random walks with Markov bases}}. Propositions 3.7 and 3.8.
+\end{thebibliography}
+\end{document}

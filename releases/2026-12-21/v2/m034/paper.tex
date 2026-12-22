@@ -1,0 +1,338 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-03.md for review status.
+\newcommand{\ArticleTitle}{Small planar graphs that force large changes in binary tables}
+\newcommand{\RunningTitle}{Small planar obstructions}
+\newcommand{\SeriesLabel}{ALGEBRAIC STATISTICS  /  FINITE PLANAR EXAMPLES}
+\newcommand{\ArticleStatus}{Working companion to the planar and three-row studies. The grid claims are finite lower bounds.}
+\newcommand{\ArticleAbstract}{The octahedral graph has an eight-row binary marginal fibre consisting of exactly two tables with disjoint supports. Together with the five-vertex computations of Develin and Sullivant, this identifies six as the smallest number of vertices of a planar graph with Markov width greater than six. A second construction gives width at least twelve on each of the \(3\times8\), \(4\times7\) and \(5\times5\) grids. The key is a missing pair count whose two possible values force different row types. Explicit layouts and a short integer enumeration give additional bounds on three smaller grids.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{AI-ASSISTED DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad Working referee edition, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip
+ \noindent{\sffamily\small\color{Dim}\textbf{Status.} \ArticleStatus\par}
+ \ruleline}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\cell}[2]{\begingroup\setlength{\fboxsep}{0pt}\colorbox{#1}{\makebox[15pt]{\rule[-4pt]{0pt}{15pt}\sffamily\bfseries #2}}\endgroup\kern1pt}
+\newcommand{\num}[1]{c(#1)}
+\newcommand{\grid}[2]{G_{#1,#2}}
+\newcommand{\width}{\mu}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\section{Reports and moves}
+
+A binary table on a graph \(G\) is a multiset of words \(x\in\{0,1\}^{V(G)}\). For an expression \(f\) in a row write \(c(f)\) for its sum over the table, including multiplicity. The report specifies the row count \(N\), all singleton counts \(c(x_i)\) and the pair counts \(c(x_ix_j)\) on the edges. This is equivalent to specifying every edge's two-by-two table and the singleton counts at isolated vertices.
+
+A fibre consists of all tables with one report. Replacing \(k\) rows by \(k\) others with the same report gives a move of degree at most \(k\). The Markov width \(\width(G)\) is the least degree bound connecting every fibre. This is the row description of the invariant of Develin and Sullivant \cite[Theorem 1.2 and Definition 1.5]{ds}. Let \(\grid{a}{b}\) be the rectangular grid with nearest-neighbour edges and \(a\) rows of \(b\) vertices.
+
+\begin{theorem}\label{main}
+The octahedron \(K_{2,2,2}\) has Markov width at least eight. Six vertices are necessary and sufficient for a planar graph to have width greater than six. The following lower bounds hold on rectangular grids.
+\[
+\begin{array}{c|rrrrrr}
+ (a,b)&(3,6)&(3,8)&(4,4)&(4,6)&(4,7)&(5,5)\\\hline
+ \width(\grid{a}{b})\ge&8&12&8&10&12&12
+\end{array}
+\]
+Each bound holds also for a larger rectangle containing the specified one.
+\end{theorem}
+
+These examples address small dimensions of the grid problem in \cite[Problem 2.6]{ds}. They give exact degrees for specific fibres. The width of an entire graph can exceed the largest degree exhibited by a chosen family of reports.
+
+\section{Two elementary reductions}
+
+\begin{lemma}\label{disconnect}
+In a fibre of \(N\) rows, join two tables when they share at least one row. The resulting graph is disconnected if and only if this fibre requires degree \(N\).
+\end{lemma}
+\begin{proof}
+A move of smaller degree leaves a row unchanged. Conversely a common row can be left in place while all other rows are replaced. Any two tables are joined by one move of degree at most \(N\).
+\end{proof}
+
+To move a report to a grid, label its cells by the variables. Each label must occupy a nonempty connected region. Use that variable at every cell of its region. On an internal edge, the singleton counts and the pair count are identical, forcing the endpoint bits to agree in every row. A contact of two regions records the corresponding pair count. This gives a row-preserving bijection of fibres if the variable graph has exactly the contacts of the layout. It allows the same label pair to touch several times. Unused cells outside a rectangle can be forced to zero by singleton counts.
+
+\plate{\textbf{A point about extra contacts.} A new pair measurement can destroy an obstruction by retaining just one of the two needed tables. We specify \emph{all} contacts in each layout and exhibit both sides of a disconnection with those measurements imposed. No monotonicity under unrestricted edge deletion is used.}
+
+\section{An octahedron in sixteen cells}
+
+Take the graph on labels \(0,\ldots,5\) missing just the pairs \(03,14,25\). It is the octahedron, planar as a four-cycle with one apex inside and one outside, each joined to the cycle. In the layout below adjacent cells with equal numbers carry copies of one variable. Every other adjacency is among the twelve listed pairs, and every listed pair occurs.
+
+\begin{center}
+\begin{tabular}{@{}c@{}}\cell{Aqua}{0}\cell{Rose}{2}\cell{Rose}{2}\cell{Wheat}{1}\\[1pt]\cell{Aqua}{0}\cell{Line}{4}\cell{Mint}{3}\cell{Wheat}{1}\\[1pt]\cell{Aqua}{0}\cell{Line}{4}\cell{Aqua}{5}\cell{Wheat}{1}\\[1pt]\cell{Aqua}{0}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Aqua}{0}\\[3pt]\(\mathbf{4\times4}\)\end{tabular}
+\qquad
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Label&0&1&2&3&4&5\\
+Count&4&4&4&4&1&4\\\midrule
+Pair&01&02&04&05&12&13\\
+Count&2&3&0&3&2&2\\
+Pair&15&23&24&34&35&45\\
+Count&2&2&1&0&3&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}
+For \(N=8\) this report has exactly two tables, with no row in common.
+\end{proposition}
+\begin{proof}
+Write \(a=x_0,\ t=x_1,\ b=x_2,\ c'=x_3,\ d=x_4,\ e=x_5\). Temporarily ignore \(t\). The unique row with \(d=1\) has
+\((a,b,c',e)=(0,1,0,1)\), by the four incident pair counts. In the seven remaining rows view each bit as a set of rows. Then \(b,e\subseteq a\), \(e\subseteq c'\), and
+\[
+  |a|=|c'|=4,\qquad |b|=|e|=3,\qquad |b\cap c'|=2.
+\]
+It follows that \(|b\cap e|\ge2\) by containment in \(a\), and \(|b\cap e|\le2\) by containment of \(e\) in \(c'\). Thus \(a=b\cup e\), and all patterns ignoring \(t\) are fixed.
+
+\begin{center}
+\begin{tabular}{@{}c r r@{}}
+\toprule
+\((a,b,c',d,e)\)& Multiplicity & Copies with \(t=1\)\\\midrule
+\(00000\)&2&\(2-2\alpha\)\\
+\(00100\)&1&\(\alpha\)\\
+\(01011\)&1&\(\alpha\)\\
+\(10101\)&1&\(\alpha\)\\
+\(11000\)&1&\(\alpha\)\\
+\(11101\)&2&\(2-2\alpha\)\\\bottomrule
+\end{tabular}
+\end{center}
+
+For the last column, set \(\alpha\) to the number of selected copies of \(01011\). Each of \(a,b,c',e\) occurs twice among the four selected rows. Comparing the counts on \(a\) and \(b\) first gives \(\alpha\) selected copies of \(10101\). Comparing \(a\) and \(e\) gives the same for \(11000\). The counts on \(a,c'\) and the total give the remaining entries. Both integers \(0,1\) are feasible for \(\alpha\). Changing \(\alpha\) reverses the bit \(t\) on every available pattern, so no row is shared.
+\end{proof}
+
+Lemma~\ref{disconnect} gives the bound eight for the octahedron and its \(4\times4\) layout. Develin and Sullivant's clique decomposition and table of irreducible graphs through five vertices \cite[Theorem 2.2 and the table on p.~7]{ds} show that the only graph of order at most five with width greater than six is \(K_5\). It is nonplanar. This proves the minimum-order assertion, independently of whether the octahedron admits more difficult reports.
+
+\section{One twelve-row report on three rectangles}
+
+In each layout in Figure~\ref{fig:grids}, labels \(0,\ldots,8\) have singleton counts \(6,6,6,6,3,8,8,8,8\) respectively. The full list of contacts and the desired counts are
+\[
+\begin{array}{c|rrrrrrrrrr}
+ ij&02&03&05&06&07&08&12&13&14&15\\\hline
+ c(x_ix_j)&3&3&6&6&2&2&3&3&0&4\\[3pt]
+ ij&16&17&18&23&24&34&35&56&67&78\\\hline
+ c(x_ix_j)&4&4&4&3&0&3&5&6&4&6 .
+\end{array}
+\]
+
+\begin{figure}[htbp]\centering
+\begin{tabular}{@{}c@{}}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Wheat}{1}\\[1pt]\cell{Rose}{2}\cell{Line}{4}\cell{Mint}{3}\cell{Mint}{3}\cell{Aqua}{5}\cell{Wheat}{6}\cell{Rose}{7}\cell{Mint}{8}\\[1pt]\cell{Rose}{2}\cell{Rose}{2}\cell{Rose}{2}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Aqua}{0}\\[3pt]\(\mathbf{3\times8}\)\end{tabular}
+\quad
+\begin{tabular}{@{}c@{}}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Wheat}{1}\\[1pt]\cell{Rose}{2}\cell{Line}{4}\cell{Mint}{3}\cell{Aqua}{5}\cell{Wheat}{6}\cell{Rose}{7}\cell{Mint}{8}\\[1pt]\cell{Rose}{2}\cell{Mint}{3}\cell{Mint}{3}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Mint}{8}\\[1pt]\cell{Rose}{2}\cell{Rose}{2}\cell{Rose}{2}\cell{Rose}{2}\cell{Aqua}{0}\cell{Mint}{8}\cell{Mint}{8}\\[3pt]\(\mathbf{4\times7}\)\end{tabular}
+\quad
+\begin{tabular}{@{}c@{}}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Rose}{2}\\[1pt]\cell{Aqua}{0}\cell{Aqua}{5}\cell{Aqua}{5}\cell{Mint}{3}\cell{Rose}{2}\\[1pt]\cell{Aqua}{0}\cell{Wheat}{6}\cell{Wheat}{1}\cell{Mint}{3}\cell{Rose}{2}\\[1pt]\cell{Aqua}{0}\cell{Rose}{7}\cell{Wheat}{1}\cell{Line}{4}\cell{Rose}{2}\\[1pt]\cell{Mint}{8}\cell{Mint}{8}\cell{Wheat}{1}\cell{Rose}{2}\cell{Rose}{2}\\[3pt]\(\mathbf{5\times5}\)\end{tabular}
+\caption{Each region is connected. All three layouts have the same twenty distinct contacts. Numerals determine the regions.}\label{fig:grids}
+\end{figure}
+
+Write \(u=x_0\), \(v=x_1\) and \(L=c(uv)\). No contact measures \(L\). The other contacts will force \(L\in\{2,4\}\). Table~\ref{two} shows that both values are possible, including the two contacts \(35,67\) that are unnecessary for the exclusion argument.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{@{}cr@{\qquad\qquad}cr@{}}
+\toprule
+\multicolumn{2}{c}{\(L=2\)}&\multicolumn{2}{c}{\(L=4\)}\\
+Row & Copies & Row & Copies\\\midrule
+\code{000110011}&1&\code{000111011}&2\\
+\code{001000011}&1&\code{001000111}&2\\
+\code{010000111}&2&\code{010000011}&1\\
+\code{011101011}&2&\code{011100011}&1\\
+\code{100111101}&1&\code{100111100}&1\\
+\code{100111110}&1&\code{101001100}&1\\
+\code{101001101}&1&\code{110001101}&1\\
+\code{101001110}&1&\code{110001110}&1\\
+\code{110001100}&1&\code{111101101}&1\\
+\code{111101100}&1&\code{111101110}&1\\
+\bottomrule
+\end{tabular}
+\caption{Two realizations, with bits in increasing order of the labels. Each produces every reported count by direct summation.}\label{two}
+\end{table}
+
+\begin{proposition}\label{jump}
+Every table on one of these layouts has \(L=2\) or \(4\). Tables with different values of \(L\) have disjoint supports.
+\end{proposition}
+\begin{proof}
+All pairs on labels \(1,2,3,4\) occur. Substituting the counts gives
+\[
+                 c\big((v+x_2-x_3+2x_4-1)^2\big)=0 .
+\]
+Thus the expression being squared vanishes on every row. Multiplying by \(u\) and summing gives
+\[
+             L=c(u)-c(ux_2)+c(ux_3)-2c(ux_4)=6-2c(ux_4).
+\]
+In particular \(L\) is even, although \(ux_4\) is also unmeasured.
+
+Define the two row statistics
+\[
+                   A=2-x_5-x_6,\qquad B=2-x_7-x_8 .
+\]
+The counts on \(05,06\) make \(A=0\) when \(u=1\), and those on \(07,08\) make \(B=0\) when \(u=0\). Exactly six rows have \(x_5=x_6=1\), already accounted for by the six rows of \(u=1\). Likewise the six rows of \(u=0\) exhaust \(x_7=x_8=1\). Thus \(A\) is one or two on \(u=0\), and \(B\) one or two on \(u=1\).
+
+The report gives \(c(vB)=4\). This sum is made up of \(L\) terms of size one or two, so \(2\le L\le4\). The parity test excludes three. For \(L=2\), every one of those terms is two. For \(L=4\), every one is one. Since \(c(B)=8\), the other \(u=1\) rows have the opposite forced value. On \(u=0\) use \(c(vA)=4\), \(c(A)=8\) and \(c((1-u)v)=6-L\). In summary,
+\[
+ \begin{array}{c|c|cc}
+  (u,v)&\text{active statistic}&L=2&L=4\\\hline
+  (0,0)&A&2&1\\
+  (0,1)&A&1&2\\
+  (1,0)&B&1&2\\
+  (1,1)&B&2&1
+ \end{array}
+\]
+Each individual row identifies its value of \(L\), proving disjointness.
+\end{proof}
+
+A path from the left table in Table~\ref{two} to the right one must change \(L\). That move replaces all twelve rows, proving the three claimed bounds. This argument does not require a census of the full fibre.
+
+\section{Two smaller certificates}
+
+The final two layouts have the following assignments. As before, all edges between different labels are measured.
+\begin{center}
+\begin{tabular}{@{}c@{}}\cell{Line}{4}\cell{Line}{4}\cell{Line}{4}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Wheat}{1}\\[1pt]\cell{Aqua}{0}\cell{Wheat}{6}\cell{Aqua}{5}\cell{Aqua}{5}\cell{Rose}{2}\cell{Mint}{3}\\[1pt]\cell{Aqua}{0}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Mint}{3}\\[3pt]\(\mathbf{3\times6}\)\end{tabular}
+\qquad\qquad
+\begin{tabular}{@{}c@{}}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Aqua}{5}\cell{Aqua}{5}\cell{Aqua}{5}\\[1pt]\cell{Rose}{2}\cell{Line}{4}\cell{Wheat}{1}\cell{Wheat}{1}\cell{Rose}{7}\cell{Aqua}{5}\\[1pt]\cell{Rose}{2}\cell{Mint}{3}\cell{Mint}{3}\cell{Wheat}{6}\cell{Wheat}{6}\cell{Aqua}{5}\\[1pt]\cell{Rose}{2}\cell{Rose}{2}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Aqua}{0}\cell{Aqua}{5}\\[3pt]\(\mathbf{4\times6}\)\end{tabular}
+\end{center}
+For \(3\times6\), use eight rows and singleton counts \(6,4,4,4,3,5,6\). For \(4\times6\), use ten rows and counts \(3,5,3,4,3,5,5,5\). Here are their pair counts.
+\[
+\begin{array}{c|rrrrrrr}
+ 3\times6&02&03&04&05&06&12&13\\\hline
+ &2&2&2&4&4&2&2\\
+ &14&15&23&25&45&46&56\\\hline
+ &1&3&2&3&1&1&5
+\end{array}
+\quad
+\begin{array}{c|rrrrrrrrr}
+ 4\times6&02&03&05&06&12&13&14&15&16\\\hline
+ &2&1&0&3&1&1&0&3&2\\
+ &17&23&24&34&36&56&57&67&\\\hline
+ &3&1&0&3&2&2&3&1&
+\end{array}
+\]
+We give the short exhaustive recurrence. Process the variables in a specified order. At the start the only partial table has \(N\) copies of the empty word. Given multiplicities \(m_w\) on the previous words and a new variable \(j\), take each integer list \(0\le a_w\le m_w\) satisfying
+\[
+           \sum_w a_w=c(x_j), \qquad
+           \sum_{w:\,x_i(w)=1} a_w=c(x_i x_j)
+\]
+for every already processed neighbour \(i\). The new multiplicities of \(w0,w1\) are \(m_w-a_w,a_w\). Every extension determines its predecessor and this list uniquely. Induction gives an exhaustive enumeration with no duplication.
+
+The intermediate counts are so small that all stages can be checked without optimization. The component sizes refer to the common-row graph of Lemma~\ref{disconnect}.
+\begin{center}
+\small
+\begin{tabular}{@{}l l l c@{}}
+\toprule
+Grid & Order & Partial tables after each variable & Components\\\midrule
+\(3\times6\)&\code{4560123}&\(1,1,1,1,2,2,2\)&\(1,1\)\\
+\(4\times6\)&\code{12340567}&\(1,1,2,1,2,4,2,3\)&\(1,2\)\\
+\(4\times4\)&\code{402351}&\(1,1,1,2,1,2\)&\(1,1\)\\
+Figure~\ref{fig:grids}&\code{123405678}&\(1,1,4,1,4,2,2,6,6\)&\(3,3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For additional detail, Table~\ref{last} gives every final table in the two smaller calculations. In each row the first table of its group has no word in common with any other table in that group. This proves the remaining bounds of Theorem~\ref{main}.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+Grid & Table as a multiset of words\\\midrule
+\(3\times6\)& \code{0011001 0011111 1000011 1000100 1101011 1101100}\\
+& \(2\cdot\)\code{1110011}\\[3pt]
+& \code{0111001 0111111} \(2\cdot\)\code{1001100} \(2\cdot\)\code{1010011} \(2\cdot\)\code{1100011}\\\midrule
+\(4\times6\)& \code{00011000 00011001 00011110 00100110} \(3\cdot\)\code{01000101}\\
+& \code{10100011 11000010 11110010}\\[3pt]
+& \(2\cdot\)\code{00011101} \(2\cdot\)\code{01000001} \code{01000100 01000110}\\
+& \code{01110111 10011010} \(2\cdot\)\code{10100010}\\[3pt]
+& \(2\cdot\)\code{00011101} \(2\cdot\)\code{01000001} \code{01000100 01000111}\\
+& \code{01110110 10011010} \(2\cdot\)\code{10100010}\\\bottomrule
+\end{tabular}
+\caption{All tables, with repeated words preceded by their multiplicity. Each new table is separated by extra vertical space.}\label{last}
+\end{table}
+
+\subsection{Reproduction and scope}
+
+Run \texttt{python3 -IB check.py} to regenerate \texttt{check.json}. The standard-library checker verifies all label regions are connected, constructs the contact graphs directly from the layouts and runs the recurrence for all six rectangles. It recounts all margins and components on the resulting full tables. A deliberately disconnected layout is rejected as a control.
+
+Larger rectangles inherit these finite bounds by the zero extension in Section~2. The independent asymptotic arguments for three-row and taller grids in the companion studies require additional constructions. A single rectangle, however large the degree of its example, supplies only a constant lower bound on larger rectangles.
+
+\begin{thebibliography}{9}
+\bibitem{ds}
+M.~Develin and S.~Sullivant,
+\href{https://arxiv.org/abs/math/0308280}{Markov bases of binary graph models},
+\emph{Annals of Combinatorics} \textbf{7} (2003), 441--466.
+Page and theorem locators refer to the \href{https://arxiv.org/pdf/math/0308280}{arXiv manuscript}.
+\end{thebibliography}
+
+\end{document}

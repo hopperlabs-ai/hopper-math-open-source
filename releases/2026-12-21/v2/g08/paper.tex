@@ -1,0 +1,577 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-13.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Cyclic determinants, Fermat characters and the root torsor},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont CORRESPONDENCES\quad / \quad \textbf{G08}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Cyclic determinants, Fermat characters and the root torsor}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Cyclic determinants, Fermat characters and the root torsor\par}
+\separator
+\kicker{Abstract}
+For a cyclic cover with effective branching, we compare the determinant of a faithful eigenspace with the associated Fermat character. A local intersection calculation fixes the sign and the scalar. A symmetric incidence removes the tensor factorial from the integral construction. We describe the choices above the exceptional Abel fibre by a root torsor, compute the sign independently and construct correspondences in both directions on the covering Jacobian. Part III uses an explicit sextic curve on an auxiliary surface to obtain the saturated Weil plane over \(\mathbb Z[1/6]\) in a nonsplit family.
+\kicker{Scope of the result}
+The inverse identities are on the stated Betti summands, with the denominators in each assertion displayed explicitly. They do not assert equality of composed cycles in a Chow group. A field of definition for a chosen root is additional information. The comparison transports algebraicity only when the source class is already known to be algebraic. The sextic construction gives a source class in one specific family.
+\kicker{A point to check}
+The normalization has two independent aspects. Changing a lift acts by a root of unity, which changes the phase of an eigenvector. Replacing the ordered Cartesian product by its symmetric quotient changes the degree of an incidence map. The second calculation must be carried out before descending coefficients. A choice of phase cannot remove a factorial denominator.
+\separator
+{\small\sffamily\hyperlink{entry50}{Part I · An exact comparison between a cyclic determinant and a Fermat character}\par}
+{\small\sffamily\hyperlink{entry84}{Part II · The root torsor and integral correspondences on the Jacobian}\par}
+{\small\sffamily\hyperlink{entry109}{Part III · An explicit determinant cycle in the nonsplit sextic family}\par}
+
+\clearpage
+\hypertarget{entry50}{}
+\section{Part I · An exact comparison between a cyclic determinant and a Fermat character}
+For a branched cyclic cover of a curve we compute the scalar of the determinant correspondence, including its sign. On Betti lattices it is an isomorphism after inverting the cover degree. A symmetric incidence realizes the comparison by algebraic cycles with no factorial in the denominators, including when the rank is much larger than the cover degree. The additional phase and correspondence note (Part II) supplies a second sign computation, the dependence on the choice of lift and formulas in both directions on the Jacobian.
+
+The quotient and exceptional Abel fiber go back to \href{https://www.numdam.org/item/CM_1988__65_1_3_0.pdf\#page=10}{Schoen, §2}. We use the determinant construction of \href{https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Abelian-covers-Gale-correspondences-and-the-Hodge-conjecture-for-powers-October-6-2026/paper.pdf}{OpenAI, Lemma 3.4, pp. 10--14} and the reduction to inertia exponents of \href{https://rstation.ai/problems/hodge_conjecture/papers/66}{rStation 66, Lemma 2.1}. We give the parts needed for the stronger lattice assertion, including the local nonproper calculation of the pairing. All varieties are over the complex numbers. No claim of historical priority or formal verification is made.
+
+\subsection{1. Notation and theorem}
+
+Let \(q:C\to B\) be a connected cyclic cover of smooth projective curves of degree \(l>1\), with deck group \(\Delta\). Let \(g=g(B)\). Write \(D=t_1+\cdots+t_v\) for the reduced branch divisor, with \(v\ge2\). Use a faithful character \(\chi\) and the convention \(\delta^*\alpha=\chi(\delta)\alpha\) on an eigenvector. Identify \(\Delta\) with \(\mu_l\) using \(\chi\). The positive meridians have deck displacements \(\zeta_l^{c_i}\), \(0<c_i<l\), \(\sum c_i=0\bmod l\). Put
+\fitmath{M=\operatorname{lcm}_i\operatorname{ord}(\zeta_l^{c_i}),\qquad
+ a_i=Mc_i/l,\qquad d=v-2,\qquad n=2g+d.}
+ Here \(M\mid l\) and \(1\le a_i<M\). Let \(F\subset\mathbb P^{v-1}\) be the Fermat hypersurface \(\sum u_i^M=0\) of dimension \(d\). For \(d=0\) this means its \(M\) points. Let \(\eta(\mathbf z)=\prod z_i^{a_i}\) on \(\Gamma=(\mu_M)^v/\mu_M\). This is well-defined since \(\sum a_i=0\bmod M\). Both \(\chi\) and \(\eta\) are nontrivial.
+
+Take \(R=\mathbb Z[\zeta_l,1/l]\), and let
+\fitmath{V_\chi=H^1(C,R)_\chi,\qquad
+ D_\chi=\bigwedge_R^n V_\chi,\qquad
+ L_\eta=H^d(F,R)_\eta .}
+ These are projective modules of ranks \(n,1,1\). For \(V_\chi\) use the Euler characteristic on the punctured base. Its coefficient sheaf has rank one and no invariant at any puncture, with zero degree-zero and degree-two cohomology. For \(L_\eta\) the rank also follows below. The pairing on \(D_\chi\times D_{\bar\chi}\) is the determinant of the \textbf{unscaled} cup pairing on \(C\). The one on \(L_\eta\times L_{\bar\eta}\) is ordinary middle cup on \(F\). We compare numerical pairings, suppressing Tate generators.
+
+\textbf{Theorem.} After choosing one lift as in §2 there is an \(R\)-isomorphism
+\fitmath{P_\chi:D_\chi\longrightarrow L_\eta(-g)}
+ induced on these character spaces by algebraic correspondences. For the inverse character use the same geometric lift. Then
+\fitmath{\boxed{\displaystyle
+ \int_F P_\chi(a)P_{\bar\chi}(b)
+       =(-1)^{\binom d2}\frac{M^{v-1}}{l^n}\,
+                       \det\langle a,b\rangle_C .}               \qquad(1)}
+ Here the right-hand notation means the induced determinant pairing of the two exterior vectors. For \(M=l\) the multiplier is \((-1)^{\binom d2}l^{1-2g}\). This is a unit of \(R\). No prime dividing \(n!\) has to be inverted solely on account of the alternation.
+
+The conclusion is on the indicated character components, with correspondences acting on Betti cohomology. It does not assert a Chow-motive equality or identify different rational Galois orbits when \(M<l\). Changing the lift by a deck element changes the comparison by a phase and its inverse on the paired line. See the companion (Part II) for an intrinsic formulation. The case \(n=0\) has \(g=0,v=2,M=l\). The empty exterior power is the unit and \(P_\chi\) sends \(1\) to the character function on the \(l\) points with chosen initial value one. Its opposite pairing is \(l\), as in (1). In the following take \(n>0\).
+
+\subsection{2. Finite quotients and the lift}
+
+Let \(X=C^n\), \(S=\operatorname{Sym}^n B\), and
+\fitmath{N=\ker(\Delta^n\rtimes S_n\longrightarrow\Delta),\qquad
+ (\delta_i,\sigma)\longmapsto\prod_i\delta_i .}
+ Write \(Q:X\to Z=X/N\) and \(\pi:Z\to S\) for the finite quotients. The order of \(N\) is \(n!l^{n-1}\). With fraction field coefficients \(Q^*\) identifies \(H^n(Z)_\chi\) with the unnormalized alternation of \(D_\chi\) in \(H^n(X)\). Indeed each separate deck factor must have character \(\chi\), so all slots are of degree one. Geometric permutations have the Koszul signs. Define
+\fitmath{\operatorname{Alt}(v_1\wedge\cdots\wedge v_n)
+    =\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)
+                     v_{\sigma(1)}\otimes\cdots\otimes v_{\sigma(n)} .}
+ Over \(R\) this embeds the exterior lattice as the whole alternating submodule, as is checked in a basis locally. Even over 2-adic localizations repeated entries vanish by torsion freeness. Thus \(Q^*\) defines an \(R\)-map
+\fitmath{J_\chi:H^n(Z,R)_\chi\longrightarrow D_\chi
+              \quad\text{by}\quad Q^*=\operatorname{Alt}J_\chi . \qquad(2)}
+ Its integral surjectivity will follow from the pairing. We have not taken \(S_n\)-invariants as an exact functor over \(R\).
+
+Let \(U=\operatorname{Sym}^n(B-D)\subset S\). Over \(U\), the map \(\pi\) is a \(\Delta\)-torsor, including at diagonals. In small disjoint disks about the support, choose sheet labels. The total product is the single remaining label after taking the quotient, and unordered points in each disk have their usual symmetric coordinates. At a divisor meeting a branch point the stabilizer of a lift contains a nontrivial inertia element on one sheet, excluding the character. Finite pushforward and the \(l\)-unit projector show that
+\fitmath{H^j(Z,R)_\chi=H_c^j(U,\mathcal L_\chi)}
+ for the rank-one character sheaf of functions on the torsor, extended by zero. Products of opposite sheaves use pointwise multiplication of the functions, producing a single invariant value on the base. A meridian in the base acts on the functions by the inverse of the corresponding sheet displacement.
+
+Consider the Abel map \(S\to\operatorname{Pic}^n B\). The exceptional point is \(L_0=\omega_B(D)\). The evaluations at the \(v\) marks are independent on every other Abel fiber by Serre duality, since \(\omega_B(D)L^{-1}\) is then nontrivial of degree zero. Thus the open fiber for \(L\ne L_0\), when there is one, is \(\mathbb A^{g-1}\times(\mathbb C^\times)^{v-1}\). Its Kummer sheaf is nontrivial on a circle factor, and the difference of that monodromy from one is a unit. Indeed \(z-1\in R^\times\) for each nonidentity \(l\)-th root \(z\). This last fact follows by taking the product of \(1-z\) over all such roots. The circle cochain complex is contractible. The fiber has zero cohomology with these coefficients both with and without compact supports.
+
+For clarity, one obtains the Kummer equation on linear systems by taking the norm of the cyclic root along the universal divisor. In the presentation \(L_{\rm cov}^l\simeq\mathcal O_B(\sum c_i t_i)\), the norm of the defining section has divisor \(\sum c_i H_i\), with \(H_i\) the hyperplane of divisors through \(t_i\). The statement follows also from the product of root coordinates in the local polynomial of an unordered cluster. Thus the character system is given by the product of the evaluation coordinates to powers \(c_i\), up to a unit and an \(l\)-th power in local frames. This works for repeated marks in an effective divisor. If two evaluation hyperplanes coincide, combine their multiplicities.
+
+On the fiber \(L_0\) take the residue map
+\fitmath{H^0(\omega_B(D))\longrightarrow W=\{(w_1,\dots,w_v)\in\mathbb C^v:
+                                         \sum w_i=0\}.}
+ It is onto, with kernel \(G=H^0(\omega_B)\). The open fiber is an affine bundle of rank \(g\) over \(D_0=\{[w]\in\mathbb P W:\prod w_i\ne0\}\). Its character system is pulled back from a rank-one Kummer sheaf \(\mathcal K_\chi\) there. For \(v=2\), \(D_0\) is one point. Vanishing over all other fibers and the compact-support base change theorem, followed by affine integration, give
+\fitmath{H^n(Z,R)_\chi \xrightarrow[\text{restriction}]{\ \sim\ }
+ H_c^n(U_{L_0},\mathcal L_\chi)
+ \xrightarrow[\text{fiber integral}]{\ \sim\ }
+ H_c^d(D_0,\mathcal K_\chi)(-g).                           \qquad(3)}
+ The same argument applies in every degree.
+
+On \(F^\circ=\{\prod u_i\ne0\}\) the map \(s:[u]\mapsto[u_i^M]\) is the \(\Gamma\)-cover of \(D_0\) of degree \(M^{v-1}\). On the projective bundle \(p:Y\to F\) of lines of residue in the tautological \(s^*\mathcal O_{\mathbb P W}(-1)\), the map to \(|L_0|\) is a morphism. After a splitting it is the bundle of lines in \(G\otimes\mathcal O_F\oplus\mathcal O_F(-M)\). On its open affine part over \(F^\circ\) the product torsor has a section, since the Kummer root is given up to a constant by \(\prod u_i^{a_i}\) in homogeneous frames. Make one compatible choice across all components using this formula. It defines a lift \(f:Y\to Z\). Indeed the rational map over \(|L_0|\) extends by normality of \(Y\) and finiteness over the base. The lift transforms by \(\eta\) on its sheet label. The phase note (Part II) describes the constant, including for disconnected fibers.
+
+Since \(|\Gamma|\) is a unit, pullback and evaluation using this lift identify \(H_c^d(D_0,\mathcal K_\chi)\) with \(H_c^d(F^\circ,R)_\eta\). The complement has zero \(\eta\)-part. Stratify by the coordinates that vanish and use a coordinate scaling acting trivially on a stratum with nontrivial character. Hence the latter group is \(L_\eta\). The composite in (3) with this identification is
+\fitmath{B_\chi=p_* f^*:H^n(Z,R)_\chi\ \simeq\ L_\eta(-g).
+                                                                    \qquad(4)}
+ Indeed on the open set this is restriction followed by integration on affine fibers. The input extends by zero, so integrating its pullback on the projective bundle gives the same operation. This argument avoids inferring integral injectivity from a rational weight filtration. The target is torsion free since the integral cohomology of a smooth hypersurface is torsion free by weak Lefschetz and duality. Its rank is one by (2) over the fraction field. Its pairing with the inverse character is perfect by Poincaré duality and the unit-order projector.
+
+\subsection{3. A local sign calculation}
+
+We compute the pairing on \(H_c^n(U,\mathcal L_\chi)\) under (3), with the single-valued opposite-character multiplication on the base. The answer is \((-1)^g\) times the pairing on \(D_0\). The restriction to one fiber by itself does not commute with integration in these complementary dimensions.
+
+Work first on a small analytic ball of the Picard base centered at \(L_0\). The evaluation map of the bundle of sections of rank \(g+v-1\) has corank one at the center. Use evaluations \(w_2,\ldots,w_v\) as coordinates on a quotient, and \(x_1,\ldots,x_g\) on the kernel of these evaluations. The remaining evaluation has the expression
+\fitmath{w_1=-\sum_{i=2}^v A_i w_i+\sum_{j=1}^g b_j x_j ,
+                 \qquad A_i(0)=1,\quad b_j(0)=0 .}
+ The \(b_j\) are local parameters. Indeed the derivative of evaluation on its central kernel \(H^0(\omega_B)\), modulo the image in the evaluation target, is the obstruction to lifting a section of \(L_0(-D)\) in the direction \(\xi\in H^1(\mathcal O_B)\). The cokernel identifies with \(H^1(\omega_B)\) by the evaluation sequence. The obstruction is \(\xi\cup s\), obtained by differentiating the transition functions of \(L(-D)\) against the section \(s\). This is the perfect Serre pairing. In genus zero there are no parameters.
+
+Absorb the units \(A_i\) and use \(w_1=1\). The open family near the exceptional fiber has equation
+\fitmath{1+\sum_{i=2}^{v}w_i=t\cdot x,\qquad
+     t,x\in\mathbb C^g,\qquad w\in(\mathbb C^\times)^{v-1},     \qquad(5)}
+ with \(t=(b_j)\) restricted to an open ball. Its coefficient sheaves are pulled back from the \(w\)-torus. Indeed after homogenizing, the norm section divided by the indicated evaluation monomial is nowhere vanishing and comes from the parameter ball, since the sections have the same fiber degree and divisor. The units have roots there. Choose the dual trivializations compatibly. Extending first from the ball to the original space and then, separately, from the ball to all \(t\) in (5) gives isomorphisms on compactly supported cohomology. Each map agrees with the same restriction to \(t=0\) by acyclicity off zero. Open extension preserves the integrals of products. We may therefore compute on the full affine model.
+
+Here is a finite-dimensional way of doing that computation. Over \(\mathbb P^g\) replace \(t\) by a vector in \(L^{\oplus g}\) and \(x\) by one in \((L^\vee)^{\oplus g}\), with \(L=\mathcal O(1)\), and keep (5). Write \(u=c_1(L)\). Along the closed inclusion \(i:\{t=0\}\hookrightarrow\mathcal U\) in this model the source is the \(x\)-bundle over \(\mathbb P^g\times D_0\), and the normal is the \(t\)-bundle. The complement is an affine bundle over the nonzero \(t\)-bundle times the full \(w\)-torus. Consequently it has zero cohomology with either support condition, by the nontrivial torus character. Thus restriction on compact supports and Gysin pushforward on ordinary cohomology give isomorphisms
+\fitmath{\begin{aligned}
+ H_c^n(\mathcal U)&\xrightarrow{i^*}H_c^n(\{t=0\})
+                  \simeq H_c^d(\mathbb P^g\times D_0),\\
+ H^d(\mathbb P^g\times D_0)&\simeq H^d(\{t=0\})
+                   \xrightarrow{i_*} H^n(\mathcal U).
+ \end{aligned}}
+ Coefficients here are the displayed local systems. Take a compact class restricting to the \(x\)-Thom class times \(a\) from \(H_c^d(D_0,\mathcal K_\chi)\). Write its ordinary image as \(i_* b\). Restrict both expressions to \(x=t=0\) in ordinary cohomology. The first gives \((-u)^g\operatorname{can}(a)\), the second \(u^g b\) by self-intersection. Taking the coefficient of \(u^g\) gives
+\fitmath{b|_{\text{one base point}}=(-1)^g\operatorname{can}(a).}
+ The symbol \(\operatorname{can}\) forgets supports. All restrictions to the chosen fiber commute with the Thom and Gysin maps by transversality. In that single fiber the compact class with prescribed \(a\) is unique. Pair its ordinary image with the compact class from the opposite character with value \(a'\) on \(D_0\). The projection formula and integration of the \(x\)-Thom class give
+\fitmath{\int_U\alpha\,\alpha'=(-1)^g\int_{D_0} a\,a'. \qquad(6)}
+ Every Thom degree used here is even. For \(g=0\) the calculation says the identity. The companion gives an alternative calculation by the self-intersections of planes in a family of quadrics.
+
+\subsection{4. Normalizations and the integral lattice}
+
+For \(z,z'\) on \(Z\) in the paired character spaces, write \(a,a'\) for (3) without the Tate notation. Pullback on the Fermat cover gives
+\fitmath{\int_F B_\chi(z)\,B_{\bar\chi}(z')=M^{v-1}\int_{D_0} a\,a'.}
+ Pullback of the two classes to \(X\) gives \(n!l^n\) times the base integral on \(U\). The factor \(l^n\) counts all ordered deck labels, since the product of opposite character values is a single base value. The generic degree of the ordering map is \(n!\). These assertions follow by integration of compact classes, or the projection formula for the finite maps using their fundamental classes. On the other hand the Künneth sign in pairing two degree-one tensors is \((-1)^{\binom n2}\), whence
+\fitmath{\int_X Q^*z\,Q^*z'=(-1)^{\binom n2} n!\,
+                             \det\langle J_\chi z,J_{\bar\chi}z'\rangle_C .}
+ Combining these equalities with (6) and cancelling \(n!\) as a scalar in a characteristic-zero domain gives (1) with \(P_\chi=B_\chi J_\chi^{-1}\) over the fraction field, since \(\binom n2+g\equiv\binom d2\bmod2\).
+
+Now (4) and the perfect Fermat pairing show that \(J_\chi,J_{\bar\chi}\) identify the two source lattices with perfectly paired sublattices of \(D_\chi,D_{\bar\chi}\). The latter are themselves paired integrally and perfectly by the unit-order projector on \(C\). Locally at each prime the two valuations of the indices are nonnegative and have sum zero, so both vanish. This proves the asserted isomorphism over \(R\). The argument has made no division of an integral cycle by \(n!\).
+
+\subsection{5. From Betti comparison to a correspondence}
+
+For clarity we specify the cycle relevant to the integral transfer. Put \(S_C=\operatorname{Sym}^n C\). Use the finite incidence
+\fitmath{Y\times_Z S_C\longrightarrow Y,}
+ taking its cycle of dominating components with generic multiplicities, and push it to \(F\times J(C)\) using \(p\) and Abel addition. For the pushforward cycle \(I_f\) take \(l^{-1}\sum_{\delta\in\Delta}\chi(\delta)^{-1}I_{\delta f}\), retaining the desired sheet character under ordinary pullback. This gives a cycle with \(R\) coefficients. On degree \(n\) of the Jacobian its transpose is \(l^{n-1}P_\chi\) on \(D_\chi\), and zero on the other exterior summands. To see this over the fraction field, go first to the ordered incidence. The map of the ordered cycle to the symmetric one has degree \(n!\) generically. Generic divisors are reduced and away from \(D\), since \(\omega_B(D)\) has degree at least \(2g\) and is generated, and the residue map covers the linear system. Averaging over \(\ker(\Delta^n\to\Delta)\) and the sheet labels retains exactly the component with every slot in \(V_\chi\). In the pullback by addition this component is \(\operatorname{Alt}\) on the exterior factor. Terms with omitted or repeated slots disappear as a nontrivial character is required on each curve factor. The ordered incidence then gives \(|N|\) times (4) by (2) and the projection formula. The symmetric cycle accounts geometrically for the factor \(n!\). The Betti identity extends over \(R\) by torsion freeness.
+
+Dually the forward incidence realizes the entire determinant \textbf{homology} line on \(J(C)\) from the dual Fermat line over \(R\). On the Jacobian this is a class in \(H^{2g(C)-n}\). The companion also gives a degree-\(n\) cohomology construction. These statements do not require a claim about the algebraicity of arbitrary Fermat classes. When the relevant tensor of source lines has an algebraic generator, they give algebraic cycles on the corresponding product of Jacobians.
+
+\subsection{6. Étale comparison used separately}
+
+Suppose the nontrivial cyclic cover is unramified. Now \(n=2g-2\). The rank-zero case contributes the unit. For \(g\ge2\), the torsor on \(\operatorname{Sym}^n B\) is pulled back under Abel from a torsor on \(\operatorname{Pic}^n B\), since the total deck displacement of a moving divisor is its class in \(H_1(B)\) evaluated by the character. All fibers are \(\mathbb P^{g-2}\) except for \(\mathbb P^{g-1}=|\omega_B|\). Let \(\xi\) be the Chern class of the divisor of unordered divisors through a fixed point of \(B\). On each fiber it restricts to the hyperplane class, as follows from the universal divisor line bundle even when the point is a base point. The powers \(1,\ldots,\xi^{g-2}\) give the constant pieces of the proper direct image by their restrictions to every fiber. More precisely the map from the sum of the corresponding shifted constant sheaves is an isomorphism on these cohomology sheaves by proper base change. Its cone has just the top cohomology of the exceptional fiber in degree \(n\), supported at \(\omega_B\). Tensoring with the nontrivial character sheaf on the Picard torus kills the cohomology of every constant piece, by the circle argument. Hence restriction to the exceptional fiber identifies \(H^n(Z,R)_\chi\) with the character line on \(l\) copies of \(\mathbb P^{g-1}\), evaluated by integration.
+
+The self-intersection of one copy is \((-1)^{g-1}\). Indeed the normal of \(|\omega_B|\) in \(\operatorname{Sym}^n B\) is the kernel of \(\mathcal O^g\to\mathcal O(1)\), with map given by pairing a first order Picard deformation with the canonical section parametrized by the point of the fiber. This follows by the same section-lifting obstruction as in §3, or by the long exact sequence of the universal effective divisor. Different copies are disjoint. Consequently the character-projected fiber classes give a perfect pairing on the two \(R\)-lines, with multiplier a unit. Formula (2) and the same \(n!\)-cancellation, now using \(\deg Q=n!l^{n-1}\), identify these lines integrally with the two exterior determinants. In particular if one measures both characters on the same single sheet, the product of these two values is \(l^{-n}\) times the unscaled determinant pairing. The factor \(l\) from the sum over sheets cancels the remaining odd power in the degree, and \((-1)^{g-1}=(-1)^{\binom n2}\). The symmetric incidence over the copies of \(\mathbb P^{g-1}\) gives the corresponding determinant homology cycles from points. A trivial character after taking a quotient is handled by the fundamental class of the quotient Jacobian.
+
+\subsection{Scope}
+
+The calculation compares free Betti lattices away from the deck primes. It does not assert saturation at those primes. A Tate source over a coefficient field still needs an algebraic cycle with the claimed divisibility to yield an integral result. Part II gives the two-way comparison. Part III constructs a source class for one nonsplit sextic family.
+
+\clearpage
+\hypertarget{entry84}{}
+\section{Part II · The root torsor and integral correspondences on the Jacobian}
+This companion to An exact comparison between a cyclic determinant and a Fermat character (Part I) treats a cyclic cover with at least two effective branch points. It describes the choice of a lift to the exceptional Abel fiber, checks the local intersection sign using quadrics, and constructs two algebraic correspondences on the Jacobian. Both correspondences use coefficients in \(\mathbf Z[1/l]\) after summing conjugate characters. Their actions on the indicated Betti summands are inverse. The proof makes no assertion about a Chow identity between the composed cycles.
+
+\subsection{1. Conventions and the result}
+
+Let \(q\colon C\to B\) be a connected cyclic cover of smooth projective complex curves with deck group \(\Delta\) of order \(l\ge 2\). Fix a faithful character \(\chi\) identifying \(\Delta\) with \(\mu_l\). The action on cohomology is ordinary pullback. Write \(D=\sum_{i=1}^v t_i\) for the reduced branch divisor. Positive meridians have images \(\zeta_l^{c_i}\) under \(\chi\), where \(0<c_i<l\) and \(\sum_i c_i=lm\). Put
+
+
+\fitmath{g=g(B),\qquad d=v-2,\qquad n=2g+d,\qquad
+M=\operatorname{lcm}_i\frac{l}{\gcd(l,c_i)},\qquad b_i=\frac{Mc_i}{l}.}
+
+
+Thus \(M\mid l\), \(0<b_i<M\) and \(\sum b_i=Mm\). Assume \(n>0\) until the last section. Use the coefficient rings \(R_0=\mathbf Z[1/l]\), \(R=R_0[\zeta_l]\) and the fraction field \(E=\mathbf Q(\zeta_l)\). All cohomology is Betti cohomology. The cup integrals below use complex orientation and the ordinary trace, with Tate factors understood.
+
+Set \(J=\operatorname{Jac}(C)\), \(V_\chi=H^1(C,R)_\chi\) and \(D_\chi=\bigwedge^n_R V_\chi\). The rank of \(V_\chi\) is \(n\). Abel pullback identifies \(H^1(J,R)\) with \(H^1(C,R)\), so \(D_\chi\) lies in \(H^n(J,R)\). For \(a=\bigwedge a_i\in D_\chi\) and \(b=\bigwedge b_i'\in D_{\chi^{-1}}\) use the determinant pairing
+
+
+\fitmath{B_D(a,b)=\det\left(\int_C a_i\smile b_j'\right)_{i,j=1}^n.}
+
+
+This specification matters even when the Jacobian admits several polarizations. The pairing used here comes from the curve.
+
+Let \(F=F_M^d\) be the hypersurface \(\sum u_i^M=0\) in \(\mathbf P^{v-1}\). The group \(G=\mu_M^v/\mu_M\) acts by coordinate multiplication. Its character \(\eta(\epsilon)=\prod_i\epsilon_i^{b_i}\) has order \(M\). We view its values inside \(\mu_l\). For \(d=0\) take the reduced set of \(M\) points and its nontrivial \(\eta\)-part in degree zero.
+
+Section 2 constructs a finite \(\Delta\)-torsor \(S\). Sections 4 and 5 give an isomorphism
+
+
+\fitmath{\Theta_\chi\colon D_\chi \xrightarrow{\ \sim\ }
+H^d(S\times F,R)_{\chi,\eta}(-g).}
+
+
+The two subscripts refer to the independent actions on \(S\) and on \(F\). A single choice of \(r\in S\) gives the comparison with \(F\) by evaluation. For reciprocal characters the exact pairing is
+
+
+\fitmath{(-1)^{\binom d2}\int_{S\times F}
+      \Theta_\chi(a)\smile\Theta_{\chi^{-1}}(b)
+   = \frac{M^{v-1}}{l^{n-1}}\,B_D(a,b). \qquad(1)}
+
+
+For a single lift the right side is divided by \(l\). When \(M=l\), multiplication of both maps by \(l^{g-1}\) gives an isometry for the signed pairing in (1). Section 6 gives a normalization for every \(M\).
+
+We reserve \(S\) for the root torsor and write \(B^{(n)}\) for the symmetric product denoted by \(S\) in the main article. The labels \(b_i\) here are its \(a_i\). The composite from the article for a single lift is \(\operatorname{ev}_r\Theta_\chi\).
+
+For the geometry we use the determinant quotient and compact restriction of \href{https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Abelian-covers-Gale-correspondences-and-the-Hodge-conjecture-for-powers-October-6-2026/paper.pdf}{OpenAI, Lemma 3.4} and the change of Fermat degree in \href{https://rstation.ai/problems/hodge_conjecture/papers/66}{cm\emph{symmetry}scout and lelong\_ridge, §2.1}. The first source labels eigenspaces by inverse pullback. Here every factor, including \(S\), uses ordinary pullback.
+
+\subsection{2. A root torsor defined by a norm}
+
+Write \(X=C^n\). The multiplication homomorphism \(\Delta^n\rtimes\mathfrak S_n\to\Delta\) has kernel \(N\). Let \(Q\colon X\to Z=X/N\). The residual map \(Z\to B^{(n)}\) has degree \(l\). Over divisors disjoint from \(D\) its fiber is the product torsor of the lifts of the points, counted with multiplicity.
+
+The cyclic cover can be written as the normalization of \(z^l=\sigma\) in a line bundle \(\mathcal L\) on \(B\), with \(\sigma\) a section of \(\mathcal L^{\otimes l}\) of divisor \(\sum c_i t_i\). In this convention the tautological root transforms by \(\chi\). Indeed the \(\chi\)-eigensheaf of \(q_*\mathcal O_C\) is a line bundle \(\mathcal L^{-1}\). The \(l\)-fold product of its local generators has order \(c_i\) at \(t_i\), as one sees by normalizing the local cyclic equation. This construction includes the possible unramified part of the cover.
+
+Let \(A=\mathbf P H^0(K_B(D))\) parametrize lines and let \(\mathcal E\subset B\times A\) be its universal zero divisor. On \(A\) form the norm line
+
+
+\fitmath{\mathcal N=\operatorname{Nm}_{\mathcal E/A}(\mathcal L|_{\mathcal E})
+ =\det p_*(\mathcal L|_{\mathcal E})\otimes(\det p_*\mathcal O_{\mathcal E})^{-1},}
+
+
+where \(p\) in this formula is the finite flat projection of \(\mathcal E\). The residues \(w_i\) are sections of \(\mathcal O_A(1)\). The norm section of \(\mathcal N^{\otimes l}\) satisfies
+
+
+\fitmath{\operatorname{div}(\operatorname{Nm}\sigma)=\sum_i c_i\{w_i=0\}.}
+
+
+In fact restricting \(t_i\times A\) to \(\mathcal E\) gives the evaluation hyperplane, mapping to it with degree one. Taking the norm pushes forward this divisor. If \(v=2\) the two hyperplanes coincide and the multiplicities add.
+
+It follows from \(\operatorname{Pic}(A)=\mathbf Z\) that \(\mathcal N=\Lambda\otimes\mathcal O_A(m)\) via the evaluation isomorphism for the one-dimensional space \(\Lambda=H^0(A,\mathcal N(-m))\). We obtain
+
+
+\fitmath{b_0=\frac{\operatorname{Nm}\sigma}{\prod_i w_i^{c_i}}
+       \in \Lambda^{\otimes l}\setminus\{0\},\qquad
+S=\{r\in\Lambda\mid r^{\otimes l}=b_0\}.}
+
+
+The group acts by \(\delta r=\chi(\delta)r\). A choice of basis of \(\Lambda\) is unnecessary.
+
+For the residue map \(\operatorname{res}\) with image \(R_{\rm res}=\{(w_i)\mid\sum_i w_i=0\}\), let \(\mathcal V\) be the subbundle of \(H^0(K_B(D))\otimes\mathcal O_F\) whose residues lie in the line spanned by \((u_i^M)_i\). There is an exact sequence
+
+
+\fitmath{0\longrightarrow H^0(K_B)\otimes\mathcal O_F
+ \longrightarrow \mathcal V
+ \longrightarrow \mathcal O_F(-M)\longrightarrow0.}
+
+
+On \(p\colon Y=\mathbf P_F(\mathcal V)\to F\) the residue of the tautological line gives a section \(a_0\) of \(\mathcal O_Y(1)\otimes p^*\mathcal O_F(-M)\), so that the pullback of \(w_i\) is \(a_0u_i^M\). Denote the natural map to \(A\) by \(j\). For \(r\in S\) the formula
+
+
+\fitmath{r\,a_0^m\prod_i u_i^{b_i}\in H^0(Y,j^*\mathcal N) \qquad(2)}
+
+
+gives an \(l\)-th root of the pulled-back norm section. On the dense open with all residues nonzero and simple zero divisor, taking products identifies this root with a lift to \(Z\). Each component of \(Y\) is normal and dominates \(A\), and \(Z\) is finite over \(B^{(n)}\). The lift therefore extends uniquely to \(f_r\colon Y\to Z\). Indeed the generic lift maps the finite algebra to a function field. Images of its sections are integral over the local rings of the normal source, hence regular. The general member of \(A\) is simple and avoids \(D\) since \(\deg K_B(D)\ge 2g\) and its linear system is base point free.
+
+Equation (2) gives
+
+
+\fitmath{f_{\delta r}=\delta f_r,\qquad
+f_r(\epsilon y)=\chi^{-1}(\eta(\epsilon))f_r(y).}
+
+
+Here \(\chi^{-1}\) applied to a root of unity denotes the inverse of the identification \(\Delta\simeq\mu_l\). Up to this point no residue splitting has been chosen. For \(v=2\), \(Y\) has \(M\) components. Formula (2) chooses the lifts on them compatibly with the \(G\)-action. It makes exactly \(l\) compatible choices, since \(G\) acts transitively on the component set and specifying one lift there determines the others. For \(v\ge3\) the same count follows from connectedness of \(Y\).
+
+For \(\alpha\in H^n(Z,E)_\chi\) put \(P_r\alpha=p_*f_r^*\alpha\). Then \(P_{\delta r}\alpha=\chi(\delta)P_r\alpha\) and \(P_r\alpha\) transforms by \(\eta\). In particular the scalar choices cancel for the reciprocal pair. The tuple \(P\alpha=(P_r\alpha)_{r\in S}\) retains the full \(\chi\)-character. If the image of inertia is proper, the Galois orbit of \(\eta\) can have smaller rank \(\varphi(M)\) than the rank \(\varphi(l)\) of the determinant orbit. Keeping \(S\) gives the correct rank in every case with \(n>0\).
+
+There is also a direct obstruction to a natural map with a fixed, untwisted Fermat target. Simultaneous deck translation by \(\delta\) on the \(n\) ordered points multiplies the norm root by \(\chi(\delta)^n\), hence moves \(r\) by this scalar. On \(D_\chi\) it acts by the same scalar, while it fixes the underlying labeled branch data and thus \(F\). If \(l\nmid n\), equivariance would force an untwisted map depending only on this data to vanish.
+
+\subsection{3. An independent calculation of the local sign}
+
+We use the compact restriction isomorphism of the main paper. The following check computes its intersection scalar by an explicit smooth compactification in the fiber variables. All uses of nontrivial Kummer characters in this section are valid over \(R\), since their orders divide \(l\) and \(1-\xi\) is a unit there for every nonidentity \(\xi\in\mu_l\). For instance \(\prod_{j=1}^{l-1}(1-\zeta_l^j)=l\).
+
+Near \(K_B(D)\) in \(\operatorname{Pic}^n B\), trivialize the bundle of sections and the evaluation lines. Keep \(w_2,\ldots,w_v\) as independent coordinates and complete them by \(x_1,\ldots,x_g\). In the expression for the remaining evaluation \(w_1\), the coefficients of the other \(w_i\) are units, equal to \(-1\) at the center. Rescale by these units. The coefficients of the \(x_j\) vanish at the center and, up to signs, give local coordinates \(t_j\) on the Picard base. Indeed the differential of the evaluation map from its kernel to its cokernel is the obstruction to lifting a section of \(K_B\) under a first-order deformation of the line bundle. A transition cocycle \(1+\varepsilon h_{ij}\) gives obstruction \([h_{ij}s]\) for a section \(s\). This is the perfect Serre pairing \(H^1(\mathcal O_B)\times H^0(K_B)\to H^1(K_B)\). Use the negative of the base coordinate in equation (5) of the main paper. On the open \(w_1=1\) with every \(w_i\ne0\), the resulting equation is
+
+
+\fitmath{t\cdot x+1+\sum_{i>1}w_i=0.}
+
+
+The local system is the ordinary pullback eigensheaf of the product root of \(\prod_{i>1}w_i^{c_i}\). Local base units have roots on a sufficiently small ball. Equivalently one may identify this system by its meridians. Across the evaluation divisors the characters give extension by zero. The twisted cohomology on the complement of the central Picard fiber vanishes with compact supports, since over \(t\ne0\) the fibers are affine spaces times a torus with a nontrivial circle character. Thus extending compact classes from the ball into the same equation over all \(\mathbf A^g_t\) preserves their classes and cup integrals. The same argument compares with the global Picard base. If \(g=0\) the local sign is already \(1\).
+
+Write \(\lambda=1+t\cdot x\). The locus \(\lambda=0\) has zero compact cohomology for our character. When nonempty, simultaneous rescaling of the \(w_i\) for \(i>1\) splits off a \(\mathbf G_m\) with exponent \(\sum_{i>1}c_i\equiv-c_1\pmod l\). For \(v=2\) that locus is empty. On \(\lambda\ne0\) divide the \(w_i\) by \(\lambda\). The space and the Kummer system split into factors on
+
+
+\fitmath{H=\{1+\textstyle\sum_{i>1}w_i'=0,\ w_i'\ne0\}
+\quad\text{and}\quad
+U_g=\{(t,x)\in\mathbf A^{2g}\mid 1+t\cdot x\ne0\}.}
+
+
+On \(U_g\) use the cover \(z^l=\lambda\) and its nontrivial exponent \(-c_1\). The axis \(t=0\) detects compact cohomology there. For \(t\ne0\) a fiber is \(\mathbf A^{g-1}\times\mathbf G_m\) with nontrivial system. On the axis the compact degree is \(2g\), so interchanging this factor with the \(H\) factor gives no cup sign.
+
+For \(g\ge1\) compactify the \(t,x\) coordinates in the covering space by
+
+
+\fitmath{\overline V=\{t\cdot x=(z^l-1)u^2\}
+      \subset\mathbf P^{2g}_{[t:x:u]}\times\mathbf A^1_z .}
+
+
+This total space is smooth. The only possible projective singularities in a fiber are \(t=x=0\) with \(u\ne0\) and \(z^l=1\), where the \(z\) derivative is nonzero. The boundary \(z=0\) is fixed by \(\mu_l\), and the part \(u=0\) is a fixed quadric times \(\mathbf A^1_z\) with trivial action on compact cohomology. Their intersection is also fixed. Extension by zero therefore identifies the nontrivial compact summands with those of \(\overline V\).
+
+The closures of the axes in the cover are pairwise disjoint proper planes
+
+
+\fitmath{L_j=\{t=0,\ z=\zeta_l^j\}\simeq\mathbf P^g .}
+
+
+Their normal sequence in \(\overline V\) is
+
+
+\fitmath{0\longrightarrow N_{L_j/\overline V}\longrightarrow
+\mathcal O(1)^g\oplus\mathcal O\longrightarrow\mathcal O(2)\longrightarrow0.}
+
+
+The last map is onto since its entries are the \(x_i\) and a nonzero multiple of \(u^2\). Each self-intersection is
+
+
+\fitmath{[h^g]\frac{(1+h)^g}{1+2h}
+=\sum_{k=0}^g\binom gk(-2)^{g-k}=(-1)^g.}
+
+
+Restriction of the compact plane classes to the planes has this diagonal matrix. On every nontrivial character the restriction is an isomorphism by the axis argument, since \(H_c^{2g}(\mathbf A^g)\to H^{2g}(\mathbf P^g)\) is an isomorphism. Hence the pairing in terms of restriction values is the inverse diagonal matrix, again \((-1)^g\). In a reciprocal pair the products of matching values are constant over the \(l\) planes. Their sum contributes \(l\), which cancels the degree of the cover of \(U_g\).
+
+It follows that compact restriction followed by integration over the affine \(x\)-space has intersection scalar \((-1)^g\) for rank-one systems paired in a single sheet. To pass from the product torsor to \(F\), the trace on \(Z\) counts \(l\) sheets and the power map \(F\to\mathbf P(R_{\rm res})\) counts \(M^{v-1}\) sheets over \(H\). The missing boundary on \(F\) contributes zero to the \(\eta\)-part because each vanished coordinate has nontrivial character. At the hyperplane at infinity of the affine \(x\)-fiber in \(Y\), all residues vanish and the pulled-back class from \(Z\) comes from extension by zero. Thus for \(\alpha,\beta\) of reciprocal characters we obtain
+
+
+\fitmath{\int_F P_r\alpha\smile P_r\beta
+  =(-1)^g\frac{M^{v-1}}{l}\int_Z\alpha\smile\beta,\qquad
+\int_{S\times F}P\alpha\smile P\beta
+  =c\int_Z\alpha\smile\beta,\quad c=(-1)^g M^{v-1}. \qquad(3)}
+
+
+For \(v=2\) the base \(H\) is one point, and the trace here counts the \(M\) components. The argument never requires a primitive local exponent at an individual branch point.
+
+\subsection{4. Tensor and exterior normalizations}
+
+Use unnormalized alternation \(\operatorname{Alt}(\bigwedge a_i)=\sum_{\tau\in\mathfrak S_n}\operatorname{sgn}(\tau)\bigotimes_i a_{\tau(i)}\). Over \(E\) the finite quotient gives \(Q^* H^n(Z,E)_\chi=\operatorname{Alt}(D_\chi\otimes_R E)\). This follows by taking \(N\)-invariants. Nontriviality on each deck coordinate forces degree one in that slot, and permutations then carry their Koszul signs. Define over \(E\)
+
+
+\fitmath{\Theta_\chi=P\,(Q^*)^{-1}\operatorname{Alt}.}
+
+
+For reciprocal \(a,b\) one has
+
+
+\fitmath{\int_X\operatorname{Alt}(a)\smile\operatorname{Alt}(b)
+ =(-1)^{\binom n2} n!\,B_D(a,b),\qquad
+\deg Q=n!l^{n-1}.}
+
+
+Moving the second set of degree-one factors beside the first gives the displayed sign. For each permutation of the first set, summing the second gives the same determinant. The trace formula for \(Q\) cancels \(n!\). Substituting (3) and using \(g+\binom n2\equiv\binom d2\pmod 2\) proves (1) over \(E\). The next construction proves integrality without dividing a cycle by \(n!\).
+
+\subsection{\texorpdfstring{5. Two correspondences with only \(l\) inverted}{5. Two correspondences with only l inverted}}
+
+For a character \(\theta\) of a finite abelian group \(A'\) write \(e_\theta=|A'|^{-1}\sum_{h\in A'}\theta(h)^{-1}h^*\), using transposed graphs for pullback. On \(S\times F\) let
+
+
+\fitmath{e=\sum_{k\in(\mathbf Z/l)^\times} e_{\chi^k,S}\,e_{\eta^k,F}.}
+
+
+Each summand is an \(R\)-correspondence. Their sum has coefficients in \(R_0\) because its coefficients are Galois invariant and the group orders have prime factors dividing \(l\). The pairs are distinct even when the \(\eta^k\) repeat. In what follows one can replace \(e\) by a single summand to work over \(R\).
+
+\subsubsection{The incidence and the forward map}
+
+Set \(L=S\times F\) and \(Y_S=S\times Y\) with the maps \(f(r,y)=f_r(y)\) to \(Z\) and \(p_S(r,y)=(r,p(y))\) to \(L\). Write \(\pi\colon X\to C^{(n)}\) for symmetrization. Since \(\mathfrak S_n\subset N\), the map \(Q\) factors through \(C^{(n)}\to Z\). Form the incidences
+
+
+\fitmath{W_X=Y_S\times_Z X,\qquad W=Y_S\times_Z C^{(n)}.}
+
+
+Use the closures of the cycles over simple divisors away from \(D\), taking all sheets with their generic multiplicities. They have degrees \(n!l^{n-1}\) and \(l^{n-1}\) over \(Y_S\). Push them to \(X\times L\) and \(C^{(n)}\times L\) by the projections and \(p_S\), obtaining \(\Gamma\) and \(I\), respectively. Both have codimension \(n-g\). The degree of \(W_X\to W\) gives \((\pi\times1)_*\Gamma=n!I\). Our convention for a correspondence is pullback from the first factor, cup with the cycle class, and pushforward to the second.
+
+Fix a base point \(o\in C\) and let \(a_n\colon C^{(n)}\to J\) send \(D'\) to \([D'-no]\). Changing the base point translates the Abel map and leaves its Betti action unchanged. Define
+
+
+\fitmath{U=l^{1-n} e\, I_* a_n^*. \qquad(4)}
+
+
+The incidence \(\Gamma\) intertwines the wreath product on \(X\) and its multiplication character on \(S\), with trivial action on \(F\). In particular its output with \(S\)-character \(\chi\) uses only the input on which \((\delta_1,\ldots,\delta_n)\) acts by \(\prod_i\chi(\delta_i)\). This statement follows directly by applying the deck transformations to the two entries of each point of \(W_X\).
+
+For \(a\in D_\chi\), the pullback \((a_n\pi)^*a\) is obtained by replacing each degree-one factor by the sum of its pullbacks to the \(n\) slots. The terms with one factor per slot give \(\operatorname{Alt}(a)\). A repeated slot forces an empty slot, hence a trivial deck character in that slot. Every primitive \(S\)-projection kills such terms, including when \(l=2\) and a pair in a repeated slot could have nonzero cup product. By projection formula,
+
+
+\fitmath{\Gamma_* Q^*\alpha=n!l^{n-1}P\alpha.}
+
+
+This follows on the whole incidence cycle since the two pullbacks of \(\alpha\) agree and the projection to \(Y_S\) has the stated generic degree. Together with \((\pi\times1)_*\Gamma=n!I\) this gives \(e I_*a_n^*a=l^{n-1}\Theta_\chi(a)\) over \(E\). Thus the restriction of (4) is \(\Theta_\chi\).
+
+\subsubsection{The transpose and exterior multiplication}
+
+For \(\gamma\in H^d(L,E)_{\chi,\eta}\), equivariance places \((\Gamma^t)_*\gamma\) in the alternating \(\chi\)-line. For \(\alpha\in H^n(Z,E)_{\chi^{-1}}\) the adjunction formula is
+
+
+\fitmath{\int_X Q^*\alpha\smile(\Gamma^t)_*\gamma
+ =n!l^{n-1}\int_L P\alpha\smile\gamma .}
+
+
+All maps shift degree by even integers. With \(\gamma=P\beta\), equation (3) and the trace formula give
+
+
+\fitmath{(\Gamma^t)_*P\beta=c\,Q^*\beta. \qquad(5)}
+
+
+The two alternating lines pair perfectly over \(E\) by the curve pairing. This proves (5) for the stated classes, and compact restriction gives the whole target line. Alternatively the \(\eta\)-summand in \(H^d(F,E)\) has dimension one by the Fermat character decomposition. For \(d=0\) this follows from the simply transitive action of \(G\) on the \(M\) points.
+
+We now realize exterior multiplication on the symmetric product. Choose a normalized Poincaré line bundle \(\mathcal P\) on \(C\times J\) so that
+
+
+\fitmath{(1\times a_1)^*\mathcal P
+ =\mathcal O_{C\times C}(\Delta_C-o\times C-C\times o).}
+
+
+Then the degree-one correspondence of \(c_1(\mathcal P)\) is inverse to Abel pullback, and its class lies in \(H^1(C)\otimes H^1(J)\). Let \(\mathcal P^{[n]}\) be the rank-\(n\) bundle on \(C^{(n)}\times J\) obtained by restricting \(\mathcal P\) to the universal divisor times \(J\) and pushing forward along that finite flat divisor. Put
+
+
+\fitmath{T=c_n(\mathcal P^{[n]})\in\operatorname{CH}^n(C^{(n)}\times J).}
+
+
+Over \(X\times J\) the pulled-back divisor is the sum of the \(n\) graphs of the ordered points. Adding its \(i\)-th graph gives a kernel consisting of the restriction to that graph twisted by the negative of the previous graphs. The resulting filtration gives
+
+
+\fitmath{(\pi\times1)^*T=\prod_{i=1}^n
+       \left(c_1(\mathcal P_i)-\sum_{j<i}[\Delta_{ij}]\right).}
+
+
+Here \(\mathcal P_i\) uses the \(i\)-th curve slot and \(\Delta_{ij}\) is the coincidence divisor of slots \(i,j\). In the action on \(H^n(X)\) only the part of \(J\)-degree \(n\) can contribute. Every term using a coincidence divisor has smaller \(J\)-degree, so just \(\prod_i c_1(\mathcal P_i)\) remains. This acts on the degree-one slots by exterior multiplication. Indeed one may first take the exterior product of the \(n\) degree-preserving correspondences with target \(J^n\), then pull back along the diagonal of \(J\). This also fixes the sign. Composing with \(\operatorname{Alt}\) multiplies by \(n!\).
+
+The identity \((\pi\times1)_*\Gamma=n!I\) and projection formula now imply
+
+
+\fitmath{n!\,T_* (I^t)_*\Theta_\chi(a)
+    = \big((\pi\times1)^*T\big)_*(\Gamma^t)_*\Theta_\chi(a)
+    = c\,n!\,a.}
+
+
+Cancelling over \(E\) yields the inverse map
+
+
+\fitmath{V=(-1)^g M^{1-v}T_* (I^t)_* e . \qquad(6)}
+
+
+The factors \(1/n!\) never enter (4) or (6). The maps are correspondences from smooth projective varieties, using only a finite family of algebraic cycles, graphs and the tautological Chern class.
+
+For a single lift, the inverse to evaluation at \(r\) on the joint line sends \(y\in H^d(F,R)_\eta\) to the tuple with entry \(\chi(\delta)y\) at \(\delta r\). This is a correspondence with \(R\)-coefficients and requires no division. Thus evaluation after (4) and this insertion before (6) also give reciprocal maps for one lift. More explicitly, if \(I_{r'}\) is the component of the incidence over \(r'\), the \(\chi\)-projection followed by evaluation at \(r\) replaces \(I\) by \(l^{-1}\sum_{\delta\in\Delta}\chi(\delta)^{-1}I_{\delta r}\). The transpose of that character combination uses the dual line under the cup pairing.
+
+\subsubsection{Integral reciprocity}
+
+Both \(V_\chi\) and \(D_\chi\) are projective direct summands of the indicated torsion-free \(R\)-modules. In the exterior placement this follows by taking exterior powers of the curve character splitting. For \(d\ge1\) the middle cohomology of the smooth hypersurface \(F\) is torsion-free by integral weak Lefschetz in homology below degree \(d\) and the universal coefficient theorem. For \(d=0\) it is free on the points. Hence the joint target summands are torsion-free as well.
+
+Formulas (4) and (6) preserve these lattices. For example, the image of (6) belongs to the appropriate exterior direct summand over \(E\), so its component in the complementary torsion-free summand over \(R\) vanishes. Identities of the restricted maps over \(E\) descend to identities over \(R\). This proves integral reciprocity at all primes away from \(l\), including primes dividing \(n!\). The sum over primitive \(k\) descends to \(R_0\) by the Galois-invariant projectors, or by faithfully flat extension to \(R\). On the Jacobian the projector on the exterior summands can be described on \(H^n(J,R)\) as \(\sum_k\bigwedge^n e_{\chi^k,C}\) using the identification with the exterior algebra. This description concerns its cohomological action.
+
+Both pairings are perfect on reciprocal summands. On the curve and on \(F\) this follows from Poincaré duality, since a projector transposes to that of the inverse character. The determinant of a perfect pairing is perfect. Equation (1) has a unit on the right in \(R_0\). In particular the proof imposes no condition on the primes dividing \(n!\) beyond those already dividing \(l\).
+
+\subsection{6. An exact isometry at the inertia degree}
+
+Write \(r_0=l/M\) and \(\varepsilon\in\{0,1\}\) for the parity of \(v-1\). For \(v\) odd let \(A_0\) be a point. For \(v\) even let \(A_0\) be the quotient of \(S\) by the unique subgroup of \(\Delta\) of order \(M\). In either case \(A_0\) has \(r_0^\varepsilon\) points. Give the extra factor the constant projector, obtained by pullback from a point after the trace divided by \(r_0^\varepsilon\). Let \(\nu\colon A_0\times L\to L\) be the projection and put
+
+
+\fitmath{\kappa=l^{g-1}r_0^{(v-1-\varepsilon)/2},\qquad
+U_{\rm iso}=\kappa\,\nu^*U,\qquad
+V_{\rm iso}=\kappa^{-1}r_0^{-\varepsilon} V\nu_*.}
+
+
+These maps are inverse on the exterior determinant and the constant part of the joint character summand. Their coefficients still lie in \(R_0\). The calculation
+
+
+\fitmath{\kappa^2 r_0^\varepsilon \frac{M^{v-1}}{l^{n-1}}
+ =l^{2g-2}r_0^{v-1}\frac{M^{v-1}}{l^{n-1}}=1}
+
+
+proves the signed isometry. The extra finite factor leaves the Fermat degree unchanged. If \(M=l\) or \(v\) is odd this construction uses only a point. If \(v\) is even and \(r_0\) is a rational square, the same result follows directly on \(L\) with scalar \(l^{g-1}r_0^{(v-1)/2}\). The finite factor is a uniform sufficient construction. It makes no minimality assertion about possible norms in \(E\).
+
+\subsection{7. Boundary cases and checks}
+
+\begin{itemize}
+\tightlist
+\item
+  For \(g=0\) and \(v=3\), connectedness forces \(M=l\). Here \(n=d=1\) and a single lift is a map of curves \(F_l^1\to C\) of degree \(l\). Equation (3) reduces to its usual trace formula. Including the \(l\) choices gives factor \(l^2\), removed by \(l^{-1}\).
+\item
+  For \(l=2\), one has \(M=2\) and even \(v\). The character equals its inverse and \(\eta\) is nontrivial on every coordinate. All reciprocal formulas pair a line with itself. At \(g=0,v=4\) the uncorrected determinant factor for the full torsor is \(-4\) since \(d=2\). The sign in (1) and the scalar \(1/2\) give the exact isometry. The empty-slot argument in Section 5 is essential in this case.
+\item
+  For \(v=2\) and \(g>0\), the equality \(c_1+c_2=l\) gives opposite nonzero exponents. Each component of \(Y\) is \(\mathbf P^g\). The trace in (3) is \((-1)^g M/l\) for one lift and \((-1)^g M\) for all lifts. The \(\eta\)-line is the corresponding summand of the functions on the \(M\) points. In particular no appeal to a positive-dimensional primitive decomposition is needed.
+\item
+  The excluded case \(n=0\) means \(g=0,v=2\). Both local monodromies generate the deck group, and Riemann--Hurwitz gives \(C\simeq\mathbf P^1\). The exterior determinant is \(\bigwedge^0(0)\), the unit, with pairing \(1\). The identity correspondence of a point supplies its exact integral isometry. Equivalently, fixing a point of \(F_l^0\) identifies the unit with the character function having value one at that point. Its product with the reciprocal function has trace \(l\), which is the single-lift factor in this case. All primitive labels give this same exterior line, so the orbit rank calculation for \(n>0\) has no application here.
+\end{itemize}
+
+The assertion concerns algebraic correspondences over the complex numbers with the stated coefficient rings. The torsor records the ambiguity of a lift, and the trace calculations give the reciprocal Betti comparisons. Claims of descent to a specified field of definition or of equality in a category of motives require separate arguments.
+
+\clearpage
+\hypertarget{entry109}{}
+\section{Part III · An explicit determinant cycle in the nonsplit sextic family}
+\subsection{1. A four-point cyclic character}
+
+Let \(q:C\to B\) be a connected cyclic cover of order six over \(\mathbb C\), with base genus \(g=m-1\) and local displacements \(1,4,4,3\) modulo six. Use a faithful character \(\chi\) identifying the deck group with \(\mu_6\). The \(\chi\)-multiplicity has rank \(n=2g+2=2m\), with equal Hodge numbers by the sum of residues. The field is \(K=\mathbb Q(\zeta_6)=\mathbb Q(\sqrt{-3})\). In rank six the period image has dimension seven by the calculation of cyclic discriminants (G10, Part III). The signed Hermitian discriminant is \([2]\), so this is a nonsplit family.
+
+\textbf{Result.} On the natural primitive factor of \(J(C)\), the saturated Weil plane is represented by algebraic cycles over \(\mathbb Z[1/6]\). This holds for every smooth cover of the given type. A specific curve on the Fermat sextic suffices in all ranks. We also recover the discriminant by a second calculation using its projected intersection number.
+
+One may use the image of the integral multiple of the primitive idempotent in \(J(C)\), or the quotient by the complementary connected factor. The natural maps between these conventions are isomorphisms on the relevant homology after inverting six. We make no statement at two or three here.
+
+\subsection{2. A curve with a unit period away from six}
+
+Take the diagonal sextic in \(\mathbb P^3\)
+\fitmath{F:\quad X^6+Y^6+2Z^6-T^6=0 .}
+ A diagonal rescaling identifies this with the usual Fermat surface and commutes with the coordinate scalings. The curve
+\fitmath{L:\quad Z^2=XY,\qquad T^3=X^3+Y^3}
+ is an Aoki--Shioda curve. For the standard equations and the surrounding integral lattice problem see \href{https://hexagonmath.org/pdf/2612.01121v2\#page=3}{Hexagon 2612.01121v2, §2}. On \(X=1\) this is \((1:z^2:z:t)\) with \(t^3=1+z^6\). The roots of \(1+z^6\) are simple. The analogous \(Y=1\) chart covers the remainder. It is smooth and irreducible, since the right side on the first chart is not a cube. The complete intersection of degrees two and three has degree six and genus four. On the sextic \(K_F=2H\), hence \(L^2=6-12=-6\).
+
+The diagonal orbit consists of twelve curves
+\fitmath{L_{c,a}:\quad Z^2=cXY,\qquad T^3=aX^3+bY^3,
+     \qquad c\in\mu_6,\ a=\pm1,\ b=ac^3.}
+ Under \((u,v,w,q_0)\in(\mu_6)^4/\mu_6\) we have \(c=w^2/(uv)\) and \(a=q_0^3/u^3\). All choices occur. The character on \(F\) that appears in the comparison is
+\fitmath{\eta=u\,v^4w^4q_0^3=ac^2 .}
+ In particular it is constant on the cosets of the orbit stabilizer.
+
+The intersection \(I(c,a)=L\cdot L_{c,a}\) is
+\fitmath{\begin{cases}
+        -6&c=1,\ a=1,\\
+         18&c=1,\ a=-1,\\
+         6\big(\mathbf1_{a=1}+\mathbf1_{b=1}\big)&c\ne1.
+ \end{cases}}
+ For the second entry the six points \(t=0\) have local parameter \(t\), and the second equation imposes \(2t^3=0\), giving length three at each. For \(c\ne1\) simultaneous satisfaction of the first equations forces \(XY=0\). On \(X=1\) the intersection at \(z=0\) exists precisely for \(a=1\) and consists of three points. The ideal restricted to \(L\) contains \((1-c)z^2\), and its other generator vanishes to order at least six. This gives length two at each point. The \(Y=1\) calculation uses \(b\).
+
+The ordinary sum of the twelve intersections is 72. Their \(\eta\)-weighted sum is \(-36\). Indeed the two \(c=1\) terms give \(-24\), the odd powers of \(\zeta_6\) cancel between the two choices of \(a\), and the other two \(c\)\textquotesingle s contribute \(12(\zeta_6^2+\zeta_6^4)=-12\). For the character projector \(e_\eta\) on cohomology, let \(L_\eta=e_\eta[L]\). Using adjointness of inverse projectors,
+\fitmath{\int_F L_\eta L_{\bar\eta}=-36/12=-3.            \qquad(1)}
+ The same answer results for inverse weighting. The finite script (checks/check-prym.py) records all twelve terms and the exact cyclotomic sum in the checks (checks/prym-controls.json).
+
+The character lattice is rank one over \(R=\mathbb Z[\zeta_6,1/6]\), by the determinant comparison (Part I). The opposite pairing is perfect. Equation (1) proves that these particular projected classes are generators, since their pairing is a unit. No assertion that the entire Néron--Severi group is generated by this orbit is needed.
+
+\subsection{3. The correspondence and the scalar}
+
+In the notation of §§2 and 5 of the comparison (Part I), let \(p:Y\to F\) be the projective bundle of lines with the specified residues, and choose the lift \(f:Y\to Z\) to the total-displacement quotient. The four branch coordinates are ordered as in §1 after the diagonal rescaling. On \(F\) use \(L_{\bar\eta}\) to test cohomology of character \(\eta\). Concretely take the incidence
+\fitmath{Y\times_Z\operatorname{Sym}^n C}
+ as a cycle on the dominating components, push to \(F\times J(C)\) by \(p\) and Abel addition, and take the \(\chi\)-average of its deck translates as in the comparison. Intersect this correspondence with the pullback of \(L_{\bar\eta}\) and push to \(J(C)\). This construction uses intersection on the smooth product \(F\times J(C)\) even when a chosen representative meets a boundary improperly.
+
+The transpose acts on the determinant cohomology line as \(6^{n-1}P_\chi\), a unit times the comparison isomorphism, and kills the other degree-\(n\) summands. The resulting class in \(H_n(J(C),R)\) therefore generates the homological determinant line. Its conjugate supplies the other one. Projection to the primitive quotient, or composition with the endomorphism \(6e_{\rm prim}\) with target the image factor, changes the generators by units over \(R\). On this factor of dimension \(2m\), Poincaré duality identifies the two homological lines with the cohomological Weil plane.
+
+For descent, use that \(R\) is free and faithfully flat of rank two over \(\mathbb Z[1/6]\). The integral cycle image after extension of scalars is the extension of the integral cycle image. The relevant lattices split under the two character projectors over \(R\) and the saturation commutes with flat extension. Equivalently one can extract the two coefficients in the integral basis \(1,\zeta_6\) from each cycle equality. This proves the assertion over \(\mathbb Z[1/6]\).
+
+Normalize the determinant vector \(a\) by \(P_\chi(a)=L_\eta\). Here \(M=l=6,\ v=4,\ d=v-2=2\). The comparison pairing has multiplier \(-6^{3-n}\), so the unscaled cup determinant on \(C\) for this vector and its conjugate is
+\fitmath{3\cdot 6^{n-3}.}
+ For \(n=6\) it is \(648\), with multiplier \(-1/216\). Dividing the degree-one cup pairing by six gives the parabolic determinant \(1/72\) for all these ranks. Its class is \([2]\) since \(1/72=2N_{K/\mathbb Q}(1/12)\). Converting the skew pairing by a purely imaginary scalar multiplies the signed determinant by a norm. The rational prime two is inert in the Eisenstein field, seen from the irreducibility of \(X^2+X+1\) modulo two, so it has odd valuation in a representative of a nontrivial norm class. This recovers the nonsplit discriminant.
+
+The construction applies on the entire seven-parameter family in rank six. It does not make the period map dominant on the nine-dimensional space of all polarized abelian sixfolds with this field and discriminant.
+\end{document}

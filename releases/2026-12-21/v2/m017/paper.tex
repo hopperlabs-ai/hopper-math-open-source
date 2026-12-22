@@ -1,0 +1,747 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-04.md for review status.
+\newcommand{\ArticleTitle}{A nonnormal E7 polytope and all its missing sums}
+\newcommand{\RunningTitle}{All holes in an E7 polytope}
+\newcommand{\SeriesLabel}{LATTICE POLYTOPES  /  EXCEPTIONAL ROOT SYSTEMS}
+\newcommand{\ArticleAbstract}{A lattice polytope cut out by roots of type \(E_7\) can fail the integer decomposition property. Our example has ten facets, sixteen vertices and twenty-nine lattice points, which span the full dual of the root lattice. Its missing sums admit a short description. In degree \(k\ge2\) they form three families of exactly \(\binom{k+2}{4}\) points each. A parity argument on the seven nonempty subsets of a three-element set gives both the obstruction and a packing algorithm for every other point. Every dilation by an integer at least two has the integer decomposition property. We also determine the normalization quotient and show that the original monoid is seminormal. Lean checks the classification and the dilation result in the original seven lattice coordinates.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M017 \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\HH}{\mathcal H}
+\newcommand{\St}{\mathcal S}
+\newcommand{\load}{\operatorname{load}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb Z_{\ge0}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\barS}{\overline{S}}
+\newcommand{\barA}{\overline{A}}
+\newcommand{\vtx}[2]{\text{#1}\,{#2}}
+
+\section{Four tokens that cannot be divided}
+
+There are seven types of tokens. A token carries one, two or all three
+of the labels \(1,2,3\). A box must contain each label either twice
+or not at all. If a pile contains each label an even number of times,
+at most \(2k\) times, will \(k\) boxes suffice?
+
+Consider one token of each of the following four types:
+\[
+                     1,\qquad12,\qquad13,\qquad123 .
+\]
+The label totals are \(4,2,2\). To deal with label 2, the second and
+fourth tokens must be in the same box. Label 3 puts the third token
+there too. This puts at least three copies of label 1 in one box.
+The obstruction survives even if we supply more empty boxes.
+
+We show that this puzzle describes a lattice polytope whose facet
+normals are roots of the exceptional system \(E_7\). We work in
+Payne's setting~\cite[Section~1]{payne}. Let \(\Phi\) be a root
+system with root lattice \(N\) in \(N_{\mathbb R}=N\otimes\mathbb R\),
+and let \(M=\operatorname{Hom}(N,\Z)\) be the dual lattice, with
+\(M_{\mathbb R}=M\otimes\mathbb R\).
+
+\begin{definition}[Payne]
+A polytope \(P\subset M_{\mathbb R}\) is \emph{cut out by \(\Phi\)}
+if each of its facet normals is spanned by a root, that is,
+\(P=\{y\in M_{\mathbb R}:\langle\alpha,y\rangle\le c_\alpha
+\text{ for }\alpha\in R\}\) for a finite set \(R\subseteq\Phi\) and
+real numbers \(c_\alpha\). It is a \emph{lattice polytope} if its
+vertices lie in \(M\). A lattice polytope \(P\) is \emph{normal} if
+for every integer \(k\ge1\) every point of \(kP\cap M\) is a sum of
+\(k\) points of \(P\cap M\).
+\end{definition}
+
+For a lattice polytope the right hand sides \(c_\alpha\) of the
+facets are integers, since they are values of \(\alpha\) at vertices.
+When \(\Phi\) is simply laced, as \(E_7\) is, identify
+\(N_{\mathbb R}\) with its dual by the invariant form in which roots
+have squared length two. Then coroots equal roots and
+\(M=\{\lambda:(\lambda,\alpha)\in\Z\text{ for all }\alpha\in\Phi\}\)
+is the \emph{weight lattice} of \(\Phi\). For \(E_7\) it contains
+\(N\) with index two.
+
+A point of \(kP\cap M\) that is not a sum of \(k\) points of
+\(P\cap M\) is a \emph{hole of degree \(k\)}. Normality in Payne's
+sense is the absence of holes, the \emph{integer decomposition
+property}, or IDP. Some authors call \(P\) normal when the monoid
+generated by \(\{1\}\times(P\cap M)\) is saturated in the group it
+generates. Because the points of \(P\cap M\) span \(M\) in our
+example, the two conventions give the same answer.
+
+Payne proved normality when all irreducible root-system factors are
+classical~\cite[Theorem~1.1]{payne}, and wrote that it is not clear
+whether lattice polytopes cut out by exceptional root systems are
+always normal. A later correction concerning the Koszul property
+leaves the normality assertion in place~\cite[Remark~7.1]{chptw}.
+Haase, Paffenholz, Piechnik and Santos gave lattice polytopes cut
+out by \(F_4\) and by \(E_8\) that are not integrally
+closed~\cite[Sections~3.1.4 and~3.1.5]{hpps}, and wrote that ``the
+\(E_7\) and \(E_6\) cases remain open''~\cite[Section~3.1.5]{hpps}.
+Here we treat \(E_7\) by an explicit example.
+The example also illustrates a more general question. Can a hole
+in degree two persist on larger dilates, and if so, how large is
+the exceptional set? Here the answer is an exact formula obtained
+by packing tokens. The general analysis of faces in types \(F_4,E_7\)
+is developed separately. We make no claim of historical priority.
+
+\subsection{Statement of the result}
+
+Let \(\HH\) consist of the seven nonempty subsets of \(\{1,2,3\}\).
+We use a word such as \(13\) for the subset \(\{1,3\}\). For each
+\(i\), its \emph{star} is \(\St_i=\{S\in\HH:i\in S\}\). Write
+\(d_i(y)=\sum_{S\in\St_i}y_S\). Our lattice and polytope are
+\begin{align}
+ M&=\{y\in\Z^{\HH}: d_i(y)\equiv0\pmod 2\ \text{for all } i\},\label{e:lattice}\\
+ P&=\{y\in\mathbb R^{\HH}: y_S\ge0,\quad d_i(y)\le2
+                       \ \text{for all }S,i\}.\label{e:poly}
+\end{align}
+
+\begin{center}
+\begingroup\renewcommand{\arraystretch}{1.36}\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}r|ccccccc@{}}
+ & \(1\) & \(2\)&\(3\)&\(12\)&\(13\)&\(23\)&\(123\)\\
+\midrule
+\(d_1\)& \color{Rust}\(\mathbf1\)&0&0&\color{Rust}\(\mathbf1\)&\color{Rust}\(\mathbf1\)&0&\color{Rust}\(\mathbf1\)\\
+\(d_2\)&0&1&0&1&0&1&1\\
+\(d_3\)&0&0&1&0&1&1&1\\
+\end{tabular}
+\endgroup
+\end{center}
+\noindent{\small\color{Dim}The incidence matrix. Each column is a
+token. The four highlighted columns support the first missing sum.}
+
+\begin{theorem}\label{e:main}
+In the dual of the \(E_7\) root lattice, \eqref{e:poly} is a
+seven-dimensional lattice polytope cut out by ten roots. It has
+sixteen vertices, and its twenty-nine lattice points span \(M\).
+For every \(k\ge1\), a point \(y\in kP\cap M\) is a hole exactly
+when, for some \(i\), it is positive and odd on all of \(\St_i\)
+and zero elsewhere. For \(k\ge2\) the number of holes is
+\[
+                         3\binom{k+2}{4}.
+\]
+The normalization of the homogenized monoid has Hilbert basis
+consisting of the twenty-nine degree-one elements and three
+degree-two elements. Every \(mP\) with \(m\ge2\) integral is normal.
+\end{theorem}
+
+\section{The lattice and its roots}
+
+In a Euclidean space choose orthogonal vectors \(\beta_S\), one per
+token, of squared length two. Put
+\[
+ \gamma_i=\tfrac12\sum_{S\in\St_i}\beta_S,\qquad
+ N=\sum_{S\in\HH}\Z\beta_S+\sum_{i=1}^3\Z\gamma_i .
+\]
+Two stars meet in two tokens. Consequently the \(\gamma_i\) have
+squared length two and distinct ones have inner product one.
+Pairings with a \(\beta_S\) are zero or one. Thus \(N\) is integral
+and even. Modulo the span over \(\Z\) of the seven \(\beta_S\),
+the three new generators have independent order-two classes, by their
+singleton coordinates. The Gram determinant of \(N\) is
+\[
+                           2^7/8^2=2.
+\]
+The vectors of squared length two in this lattice form a root system.
+Reflection in such a vector \(a\) subtracts the integral multiple
+\((a,v)a\) from any \(v\in N\) and hence preserves \(N\).
+The indicated generating roots are connected by nonorthogonal pairs,
+so the root system is irreducible. In the simply laced classification
+the irreducible root lattice of rank seven and determinant two is
+\(E_7\). One can count its roots here. In the integral coset there are
+the fourteen signed \(\beta_S\). In each of the other seven cosets
+four coordinates are half-integral, since each nonzero binary
+functional is one on four of the seven nonzero binary columns. The
+sixteen choices of half-signs in each coset give \(14+7\cdot16=126\)
+roots in all.
+
+Use \(y_S=\langle\beta_S,x\rangle\) for \(x\in\operatorname{Hom}(N,\Z)\).
+The extra three pairings are integral precisely when the three loads
+are even. This identifies the dual with \eqref{e:lattice}. Our
+inequalities have outward normals \(-\beta_S\) and \(\gamma_i\),
+the latter with right hand side one. These roots are primitive because
+the lattice is even and positive definite. The polytope is bounded
+since each coordinate belongs to a load. Taking every coordinate
+equal to \(1/4\) gives a strict point. Every inequality is needed.
+The vector \(-2e_S\) violates just the corresponding lower bound, and
+\(4e_{\{i\}}\) violates just the \(i\)-th upper bound.
+
+\subsection{Why every vertex belongs to the lattice}
+
+At a vertex the incidence columns of the positive coordinates must be
+independent on the tight load rows. Otherwise a small perturbation
+in the null direction, in either sign, would preserve feasibility.
+We can therefore solve for those entries using a square nonsingular
+zero-one matrix of order at most three, with right hand side all twos.
+
+A matrix of this kind is unimodular except, up to permutations, for
+the three pair columns in order three. Indeed we can expand at a row
+or column with a single one. If every row and column has at least two
+ones and a row is full, subtract that row from the others and expand.
+The remaining case has exactly two ones in each row and column and
+determinant of absolute value two.
+
+A unimodular solution has even coordinates. Feasibility then says
+that it consists of a family of disjoint tokens, each doubled.
+Conversely each such family gives a vertex, by using one tight
+load per member. There are \(1+3+6+5=15\) families, obtained by
+partitioning any subset of the three labels. The exceptional matrix
+gives the additional vertex with one copy of each pair token.
+Its three loads are two. This proves integrality and the vertex
+count.
+
+All \(2e_S\) belong to \(P\). Modulo two, the three words
+\(\{i,j,ij\}\), \(i<j\), and the word \(\{1,2,3,123\}\)
+are independent in the kernel of the incidence matrix, by inspecting
+their nonsingleton coordinates. This kernel has dimension four, since
+the first three columns of the matrix are the identity. The four words
+all give points of \(P\), so the points of \(P\) span \(M\). Since
+zero is among them, the homogenized points also span \(\Z\times M\).
+
+\section{A packing proof in every degree}
+
+A box is an element of \(P\cap M\). An empty box is allowed.
+For \(y\in kP\cap M\) write
+\[
+                    y=\one_U+2z,\qquad z\in\NN^{\HH},
+\]
+where \(U\) is its odd support. The columns in \(U\) sum to zero
+over the binary field. The sixteen possibilities are the empty word,
+the seven triples \(\{a,b,a\mathbin{\triangle} b\}\), their complements
+and the full word. Here \(\triangle\) is symmetric difference.
+Every pair of distinct columns determines a triple, and each triple
+is counted three times, giving seven. The full word has even loads,
+so the complements qualify. The dimension count proves completeness.
+
+\begin{center}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Odd support & Number & Loads up to order & Example\\
+\midrule
+Empty & 1 & \(0,0,0\) & \(\varnothing\)\\
+Two labels & 3 & \(2,2,0\) & \(1,2,12\)\\
+Full loads & 8 & \(2,2,2\) & \(12,13,23\)\\
+Star & 3 & \(4,2,2\) & \(1,12,13,123\)\\
+All tokens & 1 & \(4,4,4\) & \(\HH\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{e:even}
+An element of \(kP\) with all coordinates even fits into \(k\) boxes.
+\end{lemma}
+\begin{proof}
+Write the vector as \(2z\) with \(z\in\NN^{\HH}\). Membership in
+\(kP\) says \(d_i(z)\le k\) for \(i=1,2,3\).
+
+First put each copy of \(123\) in \(z\) in its own box, doubled.
+This uses \(z_{123}\) boxes, each with all three loads equal to two.
+
+Next take \(s=\min(z_{12},z_{13},z_{23})\). Use \(2s\) boxes
+containing \(12,13,23\) once each. Each such box has loads
+\(2,2,2\) and lies in \(M\). Together they use \(2s\) copies of every
+pair token, that is, \(s\) units of each pair coordinate of \(z\).
+Since \(d_1(z)\ge z_{123}+z_{12}+z_{13}\ge z_{123}+2s\), at least
+\(z_{123}+2s\) boxes are available, so these steps are possible.
+Write \(z'\) for the remaining half-vector and
+\(k'=k-z_{123}-2s\) for the number of unused boxes. Every label lies
+in exactly two pair tokens and in \(123\), so
+\begin{equation}\label{e:residual}
+  d_i(z')=d_i(z)-z_{123}-2s\le k-z_{123}-2s=k'
+  \qquad(i=1,2,3).
+\end{equation}
+
+At least one pair coordinate of \(z'\) vanishes. By symmetry say
+\(z'_{23}=0\); the remaining pair types \(12\) and \(13\) share the
+label \(1\). Put each remaining pair token of \(z'\) into its own
+unused box, doubled. The number of boxes needed is
+\[
+ z'_{12}+z'_{13}=z_{12}+z_{13}-2s\le
+ d_1(z')\le k-z_{123}-2s=k',
+\]
+using \eqref{e:residual} for \(i=1\). So they fit.
+
+Finally place the doubled singletons. A doubled singleton \(2e_i\)
+can be added to any box in which label \(i\) does not yet occur, and
+the result is again a box. Label \(i\) occurs in the \(z_{123}+2s\)
+boxes of the first two steps and in the
+\(\sum_{j\ne i}z'_{\{i,j\}}\) pair boxes containing it. Hence it is
+free in
+\[
+ k-z_{123}-2s-\sum_{j\ne i}z'_{\{i,j\}}
+   =k'-\bigl(d_i(z')-z'_i\bigr)\ge z'_i
+\]
+boxes, by \eqref{e:residual}. Put the \(z'_i\) copies of \(2e_i\)
+into distinct such boxes. Placing singletons of label \(i\) does not
+change where the other labels are free, so the three labels can be
+treated one after another. Every box now has even loads of at most two, so it lies in \(P\cap M\), and the \(k\) boxes sum to \(2z\).
+\end{proof}
+
+We use that lemma after removing at most two boxes of a carefully
+chosen parity. A list in braces specifies one box and may include
+repeated tokens.
+
+\begin{proposition}\label{e:odd}
+The only failures of packing in \(kP\cap M\) have support equal to
+a star, with all four multiplicities odd.
+\end{proposition}
+\begin{proof}
+If the odd word has all loads two, use it as one box. For the full
+word take \(\{12,13,23\}\) and \(\{1,2,3,123\}\).
+In both cases the remaining entries are even and the remaining
+loads are at most twice the unused number of boxes.
+
+\paragraph{A label missing from the odd word.}
+Relabel to take \(U=\{1,2,12\}\). Take this box, adding two copies
+of \(3\) if they are available. This works unless there are no
+copies of \(3\) and \(d_3(y)=2k\), because all loads are even.
+In that case both \(13\) and \(23\) occur at least twice.
+For if \(13\) were absent, the terms \(23,123\) would account for
+all of \(d_3\) and also occur in \(d_2\), which in addition has
+\(2,12\). This is impossible. The other case follows by symmetry.
+Now take
+\[
+               \{1,2,13,23\},\qquad \{12,13,23\}.
+\]
+They remove four from each load and leave only even entries.
+
+\paragraph{A star as the odd word.}
+Write \(U=\{1,12,13,123\}\). If two copies of \(23\) are available,
+take
+\[
+               \{1,23,123\},\qquad \{12,13,23\}.
+\]
+Otherwise any positive entry outside the star must be at \(2\)
+or \(3\). Interchange \(2,3\) if necessary to have two copies
+of \(2\). Take
+\[
+                \{1,2,12\},\qquad \{2,13,123\}.
+\]
+Add two copies of \(3\) to the first box if possible. If they
+are absent, \(d_3(y)\le d_1(y)-2\), since every occurrence of
+label 3 is also an occurrence of label 1, and \(1,12\) each
+supply a further occurrence of the latter. Thus even in this case
+the residual load at 3 is at most \(2k-4\).
+Lemma~\ref{e:even} finishes every construction.
+
+It remains to show failure on the stated supports. No box occurring
+in such a packing can use a token outside that star. Within the star
+the only nonempty odd word with even loads consists of all four
+tokens. This already gives load four at the centre. Hence every box
+supported on the star has only even entries, and those boxes cannot
+produce odd multiplicities.
+\end{proof}
+
+In star \(i\), write the four entries as \(1+2z_S\). The single
+condition \(\sum_{S\in\St_i}z_S\le k-2\) enforces the central
+load bound and implies both others. Introducing a fifth coordinate for
+the slack counts \(\binom{k+2}{4}\) solutions. The three supports
+are distinct. This proves the hole formula of Theorem~\ref{e:main}.
+
+\subsection{The three small faces}
+
+Fix \(i\). Impose \(d_i=2\) and set all coordinates off \(\St_i\)
+to zero. This gives a tetrahedral face with vertices \(2e_S\) for
+\(S\in\St_i\). The other load conditions are automatic.
+In the difference lattice on this face the four coordinates sum
+to zero and have the same parity. The vertex differences generate
+exactly the even part, of index two. Hence this tetrahedron has
+normalized volume two. Its only lattice points are the four vertices.
+Its barycentre has each star coordinate equal to \(1/2\).
+Doubling that barycentre gives the degree-two hole.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(380,120)
+ \put(6,61){\color{Rust}\eyebrow{ONE MISSING SUM}}
+ \put(6,43){\small Four odd entries}
+ \put(6,28){\small force the central load to four.}
+
+ \put(224,12){\color{Sea}\linethickness{.9pt}\line(1,0){130}}
+ \put(224,12){\color{Sea}\linethickness{.9pt}\Line(0,0)(40,87)}
+ \put(354,12){\color{Sea}\linethickness{.9pt}\Line(0,0)(-90,87)}
+ \put(289,68){\color{Dim}\linethickness{.5pt}\Line(0,0)(-65,-56)}
+ \put(289,68){\color{Dim}\linethickness{.5pt}\Line(0,0)(65,-56)}
+ \put(289,68){\color{Dim}\linethickness{.5pt}\Line(0,0)(-25,31)}
+ \put(224,12){\color{Sea}\circle*{6}}
+ \put(354,12){\color{Sea}\circle*{6}}
+ \put(264,99){\color{Sea}\circle*{6}}
+ \put(289,68){\color{Sea}\circle*{6}}
+ \put(282.75,47.75){\color{Rust}\circle*{7}}
+ \put(204,3){\small \(2e_1\)}
+ \put(350,2){\small \(2e_{12}\)}
+ \put(248,106){\small \(2e_{13}\)}
+ \put(295,69){\small \(2e_{123}\)}
+\end{picture}
+\par\small\color{Dim}An affine projection of the first tetrahedron.
+The red point is the average of the four vertices.
+\end{center}
+
+\section{Normalization, dilations and the conductor}
+
+Let \(S\) be the monoid generated by \((1,y)\), \(y\in P\cap M\),
+and write
+\[
+                \barS=\{(k,y):k\in\NN,\ y\in kP\cap M\}.
+\]
+The lattice-span property and the integrality of the vertices identify
+this with the saturation of \(S\). Indeed a rational convex combination
+of the vertices clears denominators after scaling. Let \(h_i\) be
+the degree-two vector with spatial part \(\one_{\St_i}\).
+Every hole has the unique form
+\begin{equation}\label{e:translate}
+       h_i+z_0(1,0)+\sum_{T\in\St_i}z_T(1,2e_T),
+                   \qquad z_0,z_T\in\NN .
+\end{equation}
+The \(h_i\) cannot split in lower positive degrees. This proves the
+Hilbert basis assertion.
+
+To decompose a point of \(kmP\cap M\) into \(k\) points of \(mP\)
+with \(m\ge2\), first use the degree-one decomposition if available.
+Otherwise put the single \(h_i\) into the first group together with
+\(m-2\) degree-one terms of~\eqref{e:translate}, and distribute the
+remaining terms in groups of \(m\). The case \(k=0\) is empty.
+This proves the dilation assertion.
+
+\begin{proposition}\label{e:defect}
+The monoid \(S\) is seminormal. Over any field \(K\), put
+\(A=K[S]\) and \(\barA=K[\barS]\). For the face monoid
+\(S_i=\{(k,y)\in S:\operatorname{supp}(y)\subseteq\St_i\}\),
+one has the following decomposition as graded \(A\)-modules,
+\[
+               \barA/A\ \simeq\ \bigoplus_{i=1}^3 K[S_i](-2).
+\]
+Each \(K[S_i]\) is a polynomial ring on five degree-one generators.
+The conductor is the intersection of the three face ideals, and
+the depth of \(A\) at its homogeneous maximal ideal is six.
+\end{proposition}
+
+\begin{proof}
+If \(2x,3x\in S\) for a group element \(x\), then \(x\in\barS\).
+A hole remains a hole under tripling by Proposition~\ref{e:odd}.
+Thus \(x\in S\), the seminormality criterion~\cite{blr}.
+
+Each degree-one element supported on a star has spatial part zero
+or \(2e_T\) in that star. They freely generate \(S_i\), by inspection
+of the coordinates and degree. Send a monomial in the \(i\)-th
+summand to its translate by \(h_i\), taken modulo \(A\).
+Formula~\eqref{e:translate} gives a bijection of monomial bases.
+A monomial outside \(S_i\) takes every hole in that summand into
+\(S\), since its support strictly enlarges the four-element star.
+This proves \(A\)-linearity for the quotient action on \(K[S_i]\).
+The annihilator of the quotient is therefore the intersection of
+the kernels of \(A\to K[S_i]\), which is the conductor.
+
+The dimension of the normalization is eight. It is Cohen--Macaulay
+by Hochster's theorem~\cite{hochster}. It is finite over \(A\)
+by the displayed decomposition. The extension of the positive
+degree ideal of \(A\) has radical the positive degree ideal of
+\(\barA\), since a positive multiple of every nonzero element
+of \(\barS\) is in \(S\). Thus \(\barA\) has depth eight also
+as an \(A\)-module at the homogeneous maximal ideal. The quotient
+has depth five by the direct sum above. The depth lemma applied
+to \(0\to A\to\barA\to\barA/A\to0\) gives depth six.
+\end{proof}
+
+\section{Two series for the same polytope}
+
+The Ehrhart series counts all available lattice points. The Hilbert
+series of \(A\) counts the ones we can make with boxes. In this
+example the difference is visible even though the leading coefficients
+agree.
+\begin{proposition}
+With volume normalized in \(M\), the volume of \(P\) is \(264\).
+Its two series are
+\begin{align*}
+ \sum_{k\ge0}|kP\cap M|t^k
+   &=\frac{1+21t+110t^2+110t^3+21t^4+t^5}{(1-t)^8},\\
+ \sum_{k\ge0}\dim_K(A_k)t^k
+   &=\frac{1+21t+107t^2+119t^3+12t^4+4t^5}{(1-t)^8}.
+\end{align*}
+Moreover \(P\) is Gorenstein of index three.
+\end{proposition}
+\begin{proof}
+The smallest dilation with an interior lattice point is \(3P\),
+where the only one is the all-ones vector \(\one\). Indeed each
+coordinate is then at least one and the three even loads must be
+strictly below six. Subtracting \(\one\) identifies the interior
+lattice points of \(kP\) with \((k-3)P\cap M\) for all \(k\ge3\).
+The facets of \(3P-\one\) are at lattice distance one, proving
+the Gorenstein assertion. If \(E(t)=h^*(t)/(1-t)^8\) is the Ehrhart
+series, reciprocity for the cone~\cite[Theorem~1]{bs} gives
+\(E(t^{-1})=t^3E(t)\). Thus \(h^*(t)=t^5h^*(t^{-1})\).
+
+Here is a short count for the first coefficients. Put
+\(E(r_1,r_2,r_3)=\#\{z\in\NN^{\HH}:d_i(z)\le r_i\}\)
+in this paragraph. To evaluate it, fix \(z_{123}=u\) and the
+three pair multiplicities \(p_{12},p_{13},p_{23}\). Each label
+\(i\) has \(1+r_i-u-\sum_{j\ne i}p_{ij}\) choices for its
+singleton entry, with zero choices if that expression is negative.
+Multiplying these three counts and summing over \(u,p_{ij}\) gives
+\[
+\begin{array}{c|rrr|r}
+ (r_1,r_2,r_3)& u=0 &u=1&u=2&\text{sum}\\\hline
+ (0,0,1)&2&0&0&2\\
+ (0,1,1)&5&0&0&5\\
+ (1,1,1)&14&1&0&15\\
+ (1,1,2)&24&2&0&26\\
+ (2,2,2)&85&14&1&100
+\end{array}
+\]
+Use these counts for the even remainder after each odd word in
+Section 3. They give
+\begin{align*}
+ |P\cap M|&=15+3\cdot2+8=29,\\
+ |2P\cap M|&=100+3\cdot26+8\cdot15+3\cdot5+1=314 .
+\end{align*}
+Consequently the first three numerator coefficients are
+\(1,29-8,314-8\cdot29+28\), which determine the whole numerator.
+Its value at one gives the normalized volume. The defect series
+from Proposition~\ref{e:defect} is \(3t^2/(1-t)^5\). Subtraction
+gives the second series.
+\end{proof}
+
+\section{Statements checked by machine}
+
+For readers comparing different lattices, the seven coordinates
+of the original certificate use the basis dual to the simple roots.
+The edges of the Dynkin diagram are \(13,34,45,56,67,24\), here
+using digits for node numbers. If \(x=(x_0,\ldots,x_6)\) are the
+certificate coordinates, the map to our coordinates, listed in
+the order \(123,12,13,3,2,23,1\), is
+\[
+\begin{pmatrix}
+ y_{123}\\ y_{12}\\ y_{13}\\ y_3\\ y_2\\ y_{23}\\ y_1
+\end{pmatrix}
+=
+\begin{pmatrix}
+0&0&0&0&0&0&1\\
+0&0&0&0&1&0&0\\
+0&0&1&0&0&0&0\\
+0&1&0&0&0&0&0\\
+0&1&1&2&1&0&0\\
+0&1&1&2&2&2&1\\
+2&2&3&4&3&2&1
+\end{pmatrix} x .
+\]
+The determinant has absolute value eight. The last three root
+inequalities of the original file are the three load inequalities
+divided by two. The displayed map gives the precise lattice bridge
+needed for the all-degree proof.
+
+\paragraph{The formal files.}
+Three Lean files accompany the paper. They use only Lean's core library and local imports between the three files. The file \texttt{lean/E7PayneComplete.lean}
+checks the ten normals against the Cartan form, the irredundancy
+witnesses, coordinate bounds, the spanning identities, a scaled
+rational test for vertices, and the three nonsplittings in degree
+two. Its vertex test shows that every midpoint-free rational point of
+\(P\) is one of the sixteen listed points. Every vertex is the unique
+solution of seven independent rational equations, so it is rational
+and midpoint-free, and the test identifies the vertices. The rank
+argument of Section~2 proves integrality independently. The source
+uses the identity \(C\cdot\operatorname{adj}C=2I\) for the Cartan
+matrix \(C\), which supplies an inverse over the rationals; the
+determinant computation of Section~2 is separate.
+The theorem \texttt{Packing.exact\_holes} in
+\texttt{packing/Packing.lean} proves the packing criterion. The three
+theorems \texttt{E7Bridge.all\_degrees},
+\texttt{missing\_in\_every\_degree} and \texttt{normal\_dilates} in
+\texttt{Bridge.lean} use the original integral coordinates and
+literal iterated sums of points satisfying the ten inequalities.
+The hole count, the Hilbert series, the depth computation and the
+identification of the root system by classification are mathematical
+arguments and are not formalized.
+
+\paragraph{Build record.}
+The scripts \texttt{lean/check.sh} and \texttt{check-bridge.sh}
+first check the SHA-256 digests of all sources, then compile them
+with Lean~4.35.0 (commit \texttt{eb6cafb7}), print the axioms of the
+audited theorems, and require that the deliberate false claim in
+\texttt{lean/FalseControl.lean} is rejected. On 21 December 2026 both
+scripts passed on the files as shipped. The digest files are
+\texttt{lean/sources.sha256}, with SHA-256 \texttt{c080b367\ldots},
+and \texttt{bridge.sha256}, with SHA-256 \texttt{d1acc242\ldots}.
+Every audited theorem depends only on \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, or a subset.
+The logs are in \texttt{build-logs/}.
+
+\paragraph{Reading the predicate.}
+There are two orderings of the coordinates. In the original source
+\texttt{toY} uses \(123,12,13,3,2,23,1\). The map \texttt{frame}
+permutes these to \(1,2,3,23,13,12,123\) for the packing proof. The
+theorem \texttt{all\_degrees} takes a point in the original coordinates
+satisfying the inequalities at scale \(k\). It asserts
+\[
+  \texttt{Sums}\ 1\ k\ x\quad\Longleftrightarrow\quad
+  \neg\texttt{Star}\,(\texttt{frame}\ x).
+\]
+The predicate on the right is shorter than the description in
+Theorem~\ref{e:main}. In its first alternative it requires
+\(y_{123}\) odd and \(y_2=y_3=y_{23}=0\). The even loads at 2 and
+3 force \(y_{12}\) and \(y_{13}\) odd, and the even load at 1 then
+forces \(y_1\) odd. Permuting the labels gives the two other
+alternatives. The assumption on the input lattice is essential for
+this equivalence.
+
+For example, adding two tokens of type \(1\) to the opening pile
+produces a hole of degree three. Adding two of type \(2\) instead
+leaves the same odd support but permits the packing
+\[
+                   \{1,12,2\},\quad\{13,123,2\},\quad\varnothing .
+\]
+Thus a test retaining only the parity word would give a wrong answer.
+
+\paragraph{Independent finite checks.}
+Run \texttt{python3 -IB evidence/verify.py} for an exact enumeration
+of the root orbit, the 120 possible systems of seven tight
+inequalities, and the following direct comparison. This program uses
+only the Python standard library. It enumerates actual sums of lattice
+points and checks their complement against the formula.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(k\) & Available & Sums & Missing\\\midrule
+1&29&29&0\\
+2&314&311&3\\
+3&1,866&1,851&15\\
+4&7,711&7,666&45\\
+5&25,051&24,946&105\\\bottomrule
+\end{tabular}
+\end{center}
+As a separate check, the program computes the lattice-point counts
+through degree eight by multiplying truncated geometric series in the
+three loads. It compares these counts with the enumeration wherever
+the two ranges overlap. It must reject a vanishing normal, a displaced
+vertex and a repeated coordinate of the frame.
+
+The two proof scripts are \texttt{sh lean/check.sh} and
+\texttt{sh check-bridge.sh}. The first includes a deliberate false
+claim of degree-one membership for one hole. It must be rejected.
+AI systems assisted with the construction, proofs, manuscript and
+internal checks. No external peer review is claimed.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{bs}
+M. Beck and F. Sottile.
+Irrational proofs for three theorems of Stanley.
+\emph{European J. Combin.} 28 (2007), 403--409.
+\href{https://doi.org/10.1016/j.ejc.2005.06.003}{doi:10.1016/j.ejc.2005.06.003},
+\href{https://arxiv.org/abs/math/0501359}{arXiv:math/0501359}.
+\bibitem{blr}
+W. Bruns, P. Li and T. R\"omer.
+On seminormal monoid rings.
+\emph{J. Algebra} 302 (2006), 361--386.
+\href{https://doi.org/10.1016/j.jalgebra.2005.11.012}{doi:10.1016/j.jalgebra.2005.11.012},
+\href{https://arxiv.org/abs/math/0506221}{arXiv:math/0506221}.
+\bibitem{chptw}
+J. Chou, M. Hering, S. Payne, R. Tramel and B. Whitney.
+Diagonal splittings of toric varieties and unimodularity.
+\emph{Proc. Amer. Math. Soc.} 146 (2018), 1911--1920.
+\href{https://doi.org/10.1090/proc/13902}{doi:10.1090/proc/13902},
+\href{https://arxiv.org/abs/1612.09208}{arXiv:1612.09208}.
+\bibitem{hpps}
+C. Haase, A. Paffenholz, L.~C. Piechnik and F. Santos.
+Existence of unimodular triangulations---positive results.
+\emph{Mem. Amer. Math. Soc.} 270 (2021), no.~1321.
+\href{https://doi.org/10.1090/memo/1321}{doi:10.1090/memo/1321},
+\href{https://arxiv.org/abs/1405.1687}{arXiv:1405.1687}; section numbers
+refer to arXiv version~3.
+\bibitem{hochster}
+M. Hochster.
+\href{https://annals.math.princeton.edu/1972/96-2/p05}{Rings of invariants
+of tori, Cohen--Macaulay rings generated by monomials, and polytopes}.
+\emph{Annals of Mathematics} 96 (1972), 318--337.
+\bibitem{payne}
+S. Payne.
+Lattice polytopes cut out by root systems and the Koszul property.
+\emph{Adv. Math.} 220 (2009), 926--935.
+\href{https://doi.org/10.1016/j.aim.2008.10.008}{doi:10.1016/j.aim.2008.10.008},
+\href{https://arxiv.org/abs/0805.1252}{arXiv:0805.1252}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,344 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-16.md for review status.
+\newcommand{\ArticleTitle}{Electric transfer on a graph and the cost of a shortest loop}
+\newcommand{\RunningTitle}{Electric transfer and shortest loops}
+\newcommand{\SeriesLabel}{LATTICE GAUGE THEORY  /  TRANSFER SPECTRA}
+\newcommand{\ArticleAbstract}{For central link convolutions on a finite graph, we determine when the largest nonconstant gauge-invariant eigenvalue equals the best product of link coefficients along a simple cycle. In the homogeneous real case it is the top nontrivial link coefficient raised to the girth. We count the leading modes and compute the exact cost of every center-flux class on a rectangular torus for \(SU(2)\). An oriented triangle shows why the unrestricted complex assertion fails. On a spatial circle we give uniform Wilson gap bounds and rigorous rational checks of their constants. The graph result concerns the electric factor of the transfer operator.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M053-D \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\UU}{\mathrm U(1)}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\op}{\rm op}
+\section{A question about the electric factor}
+
+On a collection of independent links the slowest nonconstant mode may live on a single edge. Physical observables in a gauge theory must be invariant under a change of frame at each vertex. A single excited edge violates that requirement. The support of an admissible excitation must close up, and the smallest possible loop can change the operator norm by a power.
+
+Let $\Lambda=(V,E)$ be a finite loopless graph with an arbitrarily chosen orientation on each edge. Parallel edges, when present, count separately. Let $G$ be a compact metrizable group with Haar probability. The vertex gauge action on $G^E$ sends $q_e$ to $h_x q_e h_y^{-1}$ for an edge $e=(x,y)$. Write
+\[
+ \cH=L^2(G^E)^{G^V},\qquad \cH_0=\cH\ominus\mathbb C1 .
+\]
+For each edge use the convolution
+\[
+ (C_e f)(u)=\int_G\phi_e(uv^{-1})f(v)\,\dd v.
+\]
+Assume $\phi_e$ is continuous and central. We assume nonnegative Fourier scalars $a_{e,\lambda}$ on the irreducible matrix coefficient spaces, with $a_{e,0}=1$ for the trivial representation and
+\[
+ A_e=\max_{\lambda\ne0}a_{e,\lambda}<1 .
+\]
+For a trivial group set the empty maximum to zero. The operator $C=\bigotimes_{e\in E} C_e$ restricts to $\cH$ by centrality. Every $C_e$ is compact, self-adjoint and positive. The maxima with positive value are attained by compactness. These normalizations are natural for real Wilson weights after dividing by their Haar integral. We do not require the kernel itself to be real until explicitly stated.
+
+For a simple undirected cycle $\gamma$ let $w(\gamma)=\prod_{e\in\gamma} A_e$ and put $B=\max_\gamma w(\gamma)$, zero for a forest. Fix a traversal of each cycle. A representation $\lambda$ is compatible with its maximum if on every traversed edge the scalar at $\lambda$ in the forward orientation, or its dual $\lambda^*$ in reverse, equals $A_e$.
+
+\begin{theorem}[Cycle formula and equality]\label{th:graph}
+On $\cH_0$ one has $\|C\|\le B$. If $B>0$, equality holds exactly when at least one cycle with $w(\gamma)=B$ admits a compatible nontrivial irreducible representation. The dimension of the eigenspace at $B$ equals the number of such pairs of an undirected cycle and a compatible representation, using one fixed traversal per cycle.
+\end{theorem}
+
+\begin{corollary}[Homogeneous real weights]\label{cor:girth}
+If $\phi_e=\phi$ is real for every edge, let $A$ be the largest nontrivial scalar and $g$ the girth, the shortest cycle length. For a graph with a cycle,
+\[
+ \|C|_{\cH_0}\|=A^g .
+\]
+If $A>0$, the multiplicity equals the number of shortest undirected cycles times the number of irreducibles attaining $A$. With $A_2$ the largest remaining nontrivial value, or zero if absent, the norm after removing the top eigenspace is at most $\max(A^{g+1},A_2^g)$. For a forest $\cH_0=\{0\}$.
+\end{corollary}
+
+\section{Gauge invariance and equality cases}
+
+For an edge let $V_\lambda$ be an irreducible unitary representation space, of dimension $d_\lambda$. Peter--Weyl decomposes the one-edge space into the matrix coefficient blocks $V_\lambda\otimes V_\lambda^*$, up to the harmless order dictated by the action convention. On such a block convolution acts by
+\[
+ a_{e,\lambda}=\frac1{d_\lambda}
+       \int_G\phi_e(g)\overline{\chi_\lambda(g)}\,\dd g.
+\]
+This follows by substituting $g=uv^{-1}$ and applying Schur's lemma. Convolution by a class function acts by the same scalar on the entire block. The corresponding graph construction is the spin-network decomposition \cite{baez}.
+
+\begin{proof}[Proof of Theorem~\ref{th:graph}]
+After choosing one label per edge, regroup the factors by vertices. At a vertex the relevant factors are the incident representations or their duals according to orientation. Averaging independently over each vertex takes invariants of each tensor product. On the resulting space $C$ acts by $\prod_e a_{e,\lambda_e}$. Distinct edge labelings are orthogonal, and the all-trivial choice yields exactly the constants.
+
+The support of a labeling consists of the edges with nontrivial labels. If a vertex meets only one such edge its invariant space vanishes, by irreducibility. Every surviving nonempty support has minimum degree at least two after isolated vertices are removed. A finite graph with this property contains a cycle. The eigenvalue is no larger than the product of the $A_e$ on that cycle, because all remaining factors are at most one. This gives the upper bound, including $B=0$.
+
+Suppose now $B>0$. The restriction is compact, so equality in norm implies an eigenvalue $B$. For any labeling contributing to it, there can be no further excited edge outside the chosen cycle, since each nontrivial scalar is strictly below one. Every edge of the cycle must attain its own maximum. At a degree-two vertex the invariant space is the intertwiner space for the two representations after orienting them along the traversal. By Schur's lemma it is one dimensional exactly when these oriented labels agree, and otherwise zero. The labels must therefore propagate one irreducible around the cycle, dualizing on backwards edges. Conversely such a choice gives a one-dimensional invariant space spanned by the character of the loop holonomy, evaluated using inverses on backwards edges. This function is nonzero, for instance at the identity. It has mean zero since one independent Haar link suffices to average the nontrivial character to zero. Distinct contributing pairs give distinct orthogonal labelings. Reversing the chosen traversal merely replaces the index $\lambda$ by $\lambda^*$.
+\end{proof}
+
+For a real class function the two dual scalars are complex conjugates and hence equal here. A maximizing representation thus works around every shortest cycle. A nonleading support either has at least $g+1$ edges, or is a cycle of length $g$ with a single nonmaximizing oriented label. These alternatives give Corollary~\ref{cor:girth}.
+
+\subsection{A triangle where the unrestricted formula fails}
+
+Take $G=\ZZ/3\ZZ$ with a nontrivial character $\chi$, and $\phi=1+c\chi$ for $0<c<1$. This is a normalized positive-definite class function, with scalars $1,c,0$ on $1,\chi,\bar\chi$. It is complex valued. Orient the three edges as $0\to1$, $1\to2$ and $0\to2$. For these edges in that order, the admissible character labels in additive notation are
+\[
+ (0,0,0),\quad(1,1,2),\quad(2,2,1).
+\]
+Indeed the signed sum of labels vanishes at each vertex. Both nontrivial invariant eigenvalues are zero. The candidate $c^3$ is strictly positive. This counterexample rules out equality for general positive-definite class functions without a compatibility condition. For a cyclic orientation the all-$\chi$ traversal works. Real Wilson weights do not have this orientation dependence.
+
+\section{The Wilson link and its center sectors}\label{sec:flux}
+
+\subsection{The link coefficients}
+
+For $\SU$ write $e^{\pm i\theta}$ for the two eigenvalues in the defining representation. At $\beta>0$ use the real weight proportional to $e^{\beta\cos\theta}$, normalized to Haar integral one. Index the irreducibles by $n=2j=0,1,\ldots$. Their dimensions are $n+1$ and characters $\sin((n+1)\theta)/\sin\theta$. The class measure is $(2/\pi)\sin^2\theta\,\dd\theta$ on $[0,\pi]$. The unnormalized character integral equals
+\[
+ \frac{2}{\pi}\int_0^\pi e^{\beta\cos\theta}
+      \sin\theta\sin((n+1)\theta)\,\dd\theta
+ = I_n(\beta)-I_{n+2}(\beta)
+ = \frac{2(n+1)}{\beta}I_{n+1}(\beta).
+\]
+Here $I_n$ is the modified Bessel function of the first kind, with the integral and recurrence of \cite{dlmf}. Dividing by dimension and by the trivial integral gives $a_n=I_{n+1}(\beta)/I_1(\beta)$. The bounds in Section~\ref{sec:bessel} show strict decrease in $n$, so $A=I_2(\beta)/I_1(\beta)$ and only the fundamental representation attains it. For $\UU$ with the normalized real weight proportional to $e^{\beta\cos\theta}$ the corresponding scalar at integer $n$ is $I_{|n|}(\beta)/I_0(\beta)$. Both first charges attain the maximum.
+
+\subsection{An exact flux norm on a rectangular torus}
+
+Take the nearest-neighbor graph on $\prod_{i=1}^d\ZZ/L_i\ZZ$, $L_i\ge3$, with positive coordinate edges. On a transverse cut multiply every link crossing the cut in direction $i$ by $-I\in\SU$. Parallel cuts act identically on invariant states because their difference is a vertex gauge transformation on the intervening strip. These commuting involutions split $\cH$ into sectors indexed by $\epsilon\in\{0,1\}^d$, with eigenvalues $(-1)^{\epsilon_i}$.
+
+\begin{theorem}[Flux cost]\label{th:cost}
+For any nonzero $\epsilon$ the norm of $C$ on its sector is exactly
+\begin{equation}\label{eq:cost}
+ A^{\,\sum_i L_i\epsilon_i}.
+\end{equation}
+For $d\ge2$ and $L_i\ge4$ the norm on the trivial sector after removing constants is $A^4$.
+\end{theorem}
+\begin{proof}
+The center acts by $(-1)^n$ in the irrep of dimension $n+1$. A contributing labeling therefore has an even number of odd-labeled edges incident at every vertex. Each of the $L_i$ parallel cuts in every required direction sees at least one odd edge. These edge sets are disjoint, proving the upper bound. For equality use one straight once-winding coordinate loop in the defining representation in each required direction. They share no edges. Their product is gauge invariant and nonzero at the identity configuration. It lies in the required sector and is an eigenfunction with exactly the stated eigenvalue. For the last assertion the girth is four, and the fundamental character around an elementary square is in the trivial sector.
+\end{proof}
+
+The same proof works for the group $\ZZ/2\ZZ$ with normalized weight proportional to $e^{\beta\sigma}$, $\sigma\in\{-1,1\}$, with $A=\tanh\beta$. For $d=1$ use the circle spectrum in Section~\ref{sec:bessel}. When a side length is three, a winding triangle can give the unrestricted top mode. This is why the length qualification in the last statement of Theorem~\ref{th:cost} matters.
+
+\subsection{Multiplicity for two winding directions}
+
+Assume $\beta>0$ for both groups. In the two-dimensional spatial torus write $L,H\ge3$ for the two lengths and $n=L+H$. For flux $(1,1)$ the top value $A^{L+H}$ is the same power in both groups. Its multiplicity distinguishes them.
+
+\begin{proposition}\label{prop:double}
+For $\ZZ/2\ZZ$ and $\SU$ respectively the multiplicities are
+\[
+ N_{\rm bin}=LH\left(\frac{2}{n}\binom nL-1\right),
+ \qquad N_{\SU}=\frac{2LH}{n}\binom nL .
+\]
+\end{proposition}
+\begin{proof}
+At equality every translated cut has exactly one occupied link and all occupied links carry the unique top nontrivial label. The support is an even subgraph with $L$ horizontal and $H$ vertical edges. Decompose it into edge-disjoint simple cycles. A cycle with nonzero horizontal winding uses at least $L$ horizontal edges, and similarly for vertical winding. At least one cycle of each kind is required by the two flux parities. If they are distinct, the full budget forces a straight horizontal and a straight vertical loop. There are $LH$ such supports with one crossing vertex. If the same cycle carries both windings it uses the whole budget, and is monotone with winding numbers of absolute value one.
+
+To count the simple cycles, orient each with positive horizontal winding. There are two vertical signs. At a fixed starting vertex the step word contains $L$ horizontal letters and $H$ vertical letters. A repeated vertex before the final return occurs exactly when a proper cyclic arc uses all steps of one direction and none of the other. Indeed its two displacements must be multiples of $L,H$ within the respective step budgets. This is the two-run cyclic word, with precisely $n$ distinct linear rotations. Excluding it and dividing by the $n$ starting vertices of each simple cycle gives
+\[
+ N_{\rm simple}=\frac{2LH}{n}\left(\binom nL-n\right).
+\]
+Each simple support contributes one dimension for either group. In the binary group every even support gives one dimension. For $\SU$ the crossing carries four fundamental factors, self-dual, with invariant dimension two since $\mathbb C^2\otimes\mathbb C^2$ splits into the trivial and the three-dimensional irreducible, each once. Thus one adds $LH$ or $2LH$ respectively to $N_{\rm simple}$. The local invariant spaces are tensor factors, so no further quotient is taken at the crossing.
+\end{proof}
+
+For example the $4$ by $4$ torus has 248 simple supports and 16 crossings, giving 264 and 280 dimensions. At flux $(0,0)$ the leading nonconstant binary subspace on this torus has dimension 16, one for each elementary square. The two single-winding sectors each have four leading loops. These are electric eigenspaces. With a spatial plaquette weight present, the full transfer need not preserve them individually.
+
+\section{A spatial circle and the physical time scale}\label{sec:bessel}
+
+On a circle of $L$ links one can set the links of a spanning tree to the identity by a gauge transformation. The remaining holonomy has Haar law, with residual simultaneous conjugation. Consequently $\cH$ is the space of square-integrable class functions of a single group element. Its character basis has exact eigenvalues $a_\lambda^L$. There are no spatial plaquettes in this case. For spatial length $\ell=La$ and isotropic lattice spacing $a$, the physical first gap is therefore
+\begin{equation}\label{eq:circle}
+ m(a)=-a^{-1}L\log A=-\frac{\ell}{a^2}\log A.
+\end{equation}
+This calculation also works directly for a single holonomy or two links. Whenever $a$ is varied at fixed $\ell$, the geometric lattice values require $\ell/a$ integral.
+
+\subsection{Two bounds with explicit constants}
+
+Put $r_\nu(x)=I_{\nu+1}(x)/I_\nu(x)$ for $x>0$ and $\nu=0,1,\ldots$. The following elementary version of the classical Bessel ratio comparison is sufficient. For stronger ratio bounds and their history see \cite{amos}.
+
+\begin{lemma}\label{lem:bessel}
+For $x>0$,
+\[
+ \arsinh\left(\frac{\nu+1/2}{x}\right)<-\log r_\nu(x)
+                 <\arsinh\left(\frac{\nu+1}{x}\right).
+\]
+\end{lemma}
+\begin{proof}
+The recurrence and derivative relations give
+\[
+ r_\nu'=1-(2\nu+1)r_\nu/x-r_\nu^2 .
+\]
+For $c>0$ put $u_c=x/(c+\sqrt{x^2+c^2})$. Then $u_c^2+2cu_c/x=1$ and $u_c'=cu_c/(x\sqrt{x^2+c^2})$. At $c=\nu+1/2$ the right side of the Riccati equation at $u_c$ vanishes while $u_c'>0$. At $c=\nu+1$ it equals $u_c/x>u_c'$. The power series at zero give
+\begin{align*}
+ r_\nu(x)&=\frac{x}{2(\nu+1)}
+  \left(1-\frac{x^2}{4(\nu+1)(\nu+2)}+O(x^4)\right),\\
+ u_c(x)&=\frac{x}{2c}\left(1-\frac{x^2}{4c^2}+O(x^4)\right).
+\end{align*}
+Thus $u_{\nu+1}<r_\nu<u_{\nu+1/2}$ initially. At a first contact the derivative inequalities prohibit the crossing. Use $-\log u_c=\arsinh(c/x)$.
+\end{proof}
+
+For $\SU$ put $\beta=4/(g_0^2a^2)$, with $g_0>0$ in this convention. Equations \eqref{eq:circle} and Lemma~\ref{lem:bessel} give
+\begin{equation}\label{eq:su2}
+ \frac{\ell}{a^2}\arsinh(3g_0^2a^2/8)
+     <m(a)<\frac{\ell}{a^2}\arsinh(g_0^2a^2/2).
+\end{equation}
+For $\UU$ take $\beta=1/(g_0^2a^2)$, obtaining lower and upper constants $g_0^2/2$ and $g_0^2$ inside the corresponding inverse hyperbolic sines after factoring out $a^2$. Since $\arsinh(y)/y$ decreases for positive $y$, the lower bounds at any $a_0>0$ apply uniformly for $0<a\le a_0$.
+
+For fixed $\nu$ the large-$x$ expansion of $I_\nu$ \cite[§10.40]{dlmf} gives
+\[
+ -\log r_\nu(x)=\frac{2\nu+1}{2x}
+                    +\frac{2\nu+1}{4x^2}+O(x^{-3}).
+\]
+For example the first two coefficients after factoring out $e^x/\sqrt{2\pi x}$ from $I_\nu$ are $-(4\nu^2-1)/8$ and $(4\nu^2-1)(4\nu^2-9)/128$. Taking the difference of logarithms gives the display. Hence the $\SU$ limit is $3g_0^2\ell/8$, with relative correction $g_0^2a^2/8+O(a^4)$. The $\UU$ limit is $g_0^2\ell/2$, with relative correction $g_0^2a^2/2+O(a^4)$. The sign statement is asymptotic.
+
+\subsection{Two-dimensional gluing}
+
+On a simply connected rectangle in two Euclidean dimensions, keeping the boundary holonomy fixed and integrating interior links convolves the plaquette weights. For two faces this is the integral of $\phi_1(uh)\phi_2(h^{-1}v)$ in a common oriented boundary variable $h$, giving $(\phi_1*\phi_2)(uv)$ by Haar invariance. A shared path can first be replaced by its product, integrating the other independent Haar coordinates. Adding faces successively along a connected path proves the formula for a rectangular grid by filling rows in order. Equivalently one can fix a spanning tree of interior gauge variables. A $b$ by $b$ block therefore sends each scalar to $a_\lambda^{b^2}$. At spacing $ba$ with $b\mid L$ this leaves \eqref{eq:circle} unchanged, using the transformed action. Convolution need not stay in the one-parameter Wilson family. For the heat kernel with scalar $\exp(-g_0^2a^2 C_2(\lambda)/2)$ the physical gap is exactly $g_0^2\ell C_2(\lambda_{\min})/2$ at every allowed spacing.
+
+\section{The role of spatial plaquette weights}
+
+When there are spatial plaquettes, the physical transfer on invariant states is, up to an overall scalar, $K=DCD$ where $D$ multiplies by the square root of their product weight \cite{luscher}. The projection onto gauge-invariant states commutes with both factors. The constant subspace for $C$ generally fails to be invariant under $D$. Thus even a volume-independent formula for the first excited electric eigenvalue does not give the corresponding ratio for $K$.
+
+There is a simple exact comparison in finite volume. If $0<d_-\le D\le d_+$ pointwise, then for the decreasing eigenvalues in any common invariant sector,
+\[
+ d_-^2\,\lambda_j(C)\le\lambda_j(DCD)\le d_+^2\,\lambda_j(C).
+\]
+In fact use the nonzero eigenvalues of $C^{1/2}D^2 C^{1/2}$, equal with multiplicity to those of $DCD$ by the two products of an operator and its adjoint. Apply the min--max principle to the resulting positive order comparison. It gives, for the full invariant space with eigenvalue numbering starting at zero,
+\[
+ \frac{\lambda_1(DCD)}{\lambda_0(DCD)}
+ \le \min\left(1,\frac{d_+^2}{d_-^2}A^g\right).
+\]
+For a Wilson product with $P$ spatial plaquettes one elementary choice is $d_-=e^{-\beta P}$, $d_+=1$. The ratio bound then rapidly becomes trivial as the volume grows. The estimate indicates precisely why the electric theorem alone does not supply a uniform gap.
+
+\subsection{A finite comparison}
+
+The archived binary computations in \texttt{z2gauge.py} use the even-subgraph basis and separate twists on a spatial torus. The following are selected numerical outputs, rounded here. A gap is the negative logarithm of an eigenvalue ratio per lattice step. The two columns headed $K$ use the first excitation within the zero-flux sector. The last column is the energy of the leading single-flux state relative to the vacuum in the larger system.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\beta$ & $-4\log\tanh\beta$ & $K$, $3\times3$ & $K$, $4\times4$ & Flux, $4\times4$\\
+\midrule
+0.1 &9.22364&9.23283&9.23284&9.22262\\
+0.5 &3.08775&2.71435&2.93104&2.34989\\
+0.7 &2.01429&1.47804&1.10828&0.35281\\
+0.8 &1.63767&1.58743&1.43036&0.06063\\
+1.0 &1.08937&2.99075&2.84004&0.00459\\
+1.5 &0.39863&5.63518&5.60693&0.000052\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The electric column is a reference for plaquette-sized excitations. On a $3$ by $3$ torus a triangle also winds, and the unrestricted electric norm involves exponent three. The zero-flux minimum length is still four because a single winding triangle is excluded. The full zero-flux gap can fall on either side of the electric comparison. The finite data do not establish a limiting critical coupling, topological degeneracy at fixed finite coupling or infinite-volume gap closing.
+
+A different warning concerns a nonabelian finite subgroup. In the archived $Q_8$ calculation the two center twists still allow one-dimensional sign characters factoring through the quotient by the center. A winding loop with such a label is neutral for the center action. Thus projection to the center-neutral subspace need not isolate plaquette excitations. A numerical overlap threshold for selecting a local excitation is a diagnostic whose value can depend on the threshold and on the chosen observables.
+
+\section{Arithmetic checks and reproducibility}
+
+For the following table $g_0=1$ and $\ell=2$ so that every displayed spacing divides the length. The ratios are independent of $\ell$. Each displayed value is a lower endpoint rounded down in units of $10^{-6}$. The upper endpoint is less than one unit higher.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Spacing $a$ & $\SU$, $m(a)/(3\ell/8)$ & $\UU$, $m(a)/(\ell/2)$\\
+\midrule
+$2$ &0.950872 &1.043601\\
+$1$ &1.115942 &1.613124\\
+$1/2$ &1.031624 &1.173881\\
+$1/4$ &1.007841 &1.033213\\
+$1/8$ &1.001955 &1.007926\\
+$1/16$ &1.000488 &1.001960\\
+$1/32$ &1.000122 &1.000488\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program \texttt{electric.py} in \texttt{evidence/} checks the two Riccati inequalities without a floating-point Bessel evaluation. After extracting $(x/2)^\nu/\nu!$ from the positive series of $I_\nu$, successive terms have ratio $x^2/(4k(k+\nu))$ at step $k$. Stop at $K=\max(26,\lfloor x\rfloor+8)$. The ratios after $K$ are at most $1/4$, so the remainder is at most one third of the last retained term. The resulting rational lower and upper bounds $l,u$ on $r_\nu$ verify
+\[
+ l^2+2(\nu+1)l/x>1,\qquad u^2+(2\nu+1)u/x<1
+\]
+for $\nu=0,1,2,3$ on 121 positive rational arguments from $1/32$ to $1024$. This gives 484 ratio brackets. For the table, round each endpoint outwards to a grid of step $10^{-18}$. For a ratio $r$ set $y=(1-r)/(1+r)$. Use
+\[
+ 0<-\log r-2\sum_{k=0}^{N-1}\frac{y^{2k+1}}{2k+1}
+    \le\frac{2y^{2N+1}}{(2N+1)(1-y^2)} .
+\]
+With $N=74$ the resulting normalized interval has width less than $10^{-11}$ and both endpoints give the same lower millionth. The file also checks the coarser $a=2$ example, which would have nonintegral link count at length one. It illustrates the analytic ratio at that formal length and is geometrically realized at the length used here.
+
+A separate enumeration generates the $2^{17}=131\,072$ even subgraphs of the $4$ by $4$ torus using 15 face boundaries and two winding loops. The program checks distinctness and flux parity. Completeness follows since a connected graph on $v$ vertices with $e$ edges has binary cycle dimension $e-v+1$, by deleting a spanning tree and using its fundamental cycles. The independent \texttt{flux.py} uses no cycle basis. It selects one edge per translated cut and intersects lists of endpoint parity masks. The numbers of simple and crossing supports agree with Proposition~\ref{prop:double} for all ten rectangles $3\le L\le H\le6$, including 5,472 and 36 respectively for $6$ by $6$.
+
+Run both scripts with \texttt{python3 -I -B} and assertions enabled. The two exact checks are separate from the archived numerical spectra. We have not re-diagonalized the larger binary and quaternion transfer matrices in this edition. Neither the finite checks nor the circle calculation supplies a continuum result in higher dimension.
+
+\begin{thebibliography}{9}
+\bibitem{baez} J. C. Baez. \href{https://arxiv.org/abs/gr-qc/9411007}{Spin network states in gauge theory}. arXiv:gr-qc/9411007.
+\bibitem{luscher} M. L\"uscher. \href{https://bib-pubdb1.desy.de/record/396349/files/7611148.pdf}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}. DESY 76/54.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions. \href{https://dlmf.nist.gov/10.29}{§10.29, recurrences and derivatives}, \href{https://dlmf.nist.gov/10.32}{§10.32, integral representations} and \href{https://dlmf.nist.gov/10.40}{§10.40, large-argument expansions}.
+\bibitem{amos} K. Hornik and B. Gr\"un. \href{https://doi.org/10.1016/j.jmaa.2013.05.070}{Amos-type bounds for modified Bessel function ratios}. \emph{J. Math. Anal. Appl.} 408 (2013), 91--101.
+\end{thebibliography}
+
+\end{document}

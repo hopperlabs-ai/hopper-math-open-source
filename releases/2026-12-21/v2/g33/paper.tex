@@ -1,0 +1,546 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-13.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Triangle covers and six Fermat characters over local coefficient rings},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont INTEGRAL CYCLES\quad / \quad \textbf{G33}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Triangle covers and six Fermat characters over local coefficient rings}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Triangle covers and six Fermat characters over local coefficient rings\par}
+\separator
+\kicker{Abstract}
+We construct triangle covers from even and odd Weil representations at the primes 11, 19, 23 and 31. The relevant multiplicity spaces have total rank two. An induction argument on integral lattices transfers the resulting divisor class to prescribed Fermat lines, including at certain primes dividing the deck group order. At level 57 a separate calculation with Klein four subgroups treats the prime two.
+\kicker{Scope of the result}
+For the indicated words at levels 44, 92 and 124 the resulting coefficient ring is \(\mathbb Z[1/m]\), where \(m\) denotes the level. At levels 57 and 76 we also invert 5, and at 69 we also invert 2. Part IV gives the exact local index for the intermediate-cover identification. Earlier rational and localized results are discussed in Part I.
+\kicker{A point to check}
+Stable induction must give an actual isomorphism after adding allowed terms. An ordinary character identity alone would lose lattice information at the group primes. At two check both the norm minor in Part III and the filling of the punctures on the quotient curves. The remaining exclusions express limitations of this construction.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · Spectra and multiplicities on six levels}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · Integral induction at the group primes}\par}
+{\small\sffamily\hyperlink{entry3}{Part III · Level 57 in residue characteristic two}\par}
+{\small\sffamily\hyperlink{entry4}{Part IV · The precise quotient index and the product criterion}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · Spectra and multiplicities on six levels}
+Three branch matrices suffice for four of the six cases. At the other two levels an untwisted cover at 19 supplies a second determinant of rank one. In every case the total rank is two. We give matrices, the calculation for every Galois conjugate, and the coefficient primes for which the construction generates the whole Betti lattice. Part II gives the local induction argument. Part III adds the missing prime two at level 57. Part IV states the combined coefficient ranges.
+
+\subsection{1. Statement}
+
+Let \(F_m^d\) be the smooth complex hypersurface \(\sum_{j=1}^{d+2}z_j^m=0\) in \(\mathbf P^{d+1}\). A word \(E\) of nonzero fractions of denominator dividing \(m\), with sum zero modulo one, denotes the pullback character \(\prod_j z_j^{m E_j}\) of the diagonal scalings modulo common scaling. Let \(L_E\) denote its line in middle cohomology of \(F_m^{|E|-2}\). For a prime \(\ell\nmid m\), work over the localization \(O\) of the integers in a splitting number field at any prime over \(\ell\). Algebraicity of the line means that its entire \(O\)-lattice is in the image of cycle classes. We use integral Betti cohomology, extending coefficients before taking characters.
+
+Write \(m=Ap\) with \(A=3\) or \(4\) and \(p\) a prime. Put
+\fitmath{x=1/A,\qquad h=1/2,\qquad
+ (q,c)=\begin{cases}(3,1)&A=3,\\
+ (2,2)&A=4,\end{cases}
+ \qquad Q=(\mathbf F_p^\times)^2.}
+ Take \(T=-Q\) except at 44, where \(T=-2Q\). Our word is
+\fitmath{E_m=\{x+y/p\mid y\in T\}
+       \ \sqcup\ \{x\ \text{if }p\equiv-1\bmod A\}
+       \ \sqcup\ \{cy/p\mid y\in T\setminus qT\},
+ \qquad(1)}
+ with one \(h\) appended if the displayed length is odd. All fractions are read modulo one.
+
+\textbf{Theorem before the refinement at two.} At every \(\ell\nmid m\) outside the last column of the table, \(L_{E_m}\) is algebraic over \(O\). Each word has odd parity on the full support \(\{A,p\}\) in the sense of the distribution argument. The rational assertion holds for all six words.
+
+\fittable{\begin{tabular}{@{}lcccc@{}}\toprule
+\(m\) & \(A,p\) & \(\#E_m\) & Multiplicity ranks & Extra primes excluded\\\midrule
+44 & \(4,11\) & 12 & 2 & none\\
+57 & \(3,19\) & 18 & 1 and 1 & 2, 5\\
+69 & \(3,23\) & 12 & 2 & 2\\
+76 & \(4,19\) & 20 & 1 and 1 & 5\\
+92 & \(4,23\) & 12 & 2 & none\\
+124 & \(4,31\) & 16 & 2 & none\\
+\bottomrule\end{tabular}}
+
+Here and below {[}D{]} denotes \emph{Cyclic determinants, distribution relations and products of Fermat hypersurfaces}, in particular §§2--3, 5--7, 9--10. {[}C{]} denotes \emph{The Fermat line of a finite-cover determinant}. The precise references are G09, Part IV for {[}D{]} and G27, Part I for {[}C{]}. We use the cyclic determinant and Fermat operations proved in those notes and their cited companions.
+
+For context, \href{https://people.math.harvard.edu/~gross/preprints/hecke.pdf\#page=3}{Gross, §§2--6} explains the odd representations and the decomposition of differentials on a prime-level modular curve. For the reduction of Fermat Hodge classes to exceptional tuples see \href{https://arxiv.org/pdf/2609.27301\#page=24}{Miranda, Movasati, Rufino and Villaflor, §§3--4} and \href{https://hexagonmath.org/pdf/2612.00291v2\#page=3}{Amichis Luengo, Theorems 1--3 and §7}. The latter preprint discusses earlier results at 44 and 57 and their coefficient ranges. Our argument gives another construction of particular classes. We make no priority claim.
+
+\subsection{2. The representations and their groups}
+
+For the remainder of the article \(p\in\{11,19,23,31\}\), so \(p\equiv3\bmod4\). Let \(\zeta=\exp(2\pi i/p)\). On the space with basis \(e_t\), \(t\in\mathbf F_p\), set
+\fitmath{D e_t=\zeta^{t^2}e_t,\qquad
+ S e_t=\frac{i}{\sqrt p}\sum_{s\in\mathbf F_p}\zeta^{2st}e_s,\qquad
+ R=SD,\qquad P e_t=e_{-t}.
+ \qquad(2)}
+ The scalar \(i/\sqrt p\) belongs to \(\mathbf Q(\zeta)\) by the quadratic Gauss sum. For \(\ell\ne p\) it is integral at every prime over \(\ell\). Write \(\epsilon_a=(a/p)\) for a Legendre symbol. The \href{https://web.williams.edu/Mathematics/lg5/GaussSum.pdf\#page=2}{classical evaluation of the quadratic Gauss sum} \(\sum_t\zeta^{a t^2}=\epsilon_a i\sqrt p\) for \(p\nmid a\) gives
+\fitmath{S^2=-P,\qquad R^3=1.}
+ Indeed if \(F=S/i\) then \((FD)^2_{r,t}=(i/\sqrt p)\zeta^{-r^2-2rt}\) by completing the square. Multiplication by \(FD\) gives \(iI\), proving the second identity. Both operators in (2) commute with \(P\).
+
+Use \(W_\pm=\ker(P\mp1)\), of dimensions \(d_\pm=(p\pm1)/2\). On each part, \(D\) has one eigenvalue \(\zeta^y\) for each \(y\in Q\), and on the even part it also has one eigenvalue 1. In the bases of \(e_t\pm e_{-t}\) for one \(t\) from each nonzero sign pair, with \(e_0\) also in the even basis, every entry of \(S\) is nonzero. For \(st\ne0\) this follows from \(\zeta^{2st}\pm\zeta^{-2st}\ne0\), and at zero it follows directly from (2). A \(D\)-stable subspace is the span of a subset of its eigenvectors. This proves irreducibility. A system of permuted lines would have size \(d_\pm<p\). The order-\(p\) operator \(D\) would have to fix every line and so force the eigenbasis of \(D\), contrary to the matrix of \(S\). In particular the representations are nonmonomial. The indicated bases span stable \(O\)-lattices at the coefficient primes used below.
+
+For traces, sum the diagonal entries of \(S,PS,R,PR\). Their exponents in the four Gauss sums have coefficients \(2,-2,3,-1\), respectively. It follows that
+\fitmath{\begin{array}{c|cc}
+   &\operatorname{tr}S&\operatorname{tr}R\\ \hline
+ W_-&-\epsilon_2&-(1+\epsilon_3)/2\\
+ W_+&0&(1-\epsilon_3)/2
+ \end{array}
+ \qquad(3)}
+ On \(W_-\) the eigenvalues of \(S\) are \(1,-1\), and on \(W_+\) they are \(i,-i\). If \(R\) has trace \(\tau\) on a space of dimension \(d\), the multiplicities of \(1,\omega,\omega^{-1}\), where \(\omega=\exp(2\pi i/3)\), are
+\fitmath{\frac{d+2\tau}{3},\qquad \frac{d-\tau}{3},\qquad \frac{d-\tau}{3}.
+ \qquad(4)}
+
+
+We record the exact groups to keep track of coefficient primes. Define \(X e_t=e_{t+1}\), \(Z e_t=\zeta^t e_t\). On the labels of \(X^a Z^b\) modulo scalars, \(S,D\) act by
+\fitmath{\sigma=\begin{pmatrix}0&-1/2\\2&0\end{pmatrix},\qquad
+ \delta=\begin{pmatrix}1&0\\2&1\end{pmatrix}.
+ \qquad(5)}
+ This follows by applying (2) to \(X,Z\). Powers of \(\delta\) and their conjugates by \(\sigma\) contain both elementary unipotent groups, which generate \(\mathrm{SL}_2(p)\). Any kernel element carries \(X,Z\) by conjugation to scalar multiples of themselves, with scalars in \(\mu_p\). Multiplying by a suitable \(X^a Z^b\) cancels both scalars by \(ZX=\zeta XZ\). The common commutant of \(Z,X\) is scalar, since \(Z\) has distinct eigenvalues and \(X\) acts transitively on its eigenlines. Commutation with \(P\) forces \(a=b=0\) since \(p\) is odd. Finally \(\det(D|W_\pm)=1\) by \(\sum_{y\in Q} y=0\) in \(\mathbf F_p\). The relations \(S^4=R^3=1\) and \(R=SD\) give \(\det(S|W_\pm)=1\). A common scalar in the kernel therefore has order dividing both consecutive integers \(d_+,d_-\), so it is one.
+
+Thus \(\langle S,D\rangle\simeq\mathrm{SL}_2(p)\). Its central \(-I\) acts by \(-P\). By simplicity of \(\mathrm{PSL}_2(p)\) and perfectness of \(\mathrm{SL}_2(p)\), the odd image is \(\mathrm{PSL}_2(p)\) and the even image is faithful. Indeed a kernel surjecting modulo the center would leave an abelian quotient, while the image contains the nontrivial \(D\). Perfectness also follows by writing upper and lower transvections as commutators with diagonal elements of square different from one.
+
+\subsection{3. The covers and their multiplicities}
+
+Use the following ordered tuples as positive branch generators. In each case take the finite subgroup generated by the displayed matrices on the indicated space, acting through its defining representation \(V\). On the labelled fibre the deck action is on the left and monodromy is on the right.
+
+
+\fitmath{\begin{array}{c|c|c}
+ \text{levels}&V&(b_1,b_2,b_3)\\ \hline
+ 57,69&W_-&(S^{-1},\ \omega^{-1}R,\ \omega D^{-1})\\
+ 76,92,124&W_+&(-iS^{-1},\ R,\ iD^{-1})\\
+ 44&W_+&(-iS,\ iD^{-2},\ (SD^{-2})^{-1})\\
+ \text{correction at }19&W_-&(S^{-1},\ R,\ D^{-1})
+\end{array}
+ \qquad(6)}
+ Each product is one. In each twisted tuple a \(p\)-th power of the twisted unipotent generates the scalar subgroup, and the remaining operators recover \(S,D\). Hence the cubic group has order \(3|\mathrm{PSL}_2(p)|\), the quartic group has order \(2|\mathrm{SL}_2(p)|\), and the correction group has order \(|\mathrm{PSL}_2(19)|\). For the quartic groups the even image already contains \(-I\), and the intersection with the scalar subgroup is exactly \(\{\pm I\}\). The relation gives a homomorphism from the fundamental group of the thrice punctured sphere onto the generated group. Its regular action on the fibre is transitive. The \href{https://web.ma.utexas.edu/users/ikmartin/notes/algebraic-curves-11/}{Riemann existence theorem} supplies connected Galois covers \(C\to\mathbf P^1\) with these generators.
+
+At 44 the third operator is conjugate to \(D^{-1}\). In (5) the matrix of \((SD^{-2})^{-1}\) is
+\fitmath{\begin{pmatrix}0&1/2\\-2&2\end{pmatrix}
+  =\begin{pmatrix}1&1/2\\0&1\end{pmatrix}
+   \delta^{-1}
+   \begin{pmatrix}1&-1/2\\0&1\end{pmatrix}.
+ \qquad(7)}
+
+
+Let \(H=H_1(C,O)\) with pushforward action, \(M_V=\operatorname{Hom}_{OG}(V,H)\), and write \(n=\operatorname{rank}_O M_V\). Here \(V\) also denotes a stable lattice. Over the fraction field the Euler characteristic on the punctured sphere and the three inertia permutation modules give
+\fitmath{n=d-\sum_{j=1}^3\dim V^{b_j},\qquad d=\dim V.
+ \qquad(8)}
+ The two endpoint homology groups of the compact curve have trivial representation, and \(V\) is nontrivial. Formula (8) also computes the lattice rank by flat localization. Equations (3), (4), (6) and (7) give the table.
+
+\fittable{\begin{tabular}{@{}lcccc@{}}\toprule
+Level & \(d\) & Fixed dimensions in order & \(n\) & Inertia orders\\\midrule
+44 & 6 & \(3,0,1\) & 2 & \(2,44,11\)\\
+57 & 9 & \(5,3,0\) & 1 & \(2,3,57\)\\
+69 & 11 & \(5,4,0\) & 2 & \(2,3,69\)\\
+76 & 10 & \(5,4,0\) & 1 & \(2,3,76\)\\
+92 & 12 & \(6,4,0\) & 2 & \(2,3,92\)\\
+124 & 16 & \(8,6,0\) & 2 & \(2,3,124\)\\
+Correction at 19 & 9 & \(5,3,0\) & 1 & \(2,3,19\)\\
+\bottomrule\end{tabular}}
+
+At 57 take the determinant of the correction cover in addition to that of the first row of (6). At 76 use the contragredient representation on the correction cover. This reverses all arguments there and retains its rank one. In every case the sum of the ranks is exactly two.
+
+\subsection{4. Signs, Galois embeddings and support}
+
+Form \(\beta\) by listing the nonzero arguments in \(\mathbf Q/\mathbf Z\) of the eigenvalues of each \(b_j\), with multiplicities. For two determinants concatenate their lists, using the dual at 76 as specified. The full list has sum zero by the determinant of the branch relation. Cancellation of \((z,-z)\), including \((h,h)\), is an algebraic operation by {[}D, §2{]} wherever the level is invertible.
+
+For \(p=19\), both 2 and 3 are nonsquares. The untwisted odd triple has four \(h\)\textquotesingle s from \(S^{-1}\), three pairs from \(R\), and the pure arguments \(-Q/p\) from \(D^{-1}\). For the cubic twist the first two spectra still cancel, by (4) with \(\tau=0\). The last spectrum is \(x+T/p\), meaning one letter for each element of \(T\). The correction contributes \(T/p\), precisely the lower-order letters of (1) at 57. For the quartic twist there are five \(h\)\textquotesingle s, three opposite pairs from \(R\), and \(x\) together with \(x+T/p\). The dual correction contributes \(-T/p=2T/p\). This gives (1) at 76 including one \(h\).
+
+At 69 the odd space has dimension 11. There are six \(h\)\textquotesingle s. The multiplicities of \(R\) are \(3,4,4\), so \(\omega^{-1}R\) contributes three copies of \(-x\) and four of \(x\), with four fixed directions omitted. This leaves one \(x\). The last spectrum gives \(x+T/p\) and \(3T=T\). At 92 and 124 the first branch gives an even number of \(h\)\textquotesingle s, the second gives opposite pairs, and the last gives \(x\) together with \(x+T/p\). Here \(2T=T\). At 44 there are three \(h\)\textquotesingle s, the second branch gives \(x\) and \(x+T/p\), and (7) contributes the pure set \(-Q/p=2T/p\), since \(T=-2Q\). Thus the cancellations in every case give (1).
+
+The following calculation tests every embedding, including any lift to a larger level or splitting field. For a unit \(u\bmod Ap\) use \(b(z)=\{uz\}-1/2\) at nonzero fractions. The set \(T\) meets each sign pair exactly once since \(-1\) is a nonsquare. As in {[}D, (5){]}, the sum over all nonzero \(y\) of \(b(x+y/p)\) is \(b(px)-b(x)\). The difference between the sums over \(T\) and \(-T\) equals the sum over \(y\in T\) of
+\fitmath{b(x+y/p)+b(-x+y/p)=b(Ay/p)-b(cy/p).}
+ The equality on the right follows by summing all order-\(A\) increments and subtracting the nonunit increments, which form the order-\(c\) increments. Consequently
+\fitmath{2\sum_{y\in T} b(x+y/p)
+     = b(px)-b(x)-2\sum_{y\in T\setminus qT} b(cy/p).
+ \qquad(9)}
+ For the last sum use that \(qT\) is another sign transversal, so the two sets left after removing their intersection are negatives of each other. The first difference is zero or \(-2b(x)\) according as \(p\) is 1 or \(-1\) modulo \(A\). This proves \(\sum_{z\in E_m}b(z)=0\), since \(b(h)=0\) at the even levels. The even length ensures zero sum modulo one. This is the calculation of {[}D, (15){]} specialized to the spectral transversals. If the inertia level contains an auxiliary 2 or 3, all erased pairs have zero sum of their centered fractions at every unit of that larger level. A unit of any multiple of \(m\) restricts to a unit modulo \(m\), so the same test holds after every such lift.
+
+At level \(Ap\) a full sign box in the two active components consists of the two signs of \(1/A\) and the two signs of a chosen nonzero numerator modulo \(p\). The mixed entries in (1) hit that box once, and no other entry hits it. In particular this is the nonzero class of {[}D, (12)--(13){]}. When raising an active prime power by a factor \(r\), use all preimages under multiplication by \(r\) on its mixed entries. Multiplication by \(r\) takes each new sign box bijectively onto an old one. It reduces the active numerator and permutes the other component by a unit. The signs in each component stay distinct, including at the initial 4. Any extra \(h\)\textquotesingle s and proper supports remain outside the boxes. This proves the same parity at all active exponents via {[}D, §§5--7{]}.
+
+For independent checking the following are the numerators of (1) at the indicated level, in increasing order within the mixed part. The final two columns separate the mixed entries from those of smaller support.
+
+\fittable{\begin{tabular}{@{}lcc@{}}\toprule
+\(m\) & Mixed numerators & Remaining numerators\\\midrule
+44 & 3, 15, 23, 27, 31 & 8, 11, 22, 24, 28, 32, 40\\
+57 & 1, 4, 7, 16, 25, 28, 43, 49, 55 & 6, 9, 24, 30, 36, 39, 42, 45, 54\\
+69 & 5, 11, 14, 17, 20, 38, 44, 53, 56, 65, 68 & 23\\
+76 & 3, 15, 27, 31, 51, 59, 67, 71, 75 & 4, 16, 19, 20, 24, 28, 36, 38, 44, 64, 68\\
+92 & 7, 11, 15, 19, 43, 51, 63, 67, 79, 83, 91 & 23\\
+124 & 3, 11, 15, 23, 27, 43, 55, 75, 79, 83, 91, 99, 115, 119, 123 & 31\\
+\bottomrule\end{tabular}}
+
+\subsection{5. The coefficient primes}
+
+Over the fraction field the transfer {[}C, Theorem 1{]} identifies each homological determinant with the Fermat line of the negative branch word up to a Tate twist. By (9) and the total rank two, the joint determinant has type \((-1,-1)\) at every embedding. For \(\ell\) prime to the orders of all groups involved, {[}C{]} is an algebraic isomorphism on lattices and the determinant is realized in degree-two homology of a product of Jacobians. Equivalently take the dual degree-two class and use integral Lefschetz on \((1,1)\) classes, followed by the transfer and perfect pairings. Section 2 of Part II gives this argument directly on the auxiliary Jacobians. Erasing pairs and lowering the degree costs only units at these primes. For lowering use the coordinate power map and normalized trace in {[}D, §2{]}.
+
+For a prime dividing a group order we apply Part II. It proves the same assertion when the representation is projective at \(\ell\) or, for the quartic groups, when \(\ell\) is odd and divides \(p-1\). The table gives the details before applying Part III. A dash indicates that no prime in that category is needed. The second column removes the prime divisors of \(m\) before listing the remaining group primes.
+
+\fittable{\begin{tabular}{@{}lcccc@{}}\toprule
+\(m\) & Remaining group primes & Projective case & Split torus case & Outside these arguments\\\midrule
+44 & 3, 5 & 3 & 5 & ---\\
+57 & 2, 5 & --- & --- & 2, 5\\
+69 & 2, 11 & 11 & --- & 2\\
+76 & 3, 5 & 3 on correction & 3 on quartic & 5 on correction\\
+92 & 3, 11 & 3 & 11 & ---\\
+124 & 3, 5 & --- & 3, 5 & ---\\
+\bottomrule\end{tabular}}
+
+Indeed \(|\mathrm{SL}_2(p)|=p(p-1)(p+1)\) and \(|\mathrm{PSL}_2(p)|\) is half this. At 44 and 92 the 3-parts are 3 and divide 6 and 12. At 69 the 11-part is 11 and divides 11. For the untwisted correction at 19 the 3-part is 9 and divides 9. The split torus primes divide 10, 18, 22 or 30 as appropriate. This includes the full 3-part of 18. At 76 the quartic representation by itself is also projective at 5, but the correction is outside the stated criteria there.
+
+At the coefficient prime 3 in the rows 76, 92 and 124, remove the pure order-three branch \(R\) before comparing spectra. This applies also to the correction at 19. Its arguments are all opposite pairs by (4), and the auxiliary characters from Part II have order prime to 3, so every displacement of this branch is trivial for them. The retained spectra already have level dividing \(m\). Section 2 of Part II explains why this step avoids all Fermat operations at a level divisible by 3. At 44 every branch order is already prime to 3.
+
+This proves the asserted coefficient ranges. The argument is local at every prime over the allowed rational primes. Extending the splitting number field, if needed in the proof, is harmless by flatness and local faithful descent on cycle images as in {[}D, §9{]}.
+
+\subsection{6. Consequence for products}
+
+For \(b\ge2\) write \(S(b)\) for the odd prime divisors of \(b\) together with 4 if \(4\mid b\). Combine the pairs in the theorem with the seven pairs of {[}D, §7{]}. Fix a coefficient prime \(\ell\) away from every degree, deleting from the list each pair that excludes \(\ell\) in §1. Suppose that for each degree \(b\) occurring in a finite product of Fermat hypersurfaces the product of any two distinct members of \(S(b)\) belongs to the resulting list. Then in every codimension the image of integral cycle classes equals the integral Hodge lattice after localization at \(\ell\).
+
+In fact every allowed pair has a member in \(\{3,4\}\), so a set satisfying the pair condition has at most three members. Its only nonempty even subsets are pairs. The words above and those of {[}D{]} supply the odd parity for every such subset at all active exponents. Apply support elimination in {[}D, §6{]} and descent in {[}D, §9{]} to each tensor. Equivalently one can use {[}D, §10{]} for the passage to mixed degrees.
+
+For example every product of varieties with degrees chosen independently from \(2^a3^b11^c\), \(2^a23^c\), and \(2^a31^c\) satisfies the resulting integral statement after inverting the least common multiple of the chosen degrees, for nonnegative exponents and degrees at least two. The proof concerns complex Betti cycle classes. Part III treats the prime two at 57. The remaining omissions are specified in Part IV.
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · Integral induction at the group primes}
+This part treats certain coefficient primes dividing a deck group order. The main step takes place on Jacobians of intermediate cyclic covers. A stable isomorphism of representation lattices puts the desired multiplicity space inside their degree-one homology. A degree-two Hodge class and mixed divided powers then give a functional taking a generator of the input determinant to a unit.
+
+\subsection{1. Hypotheses and conclusion}
+
+Fix a rational prime \(\ell\) and write \(O=\mathcal O_{E,\mathfrak l}\) for a splitting number field \(E\) at a prime \(\mathfrak l\) above \(\ell\). Enlarge \(E\) so that all relevant roots of unity are present and both the fraction and residue fields split the groups and their subgroups. One can ensure the latter by adjoining enough roots of unity of order prime to \(\ell\). All Hodge assertions about \(O\)-modules below mean the assertions over \(E\) after each embedding in \(\mathbf C\). We may descend an assertion about a cycle image to a smaller field of definition of the character projector by faithful flatness at the corresponding local rings.
+
+Let \(C\to B\) be a connected finite Galois cover of smooth projective complex curves with group \(G\) and positive branch generators \(b_j\), in the conventions of {[}C{]}. Let \(V\) be a stable free \(O\)-lattice in an absolutely irreducible representation of \(G\). Put
+\fitmath{H=H_1(C,O),\qquad M_V=\operatorname{Hom}_{OG}(V,H).}
+ Use the pushforward action on homology. The representation factor carries weight zero. Let \(\beta_V\) be the multiset of nonzero arguments of the eigenvalues of the \(b_j\) in \(V\). Its sum is zero in \(\mathbf Q/\mathbf Z\) by the determinant of the surface relation.
+
+We use a finite list of such data, possibly with different groups and curves, and allow contragredient choices. Require the following conditions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The sum of the ranks of \(M_V\) is two.
+\item
+  For each cover the branches retained have orders prime to \(\ell\). Each discarded branch has order a power of \(\ell\) and contributes only opposite pairs to \(\beta_V\). The concatenation \(\beta\) of the retained words is Tate. In other words \(\sum_{z\in\beta}(\{uz\}-1/2)=0\) for every unit at a common retained level prime to \(\ell\).
+\item
+  For each \(V\) there is an isomorphism of \(OG\)-lattices
+\fitmath{V\ \oplus\!\!\bigoplus_{i\in I_-}\operatorname{Ind}_{H_i}^G O_{\chi_i}
+  \ \simeq\ \bigoplus_{i\in I_+}\operatorname{Ind}_{H_i}^G O_{\chi_i}.
+   \qquad(1)}
+ Here every \(\chi_i\) is a linear character of order prime to \(\ell\). With \(K_i=\ker\chi_i\), assume either \(\ell\nmid |K_i|\) or there is a central \(z_i\in H_i\) of order prime to \(\ell\) with \(\chi_i(z_i)-1\in O^\times\).
+\end{enumerate}
+
+\textbf{Local lemma.} Under these hypotheses the entire Fermat lattice of the retained word \(\beta\) is algebraic over \(O\) at a common retained level. Both signs are algebraic, and one may erase pairs or lower the level by the unit operations of {[}D, §2{]}. The conclusion is about this line. It requires no assertion of semisimplicity of \(OG\).
+
+Here {[}I{]} refers to the integral comparison in G08, Part I, §§1--6, and {[}F{]} to G09, Part III, §§1--3. The symbols {[}C{]} and {[}D{]} are as in Part I, §1. Section 2 proves the lemma. Sections 3 and 4 construct (1) at the group primes used in Part I.
+
+\subsection{2. Proof of the local lemma}
+
+\subsubsection{2.1. An integral character space on a quotient curve}
+
+For one term of (1), abbreviate \(H_i\) by \(A\), \(K_i\) by \(K\), and \(\chi_i\) by \(\chi\). Write \(Y=C/K\), \(q:C\to Y\). The quotient \(A/K\) is cyclic of order prime to \(\ell\). We claim the identification
+\fitmath{T_\chi=H_1(Y,O)_\chi
+     \ \simeq\ \operatorname{Hom}_{OA}(O_\chi,H_1(C,O)).
+ \qquad(2)}
+ When \(|K|\) is a unit, the two norm identities for a finite curve quotient give the claim. Suppose there is a central \(z\) as in condition 3.
+
+The cokernel of \(q_*:H_1(C,\mathbf Z)\to H_1(Y,\mathbf Z)\) is a quotient of \(K^{\rm ab}\) on which \(z\) acts trivially. In detail, delete the branch values of \(q\) and their preimages. On the remaining connected regular covering the fundamental group of the base maps onto \(K\) with kernel the image of the upstairs fundamental group. After abelianizing, the cokernel is \(K^{\rm ab}\). Under an automorphism induced by \(z\), the monodromy on \(K\) changes by conjugation by \(z\) and an inner automorphism coming from basepoint choices. Both act trivially on \(K^{\rm ab}\). Filling the punctures gives surjections on both first homology groups and therefore a quotient of this cokernel. The same proof covers an unramified quotient.
+
+Consequently \(q_*\) is surjective on every \(z\)-eigenspace with eigenvalue \(\alpha\) for which \(\alpha-1\) is a unit. These eigenspaces split over \(O\) since \(z\) has order prime to \(\ell\). Dualizing the surjection between free modules shows that \(q^*\) on \(H^1\) has saturated image on the corresponding eigenspaces, allowing for inversion of characters with the dual convention. Over \(E\) that image equals the \(K\)-invariant part by the norm identities. Hence it equals the invariant lattice on the required eigenspaces. Indeed a saturated submodule of a free \(O\)-module is its intersection with its fraction-field span. Using Poincaré duality on the two curves gives the same assertion for the homological transfer, which intertwines the pushforward actions. On the invariant lattice we may now project to the \(\chi\)-space of \(A/K\), obtaining (2). Its scalar extension preserves Hodge types at every embedding. The inverse in (2) is used only as an integral map of Hodge lattices.
+
+The inverse character supplies \(T_{\chi^{-1}}\simeq T_\chi^\vee(1)\) by perfect intersection on \(Y\). This pairing is integral and perfect on the actual cyclic quotient, since the cyclic group order is a unit. We use this pairing on \(Y\) throughout. In particular there is no factor \(|K|\) from computing it on \(C\).
+
+\subsubsection{2.2. The determinant on the auxiliary Jacobians}
+
+Use separate copies for all occurrences of induction terms. Apply \(\operatorname{Hom}_{OG}(-,H)\) to (1), and use Frobenius reciprocity and (2). Summing over the covers gives an isomorphism
+\fitmath{P_0=\bigoplus_{I_+}T_i\simeq M\oplus U,\qquad
+ M=\bigoplus_V M_V,\qquad U=\bigoplus_{I_-}T_i .
+ \qquad(3)}
+ It is integral because (1) is an isomorphism. Applying the contravariant functor to an isomorphism always gives an isomorphism. The maps over \(E\) preserve Hodge types at every embedding since they are induced by the representation maps of type zero, deck actions, and the quotient identifications. Write \(r=\operatorname{rank}U\). By hypothesis \(\operatorname{rank}M=2\).
+
+Let \(X_+\) and \(X_-\) be the products of the Jacobians of the curves \(C/K_i\) for the two signs. Put \(X=X_+\times X_-\). In \(H_1(X,O)\) we have \(P_0\) on the positive factors and \(U^\vee(1)\) on the negative factors, using the inverse characters on the latter. Both are direct summands by the cyclic projectors. Use the exterior algebra of homology on an abelian variety to form the line
+\fitmath{\mathcal L=\det P_0\otimes\det\big(U^\vee(1)\big)
+       \ \subset H_{2+2r}(X,O).
+ \qquad(4)}
+ For each induction term let \(\gamma_i\) consist of the nonzero arguments of \(\chi_i\) on the displacements of \(C/K_i\to C/H_i\). Put \(\gamma=\coprod_{I_+}\gamma_i\sqcup\coprod_{I_-}(-\gamma_i)\). An unramified or trivial term contributes the empty word.
+
+The cyclic comparison {[}I, §§1--6{]}, in the homological convention of {[}C, §3{]}, gives a correspondence taking \(L_{-\gamma}\) to (4) by a unit, with Tate shifts. For a branched term use the faithful character of \(H_i/K_i\) and its inertia level. For an étale term use the canonical sheets of {[}I, §6{]}, and for a trivial character the fundamental class of the corresponding Jacobian. Rank zero uses the exterior unit. The inputs concatenate by {[}F{]}. The cyclic degrees are prime to \(\ell\). The next calculation verifies the same condition on all required Fermat levels.
+
+\subsubsection{2.3. Comparing retained spectra}
+
+At a branch \(b\), the right action on \(H_i\backslash G\) has cycles of lengths \(k\mid\operatorname{ord}(b)\). If \(H_i a\) represents such a cycle, the displacement on the intermediate base is \(a b^k a^{-1}\). Let \(z\) be its argument under \(\chi_i\). On this cycle the induced representation has eigenarguments
+\fitmath{(z+j)/k,\quad 0\le j<k.
+ \qquad(5)}
+ Indeed the cyclically permuted basis vectors return after \(k\) steps multiplied by \(\exp(2\pi iz)\). This is the calculation of {[}C, §3.1{]}. At a discarded branch \(a b^k a^{-1}\) has \(\ell\)-power order, so \(z=0\). There is no letter in any \(\gamma_i\) from that branch. We omit the entire branch on both sides before making any Fermat comparison.
+
+At a retained branch \(k\operatorname{ord}(z)\) divides \(\operatorname{ord}(b)\) for \(z\ne0\). Formula (5), with zero eigenarguments dropped, agrees with the letter \(z\) modulo opposite pairs, possible copies of \(h=1/2\), and the algebraic distribution relation {[}D, §3{]}. When \(z=0\), the nonzero increments cancel in opposite pairs apart from the possible \(h\). A copy of \(h\) can arise only when the retained level is even. Equality of spectra in (1) now gives the relation between \(\beta\) and \(\gamma\), with the sign of each negative induction term reversed. Both whole words have sum zero modulo one. Every omitted branch of the original word was made of opposite pairs. The distributions with their prescribed \(h\)\textquotesingle s also have sum zero. Hence the remaining copies of \(h\) occur evenly. The reversible operations of {[}F{]} and {[}D, §§2--3{]} identify the two lines up to Tate twist by algebraic correspondences with unit coefficients. In particular the composite from \(L_{-\beta}\) to (4) has unit image. A projector on its source can be included integrally since the retained level is prime to \(\ell\).
+
+\subsubsection{2.4. A functional on the determinant}
+
+The preceding correspondence shows that (4) has diagonal Hodge type at every embedding. The decomposition (3) and \(\det U\otimes\det(U^\vee(1))\simeq O(r)\) therefore give \(\det M\) type \((-1,-1)\) everywhere. Choose a generator of \((\bigwedge^2 M)^\vee\). Pull it back along \(P_0\to M\) and extend by zero using the projectors onto \(P_0\). It defines a class \(A\in H^2(X_+,O)\) of type \((1,1)\) at all embeddings. By integral Lefschetz and the coefficient descent of {[}F, §1{]} this is an \(O\)-linear combination of divisors.
+
+Use also the mixed degree-two class \(T\) given by \(P_0\to U\) paired with \(U^\vee(1)\), extended by zero with the cyclic projectors. The prescription respects Hodge types everywhere. The divided power \(T^{[r]}=T^r/r!\) is algebraic over \(O\) by {[}C, §4{]}. To recall the integrality argument, decompose into mixed terms with an individual input Jacobian. Each integral mixed divisor is a pullback of a normalized Poincaré class. The latter is a difference of pullbacks of the principal theta class by addition and the two projections after using the principal polarization. Theta divided powers on a Jacobian are algebraic by the Poincaré formula for symmetric powers of its curve. The divided multinomial identity handles differences and \(O\)-linear combinations.
+
+Thus the algebraic class \(A\smile T^{[r]}\) evaluates on (4) by a unit. In bases adapted to \(M\oplus U\), choose dual coordinates \(x_1,x_2\) for \(M\), \(y_j\) for \(U\), and \(z_j\) for \(U^\vee(1)\) in dual order. On the indicated spaces \(A\) is a unit times \(x_1\wedge x_2\), and \(T=\sum_j y_j\wedge z_j\). Its divided power is exactly \(\prod_j(y_j\wedge z_j)\), with only the ordering sign in evaluation. This includes \(r=0\).
+
+Compose the correspondence of §2.3 with this functional. Its transpose, with the source projector dualized, gives an algebraic generator of \(L_\beta\) by perfect pairing with \(L_{-\beta}\). For the other sign dualize (1) and all the representations. Duals of induced lattices are induced from the inverse linear characters by the coset pairing. The ranks of the multiplicity spaces agree over \(E\) by intersection, and all three hypotheses persist. This proves both signs at the same local ring. It completes the local lemma.
+
+\subsection{3. The projective case}
+
+All projectivity here is over the indicated group ring. We call a group of order prime to \(\ell\) an \(\ell'\)-group.
+
+\textbf{Proposition.} Every finitely generated projective \(OG\)-lattice \(V\) admits (1) with all \(H_i\) of order prime to \(\ell\).
+
+First work with ordinary characters. Brauer induction writes \(1_G\) as an integral linear combination of characters induced from linear characters of elementary subgroups \(A\). See Serre, \emph{Linear Representations of Finite Groups}, Chapter 10, Theorem 18, and the monomial property of finite nilpotent groups. Multiply that identity by the character of \(V_E\) and apply the projection formula. The terms are inductions from \(A\) of the restriction of \(V\) tensored with a linear character. These are projective over \(OA\), since restriction to a subgroup preserves projectivity and tensoring by a linear character is an equivalence.
+
+An elementary subgroup is nilpotent, so \(A=A_\ell\times A'\) with \(A'\) an \(\ell'\)-group. The matrix units of \(OA'\) split each of these projectives into isotypic parts \(W\otimes_O F_W\), where \(W\) is a stable lattice for an absolutely irreducible representation of \(A'\) and \(F_W\) is projective over \(OA_\ell\). Indeed \(F_W\) is the image of one diagonal matrix unit, a direct summand after restricting to \(A_\ell\). Now \(OA_\ell\) is local. Its reduction is the group algebra of an \(\ell\)-group in characteristic \(\ell\), with nilpotent augmentation ideal, and elements invertible modulo the maximal ideal of \(O\) are invertible by the determinant of multiplication on the finite free \(O\)-module. Thus \(F_W\) is free. Each \(W\otimes_O F_W\) is a sum of inductions from \(A'\). The ordinary representations of \(A'\) are monomial since \(A'\) is nilpotent. Transitivity of induction now gives the required character identity using linear characters of \(\ell'\)-subgroups only.
+
+Move all negative terms to the left. The two sides are projective lattices with equal ordinary characters. The induced modules are projective since \(OH_i\) splits into matrix rings with \(|H_i|\) invertible and induction preserves projectivity. Let \(k\) be the residue field. The reductions have equal Brauer characters, since the characteristic-zero roots of unity describing an element of order prime to \(\ell\) lift its residual eigenvalues. Hence they have equal composition factors and are isomorphic by \href{https://www-users.cse.umn.edu/~webb/RepBook/RepBookLatex.pdf\#page=185}{Webb, Corollaries 10.2.3--10.2.4}. Lift the isomorphism of reductions to an \(OG\)-map using projectivity of the source and the surjection of the target onto its reduction. Its determinant is a unit by reduction, giving (1).
+
+For an absolutely irreducible representation of dimension \(d\), a sufficient condition for this proposition is
+\fitmath{|G|_\ell\mid d ,
+ \qquad(6)}
+ where \(|G|_\ell\) is the full \(\ell\)-part of the group order. Indeed in a lattice basis the elements
+\fitmath{\frac{d}{|G|}\sum_{g\in G}\rho(g^{-1})_{ji}\,g}
+ belong to \(OG\) by (6). Schur orthogonality identifies them over \(E\) with the individual matrix units in this block and zero in every other block. The left ideal of \(OG\) generated by a diagonal one is a direct summand and is precisely a column lattice isomorphic to \(V\). For the last equality, all elements of \(OG\) have integral entries on the block, and the matrix units supply every column.
+
+\subsection{4. An odd prime in the split torus}
+
+Let \(G=\langle S,D,iI\rangle|_{W_+}\) be one of the quartic groups of Part I, and let \(V\) be its explicit even lattice. Let \(\ell\) be an odd prime dividing \(p-1\). We prove (1) with the terms of §3 together with one induced character of order four satisfying the central condition of §1.
+
+\subsubsection{4.1. The normalizer}
+
+In the copy of \(\mathrm{SL}_2(p)\) of Part I, (5), write \(T_0\) for the diagonal torus and \(L\) for its Sylow \(\ell\)-subgroup. Since \(\ell\) divides neither \(p+1\) nor the scalar group order, \(L\) is Sylow in \(G\). Each nonidentity element of \(L\) has two distinct eigenlines on \(\mathbf F_p^2\), the two coordinate lines. Its centralizer in \(\mathrm{SL}_2(p)\) is \(T_0\). The normalizer \(N=N_G(L)\) is generated by \(T_0,S,iI\). Indeed a normalizer must preserve the unordered pair of eigenlines, and the nontrivial interchange is afforded by \(S\). Distinct conjugates of \(L\) intersect trivially, as a common nonidentity element would determine the same diagonal torus and hence its unique Sylow \(\ell\)-subgroup.
+
+Consequently \(L\) fixes just \(N\) on \(G/N\) and every other orbit is free. To see this, \(N\) has a unique Sylow \(\ell\)-subgroup \(L\), so a nontrivial stabilizer entails \(L\cap gLg^{-1}\ne1\). In particular \([G:N]\equiv1\bmod\ell\). There is a splitting
+\fitmath{O[G/N]=O\oplus A}
+ where \(A\) is the augmentation kernel and the section sends 1 to the normalized all-ones sum. Over \(OL\) the kernel is free, by using the coefficient at the single fixed point to balance the sum of all other coefficients. Thus \(A\) is projective over \(OG\). We use here the Sylow criterion in its elementary form. For any \(OG\)-lattice \(B\), the map \(\operatorname{Ind}_L^G(B|_L)\to B\) has the \(G\)-section \(b\mapsto [G:L]^{-1}\sum_{gL}g\otimes g^{-1}b\). This proves projectivity whenever \(B|_L\) is projective. The same applies to \(N\).
+
+\subsubsection{4.2. A character line on restriction}
+
+Write \(t_a=\operatorname{diag}(a,a^{-1})\in T_0\). On the full representation of (2) of Part I its operator is
+\fitmath{t_a e_t=(a/p)e_{at}.
+ \qquad(7)}
+ Indeed the permutation \(e_t\mapsto e_{at}\) acts by \(t_a\) on the Heisenberg labels. The same commutant argument as for (5) of that article gives proportionality, using commutation with \(P\). The scalar has order dividing \(p-1\). The permutation has determinant \((a/p)\), as can be checked on a generator of the cyclic group \(\mathbf F_p^\times\) which cycles its \(p-1\) nonzero elements. Determinant one on the full space therefore gives (7).
+
+On \(L\), (7) has trivial scalar, and the permutation on nonzero sign pairs is free since \(\ell\) is odd. Thus \(V|_L=Oe_0\oplus F_0\) with \(F_0\) free over \(OL\). To split off a line over the entire normalizer put \(a_0=i/\sqrt p\), the \(00\) entry of \(S\). Its square \(-1/p\) reduces to \(-1\). Choose \(s\in\{i,-i\}\) congruent to \(a_0\) in the residue field. On the even lattice \(S^2=-I\), so
+\fitmath{E_s=(1+S/s)/2,\qquad v=E_s e_0,\qquad w=e_0^*E_s}
+ satisfy \(E_s^2=E_s\) and
+\fitmath{e_0^*(v)=w(v)=(1+a_0/s)/2\in O^\times .}
+ The row \(e_0^*\) is the zero-coordinate functional. Both \(e_0\) and \(Se_0\) have the same quadratic character on \(T_0\) by \(S t_a S^{-1}=t_{a^{-1}}\). Likewise \(e_0^*,e_0^* S\) have the same character under right multiplication by \(T_0\). The operator \(S\) acts by \(s\) on \(v\), and \(w S=s w\). The scalar subgroup acts in the defining way. It follows that \(Ov\) and \(\ker w\) are \(N\)-stable and
+\fitmath{V|_N=O_\lambda\oplus F,\qquad F=\ker w .
+ \qquad(8)}
+ The character \(\lambda\) has order four and \(\lambda(iI)=i\). The quotient \(V/Ov\) restricted to \(L\) is isomorphic to \(F_0\) by the unit zero-coordinate of \(v\). Hence \(F\) is projective over \(ON\) by the Sylow criterion.
+
+\subsubsection{\texorpdfstring{4.3. Induction back to \(G\)}{4.3. Induction back to G}}
+
+The projection formula and (8) give an actual isomorphism
+\fitmath{V\oplus(V\otimes_O A)
+   \simeq \operatorname{Ind}_N^G(V|_N)
+   \simeq \operatorname{Ind}_N^G O_\lambda\oplus\operatorname{Ind}_N^G F .}
+ Both \(V\otimes A\) and the final term are projective. Tensoring a projective by an \(O\)-free representation preserves projectivity because the diagonal tensor action on \(OG\otimes_O V\) is free after the change \(g\otimes v\mapsto g\otimes g^{-1}v\). Apply §3 to each projective and add the required summands on both sides to obtain (1). The one additional term uses \(z=iI\), for which \(i-1\) is a unit at every odd prime. This proves the asserted local construction, including when the Sylow order is a higher power of \(\ell\).
+
+The split torus proof uses the stable line in (8). For comparison, the untwisted odd representation at 19 has dimension 9 and its restriction to an element of order five has trace \(-1\). Here is a direct check, also related to the character table in \href{https://people.math.harvard.edu/~gross/preprints/hecke.pdf\#page=4}{Gross, §2}. Lift a generator to an element \(g\) of order five in \(\mathrm{SL}_2(19)\). For \(1\le j\le4\), neither \(g^j\) nor \(-g^j\) has a fixed nonzero vector on the two-dimensional space of labels in (5) of Part I. In the full 19-dimensional representation the matrices \(X^a Z^b\) form a basis of the endomorphism space by their distinct shifts and Fourier coefficients on each shift. Thus conjugation by either lift has trace one on that endomorphism space, with only the identity label fixed. The trace on the full representation has absolute value one for each lift, so the trace on its odd part has absolute value at most one by the parity projector. The rank of the order-five invariants on the odd part is consequently between 1 and 2. It is odd because \(g\) and \(g^{-1}\) are conjugate in \(\mathrm{SL}_2(19)\). Indeed on \(\mathbf F_{19^2}\) they act by multiplication by inverse norm-one scalars exchanged by Frobenius, and one adjusts the determinant of Frobenius to one by a multiplication of prescribed norm. Nontrivial eigenvalues therefore occur in inverse pairs. The rank must be one, so the four traces of the nonidentity powers sum to \(-4\), forcing each to be \(-1\). A free module plus a trivial line on that Sylow subgroup would have trace 1. This identifies the limitation of the particular construction at 5. The existence of other integral cycles at the excluded primes is a separate question.
+
+\clearpage
+\hypertarget{entry3}{}
+\section{Part III · Level 57 in residue characteristic two}
+\subsection{1. Result and proof strategy}
+
+Let \(F_{57}^{16}\) be the Fermat hypersurface of degree 57 and dimension 16 over \(\mathbf C\). Use the pullback convention for a character of its diagonal scaling group. Take the following 18 numerators modulo 57, in two blocks of nine.
+\fitmath{(1,4,7,16,25,28,43,49,55,\quad
+   6,9,24,30,36,39,42,45,54).}
+ Let \(O\) be the localization of the integers of a splitting number field at a prime over 2. The notation \(L\) denotes the entire \(O\)-line of this character in middle Betti cohomology.
+
+\textbf{Theorem.} The image of \(\mathrm{CH}^8(F_{57}^{16})\otimes O\) contains \(L\) and its opposite line. Thus 5 is the only extra prime left by the level-57 construction of Part I. In particular for any product of Fermat hypersurfaces of degrees \(3^a19^b\ge2\) the entire integral Hodge lattice is algebraic over \(\mathbf Z_{(2)}\).
+
+The inputs are the two triangle covers in §3 of Part I, the local determinant lemma in Part II, and their cyclic and Fermat correspondences. Here we prove the required stable isomorphism of integral representations at 2 and verify the transfer for the corresponding intermediate curve quotients. The proof uses only ordinary subgroup arithmetic, one minor in characteristic two and the elementary projective criteria recalled below. For wider context on these representations see \href{https://arxiv.org/abs/2107.06241}{Böhmler, Farrell and Lassueur, \emph{Trivial source character tables of} \(\mathrm{SL}_2(q)\)}. No classification of trivial source modules is needed here.
+
+Take the splitting field to include the required roots of unity. We may enlarge the coefficient field as in §1 of Part II. In particular all the characters below are defined and split over the needed fields. The residue field \(k\) has characteristic two. Algebraicity descends to any smaller localization defining the Fermat character by faithful flatness.
+
+For a finite group \(G\), write \(X\sim Y\) if \(X\oplus P_1\simeq Y\oplus P_2\) as \(OG\)-lattices for some finitely generated projective \(OG\)-lattices \(P_i\). This means an actual isomorphism after adding projectives. Restriction, induction and tensor product with an \(O\)-free representation preserve this equivalence. For the tensor assertion use \(g\otimes v\mapsto g\otimes g^{-1}v\) on the free group-ring factor. We will use two consequences of Part II.
+
+\begin{itemize}
+\tightlist
+\item
+  By its §3, each projective can be exchanged stably for a sum of inductions of linear characters from odd-order subgroups, by putting more such inductions on the other side. In that proof the step identifying projectives from their composition factors uses \href{https://www-users.cse.umn.edu/~webb/RepBook/RepBookLatex.pdf\#page=185}{Webb, Corollaries 10.2.3--10.2.4}, followed by lifting an isomorphism by projectivity.
+\item
+  An \(O\)-free representation projective on a Sylow 2-subgroup is projective for the whole group. Indeed the usual sum of the conjugates of a Sylow-equivariant section over the cosets, divided by the odd index, gives an equivariant section for the whole group.
+\end{itemize}
+
+\subsection{2. The incidence of involutions and Sylow subgroups}
+
+Put \(G=\mathrm{PSL}_2(19)\), of order \(3420=4\cdot855\). Its involutions are conjugate. To see this, a lift of an involution to \(\mathrm{SL}_2(19)\) has square \(-I\), since a noncentral involution of determinant one in odd characteristic is impossible. Its characteristic polynomial \(t^2+1\) is irreducible over \(\mathbf F_{19}\). Thus the lifts are conjugate in \(\mathrm{GL}_2(19)\) and the determinant of the conjugating map can be adjusted arbitrarily using the surjective field norm of the centralizing multiplicative group of \(\mathbf F_{19^2}\).
+
+Write \(Q\) for a subgroup of order two. Then \(N_G(Q)=C_G(Q)\) is dihedral of order 20. In fact a matrix lifting an element of this centralizer either centralizes the chosen lift or takes it to its negative. In field coordinates the centralizing elements in \(\mathrm{SL}_2(19)\) are the twenty norm-one scalars. The other coset is obtained by composing the field involution with multiplication by an element of norm \(-1\). This composite has determinant one and square \(-I\). Its image in \(G\) is an involution inverting the cyclic group of order ten obtained after dividing by the center. Denote this cyclic group by \(T=Q\times C_5\).
+
+It follows that \(G\) has 171 involutions. Its Sylow 2-subgroups are Klein four groups, as exhibited inside this dihedral group. Every Sylow containing \(Q\) centralizes it and there are exactly five in \(C_G(Q)\). Denote their set by \(X_Q\). The subgroup \(C_5\) acts regularly on it by conjugating the five pairs of opposite reflections. The set \(X\) of all Sylow 2-subgroups has cardinality \(171\cdot5/3=285\). For \(P\in X\) its normalizer \(N=N_G(P)\) has order 12 and \(N/P\) is cyclic of order three.
+
+For a finite set \(Y\) let \(A(Y)\) be the kernel of the coefficient sum on the permutation lattice \(O[Y]\). Put \(A=A(X)\). For any two representatives \(\psi_1,\psi_2\) of the inverse pairs of nontrivial characters of \(C_5\), extend their characters trivially across \(Q\).
+
+\textbf{Incidence lemma.}
+\fitmath{A\ \sim\ \bigoplus_{j=1}^2\operatorname{Ind}_T^G O_{\psi_j}.
+                                                        \qquad(1)}
+ First set \(B=\bigoplus_{|Q|=2} A(X_Q)\), with \(G\) acting also on the index. Let \(\phi:B\to A\) be the sum of the inclusions. We show \(B\sim A\) by restricting to a single \(P\in X\).
+
+Write \(A|_P\) in the permutation basis \([R]-[P]\), \(R\in X\setminus\{P\}\). The stabilizer of \(R\) in \(P\) is \(P\cap R\), since \(N_G(R)/R\) has odd order. Each nontrivial stabilizer has order two. Thus \(\phi\) identifies
+\fitmath{B_1=\bigoplus_{\substack{Q\le P\\|Q|=2}} A(X_Q)}
+ with the summands of this permutation basis having nontrivial stabilizer. Indeed for each \(Q\le P\) use the differences against \([P]\) in \(X_Q\), and every such \(R\ne P\) occurs once. The complement in \(A|_P\) is free over \(OP\).
+
+The other \(P\)-orbits on the summands of \(B\) are free modules over \(OP\) as well. If \(Q'\not\le P\), its stabilizer \(H=N_P(Q')\) has order at most two, since otherwise \(PQ'\) would be elementary abelian of order eight. If \(|H|=2\), the set \(X_{Q'}\) has just one \(H\)-fixed member, namely \(HQ'\). Every fixed Sylow must contain \(H\) by the same odd-quotient argument for its normalizer. Taking differences against the fixed member shows \(A(X_{Q'})|_H\) is free. This is immediate for trivial stabilizer. Induce from the stabilizer to obtain the asserted freeness on the orbit.
+
+To make the stable assertion explicit, adjoin a finite free \(OG\)-module \(W\) with a surjection \(W\to A\), forming a surjection \(B\oplus W\to A\) extending \(\phi\). Over \(P\) it is an isomorphism on the matched summands \(B_1\) and induces a surjection of free modules on the complementary summands. That map splits and has projective kernel. Adjusting the matched coordinates shows the same for the full map over \(P\). Averaging the section over \(G/P\) and applying the Sylow criterion to the kernel proves \(B\sim A\).
+
+Finally \(B=\operatorname{Ind}_{C_G(Q)}^G A(X_Q)\) for any fixed \(Q\). Since 5 is invertible, the regular \(C_5\)-orbit on \(X_Q\) identifies its augmentation with the direct sum of the four nontrivial character lattices. The generator of \(Q\) acts trivially and an inverting reflection exchanges the two lines in each inverse pair. Using any generator of one line and its reflected image gives the induced lattice from \(T\) on the pair. Transitivity of induction proves (1).
+
+\subsection{3. The odd Weil lattice on a Klein four subgroup}
+
+Use the odd representation \(V=W_-\) of §2 of Part I at \(p=19\). In the basis \(f_j=e_j-e_{-j}\), \(1\le j\le9\), we use its \(O\)-lattice. Let \(\zeta=\exp(2\pi i/19)\). Recall the entries
+\fitmath{D_{jj}=\zeta^{j^2},\qquad
+       S_{ij}=\frac{\sqrt{-1}}{\sqrt{19}}\,
+                     (\zeta^{2ij}-\zeta^{-2ij})}
+ with \(D\) diagonal. Here the square root convention is as in Part I. In particular \(S^2=1\) on \(V\), and \(\operatorname{tr}S=1\) by the quadratic Gauss sum calculation there.
+
+Take \(P\) generated by the images of \(S\) and \(D^6 S D^{-6}\). The trace of the product of their two lifts in the natural two-dimensional representation over \(\mathbf F_{19}\) is \(-2-6^2=0\bmod19\), by equation (5) of Part I. Thus the two images and their product are all involutions, giving a Sylow subgroup of order four.
+
+\textbf{Lattice lemma.} We have
+\fitmath{V|_P\simeq O\oplus(OP)^2.              \qquad(2)}
+ To verify it, take the norm \(B_P=(1+S)(1+D^6 S D^{-6})\). Modulo the maximal ideal the scalar in the formula for \(S\) is 1 because its square is \(-1/19\). Let \(t\) denote the reduction of \(\zeta\). Its order is 19 since \(\Phi_{19}(1)\equiv1\bmod2\). To check the top left minor put \(c_{ij}=t^{2ij}+t^{-2ij}\). Use
+\fitmath{(B_P)_{ij}=\sum_{a=1}^9(\delta_{ia}+c_{ia})
+                   \big(\delta_{aj}+t^{6(a^2-j^2)}c_{aj}\big)
+                                    \qquad\text{in }k.}
+ Writing \([U]=\sum_{u\in U}t^u\) gives the following matrix on the first two rows and columns, by reduction modulo \(t^{19}=1\) and \(\sum_{j=0}^{18}t^j=0\).
+\fitmath{\begin{pmatrix}
+ [\{0,6,13\}]&[\{3,4,5,15,16,17\}]\\
+ {[\{2,3,4,14,15,16\}]}&[\{0,5,14\}]
+ \end{pmatrix},
+ \qquad\det=[\{2,3,4,5,14,15,16,17\}]\ne0.}
+ Indeed 2 has order 18 modulo 19, since \(2^9=-1,\ 2^6=7\bmod19\). Thus \(t\) has degree 18 over \(\mathbf F_2\).
+
+The map \((OP)^2\to V\) taking the two free generators to \(f_1,f_2\) is injective modulo the maximal ideal. Any nonzero kernel over \(k\) would have a nonzero \(P\)-invariant, since the augmentation ideal of \(kP\) is nilpotent. But on the two norm generators of the invariant subspace the minor proves injectivity. Consequently the map is a split injection of \(O\)-modules by a unit minor. It also splits over \(OP\). In detail, extend the coefficient-of-identity linear functional of each copy of \(OP\) to an \(O\)-linear functional \(h\) on \(V\), assigning zero on the other copy. Then
+\fitmath{v\longmapsto \sum_{s\in P}h(s^{-1}v)s}
+ is an equivariant retraction to that copy. The complementary line is trivial since each involution has trace one on \(V\) and zero on the regular summands. This proves (2).
+
+\subsection{4. A stable induction formula}
+
+First we claim
+\fitmath{V|_N\simeq O_\lambda\oplus F            \qquad(3)}
+ for some character \(\lambda\) of \(N/P\) and some projective \(ON\)-lattice \(F\). Choose \(v\in V^P\) and \(w\in(V^\vee)^P\) with \(w(v)=1\) using (2). A subgroup of order three of \(N\) maps isomorphically to \(N/P\). Use its three character idempotents \(e_\lambda\), which are integral at 2. For at least one of them \(w(e_\lambda v)\) is a unit. The vector \(v'=e_\lambda v\) and functional \(w'=w e_\lambda\) are \(P\)-invariant since \(P\) is normal in \(N\). They give the indicated split \(N\)-line since \(w'(v')\) is a unit. In the splitting (2) chosen by \(v,w\), the coordinate \(w(v')\) is a unit, so quotienting by \(Ov'\) leaves a free \(OP\)-module. The Sylow criterion proves (3).
+
+Next,
+\fitmath{V|_T\sim O .                       \qquad(4)}
+ Indeed restriction to \(Q=\langle s\rangle\le P\) is \(O\oplus(OQ)^4\). In its reduction \(\bar V\) the quotient
+\fitmath{\ker(1+s)/\operatorname{im}(1+s)}
+ has dimension one. Its \(C_5\)-character is trivial because the inverting reflection in \(C_G(Q)\) preserves the quotient and interchanges inverse characters. Decompose \(V\) by the five integral \(C_5\)-projectors. Each nontrivial component is free over \(OQ\). On its reduction \(1+s\) has only Jordan blocks of size two, so the reduction is free over \(kQ\), and lifting a free basis works by a unit determinant. Those components are therefore projective over \(OT\). The trivial component, as a \(Q\)-lattice, becomes \(O\oplus(OQ)^4\) after adjoining the other \(Q\)-free components. Give these added modules the trivial \(C_5\)-action and this is an isomorphism of \(T\)-lattices, with all added terms projective over \(OT\). This proves (4) without a cancellation theorem.
+
+By (1), (4) and the projection formula we get \(V\otimes_O A\sim A\). Since \([G:N]=285\) is odd, \(O[G/N]=O\oplus A\) by the normalized all-ones section. Inducing (3) now gives the promised formula
+\fitmath{\boxed{\displaystyle
+     V\oplus\operatorname{Ind}_T^G O_{\psi_1}
+        \oplus\operatorname{Ind}_T^G O_{\psi_2}
+                     \ \sim\ \operatorname{Ind}_N^G O_\lambda .}     \qquad(5)}
+ Every step produced an isomorphism with projective summands. Applying §3 of Part II to those summands puts this in the exact form of equation (1) there. All linear characters used have odd order. For the cubic group \(G\times C_3\) take the exterior tensor product of (5) with the defining character \(\tau\) of the scalar factor, replacing \(V\) by \(V\boxtimes\tau\). Projectives stay projective by the same Sylow criterion. An induced term from \(H\) becomes one from \(H\times C_3\) with the corresponding twisted character.
+
+\subsection{5. Transfer and the two covers at 19}
+
+Let \(C\) be the untwisted correction cover with the branch tuple \((S^{-1},R,D^{-1})\) on \(V\), \(R=SD\), and \(C'\) the cubic one with \((S^{-1},\omega^{-1}R,\omega D^{-1})\) on \(V\boxtimes\tau\), \(\omega=\exp(2\pi i/3)\). The respective groups are \(G\) and \(G\times C_3\). Each multiplicity space in homology has rank \(9-5-3-0=1\) as in §3 of Part I.
+
+There is a useful extension to the sufficient transfer condition in Part II. For an induction term from \(H\) with character \(\chi\) and \(K=\ker\chi\), it suffices that the cokernel of the pushforward from \(C\) to \(C/K\) on first integral homology have odd order. Indeed after localization the pushforward is surjective. Dualization then identifies pullback with a saturated submodule in cohomology. It spans the invariant space over the fraction field by the norm identity, so it equals the invariant lattice. Poincaré duality gives the homological transfer isomorphism, and the projector for \(H/K\) is integral since the character order is odd. This gives exactly equation (2) in §2.1 of Part II. In particular the pairing used on the negative side is taken on \(C/K\).
+
+More precisely the cokernel in question is a quotient of \(K^{\mathrm{ab}}\) by the images of all inertia subgroups for \(C\to C/K\). Over the complement of the branch points this follows by abelianizing the sequence of fundamental groups of a connected regular cover. Filling the punctures kills the small loops downstairs, whose monodromies generate the inertia subgroups up to conjugacy. Thus it suffices for those images to generate the 2-primary part of \(K^{\mathrm{ab}}\).
+
+For \(H=N\) the subgroup \(K\) contains \(P\) with odd index, since \(\lambda\) is trivial on \(P\). Every involution of \(P\) occurs as an inertia generator for \(C\to C/K\). Indeed \(S^{-1}\) is an inertia generator for the original cover and all involutions are conjugate in \(G\). Take the conjugate points above the same branch value and intersect their stabilizers with \(K\). Thus the odd-cokernel condition holds. For \(H=T\) every nontrivial \(\psi_j\) is nontrivial on the central \(C_5\), so the usual condition of Part II holds. Every additional induction from an odd-order group already has odd kernel. On the twisted terms for \(C'\) the central scalar of order three acts by a nontrivial cube root, which also suffices. These verifications persist for the inverse characters.
+
+In both covers the order-two branch contributes four half letters. Discard it before comparing Fermat lines at 2. Every intermediate character has odd order, so this step contributes no nontrivial displacement on the cyclic intermediate covers. On each order-three branch the two nontrivial cube roots have equal multiplicity three and disappear in pairs. These pairs can be erased at level 57. The last branch of the untwisted cover gives the nine arguments \(y/19\) for \(y\in-(\mathbf F_{19}^\times)^2\), and that of the twisted one gives \(1/3+y/19\) for the same nine \(y\). They give precisely the displayed character. The Tate condition follows from equation (9) in §4 of Part I with \(p=19,A=3\) and 3 a nonsquare.
+
+All hypotheses of the local determinant lemma, with the justified transfer extension, now hold. The two ranks sum to two, so its degree-two functional and mixed divided powers give an algebraic generator on the entire localized line and likewise on its opposite. The product assertion follows by §6 of Part I. The two labels \(3,19\) have only this one pair, and each mixed sign box of the character has one entry. This proves the theorem.
+
+\subsection{6. Two limits of stable induction}
+
+There is a necessary test for the exact stable identity (1) in Part II at any coefficient prime \(\ell\). If \(s\) has order \(\ell\), then
+\fitmath{\operatorname{tr}(s\mid V) =
+        \#\{\text{Jordan blocks of size one for }s\text{ on }\bar V\}
+        \ \ge0 .                                                   \qquad(6)}
+ Indeed on restricting any allowed induced term to \(\langle s\rangle\), a fixed coset contributes a trivial line since the inducing character has order prime to \(\ell\). An orbit of length \(\ell\) contributes a regular lattice by rescaling one cyclic basis. Their traces are respectively 1 and 0, and the reductions are respectively a single Jordan block of size one and a single block of size \(\ell\). Subtract the counts across the isomorphism, using additivity and uniqueness of Jordan block sizes. This proves (6) without assuming semisimplicity of the reduction.
+
+For the level-69 odd representation at \(p=23\), the involution \(S\) has trace \(-1\). For the two degree-nine representations used at level 57 and the correction representation used at level 76, a generator of order five in the nonsplit torus at 19 has trace \(-1\), as computed at the end of §4.3 of Part II. Thus the prescribed identity with linear characters of order prime to the coefficient prime is impossible for these representations at 2 and 5 respectively. The same obstruction applies even after allowing arbitrary projectives on either side, by §3 of Part II. This explains the boundary of this particular proof. It gives no failure of algebraicity and leaves other geometric methods open.
+
+\clearpage
+\hypertarget{entry4}{}
+\section{Part IV · The precise quotient index and the product criterion}
+\subsection{1. The exact local index}
+
+Part II, §2.1 and Part III, §5 provide two sufficient tests for the intermediate quotient. We record a common necessary and sufficient condition. As there, \(A\le G\), \(\chi\) is a linear character of order prime to the coefficient prime \(\ell\), \(K=\ker\chi\), \(q:C\to Y=C/K\), and \(O\) is the local ring of a splitting field. Write
+\fitmath{D_K= K^{\mathrm{ab}}\big/
+       \langle\text{images of stabilizers in }K\text{ of points of }C\rangle.}
+ Conjugation makes \(D_K\) an \(A/K\)-module. Let \(q^!\) be the homological transfer, the map corresponding to cohomological pullback by Poincaré duality. Use pushforward on homology and the contragredient action on its dual.
+
+\textbf{Proposition.} The injection
+\fitmath{H_1(Y,O)_\chi \xrightarrow{\ q^!\ }
+                \big(H_1(C,O)^K\big)_\chi}
+ has cokernel with the same elementary divisors as \((D_K\otimes O)_{\chi^{-1}}\). In particular the identification needed for the two signs in Part II holds exactly when both character components of \(D_K\otimes O\) vanish.
+
+To prove the formula, abelianize the fundamental groups off the branch locus as in Part III. Upstairs filling adds no further relation to the quotient of the downstairs abelianization by the upstairs image. Downstairs filling contributes exactly the classes of the small inertia loops. This gives
+\fitmath{0\longrightarrow B\longrightarrow H_1(Y,O)
+     \longrightarrow D_K\otimes O\longrightarrow0,\qquad
+ B=q_*H_1(C,O).}
+ The sequence is \(A/K\)-equivariant. Any basepoint changes act by inner automorphisms before abelianization. Projecting to an \(A/K\)-character is exact because the group order is a unit.
+
+The surjection \(H_1(C,O)\to B\) splits over \(O\). Its dual therefore embeds \(B^\vee\) as a saturated \(A\)-submodule of \(H^1(C,O)\). Over the fraction field the norm identity identifies this image with the invariant space of \(K\). Over \(O\) the image is consequently the full invariant lattice. This step uses no averaging over \(K\). Under the identification the pullback is the dual of \(B\hookrightarrow H_1(Y,O)\). Transposing a square matrix of full rank over a discrete valuation ring preserves its elementary divisors. Dualizing switches the character to its inverse. Poincaré duality with the stated actions gives the assertion on homology.
+
+In particular, in the central-element case of Part II the central element acts trivially on \(D_K\) and nontrivially on either sign of the desired character, forcing both projections to vanish. In the normalizer case of Part III it is the inertia calculation that eliminates the entire 2-primary part. In an unramified cyclic cover of degree \(\ell\), with \(A=K\) and trivial \(\chi\), the quotient \(D_K\) is instead cyclic of order \(\ell\). This example illustrates why an invariant subspace over the fraction field cannot by itself supply the integral identification.
+
+\subsection{2. Scope after the calculation at two}
+
+Combining the three parts gives the following additional coefficient primes to invert beyond those dividing the level.
+
+\fittable{\begin{tabular}{@{}lc@{}}\toprule
+Level & Additional primes\\\midrule
+44, 92, 124 & none\\
+57, 76 & 5\\
+69 & 2\\
+\bottomrule\end{tabular}}
+
+Use precisely this table in the product criterion of Part I, §6. For instance an arbitrary mixture of degrees \(2^a3^b19^c\) and \(2^a3^b11^c\), each at least two, is covered over \(\mathbb Z[1/(5M)]\) for their least common multiple \(M\). In the first family the pair levels are drawn from 12, 57 and 76. In the second family they are drawn from 12, 33 and 44. Any two-label test absent from an individual degree need not be used. When the factors are all from the second family, no extra prime is required.
+
+The companion arithmetic check recovers the inertia orders, the fixed-space dimensions, the reduced words and all residue sums. It also constructs the entire involution incidence at 19 by explicit projective matrices and checks the norm minor over the residue field. The agreement of these calculations does not establish the algebraicity of a missing test class at either excluded prime.
+\end{document}

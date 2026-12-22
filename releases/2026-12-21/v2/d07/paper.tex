@@ -1,0 +1,261 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-10.md for review status.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Pair formulas and phase stability for consecutive runners}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad Discovery \enspace D07}
+\fancyhead[R]{\small\sffamily\color{rust}Private \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Phase stability}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Pair formulas and phase stability for consecutive runners}{paper}
+\eyebrow{DIOPHANTINE APPROXIMATION \quad / \quad REFEREE EDITION}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}AI-assisted manuscript \enspace\textperiodcentered\enspace #2\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Review status.} This working draft was prepared with AI assistance. It has no external referee decision. Priority, authorship and release are open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newsavebox{\discwide}
+\newenvironment{disctable}{%
+\begin{center}\small\setlength{\tabcolsep}{4.8pt}\renewcommand{\arraystretch}{1.16}\begin{lrbox}{\discwide}}{%
+\end{lrbox}\ifdim\wd\discwide>\linewidth\typeout{TABLE fitted \the\wd\discwide\space on line \the\inputlineno}\resizebox{\linewidth}{!}{\usebox{\discwide}}\else\usebox{\discwide}\fi\end{center}}
+\newcommand{\fitdisplay}[2]{%
+\begingroup\setbox0=\hbox{\small#2}\dimen0=\dimexpr\linewidth-2\wd0-6pt\relax
+\setbox2=\hbox{\ensuremath{\displaystyle #1}}%
+\par\addvspace{6pt}\noindent\makebox[\linewidth][c]{%
+\ifdim\wd2>\dimen0\typeout{FORMULA fitted \the\wd2\space on line \the\inputlineno}\resizebox{\dimen0}{!}{\box2}\else\box2\fi}%
+\ifdim\wd0>0pt\hspace*{-\wd0}\box0\fi\par\addvspace{6pt}\endgroup}
+\hypersetup{hypertexnames=false}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\color{ink}
+\discoverytitle{Pair formulas and phase stability\\ for consecutive runners}{Written proofs and rational examples}{For consecutive positive speeds below \(m\), a maximum over coprime pairs gives an upper estimate for the best gap from a stationary observer. For \(m\ge7\) we characterize the largest centred phase cube on which that estimate is exact by a shortest-path calculation. A different question asks when perturbing the starts can reduce the best gap below \(1/m\). We prove explicit obstructions for odd \(m\) and for \(m\) coprime to six. Without a congruence hypothesis we give a sufficient normalized radius approaching one with deficit \(m^{-1+o(1)}\).}
+
+\statusbox{Exactness of the pair formula and stability of the minimum are different questions. The graph formula is sharp for the former. The obstruction radii for the latter are sufficient bounds. D06 establishes the complete radius profile for \(m=7\).}
+
+
+\section{The exactness radius of the pair formula}
+\subsection{From intersections to an additive error}
+
+Let \(m\) count the stationary observer and the \(m-1\) runners of speeds \(1,\ldots,m-1\). Use real lifts \(u_i\) of the start phases, \(r=\max |u_i|\), and \(F(u)=\max_t\min_i\|it+u_i\|\). A pair \(q,h\) is eligible when \(1\le q,h<m\), \(\gcd(q,h)=1\) and \(s=q+h\ge m\). Introduce two quantities
+
+\fitdisplay{Y(u)=\max_{q,h}\frac{1+|h u_q-q u_h|}{q+h},\qquad
+D(u)=\max_{i,j\ge1,\ i+j<m}|u_{i+j}-u_i-u_j|.}{}
+
+\textbf{Envelope criterion.} For \(m\ge4\), always \(F\le Y\). If \(D\le Y\), then \(F=Y\). In particular the equality holds on \(r\le1/(3m)\), since \(D\le3r\) and the pair \(1,m-1\) gives \(Y\ge1/m\). The formula includes more pairs than the complementary-pair expression in \href{https://hexagonmath.org/pdf/2611.01186v1}{Fang, Theorem 1}. Its larger validity region answers a different question.
+
+\textbf{Upper bound.} In the Farey sequence of order \(m-1\), consecutive \(P/q<Q/h\) satisfy \(qQ-hP=1\) and \(q+h\ge m\). The intervals centered at \((P-u_q)/q\) of radius \(Y/q\) meet their successors because the absolute difference of centers is \(|1+h u_q-q u_h|/(qh)\le Y(1/q+1/h)\). Their connected union covers the interval between \(-u_1\) and \(1-u_1\). The chain works even if the shifted centers change order. At equality \(F=Y>0\), any attaining time in that period lies between two successive centers at a left-to-right crossing and touches both intervals exactly. Thus an oriented maximizing pair must satisfy \(qt+u_q\equiv Y,\ ht+u_h\equiv-Y\pmod1\).
+
+\textbf{Lower bound.} Orient a maximizing pair with \(h u_q-q u_h\ge0\). Take \(kq\equiv1\bmod s\), put \(P=(kq-1)/s,\ Q=(kh+1)/s\) and \(t=(k-u_q-u_h)/s\). Then \(qt+u_q=P+Y\) and \(ht+u_h=Q-Y\).
+
+For any speed \(j\), choose \(1\le l<s\) with \(lq\equiv j\bmod s\). Set \(b=(lq-j)/s,\ a=l-b=(lh+j)/s\). Then \(0\le b<q\), \(1\le a\le h\) and \(j=aq-bh\). Walk from 0 to \(j\) with \(a\) steps \(+q\) and \(b\) steps \(-h\). Whenever possible step against the sign of the current position. Once only one sign remains the walk is monotone to \(j\). Every partial sum has magnitude below \(m\).
+
+Extend \(u_{-i}=-u_i\), \(u_0=0\). The same defect bound holds for signed sums in this range, by moving one summand to the other side in the mixed-sign case. Summing the errors along the walk gives
+
+\fitdisplay{jt+u_j-aP+bQ\ge lY-(l-1)D\ge Y.}{}
+
+The complementary walk with \(h-a\) positive steps and \(q-b\) negative ones ends at \(-j\). Its length is \(s-l\ge1\). The two left sides sum to \(qQ-hP=1\). Hence the first lies in \([Y,1-Y]\), proving the lower bound. The proof only needs defect inequalities on triples containing one of the two active speeds. It gives a way to prune a large search to the additions actually used.
+
+\subsection{Two distinct failure mechanisms}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{A different denominator wins.} Put \(M=\max_{\gcd(i,m)=1}|(m-i)u_i-i u_{m-i}|/m\) for \(1\le i<m\). Then \(F=1/m+M\) for \(r\le1/[m(m+1)]\) because all pairs of sum at least \(m+1\) contribute at most \(1/(m+1)+r\). For \textbf{composite} \(m\ge4\) this smaller cube is sharp. Choose a divisor \(2\le q\le m/2\), \(h=m+1-q\), \(u_q=r\), \(u_h=-r\), \(u_{q-1}=-(q-1)r/h\) and all remaining entries zero. The pair \(q,h\) is coprime and \(M=0\). At \(t=k/(m+1)\), \(kq\equiv1\bmod(m+1)\), the two active distances are \(1/(m+1)+r\). Others are at least \(2/(m+1)-r\), so arbitrarily close above the boundary the complementary expression is strictly too small. See the six-runner comparison. Fang\textquotesingle s sharper prime formula has different hypotheses.
+\item
+  \textbf{A third runner invalidates the best pair.} With \(m=6\), choose \(u=(1/90,r,-1/36,-r,1/18)\) and \(1/18<r\le1/9\). Then \fitdisplay{Y=8/63+5r/7,\qquad F=11/81+5r/9,\qquad Y-F=\tfrac{10}{63}(r-1/18).}{} The eligible unordered pairs are \((1,5),(2,5),(3,4),(3,5),(4,5)\). Substitution shows that only the orientation \((2,5)\) beats the stated \(F\) and that \((4,5)\) attains that value in the envelope. At \(t=2/9+(r-1/18)/9\), runners 4 and 5 have the stated distance and 1, 2, 3 are each at distance at least \(1/5\). To see there is no higher time, locate it in an ordinary Farey interval. Its signed endpoint distances must both exceed the proposed \(F\) since any negative ones have magnitude at most \(r<F\). Their weighted average forces the sole eligible orientation \((2,5)\), so \(t\in[1/2,3/5]\). Write \(A=2t-1+r,\ B=3-5t-1/18\). Then \(2A-3r>0\) bounds the distance of runner 4 from above, but \fitdisplay{\min(2A-3r,B)\le [5(2A-3r)+4B]/9=(2-5r-4/18)/9<1/6.}{} This proves the exact failure and shows why \(1/(3m)\) is best as a uniform constant.
+\end{enumerate}
+
+\subsection{A shortest-path formula for the sharp cube}
+
+For \textbf{each} \(m\ge7\) set \(g=1\) for odd \(m\), \(g=2\) for even \(m\). Use \(3m-g\le X\le3m\). Form a weighted undirected graph on \(0,1,\ldots,m-1\) with lengths
+
+\fitdisplay{L_{0i}=1/i,\qquad L_{ij}=\frac{3(i+j)-X}{ij}\quad\text{for each eligible pair}.}{}
+
+Write \(d_X\) for shortest-path distance, allowing edges of length zero. The route \(a,0,2a\) costs \(3/(2a)\) whenever \(a<m/2\).
+
+\textbf{Proposition.} Put \fitdisplay{T_m=\max\{X\in[3m-g,3m]\mid d_X(a,2a)=3/(2a)\text{ for some integer }1\le a<m/2\}.}{} The largest closed centered phase cube on which \(F=Y\) has radius \textbf{\(1/T_m\)}. Every larger cube contains a strict failure. This critical radius concerns the pair formula. It is distinct from the first strict decrease of the minimized gap, which for \(m=7\) occurs only beyond \(17/105\).
+
+\subsubsection{Why only doubling matters at first failure}
+
+Take \(r\le1/(3m-g)\). Reflect the entire configuration if needed so a maximizing pair \(q<h\) has \(hu_q-qu_h\ge0\). Use the time \(t\) constructed above. From \(1/m\le Y\le1/s+r\) and integrality we have \(s\le(3m-1)/2\) for odd \(m\) or \(s\le3m/2\) for even \(m\). Indeed \(s\le m(3m-g)/(2m-g)\).
+
+The absolute least residue \(l\) of \(jk\bmod s\) is nonzero. Only \(q,h\) give 1. When \(l\ge3\), the distance is at least \(3/s-(1+2j/s)r\ge1/s+r\ge Y\) since \((s+j)r\le1\). For \(l=2\) there are only two possibilities, \(j=2q\) if present, and \(j=h-q\). The lift oriented near \(+2/s\) is at most \(2/s+3r<1-Y\) since \(3/m+4/(3m-g)<1\). A strict blocker must therefore have this lift below \(Y\).
+
+For \(j=h-q\), the lift is \(2Y-\Delta\) with \(\Delta=u_j+u_q-u_h\). Now \(\Delta-Y\le(2sr-1)/s\), excluding this block unless \(m\) is even and \(s=3m/2\). Suppose in that exceptional case that \(\Delta>Y\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(j+h\ge m\), the pair \(j,h\) is eligible and \((j+h)Y\ge 1+h u_j-j u_h=2+h\Delta-sY>2-qY\). Hence \(hY>1\), impossible since \((m-1)(2/(3m)+1/(3m-2))<1\).
+\item
+  If \(j+h<m\), then \(j<m/6\). Choose \(b\) among \(m-j,\ldots,m-1\) congruent to \(1\bmod j\). From \(u_j>Y-2r\) and the pair \(j,b\), we obtain \(1<jY+(2b+j)r\le j/s+2(b+j)r<1/9+7/9\), also impossible.
+\end{itemize}
+
+Consequently every failure in this range has a doubled blocker \(a=q\) with \(2a<m\) and \textbf{\(2u_a-u_{2a}>Y\)}.
+
+\subsubsection{Necessity, including the closed boundary}
+
+At a strict failure take \(X=1/r\), \(v_i=u_i/r\) and \(y=Y/r<2v_a-v_{2a}\le3\). Then \(X<3m\). Replace \(v_a\) by 1 and \(v_{2a}\) by \(-1\), changing those coordinates by amounts \(P=1-v_a\) and \(Q=1+v_{2a}\). Every oriented form \((X+jv_i-iv_j)/(i+j)\) grows by at most \(\max(P,Q)\). Thus the modified maximum is strictly less than \(3-2P-Q+\max(P,Q)\le3\).
+
+For \(x_0=0,\ x_i=v_i/i\) after modification, every ordinary edge has \textbf{strict} slack \(|x_i-x_j|<L_{ij}\), while \(|x_i|\le1/i\) and \(x_a-x_{2a}=3/(2a)\). The same potential remains feasible if \(X\) increases slightly. Any path from \(a\) to \(2a\) then has length at least \(3/(2a)\), so the path through 0 stays shortest. A failure implies \(X<T_m\). This is why the endpoint itself is safe.
+
+\subsubsection{Sufficiency}
+
+At equality in the graph take \(R=1/X\) and the potential \(x_i=1/a-d_X(a,i)\). Since the path through 0 is shortest, \(x_0=0\), \(x_a=1/a\), \(x_{2a}=-1/(2a)\). All edge inequalities follow from the triangle inequality.
+
+Some eligible edge from \(a\) is tight. Choose \(b\in[m-a,m-1]\) coprime to \(a\). The direct cost \(L_{ab}\) is strictly less than \(1/a+1/(m-1)\), as multiplying by \(ab\) reduces the worst case \(b=m-1\) to \(3m-X<m-2a+2\). A route through 0 costs at least \(1/a+1/(m-1)\). A shortest path to \(b\) therefore starts with an ordinary edge \(a,h\), tight in the potential. We have \(h\ne 2a\) by eligibility and \(m\ge7\).
+
+Set \(u_i=Ri x_i\). Then \(Y=3R\) with oriented winner \((a,h)\). Raise \(u_a\) by \(\epsilon\) and lower \(u_h\) by the same small positive amount. The chosen form increases by exactly \(\epsilon\) and all other directed forms increase more slowly. If equality survived, the Farey crossing would force \(at+u'_a\equiv 3R+\epsilon\bmod 1\). But \(2at+u'_{2a}\equiv2(3R+\epsilon)-2(R+\epsilon)-R=3R\), strictly blocking the peak. This works arbitrarily close above the threshold.
+
+\subsubsection{Existence of a graph equality}
+
+At \(X=3m-g\), set \(a=(m-g)/2\), \(v_i=\max(i-g,0)/(m-i)\) for \(i<a\) and \(v_i=1\) for \(i\ge a\), except that \(v_{2a}=-1\) and in the even case \(v_{a+1}=1-1/a\). Let \(i<j\) be eligible, \(k=i+j-m\). We need \(|jv_i-iv_j|\le3k+g\).
+
+\begin{itemize}
+\tightlist
+\item
+  Away from \(2a\), if \(i<a\) the absolute determinant is \(|-\min(i,g)+kv_i|\le g+k\). If \(i\ge a\) and neither index is exceptional it is \(j-i\le g+k\). The altered even midpoint can only be the smaller endpoint in an ordinary eligible pair. Its determinant has absolute value \(|j-a-1-j/a|\le3(j-a-1)+2\).
+\item
+  Against \(2a\) the remaining index \(i\) must satisfy \(i\ge g\). We need \(2av_i+i\le3i-2g\). For \(i<a\) use \(2a\le2(m-i)\). For \(i\ge a+g\) it follows directly. The one intervening even midpoint gives equality. The index \(i=a\) is ineligible by coprimality.
+\end{itemize}
+
+Thus \(x_i=v_i/i\) supplies the required potential. The defining maximum exists because there are only finitely many simple paths and all costs are continuous. This completes the proof.
+
+\subsection{A falsifier for two-layer searches}
+
+At \(m=15\) the answer is \(11/494\). In terms of \(C=3m-X\) the decisive value is \(1/11\). For any \(a\) except 6, choose a coprime partner of sum 15 for \(a=1,2,4,7\), and sum 16 for \(a=3,5\). Its edge plus the path through 0 to \(2a\) forces \(X\le 2(2a+b)\le44\). For \(a=6\) the path \(6,11,5,12\) forces \(C\ge1/11\). At equality the normalized vector
+
+\fitdisplay{v_2=1/39,\ v_4=36/121,\ v_5=1/11,\ v_6=1,\ v_{11}=9/11,\ v_{12}=-1,\ v_{13}=1/6}{}
+
+and all other entries zero is feasible. The tight pairs are \((6,11),(5,11),(5,12)\). Perturb the first as above. The winner has sum 17. Neither 15 nor 16 is coprime to 6, so restricting attention to sums \(m,m+1\) misses the first failure here.
+
+The original high-level conjecture that two neighboring layers suffice is rejected. The full graph is a practical replacement. Its edge lengths are affine in \(C\) with nonnegative slopes. Whenever a path is too short, solve the linear equation at which \emph{that path} reaches the target. This gives a certified lower bound on \(C\). The exact shortest-path test at the final candidate gives the matching upper bound.
+
+
+\section{Obstructions to a smaller best gap}
+Use \(m\) for the total including a stationary observer. Moving speeds are the consecutive integers \(1,\ldots,m-1\). As in the exact profile (D06, §1), the budget \(R\) allows a common translation of time. Translate first, choose lifts with \(|u_i|\le R\), and scale to \(w_i=mu_i\), \(\rho=mR\), \(T=mt\). Then \(F_m<1/m\) would mean that \textbf{at every real \(T\)} some runner \(jT+w_j\) lies strictly less than 1 from \(m\mathbb Z\). We call this covering the time.
+
+\href{https://hexagonmath.org/pdf/2611.01186v1\#page=2}{Fang, §2} uses a sign argument to exclude such a cover for certain primes when \(\rho\le 2(m+1)/(3m-1)\). The question is how far that obstruction survives. The following proofs use the same initial test. They are distinct from the finite certificate for six moving runners.
+
+
+
+\begin{itemize}
+\tightlist
+\item
+  If \(m\ge11\) is \textbf{odd}, then \(\rho\le1-2(m-5)/(m-1)^2\) implies \(F_m\ge1/m\).
+\item
+  If \(m\ge17\) and \(\gcd(m,6)=1\), the larger range \(\rho\le1-4/[3(m-2)]\) also works.
+\item
+  Without any modulus restriction, a separate argument gives a sufficient normalized radius tending to 1 with deficit at most \(m^{-1+o(1)}\) as \(m\) grows. The elementary explicit bound can be weak for small and moderate \(m\).
+\end{itemize}
+
+No sharpness claim is made for these estimates. For example, the actual first-decrease threshold at \(m=7\) has normalized radius \(17/15>1\).
+
+\subsection{The unit test}
+
+Assume a strict cover with \(\rho<1\). For any invertible \(a\) modulo \(m\), choose \(k\) with \(ka\equiv1\bmod m\). At \(T=\pm k\) only the speeds \(a,m-a\) can cover. The two tests force \(w_a,w_{m-a}\) to be nonzero of the same sign. This holds even for \(\rho=1\), as a distance exactly 1 is safe.
+
+For odd \(m\ge11\), take \(a=1\) or \(2\). Reflect all phases if necessary so \(w_a,w_{m-a}>0\), and let \(z=w_{m-a}/(m-a)\). Testing \(k-z\) or \(-k-z\) gives the two implications
+
+\fitdisplay{w_a\ge az\Rightarrow w_{2a}<-1+2az,\qquad
+w_a\le az\Rightarrow w_{m-2a}<-1+(m-2a)z.}{}
+
+Indeed the pair at nominal distance 1 is safe at the indicated sign. Corrections \(w_j-jz\) are strictly smaller than 3 in magnitude. The two nominal distance-3 candidates have speeds \(3a,m-3a\le m-a\) and corrections of magnitude below 2. Thus only nominal distance 2 can help, and the correction is less than 1 in the positive direction. This forces the runner with nominal residue \(+2\). Both right sides are negative. Since \(2a\) is a unit, both phases in its complementary pair are negative. The same proof applies at \(a=3\) if \(m\ge17\) is coprime to 6.
+
+\subsection{Two further endpoints replace the order condition}
+
+Write \(h=m-1\), \(l=m-2\), and reflect once so \(w_1,w_h>0\). The previous tests show \(w_2,w_l<0\) and \(w_4,w_{m-4}>0\). Write \(x=w_h/h\), \(y=-w_l\).
+
+Whenever
+
+\fitdisplay{l x+y\ge (m-3)/h,}{(1)}
+
+testing \(T_+=1+2/h-x\) forces
+
+\fitdisplay{w_{m-3}>4/h+(m-3)x.}{(2)}
+
+All \(jT_++w_j\) exceed 1. Speed \(h\) hits \(m+1\) exactly. Speeds through \(m-4\) give values below \(m-1\), and speed \(l\) gives at most \(m-1\) by (1). The one remaining speed must cover, giving (2).
+
+\textbf{If \(w_1\le x\)}, the second implication at \(a=1\) gives \(lx+y>1\), so (2) holds. Test the negative of \(T_-=1+2/l+x\). All values \(jT_--w_j\) lie strictly between 1 and \(2m-1\), using \(w_1\le x\) at speed 1. Speeds \(h,l\) give values above \(m+1\). Speed \(m-3\) is below \(m-1\) by (2). Speed \(m-4\) is below it by \(w_{m-4}>0\) and \((m-4)x<1\). For \(j\le m-5\) the upper bound is strictly below \(m-5+2+1+1=m-1\). No runner covers.
+
+\textbf{If \(w_1>x\)}, use \(\rho\le1-\delta\). Then \(w_2<-1+2x\) gives \(x>\delta/2\). Also \(|w_2|>1-2/h>2/l>2y/l\). Applying the first implication to the reflected pair \(a=2\) yields
+
+\fitdisplay{w_4>1-4y/l,\qquad y>l\delta/4.}{}
+
+For \(\delta=2(m-5)/h^2\), we have \(lx+y>3l\delta/4\ge(m-3)/h\) since \(m^2-13m+24\ge0\) for \(m\ge11\). Now (2) gives \(w_{m-3}>4/h+(m-3)\delta/2=1-\delta\), impossible. This proves the first result, including the boundary.
+
+\textbf{A different denominator gives a stronger obstruction.} Suppose \(m\ge17\) is coprime to 6 and put \(\delta=4/(3l)\). The second case now gives \(lx+y>1\) and \(y>1/3\). By (2) and the test at \(a=3\), \(w_{m-6}<0\). Set \(N=m+2\), choose \(4k\equiv1\bmod N\), and test
+
+\fitdisplay{T=mk/N+z,\qquad z=(4/N-\delta)/8\in(0,1/(2N)).}{}
+
+At nominal residues \(+1,-1\) the speeds are \(4,l\). They are safe since \(w_4>1-4/l>2/N\) and \(y>1/3=2/N+lz\). At \(+2\) the speed is 8 and \(w_8+8z\ge-1+4/N\). At \(-2\) the speed is \(m-6\) and its correction is less than \(1/2\). These four values stay away from the next multiples of \(m\) as well. All other nominal distances are at least \(3m/N\), and corrections have magnitude below \(3/2\). No runner covers. This proves the second result.
+
+\subsection{An all-modulus argument}
+
+Let \(H\) be a positive integer such that for each \(1\le N\le m^3\), each block of \(H\) consecutive positive integers contains a number coprime to \(N\). Assume \(12H\le m\). We prove the bound for \(\rho\le1-12H/m\). Two facts supply the extra flexibility.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For each unit \(i\) modulo \(m\), \fitdisplay{|w_i|>i(1-\rho)/(m-1).}{} Indeed a shift of scaled time by any \(z\) with \(|z|\le(1-\rho)/(m-1)\) preserves the unit test under the enlarged bound 1. Vanishing at a shifted phase is impossible.
+\item
+  Suppose \(q+h=m+d\) with \(d>0\), both speeds below \(m\), \(\gcd(q,h)=1\) and \(1-\rho\ge2d/(m+d)\). If both \(|w_q|,|w_h|>d/(m+d)\) then the two phases have the same sign. Otherwise take \(kq\equiv1\bmod (m+d)\) and choose the sign of \(T=\pm mk/(m+d)\) that moves the two closest runners outward. The other distances are at least \(2m/(m+d)-\rho\ge1\). This would contradict the cover. The applications below all have \(d\le2H\).
+\end{enumerate}
+
+Choose a unit \(a\) in the \(H\)-term block ending at \(\lfloor m/4\rfloor\). Then \(m/6<a\le m/4\). Put \(h=m-a\) and choose \(ka\equiv1\bmod m\). At one of \(T=\pm k-w_h/h\), both \(a,h\) are safe. Every correction has magnitude below \(7/3\). Both nominal distance-3 speeds \(3a,m-3a\) are at most \(h\) and have corrections of magnitude below 2. Thus one of the nominal distance-2 speeds \(j=2a,m-2a\) has a correction of magnitude above 1. Since \(j\le h\), its phase has the opposite sign to \(w_h\) and \fitdisplay{|w_j|>1-j/h\ge1/9.}{} This step does not require \(j\) to be a unit.
+
+Choose \(b\in(m-j,m-j+H]\) coprime to \(mj\). Then \(m/3\le b\le3m/4\) and \(b>a\). Traverse the ordered units from \(a\) to \(b\). For adjacent units \(u<v\), \(v-u\le H\). Choose \(c\in(v,v+H]\) coprime to \(m(m-u)(m-v)\). The pairs \((c,m-u)\) and \((c,m-v)\) satisfy fact 2, with excesses at most \(2H\). Their speeds are all at least \(m/6\), so fact 1 gives magnitudes above \(2H/m\). By the complementary sign test, \(w_u,w_v\) have the same sign. It follows that \(w_b\) has the sign of \(w_a\).
+
+Finally apply fact 2 to \((b,j)\). Its excess is at most \(H\). We have \(|w_j|>1/9>H/m\) and \(|w_b|>2H/m\). Hence \(w_j\) has the sign of \(w_b\), a contradiction.
+
+\textbf{An elementary choice of \(H\).} Take \(K\) maximal with \((K+1)!\le m^3\) and \(H=(K+1)2^K\). An integer up to \(m^3\) has at most \(K\) distinct prime factors since the \(i\)th prime is at least \(i+1\). With \(k\) factors, inclusion-exclusion counts coprime integers in a length-\(H\) block with error strictly below \(2^k\) from its mean \(H\prod_{p\mid N}(1-1/p)\ge H/(k+1)\). This gives at least one. Since \(\log((K+1)!)\ge (K/2)\log(K/2)\) for large \(K\), we have \(K=O(\log m/\log\log m)\) and \(H=m^{o(1)}\). Thus \(12H/m=m^{-1+o(1)}\).
+
+\subsection{Limit retained from the failed variant}
+
+At even \(m\), the speed 2 has no inverse modulo \(m\). The short odd proof depends on that inverse twice. Simply extending it by parity would lose the sign constraint at speed \(m-4\). The all-modulus argument bypasses this by stepping among units and allowing the actual obstruction to be a nonunit. Its present cost is a weaker explicit radius.
+
+\subsection*{Reproduction and scope of the checks}
+In \texttt{evidence/general} run \texttt{node threshold.mjs}. Compare the JSON output to \texttt{thresholds.json}. The finite rational examples were replayed for this edition. The general graph and asymptotic bounds are written arguments.
+\begin{thebibliography}{99}
+\bibitem{fang} C. Fang. \href{https://hexagonmath.org/pdf/2611.01186v1}{\emph{A sharp phase neighbourhood for consecutive lonely runners}}.
+\bibitem{bcs} M. Blanco, F. Criado and F. Santos. \href{https://arxiv.org/abs/2603.24784}{\emph{Coloopless zonotopes and counterexamples to the Shifted Lonely Runner Conjecture}}. arXiv:2603.24784.
+\end{thebibliography}
+
+\disclosure
+\end{document}

@@ -1,0 +1,1154 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-04.md for review status.
+\newcommand{\ArticleTitle}{Integer decomposition and sharp rounding in type E6}
+\newcommand{\RunningTitle}{Rounding in type E6}
+\newcommand{\SeriesLabel}{LATTICE POLYTOPES  /  EXCEPTIONAL ROOT SYSTEMS}
+\newcommand{\ArticleAbstract}{Every lattice polytope cut out by roots of \(E_6\) has integer decomposition in the dual root lattice. A failed rounding forces too many independent tight constraints for a decomposition obstruction. We determine all possible distances from a point to a lattice point in its minimal face, measured by the largest absolute root pairing of the displacement. The sharp bounds are \(3/2\) on edges, a strict \(6/5\) in dimensions two and three, and one in higher dimensions. We classify the distances for each denominator. The spectra in dimensions two and three differ for some denominators. Among points whose least denominator is \(k\ge2\), their union consists of all positive multiples of \(1/k\) below \(6/5\). The fundamental alcove dilated by twelve realizes every case. Lean verifies integer decomposition from the inequalities, boundedness and integral vertices.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad Research draft of 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{An integral point in a dilated polytope}
+
+Let \(\Phi\) be a root system of type \(E_6\), normalized so that
+every root has squared length two.  Write
+\[
+     N=\mathbf Z\Phi,\qquad
+     M=\{x\in N_{\mathbf R}:\langle\alpha,x\rangle\in\mathbf Z
+                                   \text{ for all }\alpha\in\Phi\}
+\]
+for the root lattice and its dual, identifying the two real spaces
+by the inner product.  A polytope \(P\) is \emph{cut out by \(\Phi\)}
+if it is a bounded intersection of half-spaces
+\(\langle\alpha,x\rangle\le b_\alpha\) with \(\alpha\in\Phi\).
+We assume \(P\) is nonempty and all its vertices belong to \(M\).
+We may tighten each bound to the maximum on \(P\), so the bounds
+are integers.  We allow lower-dimensional intersections.
+
+\begin{theorem}\label{six:idp}
+Every such polytope has the integer decomposition property.  For every
+integer \(k\ge1\),
+\[
+            kP\cap M=\underbrace{(P\cap M)+\cdots+(P\cap M)}_{k}.
+\]
+\end{theorem}
+
+Equivalently, given integral resources \(k b_\alpha\) and a lattice
+point \(y\) satisfying all the dilated inequalities, one can divide
+\(y\) into \(k\) lattice points, each satisfying the original bounds.
+The real division \(x=y/k\) is immediate.  The problem is to find an
+integral first summand \(z\) without leaving too much for the other
+\(k-1\) summands.
+
+Let \(F(x)\) be the smallest face of \(P\) containing \(x\), so \(x\)
+is in its relative interior.  Define
+\[
+     R(P,x)=\min_{z\in F(x)\cap M}\,
+                \max_{\alpha\in\Phi}|\langle\alpha,z-x\rangle|.
+\]
+The face condition reflects a necessary condition for decomposition.
+If an average of points of \(P\) belongs to a face, so does every
+point in the average.
+
+\begin{theorem}\label{six:round}
+Put \(d=\dim F(x)\). As \(P,x\) vary, the range of \(R(P,x)\) is
+\[
+ \begin{array}{c|cccc}
+ d&0&1&2,3&4,5,6\\ \hline
+ \text{range}&\{0\}&[0,3/2]&[0,6/5)&[0,1].
+ \end{array}
+\]
+All values, in each stated dimension, occur in the single simplex
+\(12\mathcal A\) of Theorem~\ref{six:universal} below.
+\end{theorem}
+
+Even when the two ranges coincide, the arithmetic of the distances
+can distinguish the dimensions. For an integer \(k\ge2\), the
+\emph{\(k\)-grid} means \(kx\in M\). Call a grid point primitive
+if \(k\) is its least positive denominator in \(M\).
+All distances on the grid are multiples of \(1/k\).
+
+\begin{theorem}\label{six:grid}
+For \(d\ge2\), every \(j/k\) with \(0\le j\le k\) occurs on the
+\(k\)-grid. The larger distances are exactly \(1+\ell/k\) for
+positive integers \(\ell\) in the following table.
+\[
+\begin{array}{c|l}
+ d &\text{allowed values of } k-5\ell\\ \hline
+ 2 & 2\ \text{or any integer at least }4\\
+ 3 & \text{all positive integers, except }2\text{ when }\ell=1\\
+ 4,5,6 & \text{none}
+\end{array}
+\]
+For primitive points remove zero. In dimension three also remove
+the value \(1+\ell/k\) when \(k=5\ell+2\) and \(\ell\) is even.
+There are no other changes. Across edges of mark \(a\in\{1,2,3\}\)
+the answers are \(aj/k\) for
+\(0\le j\le\lfloor k/2\rfloor\), with \(\gcd(j,k)=1\) required
+in the primitive case.
+\end{theorem}
+
+For example, an error greater than one on a three-dimensional face
+is possible at denominator six and impossible at seven. On a
+two-dimensional face the order reverses. At twelve the grid maximum
+on a three-dimensional face is \(7/6\), and its primitive maximum
+is \(13/12\). Across all faces of dimension at least two, the
+primitive spectrum consists of every positive multiple of \(1/k\)
+strictly below \(6/5\).
+
+The proof first gives an exact test for \(R(P,x)\le1\).
+On three-dimensional faces the exceptional cases never occur when
+\(2x\in M\). This suffices for Theorem~\ref{six:idp}. We then
+identify the nearest points on those faces and give a separate
+planar argument for Theorems~\ref{six:round} and~\ref{six:grid}.
+
+\paragraph{Context.}
+Payne~\cite[Section~1]{six:payne} uses the name \emph{normal} for the
+property in Theorem~\ref{six:idp}.  Haase, Paffenholz, Piechnik and
+Santos~\cite[Section~3.1]{six:hpps} call this \emph{integral closure}.
+The ambient lattice throughout is \(M\), including when the lattice
+generated by differences of points of \(P\) has not been identified.
+Payne established normality in the classical types and asked about the
+exceptional types.  The correction to the argument for Koszulness is
+explained by Chou, Hering, Payne, Tramel and Whitney
+\cite[Remark~7.1]{six:chou}.  The classical normality conclusion stands.
+
+Type \(G_2\) is covered by the integer decomposition property of lattice
+polygons.  Haase et al.\ give failures for \(F_4,E_8\) and leave
+\(E_6,E_7\) open \cite[Sections~3.1.4--3.1.5]{six:hpps}.
+In their discussion of open questions they also express doubt about
+integral closure in these last two types.  Theorem~\ref{six:idp}
+gives the positive conclusion for \(E_6\).  It leaves the stronger
+question about unimodular triangulations separate.
+
+We use the geometry of alcoves, as in
+\cite[Remark~1.2]{six:payne}, \cite[Lemma~3.1]{six:hpps} and
+\cite{six:lp}.  Alcove vertices need not be lattice points of \(M\).
+We use just the integral vertices and their images by reflections
+fixing \(x\).  A polytope defined by root normals is also distinct
+from the convex hull of a selection of roots and from a polytope
+whose edges are parallel to roots.  Compare
+\cite[Section~3.2]{six:hpps}, \cite[Remark~1.5]{six:payne}
+and \cite[Section~6]{six:gs}.
+
+\section{Two tests for removing one summand}
+
+The next observations hold for arbitrary integral normal vectors.
+Suppose \(y\in kP\cap M\) with \(k\ge2\) and put \(x=y/k\).
+Call a vector \(z\in P\cap M\) a first summand if \(y-z\in(k-1)P\).
+
+\begin{lemma}\label{six:one}
+Suppose \(z\in M\) and \(d=z-x\) satisfy
+\[
+     |\langle\alpha,d\rangle|\le1
+            \quad\text{for every defining normal},\qquad
+     \langle\alpha,d\rangle=0
+            \quad\text{for every normal tight at }x .
+\]
+Then \(z\) is a first summand.  Even for arbitrary real \(x\in P\),
+these conditions imply \(z\in F(x)\).
+\end{lemma}
+\begin{proof}
+For each nontight row one has
+\[
+  \langle\alpha,z\rangle<b_\alpha+1,\qquad
+  \langle\alpha,y-z\rangle<(k-1)b_\alpha+1 .
+\]
+Both left sides are integers, giving the required bounds.
+At tight rows equality with the original and residual bounds holds.
+The first inequality and the equalities for \(z\) prove the last
+statement, since the tight rows define the minimal face.
+\end{proof}
+
+\begin{lemma}\label{six:dim}
+If \(y\) has no first summand, then
+\(k\le\dim F(x)-1\).
+\end{lemma}
+\begin{proof}
+Among simplices with vertices in \(F(x)\cap M\) that contain \(x\),
+take one of least dimension \(s\), and then of least \(s\)-volume.
+Such a simplex exists by convexity and the lattice vertex assumption.
+Its only lattice points are its vertices.  Indeed a nonvertex lattice
+point subdivides it into smaller simplices by coning to the facets
+that omit this point.  One of those simplices contains \(x\).
+
+Write the vertices as \(v_0,\ldots,v_s\) and
+\(y=\sum_i t_i v_i\), where \(t_i\ge0\) and \(\sum_i t_i=k\).
+If any \(t_i\ge1\) we may remove \(v_i\).  Otherwise \(k\le s\).
+At \(k=s\) the lattice point
+\[
+                 \sum_i v_i-y=\sum_i(1-t_i)v_i
+\]
+has all barycentric coordinates positive, contradicting emptiness
+of the simplex.  This proves the bound.
+\end{proof}
+
+In particular a first summand always exists on faces of dimension at
+most two.  On a three-dimensional face only \(k=2\) needs attention.
+The next sections identify exactly when Lemma~\ref{six:one} applies
+with the bound on \emph{all} roots.
+
+\section{The three integral vertices of an alcove}\label{six:alcove}
+
+Take simple roots \(C,U_1,U_2,U_3,T_1,T_2\), with inner products
+\(-1\) on edges of the diagram below and zero on nonedges.
+The diagram includes one additional root \(T_3\).
+Each circle carries its mark. The outlined terminal is the affine node.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(284,96)
+{\color{Line}\linethickness{1.1pt}
+ \Line(18,27)(266,27)\Line(142,27)(142,85)}
+ \put(18,27){\color{Sea}\circle*{18}\color{white}\makebox(0,0){\sffamily\small\bfseries 1}}
+ \put(18,7){\makebox(0,0){\(T_1\)}}
+ \put(80,27){\color{Ink}\circle*{18}\color{white}\makebox(0,0){\sffamily\small\bfseries 2}}
+ \put(80,7){\makebox(0,0){\(U_1\)}}
+ \put(142,27){\color{Rust}\circle*{18}\color{white}\makebox(0,0){\sffamily\small\bfseries 3}}
+ \put(142,7){\makebox(0,0){\(C\)}}
+ \put(204,27){\color{Ink}\circle*{18}\color{white}\makebox(0,0){\sffamily\small\bfseries 2}}
+ \put(204,7){\makebox(0,0){\(U_2\)}}
+ \put(266,27){\color{Sea}\circle*{18}\color{white}\makebox(0,0){\sffamily\small\bfseries 1}}
+ \put(266,7){\makebox(0,0){\(T_2\)}}
+ \put(142,56){\color{Ink}\circle*{18}\color{white}\makebox(0,0){\sffamily\small\bfseries 2}}
+ \put(162,56){\makebox(0,0){\(U_3\)}}
+ \put(142,85){\color{white}\circle*{18}\color{Sea}\circle{18}\makebox(0,0){\sffamily\small\bfseries 1}}
+ \put(162,85){\makebox(0,0){\(T_3\)}}
+\end{picture}
+\end{center}
+In fact
+\[
+        \theta=3C+2(U_1+U_2+U_3)+T_1+T_2,\qquad T_3=-\theta .
+\]
+Here are direct checks of the root facts we need.  The simple-root
+Gram matrix and its inverse diagonal are
+\[
+ \begin{pmatrix}
+ 2&-1&-1&-1&0&0\\
+ -1&2&0&0&-1&0\\
+ -1&0&2&0&0&-1\\
+ -1&0&0&2&0&0\\
+ 0&-1&0&0&2&0\\
+ 0&0&-1&0&0&2
+ \end{pmatrix},
+ \qquad\left(6,\tfrac{10}{3},\tfrac{10}{3},2,
+                  \tfrac43,\tfrac43\right).
+\]
+The determinant is 3.  The vector \(\theta\) pairs to one with \(U_3\)
+and zero with the other simple roots, so it has squared length two.
+
+Every vector of squared length two in \(N\) has coefficients all
+nonnegative or all nonpositive.  Indeed its positive and negative parts
+in the simple basis have nonpositive mutual inner product, and each
+nonzero part has squared length at least two by evenness.
+Each such vector is a root.  To see this, choose the nonnegative
+sign.  Unless the vector is a simple root, some simple root pairs
+positively with it, and the pairing is one by integrality and
+Cauchy--Schwarz.  The corresponding coefficient is positive.
+Reflection subtracts this simple root and decreases the sum of
+coefficients.  Induction proves the assertion, including that
+\(\theta\) is a root.  Finally the diagonal entries above are the
+squared lengths of the dual basis vectors.  Cauchy--Schwarz bounds
+the absolute coefficients of a root by the square roots of twice
+these numbers.  Taking floors gives exactly the marks
+\((3,2,2,2,1,1)\).
+
+Write
+\[
+ c(x)=\langle C,x\rangle,\quad u_i(x)=\langle U_i,x\rangle,\quad
+ t_i(x)=\langle T_i,x\rangle\ (i=1,2),\quad
+ t_3(x)=1-\langle\theta,x\rangle .
+\]
+We call these the seven node coordinates.  They satisfy
+\begin{equation}\label{six:marks}
+      3c+2(u_1+u_2+u_3)+t_1+t_2+t_3=1 .
+\end{equation}
+The closed fundamental alcove \(\mathcal A\) is the simplex where
+all seven are nonnegative.  The coefficient bounds just proved imply
+\begin{equation}\label{six:width}
+    0\le\langle\beta,x\rangle\le1
+      \quad\text{for every positive root }\beta
+      \text{ and }x\in\mathcal A .
+\end{equation}
+The points of \(M\) in \(\mathcal A\) are exactly its three terminal
+vertices \(v_i\), \(1\le i\le3\), where \(t_i=1\).  The remaining
+coordinates are zero.  In particular \(v_3=0\).
+
+We may always assume that the point under consideration is in
+\(\mathcal A\).  First translate \(x\) by an element of \(N\) to
+minimize its norm.  Next apply simple reflections until all simple
+pairings are nonnegative.  For instance, in the finite reflection
+orbit choose a point maximizing its pairing with the sum of the dual
+basis vectors.  A negative simple pairing would allow a strict
+increase.  The orbit is finite because the reflections are orthogonal
+permutations of the finite spanning set of roots.  Minimality of the
+norm under lattice translations persists, and comparison with
+\(x-\theta\) gives \(\langle\theta,x\rangle\le1\).
+These operations preserve the problem, since the reflections preserve
+both lattices and the root set, and \(N\subseteq M\).  A translation
+of \(P\) by \(a\) translates \(y\) by \(ka\).
+
+Call a node \emph{active} if its coordinate at \(x\) is positive.
+Let \(I\) be the set of inactive nodes.  The corresponding root
+vectors are linearly independent, since the one relation among all
+seven is the one with positive marks.  A root having integral pairing
+with \(x\) is an integral combination of the roots in \(I\).
+In fact we can take a positive root \(\beta\) up to sign.
+If \(\langle\beta,x\rangle=0\), only inactive simple roots can
+occur.  If the value is one, then \(t_3=0\), and the nonnegative
+simple coefficients of \(\theta-\beta\) vanish on active nodes.
+Now use \(-\beta=T_3+(\theta-\beta)\).
+
+In particular every defining normal tight at \(x\) belongs to this
+sublattice.  If \(T_i\) is active, the displacement \(v_i-x\) is
+orthogonal to every inactive root and has all root pairings bounded
+in absolute value by one, by \eqref{six:width}.  Thus \(v_i\in F(x)\)
+by Lemma~\ref{six:one} and \(R(P,x)\le1\).
+
+\section{Reading the rounding condition from paths}
+
+Suppose henceforth that all three terminals are inactive.  At least
+one other node is active.  The diagram on \(I\) is a disjoint union
+of paths.  In a path of \(j\) nodes represent its roots in order by
+\[
+                  e_1-e_2,\ e_2-e_3,\ \ldots,\ e_j-e_{j+1}
+\]
+in the zero-sum space of \(\mathbf R^{j+1}\).  This is an isometry on
+the span by the Gram matrix.  Different paths have orthogonal spans.
+Every tight normal lies in a single such path and has the form
+\(\pm(e_a-e_b)\).  Indeed it has squared length two and lies in the
+integer span.  Each nonzero component would contribute at least two,
+and the only integral zero-sum vectors of squared length two are
+differences of coordinate units.
+
+On the \(j+1\) positions of each path draw a graph \(G\), joining
+\(a,b\) whenever the corresponding difference, up to sign, is a tight
+defining normal.  Ignore repeated edges.  The rank of the tight normals
+in this path is
+\begin{equation}\label{six:rank}
+                    j+1-\#\{\text{connected components of }G\}.
+\end{equation}
+This follows by summing differences along each spanning tree.
+
+\begin{proposition}\label{six:criterion}
+When the three terminals are inactive, \(R(P,x)\le1\) if and only
+if the graph of some path containing a terminal has an isolated
+position.
+\end{proposition}
+\begin{proof}
+For each inactive root \(\gamma\), reflection in its hyperplane
+through \(x\) fixes \(x\) and sends
+\[
+              z\longmapsto z-\langle\gamma,z-x\rangle\gamma .
+\]
+It preserves \(M\) because \(\langle\gamma,x\rangle\) is integral.
+On displacements from \(x\) this is the ordinary root reflection.
+It preserves the maximum absolute pairing with all roots and swaps
+two adjacent positions of its path.  These swaps generate every
+permutation of positions, independently on the paths.
+
+Choose a terminal \(T_i\) in a path with an isolated position.
+The displacement \(v_i-x\) pairs with the inactive roots as one
+at \(T_i\) and zero elsewhere.  Its projection to this path is,
+up to sign, a coordinate unit minus the constant vector with
+entries \(1/(j+1)\).  This follows by taking successive differences,
+since the terminal is an end of the path.  The projections to the
+other paths vanish.  Move the exceptional coordinate to an isolated
+position by the reflections just described.  The resulting displacement
+pairs to zero with every tight normal.  Its root pairings are bounded
+by one by \eqref{six:width} and invariance.  Lemma~\ref{six:one}
+gives the claimed lattice point on the face.
+
+Conversely let \(z\in F(x)\cap M\) have all root displacements of
+absolute value at most one.  By permuting positions on the paths,
+make the successive differences of its displacement nonnegative.
+Denote the transformed point by \(z'\).  All inactive coordinates of
+\(z'\) are now nonnegative.  Each active coordinate is greater than
+\(-1\), hence also nonnegative by integrality.  Thus
+\(z'\in\mathcal A\cap M\), so \(z'=v_i\) for some terminal \(T_i\).
+Undoing the permutations shows that the original displacement has a
+single exceptional coordinate on that terminal's path.  Since it
+vanishes on the tight differences, this coordinate must be isolated.
+\end{proof}
+
+\subsection{The rank obstruction}
+
+Write \(a\) for the number of active nodes among \(U_1,U_2,U_3\),
+and \(b\) for the indicator of activity at \(C\).  Write \(r\) for
+the rank of the tight normals.  We have
+\[
+                         r=6-\dim F(x).
+\]
+Indeed the tight equations cut out the affine span of \(F(x)\),
+since the other inequalities are strict in a neighbourhood of \(x\)
+inside this affine space.
+
+If \(R(P,x)>1\), Proposition~\ref{six:criterion} and
+\eqref{six:rank} give a lower bound for \(r\).
+In a graph on \(j+1\) positions with no isolate every connected
+component has size at least two.  Thus each terminal path with
+\(j\) nodes contributes at least \(\lceil(j+1)/2\rceil\).
+Table~\ref{six:paths} lists the whole calculation.  We write \(A_j\)
+for a path of \(j\) nodes and include only paths containing a terminal.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+\(a\)&\(b\)&Terminal paths&Rank bound if \(R(P,x)>1\)&\(2a+3b\)\\
+\midrule
+1&0&\(A_5+A_1\)&4&2\\
+0&1&\(3A_2\)&6&3\\
+2&0&\(A_3+2A_1\)&4&4\\
+1&1&\(2A_2+A_1\)&5&5\\
+3&0&\(3A_1\)&3&6\\
+2&1&\(A_2+2A_1\)&4&7\\
+3&1&\(3A_1\)&3&9\\
+\bottomrule
+\end{tabular}
+\caption{Delete the active nodes from the diagram.
+When \(a=3,b=0\) the remaining central node has no terminal.
+The last column bounds \(k\) from below if \(kx\in M\).}
+\label{six:paths}
+\end{table}
+
+The last column follows from \eqref{six:marks} because every positive
+node coordinate is at least \(1/k\) when \(kx\in M\).
+The rank column already gives the upper bound for \(d\ge4\) in
+Theorem~\ref{six:round}.
+
+\begin{proof}[Proof of Theorem~\ref{six:idp}]
+It suffices by induction to find a first summand for every \(k\ge2\).
+Suppose there is none.  Lemma~\ref{six:one} implies \(R(P,x)>1\).
+The rank bound just proved gives \(\dim F(x)\le3\).
+Lemma~\ref{six:dim} therefore forces \(\dim F(x)=3\) and \(k=2\).
+But rank three occurs in Table~\ref{six:paths} only when \(a=3\),
+in which case \(k\ge6\).  This contradiction proves the theorem.
+\end{proof}
+
+\begin{corollary}
+A full-dimensional lattice polytope cut out by a direct sum of root systems of types
+\(A,B,C,D,E_6,G_2\) has the integer decomposition property in the dual
+root lattice.
+\end{corollary}
+\begin{proof}
+Every inequality involves a single factor, so the polytope and lattice
+are products.  Each factor has lattice vertices, by projecting vertices.
+Apply Theorem~\ref{six:idp}, the classical normality theorem
+\cite{six:payne,six:chou} and the polygon case of Lemma~\ref{six:dim}
+to the individual factors.  Their decompositions pair in any order.
+\end{proof}
+
+\paragraph{Why a closed bound matters.}
+One may ask whether every class of \((1/q)M/M\) has a representative
+whose root pairings are all strictly between \(-1\) and \(1\).
+This is the diagonal splitting test for the full set of root normals.
+It fails for every \(q\ge2\).  This also follows from
+\cite[Theorem~1.5]{six:chou}, since replacing \(C\) in the simple
+basis by \(T_3\) yields a sublattice of index three.
+Here is a direct check.  Write \(q=2s+3t\) with \(s,t\) nonnegative
+integers and take \(x\in\mathcal A\) with \(u_1=s/q,c=t/q\) and all
+other node coordinates zero.  If \(z\in M\) were at strict root
+distance less than one from \(x\), every node coordinate of \(z\)
+would be a nonnegative integer, and those vanishing at \(x\) would
+vanish at \(z\).  This excludes all three integral vertices of the
+alcove.  Our argument permits equality in the error bound and imposes
+exact agreement only on the rows defining the minimal face.
+
+\section{The sharp bound on three-dimensional faces}
+
+It remains to treat the two rank-three rows in
+Table~\ref{six:paths}.  Assume \(\dim F(x)=3\) and \(R(P,x)>1\).
+Each terminal path is a single node, and its two positions must be
+joined.  Thus all three terminal equations are tight.  They exhaust
+the available rank and give the affine span of \(F=F(x)\).
+On this affine space write \(c,u_1,u_2,u_3\) for the remaining
+coordinates.  We have
+\begin{equation}\label{six:face}
+  t_1=t_2=t_3=0,\qquad 3c+2(u_1+u_2+u_3)=1.
+\end{equation}
+At \(x\), \(c\ge0\) and each \(u_i>0\).  At lattice points of this
+space \(c\) is odd. In what follows we need only this description of
+the affine span and the signs at \(x\). In particular the argument
+also applies directly to faces given in these coordinates.
+
+\begin{lemma}\label{six:restrict}
+On the affine space \eqref{six:face}, every root pairing agrees,
+up to sign and addition of an integer, with one of
+\[
+             0,\qquad u_i,\qquad
+             c+\sum_{i\in S}u_i\quad(S\subseteq\{1,2,3\}).
+\]
+\end{lemma}
+\begin{proof}
+Begin with the nonnegative simple expansion of a root, changing its
+sign if necessary.  If the coefficient at \(C\) is two or three,
+take the negative root and add the zero relation of the extended
+diagram with the marks as coefficients.  The resulting expansion
+has nonnegative coefficients and the coefficient at \(C\) is zero
+or one.  The coefficients at all \(T_i\) are zero or one.
+Here the linear root \(T_3\) has pairing \(-1\) on the face, so all
+terminal contributions are integral constants.
+
+With zero central coefficient the vector lies in the orthogonal
+sum of three \(A_2\) lattices and has squared length two.
+Only one component occurs and both coefficients there are at most
+one.  With central coefficient one, write \(m_i,n_i\) for the
+coefficients at \(U_i,T_i\).  The squared length divided by two is
+\[
+                1+\sum_i(m_i^2+n_i^2-m_i-m_i n_i)=1 .
+\]
+For \(n_i=0\) the summand is \(m_i(m_i-1)\), and for \(n_i=1\)
+it is \((m_i-1)^2\).  Every summand vanishes, proving the assertion.
+\end{proof}
+
+For each \(i=1,2,3\) consider two lattice points in the affine
+space \eqref{six:face}, with \(\{i,j,k\}=\{1,2,3\}\),
+\[
+\begin{array}{c|rrrr}
+ &c&u_i&u_j&u_k\\ \hline
+ A_i& 1&-1&0&0\\
+ B_i&-1& 0&1&1
+\end{array}
+\]
+Write \(c,u_i\) without argument for their values at \(x\).
+Every expression in Lemma~\ref{six:restrict} lies between zero and
+one at \(x\), since \(c+\sum u_i=(1-c)/2\).
+At \(A_i\) these expressions are zero or one except for \(u_i=-1\).
+At \(B_i\) they are zero or one except for \(c=c+u_i=-1\).
+It follows that the two root distances from \(x\) are at most
+\(1+u_i\) and \(1+c+u_i\), respectively.
+
+\begin{lemma}\label{six:choose}
+Some \(A_i\) belongs to \(F\).  Moreover for each \(i\), at least
+one of \(A_i,B_i\) belongs to \(F\).
+\end{lemma}
+\begin{proof}
+For any candidate to fail a defining inequality, a listed expression
+must differ from its value at \(x\) by more than one.  Indeed all
+tight equations hold on the entire affine space, and the remaining
+bounds are integral and strict at \(x\), as in Lemma~\ref{six:one}.
+Equivalently, for the exceptional value \(-1\) above, the only possible
+violated bound on that expression is a lower bound of zero.
+
+If \(A_i\notin F\), we must therefore have \(u_i\ge0\) throughout
+\(F\).  If all three were excluded then every lattice vertex of \(F\)
+would have all \(u_i\ge0\), forcing \(c\le-1\) by
+\eqref{six:face} and oddness.  Convexity contradicts \(c(x)\ge0\).
+
+If \(B_i\notin F\), we must have either \(c\ge0\) or \(c+u_i\ge0\)
+throughout \(F\).  The first alternative would imply \(c\ge1\)
+at every vertex, whereas \(c(x)<1/3\).  If \(A_i\) also fails then
+\(u_i\) and \(c+u_i\) are both nonnegative on \(F\).  At each
+lattice vertex their sum \(c+2u_i\) is odd and hence at least one.
+But at \(x\),
+\[
+                   c+2u_i=1-2c-2u_j-2u_k<1 .
+\]
+This again contradicts convexity.
+\end{proof}
+
+\subsection{Six points and an exact minimum}
+
+\begin{proposition}\label{six:minimum}
+Suppose the affine span of the minimal face is \eqref{six:face},
+with \(c\ge0\) and all \(u_i>0\) at \(x\). Put
+\(S=\{i:A_i\in F\}\). Then
+\[
+ R(P,x)=1+\min_{1\le i\le3}\bigl(u_i+c\,\mathbf1_{\{i\notin S\}}\bigr)
+          <\frac65 .
+\]
+\end{proposition}
+\begin{proof}
+The errors at \(A_i,B_i\) are exactly \(1+u_i,1+c+u_i\).
+The bounds above are attained on the roots \(U_i,C+U_i\),
+respectively. These six errors are less than \(3/2\), since
+\(c+u_i<c+\sum u_j=(1-c)/2\).
+Conversely, if a lattice point \(z\) in the affine space has
+error at most \(3/2\), oddness gives \(c(z)=\pm1\). The same
+two roots and integrality give
+\(u_i(z)\le1\) and \(c(z)+u_i(z)\le1\) for every \(i\).
+For \(c(z)=1\) three nonpositive integers sum to \(-1\).
+For \(c(z)=-1\) three integers at most one sum to two.
+These are exactly the two lists above. Lemma~\ref{six:choose}
+now gives the minimum.
+
+Fix any \(i\in S\), which is possible by that lemma, and denote
+the other indices by \(j,h\). The excess \(R(P,x)-1\) is at most
+each of \(u_i,c+u_j,c+u_h\). Their weighted sum is
+\begin{equation}\label{six:budget}
+ 4u_i+3(c+u_j)+3(c+u_h)=2-u_j-u_h<2 .
+\end{equation}
+This proves the strict bound. The positivity here is essential.
+If \(u_j=u_h=0\) and \(c=u_i=1/5\), all three costs equal \(1/5\).
+Such a point with error greater than one requires rank at least five
+by the row \(a=b=1\) of Table~\ref{six:paths}.
+\end{proof}
+
+\begin{proposition}\label{six:envelope}
+With \(s=|S|\) and \(0\le c<1/3\) fixed, the sharp supremum of
+the excess in Proposition~\ref{six:minimum} is
+\[
+   \min\left\{\frac{1+(3-2s)c}{6},\ \frac{1-3c}{2s}\right\}.
+\]
+For \(s=3\) it is attained. For \(s<3\) it is attained precisely
+when \(c<1/(3+2s)\).
+\end{proposition}
+\begin{proof}
+The first bound averages all three costs. The second averages
+only those in \(S\), using \(\sum_{i\in S}u_i\le(1-3c)/2\)
+with strict inequality for \(s<3\).
+For realizations take the independent intervals
+\begin{equation}\label{six:boxes}
+\begin{gathered}
+   0\le t_1,t_2\le3,\qquad 1\le\langle\theta,\cdot\rangle\le4,\\
+   -b_i\le u_i\le3-b_i,\qquad
+   b=(1,0,0),\ (2,2,0),\ (2,1,1)
+\end{gathered}
+\end{equation}
+for \(s=1,2,3\), respectively. At every vertex the numerator in
+\[
+ c=\frac{\langle\theta,\cdot\rangle-t_1-t_2-2\sum u_i}{3}
+\]
+is congruent to \(1+2\sum b_i=0\bmod 3\).
+The face with \(t_1=t_2=t_3=0\) has \(S=\{1,\ldots,s\}\).
+All choices of positive \(u_i\) satisfying \eqref{six:face} with
+\(c\ge0\) lie in its relative interior.
+
+For \(s=3\) take equal \(u_i\). For \(s<3\) let \(a\) denote the
+first bound. When \(a>c\) take \(u_i=a\) on \(S\) and \(a-c\)
+elsewhere. This makes all three costs equal. When \(a\le c\),
+let the coordinates outside \(S\) tend to zero and share the
+remaining sum equally on \(S\). The minimum tends to the second
+bound, which is at most \(c\).
+\end{proof}
+
+In particular every excess \(0<v<1/5\) occurs. In the first box
+take \(c=u_1=v\) and \(u_2=u_3=(1-5v)/4\).
+The limiting point at \(v=1/5\) is on an edge of the box.
+
+\subsection{Which denominators occur?}
+
+Let the distance equal \(1+\ell/k\) on a three-dimensional face,
+with \(kx\in M\) and \(\ell\ge1\). Normalize into the alcove. All
+normalizations preserve both the grid and least denominator, being
+invertible integral affine maps of \(M\). Write
+\((q,v_1,v_2,v_3)=k(c,u_1,u_2,u_3)\) and renumber so that \(1\in S\).
+The exact formula gives
+\begin{equation}\label{six:grid3}
+ k=3q+2(v_1+v_2+v_3),\qquad v_1\ge\ell,\qquad
+ v_2,v_3\ge\max(1,\ell-q).
+\end{equation}
+In particular \(k\ge5\ell+1\) by \eqref{six:budget}.
+
+Set \(D=k-5\ell\). If \(D\ge1\) and \(D\ne2\), write
+\(D-1=3\delta+2r\) with \(\delta=0\) or \(1\) and \(r\ge0\).
+In the first box of \eqref{six:boxes} take
+\[
+              (q,v_1,v_2,v_3)=(\ell-1+\delta,\ell,1,1+r).
+\]
+The minimum cost after scaling is exactly \(\ell\), and the point
+is primitive because one scaled coordinate is one.
+
+If \(D=2\), then \(q\equiv\ell\bmod2\). For \(q\ge\ell\)
+the right side of the equality in \eqref{six:grid3} is at least
+\(5\ell+4\). For \(q\le\ell-2\) it is at least \(6\ell-q\).
+Thus one must have
+\[
+              (q,v_1,v_2,v_3)=(\ell-2,\ell,2,2).
+\]
+This is possible exactly for \(\ell\ge2\), again in the first box,
+and primitive exactly for odd \(\ell\). The terminal coordinates
+are zero, so the divisibility test uses all the simple coordinates.
+This proves the part of Theorem~\ref{six:grid} above one for \(d=3\).
+
+\section{Edges and polygons}
+
+Let \(V\) be the direction space of the minimal face, of dimension
+\(d\in\{1,2\}\). Translate a lattice vertex to zero. Choose a
+vector in \(V\) outside all root hyperplanes that do not contain
+\(V\), and move it into the closed dominant chamber by reflections.
+Every root orthogonal to that vector is supported on its zero
+simple coordinates. The tight normals have rank \(6-d\), and all
+the zero simple coordinates vanish on \(V\) by the generic choice.
+There are therefore exactly \(d\) free simple coordinates, identifying
+the face lattice with \(\mathbf Z^d\).
+
+On an edge let \(a\) be the mark of the free coordinate \(p\).
+The distance is \(a\,\mathrm{dist}(p,\mathbf Z)\), since the
+interval has integral endpoints and \(\theta\) attains the mark.
+This proves the edge upper bounds and the necessity of the
+coprimality condition.
+
+\subsection{Two possible lists of planar forms}
+
+Use \(a,b\) for two free simple coordinates. The distance on
+the plane is measured by the restricted root forms applied to
+displacements. These same forms, up to sign, cut out the polygon
+with integral bounds. Ignore zero forms and signs.
+
+\begin{lemma}\label{six:planeforms}
+Except for the pair \(C,U_3\), an integral change of basis puts
+the forms in the following list, possibly omitting some entries.
+\begin{equation}\label{six:plane}
+           p,\quad 2p,\quad q,\quad p+q,\quad 2p+q,\quad 3p+q .
+\end{equation}
+For \(C,U_3\) the forms are among the entries and pairwise
+differences of an integral zero-sum triple.
+\end{lemma}
+\begin{proof}
+For a positive root write \(h\) for its central coefficient and
+\(m_i,n_i\) for the coefficients on \(U_i,T_i\), taking \(n_3=0\).
+Then \(n_i\in\{0,1\}\) and
+\[
+       h^2+\sum_i(m_i^2+n_i^2-hm_i-m_in_i)=1 .
+\]
+For \(h=0,1\) all \(m_i\le1\) as in Lemma~\ref{six:restrict}.
+For \(h=2\) each summand is at least \(-1\), so each is \(-1\),
+giving \(m_i\in\{1,2\}\) and \(m_3=1\). For \(h=3\) the first
+two summands are at least \(-3\) and the last at least \(-2\).
+Equality forces \(m_1=m_2=2,\ n_1=n_2=1,\ m_3\in\{1,2\}\).
+
+When one coordinate is a terminal take it as \(q=b\) and put
+\(p=a\). A coefficient three forces both terminal coefficients to
+be one. For two \(U\)'s put \(p=a+b,\ q=-a-2b\). The possible
+forms are \(a,b,a+b,2a+b,a+2b,2a+2b\), as required.
+For \(C,U_i\) with \(i=1,2\) use \(p=a+b,\ q=-b\).
+All these transformations are unimodular.
+
+For \(C,U_3\) the forms are among \(a,b,a+b,2a+b,3a+b,3a+2b\).
+Take the triple \((a+b,a,-2a-b)\). The first two entries are
+unimodular coordinates and the three differences give the remaining
+forms up to sign.
+\end{proof}
+
+In the last case one can round the triple to an integral zero-sum
+triple. Round up the \(r\) largest fractional parts and round the
+rest down, where \(r\) is the sum of the fractional parts. The
+errors sum to zero and have range at most one. Every root error is
+therefore at most one. This places the rounded point in the face
+by Lemma~\ref{six:one}.
+
+\subsection{Three nearby sites}
+
+In \eqref{six:plane} the absolute errors are bounded by the norm
+\[
+        H(p,q)=\max(2|p|,|q|,|3p+q|).
+\]
+For \(C,T_1\) this is the actual root norm. Use \(T_1,\theta\)
+and \(2C+U_1+U_2+U_3\), the last a root by its squared length.
+For a defining inequality involving \(2p\), one may replace the
+normal by \(p\) and round the bound inwards because the polygon
+has integral vertices. All the resulting nonconstant inequalities
+are strict at the chosen point. Hence a site belongs to the face if
+its errors on the primitive forms are at most one.
+
+Translate by integers and change both signs if necessary to have
+\(0\le p\le1/2,\ 0\le q<1\). Put \(T=3p+q\).
+If \(T\le2\), the site \((0,1)\) has \(H\)-error at most one.
+Suppose now that \(T>2\). Then \(q>1/2\) and
+\[
+          1<p+q<3/2,\qquad 3/2<2p+q<2,\qquad 2<T<5/2 .
+\]
+The site \((1,0)\) satisfies all primitive inequalities by the
+error test. Only a lower bound \(3p+q\ge2\) could exclude \((0,1)\).
+Only an upper bound \(q\le1\) could exclude \((0,2)\).
+If both were excluded, every vertex would have first coordinate
+at least \(1/3\), hence at least one by integrality. This contradicts
+\(p\le1/2\). Thus one of the latter two sites is available.
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Site & \(H\)-error & Availability\\
+\midrule
+\((1,0)\)& \(2-2p\)&always\\
+\((0,1)\)& \(T-1<3p\)&at least one of\\
+\((0,2)\)& \(2-q<3p\)&these two\\
+\bottomrule
+\end{tabular}
+\end{center}
+Consequently \(R\le2-2p\) and \(R<3p\). The two lines meet at
+\(p=2/5\), giving \(R<6/5\).
+
+At a grid point with \(R=1+\ell/k\), write \(X=kp,\ Y=kq\).
+We must have
+\begin{equation}\label{six:grid2}
+          2X\le k-\ell,\qquad 3X\ge k+\ell+1 .
+\end{equation}
+With \(D=k-5\ell\) and \(\epsilon\in\{0,1\}\) its parity,
+these inequalities require \(D\ge2+3\epsilon\). Indeed the
+largest possible \(X\) is \((k-\ell-\epsilon)/2\).
+This proves the necessity of the planar grid condition.
+
+\section{One simplex realizes every value}\label{six:onebody}
+
+\begin{theorem}\label{six:universal}
+For each integer \(h\ge2\), the single lattice simplex
+\[
+   P_h=6h\mathcal A
+     =\{c,u_i,t_1,t_2\ge0,\ \langle\theta,\cdot\rangle\le6h\}
+\]
+realizes all the spectra of Theorems~\ref{six:round} and~\ref{six:grid}
+in the indicated face dimensions. The smallest positive integral
+dilation of \(\mathcal A\) that does so is \(12\mathcal A\).
+\end{theorem}
+
+The vertices are integral because the marks divide \(6h\).
+A lattice point in the interior needs six positive integer simple
+coordinates, hence highest-root pairing at least eleven. Thus
+a dilation with an interior lattice point needs scale greater
+than eleven. Such a point is necessary for distance zero in
+dimension six. We give the constructions for the theorem in turn.
+
+\subsection{Vertices, edges and the upper range on three-faces}
+
+Vertices give distance zero. The six edges from zero have lengths
+\(6h/a\) in primitive lattice steps, for marks \(a=1,2,3\).
+This gives all edge values, including zero in the interior of an edge.
+For a three-face take \(t_1=t_2=0\) and
+\(\langle\theta,\cdot\rangle=6h\). Subtract the lattice vector
+with \(c=2h-1,\ u_1=1\) and all other simple coordinates zero.
+The translated face has affine span \eqref{six:face} and bounds
+\[
+         c\ge1-2h,\quad u_1\ge-1,\quad u_2,u_3\ge0 .
+\]
+At the positive choices of the three \(u_i\) used above with \(c\ge0\),
+this is the minimal face. It has \(S=\{1\}\). All constructions
+for the excess in the first box therefore apply unchanged.
+
+\subsection{The upper range on a two-face}
+
+Keep \(c,t_1\) free and set all other simple coordinates to zero.
+Use the coordinates \(c=2h-p,\ t_1=2-q\). The face is
+\[
+         p\le 2h,\qquad q\le2,\qquad 3p+q\ge2 .
+\]
+Its norm is \(H\), unchanged by the simultaneous reversal.
+For \(1/3<p<1/2,\ 1/2<q<1,\ 3p+q>2\), the distance is exactly
+\begin{equation}\label{six:planevalue}
+                     \min(2-2p,2-q).
+\end{equation}
+The sites \((1,0),(0,2)\) realize the two errors. A site of
+nonzero first coordinate costs at least \(2-2p\), and one of
+first coordinate zero has second coordinate at least two.
+For \(0<v<1/5\) take \(p=(1-v)/2,\ q=1-v\). This gives \(1+v\).
+
+For a grid value let \(D=k-5\ell\) be two or at least four.
+Take \(p=X/k,q=Y/k\) with \(X=\lfloor(k-\ell)/2\rfloor\) and
+\(Y\) as follows.
+\[
+\begin{array}{c|ccc}
+ &Y&3X+Y-2k&\text{primitivity certificate}\\ \hline
+D\ \text{odd} &k-\ell &(D-3)/2 &Y-2X=1\\
+D=2 &k-\ell &1&3X+Y-2k=1\\
+D\ \text{even},\ D\ge4&k-\ell-1&D/2-1&2X-Y=1
+\end{array}
+\]
+In each case \(3X+Y>2k\), \(2X<k\) and \(Y<k\).
+These imply the required strict ranges. Also
+\(\max(2X,Y)=k-\ell\), giving exactly \(1+\ell/k\)
+in \eqref{six:planevalue}.
+
+\subsection{The interval through one on a two-face}
+
+On the same face use \(c=1+p,\ t_1=2+q\), so the origin in
+these coordinates is a feasible lattice point.
+For \(0\le v\le1\) take \((p,q)=(v/2,-v/2)\).
+The origin has error \(v\) and the form \(2p\) rules out any
+smaller error. For primitive points at \(1\le j\le k\), use
+\((p,q)=(X,Y)/k\) with
+\[
+ (X,Y)=
+ \begin{cases}
+ (0,1)&j=1,\\
+ (j/2,-j/2-1)&j\text{ even},\\
+ ((j-1)/2,(3-j)/2)&j\ge3\text{ odd}.
+ \end{cases}
+\]
+These pairs have coprime coordinates and give relative interior
+points, since \(c,t_1>0\) and \(3c+t_1\le6\).
+The error at the origin is \(j/k\). Every site of nonzero
+first coordinate costs at least \(2-2X/k\ge1\).
+For first coordinate zero the form \(2p\) suffices for even \(j\).
+For odd \(j\ge3\) we have \(Y\le0\) and \(3X+Y=j\), so a positive
+second coordinate costs at least one by \(q\) and a nonpositive one
+costs at least \(j/k\) by \(3p+q\).
+For \(j=1\) use the distance of \(1/k\) to the nearest integer.
+
+\subsection{The interval through one in higher dimensions}
+
+For \(3\le d\le6\) take a lattice point \(z\) with
+\(c=u_1=u_2=1\), exactly \(d-3\) ones among \(t_1,t_2,u_3\)
+and all remaining simple coordinates zero. Its highest-root pairing
+is at most eleven. Write \(x=z-w\), where \(w\) is in the alcove,
+\(t_1(w)=t_2(w)=u_3(w)=0\) and
+\(\langle\theta,w\rangle=v\in[0,1]\).
+Then \(z,x\) share the same minimal \(d\)-face. The error at
+\(z\) is exactly \(v\). Indeed zero has this error from \(w\)
+by \eqref{six:width}. A lattice point closer to \(w\) would have
+all seven node coordinates nonnegative by integrality, with
+\(t_1=t_2=0\). The only such point is zero itself.
+
+For the continuous range put \(u_1(w)=v/2\) and take the other
+simple coordinates zero. For \(v=j/k,\ 2\le j\le k\), take
+\[
+ k(c,u_1,u_2)(w)=
+ \begin{cases}
+   (0,1,(j-2)/2)& j\text{ even},\\
+   (1,(j-3)/2,0)& j\text{ odd}.
+ \end{cases}
+\]
+These give primitive grid points. For \(j=1\) take \(w=A_1/k\)
+instead. This still leaves \(z,x\) in the same relative interior.
+All absolute root pairings of \(A_1\) are at most one because a positive root's
+central and first arm coefficients differ by at most one in the
+calculation of Lemma~\ref{six:planeforms}. The central coordinate
+gives both primitivity and the matching lower bound \(1/k\).
+Finally \(z\) itself gives zero. This proves
+Theorems~\ref{six:round}, \ref{six:grid} and~\ref{six:universal}.
+
+\section{Scope and verification}
+
+The proof uses no enumeration of polytopes or assumed list of holes.
+For a direct check of the root arithmetic, range over the nonzero
+integer tuples \((a,b_1,b_2,b_3,d_1,d_2)\) between zero and
+\((3,2,2,2,1,1)\), inclusive.  Keep the tuples satisfying
+\[
+     a^2+\sum_i b_i^2+d_1^2+d_2^2
+        -a\sum_i b_i-b_1d_1-b_2d_2=1 .
+\]
+There are 36, and their negatives give the remaining roots.
+The proof in Section~\ref{six:alcove} justifies the coordinate bounds.
+The rank argument needs only the seven possible types of active
+support once all terminals are inactive.  It does not require
+enumerating the possible graphs of tight rows.
+
+For a rational input the proof also gives a way to find a first
+summand.  Normalize the point, then take an active terminal or use
+the isolated-position test.  If no such rounding exists, use the
+simplex from Lemma~\ref{six:dim}.  In this last case \(k>\dim F(x)\)
+or \(k=\dim F(x)\), by Table~\ref{six:paths} and the rank formula,
+so some vertex can be removed.  No complexity bound for finding
+the simplex is asserted.
+
+The integer decomposition statement concerns repeated copies of
+one polytope. Results on mixed sums, quadratic generation,
+Koszulness and unimodular triangulations would require further arguments.
+
+\subsection{The checked integer theorem}
+
+There is a second proof of Theorem~\ref{six:idp} in Lean~4.35.0.
+It uses the six simple pairings in the order
+\[
+                 T_1,\ U_3,\ U_1,\ C,\ U_2,\ T_2 .
+\]
+Thus \(M\) becomes \(\mathbf Z^6\), and the coefficients of a root
+act on these coordinates by the ordinary dot product.
+The predicate \texttt{Six.IsRoot} is generated by the six simple roots
+and the six simple reflections.  The predicate
+\texttt{Six.RootRows} requires this of each row of a finite system of
+inequalities with integral right sides.
+
+The other hypothesis of \texttt{Six.integer\_decomposition} is
+\texttt{Six.IntegralHull}. It asks, for each \(k>0\) and each
+integral \(y\) satisfying the inequalities of \(kP\), for integral
+\(v_i\in P\) and nonnegative integer weights \(w_i\) with
+\[
+            \sum_iw_i=Dk,\qquad \sum_iw_i v_i=Dy,
+                          \qquad D\in\mathbf Z_{>0}.
+\]
+This is a rational convex representation with denominators cleared.
+
+The final theorem \texttt{Six.idp\_of\_integral\_vertices}
+derives this representation and the decomposition from the root
+inequalities and two geometric hypotheses, stated in integer arithmetic.
+The predicate \texttt{Vertex.Bounded} says that for each nonzero
+integral direction some row has strictly positive pairing with it.
+For a nonempty bounded polytope this follows by following the ray
+from any feasible point. The predicate \texttt{Vertex.IntegralVertices}
+says that a feasible \(y/k\) whose tight rows have no nonzero
+common integral null vector belongs to the lattice. This is the
+ordinary vertex condition. A nonzero real nullspace of an integral
+matrix has a nonzero integral vector by elimination and clearing
+denominators. These observations identify the geometric hypotheses
+with the arithmetic conventions used in the formalization.
+
+The proof of \texttt{Vertex.hull} works in any finite dimension.
+From a point that is not a vertex it follows an integral null
+direction of the tight equations to the first new tight row in
+each direction. Boundedness ensures both endpoints exist. Taking
+their weighted average recovers the original point. The number of
+strict inequalities decreases on each branch. At a vertex the
+integrality hypothesis ends the recursion. The checker verifies
+the comparisons of ratios and the combination of denominators
+using integers throughout.
+
+The proof of \texttt{FaceDim.short\_tight} works in arbitrary
+dimension \(n\). If no summand exists, it extracts a list of tight
+rows whose common kernel annihilates every tight row and whose
+length is strictly less than \(n-k\). A decreasing integral
+quadratic quantity takes the six-dimensional problem to an alcove.
+When there is no active integral terminal, the degree bound leaves
+just thirteen choices of \(k,y\). For each, the checker verifies a
+finite list of candidates with all root discrepancies at most one.
+If a single tight row excludes at most \(b\) candidates and the list
+has more than \(b(5-k)\) members, some candidate meets all the
+required equalities. The program that supplies the lists is outside
+the trusted proof. Lean checks reflection closure, case exhaustiveness
+and each of the bounds used in the count.
+
+Run \texttt{sh check.sh} in each of the adjacent directories
+\texttt{lean} and \texttt{vertices}. The first audits twelve
+declarations and requires two false statements to be rejected.
+The second recompiles the shared proof and audits five further
+declarations, including the vertex formulation. The sharp constants for arbitrary real
+points in Theorem~\ref{six:round} rest on the geometric proof above.
+
+\subsection{What was checked for the spectra}
+
+The independent file \texttt{lean/Spectrum.lean} treats the
+integer calculations for distances \(1+\ell/k\), with \(\ell>0\).
+In the namespace \texttt{FaceSpectrum}, the predicates
+\texttt{PlaneBudget} and \texttt{TripleBudget} express
+\eqref{six:grid2} and \eqref{six:grid3}. In the second predicate
+the variables \(a,b,c\) stand for \(v_1,v_2,v_3\).
+The lemma \texttt{weighted} proves the identity
+\[
+        4a+3(q+b)+3(q+c)+b+c=2k
+\]
+and deduces \(5\ell<k\). The strict inequality uses \(b,c>0\).
+
+The statements \texttt{plane\_iff}, \texttt{triple\_iff} and
+\texttt{triple\_primitive\_iff} classify solutions of the two
+explicit site tests, including the least-denominator requirement
+in the first and third statements. The theorem \texttt{combined}
+shows that a primitive site of at least one type exists exactly
+when \(5\ell<k\). These tests use natural numbers. The reductions to
+the tests, the identification of their solutions with distances and
+the realization in the single simplex are geometric arguments in
+this paper. The checks for this file can be repeated separately
+with the script \texttt{kernels/verify\_terms.py}.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+
+\bibitem{six:chou}
+J.~Chou, M.~Hering, S.~Payne, R.~Tramel and B.~Whitney.
+\href{https://doi.org/10.1090/proc/13902}{Diagonal splittings of toric
+varieties and unimodularity}.
+\emph{Proc. Amer. Math. Soc.} 146 (2018), 1911--1920.
+\href{https://arxiv.org/abs/1612.09208v2}{arXiv:1612.09208v2}.
+
+\bibitem{six:gs}
+Q.~R. Gashi and T.~Schedler.
+\href{https://arxiv.org/abs/1102.4083}{Normality and quadraticity for
+special ample line bundles on toric varieties arising from root systems}.
+arXiv:1102.4083.
+
+\bibitem{six:hpps}
+C.~Haase, A.~Paffenholz, L.~C. Piechnik and F.~Santos.
+\href{https://doi.org/10.1090/memo/1321}{Existence of unimodular
+triangulations---positive results}.
+\emph{Mem. Amer. Math. Soc.} 270 (2021), no.~1321.
+Section numbers follow
+\href{https://arxiv.org/abs/1405.1687v3}{arXiv:1405.1687v3}.
+
+\bibitem{six:lp}
+T.~Lam and A.~Postnikov.
+\href{https://arxiv.org/abs/1202.4015}{Alcoved polytopes II}.
+In \emph{Lie Groups, Geometry, and Representation Theory},
+Progress in Mathematics 326, Birkh\"auser, 2018, 253--272.
+
+\bibitem{six:payne}
+S.~Payne.
+\href{https://doi.org/10.1016/j.aim.2008.10.008}{Lattice polytopes
+cut out by root systems and the Koszul property}.
+\emph{Adv. Math.} 220 (2009), 926--935.
+\href{https://arxiv.org/abs/0805.1252v2}{arXiv:0805.1252v2}.
+
+\end{thebibliography}
+
+\end{document}

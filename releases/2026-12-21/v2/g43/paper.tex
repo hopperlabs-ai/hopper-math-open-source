@@ -1,0 +1,360 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-14.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={A sixfold parity test and a difference cycle for split Kummer products},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont INTEGRAL HODGE CLASSES\quad / \quad \textbf{G43}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{A sixfold parity test and a difference cycle for split Kummer products}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright A sixfold parity test and a difference cycle for split Kummer products\par}
+\separator
+\kicker{Abstract}
+For singular Kummer surfaces whose primitive discriminants are odd, we reduce the integral product question in each CM field to a single parity condition at each positive exponent. The test uses a codimension-three class on a sixfold. Its order modulo products can be arbitrarily large, while its order modulo arbitrary cycles divides two.
+\kicker{Scope of the result}
+If \(2\) splits in the field, a fibrewise difference graph on a genus-one K3 torsor supplies the required class. This proves integral surjectivity in all degrees for products in that field, including CM elliptic curves of odd conductor. At an inert prime we prove a limitation on the closure of a specified set of correspondences under integral contractions. The general inert case remains open here.
+\kicker{A point to check}
+The proof uses algebraic correspondences for pairs of singular Kummers from G41, symmetric divisor descent from G32, and the Brauer description of genus-one torsors. In the split construction the graph itself forces a primitive eigenline. No identification of the graph map with a chosen lattice marking is needed.
+\separator
+{\small\sffamily\hyperlink{entry1}{Part I · The parity residue and the reduction to six dimensions}\par}
+{\small\sffamily\hyperlink{entry2}{Part II · An integral lattice and the supports of cycles}\par}
+{\small\sffamily\hyperlink{entry3}{Part III · The fibrewise difference at a split prime}\par}
+{\small\sffamily\hyperlink{entry4}{Part IV · An obstruction to contraction arguments at an inert prime}\par}
+
+\clearpage
+\hypertarget{entry1}{}
+\section{Part I · The parity residue and the reduction to six dimensions}
+\subsection{1. The class and its residue}
+
+Throughout we take Betti cohomology of smooth complex projective varieties, with integral coefficients unless specified. Write \(H_S=H^2(S,\mathbb Z)\), \(N_S=\operatorname{NS}(S)\) and \(T_S=N_S^\perp\). A singular K3 has Picard number twenty. For such a surface write
+\fitmath{Q_S(v)=\tfrac12(v,v),\quad v\in T_S,\quad
+ g_S=\operatorname{content}(Q_S),\quad
+ -\det(T_S)/g_S^2=f_S^2D_K .}
+ Here \(D_K\) is the fundamental discriminant of the imaginary quadratic field \(K\). The content is the gcd of the three coefficients of the binary quadratic form. Put \(a_S=v_2(g_S)\) and \(c_S=v_2(f_S)\). The surfaces of interest are singular Kummers with odd primitive discriminant, so \(a_S>0\), \(c_S=0\) and \(2\) is unramified in \(K\). A class over a local coefficient ring means an element of the scalar extension of the integral Hodge lattice. Algebraicity over that ring means membership in the correspondingly extended image of the integral cycle map.
+
+Let \(K\) be any imaginary quadratic field unramified at 2 and put \(E=\mathbb C/\mathcal O_K\). Write
+\fitmath{F_h=\mathbb C/(\mathbb Z+2^{h-1}\mathcal O_K),\quad
+      A_h=E\times F_h,\quad X_h=\mathrm{Km}(A_h),\quad
+      V_h=X_h^2\times E^2,\qquad h\ge1.}
+ The form of \(X_h\) is \(2^h\) times the norm on \(\mathcal O_K\). Indeed the explicit periods in G41, Part II, §2 for the primitive norm form give the first elliptic lattice \(\mathcal O_K\) and the second one of conductor \(2^{h-1}\) on \(A_h\). Fix a localization \(R\) of \(\mathcal O_K\) at a prime over two. Put \(d=2^h\).
+
+Use the two integral blocks (9) of G41, Part III, §5 on each K3 factor, with the same choices in the two copies. In the positive block write \(t=n+d u\) for the positive eigenvector, with \(n\) the divisor vector. In \(H^1(E)\otimes R\) choose primitive eigenvectors \(x^+,x^-\). They form an integral basis since 2 is unramified. Use the holomorphic embedding consistently for the positive sign on all factors. The tensor
+\fitmath{Z_h=\frac{t\otimes n-n\otimes t}{d}
+                                   \otimes x^-\otimes x^-                         \qquad(1)}
+ is an integral vector after extension to \(R\), since the fraction equals \(u\otimes n-n\otimes u\). It lies in the scalar extension of the rational Hodge subspace by balancing. It is a codimension-three class on a sixfold. Holomorphic (t) has type ((2,0)), the divisor (n) type ((1,1)) and the two elliptic legs contribute ((0,2)). The conjugate word is balanced as well. The use of \(R\) is for the splitting and divisibility test. A vector on a single complex Hodge line alone is never assumed to be a rational Hodge class.
+
+For an integral Hodge class \(\beta\) of codimension three project first to the Künneth component \((2,2,1,1)\), then to the two positive blocks and two negative elliptic lines. In the rational basis \(t,n\) of each positive block this component is
+\fitmath{(\alpha\,t\otimes n+\gamma\,n\otimes t)\otimes x^-\otimes x^- .}
+ Integrality is equivalent to \(d\alpha,d\gamma,\alpha+\gamma\in R\). Define
+\fitmath{\lambda_h(\beta)=d\alpha\bmod 2R .                       \qquad(2)}
+ The opposite coefficient gives the same residue. We include scalar extension to \(R\) in using this map. In particular \(\lambda_h(Z_h)=1\). Indeed
+\fitmath{(\alpha\,t\otimes n+\gamma\,n\otimes t)
+ =(\alpha+\gamma)n\otimes n+d\alpha\,u\otimes n+d\gamma\,n\otimes u.}
+ Equivalently this component, after restoring the elliptic factors, is \(d\alpha\, Z_h\) plus \((\alpha+\gamma)\) times the proper product \(n\otimes t\otimes x^-\otimes x^-\).
+
+\textbf{Theorem 1.} The following are equivalent for each fixed \(K,h\).
+
+\begin{itemize}
+\tightlist
+\item
+  Integral Hodge classes are algebraic in every degree on \(V_h\).
+\item
+  \(Z_h\) is algebraic with \(R\)-coefficients.
+\item
+  Some irreducible algebraic threefold \(Z\subset V_h\) has \(\lambda_h([Z])\ne0\).
+\end{itemize}
+
+In every case twice \(Z_h\) is algebraic over \(R\). If the test fails, the entire integral Hodge cycle cokernel of \(V_h\) is \((\mathbb Z/2)^2\) in codimension three and zero elsewhere. The order of \(Z_h\) modulo exterior products of Hodge tensors on proper subcollections of its four factors is \(2^h\) over \(R\).
+
+\textbf{Theorem 2.} For a fixed \(K\), if the tests succeed for all \(h\), the integral Hodge conjecture holds on all products of singular Kummers with field \(K\) and odd primitive discriminant, including arbitrary additional CM elliptic factors of field \(K\) and odd conductor. Conversely this family contains every \(V_h\). For a fixed product it suffices to test heights that occur as the smaller of two Kummer exponents. In particular, each separated four-Kummer class in G41, Part III, Theorem D follows from the two tests at its pair minima.
+
+\textbf{Theorem 3.} Any irreducible threefold with nonzero value in (2) must dominate the two \(X_h\) factors separately and also \(E^2\). Over the open where the two Kummer maps are étale, its generic pullback under those two maps must be connected, of degree four. Equivalently the two quadratic extensions on its function field must be independent. In particular images of translates of abelian subvarieties on \(A_h^2\times E^2\), even with their reduced image multiplicities, cannot supply a nonzero residue.
+
+Part II proves this necessary condition on the support. Part III proves that the three conditions of Theorem 1 hold whenever \(2\) splits. Part IV explains why the same procedure does not resolve the inert case.
+
+\subsection{2. Reduction to (1)}
+
+The Künneth projectors to individual cohomology degrees are algebraic integrally using the diagonal, units and points. Outside the middle Kummer degrees and the two degree-one elliptic legs, use G41, Part II, Theorem A, its mixed version (8) with at most one Kummer, and the vanishing of Hodge classes in odd degree. On \((2,2,1,1)\), opposite elliptic signs give a divisor pair and a two-Kummer Hodge tensor. Equal elliptic signs require exactly one opposite \(t\) in the Kummer pair and a divisor in the other place. When both Kummer blocks have the sign opposite the elliptic legs, the projected lattice is generated by (1) and \(n\otimes t\otimes x^-\otimes x^-\), or by their sign reversals. If only one Kummer slot can contribute the required \(t\), the resulting tensor is already a product of a divisor and a Hodge class on \(X_h\times E^2\), since \(t\) is primitive. All these proper products are algebraic by the single-Kummer case of G41, Part II, (8) and the pair theorem there. The denominator bound in G41, Part II, (8) for the full component has \(L=1\), from the single marked-marked edge, so twice (1) is algebraic over \(R\).
+
+The projections used here preserve algebraic images over \(R\). For each Kummer block this follows from the integral result on the square, since an integral block projection preserves Hodge types over the splitting ring, hence lies in the extended integral Hodge endomorphism module by saturation and simultaneous conjugation of the two lines. More explicitly the defining conditions on an endomorphism are preservation of the rational divisor space and preservation of each of the two isotropic eigenlines, with no off-diagonal maps between these pieces. This system descends to the rational Hodge endomorphisms. Endomorphisms of the unimodular middle lattice correspond to tensors on the square. The elliptic projections are likewise algebraic, either as divisor correspondences or by splitting the maximal CM order over \(R\).
+
+In a proper product, the integral coefficient of \(t\otimes n\otimes x^-\otimes x^-\) can only come from grouping the first Kummer with both elliptic legs and the second Kummer by itself. Hence this coefficient is integral in \(R\). It follows that \(Z_h\) has the exact proper-product order \(d\). Modulo cycle classes, the two opposite-sign blocks are each cyclic and killed by two. They give isomorphic quotients. Indeed complex conjugation on the defining elliptic curves preserves their lattices and induces an antiholomorphic algebraic real structure on their products and Kummers. Its pullback interchanges the two types, carrying algebraic cycle classes to signed classes of conjugate cycles. The coefficient ring is held fixed. Choose the negative blocks to be the images of the positive ones under this operation, and similarly for the elliptic eigenvectors. This works also at a single split prime over two.
+
+If (2) is nonzero on an irreducible cycle, its projection has a unit multiple of (1) modulo the proper products. Conversely algebraicity of (1) forces nonzero residue on some irreducible cycle by linearity. The other sign follows by the preceding conjugation. Over \(R\) the full quotient is therefore either zero or \((R/2R)^2\). The odd-prime transfer from G32, Part II and faithful flatness, or the elementary divisor theorem over \(\mathbb Z_{(2)}\), give Theorem 1.
+
+For Theorem 2 keep the elliptic eigenlines as individual slots. The other elliptic curves split integrally as well, by their odd conductors and unramified field. Within a choice of Kummer blocks there is a prescribed number \(b\) of occurrences of \(y\) in the notation of G41, Part III, §5, now shifted by the total elliptic weight. If that number is not an integer in \([0,s]\), the designated summand is zero. Otherwise the same ballot basis applies. Give a signed Kummer \(t\) weight \(\pm1\) and an elliptic eigenvector weight \(\pm\tfrac12\). Pair off opposite elliptic signs. Group the remaining equal signs in pairs, possible since their total weight is integral. Each such pair acts as one signed unit weight. Single \(t\)\textquotesingle s, brackets and elliptic pairs now reduce as in G41, Part III, §6. The new case is a same-sign bracket with two opposite elliptic legs.
+
+For a pair of Kummers with exponents \(a_i,a_j\) take \(h=\min(a_i,a_j)\). From the positive block of \(X_h\) to either requested positive block send \(t\) to its chosen \(t_i\), and \(n\) to its \(n_i\). This is integral since \(u\) maps to \(2^{a_i-h}u_i\). Extend by zero on the other blocks. The map preserves the split Hodge types, hence is algebraic over \(R\) by G41, Part II, Theorem A(1). The same holds for the negative sign. For the elliptic legs use maps on individual eigenlines, which are integral over \(R\) and algebraic by the \((1,1)\) theorem. Thus (1) supplies the desired mixed bracket. Finally take two mixed brackets of opposite signs and contract their paired elliptic slots by the diagonal on \(E^2\). The complementary elliptic pairings are units since the two eigenvectors form a basis. Dividing by this unit over \(R\) gives exactly the four-Kummer tensor (11) of G41, Part III. This proves Theorem 2 by the same descent as before.
+
+\clearpage
+\hypertarget{entry2}{}
+\section{Part II · An integral lattice and the supports of cycles}
+\subsection{1. The primitive image on a simultaneous quotient}
+
+Let \(B=V/\Lambda\) be a complex abelian variety of dimension \(g\ge2\). Blow up its \(2^{2g}\) two-torsion points, then divide by lifted inversion. Write \(Y\) for the resulting smooth projective variety and \(p:B\dashrightarrow Y\) for the rational map. Locally on a blowup chart the involution negates the normal coordinate of the exceptional divisor and fixes the other coordinates. The images \(D_m\) of the exceptional divisors are \(\mathbb P^{g-1}\)\textquotesingle s with normal bundle \(\mathcal O(-2)\), indexed by \(m\in\Lambda/2\Lambda\) corresponding to \(m/2\). Put \(D=\bigcup D_m\). For \(1\le j<g\), let \(L_{j,m}\) denote the class of a linear \(\mathbb P^{g-j}\) in \(D_m\), and put \(A_j=\bigoplus_m\mathbb Z L_{j,m}\).
+
+\textbf{Lemma 4.} In the free part of \(H^{2j}(Y,\mathbb Z)\), the graph image \(p_*H^{2j}(B,\mathbb Z)\) is primitive. Its rational span is the perpendicular to \(A_{g-j}\). The saturation of \(A_j\), modulo \(A_j\), consists exactly of the classes
+\fitmath{\frac12\sum_m f(m)L_{j,m},\qquad
+  f:\Lambda/2\Lambda\longrightarrow\mathbb F_2,\quad
+  \deg f\le 2j-1 ,}
+ using representatives zero and one and the multilinear polynomial of the Boolean function in any linear coordinates. In the case used below, \(g=4,j=2\), the graph lattice has rank 70 and determinant \(2^{70}\). The index of the exceptional planes in their saturation is \(2^{93}\).
+
+The cohomological ranks, torsion of the open quotient and pullback on the free part are classical. See \href{https://doi.org/10.2307/2033261}{E. Spanier, \emph{The homology of Kummer manifolds}, pp. 155--160} and \href{https://people.math.harvard.edu/~mpopa/papers/NegativeK.pdf\#page=54}{A. Burke, M. Popa and W. Shen, \emph{Negative K-theory and Hodge theory}, Lemma 21.4}. We give a direct argument with explicit representatives of the exceptional half sums. It uses topological line bundles. Their Chern classes need not be algebraic.
+
+\textbf{Proof by signs.} For \(u,v\in\operatorname{Hom}(\Lambda,\mathbb Z)\), also denoting their real linear extensions by \(u,v\), define a line bundle on \(B\) by the identifications
+\fitmath{(x,z)\sim (x+\ell,\exp(2\pi i\, u(\ell)v(x))z),\qquad \ell\in\Lambda .}
+ These satisfy the cocycle identity by integrality on the lattice. A connection on the cover has one-form \(-2\pi i\,u(x)\,dv\), so its first Chern class is \(u\wedge v\) up to the choice of sign for the curvature convention. Inversion lifts by \((x,z)\mapsto(-x,z)\). Transport from \(-m/2\) to \(m/2\) acts on the fibre by \((-1)^{u(m)v(m)}\). On the trivial bundle the actions \((x,z)\mapsto(-x,\pm\exp(2\pi i u(x))z)\) give all affine signs.
+
+Pull back such an equivariant bundle to the blowup. If the sign at \(m/2\) is negative, tensor by the corresponding exceptional line bundle with its natural linearization. Its normal sign is negative there and positive on every other fixed component. Having canceled all stabilizer actions on fibres, descend to \(Y\). Near a fixed point one may average a local section nonzero at that point and shrink to obtain an invariant trivialization. On the free locus use ordinary covering descent. For a sign \((-1)^{f(m)}\), the descended first Chern class restricts on \(D_m\) to \(-f(m)\) times the hyperplane class. Here all signs have been represented by zero and one.
+
+In particular graph pullback \(p^*\) is onto in degree two. Indeed on the complement of the two-torsion points it pulls the descended class back to the chosen Chern class on \(B\), and restriction is injective in degree two. Products of these classes give surjectivity in each degree \(2j\) with \(j<g\). For this step, use the same restriction argument in degree \(2j\) on \(B\), where deletion of finitely many points in real dimension \(2g\) still gives an injection. This avoids assuming a ring homomorphism for graph pullback. Cup products span because \(H^*(B,\mathbb Z)\) is the exterior algebra on \(H^1\). Poincaré duality now gives primitivity of the adjoint graph pushforward in the complementary degree.
+
+On the free locus the double cover gives \(p^*p_*=2\) in even degree, hence the same identity holds by restriction. Also \(p^*L_{j,m}=0\). The exceptional pairing is diagonal,
+\fitmath{\langle L_{j,m},L_{g-j,m'}\rangle=-2[m=m'] ,}
+ by the normal bundle. The support sequence and the rational cohomology of the free double quotient show there are no further rational directions. In detail the even cohomology on the open quotient has dimension \(\binom{2g}{2j}\) by invariants, and support in \(D\) contributes at most one dimension per component by the Thom isomorphism. Thus the graph image and exceptional span are rational complements, paired orthogonally across complementary degrees.
+
+For an affine sign the descended class is supported rationally on the exceptional divisors, since its graph pullback vanishes. The restriction computation identifies it with
+\fitmath{\tfrac12\sum_m f(m)L_{1,m}.}
+ Multiply this class by \(j-1\) descended classes of signs \(f_2,\ldots,f_j\) of degree at most two. Such signs are available from tensor products before the blowup. The restriction to each exceptional divisor gives the product
+\fitmath{\frac{(-1)^{j-1}}2\sum_m f(m)f_2(m)\cdots f_j(m)L_{j,m}.}
+ Every squarefree monomial of degree at most \(2j-1\) is such a product. The evaluations of the squarefree monomials are linearly independent over \(\mathbb F_2\), by triangularity on indicators of subsets. The index \(i_j=[A_j^{\rm sat}:A_j]\) is therefore at least \(2^{s_j}\) with
+\fitmath{s_j=\sum_{q=0}^{2j-1}\binom{2g}q .}
+
+
+For equality let \(M=2^{2g}\), \(b=\binom{2g}{2j}\). The graph images in complementary degrees pair with determinant of magnitude \(2^b\), by \(p^*p_*=2\) and unimodularity on \(B\). So do their primitive orthogonal complements, the saturated exceptional lattices. To see the determinant identity, in one degree quotient the ambient free lattice by the sum of the graph image and its saturated exceptional complement. By pairing with the opposite graph lattice the order of this quotient is the absolute determinant of the graph pairing. The restriction onto that dual is surjective by primitivity. Pairing instead with the opposite saturated exceptional lattice gives the same order. It follows that
+\fitmath{i_j i_{g-j}=2^{M-b}.}
+ Since \(s_j+s_{g-j}=M-b\), both lower bounds are exact. The displayed half sums exhaust the saturation. At \(g=4,j=2\), the exponent is \(1+8+28+56=93\). \(\square\)
+
+\textbf{Check by the open cover.} In the case \(g=4,j=2\), the summands in total homological degree three of the Cartan--Leray sequence for the free open double cover have orders \(2^{56},2^{28},2^8,2\) on the second page. Indeed the homology of the covering space through degree three is that of \(B\), with inversion acting by \((-1)^q\) in degree \(q\). Apply the cyclic resolution alternating \(1-\sigma\) and \(1+\sigma\), including coinvariants. See \href{https://pi.math.cornell.edu/~kbrown/papers/cohomology_hangzhou.pdf\#page=33}{K. Brown, \emph{Lectures on the Cohomology of Groups}, §5}. The universal coefficient theorem bounds the torsion of \(H^4(Y\setminus D,\mathbb Z)\) by \(2^{93}\). The support sequence identifies that group with \(H^4(Y,\mathbb Z)/A_2\) because \(H^3(D,\mathbb Z)=0\). This independently bounds the index by \(2^{93}\), and the full equality agrees with the cited computation of the open quotient.
+
+\subsection{2. Dominance and connectedness}
+
+We prove Part I, Theorem 3. If the projection of a threefold to a Kummer factor has dimension at most one, resolve its image curve by normalization and lift the cycle properly, using the birational lift over the generic image. Only the \(H^0\) of that curve can push to the middle degree of the Kummer. This gives a proper product with a divisor, which has zero residue. Point image is immediate. If projection to the external \(E^2\) has dimension at most one, the same argument gives only divisor classes there, killed by the two negative signs. Hence take all three projections dominant.
+
+Write \(A=A_h,\ X=X_h,\ q:A\dashrightarrow X\). Over the complement of the exceptional curves in the two Kummers, pull the generic point of the threefold back through \(q\times q\), retaining the external \(E^2\). The covering group \(G=C_2^2\) inverts the two \(A\)\textquotesingle s independently. The image of the Galois action on the geometric fibre is a subgroup \(J\subset G\). If \(J\) is proper, the generic point lifts rationally to the intermediate quotient by \(J\). Taking the closure of such a lift gives a cycle mapping back with degree one over the open. Any discrepancy in projecting its graph pushforward is supported on the exceptional boundary and has zero residue by the preceding argument and Chow localization.
+
+If \(J\) is trivial or contained in one of the individual factor subgroups, this is a pushforward from a product with at least one \(A\) in place of \(X\). If the first factor is \(A\), the coefficient of \(t_1\otimes n_2\otimes x^-\otimes x^-\) lies in \(2^{-(h-1)} R\). To see this, the graph action on \(T_A\) identifies its primitive positive vector with \(t_1\), and the projection of \(H_A\) to the rational plane is \(T_A^\vee=2^{-(h-1)}T_A\) over \(R\). After extracting the positive coefficient in the first factor and the two negative elliptic legs, the remaining second-factor vector has weight zero, and therefore lies in \(2^{-(h-1)}N\) by saturation. The second graph, if present, preserves integral divisor vectors. This proves the coefficient bound. For a lift in the second factor use the opposite coefficient in Part I, (2). In all cases the residue vanishes.
+
+The remaining proper subgroup is simultaneous inversion. Use Lemma 4 with \(B=A^2\), and let \(r:Y\dashrightarrow X^2\) be the induced rational map. Work with the lifted cycle on \(Y\times E^2\), projecting algebraically on the last factor to the two negative lines. Its cohomology is now in \(H^4(Y)\) tensored with those two lines. Its first component has Hodge type \((3,1)\) and is orthogonal to every exceptional plane. By Lemma 4, modulo torsion it is the pushforward of an \textbf{integral} tensor over \(R\) on \(B\times E^2\). The inverse on this image is rationally \(p^*/2\), so the tensor lies in the extended Hodge subspace. It is algebraic over \(R\) by the mixed CM divisor theorem of Rudd and Geiger in G32, Part I.
+
+Choose an algebraic representative of that preimage. Applying \(r_*\) to its \(p_*\)-image gives the same cohomology as pushing the projected lift, since the final target is torsion free. For the chosen representative the composite \(r_*p_*\) agrees with \((q\times q)_*\) on the common open, and the difference in Chow is supported on the exceptional boundary by localization. The boundary has zero residue as shown above, and the direct pushforward has zero residue by the preceding coefficient estimate. The use of an algebraic representative here avoids inferring an integral divisor decomposition from mere rational support. This settles simultaneous inversion.
+
+Consequently nonzero residue forces \(J=G\), exactly connectedness of the generic pullback. If the pullback component is a translate of an abelian threefold in \(A^2\times E^2\), simultaneous inversion cannot stabilize it under the stated dominance assumptions. On its tangent space the \(+1\) eigenspace would have dimension at least two by dominance over \(E^2\), and the \(-1\) eigenspace dimension at least two by dominance over the first \(A\). This is impossible in dimension three. The same argument treats every reduced image of such a translate. This proves Theorem 3. \(\square\)
+
+Connectedness alone gives no value for the residue. We next produce a nonzero class at the split prime by a correspondence through a genus-one fibration.
+
+\clearpage
+\hypertarget{entry3}{}
+\section{Part III · The fibrewise difference at a split prime}
+\subsection{1. Result}
+
+\textbf{Theorem.} Let \(K\) be an imaginary quadratic field in which 2 splits. The integral Hodge conjecture holds in all codimensions on every product of singular Kummer surfaces with CM field \(K\) and odd primitive discriminant and CM elliptic curves with field \(K\) and odd conductor. Multiplicities and the powers of two in the contents of the binary forms are arbitrary.
+
+One can combine such products for different fields by separation of the field characters as in G32, Part III, §8. The proof constructs a codimension-three cycle on the product of two Kummer surfaces and a third K3. It supplies precisely the tensor (1) of Part I. The inert case of that reduction is left open.
+
+\subsection{2. A torsor with prescribed content}
+
+Choose a singular K3 surface \(J\) with oriented transcendental lattice given by the norm on \(\mathcal O_K\). It admits a Jacobian elliptic fibration \(J\to\mathbb P^1\) by \href{https://arxiv.org/pdf/1609.05312\#page=9}{the Inose construction, Kuwata--Utsumi, Theorem 7.1}. Fix \(h\ge1\) and put \(d=2^h\). Since \(2\mathcal O_K=\mathfrak p\bar{\mathfrak p}\), the additive quotient \(\mathcal O_K/\mathfrak p^h\) is cyclic of order \(d\), by the split completion. Use the corresponding Brauer class to take a genus-one torsor
+\fitmath{X\longrightarrow\mathbb P^1}
+ whose relative Jacobian is \(J\). The multisection index is \(d\), and \(T_X\) is Hodge isometric to \(\mathfrak p^h\) with the restricted norm lattice by \href{https://arxiv.org/pdf/2303.16638\#page=12}{Meinsma--Shinder, (4.1) and Lemma 4.4}.
+
+To spell out the Brauer class, fix an additive isomorphism \(\mathcal O_K/\mathfrak p^h\simeq\mathbb Z/d\). Compose the quotient with \(j\mapsto j/d\bmod\mathbb Z\). Under the Brauer identification \(\operatorname{Br}(J)\simeq\operatorname{Hom}(T_J,\mathbb Q/\mathbb Z)\) this is a class of exact order \(d\) and kernel \(\mathfrak p^h\). The torsor is its relatively minimal smooth K3 model.
+
+At 2 the restricted norm is \(2^h xy\) in split coordinates, and away from 2 the lattice agrees locally with \(\mathcal O_K\). Thus \(g_X=d\) and the primitive discriminant is \(D_K\), odd. In particular \(X\) is a singular Kummer by G41, Part II, §2. The ideal \(\mathfrak p^h\) need not be principal. The pair theorem will let us replace \(X\) by the reference \(X_h\) at the end.
+
+Write \(F\) for the fibre class of \(X\). It is primitive in \(H_X=H^2(X,\mathbb Z)\). For a quick justification, divisibility of \(F\) would give \(F=mD\) in \(\mathrm{NS}(X)\) for some \(m>1\) by saturation. The class \(D\) is nef of square zero and positive against an ample class. Riemann--Roch gives two independent sections of its line bundle, whose monomials of degree \(m\) are independent since their ratio is nonconstant. This contradicts \(h^0(F)=2\) from the fibration with connected fibres. Here \(\mathrm{Pic}^0(X)=0\).
+
+\subsection{3. The graph calculation}
+
+Choose a divisor \(D\) of degree \(d\) on the generic fibre defined over \(\mathbb C(\mathbb P^1)\), using its index. Write \(s:X\dashrightarrow J\) for the fibrewise map \(x\mapsto[dx-D]\), of degree \(d^2\). On smooth common fibres there is also the difference map
+\fitmath{\delta:X\times_{\mathbb P^1} X\dashrightarrow J,\qquad
+                                (x,y)\longmapsto [x-y] .}
+ Take the closure of the graph over a dense open of smooth fibres as a cycle \(G\) in \(X\times X\times J\). It has dimension three and codimension three. Regard it as a correspondence from \(J\) to \(X^2\).
+
+\textbf{Lemma 1.} For every \(z\in T_{J,\mathbb Q}\),
+\fitmath{G_*z=\frac{s^*z\otimes F-F\otimes s^*z}{d}
+                                  \in H^4(X^2,\mathbb Q).                    \qquad(1)}
+ Here \(s^*\) is graph pullback. In particular the right side belongs to integral cohomology for every integral input, despite the displayed division.
+
+\textbf{Proof.} Resolve the graph by a smooth projective threefold \(W\), writing \(p_1,p_2:W\to X\) for the two projections and \(p_3:W\to J\) for the output. On a dense smooth open the identity on holomorphic two-forms is
+\fitmath{d\,p_3^*\omega
+                  =p_1^*s^*\omega-p_2^*s^*\omega .                           \qquad(2)}
+ Indeed locally over the base a holomorphic two-form is a base differential wedged with a relative invariant one-form times a base function. On a given elliptic fibre, pullback of the invariant relative one-form under difference is the difference of the two pullbacks, and the map \(s\) multiplies the relative form by \(d\). Terms involving a base differential a second time disappear. One may trivialize the torsor locally by any analytic section. Translation terms depending on the base have the same vanishing. Equivalently \([d]\delta=s(x)-s(y)\) on this open. The holomorphic form \(s^*\omega\) extends on \(X\) and agrees with graph pullback by resolving the rational map. Both sides of (2) are global holomorphic forms on \(W\), so the equality holds everywhere. Conjugation handles the antiholomorphic line. These two lines span the complexified transcendental plane of \(J\).
+
+The projection \((p_1,p_2)_*[W]\) equals the fibre-product divisor of class \(F\otimes1+1\otimes F\). Indeed it is generically degree one onto the fibre product of smooth genus-one curves. Over the finitely many excluded base points the product fibres have dimension two, and hence contribute no divisorial components to the pullback of the diagonal of \(\mathbb P^1\times\mathbb P^1\). Push (2) forward and apply the projection formula. The terms \(F\cup s^*z\) vanish by orthogonality to divisors. This gives (1). Integrality follows from the graph cycle and integral Poincaré duality. \(\square\)
+
+\subsection{4. Integrality forces one primitive direction}
+
+Use the splitting ring \(R=(\mathcal O_K)_{\mathfrak p}\). All assertions about single eigenlines mean assertions after extension from the rational Hodge subspace, with integrality in the extended lattice. Let \(t_J^\pm,t_X^\pm\) be primitive eigenvectors for the two Hodge lines. Their pairings with the opposite signs are a unit for \(J\) and \(d\) times a unit for \(X\), by the norm forms. Pullback by \(s\) preserves the signs and sends
+\fitmath{t_J^\pm\longmapsto b_\pm t_X^\pm .}
+ On transcendental parts pullback scales the form by \(d^2\), by resolving the map and omitting the orthogonal algebraic exceptional classes. Thus \(b_\pm\in R\) and
+\fitmath{v_2(b_+)+v_2(b_-)=h .                            \qquad(3)}
+
+
+If \(v_2(b_\pm)<h\), the integral graph formula (1) forces
+\fitmath{t_X^\pm\otimes F-F\otimes t_X^\pm
+                                   \equiv0\pmod{2(H_X\otimes H_X)_R}.}
+ The two nonzero vectors \(t_X^\pm,F\) for that sign are then proportional over the residue field. Both signs cannot satisfy this condition, since the two primitive eigenvectors are independent modulo 2 by primitivity of \(T_X\) and the split basis. It follows from (3) that one \(b_\pm\) is a unit, and the other has valuation \(h\). No choice of an identification of the torsor lattice with the graph action is needed.
+
+Call the unit sign \(\epsilon\). Formula (1) for this sign makes the wedge \(t_X^\epsilon\otimes F-F\otimes t_X^\epsilon\) divisible by the full \(d\). Completing \(t_X^\epsilon\) to an integral basis shows
+\fitmath{F\equiv w t_X^\epsilon \pmod{d H_{X,R}}}
+ with \(w\in R^\times\) by primitivity of \(F\). We may use \(n=w^{-1}F\) as the divisor vector in block (9) of G41, Part III, §5. Indeed \(t_X^\epsilon-n=d u\) with \(u\) integral, and \(u\) projects to \(t_X^\epsilon/d\) on the rational transcendental part. The other block and the remaining divisor directions can be chosen as in that proof. Equation (1) now supplies the exact bracket
+\fitmath{G_* t_J^\epsilon
+                  =b_\epsilon w\,
+                     \frac{t_X^\epsilon\otimes n-n\otimes t_X^\epsilon}{d}.
+                                                                                \qquad(4)}
+
+
+\subsection{\texorpdfstring{5. From \(J\) to the reference test}{5. From J to the reference test}}
+
+The norm lattice of \(J\) has leading coefficient one and therefore passes the integral order-three criterion of G32, Part II. By the common quotient and transfer proofs of G32, Part III, integral Hodge classes on \(J\times E^2\) are algebraic, where \(E=\mathbb C/\mathcal O_K\). In particular the tensor
+\fitmath{t_J^\epsilon\otimes x^{-\epsilon}\otimes x^{-\epsilon}}
+ is algebraic over \(R\), using the eigenvectors of Part I. Apply \(G_*\) in the \(J\) slot and divide by the unit \(b_\epsilon w\) of (4).
+
+On each copy of \(X\) map the indicated block to that of the reference surface \(X_h\), sending \(t_X^\epsilon,n\) to the corresponding eigenvector and divisor on \(X_h\), and extend by zero on the other blocks. This gives an integral Hodge correspondence over \(R\), since the two exponents are equal and the rational block conditions descend as in Part I, §2. By G41, Part II, Theorem A(1) it is algebraic over \(R\). The resulting tensor is the reference parity test for sign \(\epsilon\). If necessary, complex conjugation on the reference surfaces and on \(E\) interchanges the two signs, keeping \(R\) fixed. The real structures exist in these models since the defining lattices are stable under conjugation. Thus (1) in Part I is algebraic for every \(h\). Its Theorem 2 proves the claim. \(\square\)
+
+\subsection{6. The same construction at an inert prime}
+
+Take \(2\) inert and \(k\ge1\). Write \(O=\mathcal O_K\otimes\mathbb Z_2\), \(O_k=\mathbb Z_2+2^k O\). A tempting replacement has \(T_J\) the norm lattice of the quadratic order of conductor \(2^k\) and \(T_X\) the norm lattice on \(2^k\mathcal O_K\). The quotient is cyclic of order \(2^k\) and the primitive exponent on \(X\) is \(a_X=2k\). The graph formula continues to hold with denominator \(2^k\).
+
+But \(s^*/2^k\) is a rational Hodge isometry. In these norm coordinates its action is multiplication by an element of norm one in \(K\), necessarily a unit at the inert prime. Any Hodge map \(H^2(E^2)\to H_J\) integral at 2 carries the maximal-order transcendental lattice \(O\) into \(O_k\), hence acts by a scalar in \(2^k O\) by testing \(1\) and a second integral basis vector. After composition with \(s^*/2^k\) the resulting vector is already in \(2^k O=T_{X,2}\). Thus the output in (1) on these inputs is a proper-product tensor. This computation also applies to an incoming tensor by adjunction, since the transcendental pairing on \(E^2\) is unimodular at 2.
+
+One can keep the nonmaximal-order input instead. A primitive eigenvector of \(O_k\) after scalar extension has the size \(2^k\) in maximal-order coordinates, the same as that of \(2^k O\). Consequently its image under \(s^*/2^k\) is again integral in the \(X\) lattice after this extension. Leaving that leg uncontracted in the full graph may retain mixed lattice information. The argument above does not turn that information into the required unit coefficient on the maximal-order parity test. The following part treats repeated uses of such transfers and further contractions. Other algebraic cycles remain possible.
+
+\clearpage
+\hypertarget{entry4}{}
+\section{Part IV · An obstruction to contraction arguments at an inert prime}
+\subsection{1. The permitted operations}
+
+Fix an imaginary quadratic field \(K\) in which 2 is inert. Put \(E=\mathbb C/\mathcal O_K\), \(P=E^2\) and \(X_h=\mathrm{Km}(E\times F_h)\) as in Part I, with \(h\ge1\). We prove an obstruction to combining the fibrewise difference construction of Part III at this prime. The scope is a specified set of operations on middle cohomology. The proof gives no nonalgebraicity conclusion for unrestricted cycles.
+
+Write \(H_S=H^2(S,\mathbb Z)\), \(N_S=\mathrm{NS}(S)\), \(T_S=N_S^\perp\) on a singular K3 surface or a Picard-number-four abelian surface with field \(K\). As in G41, Part I, write \(a_S=v_2(g_S)\), \(c_S=v_2(f_S)\) for the exponents of the content and of the primitive conductor. We permit the following generators, with coefficients integral at 2.
+
+\begin{itemize}
+\tightlist
+\item
+  Divisor vectors and any Hodge tensors on \textbf{two} such middle lattices, including diagonals and transposes.
+\item
+  The middle \((2,2,2)\) components of the graph of \(x-y\) on \(S\times_{\mathbb P^1}S\) with values in the Jacobian K3 \(J\), for any genus-one K3 torsor as in Part III, §3. The two appearances of \(S\) are separate labelled slots.
+\item
+  Every integral Hodge tensor on an arbitrary product of the middle lattices of singular \textbf{Kummers with odd primitive discriminant} in this field. For this item all slots have \(a_i>0,c_i=0\). We permit the entire Hodge lattice whether or not its algebraicity has been established.
+\end{itemize}
+
+Use finite sums, external products, permutations and contractions of two slots by the unimodular middle pairing on the same surface. This includes arbitrary sequences of these operations with any number of internal loops. No division by two is allowed. We may further extend scalars to \(R=(\mathcal O_K)_{(2)}\), a discrete valuation ring with \(v(2)=1\).
+
+\textbf{Theorem.} Any tensor constructed in this way on \(H_{X_h}\otimes H_{X_h}\otimes H_P\) has zero residue under Part I, (2). In particular it does not give the tensor (1) there, even after adding an arbitrary element of the span of proper Hodge products on \(X_h^2\times E^2\).
+
+The proof follows the two transcendental entries through each difference graph and uses an integral pairing estimate for the remaining slots. The last generator is allowed only on the indicated Kummers. An arbitrary mixed tensor on \(P\) and several Kummers would already include the desired test.
+
+\subsection{2. Two integral pairing estimates}
+
+For local computations use \(O=\mathcal O_K\otimes\mathbb Z_2\), the integers of the unramified quadratic field at 2. The pairing on a plane with data \((a,c)\) is that of the norm on \(O_c=\mathbb Z_2+2^c O\) times \(2^a\) and a unit, with quadratic form equal to half the pairing. See G41, Part I, Proposition 4. In split coordinates after extension of the coefficient ring, the primitive generators of the two eigenlines have size \(2^c\) in maximal-order coordinates, up to units. Indeed \(O_c\) becomes the pairs \((x,y)\) with \(x-y\in2^c R\). This also follows before completion by using the two conjugate roots as coordinates. All lower bounds below may be checked after completion.
+
+Let \(W\) be an integral Hodge tensor on a list of the middle lattices in §1. Pair it with specified vectors on those slots. We will need the following estimate.
+
+\textbf{Lemma 1.} For each slot of type \((a_i,0)\) with \(a_i>0\), give weight \(a_i/2\) to a primitive eigenvector in \(T_i\) or a divisor vector \(n_i\) with \((n_i,N_i)\subset 2^{a_i}R\). Ordinary integral divisor vectors may be assigned weight zero. One additional slot may be of type \((0,b)\), \(b\ge1\), with an integral primitive isotropic divisor \(F\) of divisibility \(2^b\) in the localized divisor lattice. Give it weight \(b\). Then the valuation of the full pairing is at least the sum of the assigned weights. The zero pairing is given infinite valuation.
+
+\textbf{Proof.} First consider products of CM elliptic curves and their degree-one eigenvectors. Use the normalization of G32, Part I, §3 at 2. The difference of the two eigenvectors \(x,y\) has the form \(\lambda f\) in an integral basis, with \(v(\lambda)\) the valuation of their mutual pairing. Denote it by \(r\). In the Shioda--Mitani model of G41, Part II, §3 this is the elliptic conductor exponent since 2 is unramified. Pair a Hodge generator on two slots of exponents \(r,s\) with two specified primitive eigenvectors. By the two pair formulas (5) there, its value is divisible by \(2^{r+s-\min(r,s)}\). Thus it has valuation at least \(\max(r,s)\ge(r+s)/2\). Products on disjoint pairs give the half-sum estimate for any integral Hodge tensor on the degree-one slots. A permutation can change only a sign.
+
+For each positive-weight surface slot choose the Shioda--Mitani product \(A\) with the same oriented transcendental lattice. By the integral extension argument of G32, Part III, §6 there is an integral Hodge map \(C:H_S\to H_A\) extending the transcendental isometry. Its transpose is inverse on the planes, so
+\fitmath{1=C^t C+D,\qquad D\in N_S\otimes N_S .}
+ Apply this identity to the test vectors in contracting with \(W\). On an eigenvector \(D\) vanishes. On each weighted divisor \(D\) gives a divisor times \(2^{a_i}\) or \(2^b\) by the assumed divisibility. Such terms have valuation at least the assigned weight on that slot. Contracting with integral divisors preserves the integral Hodge lattice on the other slots. In the remaining terms move each \(C^t\) across the pairing. We need only evaluate the images under \(C\) against an integral Hodge tensor on auxiliary abelian surfaces.
+
+For a slot of type \((a_i,0)\) the auxiliary elliptic exponents are \(0,a_i\). The two pure equal-sign products of primitive eigenvectors form an integral basis of the transcendental plane over \(R\). Indeed the first elliptic eigenvectors are independent modulo two, so the two products are primitive and independent there, and they span rationally. A divisor \(n_i\) of the specified divisibility is congruent modulo \(2^{a_i}\) in \(H_i\) to a vector of \(T_i\). To see this, the pairing of \(n_i/2^{a_i}\) on \(N_i\) extends to an integral functional on \(H_i\) by primitivity. Subtract \(2^{a_i}\) times the representing vector from \(n_i\). After applying \(C\) replace each equal-sign product in this congruence by a mixed-sign product, changing the sign only on the leg of exponent \(a_i\). With the normalized elliptic vectors the two products agree modulo \(2^{a_i}\). The mixed-sign product is a divisor vector in the extended Hodge lattice. Thus \(C n_i\) is a sum of pure mixed-sign pairs plus \(2^{a_i}\) times an integral divisor vector. Saturation gives the last assertion about the error. The main terms carry the required weight \(a_i/2\).
+
+For the optional slot of type \((0,b)\), the auxiliary elliptic exponents are \(b,b\). As above write \(F=t+2^b z\) with \(t\in T_S\) and \(z\in H_S\) over \(\mathbb Z_2\). Here we use the original isotropic divisor, with coefficients over \(\mathbb Z_2\). Since \(F^2=0\) and \((F,t)=0\), the half-norm of \(t\) is divisible by \(2^{2b}\), using evenness. The local norm on the unramified field then gives \(t\in 2^b O\) inside \(O_b\). In \(O_b/2^b O_b\), the submodule \(2^b O/2^b O_b\) is cyclic of order \(2^b\) and after extension is generated by either primitive eigenvector. In coordinates with \(x-y\in2^b R\) the vector \((2^b,0)\) gives one such generator. Under the integral Hodge isometry the corresponding primitive eigenvector is a unit times the pure equal-sign product, since that product is primitive in the abelian middle lattice. Change one of its signs, again preserving the vector modulo \(2^b\) after normalization. This expresses \(C F\) as a multiple of a pure mixed-sign pair of exponents \(b,b\) plus \(2^b\) times an integral divisor. Both contributions have valuation at least \(b\), by the elliptic estimate for the first and the explicit scalar for the second.
+
+After expanding all these choices and contracting the integral divisor errors, use the elliptic estimate on the multilinear Künneth component. This proves the lemma. \(\square\)
+
+\textbf{Lemma 2.} In a Kummer product of the third generator type, the integral Hodge lattice over \(R\) is spanned by sums of pure tensors of the following form. Each entry is a primitive eigenvector of \(T_i\), a divisor vector of divisibility at least \(2^{a_i}\), or an ordinary integral divisor vector. Assign weights as in Lemma 1, using weight zero on the ordinary divisor entries. Each coefficient has valuation at least minus the sum of the weights of its entries.
+
+Indeed use the blocks and ballot products of G41, Part III, §5. A vector \(n_i=t_i-2^{a_i}u_i\) pairs with every divisor by a multiple of \(2^{a_i}\). The only displayed denominators are the disjoint bracket denominators \(2^{\min(a_i,a_j)}\), bounded by \(2^{(a_i+a_j)/2}\) per bracket. Expanding each bracket gives the claim. These pure terms individually need not be integral Hodge tensors.
+
+\subsection{3. The two-plane components of a difference graph}
+
+In the notation of Part III, write \(G\) for the middle component of the graph, \(d\) for the multisection index of \(S\), and \(F_S,F_J\) for the fibre divisors. Work first rationally, with \(H=T\oplus N\). Any Hodge tensor on three such spaces has either zero or two transcendental slots in each homogeneous component, by the odd number of signs in a putative three-plane term. For the difference graph, the components with two such slots have the following precise form.
+
+\begin{itemize}
+\tightlist
+\item
+  Between \(J\) and either \(S\), the map on the planes is \(\pm s^*/d\) or its transpose, and the remaining slot contributes \(F_S\). This is the holomorphic two-form computation of Part III, (1). The plane map is an isometry.
+\item
+  Between the two \(S\)\textquotesingle s, the map is the identity and the remaining slot contributes \(F_J\).
+\end{itemize}
+
+For the second assertion contract the \(J\)-slot with a divisor. It is enough by linearity to take general members of very ample systems. Over the smooth base open its pullback under difference gives, on each generic fibre, translations by the points of that divisor. Both projections of the resulting surface correspondence to \(S\) are generically of degree the intersection of the divisor with \(F_J\). The pullbacks of a holomorphic two-form on \(S\) coincide on its resolution, since relative translation over the base preserves the invariant relative differential modulo base differentials. Pushforward therefore gives that degree times the same form. Any components over excluded base points have zero action on the plane by restriction to curves. Conjugation proves the assertion on both Hodge lines and nondegeneracy on \(N_J\) identifies the remaining vector as \(F_J\).
+
+An arbitrary two-slot generator acts on the rational transcendental planes by a Hodge similarity or zero. For generators integral over \(\mathbb Z_{(2)}\), the similarity multiplier is integral at 2. Indeed the composition with the transpose is that scalar on the primitive transcendental lattice. A nonzero such map with multiplier a unit is an isomorphism of the two local lattices by using its transpose divided by that unit. In particular their data \((a,c)\) agree. These statements apply before scalar extension. Multilinearity allows treating all the two-slot generators in this way.
+
+\subsection{4. The path estimate}
+
+Test the residue by contracting the external \(P\)-slot with a complementary primitive eigenvector, the first \(X_h\)-slot with the opposite primitive eigenvector, and the second \(X_h\)-slot with a divisor vector \(w\) pairing to \(2^h\) on the selected \(n\) of (1) in Part I, and to zero on the other divisor basis vectors. Such \(w\) exists since \(2^h N^\vee\subset N\) over \(R\) by the unimodular gluing and \(T^\vee=2^{-h}T\). Its divisibility is at least \(2^h\). The resulting scalar is a unit times \(2^{2h}\alpha\) in the notation of (2) there. We must show that its valuation is strictly greater than \(h\).
+
+Write the contraction as a finite diagram of tensors and pairings. Expand all the third-type generators by Lemma 2, leaving their individual entries as fixed boundary vectors on the rest of the diagram. Assign those entries their weights from the lemma. The two external Kummer test vectors have weight \(h/2\) each. The \(P\) test vector has weight zero. Thus it suffices to prove that, before the coefficients of Lemma 2 are inserted, the contraction has valuation strictly greater than the sum of the weights of these boundary vectors.
+
+Start from the external \(P\) eigenvector, following its contraction. On reaching a two-slot generator, it exits on the transcendental plane. On reaching a difference graph, use §3 to expand into the two choices of outgoing transcendental slot. The other slot now has an integral fibre divisor. Continue only along the outgoing transcendental slot. A path returning to a previously left divisor slot gives zero by orthogonality. In the finite diagram every nonzero term therefore ends at another boundary eigenvector, on some Kummer \(Y\) of type \((a,0)\) with \(a>0\). A boundary divisor gives zero. A direct contraction is interpreted as the identity. Crucially, all vertices off the chosen path are left unexpanded, including any closed components. After contraction with the integral fibre divisors they still give an integral Hodge tensor on the remaining boundary slots.
+
+The rational plane map along the path is a similarity of multiplier \(m\) integral at two, by §3. In norm coordinates from \(T_P\) to \(T_Y\) it is multiplication by a scalar \(\lambda\in K\), up to orientation conventions, and
+\fitmath{v_2(m)=a+2v(\lambda).}
+ The endpoint contraction therefore has valuation \(a+v(\lambda)=a/2+v_2(m)/2\). Indeed the primitive lines have unit coordinates in the split bases at both endpoints and the pairing on \(Y\) has valuation \(a\). This is at least the assigned weight of the endpoint, with strict inequality if \(v_2(m)>0\). The rest of the boundary weights are covered by Lemma 1 after contracting all fibre divisors.
+
+Suppose \(m\) is a unit. Every two-slot step must have unit multiplier. Such steps, and all steps between the two copies of a torsor, preserve the local data. The path starts at \((0,0)\) and ends at \((a,0)\) with \(a>0\). Its first change of data must therefore be through a \(J\)-to-\(S\) step of a torsor of even index. Indeed the local transcendental lattice of the torsor is a sublattice of the Jacobian\textquotesingle s with cyclic quotient, by \href{https://arxiv.org/pdf/2303.16638\#page=12}{Meinsma--Shinder, Lemma 4.4}. At odd index the local lattices coincide. The unimodular lattice of type \((0,0)\) cannot have a proper integral overlattice, so the first change must start on the \(J\) side. For \(b=v_2(d)>0\), a cyclic-index sublattice of \(O\) contains a primitive vector, which is a unit in \(O\) because 2 is inert. Its norm is a unit. The restricted form thus has odd content and primitive conductor exponent \(b\) by the determinant, giving type \((0,b)\) on \(S\).
+
+Keep the fibre divisor at this first change as an extra boundary vector in applying Lemma 1 to the remaining contraction. It is primitive and isotropic and its divisibility in \(N_S\) is the multisection index by intersecting with divisors. It therefore contributes an additional positive valuation of at least \(b\). This gives strictness also when \(m\) is a unit. The other fibre divisors, of weight zero, may be contracted first. The same argument applies if a fibre slot pairs directly with another boundary, by inserting an integral diagonal.
+
+We have proved the required strict inequality for every term. Subtracting the permitted denominator weights in Lemma 2 leaves valuation greater than \(h\), which kills the residue. This proves the theorem. \(\square\)
+
+\subsection{5. Scope and verification}
+
+The obstruction concerns the tensor operations in §1. In particular our relatively large third family of allowed inputs omits mixed products containing \(P\) along with Kummers. Allowing all such Hodge classes would make the question circular. No bound on the residue of a general algebraic threefold follows from the diagram calculation.
+
+The standard-library script check-parity.py in the checks folder verifies the local valuations in the split calculation, the finite reductions of the unramified norm argument, and the Boolean monomial dimensions and dualities used in Part II. It also compares the denominators of the sixfold lattice with the index of the proper product span. It checks arithmetic consequences only. The geometric assertions require the correspondences on pairs in G41, the specified results in G32 and the algebraic models used in Part III.
+\end{document}

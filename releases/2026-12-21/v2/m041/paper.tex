@@ -1,0 +1,422 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-03.md for review status.
+\newcommand{\ArticleTitle}{Deleting one binary pattern from a graph model}
+\newcommand{\RunningTitle}{One designated pattern}
+\newcommand{\SeriesLabel}{ALGEBRAIC STATISTICS  /  GRAPH MINORS}
+\newcommand{\ArticleAbstract}{Report the population, every singleton count and the two-bit intersections on the edges of a finite graph. Fix any full binary pattern in advance. Deleting its column gives a normal semigroup exactly when the graph has no \(K_4\) minor. The same condition characterizes seminormality after deletion, finitely many holes after deletion, contiguous integer counts of the pattern, exact lower endpoints and upper endpoints rounded down. Five rows suffice to detect either endpoint failure and six to detect a missing intermediate count. We give an explicit transfer from two-terminal networks, a two-parameter obstruction on four vertices, and the entire spectrum of fractional upper gaps at fixed population. The latter depends only on induced cycle lengths.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M041 \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\gp}{\operatorname{gp}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\ZZ}{\mathbf{0}}
+\newcommand{\OO}{\mathbf{1}}
+\newcommand{\Ia}{\mathcal I}
+\newcommand{\del}{S_{\widehat c}}
+\newcommand{\setdiff}{\setminus}
+
+\section{One coordinate of a fibre}
+For a finite simple graph \(G=(V,E)\), associate to a word \(x\in\{0,1\}^V\) the column
+\[
+           a(x)=\big(1,(x_i)_{i\in V},(x_ix_j)_{ij\in E}\big).
+\]
+A table assigns nonnegative weights to complete words. Its report \(b=(N,A,J)\) is the weighted sum of these columns. In an integer table all weights are integers and can be read as multiplicities of rows. Isolates are observed. Even on a triangle, the measurements stop at pairs. The order of the rows has no significance.
+
+Fix a word \(c\). For an integral report in the real cone let \([m,M]\) be the range of its count over real tables. The range is a closed interval by convexity and compactness, since each weight is between zero and \(N\). Write \(\Ia(b,c)\) for the integer-table counts of \(c\), possibly an empty set. Let \(S\) be the additive monoid of all integer reports realized by integer tables, and \(\del\) the monoid obtained by deleting just \(a(c)\).
+
+For a finitely generated additive monoid \(T\) of integer vectors, a hole lies in \(\cone(T)\cap\gp(T)\) and outside \(T\). The cone uses nonnegative real coefficients and the group uses arbitrary integer coefficients. Normality means no holes. Seminormality means that \(z\in\gp(T)\) and \(2z,3z\in T\) imply \(z\in T\). We use the convention of Ohsugi and Hibi \cite[Section 1]{OH} that very ample means finitely many holes.
+
+\begin{theorem}[One designated pattern]\label{th:main}
+Fix \(c\) before choosing the report. The following conditions are equivalent.
+\begin{enumerate}
+\item \(G\) has no \(K_4\) minor.
+\item \(S\) is normal. Equivalently \(S\) is seminormal.
+\item \(\del\) is normal. Equivalently it is seminormal, or equivalently it has finitely many holes.
+\item In every nonempty integer fibre, \(\Ia(b,c)\) is an integer interval.
+\item In every nonempty integer fibre, \(\min\Ia(b,c)=m\). Replacing \(m\) by \(\lceil m\rceil\) gives the same graph class.
+\item In every nonempty integer fibre, \(\max\Ia(b,c)=\lfloor M\rfloor\).
+\end{enumerate}
+When these conditions hold, every integral report in the real cone has an integer table and
+\[
+          m\in\Z,\qquad \Ia(b,c)=[m,M]\cap\Z .
+\]
+They hold simultaneously for every designated pattern.
+\end{theorem}
+
+\begin{theorem}[Finite population tests]\label{th:cutoff}
+In condition 4 it suffices to test any one prescribed population \(N\ge6\). In either version of condition 5 and in condition 6 it suffices to test any one prescribed \(N\ge5\). For either monoid in conditions 2 and 3 it suffices to exclude a defect \(z\notin T\), \(2z,3z\in T\), at population four. For \(\del\) one may instead exclude such a defect \(z\in S\) at any one prescribed \(N\ge5\). The stated thresholds are sharp as uniform tests over graphs.
+\end{theorem}
+
+The use of nonempty \emph{integer} fibres is essential to the strength of the obstructions. A missing full table by itself cannot witness a failure of conditions 4--6. Section~\ref{sec:gaps} also determines exactly which fractional gaps \(M-\max\Ia(b,c)\) can occur at every population when the graph excludes a \(K_4\) minor.
+
+\subsection{Known results and the additional question}
+Sullivant \cite[Theorem 1.2 and Proposition 2.2]{normal} already proves the full normality equivalence in reduced margin coordinates. Adjoining a root with bit zero turns the singleton and pair data into cut coordinates by \(x_{0i}=A_i\), \(x_{ij}=A_i+A_j-2J_{ij}\). This is an isomorphism on the generated groups with mass retained. Koley and Römer \cite[Theorem 4.3 and Corollary 4.4]{KR} exclude a \(K_5\) minor for a seminormal cut configuration. Applied to this suspension, their result and full normality already give the full seminormality equivalence.
+
+Deleting \(a(c)\) forbids an entire word while leaving every measurement intact. Full normality alone makes the rounded upper endpoint accessible by subtracting blank rows. It leaves the lower endpoint and the possible internal gaps to be checked. Our proof handles these through a maximum over all possible populations and a squarefree path. It also shows how to transfer a whole-row statement on networks to a disconnected graph with isolates.
+
+\plate{A five-row example explains the distinction. On four bits take one copy of each singleton and one all-one word. The table is forced by the complete pair report, so its blank count is zero. The real maximum is \(5/3\). Adding one further all-one word gives a different report at six rows, where the only blank counts are zero and two.}
+
+\section{Completion with forced-zero vertices}\label{sec:completion}
+Flipping selected bits is invertible on tables and on integral reports. The new intersection on an edge with endpoint counts \(A,B\) and old intersection \(J\) is \(B-J,A-J\), or \(N-A-B+J\) according as the first, second, or both bits are flipped. We may therefore take \(c=\ZZ\). Whenever the population is later left free, the flip has already been made on a report of specified population.
+
+A two-terminal expression starts with an edge and uses series or parallel composition on pieces with fresh interior vertices. A series join identifies the inner ends of two pieces. A parallel join identifies both pairs of corresponding terminals. The remaining two ends are the poles. A row is a bit assignment to vertices. Equivalently, one may assign a pair of bits at each leaf and require agreement within that row at every identification. The equivalence follows by induction, since the child vertex sets meet exactly in the specified vertices. At fixed population the exposed counts on an edge are its two singletons and intersection. The other three two-bit counts follow by subtraction.
+
+\begin{lemma}[Rooted low degree]\label{lem:low}
+If \(G\) has no \(K_4\) minor and \(C\) is a clique of size at most two, then, whenever \(V\setdiff C\) is nonempty, some vertex outside \(C\) has degree at most two.
+\end{lemma}
+\begin{proof}
+Induct on the order, the assertion being immediate through order three. A 3-connected graph of larger order has a \(K_4\) minor. Indeed, after deleting any vertex \(v\), minimum degree is at least two, so take a cycle in the remaining graph. The component containing \(v\) off this cycle has at least three distinct neighbours on the cycle, or fewer than three vertices would separate it from a remaining cycle vertex. Contract the component and contract the cycle to a triangle retaining three attachments.
+
+Thus a minimum separator \(D\) has size at most two, allowing the empty separator for a disconnected graph. All vertices of \(C\setdiff D\) lie in at most one component of \(G-D\). Choose a different component \(U\), or any component when \(C\subseteq D\). In the smaller graph on \(U\cup D\) add the edge across \(D\) if needed. It is a minor, since for \(|D|=2\) each component touches both vertices by minimality and a path through another component supplies that edge. Apply induction with clique \(D\). The resulting vertex in \(U\) has unchanged degree in \(G\).
+\end{proof}
+
+\begin{lemma}[Row-preserving completion]\label{lem:complete}
+Every \(K_4\)-minor-free graph can be represented by a two-terminal expression after padding by vertices forced to zero, without imposing an extra measurement between two old vertices. If \(u,v\) are nonadjacent and \(G+uv\) has no \(K_4\) minor, one may take \(u,v\) as poles.
+\end{lemma}
+\begin{proof}
+First complete the graph on the same vertices to a 2-tree. This means starting at an edge and adjoining each new vertex along a previous edge, joined to both its ends. While more than two vertices remain, take a vertex of degree at most two and remove it, adding an edge between its two neighbours if there are two. This operation gives a minor by contracting an incident edge in the last case. Reverse the order starting with an edge on the final pair. Two neighbours specify the attachment edge, one neighbour permits any incident edge, and zero permit any edge. No constructed 2-tree has an isolated vertex. At orders zero and one first add forced-zero vertices to reach two.
+
+For prescribed poles use \(G+uv\) and always remove a vertex outside the clique \(\{u,v\}\) by Lemma~\ref{lem:low}. Thus the initial edge is \(uv\). To express any completed 2-tree as a network, replace the leaf for an attachment edge \(ab\) by its parallel join with the new path \(a\)--\(w\)--\(b\). There remains one leaf for each edge, and the original poles are preserved.
+
+Finally replace each edge absent from \(G\), including the initial edge when appropriate, by a two-edge path through a distinct fresh vertex. Give that vertex singleton count zero and both new intersections zero. Any positive-weight row has bit zero there. Zero extension and restriction now give inverse bijections on all admissible tables, preserving complete words and their weights. This applies both at fixed mass and with the population free after empty rows are omitted. In the latter setting we use the all-zero word as the designated cell. Retaining an artificial edge between old vertices with an assigned intersection would generally spoil the bijection.
+\end{proof}
+
+\section{A path changing each count by at most one}
+A squarefree move changes every full-word multiplicity by at most one in absolute value. A bound on its total degree does not by itself give this property.
+
+\begin{lemma}\label{lem:square}
+In the binary edge model of a \(K_4\)-minor-free graph, two integer tables with common report can be connected by squarefree moves of degree at most four.
+\end{lemma}
+\begin{proof}
+We use the pole-crossing conclusion of Král’, Norine and Pangrác \cite[Theorem 6(4)]{KNP}. In a two-terminal series-parallel graph, their nonnegative integer path has full \(\ell^1\) change exactly four whenever the two-pole table changes. With fixed singleton counts the pole change is a multiple of \((1,-1,-1,1)\), so at a crossing the multiplier has absolute value one. Equality of the projected and full norms rules out cancellation within any pole class. Exactly two rows of distinct pole words are removed and two of the opposite words are added. Lemma~\ref{lem:complete} transfers this crossing to any nonedge \(uv\) whose addition preserves the minor condition. We need a crossing in the desired direction at each intermediate overlap, even if the cited path backtracks.
+
+Here is the induction assembling the squarefree paths. If two pieces meet on an empty separator, one vertex or a measured edge, their common separator table is fixed. A local squarefree move lifts to the whole graph by retaining the opposite piece's rows, matching them within separator classes. Distinct local words remain distinct under extension. Once both local multisets agree with their targets, transpositions of the rows of one piece within each separator class give any required coupling. Each nontrivial transposition is squarefree and quadratic.
+
+The claim is immediate for a single edge or fewer vertices. Choose a vertex \(w\) of degree at most two by Lemma~\ref{lem:low}. For degree zero or one use the preceding gluing argument. With adjacent neighbours \(u,v\), glue the triangle on \(u,w,v\) along \(uv\). On a triangle every difference is a multiple of the parity move, since the two counts over the remaining bit sum to zero in each difference margin. A unit step toward the target is nonnegative and squarefree of degree four.
+
+Suppose \(u,v\) are nonadjacent. The pieces are \(G-w\) and the path \(u\)--\(w\)--\(v\). At fixed pole overlap add \(uv\) to both. The first augmented graph is a smaller minor, and the second is a triangle, so by induction and the triangle argument their fixed-overlap tables can be joined as above. For each required unit crossing choose one crossing between the same overlap levels independently in each unaugmented piece. The first piece admits the network reduction since its augmentation is a minor. The path is itself a network. Align the two removed and the two added rows by their pole words. The remaining rows on both sides of each crossing are identical as multisets, with matching pole counts between pieces. Glue those remaining rows identically and use the matched crossing rows to give a global squarefree quadratic. Join the successive crossing tables by the fixed-overlap paths. This proves the induction.
+\end{proof}
+
+In particular, at fixed population every intermediate integer count between two attainable values occurs. The proof did not need any assertion that every degree-four move is squarefree.
+
+\section{The maximum number of nonblank rows}
+Keep integral singleton and edge labels fixed while allowing the population to vary. Omit blank rows. The total mass of the nonblank rows, called their union size, is bounded by \(\sum A_i\). In this section assume real feasibility.
+
+\begin{theorem}[Free population]\label{th:free}
+On a graph with no \(K_4\) minor the maximum real union size has an integral realizing table.
+\end{theorem}
+
+By Lemma~\ref{lem:complete} it suffices to work on expressions. Let the poles \(a,b\) have singleton labels \(A,B\). For a possible additional overlap \(t\) between their bits, let \(R(t)\) be the maximum mass of nonblank rows with both poles zero. We prove the following by induction.
+\begin{enumerate}
+\item The domain of \(t\) is a closed interval with integer endpoints, allowing a single point.
+\item \(R\) is concave and piecewise affine. Its corners, including the endpoints, have integral coordinates.
+\item At every integer \(t\) in the domain an integral optimizer exists.
+\end{enumerate}
+Projection of the bounded nonblank table polytope gives compactness, convexity of the domain and the concave polygonal upper boundary. For an edge the overlap is prescribed and \(R=0\). A parallel join intersects the two domains and adds the two functions. Match corresponding nonzero pole classes, and put rows active only in one interior on separate rows, extending the other side by zeros. This gives equality and preserves integrality. The breakpoints of the sum are among the child breakpoints and the new endpoints, where the other function also has an integer value by the third assertion.
+
+\subsection{The series join}
+At a series join call the common vertex \(w\) and its singleton count \(W\). On bits \((a,w,b)\) write \(r,s,t\) for the overlaps \(aw,wb,ab\). Let \(y\) be a nonnegative table on the seven nonzero triples with singleton counts \(A,W,B\). Then
+\[
+ R(t)=\max_y \big\{ R_1(r)+R_2(s)+y_{010}\big\}, \tag{1}
+\]
+where \(r,s\) must lie in the child domains and \(ab=t\).
+
+A row with both outer poles zero either contributes to \(010\) or has triple \(000\). In the latter case a nonblank row is active in some child interior, giving the upper bound. Conversely realize each child optimum, distributing its nonzero terminal classes among the prescribed triples. Their totals agree by the overlaps and singletons. At zero child terminals use blank extensions on the nonzero triples and give each child interior-only row a separate \(000\) triple. This supplies equality. Real weights can be split and integer rows can be matched one unit at a time. The freedom to add rows here depends on having removed the population constraint.
+
+The assertion for varying \(t\) needs more than integrality at a fixed overlap. The following small determinant observation handles both.
+
+\begin{lemma}\label{lem:tu}
+The six rows for \(A,W,B,r,s,t\) on the seven nonzero triples form a totally unimodular matrix after deleting any one of the columns \(110\), \(101\) or \(011\).
+\end{lemma}
+\begin{proof}
+Expand any singleton column, which has at most one nonzero entry. At most three columns remain. A minor of order at most two is immediate. One of order three must contain the column \(111\), which is all ones in every row. In each of the two other columns whose first selected entry is one, replace the column by the all-ones column minus itself. The absolute determinant is unchanged. Expansion in the first row leaves a binary minor of order two.
+\end{proof}
+
+A maximizer in (1) must omit at least one of the three pair-only triple columns. Otherwise decrease all three by a common positive \(\epsilon\) and add \(\epsilon\) to each singleton and to \(111\). All three singleton and all three pair counts are preserved. The \(010\) term rises strictly. The population can increase, as required for this argument.
+
+Restrict \(r,s\) to closed affine pieces of the two child functions and set one omitted pair-only column to zero. On the resulting polytope the objective in (1) is affine. Its vertices are integral, either with \(t\) free or with \(t\) set to a specified integer. Indeed all right-hand sides are integral, and signing or repeating rows and adjoining coordinate bounds preserves the determinant property of Lemma~\ref{lem:tu}. Cramer's rule applies to a nonsingular set of active constraints. At a fixed integer \(t\), select such a piece containing a maximizer. An optimal vertex has integral overlaps and can be lifted integrally by the child assertions.
+
+For varying \(t\), each upper corner of the full projection, including either upper endpoint, is extreme in that projection. It lies in the image of one of the restricted polytopes under the map to \(t\) and the affine objective. By the construction proving (1) this entire image lies inside the full projection. The corner is therefore extreme in that image and is the image of a vertex. Its two coordinates are integral by the preceding determinant argument and the child assertions. No convexity of the union of the separate piece images is needed.
+
+This proves all three inductive claims. The maximum union size is the maximum of \(A+B-t+R(t)\), attained at a corner. At that overlap an integral optimizer exists, proving Theorem~\ref{th:free}. \hfill\(\square\)
+
+\subsection{Restoring population}
+Let the prescribed population be \(N\). The generated group of the full columns is the whole integer lattice in the displayed coordinates. Use the blank for mass, subtract it from a singleton word for each vertex coordinate, and subtract the corresponding two singleton columns from the word supported on an edge, adding back the blank, for that edge coordinate. Thus Sullivant's full normality theorem \cite[Theorem 1.2]{normal} supplies an integer table whenever an integral report is real-feasible.
+
+Write \(U_*\) for the free-population maximum in Theorem~\ref{th:free}. If \(U_*\le N\), pad the maximizing table with blanks to population \(N\). If \(U_*>N\), pad the supplied integer table to \(U_*\) and connect it to an integral maximizer of size \(U_*\) by Lemma~\ref{lem:square}. The initial nonblank mass is at most \(N\), the final one equals \(U_*\), and each move changes the blank count by at most one. At the stage with exactly \(N\) nonblank rows discard the remaining blanks. The resulting table has the prescribed report. Thus
+\[
+                       m=\min\Ia(b,\ZZ)=\max(0,N-U_*).
+\]
+Every real table satisfies the lower bound, and both cases attain it integrally.
+
+For the maximum, remove \(\lfloor M\rfloor\) blanks from a real maximizing table. The residual report is integral and real-feasible. Full normality supplies an integer table. Restoring the removed blanks gives at least \(\lfloor M\rfloor\), hence exactly that many. Lemma~\ref{lem:square} fills the entire interval. If an integral report is in the cone of the deleted configuration then \(m=0\), so there is an integer table omitting the designated word. This proves even ambient-lattice saturation after deletion, including the empty graph where the deleted monoid is \(\{0\}\). A normal monoid is seminormal by dividing \(2z\) in the cone.
+
+\subsection{Integral certificates for the free maximum}
+For each nonempty connected induced vertex set \(T\) let \(d(T)\) be its membership and edge-intersection vector, omitting the mass coordinate. The system
+\[
+                     \lambda\cdot d(T)\ge1 \qquad(T\text{ connected})
+\]
+is totally dual integral on graphs with no \(K_4\) minor. Indeed for an integral cost vector \(b'\) with finite minimum, the dual maximizes total nonnegative weight on these sets with weighted sum \(b'\). Any disconnected word can be split into its induced components without changing its singleton or edge data, increasing the mass. Thus Theorem~\ref{th:free} gives an integral dual optimum.
+
+There is an integral minimizing \(\lambda\) as well. The columns for singletons and edges span the ambient space, so the feasible polyhedron contains no lines and a finite minimum occurs at a vertex. Choose a basis of columns tight at that vertex, with sum \(q\). For sufficiently large integers \(h\), both \(hq\) and \(hq+e_i\) are nonnegative combinations of this basis for each coordinate \(i\). The vertex minimizes these integral costs by tightness. Their optimal values are integers by the preceding paragraph, so their difference \(\lambda_i\) is integral.
+
+\section{A two-parameter obstruction on four vertices}\label{sec:ob}
+On \(K_4\) write \(q=0000,r=1111\). Put \(h=(4,2,2,2,2,1,1,1,1,1,1)\), with six pair entries, and define
+\[
+       b(k,l)=h+k a(r)+l a(q),\qquad k,l\in\Z_{\ge0}.
+\]
+The mass is \(4+k+l\), the singleton counts are \(k+2\), and each intersection is \(k+1\). Let \(E,F\) be the counts of \(q,r\).
+
+\begin{lemma}\label{lem:ob}
+The following are all integer tables at \(b(k,l)\), up to row order.
+\begin{center}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+Other rows & \(E\) & \(F\) & Condition\\
+\midrule
+Each singleton once & \(l-1\) & \(k+1\) & \(l\ge1\)\\
+Each triple once & \(l+1\) & \(k-1\) & \(k\ge1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the real projection put \(\alpha=E-l,\ \beta=F-k\). The joint range is exactly
+\[
+ \alpha\ge-l,\quad \beta\ge-k,\quad \alpha+\beta\ge0,\quad
+ 3\alpha+\beta\le2,\quad \alpha+3\beta\le2 .
+\]
+\end{lemma}
+\begin{proof}
+For every ordered pair of coordinates there is exactly one row containing the first and missing the second. Two weight-two rows cannot share a vertex, since they would both omit a common other vertex. Repetition also fails. Thus there are at most two weight-two rows. If \(u,v,w\) are the numbers of rows of weights one, two and three, summing the twelve directed differences gives \(3u+4v+3w=12\). Consequently \(3\mid v\) and \(v=0\). If \(s_i\) counts singleton \(i\) and \(t_j\) counts the triple missing \(j\), one has \(s_i+t_j=1\) whenever \(i\ne j\). All \(s_i\) are equal and so are the \(t_j\), giving exactly the two displayed forms.
+
+For real weights, eliminating those same three weight totals by the total, singleton and pair equations gives
+\[
+             u=2-3\alpha-\beta,\quad v=3(\alpha+\beta),\quad
+             w=2-\alpha-3\beta.
+\]
+The nonnegativity conditions suffice because one may spread each total uniformly over the words of its weight, recovering all individual entries of the report by symmetry.
+\end{proof}
+
+At \(k,l\ge1\) the real projection in \((\alpha,\beta)\) is the triangle with vertices \((-1,1),(1,-1),(1/2,1/2)\). Only the first two occur integrally. In particular \(E=l\) is absent despite lying strictly between the two attainable counts. At \(k=l=1\) the difference of the integer tables is the sextic displayed by Develin and Sullivant \cite[Section 2.1]{DS}. Lemma~\ref{lem:ob} records the whole fibre and its padded variants.
+
+For \(k\ge1,l=0\), the integer minimum of \(E\) is one and the real minimum zero. For \(k=0,l\ge1\), the integer maximum is \(l-1\) and the real maximum \(l+2/3\). Indeed \(\beta\ge0\) then forces \(\alpha\le2/3\), attained at \(\beta=0\). The case \(l=1\) is the gap of \(5/3\) from Hoşten and Sturmfels \cite[Proposition 4.2]{HS}.
+
+\subsection{Holes, deletion and scaling}
+There is no integer table at \(h\). The report \(2h\) is obtained by using every word of odd weight once. The report \(3h\) is obtained by two all-one words, each pair word once, and each singleton once. Both omit \(q\). Thus \(h\) belongs to each relevant group by subtraction and to each real cone by scaling. It is a seminormality defect both before and after deletion of \(q\).
+
+For \(k\ge1\), \(z_k=h+k a(r)\) belongs to \(S\) by Lemma~\ref{lem:ob}, but is a hole after deleting \(q\), as the only integer table uses \(q\). Appending \(2k\) or \(3k\) copies of \(r\) gives \(2z_k,3z_k\) in the deleted monoid. Every multiple of order at least two belongs to it, since those orders are nonnegative combinations of two and three. In particular there are infinitely many deleted holes even among integer-feasible full reports. By contrast, the full \(K_4\) configuration has only the single hole \(h\) \cite[proof of Lemma 2.6]{normal}.
+
+For \(k,l\ge1\) the missing single count \(E=l\) at \(b(k,l)\) becomes attainable at every scale \(d\ge2\) by representing \(d z_k\) without \(q\) and then adding \(dl\) copies of \(q\). Simultaneous attainment of both middle counts is more restrictive. After imposing \(E=dl,\ F=dk\) the residual table must represent \(dh\) without either extreme word. We determine its parity next.
+
+\begin{proposition}[Joint counts at every scale]\label{prop:joint}
+For the report \(d\,b(k,l)\), \(d\ge1\), take \(E=dl+A\), \(F=dk+B\) with \(A,B\in\Z\). The pair occurs precisely when \(E,F\ge0\),
+\[
+             A+B\ge0,\qquad 3A+B\le2d,\qquad A+3B\le2d,
+\]
+and, on the boundary \(A+B=0\), the integer \(d-B\) is even. In particular the simultaneous midpoint occurs exactly at even scales.
+\end{proposition}
+\begin{proof}
+Let \(t_i\) be the count of the triple missing \(i\). Their total is \(T=2d-A-3B\). By the pair and singleton equations the counts of singleton \(i\) and pair \(ij\) are, respectively,
+\[
+       d-A-B-t_i,\qquad d-B-t_u-t_v,\quad
+       \{u,v\}=\{1,2,3,4\}\setdiff\{i,j\}.
+\]
+Conversely these formulas imply all report equations. Put \(U=d-A-B\), \(V'=d-B\). We seek four nonnegative integers of sum \(T\), each at most \(U\) and each pair summing to at most \(V'\). The real inequalities give \(0\le T\le4U\) and \(2V'-T=A+B\ge0\).
+
+At equality \(T=2V'\), every pair sums to \(V'\) by considering its complement. Each entry must be \(V'/2\), giving the parity condition. Otherwise distribute \(T\) as evenly as possible. Each entry is at most \(\lceil T/4\rceil\le U\). The two largest sum to at most \(\lfloor T/2\rfloor+1\le V'\), as needed.
+\end{proof}
+
+\begin{corollary}\label{cor:one}
+All possible \(E\) at that scale form the integer interval from
+\[
+ L=\max(0,d(l-1))\quad\text{to}\quad
+ H=\begin{cases}
+ d(l+1),&k\ge1,\\
+ dl+\lfloor2d/3\rfloor,&k=0
+ \end{cases}
+\]
+with \(d(l-1)+1\) removed if present.
+\end{corollary}
+\begin{proof}
+The real bounds follow from Lemma~\ref{lem:ob} by scaling. For an integer \(E\) inside them choose the least feasible \(F=\max(0,d(k+l)-E)\). This is integral since the other two constraints are upper bounds. If parity fails then \(B=-A\) and \(P=d+A=d-B\) is odd with \(1\le P\le2d-1\). Increasing \(F\) by one changes the tests to \(2A+1\le2d\) and \(-2A+3\le2d\). The first holds, and the second is equivalent for integer \(P\) to \(P\ge2\). Thus exactly \(P=1\) cannot be repaired. When its \(E\) is nonnegative the chosen lower bound does lie at \(B=-A\), since \(dk-A=d(k+1)-1\ge0\).
+\end{proof}
+
+\section{Minor lifts and complements}\label{sec:lifts}
+Suppose \(G\) contains a \(K_4\) minor. Choose four disjoint nonempty connected branch sets with an edge between each pair. Copy one bit to all vertices of each branch set and fix all outside bits to zero. Report the induced labels on every edge. On a spanning-tree edge of a branch set the two singleton counts equal the intersection, so both discordant cells have zero weight. Thus every positive row is constant on that branch set. Every outside vertex is zero by its singleton. One representative edge between each pair of branches recovers the original intersection. The remaining labels impose no extra condition.
+
+This gives inverse table maps over both nonnegative reals and integers. The map of reports is integral and homogeneous, so it also transports the doubled and tripled witnesses. Flip selected coordinates after copying to carry the blank to any prescribed \(c\). The balanced point remains missing and its double and triple remain feasible before and after deletion. Each \(z_k\) lifts to a distinct deleted hole inside the full monoid. The two axes of Lemma~\ref{lem:ob} give the endpoint failures on integer-feasible reports at every prescribed \(N\ge5\), and positive \(k,l\) give a missing intermediate value at every \(N\ge6\). This completes Theorem~\ref{th:main} and the sufficiency of the tests in Theorem~\ref{th:cutoff}.
+
+\begin{corollary}[A complementary pair detects connectivity]
+Fix \(c\), its bitwise complement \(\bar c\), and \(k,l\ge1\). There is a report of mass \(k+l+4\) whose joint integer spectrum is exactly
+\[
+                       (l-1,k+1),\qquad (l+1,k-1)
+\]
+if and only if \(G\) is connected and contains a \(K_4\) minor.
+\end{corollary}
+\begin{proof}
+If \(G\) is connected, extend the branch sets to cover every vertex by adjoining one unassigned neighbour at a time. Their two extreme words are now global complements. The preceding lift and flip give the required spectrum.
+
+Conversely the single-coordinate gap forces a \(K_4\) minor. Suppose \(G\) is disconnected. Split it into two nonempty unions of components. In a table maximizing \(c\), let \(a,b\) count the restrictions of \(c\) on these two parts. Each is below \(N\), since a positive count of the global complement occurs in some table and the singleton margins are fixed. By rearranging the rows of the second part we can realize every intersection between \(\max(0,a+b-N)\) and \(\min(a,b)\). Indeed the four sizes of matching and nonmatching classes are then nonnegative integers with the given totals. Since \(\min(a,b)\) equals the positive maximum, its predecessor is feasible too. This contradicts the required spectrum.
+\end{proof}
+
+For a disconnected graph the lift may instead use words differing on the whole component that contains the minor, with fixed exterior bits.
+
+\subsection{Sharpness of the population tests}
+To show uniform sharpness it suffices to examine \(K_4\). Normalize singletons by flipping bits so that each singleton count is at most half the population, changing the designated word along with the table.
+
+At \(N\le3\) every singleton count is zero or one. Two sets of mass one with integral intersection must coincide up to null sets or be disjoint. Hence all positive word weights, including any remaining blank mass, are integral. Even with a word forbidden there is no smaller cone obstruction.
+
+At \(N=4\) a constant bit can be dropped. Two bits of count two and intersection zero or two are complements or duplicates, so one can be dropped as well. For at most three bits, all pairs leave at most the triple count free. The eight word weights are integer affine functions of this count with coefficients \(1\) or \(-1\). Nonnegativity gives integral endpoints and every intervening integer. A dropped bit determined by another either rules out the designated word or reduces its count to the projected count. If a bit instead has count one, its intersections with the others force its entire positive row, even over the reals. Remove this row and apply the \(N\le3\) argument. The only remaining normalized case is \(h\), with no integer table. Thus no integer-feasible report can witness an endpoint failure, or a deleted hole inside \(S\), below five.
+
+At \(N=5\) a constant, a duplicate or a bit of count one reduces the question of an internal gap to the preceding cases. Removing a forced row from an integer-feasible report leaves an integer-feasible report. The remaining case has four singleton counts two. If all overlaps are one the table is unique by Lemma~\ref{lem:ob}. Otherwise two of the size-two sets must be disjoint. They divide the rows into classes of sizes two, two and one. For each of the two remaining bits its count in every class is fixed by its singleton and intersections with the disjoint bits. Within a class of size \(s\) with counts \(p,q\), the joint count takes every integer from \(\max(0,p+q-s)\) to \(\min(p,q)\). The sum of those three joint counts is fixed. Thus the allowed contribution in one class is the intersection of its interval with a constant minus the sum interval of the other two classes. A specified word count is zero or an integer constant plus or minus this contribution. This proves there is no gap and completes Theorem~\ref{th:cutoff}.
+
+\section{Every upper gap at a given population}\label{sec:gaps}
+Assume \(G\) has no \(K_4\) minor. Put
+\[
+ D=\max\left(\{1\}\cup
+       \big\{\lfloor(|C|-1)/2\rfloor:C\text{ an induced cycle in }G\big\}\right).
+\]
+Sullivant \cite[Corollary 5.1 and Theorem 5.10]{compressed} characterizes exact unrounded upper endpoints by the additional exclusion of induced cycles of length at least five. This is \(D=1\). We quantify all failures at a specified population.
+
+\begin{theorem}\label{th:gaps}
+For each \(N\ge0\) the upper gaps \(M-\max\Ia(b,c)\) over the nonempty integer fibres of population \(N\) are exactly
+\[
+       \{0\}\ \cup\
+       \{1-p/s:\ p,s\in\Z,\ 1\le p<s\le D,\ 2p+1\le N\}.
+\]
+For \(N\ge3\) their maximum is \(1-1/D\). A reduced gap \(a/b\) strictly between zero and one first occurs at \(2(b-a)+1\) if \(b\le D\), and never occurs otherwise.
+\end{theorem}
+
+\begin{proof}
+Normalize \(c\) to the blank and use the suspension cut coordinates \(x\) of Section 1. The suspension has no \(K_5\) minor. Deleting the branch set of the new root in a hypothetical model, or any branch set if the root were unused, would give a \(K_4\) minor in \(G\). Let \(t\) be the least real mass representing the fixed disagreement counts. We have \(M=N-t\), by removing blanks and conversely padding a least-mass table. For \(x=0\) the gap is zero. For nonzero \(x\) feasibility at mass \(t>0\) is equivalent to \(x/t\) belonging to the cut polytope. Each cut has a unique representative with root zero.
+
+By Barahona and Mahjoub \cite[Corollary 3.10]{BM} it suffices to require \(0\le x_e\le t\) and
+\[
+           x(F)-x(C\setdiff F)\le (|F|-1)t
+\]
+for odd subsets \(F\) of chordless cycles \(C\) of the suspension. We have included all valid edge bounds. Conditions with \(|F|=1\) do not depend on \(t\). If \(t\) is nonintegral, some cycle bound with \(|F|=2s+1\ge3\) is tight. The left side is even, since the total cut count on a cycle is even for every integer table. Write \(t=u+p/s\) with \(u=\lfloor t\rfloor\), \(1\le p<s\). Every induced cycle through the root is a triangle. Hence this nonintegral bound comes from \(G\), with \(s\le D\). All edge counts are integers at most \(u\), so
+\[
+             2su+2p=x(F)-x(C\setdiff F)\le(2s+1)u.
+\]
+Thus \(u\ge2p\) and \(N\ge2p+1\). By Theorem~\ref{th:main} the gap is the fractional part of \(N-t\), equal to \(1-p/s\).
+
+Conversely take an induced cycle of length at least \(2s+1\), partitioned into that many nonempty consecutive blocks. Give each vertex singleton \(p\), with intersection \(p\) within a block and zero across successive blocks. Force all outside bits zero. A nonblank row must be constant on each block and occupy an independent set of at most \(s\) blocks. The total nonblank mass is therefore at least \((2s+1)p/s\). All \(2s+1\) rotations of an alternating size-\(s\) independent set, each with weight \(p/s\), attain the bound.
+
+For an integer realization start on \(2p+1\) blocks with one copy of each rotation of a size-\(p\) alternating independent set. Label each block by the \(p\) indices of rows active there. Adjacent labels are disjoint. Replacing adjacent labels \(A,B\) by \(A,B,A,B\) lengthens the cycle by two and preserves these properties. Continue to \(2s+1\) blocks, and copy each bit throughout its block. This uses \(2p+1\) nonblank rows, the least integer number, and padding reaches any stated population. A blank table gives zero. Reducing the fraction \(p/s\) can only decrease \(p\) and \(s\), giving the first-occurrence formula.
+\end{proof}
+
+For example, an induced nine-cycle permits \(D=4\) when no longer cycle raises \(D\). Its largest gap is already \(3/4\) at population three. The gap \(1/4\) first occurs at population seven.
+
+\section{Checks and scope}
+The graph transfer, determinant argument and fixed-population spectrum are written proofs. The accompanying exact checks compare all labelled four-vertex graphs at small populations, verify the three restricted matrices in Lemma~\ref{lem:tu}, and test the lifted family and its scaling formulas. These calculations provide independent consistency tests. The full triple matrix has one absolute determinant of two among its \(1{,}715\) nonempty square minors. None of the \(923\) minors in any of the three restricted matrices exceeds one in absolute value. Direct enumeration through population six on the four labelled bits gives \(1{,}603{,}257\) graph and report combinations. Exactly five have an internal blank-count gap, all on the complete graph at population six. The scaled construction gives \(40{,}408\) additional explicit histograms in the tested range.
+
+Separate archived checks of a two-terminal theorem and of selected padding and four-bit statements do not certify this entire manuscript.
+
+Prescribing several cells may introduce further lattice and parity conditions. The general four-bit analysis of the companion \cite{four} treats that question. Here the complete graph model is used as a minor obstruction, while the conclusion concerns a single designated word on an arbitrary graph.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{normal} S. Sullivant. \href{https://arxiv.org/abs/0906.1784}{Normal binary graph models}. Theorem 1.2, Proposition 2.2 and Lemma 2.6.
+
+\bibitem{KR} M. Koley and T. Römer. \href{https://arxiv.org/abs/2009.02234}{Seminormality, canonical modules, and regularity of cut polytopes}. Section 4, especially Theorem 4.3 and Corollary 4.4.
+
+\bibitem{OH} H. Ohsugi and T. Hibi. \href{https://arxiv.org/abs/0904.3681}{Non-very ample configurations arising from contingency tables}. Section 1.
+
+\bibitem{KNP} D. Král’, S. Norine and O. Pangrác. \href{https://arxiv.org/pdf/0810.1979\#page=5}{Markov bases of binary graph models of \(K_4\)-minor free graphs}. Theorem 6, part 4.
+
+\bibitem{DS} M. Develin and S. Sullivant. \href{https://arxiv.org/pdf/math/0308280\#page=6}{Markov bases of binary graph models}. Section 2.1, four-vertex example.
+
+\bibitem{HS} S. Hoşten and B. Sturmfels. \href{https://arxiv.org/pdf/math/0301266\#page=13}{Computing the integer programming gap}. Proposition 4.2.
+
+\bibitem{compressed} S. Sullivant. \href{https://arxiv.org/abs/math/0412535}{Compressed polytopes and statistical disclosure limitation}. Corollary 5.1 and Theorem 5.10.
+
+\bibitem{BM} F. Barahona and A. R. Mahjoub. \href{https://www.lamsade.dauphine.fr/~mahjoub/Papers/BM86.pdf\#page=13}{On the cut polytope}. \emph{Mathematical Programming} \textbf{36} (1986), 157--173, Corollary 3.10.
+
+\bibitem{four} HopperLabs Mathematics. \emph{Missing cell counts in binary four-way tables}. Working companion manuscript M027, 21 December 2026.
+\end{thebibliography}
+
+\end{document}

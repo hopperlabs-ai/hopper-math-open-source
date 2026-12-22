@@ -1,0 +1,1127 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-16.md for review status.
+\newcommand{\ArticleTitle}{Escape times for Fourier modes of the Villain recursion}
+\newcommand{\RunningTitle}{Fourier escape times}
+\newcommand{\SeriesLabel}{MATHEMATICAL PHYSICS / CIRCLE RECURSIONS}
+\newcommand{\ArticleAbstract}{For a wrapped Gaussian of precision \(\beta\), we study when a Fourier coefficient first loses a prescribed fraction of its initial value under normalized powering and convolution. A stationary average of the curvature defect gives an expansion to all algebraic orders at fixed frequency. The same argument gives a transition law for small multiples of \(\beta\). A moving interval extends the proposed law to exponentially growing frequencies below the endpoint, where a shift grid forces failure.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{AI-ASSISTED DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M053-K \quad / \quad Working review, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\firstpage
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\wt}[1]{\widehat{#1}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\mH}{\mathscr H}
+\newcommand{\grid}{\mathcal G}
+\newcommand{\loss}{\mathcal T}
+\newcommand{\op}{\mathcal Q}
+\newcommand{\diff}{\mathrm d}
+\section{An integral for the first loss}\label{sec:main}
+
+On \(\TT=\RR/(2\pi\ZZ)\) use Haar probability \(\diff x/(2\pi)\) and
+\(\widehat f(n)=\int_{\TT}e^{-inx}f(x)\,\diff x/(2\pi)\).
+Write \(*\) for convolution. For each \(B>0\) put
+\[
+ H_B(x)=\sqrt{2\pi B}\sum_{k\in\ZZ} e^{-B(x-2\pi k)^2/2},
+ \qquad g_B(n)=\widehat H_B(n)=e^{-n^2/(2B)} .
+\]
+Fix the integer \(m\ge2\). The iteration and stopping time are
+\begin{align}
+ \cR f&=\left(\frac{f^m}{\int_{\TT}f^m\,\diff x/(2\pi)}\right)^{*m},
+ \qquad f_j=\cR^{\,j}H_\beta ,\label{eq:rec}\\
+ \tau_\beta(n,\eta)&=\inf\{j\in\ZZ_{\ge0}:
+              \widehat f_j(n)\le(1-\eta)g_\beta(n)\}, \qquad
+              0<\eta<1 .\label{eq:stop}
+\end{align}
+The outer power in \eqref{eq:rec} is a convolution power. We keep the
+entire resulting density at every step. The coefficients are real and
+positive. No monotonicity in \(j\) is required for the stopping rule.
+
+Set \(L_\eta=-\log(1-\eta)\) and define
+\[
+ A=\frac{2\pi^2m}{m+1},\qquad
+ K_\eta=\left(\frac1\beta+\frac{2L_\eta}{n^2}\right)^{-1},
+ \qquad \cF(t)=\frac1{8\pi^2}\int_1^t\frac{e^{Au}}{u^2}\,\diff u .
+\]
+Here \(K_\eta\) solves \(g_{K_\eta}(n)/g_\beta(n)=1-\eta\).
+
+
+For fixed modes the loss takes exponentially many steps. At frequencies
+proportional to the initial precision a fixed fraction of this time
+can disappear. A single function explains both effects. The defect
+in log curvature has a small positive source, the variance of the
+slope under a constrained convolution. Averaging this source against
+a stationary Gaussian gives a change of precision approximately
+\(8\pi^2 K^2e^{-AK}\) per step. Integrating its reciprocal gives
+\(\cF\). Theorem~\ref{th:fullprefactor} and
+Corollary~\ref{cor:growingmodes} quantify this calculation.
+
+\plate[Wheat]{\textbf{Extension for review.} Section 4 proposes a uniform
+relative estimate up to \(\exp((A/2-\epsilon)\beta)\) for each fixed
+\(0<\epsilon<A/2\). The key new step is the moving interval in
+Section 4.4. The exact grid rules out the endpoint.
+All claims concern this circle recursion alone.}
+
+\section{Two identities for the iteration}\label{sec:basic}
+
+\subsection{The shift grid}
+
+The following facts from the companion study M053-I, Section 2, explain the
+obstruction at the endpoint. Let \(\grid_s=(2\pi/m^s)\ZZ\bmod 2\pi\).
+
+\begin{lemma}\label{lem:grid}
+For every \(B>0\) and \(s\ge0\) there is a symmetric probability
+measure \(\mu_s^{B}\) supported exactly on \(\grid_s\) with
+\[
+ \cR^s H_B=H_B*\mu_s^{B},\qquad
+ 0<\widehat{\cR^s H_B}(n)\le g_B(n).
+\]
+Equality in the upper bound holds exactly when \(m^s\mid n\).
+\end{lemma}
+\begin{proof}
+Suppose the input is \(H_B*\mu\) and take independent representatives
+\(X_1,\ldots,X_m\) with circle law \(\mu\). For \(k\in\ZZ^m/\ZZ\one\)
+put \(u_i=X_i+2\pi k_i\), \(\bar u=m^{-1}\sum_i u_i\). The identity
+\[
+ \sum_i(x-u_i)^2=m(x-\bar u)^2+\sum_i(u_i-\bar u)^2
+\]
+allows the common integer translate of \(k\) to be summed first.
+Thus the normalized pointwise power is a mixture of \(H_{mB}\)
+with shifts \(\bar u\bmod 2\pi\) and weights proportional to
+\(\exp[-B\sum_i(u_i-\bar u)^2/2]\) times the input product measure.
+These sums converge by Gaussian decay on the quotient lattice.
+In the convolution the shifts add and \(H_{mB}^{*m}=H_B\).
+All weights are positive. Starting at zero, the operation takes a full
+grid \(\grid_s\) to the full next grid. To realize any next point,
+vary one input, keep the others zero and choose \(\sum k_i\bmod m\),
+then convolve with choices at zero. Symmetry is preserved.
+
+The Fourier multiplier of a grid probability has modulus at most
+one. For a full symmetric grid its value is one precisely at multiples
+of the grid order. Positivity of all density coefficients follows
+inductively from \eqref{eq:rec} by convolving positive Fourier
+sequences and raising to the \(m\)-th power. Absolute convergence
+follows from the Gaussian bound.
+\end{proof}
+
+\subsection{A conditional identity}\label{sec:curve}
+
+Each iterate is smooth, strictly positive, even and nonincreasing on
+\([0,\pi]\). For the last property, convolution of two such symmetric
+decreasing densities preserves monotonicity by writing them as mixtures
+of indicators of centered arcs. The overlap of two arcs decreases with
+the distance of their centers up to distance \(\pi\). For arcs with
+total length exceeding \(2\pi\), apply the same fact to their
+complements. The property for \(H_\beta\) follows by taking the circular
+sum of \(k\) independent uniforms on
+\([-\sqrt{3/(k\beta)},\sqrt{3/(k\beta)}]\) for large \(k\).
+Their Fourier coefficients converge to \(\exp(-n^2/(2\beta))\).
+Trigonometric approximation gives weak convergence, and inequalities
+between the masses of equally long intervals on \([0,\pi]\) pass
+to the continuous limiting density. Taking powers also preserves
+monotonicity.
+
+For a current density \(f\) write
+\[
+  h(x)=\log f(0)-\log f(x),\qquad k(f)=\max_{\TT} h'' .
+\]
+We regard all circle functions as periodic. Then \(k(f)\ge0\), by
+periodicity, and for any \(K\ge k(f)\),
+\[
+        0\le h(x)\le Kx^2/2,\qquad h'(0)=0 .
+\]
+The upper bound follows by integrating twice on the real line.
+For the initial heat kernel \(k(H_\beta)\le\beta\). Indeed, its
+negative log curvature is \(\beta\) minus \(\beta^2\) times the
+variance of \(x-2\pi j\) under the normalized image weights of
+the defining heat kernel sum.
+
+Given \(x\), let \(Y_1,\ldots,Y_m\) have the law on the circle
+subject to \(\sum_iY_i=x\bmod 2\pi\) with weight
+\(\exp(-m\sum_i h(Y_i))\). The reference law uses independent
+uniform \(Y_1,\ldots,Y_{m-1}\) and the determined last coordinate.
+Write \(Z_h(x)\) for the normalizing integral. Up to a constant,
+the next \(h\) is \(-\log Z_h\).
+With a fixed upper bound \(K\) define \(D_h=K-h''\).
+If \(\widetilde h\) denotes the next function, then
+\begin{equation}\label{eq:dtransfer}
+ D_{\widetilde h}(x)=
+       \EE_x D_h(Y_1)+
+       \Var_x\!\left(\sum_{i=1}^m h'(Y_i)\right).
+\end{equation}
+Indeed to change the sum by \(s\) translate each coordinate by
+\(s/m\). Differentiating the integral twice gives the mean of
+\(m^{-1}\sum_i h''(Y_i)\) minus the displayed variance for
+\(\widetilde h''\), and the conditional coordinates are exchangeable.
+All differentiations are on a compact domain with smooth integrands.
+In particular \(k(f)\) is nonincreasing along the iteration.
+A uniform lower bound on \(D_h\) with fixed \(K\) persists at all
+later times.
+
+Even a crude use gives convergence. With \(K=k(f)\) the conditional
+density relative to the reference law is at least
+\(e^{-m^2\pi^2K/2}\), since \(Z_h(x)\le1\). The uniform mean of
+\(D_h\) is \(K\), so
+\begin{equation}\label{eq:crudedrop}
+      k(\cR f)\le K(1-e^{-m^2\pi^2K/2}).
+\end{equation}
+Hence \(k(f_j)\to0\), uniformly from any bounded initial curvature.
+The bound on \(h\) and normalization then give uniform convergence
+of the densities to 1. To obtain the precise exponential scale we
+need a sharper comparison when \(K\) is large.
+
+\section{The escape time to all algebraic orders}\label{sec:prefactor}
+
+A comparison with a narrow Gaussian gives a scalar quantity whose
+change under the recursion can be measured to exponentially small
+relative error. We use the conditional identity \eqref{eq:dtransfer}
+and the crude contraction \eqref{eq:crudedrop}.
+
+\begin{theorem}[Asymptotic escape time]\label{th:fullprefactor}
+For every fixed integer \(m\ge2\), put
+\[
+     A=\frac{2\pi^2m}{m+1},\qquad
+     \mathcal F(t)=\frac1{8\pi^2}\int_1^t\frac{e^{Au}}{u^2}\,du .
+\]
+There is \(c_m>0\) such that for every fixed nonzero \(n\in\ZZ\)
+and \(0<\eta<1\),
+\[
+        \tau_\beta(n,\eta)=\mathcal F(\beta)
+                            \left(1+O_{m,n,\eta}(e^{-c_m\beta})\right).
+\]
+In particular for each fixed integer \(J\ge1\),
+\[
+ \tau_\beta(n,\eta)=
+  \frac{e^{A\beta}}{8\pi^2A\beta^2}
+   \left(\sum_{j=0}^{J-1}\frac{(j+1)!}{(A\beta)^j}
+                          +O_{m,n,\eta,J}(\beta^{-J})\right).
+\]
+\end{theorem}
+
+\subsection{A comparison precision and its Gaussian average}
+
+Write \(h=\log f(0)-\log f\) as before. The bound
+\(\max h''\le\beta\) holds along the entire iteration by
+\eqref{eq:dtransfer}. As \(h''\) has integral zero on the circle and
+\(h'(0)=0\), this gives the two global estimates
+\begin{equation}\label{eq:globalbounds}
+          \int_{-\pi}^{\pi}|h''(y)|\,dy\le4\pi\beta,
+          \qquad \|h'\|_\infty\le4\pi\beta.
+\end{equation}
+In this section \(K\) is a comparison precision, possibly smaller than
+\(\max h''\). The identity \eqref{eq:dtransfer} is an equality for
+every real \(K\). In particular \(D=K-h''\) may change sign.
+Throughout the proof restrict
+\[
+     \kappa=\frac1{m(m+1)},\quad
+     \kappa\beta/2\le K\le\beta,\quad
+     b=\lfloor\sqrt K\rfloor,\qquad R=\lceil3\log_m\beta\rceil .
+\]
+The integer \(R\) stays fixed as \(K\) varies. Constants may depend on
+\(m\) and on a fixed interval chosen next. In estimates with an
+exponentially small factor, \(c>0\) may decrease from one occurrence to
+the next. This absorbs fixed powers of \(K\) and \(\log K\).
+
+Use the real Gaussian transition \(P=P_K\)
+with mean \(x/m\) and variance \((m-1)/(m^2 K)\). Its invariant
+probability is \(\rho_K=\N(0,1/((m+1)K))\). Define on the real line
+\begin{align}
+ S(x)&=\sum_{\epsilon=\pm1}e^{-2\pi K(\pi-\epsilon x)},\qquad
+       T_r(x)=P^rS(x),\label{eq:allimages}\\
+ T_r(x)&=\sum_{\epsilon=\pm1}
+   \exp\!\left(-AK-\frac{2\pi^2 K}{m+1}m^{-2r}
+                       +2\pi K\epsilon x m^{-r}\right).
+                       \label{eq:unrestricted}
+\end{align}
+Here \(S\) includes both exponentials everywhere. Formula
+\eqref{eq:unrestricted} follows from the Gaussian moment generating
+function. Put \(\delta_K=e^{-AK}\) and
+\[
+ W_K(x)=R\delta_K+\sum_{r=0}^{R-1}T_r(x),\qquad
+ E(t)=\inf_{r\in\{0,1,\ldots,\infty\}}
+    \left(A+\frac{2\pi^2}{m+1}m^{-2r}-2\pi t m^{-r}\right)
+        \quad(0\le t\le\pi).
+\]
+The term at infinity is \(A\). The function \(E\) is continuous since
+all terms are \(2\pi\)-Lipschitz. It is positive for \(t<\pi\). Indeed
+the first term is \(2\pi(\pi-t)\) and the others are at least
+\(A-2\pi^2/m>0\).
+
+Choose a new \(L\), sufficiently close to \(\pi\) from below, with
+\(7\pi/8<L<\pi\). Write \(I=[-L,L]\). We require a strict uniform
+margin
+\begin{equation}\label{eq:gapB}
+   B_L(t)=\frac{(mL-t)^2}{2(m-1)}
+                 \ge E(t)+c\qquad (0\le t\le L).
+\end{equation}
+This is possible even for \(m=2\). At \(L=\pi\),
+\[
+ B_\pi(t)-2\pi(\pi-t)=
+               \frac{((m-2)\pi+t)^2}{2(m-1)} .
+\]
+Equality occurs only when \(m=2,\ t=0\), where \(E(0)=A<2\pi^2\).
+Use compactness and continuity.
+
+Write \(W=W_K\) in a block. It is even and nondecreasing in \(|x|\).
+Uniformly on \(I\), for all \(r\ge R\),
+\begin{equation}\label{eq:mixW}
+ T_r(x)=2\delta_K(1+O(K^{-4})),\qquad
+ e^{-K E(|x|)}\le W(x)\le3R e^{-K E(|x|)},\qquad
+ P^jW(x)\le4W(x)\quad(j\ge0).
+\end{equation}
+For the first estimate use the even sum in \eqref{eq:unrestricted}
+and \(K m^{-r}\le\beta^{-2}\). The second then follows by taking
+the largest exponential. For the last, the \(R\) terms of \(P^jW\)
+are \(T_j,\ldots,T_{j+R-1}\), with each index at least \(R\)
+contributing at most \(3\delta_K\). In particular \(W\) is
+exponentially small on \(I\).
+
+For a function on \(I\), put
+\[
+        \langle F\rangle_K=
+         \frac{\int_I F\,d\rho_K}{\rho_K(I)},\qquad
+        P_I F(x)=\int_I F(y)P(x,dy)\quad(x\in I).
+\]
+Every \(T_r\) has full \(\rho_K\)-mean \(2\delta_K\). Each sign
+tilts \(\rho_K\) to a Gaussian of the same variance with mean
+\(\epsilon(2\pi/(m+1))m^{-r}\), uniformly inside \(I\). Hence
+\begin{equation}\label{eq:meanW}
+   \langle T_r\rangle_K=2\delta_K(1+O(e^{-cK})),\qquad
+   \langle W\rangle_K\le4R\delta_K .
+\end{equation}
+
+\subsection{A two-sided estimate for one step}
+
+We claim that whenever the input in a block satisfies
+\begin{equation}\label{eq:localenv}
+                  |D(x)|\le K^4W(x)\quad(x\in I),
+\end{equation}
+the next defect, with the same comparison \(K\), satisfies uniformly
+on \(I\)
+\begin{equation}\label{eq:localrec}
+       \widetilde D=P_I D+(2\pi K)^2 S+O(e^{-cK}W).
+\end{equation}
+Only the input has to obey \eqref{eq:localenv}. By integration, using
+evenness and monotonicity of \(W\),
+\begin{equation}\label{eq:localerr}
+ |h(y)-Ky^2/2|+|h'(y)-Ky|\le C K^4 W(y)\qquad(y\in I).
+\end{equation}
+Consequently with all principal coordinates in \(I\), at any fixed
+real sum \(x+2\pi l\), the weight in the conditional identity has
+relative error \(O(e^{-cK})\) compared with its real Gaussian weight.
+
+Here and below put \(t=|x|\le L\). If one principal coordinate is
+outside \(I\), it costs at least \(K L^2/2-O(e^{-cK})\) in \(h\)
+by monotonicity of \(h\). The remaining real coordinates have sum
+of absolute magnitude at least \(L-t\), by the triangle inequality
+for circular distance. If they are all in \(I\), Cauchy--Schwarz and
+\eqref{eq:localerr} bound the sum of their \(h\)'s below by
+\(K(L-t)^2/(2(m-1))-O(e^{-cK})\). A second coordinate outside
+already gives this bound by itself. The conditional weight on this
+event, divided by the corresponding real Gaussian integral \(G_K(x)\), is therefore
+pointwise bounded by
+\[
+ C K^{(m-1)/2}\exp\!\left[-K
+ \left\{\frac m2\left(L^2+\frac{(L-t)^2}{m-1}\right)
+                       -\frac{t^2}{2}\right\}\right]
+       =O(e^{-cK}W(x))
+\]
+by \eqref{eq:gapB}. This remains true after integration against
+\(1,\ |D(Y_1)|\) or \((\sum_i h'(Y_i)-Kx)^2\), by
+\eqref{eq:globalbounds}. In particular no pointwise lower bound
+for \(h''\) outside \(I\) is needed. The first coordinate is uniform
+under the reference measure, also when \(m=2\).
+
+Here \(G_K(x)\) is the integral of \(\exp(-mK\sum_i y_i^2/2)\)
+over the first \(m-1\) real coordinates with measure
+\(\prod_{i<m}dy_i/(2\pi)\), with last coordinate
+\(x-\sum_{i<m}y_i\). Completing the square gives
+\(G_K(x)=C_m K^{-(m-1)/2}e^{-Kx^2/2}\). The first coordinate
+under this normalized Gaussian has law \(P(x,dy)\), by projecting
+independent Gaussians of variance \(1/(mK)\) onto the sum constraint.
+
+On the real sum \(x\) the conditional Gaussian probability that
+some coordinate leaves \(I\) is \(O_m(e^{-K B_L(t)})\) by its
+marginals. On the sums \(x+2\pi l\) with \(l\ne0\) the full Gaussian
+weights relative to \(G_K(x)\) are
+\[
+                 \exp[-K(2\pi^2l^2+2\pi l x)].
+\]
+The two terms for \(l=\pm1\) sum to \(S(x)\). All others, even with
+a polynomial in \(l\) inserted, sum to \(O(e^{-cK}W(x))\).
+It follows that \(Z_h(x)/G_K(x)=1+O(e^{-cK})\).
+For later use, imposing the box \(I^m\) on the two first winding
+terms changes their combined relative weight by \(O(e^{-cK}W(x))\).
+Indeed the sign giving the larger absolute sum has cost at least
+\(2\pi^2>A\). For the other sign the means have magnitude
+\((2\pi-t)/m\), uniformly inside \(I\) when \(m\ge3\).
+For \(m=2\) they are at most \(7\pi/8\) if \(t\ge\pi/4\).
+If \(m=2\) and \(t<\pi/4\), the cost is at least
+\(3\pi^2/2>A\) and the whole term is negligible.
+
+We now evaluate both terms of \eqref{eq:dtransfer}. The conditional
+expectation of \(D(Y_1)\) is \(P_I D(x)+O(e^{-cK}W(x))\).
+For the zero winding, the relative density errors multiply an
+absolute integral bounded by \(K^4 PW(x)\). Removing the restriction
+on the other real coordinates costs at most
+\(O(K^4\|W\|_{\infty,I} e^{-K B_L(t)})\). For nonzero windings
+use the exponentially small bound on \(|D|\) in the box, multiplied
+by their relative mass \(O(W(x))\). The outside case was estimated
+separately.
+
+For the variance subtract the constant \(Kx\) and write
+\(U=\sum_i h'(Y_i)-Kx\). On the zero winding in the box its second
+moment contribution is at most
+\[
+             C K^8 P(\mathbf1_I W^2)(x)
+                 \le C K^8\|W\|_{\infty,I} PW(x)
+                 = O(e^{-cK}W(x)).
+\]
+On the other windings in the box \(U=2\pi Kl+O(e^{-cK})\).
+The first winding estimates therefore give
+\[
+                 \EE_x U^2=(2\pi K)^2S(x)+O(e^{-cK}W(x)).
+\]
+The square of the mean is \(O(e^{-cK}W(x))\), by Cauchy--Schwarz
+on the zero winding and outside terms, and by
+\(O(K^2W(x)^2)\) on the nonzero windings in the box.
+This proves \eqref{eq:localrec}.
+
+\subsection{Accumulation and recentering}
+
+First we compare the killed and unrestricted transitions. Uniformly for
+\(x\in I\) and integers \(s\ge0\),
+\begin{equation}\label{eq:prunetail}
+        P(\mathbf1_{\RR\setminus I}T_s)(x)\le C e^{-cK}W(x).
+\end{equation}
+Tilting by either exponential of \(T_s\) puts the next Gaussian mean at
+\[
+        x/m+\epsilon\,2\pi(m-1)m^{-s-2}.
+\]
+For \(m\ge3\) both means lie a fixed distance inside \(I\) because
+\(L>2\pi/m\). For \(m=2\) this is true if \(s\ge1\), and also if
+\(s=0,\ t=|x|\le3\pi/4\). In the remaining case \(m=2,\ s=0,\
+t>3\pi/4\), use the whole expectation \(T_1(x)\). Its smaller
+exponential cost exceeds \(2\pi(\pi-t)\) by
+\(\pi(t-\pi/2)\ge\pi^2/4\). Thus \eqref{eq:prunetail} follows,
+using \eqref{eq:mixW}. The same bound holds for the constant
+\(\delta_K\) in place of \(T_s\).
+
+For \(0\le j\le b\) this gives
+\begin{equation}\label{eq:killerror}
+ \begin{split}
+       P_I^j S(x)&=T_j(x)+O(e^{-cK}W(x)),\\
+       P_I^j F(x)&=P^j(\mathbf1_I F)(x)+O(e^{-cK}W(x))
+                         \qquad (|F|\le K^4 W\text{ on }I).
+ \end{split}
+\end{equation}
+To see this, split the discarded trajectories by their first exit
+at step \(i\in\{1,\dots,j\}\). In the first line their contribution
+is
+\[
+                  P_I^{i-1}P(\mathbf1_{\RR\setminus I}T_{j-i})(x).
+\]
+For the second line bound the remaining unrestricted expectation in
+absolute value by \(K^4 P^{j-i}W\), a sum of \(R\) exponential pairs
+plus a constant multiple of \(\delta_K\). Use \eqref{eq:prunetail}
+and \(P_I^{i-1}W\le4W\) from \eqref{eq:mixW}, summing the polynomial
+number of terms. These comparisons are for \(P_I\) with only the
+state constraint \(y\in I\). The zero-winding box
+estimate in \eqref{eq:localrec} already accounted for the remaining
+principal coordinates, including the determined second coordinate at
+\(m=2\).
+
+Fix a sufficiently large constant \(C_*\) independent of \(\beta\).
+Suppose at the beginning of a block
+\begin{equation}\label{eq:startblock}
+    |D_0(x)|\le C_* K^2 W_K(x)\quad(x\in I),\qquad
+    |\langle D_0\rangle_K|\le K^6\delta_K^2 .
+\end{equation}
+Keep \(K\) fixed for the next \(b\) steps. Iteration of
+\eqref{eq:localrec} gives for \(0\le i\le b\)
+\begin{equation}\label{eq:iterblock}
+ D_i=P_I^i D_0+(2\pi K)^2\sum_{j=0}^{i-1} P_I^j S
+                        +O(e^{-cK} W).
+\end{equation}
+There is no assumption on the block interior. Indeed until the first
+possible failure of \eqref{eq:localenv}, the accumulated errors are
+bounded as stated by \(P_I^j W\le4W\). The right side is then
+\(O((C_*+b)K^2 W)\), strictly smaller than \(K^4 W\) for large
+\(K\), including at the putative first failure. This proves
+\eqref{eq:iterblock} throughout the block.
+
+At time \(b\), the Gaussian transition \(P^b(x,dy)\) has density
+relative to \(\rho_K\) equal to \(1+O(K m^{-b})\) uniformly for
+\(x,y\in I\), by its mean \(x m^{-b}\) and variance
+\((1-m^{-2b})/((m+1)K)\). Hence
+\[
+ \big|P^b(\mathbf1_I D_0)(x)\big|
+    \le K^{-1}\delta_K+O(C_*K^3m^{-b}R\delta_K)
+    =O(K^{-1}\delta_K)
+\]
+by \eqref{eq:meanW} and \eqref{eq:startblock}. Apply
+\eqref{eq:killerror} in \eqref{eq:iterblock}, then
+\eqref{eq:mixW} for the \(b-R\) terms of index at least \(R\).
+Since \(K^2 b K^{-4}=O(K^{-3/2})\), we obtain on \(I\)
+\begin{equation}\label{eq:blockshape}
+ D_b(x)=(2\pi K)^2
+       \left(\sum_{j=0}^{R-1}T_j(x)+2(b-R)\delta_K\right)
+        + O(K^{-1}\delta_K+e^{-cK}W(x)).
+\end{equation}
+
+Recenter at \(K'=\langle h_b''\rangle_K\), using the old Gaussian
+in this average. For the mean change, go back to
+\eqref{eq:iterblock} \emph{before} the pointwise approximation of the
+older terms. The first line of \eqref{eq:killerror} and
+\eqref{eq:meanW} give
+\[
+   \langle P_I^j S\rangle_K=2\delta_K+O(e^{-cK}\delta_K)
+                     \qquad(0\le j\le b).
+\]
+The second line gives
+\(\langle P_I^bD_0\rangle_K
+=\langle P^b(\mathbf1_I D_0)\rangle_K+O(e^{-cK}\delta_K)\).
+For the unrestricted Gaussian chain, stationarity implies that
+\[
+ \int_{\RR} P^b(\mathbf1_I D_0)\,d\rho_K
+      =\rho_K(I)\langle D_0\rangle_K .
+\]
+The integral over \(\RR\setminus I\) on the left has magnitude
+\(O(e^{-cK}\delta_K)\). Indeed,
+\(\big|P^b(\mathbf1_I D_0)\big|\le C_* K^2 P^bW\)
+there, and \(P^bW=R\delta_K+\sum_{r=b}^{b+R-1}T_r\).
+Each tilted Gaussian used in \eqref{eq:meanW} has exponentially small
+tail outside \(I\). Thus the initial centered term contributes at most
+\(O(e^{-cK}\delta_K)\), using \eqref{eq:startblock}.
+The accumulated error in \eqref{eq:iterblock} has the same bound
+after averaging. It follows that
+\begin{equation}\label{eq:centerloss}
+         K-K'=\langle D_b\rangle_K
+           =8\pi^2 bK^2e^{-AK}(1+O(e^{-cK})).
+\end{equation}
+The new defect \(D'_0=K'-h_b''=D_b-\langle D_b\rangle_K\) thus
+satisfies
+\[
+ |D'_0(x)|\le (2\pi K)^2
+       \left(\sum_{j=0}^{R-1} T_j(x)+2R\delta_K\right)
+       +O(K^{-1}\delta_K+e^{-cK}W(x)).
+\]
+Every exponent in the definition of \(W_K\) has bounded coefficient
+of \(K\) on \(I\). Since \(R\) is fixed during the iteration at
+initial precision \(\beta\), we have
+\(W_{K'}(x)/W_K(x)=1+O(|K-K'|)\) uniformly on \(I\).
+The same estimate holds for the relative densities of the two
+Gaussians conditioned on \(I\), by direct division. Thus for a fixed
+\(C_*>16\pi^2\) taken sufficiently large, the first inequality
+of \eqref{eq:startblock} holds at \(K'\). The coefficient in the
+last display is independent of \(C_*\), and only the lower threshold
+on \(\beta\) needs to depend on the chosen constant.
+Since \(\langle D'_0\rangle_K=0\), one also has
+\[
+ \big|\langle D'_0\rangle_{K'}\big|
+     \le C |K-K'|\, C_* K^2 R\delta_K
+     =O(K^{9/2}R\delta_K^2)
+     \le (K')^6\delta_{K'}^2
+\]
+for large \(\beta\). This proves the full induction step, whenever
+the new precision stays in the stated interval.
+
+\subsection{Initialization and elapsed time}
+
+\begin{proof}[Proof of Theorem~\ref{th:fullprefactor}]
+For the initial heat kernel the curvature identity of
+Section~\ref{sec:curve} gives on \(I\)
+\[
+ 0\le\beta-h_{\rm in}''(x)\le C\beta^2 S(x)\big|_{K=\beta}.
+\]
+Indeed estimate the image variance by its second moment about the
+central image and bound the denominator below by that image alone.
+Take \(K_0=\langle h_{\rm in}''\rangle_\beta\). Then
+\(0\le\beta-K_0\le C\beta^2e^{-A\beta}\) by \eqref{eq:meanW}.
+The pointwise estimate and the same change of Gaussian as after
+\eqref{eq:centerloss} establish \eqref{eq:startblock} at \(K_0\),
+increasing the fixed \(C_*\) if necessary. In particular the mean
+defect at \(K_0\) is \(O(\beta^4 e^{-2A\beta})\), by multiplying
+the change of the conditioned density \(O(|\beta-K_0|)\) by
+the absolute mean defect \(O(\beta^2e^{-A\beta})\).
+
+Run successive blocks to the first endpoint \(K_{\rm end}\le
+\kappa\beta\). The positive decrease \eqref{eq:centerloss} is
+bounded below on this compact interval for any fixed sufficiently
+large \(\beta\), so the endpoint is reached. The overshoot is
+\(o(1)\). All starting precisions and the endpoint lie in
+\([\kappa\beta/2,\beta]\). For each iterate up to that endpoint,
+\eqref{eq:localerr} gives exponentially small absolute errors
+on \(I\). Outside \(I\) we have \(h(y)\ge KL^2/2-o(1)\) by
+monotonicity. The second moment of the principal coordinate under
+\(f\) is therefore \(O(K^{-1})\), by Gaussian comparison on \(I\)
+with a normalizing integral bounded below by \(c/\sqrt K\).
+For fixed \(n\) the ratio \(\widehat f(n)/\widehat H_\beta(n)\)
+tends to one uniformly over all these iterates. Thus no fixed
+relative loss has occurred through the endpoint.
+
+For the elapsed time use the exact derivative
+\(\mathcal F'(t)=e^{At}/(8\pi^2t^2)\). Throughout the decrement
+in \eqref{eq:centerloss}, this derivative differs from its value
+at \(K\) by a relative \(O(|K-K'|)\), since its logarithmic
+derivative is bounded. It follows that
+\[
+       \mathcal F(K)-\mathcal F(K')
+                = b(1+O(e^{-cK}))=b(1+O(e^{-c'\beta})).
+\]
+Summing over the blocks gives the total iteration count \(J_*\)
+to this endpoint. The errors multiply the actual block lengths,
+so after summing they are still exponentially small relative to
+\(J_*\). Since \(\beta-K_0=O(\beta^2e^{-A\beta})\),
+\(\mathcal F(\beta)-\mathcal F(K_0)=O(1)\), and since
+\(K_{\rm end}\le\kappa\beta\),
+\(\mathcal F(K_{\rm end})/\mathcal F(\beta)=O(e^{-c\beta})\).
+Here one integration by parts gives
+\(\mathcal F(t)\sim e^{At}/(8\pi^2 A t^2)\).
+Thus \(J_*=\mathcal F(\beta)(1+O(e^{-c\beta}))\).
+
+It remains to bound the time beyond this endpoint.
+Put \(K=K_{\rm end}\). The very next step satisfies
+\begin{equation}\label{eq:lastglobal}
+                \max\widetilde h''\le K+O(e^{-cK}).
+\end{equation}
+Indeed for every \(|x|\le\pi\) the conditional normalizer \(Z_h(x)\)
+is bounded below by \((1-O(e^{-cK}))G_K(x)\). Keep the real sum
+\(x\) with all coordinates in \(I\), and use \eqref{eq:localerr}.
+The Gaussian conditional means \(x/m\) lie a fixed distance inside
+\(I\), uniformly even at the endpoints. If any principal coordinate
+is outside \(I\), the unnormalized conditional contribution is at most
+\(\exp(-mK L^2/2+o(1))\), since \(h\) is nonnegative and
+nondecreasing with distance from zero. As \(mL^2>\pi^2\), this
+bounds the conditional probability of the outside event by
+\(O(e^{-cK})\) on the whole circle. Now
+\(\widetilde h''(x)\le\EE_x h''(Y_1)\) by \eqref{eq:dtransfer}.
+Use \(h''\le K+O(e^{-cK})\) on \(I\) and \(h''\le\beta\)
+everywhere to get \eqref{eq:lastglobal}.
+
+By \eqref{eq:crudedrop}, from any maximum curvature at most
+\(K_*=\kappa\beta+o(1)\), a fixed small positive curvature
+threshold is reached in
+\[
+             O\big(e^{m^2\pi^2K_*/2}\log\beta\big)
+                 = O\big(e^{A\beta/4}\log\beta\big)
+\]
+further steps. Indeed the ratio at each step is at most
+\(1-e^{-m^2\pi^2K_*/2}\). Choosing the threshold so small that
+\(\|f-1\|_\infty<(1-\eta)/2\) forces escape since
+\(\widehat H_\beta(n)\ge1/2\) for large \(\beta\).
+This remaining time is exponentially small relative to
+\(\mathcal F(\beta)\). Combining the two estimates proves the first
+claim, with some \(c_m>0\). Repeated integration by parts gives the
+displayed expansion. For each fixed integer \(r\ge2\), the remainder
+uses \(\int_1^\beta e^{At}t^{-r}\,dt=O_r(e^{A\beta}\beta^{-r})\),
+as is seen by splitting at \(\beta/2\).
+\end{proof}
+\subsection{Modes growing with the initial precision}
+
+\begin{corollary}\label{cor:growingmodes}
+For fixed \(m\ge2\) there are positive \(a_m,c_m\) such that for
+each fixed \(0<\eta<1\), uniformly for
+\(1\le |n|\le a_m\beta\), one has
+\[
+ \tau_\beta(n,\eta)
+    =\mathcal F(\beta)-\mathcal F(\max\{1,K_\eta\})
+        +O_{m,\eta}(\mathcal F(\beta)e^{-c_m\beta}),\qquad
+ K_\eta=\left(\frac1\beta-\frac{2\log(1-\eta)}{n^2}\right)^{-1}.
+\]
+Consequently the ratio to \(\mathcal F(\beta)\) tends to one when
+\(|n|=o(\beta)\). For \(|n|/\beta\to\nu\) with
+\(0<\nu\le a_m\), subject to the same range, it tends to
+\(1-(1-\eta)^{2A/\nu^2}\).
+\end{corollary}
+
+\begin{proof}
+Give every iterate \(j\) through the stopping endpoint of the previous
+proof the precision \(K_j\) of the block beginning at or immediately
+before \(j\). At the terminal endpoint use \(K_{\rm end}\).
+The bound \eqref{eq:localerr} on \(I\) and monotonicity outside \(I\)
+show that \(f_j\) differs from \(H_{K_j}\) in \(L^1\) by
+\(O(e^{-c\beta})\), uniformly through this endpoint. Indeed, compare
+the unnormalized density \(e^{-h}\) on the interval with the central
+Gaussian, whose integral has order \(K_j^{-1/2}\). Both outside tails
+and the noncentral images in the wrapped density have exponentially
+small total mass. Choose \(a_m\) so small that \(a_m^2/2<c\).
+Division by the initial coefficient now gives for some \(c'>0\)
+\[
+ \left|\frac{\widehat f_j(n)}{\widehat H_\beta(n)}
+      -\exp\left(-\frac{n^2}2(K_j^{-1}-\beta^{-1})\right)\right|
+      \le C e^{-c'\beta}
+\]
+uniformly for the stated range. By the elapsed-time calculation,
+\(j=\mathcal F(\beta)-\mathcal F(K_j)
+ +O(\mathcal F(\beta)e^{-c'\beta})\), decreasing \(c'\) if necessary.
+The incomplete block costs at most \(O(\sqrt\beta)\) steps, absorbed
+in this estimate.
+
+Suppose escape occurs by the endpoint. At its first occurrence and
+one step earlier the comparison exponentials bracket \(1-\eta\) up
+to exponentially small error, since a change between adjacent
+precisions is itself exponentially small by \eqref{eq:centerloss}.
+The logarithm of the comparison exponential has derivative
+\(n^2/(2K^2)\ge1/(2\beta^2)\) on \(0<K\le\beta\).
+Hence \(K_\tau=K_\eta+O_{\eta}(\beta^2e^{-c'\beta})\). If no
+escape has occurred by the endpoint, the same one-sided argument
+gives \(K_\eta\le K_{\rm end}+O_{\eta}(\beta^2e^{-c'\beta})\).
+In the latter case \(\mathcal F(\max\{1,K_\eta\})\) and the remaining
+time are exponentially negligible compared with \(\mathcal F(\beta)\).
+Here one also uses the crude drop to reach curvature
+\(O_{\eta}(e^{-a_m^2\beta/2})\), which is sufficient for the growing
+mode threshold since \(\|f-1\|_\infty=O(\max h'')\) at small
+curvature. This adds at most \(O_{m,\eta}(\beta e^{A\beta/4})\)
+steps by the same geometric bound. This proves the formula.
+
+Finally \(\beta-K_\eta\to\infty\) for \(|n|=o(\beta)\), while
+\(\beta-K_\eta\to-2\log(1-\eta)/\nu^2\) when \(|n|/\beta\to\nu>0\).
+Use the leading asymptotic for \(\mathcal F\). In the first case
+one may separately bound the range \(K_\eta\le\beta/2\) by monotonicity.
+\end{proof}
+
+\section{Relative control up to exponential frequencies}
+An absolute error for the density can exceed the entire Fourier
+coefficient at a large frequency. We first use a few fresh iterations
+to sharpen that error. The shift grid then gives a relative bound on
+a short chain. A comparison in Fourier space transfers it to the long
+chain. This proposed extension uses the block estimates of Section 3.
+
+\begin{theorem}\label{th:window}
+Fix \(0<\epsilon<A/2\) and \(0<\eta<1\). For some \(c>0\)
+depending only on \(m,\epsilon\), uniformly for
+\(1\le |n|\le\exp((A/2-\epsilon)\beta)\),
+\[
+ \tau_\beta(n,\eta)=
+ \big[\cF(\beta)-\cF(\max\{1,K_\eta\})\big]
+ (1+O_{m,\epsilon,\eta}(e^{-c\beta})).
+\]
+\end{theorem}
+
+\subsection{A fixed number of fresh iterations}
+Write \(K_j\) for the block precision as in Corollary~\ref{cor:growingmodes}.
+For any small \(d>0\) we can choose a fixed integer \(r\) and \(L\)
+close enough to \(\pi\) so that whenever \(j\ge r\) is in the block
+construction, with \(K=K_j\),
+\begin{equation}\label{eq:fresh}
+ \|f_j-\cR^r H_K\|_1\le e^{-(A-d)K}.
+\end{equation}
+Here and below the norms on the circle use Haar probability.
+Write \(E_s(t)\) for the infimum defining \(E(t)\) restricted to
+indices at least \(s\), including infinity. Thus \(E_0=E\) and
+\(E_r(t)\ge A-2\pi^2m^{-r}\) on the whole principal interval.
+Choose \(r\) to make the last loss less than \(d/4\).
+
+Start with the two functions \(f_{j-r}/f_{j-r}(0)\) and
+\(H_K/\sqrt{2\pi K}\). Each is bounded by
+\(\exp(-Ky^2/2+\xi K)\) on \([-\pi,\pi]\) and their difference by
+\(\exp(-Ky^2/2-KE_0(|y|)+\xi K)\), for arbitrarily small fixed
+\(\xi>0\) and sufficiently large \(\beta\). Indeed,
+\eqref{eq:centerloss} gives a change of at most a polynomial in
+\(K\) times \(e^{-AK}\) over these \(r\) steps. On \(I\), use
+\eqref{eq:localerr}, \eqref{eq:mixW} and the image cost
+\(2\pi(\pi-|y|)\). Outside \(I\), monotonicity bounds the first
+function by \(\exp(-KL^2/2+o(1))\). Choose \(L\) so that
+\((\pi^2-L^2)/2+2\pi(\pi-L)<\xi/2\).
+The image sum satisfies the same upper bound there.
+
+Apply the homogeneous operation \(u\mapsto (u^m)^{*m}/G_K(0)\)
+to both functions, normalizing their masses only at the end. We claim
+the bounds persist at step \(s\) with \(E_s\) and slack
+\(m^{2s}\xi+o(1)\) for fixed \(s\le r\). For the common envelope
+split the integral by the real sum \(x+2\pi l\) and enlarge each
+box to the unrestricted Gaussian integral. There are at most \(m+2\)
+windings. For the difference telescope the \(m^2\) factors.
+The one difference factor supplies \(e^{-K E_s(|y|)}\), bounded
+on its box by
+\[
+    e^{-AK+o(1)}+\sum_{i=s}^{R-1}T_i(y).
+\]
+This follows from \eqref{eq:unrestricted} and \(K m^{-R}=o(1)\).
+After enlarging the integral its conditional expectation sends
+\(T_i\) to \(T_{i+1}\). With \(t=|x|\) and \(z=|x+2\pi l|\),
+the Gaussian penalty outside the central winding offsets the change
+of argument, since for \(l\ne0\)
+\[
+ \tfrac12(z^2-t^2)\ge 2\pi m^{-i-1}(z-t).
+\]
+Indeed \(z+t\ge2\pi\) and \(m\ge2\). Thus each term after integration
+is at most \(2e^{-KE_{s+1}(t)}\) times the central Gaussian and the
+propagated slack. The number of terms costs \(e^{o(K)}\).
+This proves the claim. Both masses are at least \(c_r/\sqrt K\):
+the initial functions are bounded below on \(|x|\le K^{-1/2}\);
+restricting each free variable to \(|y_i|\le (2m\sqrt K)^{-1}\)
+propagates such a bound on a smaller interval, shrinking it by a
+factor two per step and shrinking the free box accordingly.
+Division by \(G_K(0)\) cancels its volume scale. Taking
+\(m^{2r}\xi<d/4\) now proves \eqref{eq:fresh} after normalization.
+
+\subsection{A grid estimate for a short chain}
+For \(0<a<A/2\), start at \(H_B\) and take at most
+\((A/2-a)B/\log m+O(1)\) steps. We claim that simultaneously
+for every integer \(n\) and every such step \(s\),
+\begin{equation}\label{eq:shortchain}
+ \widehat{\cR^s H_B}(n)=g_B(n)(1+O(e^{-c_a B})).
+\end{equation}
+Throughout these \(O(B)\) steps the precision differs from \(B\)
+by \(O(B^C e^{-AB})\) for a fixed \(C\), by
+\eqref{eq:centerloss} up to a first drop below \(B-1\), which the
+same bound excludes. Apply \eqref{eq:fresh} with \(d<a/2\).
+At the fixed frequency \(m^r\), the fresh \(r\)-step multiplier
+equals one by Lemma~\ref{lem:grid}. The precision change is
+exponentially small, and \(g_B(m^r)\to1\). Consequently
+\(1-\widehat\mu_s^B(m^r)\le e^{-(A-2d)B}\) for large \(B\).
+For \(s<r\) the left side vanishes.
+
+Off \(\grid_r\) on \(\grid_s\) the quantity
+\(1-\cos(m^r x)\) is at least \(c\,m^{-2(s-r)}\) when \(s>r\).
+Hence the mass there is \(O(e^{-2(a-d)B})\). On
+\(\grid_r\setminus\{0\}\) use instead the fixed positive minimum
+of \(1-\cos x\). The mode-one Gaussian comparison from
+Corollary~\ref{cor:growingmodes} makes the mass there exponentially
+small as well. The law thus has exponentially little mass off zero,
+which proves \eqref{eq:shortchain} even for frequencies much larger
+than \(B\).
+
+\subsection{Transferring relative accuracy to a long chain}
+Take \(t=\lfloor(A/2-\epsilon/2)\beta/\log m\rfloor\).
+Choose \(\zeta,d>0\) so small that
+\((A-d)(1-\zeta)>A-\epsilon/8\) and
+\((A/2-\epsilon/4)(1-\zeta)>A/2-\epsilon/2\).
+For \(K=K_j\ge(1-\zeta)\beta\) we prove
+\begin{equation}\label{eq:mixedgoal}
+ \widehat f_j(n)/g_K(n)=1+O(e^{-c\beta})
+ \quad \text{in the range of Theorem~\ref{th:window}.}
+\end{equation}
+If \(j<t+r\), use \eqref{eq:shortchain} directly at \(B=\beta\).
+The change of the Gaussian exponent from replacing \(\beta\) by
+\(K_j\) is \(O(n^2\beta^Ce^{-A\beta})\), as required.
+
+Otherwise compare the coefficient sequences \(u_i\) of
+\(f_{j-t+i}\) and \(v_i\) of \(\cR^{r+i}H_K\) for \(0\le i\le t\).
+By \eqref{eq:shortchain} the latter are uniformly relatively close
+to \(g_K\). Independently, for every \(i\),
+\[
+ \|u_i-v_i\|_\infty\le D:=e^{-(A-\epsilon/4)\beta}.
+\]
+Indeed apply \eqref{eq:fresh} to each chain at the indicated time.
+Their precisions differ from \(K\) by \(O(\beta^Ce^{-AK})\) by
+the preceding first-drop argument, backwards for the long chain.
+The two fresh \(r\)-step densities therefore differ in \(L^1\) by
+at most a polynomial times this precision error. To see the polynomial
+bound, differentiate the wrapped Gaussian sum in its precision and
+integrate the absolute derivative. Each fixed step costs at most
+a polynomial by telescoping the powers, since the densities have
+supremum \(O(\sqrt\beta)\), their powered masses are at least one,
+and convolution by a probability contracts \(L^1\).
+
+All sequences are nonnegative and their sums are \(O(\sqrt\beta)\)
+by the grid bound. The Fourier update at \(w\) is
+\((w^{*m}(n)/w^{*m}(0))^m\), now with discrete convolution.
+The denominator for \(v_i\) is comparable to \(\beta^{(m-1)/2}\)
+by Gaussian summation, taking all free indices of order at most
+\(\sqrt\beta\) for the lower bound. Telescoping with the absolute
+bound \(D\) gives a denominator ratio \(1+O(D)\).
+
+Assume \(|u_i-v_i|\le e_i v_i+\delta_i\) pointwise, initially
+\(e_0=0,\delta_0=D\). Clip \(u_i\) to the interval
+\([(1-e_i)v_i,(1+e_i)v_i]\). The convolution of the clipped
+sequence lies between \((1\pm e_i)^m v_i^{*m}\). Telescoping the
+clipping error costs at most \(C\delta_i\beta^{(m-1)/2}\).
+After division and raising to the power \(m\), we may take
+\[
+ e_{i+1}=m^2 e_i+C(e_i^2+D+\lambda),\qquad
+ \delta_{i+1}=C\lambda^{1-m}\delta_i^m,\quad
+ \lambda=e^{-(A-\epsilon/2)\beta}.
+\]
+Here use convexity in the form
+\((x+y)^m\le (1+\lambda)^{m-1}x^m+
+(1+1/\lambda)^{m-1}y^m\) for nonnegative \(x,y\);
+for the lower estimate apply it to the reversed additive inequality.
+The linear coefficient comes from \((1\pm e_i)^{m^2}\).
+While \(e_i\le e^{-\epsilon\beta/4}\), geometric summation bounds
+\(e_i\) by \(O(m^{2t}\lambda)=O(e^{-\epsilon\beta/2})\), since
+\(t e^{-\epsilon\beta/4}=o(1)\). This closes the induction.
+\subsection{A moving interval for relative comparison}
+We need one more step. Iterating the additive error alone gives a
+factor \(\exp(-c\beta m^t)\), which need not be small relative to
+\(g_K(n)\) at the largest frequencies. Instead stop the clipping
+argument at \(s=\lceil4\log_m\beta\rceil\). At that point
+\(\delta_s\le\lambda\exp(-c\beta m^s)\), by iterating the recurrence
+for \(\delta_i/\lambda\). Thus on \(|n|\le2\beta^2\) we have
+\[
+ |u_s/v_s-1|\le b_s,\qquad b_s=C m^{2s}\lambda .
+\]
+Indeed the denominator is at least \(\tfrac12\exp(-C'\beta^3)\)
+there. Set \(R_s=\beta^2\) and fix \(0<\gamma<1\), say \(1/2\).
+Take \(\zeta\) smaller if necessary so \(4\zeta<\gamma\).
+With \(x_+=\max(x,0)\) we will propagate the bounds
+\begin{align}
+ u_i(n)/v_i(n)&\le(1+b_i)
+    \exp\!\left(\frac{\gamma}{2K}(|n|-R_i)_+^2\right)
+                                    &&(n\in\ZZ),\label{eq:barrier}\\
+ u_i(n)/v_i(n)&\ge1-b_i             &&(|n|\le R_i).\nonumber
+\end{align}
+For \(|n|>2R_s\) the initial upper bound follows from
+\(u_s\le g_\beta\), \(v_s\ge g_K/2\) and
+\(1-K/\beta\le\zeta\), since the exponent has a strict quadratic
+margin absorbing the factor two.
+
+Choose a large fixed \(B>0\) and put \(R_{i+1}=m(R_i-B\beta)\).
+For a convolution at \(n\), give the ordered integer tuples
+\(l_1+\cdots+l_m=n\) probability proportional to
+\(\prod_a v_i(l_a)\). Put \(y=n/m\), \(z_a=l_a-y\).
+By \eqref{eq:shortchain} their weights after normalization are
+bounded by
+\[
+ C K^{-(m-1)/2}\exp\!\left(-\sum_a z_a^2/(2K)\right).
+\]
+Indeed the common factor \(e^{-n^2/(2mK)}\) cancels, and restricting
+the first \(m-1\) coordinates to within \(\sqrt K\) of \(y\) gives
+the lower normalizer uniformly in the shift. Summing the remaining
+Gaussian over translated integer lattices gives
+\[
+ \EE\left[e^{\gamma\sum_a z_a^2/(2K)}
+   \mathbf 1_{\{\max_a|z_a|>B\beta/2\}}\right]\le C e^{-c_\gamma B^2\beta}.
+\]
+For example, pull out half the residual exponent on the tail and
+sum the other half over the first \(m-1\) coordinates. Fix \(B\)
+so this bound is at most \(D\). The unrestricted weighted expectation
+is bounded by a constant independent of \(n,i,\beta\).
+
+To estimate the upper convolution ratio set
+\(q_R(x)=(|x|-R)_+^2\). Its derivative is 2-Lipschitz, so
+\[
+ \sum_a q_{R_i}(l_a)
+   \le m q_{R_i}(y)+\sum_a z_a^2
+\]
+because the linear terms cancel. If \(|y|\le R_i-B\beta/2\),
+all the penalties vanish except on the tail just bounded. The ratio
+is at most \((1+b_i)^m(1+D)\). Otherwise it is at most
+\(C(1+b_i)^m\exp(\gamma m q_{R_i}(y)/(2K))\).
+In this latter region
+\[
+ q_{R_{i+1}}(n)-m^2 q_{R_i}(y)\ge m^2 B^2\beta^2/4 .
+\]
+The surplus absorbs \(C^m\) after powering. For \(|n|\le R_{i+1}\)
+all the input indices lie in the previous interval outside the
+exceptional event, giving a lower convolution ratio at least
+\((1-b_i)^m(1-D)\).
+Using again the independent denominator ratio \(1+O(D)\),
+both claims in \eqref{eq:barrier} therefore hold at the next step
+with \(b_{i+1}=m^2 b_i+C(b_i^2+D)\).
+The same geometric bound as before gives \(b_t=O(m^{2t}\lambda)\).
+Finally
+\[
+ R_t\ge m^{t-s}\big(\beta^2-mB\beta/(m-1)\big)
+       \ge \exp((A/2-\epsilon)\beta)
+\]
+for sufficiently large \(\beta\). This proves \eqref{eq:mixedgoal}
+by comparison with \(v_t\). The use of a growing interval, rather
+than absolute error alone, is essential here.
+
+
+\paragraph{Uniform constants and the accumulated error.}
+For clarity, the choices in this comparison can be made without
+letting \(B\) depend on the time or frequency. On the tail,
+\(\sum z_a^2>B^2\beta^2/4\), so removing half the residual
+Gaussian exponent costs at most
+\(\exp(-(1-\gamma)B^2\beta/16)\), using \(K\le\beta\).
+The sum of the other half on each shifted free coordinate is bounded
+by \(1+C_\gamma\sqrt K\), by splitting at the maximum and comparing
+the two decreasing tails to integrals. Thus a fixed \(B\) with
+\((1-\gamma)B^2/16>A+1\) suffices for all large \(\beta\).
+For the surplus put \(h=|y|-R_i\) and \(b=B\beta\).
+The required difference divided by \(m^2\) is
+\((h+b)_+^2-h_+^2\). On \([-b/2,0]\) this is at least
+\(b^2/4\), and on \([0,\infty)\) it is at least \(b^2\).
+
+One can check the error bound directly without presupposing its
+smallness. Put \(a=m^2\), and choose a fixed \(H\) larger than twice
+the sum of the initial constant in \(b_s\) and \(C/(a-1)\).
+Up to a possible first violation of \(b_i\le H a^i\lambda\),
+divide the recurrence by \(a^{i+1}\) and sum. The linear contribution
+is at most \(H\lambda/2\), including the initial value and all
+terms from \(D\le\lambda\). The quadratic contribution is at most
+\[
+  C H^2\lambda^2\sum_{i=s}^{t-1}a^{i-1}
+       \le C_m H^2\lambda^2 a^t=o(\lambda),
+ \qquad a^t\lambda\le e^{-\epsilon\beta/2}.
+\]
+This contradicts the first violation and justifies every use of
+small relative errors. Solving the radius recurrence exactly gives
+\(R_t=m^{t-s}\beta^2-mB\beta(m^{t-s}-1)/(m-1)\).
+The floor and ceiling in \(t,s\) cost at most a factor \(m^2\)
+in \(m^{t-s}\). The remaining factor
+\(e^{\epsilon\beta/2}/\beta^2\) tends to infinity, proving the
+claimed coverage. This comparison uses the earlier independent
+absolute and short-chain estimates.
+
+\subsection{From the coefficient to the stopping time}
+\begin{proof}[Proof of Theorem~\ref{th:window}]
+Stop the comparison at the first block endpoint with
+\(K_j\le(1-\zeta/2)\beta\). The overshoot is exponentially small,
+so \eqref{eq:mixedgoal} holds through it. Summing the elapsed-time
+estimate only over completed blocks gives, at any earlier or equal step,
+\[
+ \cF(\beta)-\cF(K_j)=j+O(j e^{-c\beta}+\sqrt\beta).
+\]
+The last term covers initialization and a partial block. Put
+\(Q=\cF(\beta)-\cF(\max\{1,K_\eta\})\).
+Integrating over the last \(\min(1,\beta-K_\eta)\) units gives
+\[
+ Q\gg_{m,\eta}e^{A\beta}\min(\beta^{-2},n^{-2}),
+ \qquad \beta-K_\eta=\frac{2L_\eta\beta^2}{n^2+2L_\eta\beta}.
+\]
+Thus even \(\sqrt\beta\) is exponentially negligible compared to \(Q\).
+
+If a first hit has occurred, apply \eqref{eq:mixedgoal} there and
+one step earlier. The change in \(n^2/(2K_j)\) in one step is
+exponentially small by \eqref{eq:centerloss} and the choice of
+\(\zeta\). The two inequalities bracket \(L_\eta\) with exponentially
+small error. In particular \(K_\eta\asymp\beta\) and
+\(|K_\tau-K_\eta|\le C\beta^2 n^{-2}e^{-c\beta}\).
+The corresponding error in \(\cF\) is
+\(O(e^{A\beta}n^{-2}e^{-c\beta})\), exponentially small relative
+to \(Q\) after absorbing a polynomial. The elapsed-time estimate
+now proves the assertion.
+
+Otherwise the endpoint comparison gives \(n^2=O_{m,\eta,\zeta}(\beta)\)
+and \(K_\eta\le(1-\zeta/3)\beta\) for large \(\beta\).
+Both \(Q\) and the elapsed time to this endpoint are then
+\(\cF(\beta)(1+O(e^{-c\beta}))\). The total time to reach
+\(\kappa\beta\) has the same estimate. Beyond it, the crude drop
+used in Theorem~\ref{th:fullprefactor} suffices, since the initial
+coefficient stays bounded below by a positive constant. These
+lower and upper times finish the proof.
+\end{proof}
+
+\paragraph{Three regimes.}
+For \(|n|=o(\beta)\), the gap \(\beta-K_\eta\) tends to infinity
+and the time is equivalent to \(\cF(\beta)\). If
+\(|n|/\beta\to\nu>0\) is finite, the gap tends to \(2L_\eta/\nu^2\)
+and the fraction of that time tends to \(1-(1-\eta)^{2A/\nu^2}\).
+When \(|n|/\beta\to\infty\) within the theorem, the gap tends to zero.
+The integrand is then equivalent to its endpoint value throughout,
+giving \(\tau_\beta\sim L_\eta e^{A\beta}/(4\pi^2 n^2)\).
+
+\section{A frequency at which the integral breaks down}
+The formula for the continuous approximation need not hold up to
+\(e^{A\beta/2}\). Set \(s=\lfloor A\beta/(2\log m)\rfloor\)
+and \(n=m^s\). For all \(0\le j\le s\), Lemma~\ref{lem:grid}
+gives \(\widehat f_j(n)=g_\beta(n)\), so the first loss takes at least
+\(s+1\) steps. In contrast,
+\[
+ \beta-K_\eta=\frac{2L_\eta\beta^2}{n^2+2L_\eta\beta}
+ \le 2m^2 L_\eta\beta^2 e^{-A\beta}.
+\]
+As \(K_\eta\sim\beta\), bounding the integrand on this interval by
+\(O_m(e^{A\beta}/\beta^2)\) gives
+\(\cF(\beta)-\cF(K_\eta)=O_{m,\eta}(1)\).
+The discrepancy comes from the exact divisibility of the mode by the
+grid order. The obstruction is at the endpoint excluded in Theorem~\ref{th:window}.
+
+\paragraph{Sources and status.}
+This working, AI-assisted argument combines the shift calculation
+from the M053-K draft, the conditional curvature identity in
+M053-I, Section 8, and the internal all-orders and growing-mode proofs.
+Section 4 develops the internal growing-mode proposal.
+Its moving-interval comparison replaces the proposed terminal
+absolute-error estimate. This step merits a separate audit. The block estimates and their uniformity
+require specialist review. We claim no external review, formal
+verification or priority.
+
+\end{document}

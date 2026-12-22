@@ -1,0 +1,429 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-16.md for review status.
+\newcommand{\ArticleTitle}{Maximal correlation across scales with incomplete observations}
+\newcommand{\RunningTitle}{Correlation across scales}
+\newcommand{\SeriesLabel}{PROBABILITY  /  TRANSFER OPERATORS}
+\newcommand{\ArticleAbstract}{We bound maximal correlation between two regions using a common conditioning field and two incomplete observations of that field. An angular estimate charges the lost projection at each end. A relative estimate preserves a strictly positive gap whenever four conditional and coarse coefficients are strictly below one. Iteration over aligned layers gives a uniform criterion at bounded physical time. For stationary positive transfer operators we quantify the loss from observing only one slice. A four-state counterexample shows why a bounded observation loss alone cannot transfer a uniform spectral gap.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M053-E \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\rh}{\rho}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\AAf}{\mathcal A}
+\newcommand{\BBf}{\mathcal B}
+\newcommand{\ZZf}{\mathcal Z}
+\newcommand{\FFf}{\mathcal F}
+\newcommand{\rhos}{\overline\rho}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\section{Why a buffer has a price}
+
+Suppose two distant regions of a random field can each be observed at two resolutions. A correlation that persists in the fine observations may be visible at the coarse resolution. It may instead survive inside a fibre of the coarse observation, or escape both tests if information from the far end enters the conditional expectation at the near end. The last possibility complicates the passage from one scale to the next.
+
+This paper quantifies that third effect in two ways. The first estimate subtracts angular errors from the separation of two subspaces. The second preserves a strictly positive gap whenever the four input correlations are strictly below one. In a sequence of scales it suffices to make the relative errors summable. We then give two transfers to stationary Markov chains, spelling out a distinction between observing a single blocked slice and observing an entire half-line. The distinction matters even for four states.
+
+\plate[Wheat]{\textbf{Scope.} The probability inequalities are unconditional. The multiscale spectral conclusion has hypotheses on conditioned layers and on the last coarse scale. We do not prove those hypotheses in the four-dimensional weak-coupling limit. No field construction, continuum mass, or solution of the Yang--Mills problem follows from the numerical examples.}
+
+\subsection{Notation and antecedents}
+Work on a standard probability space with countably generated observation fields modulo null sets. Write \(H_{\AAf}=L^2_0(\AAf;\mathbb R)\), \(P_{\AAf} f=\EE(f\mid\AAf)\), and
+\[
+ \rho(\AAf,\BBf)=\sup\{|\ip f g|: f\in H_{\AAf},\ g\in H_{\BBf},
+                    \ \nrm f=\nrm g=1\}.
+\]
+The value for a trivial space is zero. Write \(\rhos(\AAf,\BBf\mid\ZZf)\) for the essential supremum of the same coefficient under regular conditional laws. One can take the supremum over countable simple-function families from generating algebras, recentering and normalizing under the conditional law. Truncation and density justify this version and provide measurability. This coefficient controls each conditional covariance by the product of conditional standard deviations. It is stronger than many averaged tests.
+
+Maximal correlation, its mixing interpretation, tensorization, and conditional dependence estimates have an extensive literature \cite{bradley,wits,peyre}. Our starting point is simply orthogonal projection. We isolate explicit angle and relative estimates for a common conditioning field with two incomplete end observations. No priority claim about general correlation inequalities is needed.
+
+\section{Three bounds for one step}
+Fix \(\ZZf_L,\ZZf_R\subseteq\ZZf\). They need not be independent, nor need they be contained in their respective fine fields. Put
+\[
+ r=\rho(\ZZf_L,\ZZf_R),\qquad
+ s=\rhos(\AAf,\BBf\mid\ZZf),\qquad m=\max(r,s).
+\]
+Define errors and their conditional majorants by
+\begin{align*}
+ \epsilon_A&=\nrm{(P_{\ZZf}-P_{\ZZf_L})|_{H_{\AAf}}},&
+ q_A&=\rhos(\AAf,\ZZf\mid\ZZf_L),\\
+ \epsilon_B&=\nrm{(P_{\ZZf}-P_{\ZZf_R})|_{H_{\BBf}}},&
+ q_B&=\rhos(\BBf,\ZZf\mid\ZZf_R).
+\end{align*}
+The restriction is an operator on a domain subspace with values in the full \(L^2\). Let \(f,g\) be centered unit test functions at the two ends. Decompose
+\begin{equation}\label{eq:split}
+ f=U+e+R,\qquad g=V+e'+S,\qquad
+ U=P_{\ZZf_L}f,\quad U+e=P_{\ZZf}f,
+\end{equation}
+and use the right-hand projections for \(g\). Each decomposition is orthogonal. The two coarse components lie in \(L^2(\ZZf)\) and the residuals are orthogonal to this whole space.
+
+\begin{lemma}[Control by conditional data]\label{lem:data}
+We have
+\[
+ |\ip R S|\le s\nrm R\nrm S,\qquad
+ \nrm e\le q_A\sqrt{\nrm e^2+\nrm R^2},\quad
+ \nrm{e'}\le q_B\sqrt{\nrm{e'}^2+\nrm S^2}.
+\]
+In particular \(\epsilon_i\le q_i\) for each end.
+\end{lemma}
+\begin{proof}
+Integrate the conditional covariance of \(f,g\) given \(\ZZf\), apply the defining bound, and use Cauchy--Schwarz in the conditioning variable. For the second estimate, \(P_{\ZZf_L}e=0\) and \(\ip f e=\nrm e^2\). Integrating the conditional covariance of \(f,e\) given \(\ZZf_L\) therefore yields
+\[
+ \nrm e^2\le q_A\,\nrm{f-U}\,\nrm e .
+\]
+Divide if \(\nrm e>0\) and use orthogonality. The right side works in the same way.
+\end{proof}
+
+\begin{theorem}[Linear and angular bounds]\label{th:angle}
+With \(\rho=\rho(\AAf,\BBf)\),
+\begin{align}
+ \rho&\le m+\epsilon_A+\epsilon_B,\label{eq:linear}\\
+ \arccos\rho&\ge\pos{\arccos m-\arcsin\epsilon_A-\arcsin\epsilon_B}.
+ \label{eq:angle}
+\end{align}
+Either bound permits the substitution \(\epsilon_i\mapsto q_i\). If both coarse projections are fully observed at their respective ends, the bound reduces to the maximum of \(r\) and \(s\).
+\end{theorem}
+\begin{proof}
+Let \(x=f-e,\ y=g-e'\). All cross terms between coarse and residual components vanish. Thus
+\[
+ |\ip x y|\le r\nrm U\nrm V+s\nrm R\nrm S\le m\nrm x\nrm y .
+\]
+Writing \(\ip f g=\ip x y+\ip e g+\ip x{e'}\) gives \eqref{eq:linear}. Reverse the sign of \(g\) if necessary. If \(x,y\ne0\), their angle is at least \(\arccos m\), while the angles of \(f,x\) and \(g,y\) are \(\arcsin\nrm e\) and \(\arcsin\nrm{e'}\) by orthogonality. The spherical triangle inequality gives \eqref{eq:angle} for this pair. If a projected vector is zero the right side vanishes. Take the supremum over pairs using continuity.
+\end{proof}
+
+\begin{example}[Why the end fields matter]\label{ex:leak}
+Let \(X,Y\) be independent unbiased signs and \(N\) an independent sign with mean \(u\in(0,1)\). Take
+\[
+ \AAf=\sigma(X,NY),\quad\BBf=\sigma(Y),\quad
+ \ZZf=\sigma(X,Y),\quad
+ \ZZf_L=\sigma(X),\quad\ZZf_R=\sigma(Y).
+\]
+Then \(r=s=0\), yet \(\rho=u\). Indeed \(Y\) spans the centered space on the right and \(\EE(Y\mid X,NY)=uNY\). Also \(P_{\ZZf}\) maps the orthonormal centered basis \(X,NY,XNY\) to \(X,uY,uXY\), so \(\epsilon_A=u,\epsilon_B=0\). Both bounds are attained. If the full field of projected observables were used on the left, it would already contain \(Y\).
+\end{example}
+
+\section{A relative estimate that preserves strict separation}
+
+For growing observation windows an additive error can be larger than the available gap. Lemma~\ref{lem:data} also bounds the error \emph{relative} to the residual. This leads to a positive estimate even when \eqref{eq:angle} gives zero separation.
+
+\begin{theorem}[Relative estimate]\label{th:relative}
+Suppose \(r,s,q_A,q_B<1\). Set
+\[
+ A=\frac{q_A}{\sqrt{1-q_A^2}},\quad B=\frac{q_B}{\sqrt{1-q_B^2}},\quad
+ C=\sqrt{A^2+B^2},\qquad H=\sqrt{1+\max(A^2,B^2)} .
+\]
+For \(\alpha=\sqrt{1-r}\), \(\gamma=\sqrt{1-s}\), define
+\[
+ M=\begin{pmatrix}1/\alpha&C/(\alpha\gamma)\\0&H/\gamma\end{pmatrix}.
+\]
+Then
+\begin{equation}\label{eq:positive}
+ 1-\rho(\AAf,\BBf)\ \ge\ \nrm M_{2\to2}^{-2}
+ \ \ge\ \frac{\min(1-r,1-s)}{(H+C/\gamma)^2}>0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use \eqref{eq:split} with \(\ip f g\ge0\). Put \(X^2=\nrm U^2+\nrm V^2\), \(Y^2=\nrm R^2+\nrm S^2\). The relative bounds \(\nrm e\le A\nrm R\), \(\nrm{e'}\le B\nrm S\) give
+\[
+ 2\le X^2+H^2Y^2,\qquad \nrm{e-e'}\le CY.
+\]
+Separate the two orthogonal components of the difference of the tests. With \(d=\nrm{P_{\ZZf}(f-g)}\) and \(h=\nrm{R-S}\) we have
+\[
+ d^2+h^2=2(1-\ip f g),\qquad
+ \alpha X\le \nrm{U-V}\le d+CY,\qquad \gamma Y\le h.
+\]
+Indeed \(2\ip U V\le r X^2\) and \(2\ip R S\le sY^2\).
+Consequently \((X,HY)^{\mathsf T}\) is bounded coordinatewise by
+\(M(d,h)^{\mathsf T}\). Taking squared lengths and dividing by two gives the first inequality. To obtain the second, bound the diagonal norm by \(H/\min(\alpha,\gamma)\) and the off-diagonal norm by \(C/(\gamma\min(\alpha,\gamma))\).
+\end{proof}
+
+The first expression in \eqref{eq:positive} is elementary to evaluate. If \(T=\operatorname{tr}(M^{\mathsf T}M)\) and \(D=(\det M)^2\), its value is
+\[
+                 \frac{2}{T+\sqrt{T^2-4D}}.
+\]
+When \(q_A=q_B=0\) it recovers the maximum principle exactly. Unlike \eqref{eq:angle}, this conclusion uses conditional coefficients. Replacing them by the absolute operator errors in Theorem~\ref{th:relative} would discard the comparison to \(Y\) in the proof.
+
+\subsection{A separate test when the observations are nested}
+Suppose now only that \(\ZZf_L\subseteq\AAf\) and \(\ZZf_R\subseteq\BBf\). Decompose each centered space into fluctuations of conditional mean zero and functions of its observed end. Call these summands \(A_0,A_1\) and \(B_0,B_1\). Let \(c_{ij}\) be the supremum of the absolute inner product of unit vectors from \(A_i,B_j\), with zero for an empty test class. For the matrix \(D=(c_{ij})\),
+\begin{equation}\label{eq:block}
+ \max c_{ij}\le\rho(\AAf,\BBf)\le\nrm D_{2\to2}
+ \le\max(c_{00},c_{11})+\max(c_{01},c_{10}).
+\end{equation}
+Testing the summands gives the first inequality. Expanding \(f,g\) and collecting the two component lengths bounds their inner product by the matrix bilinear form on unit vectors in \(\mathbb R^2\). Splitting the matrix into diagonal and anti-diagonal terms gives the last inequality. This route uses unconditional fluctuations, which need not have small conditional correlation in every fibre.
+
+\section{Stationary transfer and an observation loss}
+
+Let \(T\) be a compact self-adjoint operator on \(L^2(\mu)\) with a nonnegative symmetric integral kernel. Assume in addition that the quadratic form is nonnegative and that the top eigenvalue \(\lambda_0>0\) is simple with strictly positive unit eigenfunction \(\Omega\). Set
+\[
+  \pi(dx)=\Omega(x)^2\mu(dx),\qquad
+  Ph=\frac{T(\Omega h)}{\lambda_0\Omega}.
+\]
+The eigenfunction equation and symmetry give a Markov kernel reversible for \(\pi\). Multiplication by \(\Omega\) intertwines \(P\) with \(T/\lambda_0\). Its norm on centered functions is \(u=\lambda_1/\lambda_0\). For the discussion of excited states suppose \(0<u<1\).
+
+\begin{proposition}[Time geometry]\label{prop:stationary}
+For the stationary two-sided chain with this kernel and every integer \(t\ge1\),
+\[
+ \rho(\sigma(X_j:j\le0),\sigma(X_j:j\ge t))=
+ \rho(X_0,X_t)=\nrm{P^t}_{L^2_0\to L^2_0}=u^t .
+\]
+\end{proposition}
+\begin{proof}
+By conditional independence and the Markov property, the expectation of a product of two tests from the indicated fields is the pairing of their conditional means at times \(0,t\), with \(P^t\) between them. Both conditional means are contractions. Testing the same unit eigenfunction at both ends attains \(u^t\).
+\end{proof}
+
+\begin{example}[Closing the time axis changes the answer]
+For a symmetric binary chain with transition probabilities \((1+u xy)/2\), \(x,y=\pm1\), put the product of transition factors on a ring of length \(N\). At distance \(0<t<N\) the two-spin weight is proportional to
+\((1+u^t xy)(1+u^{N-t}xy)\). The centered single-spin spaces are one dimensional. Their correlation is therefore
+\[
+                \frac{u^t+u^{N-t}}{1+u^N}>u^t .
+\]
+A finite periodic calculation cannot simply be substituted into Proposition~\ref{prop:stationary}.
+\end{example}
+
+Let \(Q\) be conditional expectation onto a subfield of the time-zero slice. Write \(E\) for the \(u\)-eigenspace, \(Y_j\) for the observation at slice \(j\), and
+\[
+ \eta=\max_{\phi\in E,\ \nrm\phi=1}\nrm{Q\phi}^2.
+\]
+The maximum exists by compactness and \(u>0\).
+\begin{proposition}[Observation loss]\label{prop:loss}
+On centered functions,
+\[
+ \eta u^t\le \rho(Y_0,Y_t)=\nrm{QP^tQ}
+ \le \rho(\sigma(Y_j:j\le0),\sigma(Y_j:j\ge t))\le u^t .
+\]
+Equality of the single-slice coefficient with \(u^t\) at one time is equivalent to \(\eta=1\), hence to equality at all positive integer times. For \(\eta>0\) and a physical duration \(\tau\) per transition, the physical spectral rate \(m_*=-\log u/\tau\) satisfies
+\begin{equation}\label{eq:rate}
+ \frac{-\log\rho(Y_0,Y_t)+\log\eta}{t\tau}
+ \le m_*\le \frac{-\log\rho(Y_0,Y_t)}{t\tau}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The operator formula follows by testing only functions of \(Y\), and the upper bounds follow by restriction. For a maximizing \(\phi\), if \(\eta>0\), test \(Q\phi/\sqrt\eta\) at both ends. Its squared overlap with \(\phi\) equals \(\eta\). Positivity of the spectrum bounds the remaining contribution below by zero. If \(\eta=0\) the lower bound is automatic. Compactness and positivity of \(QP^tQ\) imply that equality with \(u^t>0\) gives a unit maximizing vector in the range of \(Q\). Its spectral measure for \(P\) is supported on \(u\). Conversely any such vector gives equality. Taking logarithms yields \eqref{eq:rate}.
+\end{proof}
+
+For nested observations with projections \(Q_0=I,Q_1,\ldots,Q_n\), a fixed first eigenfunction gives a lower bound on the final \(\eta\) equal to
+\(\prod_{j=1}^n\nrm{Q_j\phi}^2/\nrm{Q_{j-1}\phi}^2\), provided the denominators are positive. The same vector must be used in every factor. A uniform positive lower bound \(\eta_*\) on this product and an upper bound \(v<\eta_*\) on a single blocked correlation at durations at most \(D_*\) give \(m_*\ge\log(\eta_*/v)/D_*\). A uniform exponential bound at all large times also suffices by \eqref{eq:rate}.
+
+\begin{example}[Bounded loss can hide a closing gap]\label{ex:hidden}
+Take independent coordinates \(X_j,N_j\). The first is the stationary binary chain above. The second is refreshed independently at each time with mean \(a\in(0,1)\). This product chain has spectrum \(1,u,0,0\). Observe \(Y_j=X_jN_j\). Then \(\EE(X_j\mid Y_j)=aY_j\), so \(\eta=a^2\), and \(\rho(Y_0,Y_t)=a^2 u^t\) for \(t\ge1\). At unit time the observations stay bounded away from one while \(-\log u\) tends to zero as \(u\uparrow1\). Even a fixed positive overlap and bounded logarithmic loss need a quantitative comparison to the observed correlation.
+\end{example}
+
+\section{Iteration along complete layers}
+
+Consider a chain on the whole time line, with slice spacing \(a\). Write \(\FFf_{\le v},\FFf_{\ge v}\) for past and future fields including their endpoint slices. A boundary variable \(X_v\) is taken to include all the data required to separate these fields. For each \(k=1,\ldots,K\) take boundaries at multiples of \(w_k=b^k a\), \(b\ge2\) an integer. The coarse field \(\ZZf_k\) is generated by observations, each assigned to one closed layer between consecutive boundaries and measurable there. A slice-only observation may be assigned to either adjacent layer, once. Nested decimations are allowed.
+
+\begin{lemma}[Conditioning separated observations]\label{lem:split}
+Assume past and future are conditionally independent given the boundary variable at every cut used. After conditioning on any fixed subcollection of layer observations at one scale, the same separation holds for almost every conditional law. If the conditional correlation of consecutive boundary variables across layer \(j\) is \(\theta_j(z)\), the correlation of the past before the first boundary and the future after the last is bounded by the product of the intervening \(\theta_j(z)\).
+\end{lemma}
+\begin{proof}
+At a cut, let \(X\) denote the boundary. With \(X\) fixed, the joint conditional law of past and future factors. Every selected observation can be placed on one side of this cut. Disintegrate each of the two conditional factors against its own observation, then take their product. Testing on left and right rectangles and integrating against the conditional observation laws gives the original joint law. Uniqueness of conditional distributions gives separation under conditioning on the observations and \(X\). The argument also applies to countably many observations regarded as one tuple per side. Countable generating classes allow a common full-measure set for all the cuts. This proof never assigns a density to a level set of a deterministic observation.
+
+For a Markov triple \(D,E,F\), conditional means of centered tests on \(D,F\) given \(E\) have norms at most \(\rho(D,E)\) and \(\rho(E,F)\) times the original norms. Conditional independence yields the product bound. Under the conditional law just constructed apply this argument at successive boundaries, including the two bounding slices. End factors are at most one.
+\end{proof}
+
+This lemma requires genuine separators for the probability law being considered. A time circle, a global gauge choice, and an observation assigned to a layer but depending on links outside that layer each require separate treatment. For a quotient observation, generation by the indicated local data must be justified. Conditioning on more data can change the conditional coefficient in either direction.
+
+\subsection{Aligning the buffers}
+Choose positive integers \(n_k\). Set
+\begin{equation}\label{eq:align}
+ S_0=0,\qquad S_k=w_k\big(\lceil S_{k-1}/w_k\rceil+n_k\big),
+ \qquad t=2S_K+2w_K .
+\end{equation}
+The second endpoint \(t-S_k\) is also a scale-\(k\) boundary. The rounding in \eqref{eq:align} ensures that each buffer contains at least \(n_k\) \emph{complete} layers even when the preceding shift is off the new grid.
+
+Let \(\AAf_0=\FFf_{\le0}\), \(\BBf_0=\FFf_{\ge t}\). At step \(k\), take \(\AAf_k\) to consist of the \(\ZZf_k\)-observations assigned to layers ending by \(S_k\), and \(\BBf_k\) those assigned to layers starting at or after \(t-S_k\). Set \(\rho_k=\rho(\AAf_k,\BBf_k)\). Assume the following bounds, each in the essential-supremum sense for the appropriate conditioning law.
+\begin{enumerate}
+\item Given all of \(\ZZf_k\), the product across complete layers in \([S_{k-1},t-S_{k-1}]\) is at most \(s_k\).
+\item Given \(\AAf_k\) alone, the product across complete layers in the left buffer \([S_{k-1},S_k]\) is at most \(a_k\). Given \(\BBf_k\) alone, the product in the reflected right buffer is at most \(b_k\).
+\end{enumerate}
+The symbol \(b_k\) here denotes a correlation bound, distinct from the integer base \(b\).
+
+\begin{theorem}[Multiscale separation]\label{th:iterate}
+Let \(s_*=\max_k s_k\), \(r_*=\max(s_*,\rho_K)\). Then
+\begin{align}
+ \rho_0&\le r_*+\sum_{k=1}^K(a_k+b_k),\label{eq:linmulti}\\
+ \arccos\rho_0&\ge
+  \pos{\arccos r_*-\sum_{k=1}^K(\arcsin a_k+\arcsin b_k)}.
+  \label{eq:angmulti}
+\end{align}
+If \(r_*<1\) and each \(a_k,b_k<1\), form \(H_k,C_k\) as in Theorem~\ref{th:relative} with \(q_A=a_k,q_B=b_k\). Then
+\begin{equation}\label{eq:multirel}
+ 1-\rho_0\ge(1-r_*)\prod_{k=1}^K
+       \left(H_k+\frac{C_k}{\sqrt{1-s_k}}\right)^{-2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+At step \(k\) use fine fields \(\AAf_{k-1},\BBf_{k-1}\), full field \(\ZZf_k\), and ends \(\AAf_k,\BBf_k\). The first product assumption bounds the conditional fine correlation by restriction and Lemma~\ref{lem:split}. Under the conditional law given \(\AAf_k\), observations in that field are constant. All other generators of \(\ZZf_k\) are measurable from \(S_k\) onward. The previous left field uses only data through \(S_{k-1}\). Lemma~\ref{lem:split} therefore bounds \(q_A\) by \(a_k\). The other end gives \(q_B\le b_k\). Using the fully conditioned contraction in place of these two one-sided contractions would require another argument.
+
+Apply Theorem~\ref{th:angle} and iterate, commuting a maximum with a nonnegative additive penalty to obtain \eqref{eq:linmulti}. For angles take minima and subtract penalties, truncating below at zero. The relative estimate gives
+\[
+ 1-\rho_{k-1}\ge \min(1-\rho_k,1-s_k)
+ \left(H_k+C_k/\sqrt{1-s_k}\right)^{-2}.
+\]
+Each penalty factor lies in \((0,1]\), so downward induction gives \eqref{eq:multirel}.
+\end{proof}
+
+\begin{corollary}[A uniform criterion at bounded physical time]\label{cor:uniform}
+Suppose \(b^K a\le W<\infty\), all three kinds of single-layer coefficient in the hypotheses are at most a fixed \(0<\theta<1\), and \(\rho_K\le v<1\) for the end fields chosen below, uniformly over the family. Choose \(n_k=n_0+c(K-k)\) with fixed positive integers \(n_0,c\). Write \(q=\theta^{n_0}\), \(L=(1-q^2)^{-1/2}\) and
+\[
+ D=L\left(1+\sqrt{2/(1-\theta)}\right),\qquad
+ T_*=2W\left[1+\frac b{b-1}\left(n_0+1+\frac{c}{b-1}\right)\right].
+\]
+Then \(t\le T_*\) and
+\begin{equation}\label{eq:uniform}
+ 1-\rho_0\ \ge\ (1-\max(v,\theta))
+       \exp\!\left(\frac{-2Dq}{1-\theta^c}\right)=:\kappa>0 .
+\end{equation}
+In the stationary setting of Proposition~\ref{prop:stationary}, the rate in physical units is at least \(-\log(1-\kappa)/T_*\).
+\end{corollary}
+\begin{proof}
+From \eqref{eq:align}, \(S_k-S_{k-1}\le(n_k+1)w_k\). Sum the geometric series and its first moment to obtain the stated time bound. There is at least one complete central layer. Thus \(s_k\le\theta\) and \(a_k,b_k\le x_k=\theta^{n_k}\). We may use \(H_k=(1-x_k^2)^{-1/2}\), \(C_k=\sqrt2\,x_k H_k\). Since \(H_k-1\le x_k H_k\) and \(H_k\le L\), we have
+\[
+ \log\big(H_k+C_k/\sqrt{1-s_k}\big)\le D x_k,\qquad
+ \sum_k x_k\le q/(1-\theta^c).
+\]
+Insert these bounds in \eqref{eq:multirel}. Finally \(\rho_0=\exp(-m_* t)\) for the full stationary chain under the spectral assumptions. The inequality \(t\le T_*\) gives the result.
+\end{proof}
+
+The criterion requires no prior choice of \(n_0\) in terms of the last-scale gap. In the angular bound one must instead compare the total angular cost, at most \(\pi q/(1-\theta^c)\), with \(\arccos\max(v,\theta)\). Larger buffers can themselves enlarge \(\rho_K\). Both estimates require the last-scale bound for the actual windows used.
+
+\section{Limits and tests}
+
+\subsection{What would pass to a limit}
+Here is a sufficient abstract passage that avoids interchanging two limits. Suppose a fixed time \(T>0\) is approximated by lattice times \(t_i\to T\) with a uniform bound \(1-\kappa\) on the centered transfer norm at \(t_i\). Suppose a limiting Hilbert space, an invariant unit vacuum and a nonnegative self-adjoint generator \(\mathcal H\) have already been constructed. For every \(f,g\) in a dense linear subset of the vacuum complement, assume centered representatives \(f_i,g_i\) with \(\|f_i\|\to\|f\|\) and \(\|g_i\|\to\|g\|\) and
+\[
+ \ip{f_i}{P_i^{\,t_i/a_i}g_i}\ \longrightarrow\
+ \ip f{\exp(-T\mathcal H)g}.
+\]
+Here \(t_i/a_i\) are integers. The norm inequality passes to these matrix elements and then by continuity to the whole complement. The spectral theorem gives
+\[
+ \inf\operatorname{spec}(\mathcal H|_{\Omega^\perp})
+      \ge -\log(1-\kappa)/T .
+\]
+If only times bounded by \(T_*\) are available on the lattice, one may first enlarge the time to a lattice approximation of any \(T>T_*\) by contractivity. Convergence at the enlarged time remains a hypothesis. Existence, positivity, density and identification of the limiting state are substantive reconstruction questions \cite{os}. For instance, a mixture with a nontrivial common invariant label may have maximal correlation one.
+
+\subsection{Gaussian diagnostics}
+For finite jointly Gaussian vectors, after discarding constant directions and whitening, orthogonal changes put their cross covariance into singular-value form. Matched coordinates form independent pairs with correlations \(\sigma_i\). The normalized Hermite polynomials are orthonormal in one-dimensional Gaussian \(L^2\). Their generating function gives
+\[
+ \EE[h_m(X_i)h_n(Y_i)]=\mathbf1_{m=n}\sigma_i^m.
+\]
+Indeed the expectation of the two generating exponentials equals \(\exp(\sigma_i st)\). Tensor products are complete by the Gaussian polynomial density theorem, or by uniqueness of the Fourier transform of a Gaussian-weighted \(L^2\) function whose moments all vanish. The largest nonconstant singular value is \(\max_i\sigma_i\). This gives the usual Gaussian maximal correlation identity, including singular cases by support reduction \cite{veraar}. Conditional Gaussian covariance after a linear observation is constant almost surely, so the calculation also applies to the conditional majorants \(q_A,q_B\). A conditional majorant need not equal the projection error.
+
+The archived scalar calculation uses the inverse of the nearest-neighbor lattice Laplacian plus a squared mass, periodic space and Dirichlet time boundaries. Observations are sums on disjoint \(b\times b\) blocks. In Table~\ref{tab:diag}, the grid is \(64\times32\), the squared mass is zero, each fine slab has width \(2\), the gap has width \(16\) and \(b=2\). The measured fine coefficient is \(0.572946\). The residual coefficient \(s\) rounds to zero. The middle columns show the conditional majorants, followed by upper bounds on the fine coefficient.
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rcccccc}
+\toprule
+Buffer&\(r\)&\(q_A\)&\(q_B\)&Linear&Angular&Relative\\
+\midrule
+0&.564756&.377737&.376026&1.318519&.980500&.709922\\
+2&.647442&.069777&.069371&.786590&.746964&.652633\\
+4&.739036&.011991&.011913&.762940&.754927&.739137\\
+6&.841185&.002056&.002041&.845282&.843393&.841187\\
+8&.955942&.000352&.000349&.956643&.956148&.955942\\
+\bottomrule
+\end{tabular}
+\caption{Bounds evaluated from rounded inputs. The best relative value in this table occurs at a buffer of two lattice spacings.}
+\label{tab:diag}
+\end{table}
+
+For comparison, the periodic free Maxwell calculation on \(16\times4^3\) gives conditional coefficients \(0.423659,0.179491,0.076054,0.032249\) at separations one through four in the archived convention. Its full projected coarse coefficient is one in all four rows. It illustrates why retaining the whole projected coarse space can lead to a vacuous estimate. Its time geometry differs from the stationary transfer setting.
+
+\subsection{Independent checks and their scope}
+The script \texttt{evidence/angles.py} recomputes the bounds from 87 rounded scalar rows. In that order, the linear, angular and relative estimates give values strictly below one on 57, 76 and 87 rows. The covariance inversions are archived inputs. There is no interval guarantee on those decimals.
+
+The script separately constructs 1,536 positive integer tables for five binary variables \((X,Y,L,R,J)\), with full coarse observation \((L,R,J)\). The first group uses independent positive counts, the second increases matching masses and the third couples the fine variables to \(J\). For a contingency law \(p_{ij}\), divide \(p_{ij}-p_{i+}p_{+j}\) by \(\sqrt{p_{i+}p_{+j}}\) entrywise. Its leading singular value is the centered correlation by the isometry between weighted \(L^2\) and Euclidean coordinates. The script does this also on every relevant conditional table. All three estimates dominate the measured fine correlation. Exactly 110, 552 and 1,536 bounds respectively fall below one. These counts describe this designed sample. They make no claim about a population distribution of fields.
+
+Finally, 3,000 schedules check the complete-layer and physical-time inequalities. A four-state matrix check covers 234 blind and 702 noisy observations of the slow mode. These diagnostics are recorded separately from the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{bradley} R. C. Bradley. \href{https://www2.stat.duke.edu/~scs/Projects/Stable/Conditions/BradleyStrongMixingSurvey2005.pdf}{Basic properties of strong mixing conditions. A survey and some open questions}. \emph{Probability Surveys} 2 (2005), 107--144.
+\bibitem{wits} H. S. Witsenhausen. \href{https://doi.org/10.1137/0128010}{On sequences of pairs of dependent random variables}. \emph{SIAM J. Appl. Math.} 28 (1975), 100--113.
+\bibitem{peyre} R. Peyre. \href{https://arxiv.org/abs/1004.1602}{Tensorizing maximal correlations}. arXiv:1004.1602.
+\bibitem{veraar} M. Veraar. \href{https://fa.ewi.tudelft.nl/~veraar/research/papers/Gebelein.pdf}{Correlation inequalities and applications to vector-valued Gaussian random variables and fractional Brownian motion}. See the discussion of Gaussian subspaces and Gebelein's inequality.
+\bibitem{os} K. Osterwalder and R. Schrader. \href{https://doi.org/10.1007/BF01645738}{Axioms for Euclidean Green's functions} and \href{https://doi.org/10.1007/BF01608978}{Part II}. \emph{Commun. Math. Phys.} 31 (1973) and 42 (1975).
+\end{thebibliography}
+
+\end{document}

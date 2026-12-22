@@ -1,0 +1,473 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-12.md for review status.
+% Working, editable referee edition. Compile with XeLaTeX or Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=27mm,outer=25mm,top=26mm,bottom=25mm,headheight=15pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,array,graphicx,booktabs,xcolor,fancyhdr,fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXGeneral.otf}{
+\setmainfont{STIXGeneral.otf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,BoldFont={STIXGeneralBol.otf},ItalicFont={STIXGeneralItalic.otf},BoldItalicFont={STIXGeneralBolIta.otf},Scale=1.055]
+\setsansfont{Arial.ttf}[Path=/System/Library/Fonts/Supplemental/,BoldFont={Arial Bold.ttf},ItalicFont={Arial Italic.ttf},BoldItalicFont={Arial Bold Italic.ttf},Scale=0.91]
+\setmonofont{Andale Mono.ttf}[Path=/System/Library/Fonts/Supplemental/,Scale=0.82]
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.025]
+}{\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{142332}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{mute}{HTML}{456075}
+\definecolor{line}{HTML}{B6CCC9}
+\definecolor{berry}{HTML}{913D26}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Integral Weil cycles in cyclic quartic towers},pdfsubject={Preliminary manuscript for working mathematical review}}
+\setcounter{secnumdepth}{-1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont HOPPER MATHEMATICS\quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\color{teal}\fontsize{8}{9}\selectfont INTEGRAL CYCLES\quad / \quad \textbf{G06}}
+\fancyfoot[L]{\sffamily\color{mute}\fontsize{8}{9}\selectfont Preliminary manuscript\enspace / \enspace Working review\enspace / \enspace 21 December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\small\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex plus -.6ex minus -.2ex}{1.6ex}{\color{teal}\raggedright\normalfont\large\sffamily\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.8ex plus -.5ex minus -.3ex}{1.0ex}{\normalfont\color{ink}\raggedright\fontsize{14.5}{16.8}\selectfont\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.6ex}{\color{mute}\raggedright\normalfont\normalsize\bfseries}}
+\makeatother
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\providecommand{\dashrightarrow}{\longrightarrow}
+\providecommand{\texorpdfstring}[2]{#1}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[1]{\par\nobreak\begingroup\setlength{\parskip}{0pt}\vspace{5pt}%
+\sbox{\mathbox}{\(\displaystyle #1\)}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGDISPLAY \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.994\linewidth\resizebox{.994\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\vspace{4pt}\endgroup\noindent\ignorespaces}
+\newcommand{\fittable}[1]{\par\smallskip\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{5pt}\sbox{\mathbox}{#1}%
+\ifdim\wd\mathbox>1.25\linewidth\typeout{LONGTABLE \the\wd\mathbox\space at \the\inputlineno}\fi
+\noindent\makebox[\linewidth][c]{\ifdim\wd\mathbox>.99\linewidth\resizebox{.99\linewidth}{!}{\usebox{\mathbox}}\else\usebox{\mathbox}\fi}%
+\par\endgroup\smallskip}
+\newcommand{\kicker}[1]{\par\medskip{\sffamily\bfseries\color{teal}\small #1}\par\nobreak}
+\newcommand{\separator}{\par{\color{line}\rule{\linewidth}{.55pt}}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Integral Weil cycles in cyclic quartic towers}{front}
+{\sffamily\fontsize{9}{11}\selectfont\bfseries\color{berry} PRELIMINARY\quad /\quad PUBLIC REFEREE COPY\par}
+\vspace{4pt}
+{\fontsize{24}{26}\selectfont\bfseries\raggedright Integral Weil cycles in cyclic quartic towers\par}
+\separator
+\kicker{Abstract}
+The anti-invariant factor of an étale cyclic quartic tower has a Gaussian action and a principally polarized Weil lattice. If the base has genus \(m+1\), we construct cycles for \(2^{m-1}\) times its saturated Weil plane. At very general towers the same factor is forced by restriction from the full Prym. We determine the accompanying polarization lattice, construct cycles in small dimensions and bound the remaining integral quotients. For the specified sixfold lattice the construction extends by specialization.
+\kicker{Scope of the result}
+The lower bound applies to the particular maps from the full Prym. It gives no lower bound on the index of the image of the unrestricted cycle class map. The specialization in Part I fixes the marked polarized Gaussian lattice. An arbitrary isogeny may change its integral structure.
+\kicker{A point to check}
+For \(m=3\), multiplying each of two independent generators by four gives \textbf{index sixteen} in the Weil plane. The exponent of the quotient is four. The polarization coefficient in the full restriction image is instead eight on the divided-power generator. Keeping all three numbers distinct is necessary when using these results to test any additional construction.
+\separator
+{\small\sffamily\hyperlink{entry80}{Part I · Integral Weil cycles on the Gaussian Prym of a quartic tower}\par}
+{\small\sffamily\hyperlink{entry79}{Part II · Integral Hodge lattices on the full quartic Prym}\par}
+
+\clearpage
+\hypertarget{entry80}{}
+\section{Part I · Integral Weil cycles on the Gaussian Prym of a quartic tower}
+Let \(C\to B\) be a connected cyclic étale cover of degree four, with deck generator \(t\), and write \(D=C/\langle t^2\rangle\). Put \(g(B)=m+1\ge2\) and \(n=2m\). The two Pryms used here are
+
+
+\fitmath{P=\ker(\operatorname{Nm}_{C/B})^0,\qquad
+ A=\ker(\operatorname{Nm}_{C/D})^0,\qquad
+ j\colon A\hookrightarrow P.}
+
+
+Their dimensions are \(3m\) and \(2m\), respectively. Write \(\theta\) for the principal Prym polarization on \(A\), so the theta class of \(J(C)\) restricts to \(2\theta\). The action of \(t\) on \(A\) defines multiplication by \(i\). Write \(W_{\mathbf Q}\subset H^n(A,\mathbf Q)\) for the rational plane whose complexification is the sum of the two conjugate top exterior lines of the \(i,-i\) eigenspaces of \(H^1(A)\), and \(W_{\mathbf Z}=W_{\mathbf Q}\cap H^n(A,\mathbf Z)\). Use \(\alpha^{[r]}=\alpha^r/r!\) for divided exterior or cup powers.
+
+\subsection{Results}
+
+\textbf{Theorem 1.} For every such quartic tower, all classes in \(2^{m-1}W_{\mathbf Z}\) are represented by algebraic cycles with integral coefficients. Subtracting the common polarization class from two consecutive projected sheets gives a basis of precisely this sublattice. When \(m=3\) this gives \(4W_{\mathbf Z}\), of index \(16\) in the Weil plane.
+
+\textbf{Theorem 2.} For a very general quartic tower with \(m\ge2\), project \(H^n(A,\mathbf Q)\cap H^{m,m}(A)\) onto the Weil plane along the polarization line. Then
+
+
+\fitmath{\operatorname{pr}_W j^*\operatorname{Hdg}^n(P,\mathbf Z)
+ = W_{\mathbf Q}\cap j^*\operatorname{Hdg}^n(P,\mathbf Z)
+ = 2^{m-1} W_{\mathbf Z}. \qquad(1)}
+
+
+Here \(\operatorname{Hdg}^n\) denotes the integral classes of Hodge type \((m,m)\). On homology the Weil components obtained by pushing integral algebraic \(m\)-cycles on \(P\) to \(A\) by homomorphisms span exactly \(2^{m-1}\) times the saturated homological Weil plane. Even allowing all integral homology classes of type \((-m,-m)\) on \(P\) gives the same projected lattice. These are optimality statements for the specified maps. They leave open the existence of additional integral cycles on \(A\) obtained independently.
+
+\textbf{Theorem 3.} For \(m=3\) the bound \(4W_{\mathbf Z}\) holds at every period with the marked integral polarized Gaussian lattice of this construction. In the same family \(2\theta^{[3]}\) is algebraic. On a very general single member the integral Hodge quotient by integral algebraic classes is killed by four in every degree. In degree six its order divides \(32\).
+
+We use Integral determinant cycles on étale cyclic Pryms (G01, Part I), especially its Theorem A and §§1--4, 7. The determinant and cup conventions agree with the determinant comparison (G08, Part I). Here we work with the actual sheets of the étale cover. For the analogous choice of lifts and the Jacobian correspondences in the branched setting see the root torsor note (G08, Part II).
+
+\subsection{1. The integral lattice and its polarization}
+
+Use the adapted handle basis from the cyclic article, §1 (G01, Part I). Write \(e_{r,k}\) for slot \(1\le r\le n\) and sheet \(k\in\mathbf Z/4\), with \(t e_{r,k}=e_{r,k+1}\). The intersection form \(E_C\) pairs slots \(2h-1,2h\) positively at equal labels, for \(1\le h\le m\). Apart from the two trivial generators on the first handle, these slots give the whole homology of \(C\). Each slot of \(H_1(P,\mathbf Z)\) is the augmentation lattice, consisting of integral coefficient vectors of sum zero. In that slot \(H_1(A,\mathbf Z)\) has basis
+
+
+\fitmath{a_r=e_{r,0}-e_{r,2},\qquad b_r=e_{r,1}-e_{r,3}.}
+
+
+Indeed this is the integral kernel for the intermediate norm. Both embeddings into \(H_1(C,\mathbf Z)\) are primitive. The equalities \(t a_r=b_r\) and \(t b_r=-a_r\) make the \(a_r\) a free \(\mathbf Z[i]\)-basis. The alternating form \(E=E_C|_A/2\) pairs each \(a_{2h-1},a_{2h}\) and each \(b_{2h-1},b_{2h}\) with value one, with other independent pairings zero. It is unimodular and positive as a polarization since its double is the restricted Riemann form. This also verifies the asserted principal polarization directly.
+
+In particular the Hermitian form \(H(x,y)=E(x,ty)+iE(x,y)\), linear in the second argument, has \(m\) orthogonal blocks
+
+
+\fitmath{\begin{pmatrix}0&i\\-i&0\end{pmatrix}.}
+
+
+Multiplying the second vector of each block by \(-i\) exhibits the integral hyperbolic planes. This is the \textbf{even unimodular Gaussian lattice} consisting of the displayed planes. Its integral isometry type is part of the hypothesis in Theorem 3. Rational equivalence of the Hermitian forms alone gives no integral identification. The signature is \((m,m)\), also obtained from the two order-four characters each having holomorphic dimension \(g(B)-1=m\).
+
+Let \(a_r^*,b_r^*\) be the dual basis on \(A\), and put
+
+
+\fitmath{u_r=a_r^*+i b_r^*,\qquad
+ \Omega=\bigwedge_{r=1}^n u_r,\qquad
+ G=\bigwedge_{r=1}^n(a_r-i b_r).}
+
+
+Ordinary pullback acts on \(u_r\) by \(i\), and pushforward acts on \(a_r-i b_r\) by \(i\). The saturated Weil lattice in cohomology has basis \(\Re\Omega,\Im\Omega\). For the corresponding homology plane the basis is \(\Re G,\Im G\). In either case the coefficients of the monomials using all \(a\) slots or changing just the first one to a \(b\) give a unimodular test. Poincaré duality identifies the two planes integrally since each eigenspace has its conjugate as the complement in the top exterior product. In particular
+
+
+\fitmath{\langle\Omega,\Re G\rangle=2^{n-1},\qquad
+ \langle\Omega,\Im G\rangle=-i\,2^{n-1}. \qquad(2)}
+
+
+Thus the lattice of periods on the homological Weil plane is exactly \(2^{n-1}\mathbf Z[i]\).
+
+\subsection{2. Projecting the sheet cycles}
+
+Write \(Y_s\in H_n(P,\mathbf Z)\), \(s\in\mathbf Z/4\), for the four Abel pushforwards over the canonical linear system of \(B\). These are integral effective cycles, as in the cyclic article, §2 (G01, Part I). The displacement label specifies a component of a norm fiber over \(J(B)\). Translating into \(P\) leaves the homology class independent of the chosen point. There is no analogous assertion here that these cycles lie on translates of \(A\).
+
+Define
+\fitmath{p=\frac{1-t^2}{2}\colon H_1(P,\mathbf Q)\longrightarrow H_1(A,\mathbf Q),
+ \qquad f=1+t\colon P\longrightarrow A.}
+
+
+The first map is a rational projection. The second is a homomorphism of abelian varieties, since \((1+t^2)(1+t)\) vanishes on \(P\) and the image is connected. Indeed \(1+t^2\) is the intermediate norm followed by pullback, and the pullback has finite kernel. On homology \(f=(1+t)p\), and on \(A\) it restricts to \(1+i\). It kills the order-two character. Put \(Z_s=f_*Y_s\) and \(\overline Z=\tfrac14\sum_s Z_s\).
+
+Theorem A of the cyclic article implies that \(Z_s-\overline Z\) lies in the rational Gaussian determinant plane, since the order-two summand dies. We first compute its period. For the basis \(e^{r,k}\) dual to the regular slots on \(C\), write \(\omega_r(i)=\sum_{k=0}^3 i^k e^{r,k}\) and \(\Omega_C=\bigwedge_r\omega_r(i)\). Its individual factors restrict to \(2u_r\) on \(A\). Consequently \(f^*u_r=(1+i)\omega_r(i)|_P/2\).
+
+Equation (2) of the cyclic article applied to the sum-zero combination \(Y_s-\tfrac14\sum_jY_j\) yields
+
+
+\fitmath{\begin{aligned}
+ \langle\Omega,Z_s-\overline Z\rangle
+ &=\left(\frac{1+i}{2}\right)^n4^{n-1}\,i^s u\\
+ &=2^{n-1}\,2^{m-1}i^{m+s}u,\qquad u\in\{1,i,-1,-i\}.
+ \end{aligned}\qquad(3)}
+
+
+The last assertion on \(u\) follows from the common signed cyclic shift proved in §3 of that article. Labeling the initial sheet differently alters this unit. Reversing the chosen deck generator conjugates the character calculation. In particular the two consecutive periods in (3) differ by multiplication by \(i\) in the stated convention. This is a shift of the \textbf{total displacement}, independent of the simultaneous deck action on all \(n\) points, which shifts a label by \(n\bmod4\). Equations (2)--(3) give exactly the claimed sublattice once the common class has been subtracted by an integral algebraic cycle.
+
+\subsection{3. The common term is algebraic integrally}
+
+Define the bivector
+\fitmath{\Xi_A=\sum_{h=1}^m
+      (a_{2h-1}\wedge a_{2h}+b_{2h-1}\wedge b_{2h}).}
+ It is dual to the standard polarization matrix in the convention of the cyclic article, §4 (G01, Part I). Poincaré duality takes \(\Xi_A^{[r]}\) to \(\theta^{[2m-r]}\), as follows by expanding in symplectic pairs.
+
+Let \(d_{r,k}=e_{r,k}-\tfrac14\sum_j e_{r,j}\). The four vectors \(f d_{r,k}\) in the Gaussian slot have coordinates
+\fitmath{\tfrac12(1,1),\quad \tfrac12(-1,1),\quad
+ \tfrac12(-1,-1),\quad \tfrac12(1,-1)}
+ in the basis \(a_r,b_r\). The sum of their outer products is the identity matrix. Thus the map on bivectors takes \(\Xi=\sum_{h,k}d_{2h-1,k}\wedge d_{2h,k}\) to \(\Xi_A\). The sheet-sum formula of the cyclic article gives
+
+
+\fitmath{\overline Z=4^{m-1}\Xi_A^{[m]}. \qquad(4)}
+
+
+Here division by four has been evaluated in the lattice. We now realize its result by cycles. Use Abel addition followed by \(1-t^2\colon J(C)\to A\). Its value on the curve class is \(2\Xi_A\), because the four ordered labels in a slot map to \(a_r,b_r,-a_r,-b_r\), and the two trivial generators contribute zero. Addition from \(\operatorname{Sym}^r C\) therefore pushes its fundamental class to \(2^r\Xi_A^{[r]}\). The quotient of the ordered map has generic degree \(r!\), which gives the divided wedge on torsion-free homology. This proves integral algebraicity of
+
+
+\fitmath{2^r\theta^{[2m-r]}\quad(0\le r\le 2m). \qquad(5)}
+
+
+For \(m\ge2\) the class (4) is \(2^{m-2}\) times the symmetric \(m\)-fold pushforward. For \(m=1\) its dual is simply the divisor class \(\theta\). Therefore \(Z_s-\overline Z\) is represented by a difference of integral cycles. Together with (3) this proves Theorem 1, including the abelian surface case.
+
+\subsection{4. Very general Hodge classes on the full Prym}
+
+For this section and the next take \(m\ge2\). The rational space \(H_1(P,\mathbf Q)\) is the sum of the Gaussian part \(H_1(A,\mathbf Q)\) and the order-two part \(U\), of rational dimension \(2m\). The associated abelian subvariety is isogenous to the Prym of \(D/B\). The splitting is orthogonal for \(E_C\). It is a rational splitting of Hodge structures. Its integral gluing matters in §5.
+
+For completeness we explain the product of connected monodromy groups needed for the argument. On the Gaussian eigenspace the projected connected complex closure contains \(\mathrm{SL}_{2m}\) by the handle shift argument, §7 (G01, Part I). Its determinant is finite before taking the connected closure, since it is a unit of \(\mathbf Z[i]\) on the Gaussian lattice. The conjugate representation is its dual by the polarization. On \(U\) the mapping classes supported on the \(m\) handles with trivial displacement give the full symplectic group in the complex Zariski closure. Indeed on each handle the alternating sum of the four labels transforms by the same symplectic matrix as the underlying handle generators. The polarization gives the reverse containment. The resulting Lie algebra in \(\mathfrak{sl}_{2m}\oplus\mathfrak{sp}_{2m}\) projects onto both simple factors. They are nonisomorphic for \(m\ge2\). The kernels of these projections are ideals in the opposite factors, so a proper subdirect product would give an isomorphism of the factors. The Lie algebra is therefore the full product.
+
+At a very general point the rational Hodge classes are fixed by connected monodromy, as explained in §7 of the cyclic article. The exterior invariants of the standard symplectic representation are generated by the symplectic form. Indeed the diagonal torus forces each exterior monomial to use whole symplectic pairs and permutations of the pairs force equal coefficients. On the Gaussian part, the special linear group acts on a standard space and its dual. Its exterior invariants are the polarization powers and the two determinant lines, by irreducibility of the proper exterior powers. Consequently in degree \(n\) on \(P\) the rational Hodge classes consist of the lifted Weil plane \(p^*W_{\mathbf Q}\) and the products of the two summands' polarization powers of total degree \(n\). All these tensors are Hodge, by the balanced signature and the rational Hodge splitting. On \(A\) this gives just \(W_{\mathbf Q}\oplus\mathbf Q\theta^{[m]}\) in degree \(n\), with the polarization lines in the other even degrees.
+
+The integral middle span on \(A\) is the direct sum
+\fitmath{(W_{\mathbf Q}+\mathbf Q\theta^{[m]})\cap H^n(A,\mathbf Z)
+     = W_{\mathbf Z}\oplus\mathbf Z\theta^{[m]}. \qquad(6)}
+ To see this, take a monomial using both symplectic pairs of the first handle, no pair of the second and one pair in each further handle. Its coefficient in \(\theta^{[m]}\) is \(\pm1\), and in the Weil plane it is zero since the latter uses one entry in every slot. This forces the polarization coefficient to be integral. The remaining class belongs to the saturated Weil lattice by definition.
+
+\subsection{5. The obstruction and its sharpness}
+
+\subsubsection{A test for every integral Hodge lift}
+
+For \(\alpha\in\operatorname{Hdg}^n(P,\mathbf Z)\) write its Gaussian term over the rational splitting as \(p^*\Re(x\Omega)\) with \(x\in\mathbf Q(i)\). Its other terms are products of the polarizations by §4. Consider the integral lattice transformation \(T\) which acts by \(t\) on the two slots of the first handle and by identity on the rest. It preserves both polarization tensors. On the Gaussian first handle it rotates both coordinates by \(i\), and on the order-two first handle it negates both coordinates. On \(p^*\Omega\) the factor is \(i^2=-1\). Only the action of \(T\) on these lattice tensors is needed. We obtain
+\fitmath{\alpha-T^*\alpha=2p^*\Re(x\Omega).}
+
+
+Now \(h_r=e_{r,0}-e_{r,1}\) is an integral vector of \(P\) with \(p h_r=(a_r-b_r)/2\). Evaluate on the tuple \((h_1,\ldots,h_n)\), and then on the tuple in which \(h_1\) is replaced by \(t h_1\). The two integers obtained are
+\fitmath{2\Re(xc^n),\qquad 2\Re(ixc^n),\qquad
+ c=\frac{1-i}{2},\qquad c^n=2^{-m}(-i)^m .}
+ Hence \(x\in 2^{m-1}\mathbf Z[i]\). Restricting along \(j\) gives the upper bound in (1), including for classes with mixed polarization terms on \(P\).
+
+\subsubsection{Integral Hodge lifts attaining the bound}
+
+There is an integral Hodge map, with the usual Tate shift,
+\fitmath{\lambda\colon H_1(P,\mathbf Z)\longrightarrow H^1(P,\mathbf Z)(1),
+ \qquad
+ \lambda(x)(y)=E_C(X,y),\qquad (1-t)X=x,\quad X\in H_1(C,\mathbf Z).}
+ Such an integral \(X\) exists because the augmentation ideal is generated by \(1-t\). Changing it by an invariant vector has no effect on the pairing with \(y\). Over \(\mathbf Q\) the inverse of \(1-t\) on the noninvariant part is a rational Hodge map, which proves the Hodge assertion. On the Gaussian part this inverse is \((1+t)/2\). As \(E_C|_A=2E\), restriction gives
+\fitmath{j^*\lambda(x)=E(fx,-).}
+ Write \(E^\flat(x)=E(x,-)\) on \(A\). Applying exterior powers to \(Y_s\) gives
+\fitmath{j^*\big((\bigwedge^n\lambda)Y_s\big)=(\bigwedge^n E^\flat) Z_s.}
+ Here \((\bigwedge^n\lambda)Y_s\) is an integral class of type \((m,m)\). The unimodular map \(\bigwedge^n E^\flat\) identifies the two saturated Weil planes and takes \(\Xi_A^{[m]}\) to \(\theta^{[m]}\), directly by the symplectic basis. Since \(f j=1+i\) multiplies \(\theta\) under pullback by two, the integral Hodge lifts
+\fitmath{(\bigwedge^n\lambda)Y_s-2^{m-2} f^*\theta^{[m]}}
+ restrict to a basis of \(2^{m-1}W_{\mathbf Z}\) for two consecutive labels. This proves both equalities in (1). The Hodge lifts here serve to compute the restriction lattice. The algebraic cycles on \(A\) were constructed separately in §3.
+
+For any integral homology class \(y\) of type \((-m,-m)\) on \(P\), the same calculation gives \(j^*(\bigwedge^n\lambda)y=(\bigwedge^n E^\flat) f_*y\). The integral isomorphism \(\bigwedge^n E^\flat\) preserves the splitting into polarization and Weil parts. Hence (1) bounds the Weil projection of \(f_*y\) as well. Equality for these projections is already attained by the algebraic classes \(Y_s\), by (3)--(4).
+
+\subsubsection{Direct homomorphisms}
+
+At the same very general points, \(\operatorname{End}(A)=\mathbf Z[i]\) and there is no nonzero homomorphism from the order-two part to \(A\). Indeed rational Hodge endomorphisms commute with connected monodromy by the same finite-orbit argument for Hodge tensors. The centralizer on the Gaussian part is \(\mathbf Q(i)\), since the standard representation and its dual are inequivalent for \(2m\ge4\). The integral centralizer is its maximal order in the displayed basis. The product group excludes cross maps.
+
+Every homomorphism \(P\to A\) acts on rational homology as \(a p\) with \(a\in\mathbf Z[i]\), by restriction to \(A\). The image of the augmentation lattice under \(p\) is exactly \((1+i)^{-1}H_1(A,\mathbf Z)\), as the \(h_r\) and their translates generate it. Integrality forces \(a\in(1+i)\mathbf Z[i]\), so the homomorphism factors as a Gaussian endomorphism after \(f\). The latter endomorphism acts on the Gaussian determinant by an integral Gaussian scalar to the \(n\)-th power. It preserves the polarization line as well. This proves the final assertion of Theorem 2. The gluing in the lattice explains why primitivity of the homology embedding \(H_n(A)\hookrightarrow H_n(P)\) alone cannot give an integral descent of the cycles.
+
+\subsection{6. Specialization in the genus-four family}
+
+Let \(m=3\). The period space for the fixed polarized Gaussian lattice of §1 is the connected domain of positive three-planes for a Hermitian form of signature \((3,3)\). Its complex dimension is nine. Equivalently it is the compatible positive component of the symplectic period space with this fixed order-four action. Work on a connected fine level quotient with the action specified. Inverting the chosen generator interchanges the conjugate eigenlines and leaves \(W_{\mathbf Z}\) unchanged. The assertion concerns any marking isometric to this integral polarized module with its action.
+
+\href{https://arxiv.org/pdf/math/0211304\#page=2}{Koike, Theorem 2.1} proves that the differential of the quartic Prym map has full rank at a genus-four cover. See also the \href{https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/algebraicity-of-some-weil-hodge-classes/A3E07DD5DBC03C53545693BE8C744850}{published article}. The target there is the principally polarized Prym of \(C/D\). The calculation in §1 identifies the integral lattice at that point and throughout the marked local family. Local markings and finite levels preserve the differential. The image therefore contains an analytic open subset of this nine-dimensional period family.
+
+We explain the integral specialization step. On the level quotient the local system \(W_{\mathbf Z}\) has finite monodromy because the determinant of an integral Gaussian basis change is a Gaussian unit. Pass to a connected finite level cover trivializing this system. One can use a principal congruence level divisible by three, since the only Gaussian unit congruent to one modulo three is one. After lifting a local period chart, the family of Pryms still contains an analytic open set. On it, four times each of two fixed generators of \(W_{\mathbf Z}\) is represented by an integral cycle, by Theorem 1.
+
+For a fixed one of these two multiplied sections, use pairs of relative Hilbert schemes of the projective abelian family, allowing all Hilbert polynomials of the required dimension. They parametrize differences of integral effective cycles through fundamental classes, with repeated components allowed by taking finite tuples as needed. There are countably many connected components of these parameter spaces, each proper over the base. The integral fiber class of a flat family of subschemes is locally constant in the pulled-back cohomology system. This can also be checked along curves by compatibility of the cycle class with specialization. Thus agreement with the chosen section at one point gives agreement along the connected component. Images of the agreeing components are closed algebraic subsets covering the open chart. By the Baire theorem one image contains an open set and hence is the entire irreducible level component. This argument gives the prescribed integral multiple on every fiber. It only uses cycles on each fiber, so it introduces no degree factor from tracing a finite cover.
+
+Apply the same argument to the polarization powers in (5). Ordinary divisor products also give \(k!\theta^{[k]}\) in degree \(2k\). Hence one has the algebraic classes
+\fitmath{\gcd(k!,2^{2m-k})\,\theta^{[k]}
+                       \qquad (0\le k\le2m).}
+ For \(m=3\) the factors from degree zero through twelve are
+\fitmath{1,\ 1,\ 2,\ 2,\ 4,\ 2,\ 1.}
+ The primitive generator of each polarization line is \(\theta^{[k]}\), by expansion in symplectic pairs. In particular \(2\theta^{[3]}\) is algebraic. At a very general point of the level component there are exactly the rational Hodge spaces found in §4. Indeed the open Prym chart contains points with just those spaces, and any further rational Hodge condition is contained in a countable union of proper Hodge loci, by \href{https://arxiv.org/abs/alg-geom/9402009}{Cattani--Deligne--Kaplan}. Using (6), the integral middle lattice modulo the constructed classes is
+\fitmath{(\mathbf Z/4)^2\oplus\mathbf Z/2 .}
+ Further algebraic cycles could shrink this quotient. This proves Theorem 3.
+
+For every \(m\ge2\) the same elementary bounds on the actual Prym locus give annihilator \(2^{m-1}\) on a very general single member. In degrees \(2k\) with \(k\le m\), use \(v_2(k!)\le m-1\). For \(k>m\) use \(2m-k\le m-1\). The middle Weil summand is covered by Theorem 1.
+
+\subsection{Scope}
+
+The quartic tower gives an exact bound for integral Hodge restriction from the full Prym at very general points and an explicit family of integral cycles on the Gaussian factor. Theorem 3 transports the algebraic upper bound on the quotient for the matching integral period family. It makes no assertion about extra Hodge classes on special fibers, arbitrary isogenous lattices, or the optimal index among all algebraic cycles on the Gaussian factor.
+
+\clearpage
+\hypertarget{entry79}{}
+\section{Part II · Integral Hodge lattices on the full quartic Prym}
+We use the notation and results of Integral Weil cycles on the Gaussian Prym of a quartic tower (Part I), abbreviated G, and the incidence construction of Integral determinant cycles on étale cyclic Pryms (G01, Part I), abbreviated CYC. All cycle coefficients are integral unless specified otherwise. All varieties are complex.
+
+Let \(C\to D\to B\) be the tower of a connected cyclic étale cover of degree four, with generator \(t\) and intermediate quotient by \(t^2\). Let \(g(B)=m+1\), \(m\ge2\), \(n=2m\). Write \(P,A,U\) for the connected Pryms of \(C/B,C/D,D/B\), of dimensions \(3m,2m,m\) respectively. Write \(\theta,\eta\) for the principal Prym polarizations of \(A,U\), and \(\Xi_A,\Xi_U\) for their homological bivectors as in G, §3. Superscripts \([d]\) denote divided powers. We write \(\operatorname{Hdg}_{2r}\) for integral homology of type \((-r,-r)\) and \(\operatorname{Hdg}^{2r}\) for integral cohomology of type \((r,r)\).
+
+\subsection{Results}
+
+Let \(j:A\hookrightarrow P\) be inclusion and \(f=1+t:P\to A\). Write \(W_{\mathbf Z}\) and \(W^{\rm hom}_{\mathbf Z}\) for the saturated Gaussian Weil planes on \(A\) in degree \(n\).
+
+\textbf{Theorem A.} At a very general quartic tower the full images are
+\fitmath{\begin{aligned}
+ j^*\operatorname{Hdg}^{n}(P)
+  &=2^{m-1}W_{\mathbf Z}\oplus 2^m\mathbf Z\theta^{[m]},\\
+ f_*\operatorname{Hdg}_{n}(P)
+  &=2^{m-1}W^{\rm hom}_{\mathbf Z}\oplus 2^m\mathbf Z\Xi_A^{[m]}.
+\end{aligned}                                                     \qquad(1)}
+ For \(m=2,3\) every class of \(\operatorname{Hdg}_n(P)\) at such a tower is algebraic. In particular the second image in (1) is attained by integral algebraic \(m\)-cycles. Explicit bases of the two source lattices appear in §3. More generally, for every \(m\ge2\), in each homological degree \(2r\) with \(m\le r\le2m\) the direct sum of the saturated polarization and Weil summands has index four in the full Hodge lattice at a very general tower. Section 5 gives the two extra generators.
+
+\textbf{Theorem B.} For \(m=2,3\) at a very general quartic tower the quotient of \(\operatorname{Hdg}_{2r}(P)\) by integral algebraic classes vanishes outside \(m\le r\le 2m\). Inside this interval it has at most two generators and is killed by
+\fitmath{\gcd\big(2^{r-m},(m-1)!\,2^{2m-r}\big).        \qquad(2)}
+ The bounds in ascending order of cycle dimension from \(m\) through \(2m\) are \(1,2,1\) for \(m=2\) and \(1,2,4,2\) for \(m=3\).
+
+\textbf{Theorem C.} For \(m=3\), the class \(2\theta^{[4]}\) is algebraic on \(A\) at every period of the integral Gaussian family specified in G, Theorem 3. In particular twice the primitive polarization class in each even degree is algebraic there. On a very general member all quotients of integral Hodge classes by algebraic classes outside degree six are killed by two. The degree-six bounds of G remain unchanged.
+
+\subsection{1. The two factors and the integral duality}
+
+Let \(k:U\to P\) be pullback along \(C\to D\), and \(g:P\to U\) the intermediate norm. Their targets follow from composition of norms and connectedness. Let
+\fitmath{X=j_*\Xi_A,\qquad V=k_*\Xi_U,\qquad
+  \beta=f^*\theta,\qquad \gamma=g^*\eta.}
+ Homology products below are exterior products under the Pontryagin identification. Use the handle coordinates of G, §1. In each regular slot, suppressing its index, put
+\fitmath{h=e_0-e_1,\quad a=e_0-e_2,\quad b=e_1-e_3,\quad
+ w=e_0-e_1+e_2-e_3=2h-a+b .}
+ The slot lattice on \(P\) has basis \(h,a,b\), also \(h,a,w\). In \(D\) use the difference \(u=e'_0-e'_1\) of the two labels. The intermediate maps give
+\fitmath{k u=w,\quad gh=u,\quad g(th)=-u,\quad ga=gb=0,\quad gw=2u .}
+ In particular \(k\) is an embedding by primitivity of the displayed slot vectors. Also \(fh=a,\ f(th)=b,\ fa=a+b,\ fb=b-a,\ fw=0\). The addition isogeny
+\fitmath{\pi=j+k:A\times U\longrightarrow P}
+ has degree \(2^{2m}\), since \(a,b,w\) have index two in every slot. Its pullbacks of \(\beta,\gamma\) are \(2\theta,4\eta\) on the respective factors. The restriction of the Jacobian theta class to \(P\) is \(\beta+\gamma\), by the same calculation with the curve intersection form \(E_C\). The two factors are orthogonal.
+
+Recall the integral Hodge map of G, §5, with Tate twists understood,
+\fitmath{\lambda:H_1(P,\mathbf Z)\longrightarrow H^1(P,\mathbf Z)(1),
+  \qquad x\longmapsto E_C((1-t)^{-1}x,-).}
+ The inverse in this formula is on the rational noninvariant space. An integral lift under \(1-t\) exists in the curve lattice, and the invariant ambiguity pairs to zero. In fact \(\lambda\) is unimodular. The augmentation lattice in each slot has Gram determinant four for the ordinary dot product, as follows for example in the successive difference basis. The alternating form on each handle thus has determinant \(4^2\). The determinant of \(1-t\) on a slot is \((1-i)(1+i)2=4\). Both determinants on the full lattice are \(4^{2m}\).
+
+On pulling covectors back to \(A\times U\), \(\lambda j\) is \(E_A^\flat(1+i)\) on \(A\) and \(\lambda k\) is \(2E_U^\flat\) on \(U\), each zero on the other factor. Here \(E^\flat(x)=E(x,-)\) for the corresponding principal form. The second formula uses \(E_C|_{kU}=4E_U\) and \(t|_{kU}=-1\). Consequently
+\fitmath{(\wedge^2\lambda)X=\beta,\qquad
+     (\wedge^2\lambda)V=\gamma,\qquad
+     j^*(\wedge^d\lambda)=(\wedge^d E_A^\flat)f_*
+                                                               \qquad(3)}
+ in the indicated exterior degrees. These identities use \((1+i)_*\Xi_A=2\Xi_A\) and the standard symplectic pair bases.
+
+\subsection{2. Saturation of the polarization products}
+
+For any \(0\le i\le 2m,\ 0\le j'\le m\) put
+\fitmath{e(i,j')=\max(0,i+2j'-2m).}
+ For fixed \(i+j'=r\) we obtain bases for the intersections of the rational polarization spans with the respective integral lattices by taking all products
+\fitmath{\frac{X^{[i]}V^{[j']}}{2^{e(i,j')}}\quad\text{in }H_{2r}(P),
+ \qquad
+ \frac{\beta^{[i]}\gamma^{[j']}}{2^{e(i,j')}}\quad\text{in }H^{2r}(P).
+                                                               \qquad(4)}
+ In particular there is no denominator for \(r\le m\).
+
+For integrality, Poincaré duality gives
+\fitmath{\operatorname{PD}_P(X^{[i]}V^{[j']})=
+     2^{i+2j'-2m}\,\beta^{[2m-i]}\gamma^{[m-j']}.                \qquad(5)}
+ Indeed the homological product is the pushforward from \(A\times U\). Pullback of its dual sums over the \(2^{2m}\) translations in the isogeny kernel, and the pullbacks of the two polarizations were computed in §1. This proves integrality in homology for positive \(e\), and degreewise unimodularity in (3) gives the cohomological assertion.
+
+Here are integral coefficient tests proving saturation. In the two slots of one handle take \(h,a,w\) on the first and primed copies on the second. The cross blocks of \(\beta,\gamma\) in those bases are
+\fitmath{B_0=\begin{pmatrix}1&1&0\\1&2&0\\0&0&0\end{pmatrix},
+ \qquad
+ C_0=\begin{pmatrix}1&0&2\\0&0&0\\2&0&4\end{pmatrix}.}
+ The letter prime here distinguishes the two slots of the handle. For each local pair of exponents \((s,d)\) the indicated tuples isolate \(\beta^{[s]}\gamma^{[d]}\) from other monomials of that degree. The last column gives the absolute evaluation.
+\fitmath{\begin{array}{c|c|c|c}
+(s,d)&\text{first slot}&\text{second slot}&\text{value}\\ \hline
+(0,0)&\varnothing&\varnothing&1\\
+(1,0)&h&a'&1\\
+(0,1)&h&h'-a'&1\\
+(2,0)&h,a&h',a'+w'&1\\
+(1,1)&h,a&h',w'&2\\
+(2,1)&h,a,w&h',a',w'&4
+\end{array}}
+ For example the order-two determinants of the selected blocks of \(B_0+z C_0\) are \(1\) and \(-2z\) in the fourth and fifth rows. The full determinant is \(4z\). The exterior sign is immaterial for these tests. Allocate \(j'\) handles to have \(d=1\), then place the \(i\) copies of \(\beta\) first on the other handles up to capacity two each. This forces exactly \(e(i,j')\) copies onto handles with \(d=1\). Concatenating the tuples gives value \(\pm1\) on the chosen normalized product and zero on all the others. Expansion of divided powers over handles introduces no multinomial coefficient. This proves (4).
+
+\subsection{\texorpdfstring{3. Bases in degree \(n\) and the two images}{3. Bases in degree n and the two images}}
+
+From now on take a very general tower for assertions identifying the entire Hodge space. By G, §4 the rational Hodge classes in degree \(n\) consist of the polarization products and the lifted Weil plane. More generally the extra homological summand in degree \(2r\) is present precisely for \(r=m+l,\ 0\le l\le m\), and then equals
+\fitmath{\Re(zG)\, V^{[l]},\qquad z\in\mathbf Q(i),
+        \qquad G=\bigwedge_{q=1}^{n}(a_q-i b_q).
+                                                               \qquad(6)}
+ This follows by taking exterior invariants of the same product of connected monodromy groups. The Gaussian determinant exhausts one eigenspace. Each term of the Gaussian polarization uses one vector from each eigenspace, so its exterior product with the determinant vanishes. The other factor contributes just a symplectic power.
+
+Write \(Y_s\) for the four canonical sheet cycles of CYC, §2, inside \(P\), and \(L_s=(\wedge^n\lambda)Y_s\). Let
+\fitmath{L'_s=L_s-2^{m-2}\beta^{[m]}.}
+ By G, §§2--5, two consecutive \(j^*L'_s\) form a basis of \(2^{m-1}W_{\mathbf Z}\), and the Weil projection of every integral Hodge restriction belongs to that lattice. The restrictions of the \(L'_s\) are pure Weil classes. The \(L'_s\) themselves can still have polarization terms involving \(\gamma\). Indeed \(j^*\gamma=0\), so restriction does not test those terms.
+
+For any integral Hodge class upstairs, subtract an integral combination of \(L'_0,L'_1\) that cancels its Weil projection on restriction. Since \(j^*\) is injective on the rational lifted Weil plane, the remainder is in the rational polarization span upstairs. Formula (4) now gives a basis of \(\operatorname{Hdg}^n(P)\) consisting of \(L'_0,L'_1\) and all \(\beta^{[i]}\gamma^{[m-i]}\) for \(0\le i\le m\). We can replace \(L'_s\) by \(L_s\) in this basis. Hence a basis of \(\operatorname{Hdg}_n(P)\) is
+\fitmath{Y_0,\ Y_1,\quad X^{[i]}V^{[m-i]}\quad(0\le i\le m).
+                                                               \qquad(7)}
+ Now \(j^*\beta=2\theta\), \(j^*\gamma=0\), and (3) identifies the two images by a unimodular map preserving the polarization and Weil summands. This proves (1).
+
+\subsubsection{The sign and the individual sheet classes}
+
+The sign in CYC, Theorem A can be determined for every cyclic degree \(d>2\). Use \(E_s,\Xi\) from CYC, §§3--4 for this paragraph. After cyclically relabeling the sheets to absorb the common shift, those results give
+\fitmath{Y_s=d^{m-1}\Xi^{[m]}+
+              \epsilon\left(E_s-\tfrac1d\sum_b E_b\right),
+                 \qquad \epsilon\in\{1,-1\}.}
+ Evaluate \(Y_0\) against \(\bigwedge_{q=1}^{2m}e^{q,0}\) in the ambient Jacobian. For each handle the coefficient from \(\Xi\) is \((d-1)/d\). Hence
+\fitmath{\frac{(d-1)^m+\epsilon(d-1)}{d}}
+ is integral, forcing \(\epsilon=(-1)^m\) since \(d>2\).
+
+For \(d=4\), the orthogonal alternating forms \(2E_A,4E_U\) give \(\Xi=X/2+V/4\). The order-two Fourier vector is \(\bigwedge_q w_q=V^{[m]}\). The vector \(G\) uses coefficients \((-i)^b\) on the four labels \(b\) in each slot, so inversion of the four-term Fourier transform gives
+\fitmath{Y_s=\sum_{a=1}^m 2^{a-2} X^{[a]}V^{[m-a]}
+       +\frac{1+(-1)^{m+s}}{4} V^{[m]}
+       +\frac{(-1)^m}{2}\Re(i^sG).}
+ In (6) with \(l=0\) the coefficients of \(Y_0,Y_1\) thus span \(\tfrac12\mathbf Z[i]\). Since \(f_*\) multiplies \(G\) by \((1+i)^n=2^m i^m\), the projected coefficients agree with G, (2)--(4). This also exhibits the polarization terms involving \(V\) that are invisible under \(f_*\).
+
+\subsection{\texorpdfstring{4. Integral algebraic polarization products on \(P\)}{4. Integral algebraic polarization products on P}}
+
+Assume \(m=2\) or \(3\). The constructions of this section work on every tower. In these dimensions a principally polarized \(U\) is a product of Jacobians with their product polarization, by the classical low-dimensional Schottky theorem, recalled for instance in \href{https://swc-math.github.io/aws/2024/2024PriesNotes.pdf\#page=7}{Pries, §1}. Thus \(\Xi_U\) is a sum of Abel curve classes. Also every \(\eta^{[d]}\) is algebraic integrally, by the Poincaré formula on the factors and expansion of divided powers.
+
+It follows that all \(\gamma^{[d]}\) are algebraic by pullback. Write \(\Theta_C\) for the principal polarization class on \(J(C)\). By §1,
+\fitmath{\beta^{[d]}=
+     \sum_{b=0}^{d}(-1)^b
+         \big(\Theta_C^{[d-b]}\big)|_P\,\gamma^{[b]}.}
+ The Poincaré formula on \(J(C)\) makes each term algebraic integrally. This argument proves the needed statement on \(P\) without assuming integral algebraicity of \(\theta^{[d]}\) on \(A\).
+
+For homology, the projection of the curve class in the Jacobian to the noninvariant summand is \(X/2+V/4\), as in §3. The actual homomorphism \(1-t:J(C)\to P\) kills the invariant space. On the two summands its action on the indicated bivectors multiplies by two and four, respectively. Hence
+\fitmath{(1-t)_*[C]=X+V.                       \qquad(8)}
+ Since \(V\) is algebraic, this realizes \(X\) by a signed sum of curves on \(P\). For a curve mapped to \(P\), the \(d\)-th divided power of its pushed class is the pushforward under addition from the \(d\)-th symmetric product of its normalization. This is the degree \(d!\) identity on ordered products and torsion-free homology, as in CYC, §6. For a signed sum expand the divided powers using this formula on each curve. Thus all \(X^{[i]}V^{[j']}\) are algebraic integrally.
+
+For \(e(i,j')>0\) equation (5) identifies the dual of the normalized homology product in (4) with an ordinary product of divided cohomology powers. In the opposite direction, applying (5) with \(2m-i,m-j'\) in place of \(i,j'\) realizes the normalized cohomology product by the dual of an ordinary homology product. This proves integral algebraicity of both saturated polarization lattices in every degree. The cycles \(Y_s\) are algebraic by construction, so (7) proves the assertion about algebraic cycles in Theorem A. Explicitly \(f_*X^{[m]}=2^m\Xi_A^{[m]}\), and the two cycles \(Y_s-2^{m-2}X^{[m]}\) for \(s=0,1\) give the pure Weil generators after pushforward.
+
+\subsection{5. The Weil projection and the full lattice in every degree}
+
+Take \(m\ge2\) and a very general tower. In homological degree \(2(m+l)\) with \(0\le l\le m\) write the Weil term of a Hodge class as (6). Then the possible coefficients are exactly
+\fitmath{z\in 2^{-l-1}\mathbf Z[i].              \qquad(9)}
+ For necessity, shift both slots of the first handle by \(t\) and keep the other handles fixed. The resulting integral lattice automorphism fixes both bivectors and negates \(G\). Subtraction shows that \(2\Re(zG)V^{[l]}\) is integral.
+
+Fix one subset of \(l\) handles from \(V^{[l]}\). The selected handles are detected by their slot degrees, so their coefficients can be tested separately. On a selected slot the relevant wedge is
+\fitmath{(a-i b)\wedge w=2a\wedge h-2i b\wedge h+(1-i)a\wedge b.}
+ Take \(a\wedge b\) on every selected slot and \(a\) on every other slot. Up to a real sign the coefficient tests \(2\Re(z(1-i)^{2l})\). For \(l<m\), changing one unselected \(a\) to \(b\) tests the imaginary part with the same scale. For \(l=m\), replacing one \(a\wedge b\) by \(a\wedge h\) multiplies the complex coefficient by \(1+i\), which also recovers the imaginary part integrally. This proves the containment in (9).
+
+For the converse set \(\delta=1+i\) and \(H_l=G V^{[l]}/\delta^{2l}\). The slot expansion above shows that \(H_l\) is integral over \(\mathbf Z[i]\), since the selected slots each contribute a factor divisible by \(\delta\). The same coefficient tests applied to a pure Weil class, without the initial factor two from subtraction, show that the saturated pure Weil lattice has basis \(\Re H_l,\Im H_l\).
+
+Denote the normalized homology products in (4) by \(P_{i,j'}\), setting them to zero outside their allowed index ranges. Put
+\fitmath{\begin{aligned}
+   S_l &=P_{2l,m-l},\\
+   T_l &=P_{2l+1,m-l-1}+P_{2l-1,m-l+1}+mS_l .
+ \end{aligned}}
+ We claim that
+\fitmath{H_l\equiv S_l+\delta T_l\pmod{2}.                \qquad(10)}
+ All reductions in this calculation take place in the exterior lattice over \(\mathbf Z[i]/(2)\), where \(\delta^2=0\). Use the slot basis \(x=w,\ y=b,\ q=h+b\), so \(a=2q-y-x\). Suppress wedge signs in the next calculation and again use primes for the second slot of a handle. The unselected slot of \(H_l\) reduces to \(x+\delta y\), and a selected slot reduces to \(xy+\delta xq\), since
+\fitmath{(a-i b)w/\delta=(1-i)qx-yx.}
+ On one handle let \(X_0,V_0\) denote the local parts of the two bivectors. Direct expansion gives
+\fitmath{\begin{aligned}
+ V_0&=xx',&
+ X_0&\equiv xx'+xy'+yx',\\
+ X_0^{[2]}&\equiv xy x'y',&
+ X_0 V_0/2&\equiv xy x'y'+xq x'y'+xy x'q'.
+ \end{aligned}}
+ For the last identity, expand \(-(aw)(a'w')-(bw)(b'w')\) over the integers before dividing by two. Real signs disappear modulo two. Also \(X_0^{[2]}V_0\) has coefficient of absolute value four on the top exterior generator since \(a,b,w\) have index two in each slot.
+
+In expanding \(P_{i,j'}\), a handle with local exponents \(s,d\) contributes a factor divisible by \(2^{sd}\) by §2. Hence only allocations attaining the minimum total overlap \(\sum sd=e(i,j')\) can survive modulo two. For \(S_l\) these allocations give \(l\) handles with \(X_0^{[2]}\) and \(m-l\) handles with \(V_0\). They give the constant term of \(H_l\) in the basis \(1,\delta\). For \(P_{2l+1,m-l-1}\) a single unselected handle has \(X_0\) in place of \(V_0\). This contributes the single-slot changes on unselected handles and \((m-l)S_l\). For \(P_{2l-1,m-l+1}\) the minimum overlap is one, with \(X_0V_0/2\) in place of one selected \(X_0^{[2]}\). It contributes the changes on selected handles and \(l S_l\). At either endpoint the missing term contributes zero. This proves (10).
+
+Thus the two classes
+\fitmath{\frac{\Re H_l-S_l-T_l}{2},\qquad
+        \frac{\Im H_l-T_l}{2}}
+ are integral Hodge classes. Their coefficients in (6) span \(2^{-l-1}\mathbf Z[i]\). Together with the homological list in (4) for \(r=m+l\) they form an integral basis, by (9) and saturation of the polarization products. This proves the index-four assertion of Theorem A.
+
+\subsubsection{Bounds for algebraic cycles}
+
+Return to \(m=2,3\). The classes \(Y_s V^{[l]}\) are algebraic, with Weil coefficients spanning \(\tfrac12\mathbf Z[i]\) by §3. Thus multiplication by \(2^l\) permits cancellation of the Weil term of any integral Hodge class by integral algebraic cycles. The remainder belongs to the saturated polarization lattice treated in §4. In particular the quotient by all algebraic cycles is a quotient of \((\mathbf Z/2^l)^2\).
+
+\subsubsection{A second bound from Chern classes}
+
+We prove that \((m-1)!\,L_s\) is algebraic integrally on \(P\). Recall that \(L_s=(\wedge^{2m}\lambda)Y_s\). There is a line bundle \(\mathcal L\) on \(P\times P\) with first Chern class the purely mixed tensor
+\fitmath{c=\sum_a x_a^*\otimes\lambda(x_a)
+                          \in H^1(P)\otimes H^1(P).}
+ Here the \(x_a\) form an integral basis of \(H_1(P)\). The tensor is integral and is of type \((1,1)\) by the Hodge property of \(\lambda\), so the Lefschetz \((1,1)\) theorem applies.
+
+Represent a component of \(Y_s\) with its multiplicity by a smooth projective resolution \(v:S\to P\) of its image of dimension \(m\), using the coefficient of the image cycle. Do this for each nonzero term. For one such \(S\) let \(p_S,p_P\) be the projections from \(S\times P\). Use
+\fitmath{\mathcal M=(v\times 1)^*\mathcal L\otimes p_S^*H^{\otimes N}}
+ for an ample bundle \(H\) on \(S\) and sufficiently large \(N\). Relative Serre vanishing and cohomology and base change make \(E_S=(p_P)_*\mathcal M\) a vector bundle with vanishing higher direct images. Let \(E\) be the sum of these bundles with the cycle multiplicities. By \href{https://stacks.math.columbia.edu/tag/02UO}{Grothendieck--Riemann--Roch for a smooth projection},
+\fitmath{\operatorname{ch}_m(E_S)
+ = (p_P)_*\frac{((v\times 1)^*c)^{2m}}{(2m)!}
+ =(-1)^m(\wedge^{2m}\lambda)v_*[S].}
+ Indeed degree \(2m\) on the target requires \(2m\) mixed factors. They already exhaust the source degree, leaving only the constant terms of the Todd factor and the ample twist. The sign from gathering the degree-one factors is \((-1)^{\binom{2m}{2}}=(-1)^m\). Each increasing tuple occurs \((2m)!\) times with that sign. This gives \(\operatorname{ch}_m(E)=(-1)^m L_s\).
+
+The \(m\)-th Newton sum is \(m!\operatorname{ch}_m(E)\). Its term containing \(c_m(E)\) is \((-1)^{m-1}m c_m(E)\). Dividing by \(m\) leaves
+\fitmath{(m-1)! \operatorname{ch}_m(E)
+               =(-1)^{m-1}c_m(E)+R}
+ with \(R\) rational in the lower Chern classes. For \(m=2\) the remainder is \(c_1^2/2\), and for \(m=3\) it is \(c_1^3/3-c_1c_2\). All lower Chern classes lie in the rational polarization span by §3. The remainder is integral because both the left side and the displayed Chern term are integral. Therefore §4 proves integral algebraicity of \(R\). This gives the asserted multiple of \(L_s\).
+
+For cohomological degree \(2(m+l)\), use \(\wedge^{2(m+l)}\lambda\) to transport (9) and the polarization lattice. Under this identification \(Y_s V^{[l]}\) corresponds to \(L_s\gamma^{[l]}\), whose multiple by \((m-1)!\) is algebraic. Thus the cohomological quotient in that degree is killed by \((m-1)!\,2^l\). Poincaré duality takes degree \(2r\) in homology to degree \(2(3m-r)\) in cohomology. Taking \(l=2m-r\) for this second bound and combining it with the first gives (2). Outside the indicated range only the polarization products occur, proving Theorem B.
+
+\subsection{\texorpdfstring{6. A surface of class \(2\theta^{[4]}\) on the Gaussian sixfold}{6. A surface of class 2\textbackslash theta\^{}\{{[}4{]}\} on the Gaussian sixfold}}
+
+Now let \(m=3\). Apply Bertram\textquotesingle s existence theorem for Prym special divisors to \(D\to B\) with \(g(B)=4\) and rank two. Since \(4-1-\binom{3}{2}=0\), there is a line bundle \(M\) of degree six on \(D\) with canonical norm and at least three sections. See \href{https://arxiv.org/pdf/1902.09410\#page=3}{Bertram, Theorem 1.4, as recalled by Len and Ulirsch, p. 3}. Choose a projective plane \(\Lambda\subset |M|\subset\operatorname{Sym}^6 D\).
+
+Use the other double cover \(C\to D\) over this plane. Each of the two displacement labels gives an integral surface cycle in \(\operatorname{Sym}^6 C\), then by Abel pushforward and translation a cycle in \(A\). This is the construction of \href{https://www.numdam.org/item/CM_1982__45_3_357_0/}{Beauville\textquotesingle s special subvarieties}. Here we calculate the class directly, allowing fixed divisors or multiplicities in the chosen linear system.
+
+The total-displacement double cover of \(\operatorname{Sym}^6 D\) is pulled back from a Picard isogeny by CYC, §2, and splits over \(\Lambda\). The finite maps from the ordered and symmetric powers to that cover are flat, as finite maps between smooth varieties of equal dimension. Take their flat inverse cycles with scheme multiplicities. The ordered-to-symmetric pushforward multiplies each inverse cycle by \(6!\), by finite flat base change. This holds over diagonals as well. Four degree-one tests pulled back by addition on \(C^6\) always leave an empty slot in each term. Acting by the involution on that slot interchanges the two ordered cycles without changing the term. Thus the Abel classes from the two labels agree.
+
+For the sum let \(T\) be the total ordered inverse cycle, and \(p_q\) the point class on the \(q\)-th curve factor. Pullback of the class of divisors through a general point of \(D\) gives \(2\sum_q p_q\) and restricts on the plane to its hyperplane class. The degree of \(T\to\Lambda\) is \(6!\,2^6\). By symmetry and \(p_q^2=0\),
+\fitmath{\int_T p_1p_2=\frac{6!\,2^6}{2^2\cdot 2!\binom62}=2^4\,4! .}
+ Lift the four test classes on \(A\) to anti-invariant rational classes on the curve. Averaging over all six independent sheet changes kills every singleton slot. Each pairing of the four tests therefore contributes through two slots, in \(6!/4!\) assignments. Each cup pairing is given by the projected Jacobian bivector \(\Xi_A/2\), since the restricted form is \(2E_A\). Summing the signed pairings gives the second divided power as in CYC, §4. Dividing the ordered integral by \(6!\) yields for the sum of the two Abel classes
+\fitmath{2^4(\Xi_A/2)^{[2]}=4\Xi_A^{[2]} .}
+ Consequently each class is \(2\Xi_A^{[2]}\), dual to \(2\theta^{[4]}\). All orders and degrees have been accounted for by maps of cycles. The calculation in rational homology determines the integral classes by torsion freeness.
+
+This works on every quartic tower with \(m=3\). By \href{https://arxiv.org/pdf/math/0211304\#page=2}{Koike, Theorem 2.1} the associated Prym map contains an analytic open chart of the family with the marked integral Gaussian lattice of G, §1. The integral section \(2\theta^{[4]}\) specializes to every fiber as in G, §6. Indeed the proper relative Hilbert schemes of surfaces and their finite products give countably many closed images for cycles realizing that section. Flat cycle classes are locally constant in the pulled-back integral local system. One image covers the irreducible level component by the Baire argument on the open chart, and no trace degree enters the fiberwise statement.
+
+Combining this with G, §6 gives algebraic multiples of \(\theta^{[d]}\) for \(0\le d\le6\) with respective factors
+\fitmath{1,\ 1,\ 2,\ 2,\ 2,\ 2,\ 1 .}
+ This proves Theorem C. The entries are upper bounds on the needed multiples. The calculations on \(P\) give no lower bound on the index of all algebraic classes on \(A\).
+\end{document}
