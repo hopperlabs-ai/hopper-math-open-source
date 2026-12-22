@@ -22,6 +22,8 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-22 · Credit for X14, second edition.** [X14, second edition](releases/2026-12-22/v2/) replaces the [first edition](releases/2026-12-21/v2/x14/paper.pdf), which did not cite R. Gounder and S. Schmidt, [Sharp thresholds for random Bernoulli convolutions](https://github.com/Kohze/random-bernoulli-convolutions/releases/tag/v1.0.0), public since 15 December 2026. For uniform contractions their paper already has the L^q criterion of Corollary 1.2, for every q > 0 and including equality, and the exponents of the Fourier spectrum. X14 allows more general contraction laws. We did not find its iterated logarithm laws in their paper. We compared statements and have not refereed their proofs. The bibliography now names X. Zhang correctly. The theorems and proofs are unchanged.
+
 **2026-12-22 · A question of Gowers, version 1.** [Paper, checker and Lean proof](releases/2026-12-22/v1/gowers-cutoff/). It restates one result of [D12](releases/2026-12-21/v2/d12/paper.pdf) and [D14](releases/2026-12-21/v2/d14/paper.pdf) as a short paper with a formal proof.
 
 **2026-12-22 · Credit for D10.** Section 1 of [D10](releases/2026-12-21/v2/d10/paper.pdf) gives a 23-point family that answers the strict-increase question of Kalai and Gowers. A [36-point counterexample with a Lean proof](https://github.com/richcfno1/formal-math-studies/tree/a3b2c78506/studies/kalai-size-increasing-injection) was published by `richcfno1` on 20 December 2026, before our collection. D10 makes no priority claim and does not cite it. The 23-point family and its counts are unchanged.
