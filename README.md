@@ -24,7 +24,7 @@
 - **[Three-layer tables that need many negative cells at once](releases/2026-12-23/v18/x51/paper.pdf)** (X51)
 - **[Rearranging many words with one list of switches](releases/2026-12-23/v18/x52/paper.pdf)** (X52)
 - **[Complexes of line bundles and the weak semiregularity test on abelian varieties](releases/2026-12-23/v18/x53/paper.pdf)** (X53)
-- **[The E7 lattice on hyperplane sections of a Kummer threefold](releases/2026-12-23/v1/x54/paper.pdf)** (X54)
+- **[The E7 lattice on hyperplane sections of a Kummer threefold](releases/2026-12-23/v19/x54/paper.pdf)** (X54)
 - **[Frequency bands of random digit series below the critical power](releases/2026-12-23/v18/x55/paper.pdf)** (X55)
 - **[The degrees of local invariants that detect an irreducibly balanced qubit state](releases/2026-12-23/v14/x56/paper.pdf)** (X56)
 - **[Lagrangian surfaces in the theta divisor of an abelian fourfold with an automorphism of order four](releases/2026-12-23/v15/x57/paper.pdf)** (X57)
