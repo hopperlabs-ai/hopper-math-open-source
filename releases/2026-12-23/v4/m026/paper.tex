@@ -1,0 +1,2804 @@
+% HopperLabs Mathematics. AI-assisted working edition.
+\newcommand{\ArticleTitle}{One unit of slack connects three-way tables with fixed line sums}
+\newcommand{\RunningTitle}{Balanced arrays}
+\newcommand{\SeriesLabel}{DISCRETE MATHEMATICS  /  ARRAYS}
+\newcommand{\ArticleAbstract}{Fix all the line sums of a three-way table. We prove that any two nonnegative integer tables with these sums are connected by alternating unit changes on \(2\times2\times2\) boxes if intermediate entries may fall to \(-1\). This bound was public before our proof, with a formal proof of its own, in a repository of 9 December 2026. We show more: for integer endpoints each entry stays within one unit of the interval between its endpoint values. The proof splits the layers along a tree and lifts one rectangle change at a time. A connected graph of allowed layer pairs suffices. For nonnegative endpoints the minimum size of a universal move set up to sign is \((I-1)(J-1)(K-1)\). We also determine weighted distances between Latin squares under two prescribed stars. Allowing the endpoints themselves to contain \(-1\) can destroy connectivity at that same floor.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 22 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC REVIEW}}\quad{\color{Dim}\sffamily\footnotesize 22 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M026\quad / \quad Research manuscript, 21 December 2026, revised 22 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip
+ \noindent{\small This paper was written with the help of AI systems. No person has checked the mathematics.}\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\theoremstyle{finding}
+\newtheorem{observation}[theorem]{Observation}
+\section{The one-unit bound}
+
+A three-way table has a line for each choice of two fixed indices.
+Fixing all line sums is the no-three-way interaction model.
+A basic move chooses two rows, two columns and two layers, then adds
+alternating signs on the eight selected cells. More precisely, in
+one layer it adds the rectangle
+\[
+        \Delta=(e_i-e_j)(e_c-e_d)^{\mathsf T},
+                  \qquad i\ne j,\quad c\ne d ,
+\]
+and in the other it adds \(-\Delta\). Every line sum is preserved.
+
+\begin{theorem}\label{bx:main}
+Let \(I,J,K\geq2\), and let \(U,V\) be integral \(I\times J\times K\)
+tables with identical line sums. There is a path from \(U\) to \(V\)
+by basic moves on which every table \(Z\) satisfies
+\begin{equation}\label{bx:buffer}
+          \min(U_e,V_e)-1 \leq Z_e \leq \max(U_e,V_e)+1
+                  \qquad\text{at every cell }e .
+\end{equation}
+If the allowed layer pairs are the edges of a graph on the \(K\)
+layers, the same assertion for all endpoints holds if and only if that
+graph is connected.
+\end{theorem}
+
+In particular every move may use one specified layer. One may also
+restrict moves to consecutive layers. Row and column pairs are unrestricted
+in these statements. Section~\ref{bx:rowstar} shows that every move
+can also be required to use a prescribed row. With a two-unit window
+the moves from three arbitrary spanning trees suffice, achieving
+minimum cardinality. With nonnegative endpoints and a one-unit
+floor, stars on two axes and a path on a shortest axis attain the
+same cardinality in every shape (Theorem~\ref{bx:minimum}).
+Section~\ref{bx:costs} studies exact distances. In particular
+Theorem~\ref{bx:latintransport} gives the cost between arbitrary
+Latin squares for two prescribed stars and any positively weighted
+connected graph on symbols.
+
+For nonnegative endpoints, the theorem gives a path with no entry
+below \(-1\). It also keeps the entry in a cell absent from both
+endpoints in the set \(\{-1,0,1\}\), regardless of the size of the
+other counts.
+
+\paragraph{A path that spends one unit of slack.}
+Encode the cyclic Latin square of order three by putting a unit at
+\((i,j,i+j\bmod 3)\) for each \(i,j\in\{0,1,2\}\). Our target exchanges
+the first two rows. In the display, a bare digit \(s\) denotes the unit vector \(e_s\) in the layer direction. Only the two changing rows are shown.
+\[
+\begin{pmatrix}0&1&2\\1&2&0\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&0&2\\0&e_1+e_2-e_0&0\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&2&0\\0&1&2\end{pmatrix}.
+\]
+In the first step add \(e_1-e_0\) at the top left and apply the
+alternating signs on columns 0 and 1. In the second add \(e_2-e_0\)
+at the top of column 1 and alternate on columns 1 and 2. The
+negative coefficient in the middle cancels. A length-one path is
+impossible since all three columns change. In fact no first move
+can stay nonnegative. It would require a two-by-two subsquare
+\(\left(\begin{smallmatrix}a&b\\ b&a\end{smallmatrix}\right)\)
+with \(a\ne b\), forcing \(2(a-b)=0\pmod 3\).
+The example separates the need for temporary slack from the
+question of how many moves are required.
+
+\paragraph{The questions answered.}
+Almendra-Hern\'andez, De Loera and Petrovi\'c~\cite[Definition~4.1]{bx:adp}
+call a set \(\mathcal M\) of moves a \((-q)\)-Markov basis if any two
+tables \(u,v\) of an ordinary, nonnegative fibre \(\mathcal F(b)\) are
+joined by moves from \(\pm\mathcal M\) with every intermediate table in
+\(\mathcal F_{-q}(b)=\{u\in\mathbf Z^{d}:Au=b,\ u\geq-q\}\). Their
+Problem~5.1 reads:
+\begin{quote}
+``Is the set of basic moves \(\mathcal B\) a \((-1)\)-Markov basis for
+the no-three-way interaction model on \(I\times J\times3\) tables for
+any \(I,J\geq3\)?''
+\end{quote}
+Proposition~\ref{bx:direct} proves that case directly.
+Theorem~\ref{bx:main} allows any third side \(K\geq2\).
+
+Yoshida and Barnhill close their paper~\cite{bx:yb} with a question
+about larger tables:
+\begin{quote}
+``Conjecture 14. Consider a three way \(I\times J\times J\) contingency
+table \(X_{ijk}\) for \(I>3\), \(J>3\), \(K>3\) under the
+no-three-way interaction model. If we allow \(X_{ijk}\geq-1\), then
+all moves of \(2\times2\times2\) minors connect all tables in
+\(F_{A,b}\), where \(A\) is a design matrix for the model and \(b\) is
+a vector of margins computed from the observed table.''
+\end{quote}
+The moves of \(2\times2\times2\) minors are the basic moves. The
+display repeats \(J\) in the third position, while the sentence before
+it speaks of ``\(I\times J\times K\) tables''. Our theorem covers both
+shapes. The one point that needs interpretation is the phrase ``if we
+allow \(X_{ijk}\geq-1\)'', that is, whether the endpoints may also have
+entries \(-1\). Their ordinary fibre \(F_{A,b}\) consists of nonnegative
+tables \cite[Section~2]{bx:yb}, and the conjecture speaks of connecting
+the tables in \(F_{A,b}\). We therefore read the phrase as a bound on
+the intermediate tables, as in Definition~4.1 of~\cite{bx:adp} and as
+in Theorem~6 of~\cite{bx:yb}, where the same phrase occurs. With these
+endpoints Theorem~\ref{bx:main} supplies just such a path.
+
+If instead \(-1\) is allowed at the endpoints as well, the same
+theorem permits intermediate entries down to \(-2\). One cannot
+in general improve that guarantee to \(-1\). Adding one throughout
+translates the fixed-floor question into ordinary fibre connectivity
+\cite[Theorem~6]{bx:yb}. Observation~\ref{bx:allrelaxed} gives the
+Latin-square obstruction in every shape with all sides at least three.
+
+There is an equivalent ideal statement for the lower bound. Over any
+field let \(I_A\) be the ideal generated by binomials \(x^U-x^V\)
+with nonnegative exponents of equal line sums. Let \(\mathfrak b\) be the
+ideal generated by the basic binomials on a connected graph of
+layer pairs, and \(m=\prod_e x_e\) the product over all cells. Then
+\[
+                       \mathfrak b:m=I_A .
+\]
+Indeed, adding one in every cell along a path makes all tables
+nonnegative. Telescoping their monomials gives \(m(x^U-x^V)\in\mathfrak b\).
+Conversely \(\mathfrak b\subseteq I_A\), and \(I_A\) is the kernel of the map
+sending each variable to the product of the three line variables
+through its cell. This follows by grouping monomials with the same
+image. The target is a domain and \(m\) has nonzero image.
+
+Bunea and Besag~\cite{bx:bb}, Lee~\cite{bx:lee}, and Yoshida and
+Barnhill~\cite{bx:yb} studied negative intermediate counts. The cases
+with dimensions \(2\times J\times K\), \(3\times3\times K\) and
+\(3\times4\times K\) were known, as summarized in~\cite{bx:adp}.
+For Latin squares, Jacobson and Matthews~\cite{bx:jm} use moves on
+proper and improper squares with an additional restriction on the
+number of negative entries. In general we allow several entries to
+equal \(-1\). The case in which only a specified subset of
+cells may become negative has additional obstructions
+\cite[Theorem~1.3.17 and Proposition~1.3.18]{bx:thesis}. Our result
+permits the same lower bound at every cell.
+
+\paragraph{An earlier proof of the one-unit bound.}
+The lower bound in Theorem~\ref{bx:main} for nonnegative endpoints was
+public before this paper. The repository~\cite{bx:sato}, whose first
+version is of 9 December 2026, proves that any two nonnegative
+\(I\times J\times K\) tables with equal line sums are joined by basic
+moves with every entry at least \(-1\). It has a paper and a formal
+proof in Lean, and it says that this settles Problem~5.1
+of~\cite{bx:adp} and Conjecture~14 of~\cite{bx:yb}. The answers to both
+questions are therefore theirs first. We found the repository on 22
+December 2026, after this paper was written. What
+Theorem~\ref{bx:main} adds is that both bounds in \eqref{bx:buffer}
+hold along one path, and that the allowed layer pairs may be the edges
+of any connected graph, where connectedness is also necessary. Two parts
+of it already follow from their work. Their moves use neighbouring
+layers only, so for nonnegative endpoints and the lower bound the path
+of consecutive layer pairs is contained in their proof. For integral
+endpoints \(U,V\) of any sign let \(M\) be their entrywise minimum.
+Their theorem for \(U-M\) and \(V-M\) gives the lower bound in
+\eqref{bx:buffer}.
+The proofs differ. There the difference of the two tables is summed over
+the first layers and the sums are rounded; here groups of layers are
+split along a tree. We have read the statement and the outline of the
+proof there and have not checked the Lean files.
+
+\paragraph{Proof strategy.}
+Interpolate linearly between the endpoints. At a given time, insist
+that the integer sum of any specified group of layers approximate its
+real target to within strictly less than two in every cell. The groups
+will be the nodes of a tree. A parent can be split by ordinary matrix
+rounding. The main point is that \emph{two} nearby parents, differing
+by a rectangle, can be split while leaving one child unchanged. This
+allows the rectangle to pass to any chosen leaf.
+
+\section{A matrix tool and a shorter argument for three layers}\label{bx:tool}
+
+We use two facts about integer matrices with fixed row and column sums.
+First, a real matrix with integral margins can be rounded entrywise
+up or down preserving both margins. Indeed, after subtracting the
+floors, the remaining fractional entries give a feasible transportation
+flow with integer demands and capacities zero or one. Integral
+max-flow gives the desired rounding.
+
+Second, two integral matrices with the same margins can be joined by
+unit changes on alternating simple cycles, staying between the two
+entry values at each position. Direct the positive units of the
+difference from columns to rows and its negative units from rows to
+columns. Equal indegrees and outdegrees give a decomposition into
+simple directed cycles. Each change is towards the destination.
+
+\begin{lemma}[Ordering rectangles]\label{bx:order}
+Suppose each matrix entry has an allowed interval of integers. An
+alternating simple cycle between two allowed matrices of equal margins
+can be performed by rectangles, staying in the intervals, if each
+temporary chord position used below admits at least two consecutive
+integers. Without interval requirements one can instead keep at most
+one temporary chord at a time, always a unit \emph{decrease}.
+\end{lemma}
+\begin{proof}
+List distinct rows \(r_0,\ldots,r_{s-1}\) and columns
+\(c_0,\ldots,c_{s-1}\) so the cycle increases \((r_i,c_i)\) and
+decreases \((r_i,c_{i+1})\), with \(c_s=c_0\). For \(1\leq i<s\)
+take rectangle \(D_i\) with these two changes in row \(r_i\) and
+the opposite changes in row \(r_0\). They sum to the cycle.
+
+For \(2\leq i<s\), the chord \((r_0,c_i)\) receives a unit increase
+from \(D_{i-1}\) and a unit decrease from \(D_i\). At least one of
+these can be applied first by the interval hypothesis. Prescribe this
+relative order for each adjacent pair of rectangles. Any orientation
+of a path is acyclic, so a linear extension exists. Every original cycle
+position changes just once, and each chord visits only its chosen
+intermediate value before being restored. For the second assertion
+use the descending order \(D_{s-1},\ldots,D_1\). The unfinished chord,
+when present, is one below its initial value.
+\end{proof}
+
+\begin{proposition}\label{bx:direct}
+For nonnegative endpoints and \(K\geq3\), one can use a specified
+residual layer in every move, keeping that layer at least \(-(K-2)\).
+All other layers together have at most one negative entry at a time,
+of value \(-1\).
+\end{proposition}
+\begin{proof}
+Let \(T(t)=(1-t)U+tV\), \(0\leq t\leq1\). Its layer row and column
+sums are fixed integers, as is its entrywise sum over the layers.
+Independently round the first \(K-1\) layers at time \(t\) within
+their floor and ceiling boxes, preserving the margins. Let the final
+layer be the residual given by the fixed total. It has the correct
+margins. Each rounding error has magnitude strictly below one.
+The residual is therefore integral and strictly above \(-(K-1)\).
+
+At fixed \(t\), connect any two such choices by alternating cycles in
+each of the first \(K-1\) layers separately. Compensate in the residual.
+Partial cycles performed by the descending rule of
+Lemma~\ref{bx:order} keep every entry within its rounding box except
+possibly the one decreased chord. At that position the residual only
+increases, so its lower bound still holds. All nonresidual entries
+started nonnegative, and the chord is restored at the end of the cycle.
+
+Subdivide the time interval at 0, 1 and the times when a nonconstant
+entry crosses an integer. At a subdivision point the rounding boxes
+are contained in those on either adjacent open interval. Choose
+roundings at these points, necessarily \(U,V\) at the endpoints.
+For each consecutive pair connect the choices at any interior time
+by the fixed-time argument.
+\end{proof}
+
+For three layers this already gives the required lower bound of
+\(-1\). The next argument gives the same lower bound in all dimensions
+and also controls the upper deviation.
+
+\section{A common split for a rectangle change}\label{bx:common}
+
+Call an integral matrix \(P\) \emph{admissible} for a real target
+\(T\) of integral margins if it has the same row and column sums and
+\(|P_{ij}-T_{ij}|<2\) for all positions. The integer cell bounds are
+\[
+                  l(T)=\lfloor T\rfloor-1,\qquad
+                  u(T)=\lceil T\rceil+1 .
+\]
+All inequalities and rounding of matrices are entrywise.
+
+Let \(A,B\) be real targets of the same shape, each of integral margins.
+For an admissible \(P\) at target \(A+B\) write \(E=P-A-B\).
+A split consists of admissible \(X\) at target \(A\) and \(P-X\) at
+target \(B\). It exists by rounding the matrix
+\[
+                              F=A+E/2
+\]
+with the prescribed margins. Indeed \(E\) has zero row and column
+sums. Both fractional children \(A+E/2,B+E/2\) have errors strictly
+less than one. Rounding \(F\) and taking the residual adds errors
+strictly less than one.
+
+\begin{lemma}\label{bx:two}
+If both \(P\) and \(P'=P+\Delta\) are admissible for \(A+B\), where
+\(\Delta\) is a unit rectangle, there is an integral \(X\) admissible
+for \(A\) such that \emph{both} \(P-X\) and \(P'-X\) are admissible
+for \(B\).
+\end{lemma}
+\begin{proof}
+Impose the row and column sums of \(A\) on \(X\) and take the integer
+lower and upper bounds
+\[
+\begin{aligned}
+ L&=\max\{l(A),P-u(B),P'-u(B)\},\\
+ H&=\min\{u(A),P-l(B),P'-l(B)\}.
+\end{aligned}
+\]
+The comparison matrix \(F=A+E/2\) already satisfies the bounds involving
+only \(A,B,P\), since \(l(T)\leq T-1\) and \(u(T)\geq T+1\).
+A lower bound can exceed \(F\) only where \(\Delta=1\). At such a
+position \(E<1\) by admissibility of \(P'\) and
+\[
+               P'-u(B)-F \leq E/2 < 1/2 .
+\]
+An upper bound can fall below \(F\) only where \(\Delta=-1\).
+There \(E>-1\) and
+\[
+               F-\bigl(P'-l(B)\bigr) \leq -E/2 < 1/2 .
+\]
+In particular \(L-H<1\), so \(L\leq H\) by integrality.
+
+For row and column sets \(R,C\), write \(W(R,C)\) for the sum of a
+matrix \(W\) on \(R\times C\). The integral transportation criterion
+asks for
+\begin{equation}\label{bx:cut}
+ L(R,C)-H(R^c,C^c)
+ \ \leq\ F(R,C)-F(R^c,C^c)
+\end{equation}
+for every \(R,C\). The right side is the sum of the row totals on
+\(R\) and the column totals on \(C\), minus the grand total.
+To see this, subtract \(L\), prescribe the resulting supplies
+and demands, and use capacities \(H-L\) from rows to columns.
+The inequalities with a whole side first ensure nonnegative
+supplies and demands. Replacing \(R,C\) by their complements gives
+exactly the source-to-sink cut bounds. The integral max-flow theorem
+then gives sufficiency. We supply a direct proof of this implication
+below.
+
+Only the positive corners of \(\Delta\) in \(R\times C\) and its
+negative corners in \(R^c\times C^c\) can contribute positively to
+the left side of~\eqref{bx:cut} minus the right. Every positive
+corner shares a row or column with every negative corner. Hence
+the two kinds of contributions cannot occur together. There are at
+most two contributing cells, each contributing strictly less than
+one half. The total difference is an integer strictly less than one
+and is therefore nonpositive. All cuts hold.
+\end{proof}
+
+The strict endpoint conditions are used twice. They make the possible
+cut loss strictly smaller than one, and they leave room to order
+rectangles in the following step.
+
+\begin{lemma}\label{bx:fixed}
+At a fixed admissible parent \(P\), any two admissible splits are
+connected by steps \((X,P-X)\mapsto(X+\Delta,P-X-\Delta)\)
+through admissible splits.
+\end{lemma}
+\begin{proof}
+The allowable values of \(X\) at one position are the integers in
+\[
+       (A-2,A+2)\ \cap\ (P-B-2,P-B+2)
+\]
+at that position. The intersection has length \(4-|E|>2\).
+It therefore contains at least two consecutive integers. Apply the
+cycle decomposition and the first part of Lemma~\ref{bx:order} to
+the two first children. Staying in these intervals keeps the second
+children admissible as well.
+\end{proof}
+
+\subsection{An integral realization of the cut inequalities}
+
+Here is a direct proof of the integral implication used in
+Lemma~\ref{bx:two}. It also explains how one can check the argument
+without a formal max-flow library. Regard each position as an edge
+directed from its row to its column. Prescribe an integer supply at
+each row and the negative of its integer demand at each column,
+with total zero. For any vertex set \(S\), let \(b(S)\) be the sum
+of these prescribed balances. An edge with lower and upper bounds
+\(l\leq h\) contributes the following \emph{minimum} net outflow
+across the cut,
+\[
+      f(S)=
+      \begin{cases}
+      l &\text{if the edge leaves }S,\\
+      -h &\text{if it enters }S,\\
+      0 &\text{otherwise}.
+      \end{cases}
+\]
+The condition \(\sum_e f_e(S)\leq b(S)\) for all \(S\) is exactly
+\eqref{bx:cut} when \(S\) consists of rows \(R\) and columns outside
+\(C\).
+
+Eliminate one edge \(e\), writing \(s(S)=b(S)-\sum_{i\ne e}f_i(S)\).
+For each edge the inequality
+\[
+             f_i(A)+f_i(B)\leq f_i(A\cap B)+f_i(A\cup B)
+\]
+follows by considering its two endpoints. It is strict only when
+one endpoint lies in \(A\setminus B\), the other in \(B\setminus A\),
+and \(l<h\). Hence \(s\) satisfies the reverse inequality.
+An assigned integer value \(x\) on \(e\) must obey \(x\leq s(A)\)
+for every cut it leaves and \(x\geq-s(B)\) for every cut it enters.
+For any such \(A,B\), the edge crosses neither \(A\cap B\) nor
+\(A\cup B\), so
+\[
+              s(A)+s(B)\geq s(A\cap B)+s(A\cup B)\geq0 .
+\]
+The original inequalities give \(l\leq s(A)\) and \(-s(B)\leq h\).
+The lower and upper requirements are therefore pairwise compatible.
+All are integral, so an integer \(x\in[l,h]\) exists. Subtract its
+signed contribution from the prescribed balances and remove the edge.
+The inequalities remain true. With no edges left the inequalities
+for a set and its complement force balance zero. This proves
+realizability by induction on the number of edges.
+
+\section{Passing changes down a tree}\label{bx:tree}
+
+Take a spanning tree of the connected graph of allowed layer pairs.
+Split its vertices into two subtrees by deleting an edge and repeat
+within each subtree until all leaves of the resulting binary hierarchy
+are single layers. Each internal node retains the edge that split it.
+Its two endpoints lie in the two different children.
+
+At a fixed time \(t\), write \(T_S\) for the sum of the interpolated
+layers in a node \(S\). A configuration of integral layers below
+that node is allowed if the aggregate at every descendant, including
+\(S\) itself, is admissible for its target. Specifying the aggregate
+\(P\) at \(S\) fixes the sum of its two children.
+Every admissible aggregate has an allowed configuration, by repeated
+rounding as above.
+
+\begin{lemma}[Passing to a prescribed layer]\label{bx:pass}
+If \(P,P+\Delta\) are admissible aggregates at a node, then for any
+one of its layers there are allowed configurations over the two
+aggregates differing by \(\Delta\) on that layer alone.
+\end{lemma}
+\begin{proof}
+At a single layer the assertion is immediate. Otherwise designate
+the child omitting the chosen layer as the first child.
+Lemma~\ref{bx:two} gives a common first child for both aggregates.
+Take the same allowed configuration there. The other two child
+aggregates differ by \(\Delta\), so induction gives the desired
+configurations in that child.
+\end{proof}
+
+\begin{lemma}\label{bx:connect}
+For a fixed admissible aggregate at a node, all allowed configurations
+over it are connected by basic moves using edges of its subtree.
+\end{lemma}
+\begin{proof}
+Induct on the hierarchy. There is nothing to do at a single layer.
+At an internal node, the configurations for a fixed pair of children
+are connected by the two induction hypotheses, applied independently.
+By Lemma~\ref{bx:fixed}, it suffices to connect two consecutive
+splits differing by a rectangle in one child and its negative in the
+other. Apply Lemma~\ref{bx:pass} in each child, prescribing the two
+endpoints of the retained edge. The two resulting pairs of configurations
+give one allowed basic move between these splits. Within each split
+use the already established connectivity to reach or leave this
+particular move.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bx:main}]
+Use the fixed integral layer sum of the endpoints as the root
+aggregate. Subdivide the time interval at every integer crossing
+of a nonconstant entry of any node target, as well as at 0 and 1.
+There are finitely many such times. For each node, the integer
+intervals at a subdivision point are contained in the corresponding
+intervals at every time in either neighbouring open segment. This
+follows from \(l(T)=\lfloor T\rfloor-1\) and
+\(u(T)=\lceil T\rceil+1\). The row and column margins at every
+node are constant.
+
+Choose allowed configurations at the subdivision points, taking
+\(U,V\) at the endpoints. On each intervening segment, use
+Lemma~\ref{bx:connect} at its midpoint to connect the two consecutive
+choices. The fixed root ensures the lines across layers are preserved.
+At each leaf the error from its interpolated target is strictly less
+than two. The two endpoints are integral, so~\eqref{bx:buffer} follows.
+
+If the graph is disconnected, the entrywise layer sum of each component
+is invariant. Take the positive and negative parts of one basic move
+across two components. They have identical line sums but different
+component sums, so they cannot be joined.
+\end{proof}
+
+\section{How many moves suffice?}\label{bx:length}
+
+The proof also bounds the distance between the two endpoints. Write
+\(D=\|V-U\|_1\), and let \(h\) be the maximum number of splits on a
+root-to-leaf path. When the allowed graph contains the path of
+consecutive layers, one can split near the middle each time and take
+\(h=\lceil\log_2 K\rceil\).
+
+\begin{proposition}\label{bx:distance}
+With \(R=\lfloor 3IJ/2\rfloor\), the path in
+Theorem~\ref{bx:main} can be chosen to have length at most
+\[
+                         (1+hD)(2R+2)^h.
+\]
+For Proposition~\ref{bx:direct} a path of length at most
+\[
+             (\min(I,J)-1)\sum_{k=1}^{K-1}\|V_k-U_k\|_1
+\]
+suffices, with layer \(K\) as residual.
+\end{proposition}
+\begin{proof}
+\emph{The first bound: one segment.} Fix a segment of the subdivision
+in the proof of Theorem~\ref{bx:main} and its midpoint time. For a
+node of height at most \(j\), let \(F_j\) be the largest number of
+basic moves needed by the proof of Lemma~\ref{bx:connect} to join two
+allowed configurations over the same admissible aggregate. A single
+layer needs none, so \(F_0=0\). Consider a node of height \(j+1\) and
+two allowed configurations over its aggregate, with first-child
+aggregates \(X\) and \(X'\). Both are admissible for the same real
+target, so \(|X-X'|<4\) in each cell. Hence \(|X-X'|\leq3\) and
+\(\|X-X'\|_1\leq3IJ\). Decompose \(X'-X\) into sign-conformal simple
+alternating cycles. A cycle on \(s\) rows has \(2s\) cells and is
+performed by \(s-1\) rectangles in Lemma~\ref{bx:fixed}. The total
+number of rectangles is therefore at most
+\(\sum_c(s_c-1)\leq\tfrac12\|X'-X\|_1\leq\tfrac32IJ\), so at most \(R\).
+This gives a chain of splits \(X=X^0,X^1,\ldots,X^m=X'\) with
+\(m\leq R\), each obtained from the previous one by a rectangle. In
+the proof of Lemma~\ref{bx:connect}, each transition
+\(X^{i}\to X^{i+1}\) costs one basic move. The configurations within
+each of the \(m+1\) splits are joined in the two children
+independently, at most \(F_j\) moves in each. Hence
+\[
+                   F_{j+1}\leq R+2(R+1)F_j .
+\]
+By induction \(F_j+1\leq(2R+2)^j\), since
+\(F_{j+1}+1\leq(R+1)(2F_j+1)\leq(2R+2)(F_j+1)\). So one segment costs
+at most \((2R+2)^h-1\) moves at the root.
+
+\emph{The first bound: number of segments.} The root target is the
+fixed layer sum, so it never crosses an integer. A node \(S\) at depth
+at least one has target \((1-t)U_S+tV_S\), where \(U_S,V_S\) are the
+integral sums of the endpoint layers in \(S\). Its entry at a cell
+\(e\) takes integer values at exactly \(|V_{S,e}-U_{S,e}|-1\) interior
+times when \(U_{S,e}\ne V_{S,e}\), and at none otherwise. So the node
+contributes at most \(\|V_S-U_S\|_1\leq\sum_{k\in S}\|V_k-U_k\|_1\)
+interior subdivision times. The nodes at one depth are disjoint sets of
+layers, so each depth contributes at most \(D\), and the \(h\) depths
+together at most \(hD\). There are at most \(1+hD\) segments, and the
+path has length at most \((1+hD)(2R+2)^h\).
+
+\emph{The second bound.} Run the construction of
+Proposition~\ref{bx:direct} with layer \(K\) residual and with
+subdivision points \(0=t_0<t_1<\cdots<t_M=1\), the times at which a
+nonconstant entry of one of the layers \(1,\ldots,K-1\) is an integer.
+For each such layer \(k\) and each \(t\) write \(\beta_k(t)\) for the
+box of integer matrices between \(\lfloor T_k(t)\rfloor\) and
+\(\lceil T_k(t)\rceil\), where \(T_k(t)=(1-t)U_k+tV_k\). On an open
+segment \((t_s,t_{s+1})\) no entry of \(T_k\) crosses an integer, so
+\(\beta_k(t)\) is a constant box \(\bar\beta_k\). It contains
+\(\beta_k(t_s)\) and \(\beta_k(t_{s+1})\).
+
+Start with \(X_k=U_k\) at \(t_0\). Suppose \(X_k\in\beta_k(t_s)\) has
+the margins of \(U_k\). Choose any rounding \(Y_k\in\beta_k(t_{s+1})\)
+with the same margins, by the rounding fact of
+Section~\ref{bx:tool}. Call a cell \(e\)
+\emph{offending} if \(X_{k,e}\notin\beta_k(t_{s+1})\). Then
+\(T_{k,e}(t_{s+1})\) is an integer \(n_e\), because a cell whose
+value at \(t_{s+1}\) is not an integer has
+\(\beta_{k,e}(t_{s+1})=\bar\beta_{k,e}\ni X_{k,e}\). Moreover
+\(X_{k,e}\in\bar\beta_{k,e}\), an interval of length one containing
+\(n_e\), so \(X_{k,e}=n_e\pm1\). Also \(Y_{k,e}=n_e\ne X_{k,e}\).
+
+While an offending cell \(e\) remains, decompose \(Y_k-X_k\) into
+sign-conformal simple alternating cycles and apply, in layer \(k\), one
+cycle through \(e\), compensating each rectangle in layer \(K\). Every
+cell \(f\) of the cycle moves one unit from \(X_{k,f}\) towards
+\(Y_{k,f}\). So \(e\) becomes \(n_e\) and is repaired. A cell \(f\)
+already in \(\beta_k(t_{s+1})\) stays there, because both \(X_{k,f}\)
+and \(Y_{k,f}\) lie in that interval. Thus no cell becomes offending,
+and the repairs at \(t_{s+1}\) use at most as many cycles as there
+were offending cells there. After them \(X_k\in\beta_k(t_{s+1})\). At
+\(t_M=1\) the box is the single matrix \(V_k\).
+
+Lemma~\ref{bx:order} performs a cycle on \(s\leq\min(I,J)\) rows by
+\(s-1\leq\min(I,J)-1\) rectangles, in the descending order. The
+invariants of Proposition~\ref{bx:direct} are kept. Every matrix met
+lies in \(\bar\beta_k\) except for the single temporary chord, which is
+one below a value in \(\bar\beta_k\). The residual layer stays above
+\(-(K-1)\) as in that proof.
+
+It remains to count offending cells. A cell \(e\) of layer \(k<K\)
+can offend at \(t_{s+1}\) only if \(T_{k,e}\) is nonconstant and
+integral at \(t_{s+1}\in(0,1]\). That happens at exactly
+\(|V_{k,e}-U_{k,e}|\) times. Summing over cells and layers, the number
+of repairs is at most \(\sum_{k=1}^{K-1}\|V_k-U_k\|_1\). Each repair
+costs at most \(\min(I,J)-1\) basic moves, which gives the second
+bound.
+\end{proof}
+
+The second estimate controls the number of moves under the weaker
+residual-layer conditions. Neither estimate gives a mixing time.
+
+\section{Small moves and inclusion-minimal bases}
+
+A \((-q)\)-Markov basis, for a positive integer \(q\), is a set of
+integer moves of zero line sums connecting every pair of nonnegative
+endpoints with the same line sums, through tables with entries at
+least \(-q\). Either sign of a move may be used. The next proposition
+distinguishes two quantifiers in Problem~5.2 of~\cite{bx:adp}.
+
+\begin{proposition}\label{bx:minimal}
+For each \(I,J\geq 2\) and \(q\geq1\), the \(I\times J\times3\) model
+has an inclusion-minimal \((-q)\)-Markov basis consisting of moves of
+norm \(\lVert\cdot\rVert_1=8\). But for \(I\geq5,\ J\geq4\) it also
+has an inclusion-minimal \((-q)\)-Markov basis with a move of norm
+at least
+\[
+         8\left(1+\left\lfloor\frac{I-3}{2}\right\rfloor
+                    \left\lfloor\frac{J-2}{2}\right\rfloor\right).
+\]
+Thus there is no bound depending only on \(q\) for all
+inclusion-minimal bases, even with move entries in \(\{-1,0,1\}\).
+\end{proposition}
+\begin{proof}
+For the first assertion prune the finite family of basic moves using
+Proposition~\ref{bx:direct}. For the second, distinguish cell
+\((1,1,1)\). Keep all basic moves avoiding it. For each basic move
+\(g\) touching it, include instead all moves of the form
+\[
+                        g+h_1+\cdots+h_t,
+             \qquad t=\left\lfloor\frac{I-3}{2}\right\rfloor
+                       \left\lfloor\frac{J-2}{2}\right\rfloor ,
+\]
+where the \(h_i\) are basic moves on layers 1 and 2, on mutually
+disjoint sets of cells, avoiding both rows and both columns of \(g\).
+
+Follow the path of Proposition~\ref{bx:direct} with residual layer 3.
+To simulate a step \(g\) touching the distinguished cell, exclude also
+the row of the possible unique negative entry in layers 1 and 2.
+There remain at least \(I-3\) rows and \(J-2\) columns. Pair up the
+rows and pair up the columns. Taking all combinations of a row pair
+and a column pair gives at least \(t\) disjoint boxes on layers 1 and 2.
+All their cells are nonnegative before the step. Apply the compound
+move, then undo its auxiliary boxes individually. These inverse steps
+are available because the boxes avoid the distinguished cell. No
+entry drops below \(-1\), and the simulated step is exact.
+
+The resulting finite family is therefore a \((-q)\)-Markov basis.
+Prune it to inclusion-minimality. At least one move still changes the
+distinguished cell, since the positive and negative parts of a basic
+move changing that cell are admissible endpoints with different
+entries there. Each such retained move has the asserted norm by
+disjointness.
+\end{proof}
+
+The construction permits composite moves as in Definition~4.1
+of~\cite{bx:adp}. Restricting the candidates to conformally
+indecomposable moves or minimizing cardinality would impose extra
+requirements.
+
+A dimension-dependent bound can also be given for \emph{every}
+inclusion-minimal basis. Let \(N=3IJ\), let \(r\) be the rank of the
+line-sum matrix, and let \(D\) be the maximum degree of a finite
+ordinary Markov basis, where the degree of a move is half its
+\(1\)-norm. Then every member \(m\) of any inclusion-minimal
+\((-q)\)-Markov basis satisfies
+\[
+                  \|m\|_1\leq 2D+2qN .
+\]
+Indeed, choose one relaxed path between the positive and negative
+parts of each ordinary basis move. These paths alone suffice, since
+one can translate each by a nonnegative table to simulate any
+applicable ordinary move. By minimality every \(m\) occurs on one
+of these paths. Adding \(q\) everywhere makes the two tables of the
+step nonnegative, each of total at most \(D+qN\).
+
+For an explicit choice, one can take \(2D\leq N(r+1)3^{r/2}\).
+In a fixed sign orthant, the real kernel is a pointed cone. Its
+extreme rays have support of size at most \(r+1\), since the kernel
+on each such support is one-dimensional. Primitive integer ray
+generators have entries bounded by \(3^{r/2}\), by maximal minors
+on that support and Hadamard's inequality, as each column of the
+line-sum matrix has three ones. Hence each generator \(g\) has
+\(\|g\|_1\leq(r+1)3^{r/2}\). The cone lies in the real kernel, whose
+dimension is \(N-r\leq N\), and a pointed polyhedral cone is generated
+by its extreme rays. Conic Carath\'eodory therefore writes any integer
+kernel vector in the orthant as a nonnegative real combination of at
+most \(N-r\leq N\) linearly independent generators. If any coefficient
+is at least one, its generator can be subtracted while remaining in the
+orthant, giving a conformal decomposition. Thus every conformally
+indecomposable integer vector \(m\) is either a generator or has all
+coefficients below one, so that
+\(\|m\|_1<N(r+1)3^{r/2}\). These vectors form a finite ordinary basis
+by successive conformal subtraction, and their degree is half their
+norm.
+
+\subsection{Restricting pairs on all three axes}\label{bx:threegraphs}
+
+There is a useful tradeoff between the buffer and the number of
+moves needed. Fix three simple graphs on the rows, the columns and
+the layers, respectively. A basic move is permitted if each of its
+three index pairs is an edge in the corresponding graph.
+
+\begin{corollary}\label{bx:rank}
+For \(I,J,K\geq2\), all three graphs are connected if and only if
+every pair of integral tables \(U,V\) with equal line sums can be
+joined by permitted moves through tables \(Z\) satisfying
+\[
+       \min(U_e,V_e)-2\leq Z_e\leq\max(U_e,V_e)+2
+                 \qquad\text{at every cell }e.
+\]
+For every \(q\geq2\), the minimum cardinality of a
+\((-q)\)-Markov basis, counting a move and its negative once, is
+\[
+                             (I-1)(J-1)(K-1).
+\]
+Any choice of three spanning trees attains this number with basic
+moves.
+\end{corollary}
+\begin{proof}
+If any graph is disconnected, the sum over the indices of one
+component, at each fixed pair of other indices, is invariant. As in
+Theorem~\ref{bx:main}, the positive and negative parts of a basic
+move across two components witness the obstruction, for every buffer.
+
+For sufficiency apply Theorem~\ref{bx:main} with the given layer graph.
+For each step, take simple paths \(r_0,\ldots,r_s\) and
+\(c_0,\ldots,c_t\) between its two row and two column indices, ordered
+so the step adds
+\((e_{r_0}-e_{r_s})(e_{c_0}-e_{c_t})^{\mathsf T}\) in its first
+layer. Replace this rectangle by the \(st\) rectangles
+\[
+ D_{ab}=(e_{r_{a-1}}-e_{r_a})(e_{c_{b-1}}-e_{c_b})^{\mathsf T},
+ \qquad 1\leq a\leq s,\quad 1\leq b\leq t,
+\]
+taken in lexicographic order. Make the opposite changes in the second
+layer. The sum through \((a,b)\) telescopes to
+\[
+\begin{aligned}
+ &(e_{r_0}-e_{r_{a-1}})(e_{c_0}-e_{c_t})^{\mathsf T}\\
+ &\hspace{12mm}+(e_{r_{a-1}}-e_{r_a})(e_{c_0}-e_{c_b})^{\mathsf T}.
+\end{aligned}
+\]
+For \(a=1\) only the second summand remains. Otherwise the only
+common row is \(r_{a-1}\), where the sum is
+\((e_{c_t}-e_{c_b})^{\mathsf T}\). Every prefix thus has all
+entries in \(\{-1,0,1\}\). The full sum implements the original
+step, and each prefix costs at most one extra unit of buffer.
+
+Three spanning trees give exactly the displayed number of moves.
+Conversely every integer table of zero line sums is the difference
+of its nonnegative parts, which must be joined by any
+\((-q)\)-Markov basis. The moves therefore span the entire kernel.
+Its dimension is \((I-1)(J-1)(K-1)\). Indeed a table of zero line
+sums is determined by its restriction omitting the last index on
+each axis, by successively recovering entries with one, two and
+three last indices. Every unit vector on the restriction extends
+by a basic move using the three last indices as the other corners.
+This gives the matching lower bound.
+\end{proof}
+
+Each simulated step costs at most the product of the diameters of
+the row and column graphs, by taking shortest paths. In particular
+three stars require at most four steps per simulated move.
+
+\begin{proposition}\label{bx:ranktwo}
+If one dimension is two, Corollary~\ref{bx:rank} holds with a
+one-unit buffer, and its minimum cardinality formula holds also for
+\(q=1\).
+\end{proposition}
+\begin{proof}
+Use the two layers as the last axis. For the first layer, decompose
+the difference into sign-conformal unit cycles. The other layer is
+determined by the fixed vertical sums. For one cycle write
+\[
+       D=\sum_{i=0}^{s-1}(e_{r_i}-e_{r_{i+1}})e_{c_i}^{\mathsf T},
+       \qquad r_s=r_0,
+\]
+where the \(s\) rows and \(s\) columns are distinct within each list.
+Replacing each \(e_{c_i}\) by \(e_{c_i}-e_{c_0}\) does not change the
+sum. The term \(i=0\) now vanishes. Perform the remaining terms in
+order using the path decomposition of Corollary~\ref{bx:rank}, with
+row paths directed from \(r_i\) to \(r_{i+1}\) and column paths from
+\(c_i\) to \(c_0\).
+
+Consider the prefix ending within term \(i\), at the current row
+edge \(u\to v\) and current vertex \(b\) on the column path.
+By telescoping the change so far is
+\[
+\begin{aligned}
+ &\sum_{a<i}(e_{r_a}-e_{r_{a+1}})e_{c_a}^{\mathsf T}
+      +(e_{r_i}-e_v)e_{c_i}^{\mathsf T}\\
+ &\qquad +(e_u-e_{r_0})e_{c_0}^{\mathsf T}
+      +(e_v-e_u)e_b^{\mathsf T}.
+\end{aligned}
+\]
+The first sum consists entirely of final cycle changes. The remaining
+terms have disjoint columns if \(b\) is internal. If \(b=c_i\) or
+\(b=c_0\), the two terms on the same column combine to a single
+difference of unit vectors. Thus every intermediate entry is within
+one of a value on the original sign-conformal cycle. The same holds
+in the other layer with all changes reversed. Between cycles the
+tables remain between their original endpoints, proving the claim.
+\end{proof}
+
+\subsection{A one-unit window with two restricted axes}\label{bx:rowstar}
+
+In all dimensions a prescribed row can be required in every move,
+simultaneously with the restriction to a connected layer graph. The
+key is a stronger version of rectangle connectivity with a fractional
+interior hypothesis.
+
+\begin{lemma}\label{bx:pivot}
+Let \(L,H\) be integral cell bounds for matrices of given integral
+margins. Suppose a real matrix \(F\) with those margins satisfies
+\(L_{ij}<F_{ij}<H_{ij}\) everywhere. Then any two integral matrices
+with these margins and bounds are connected within the bounds by
+unit rectangles, each using a prescribed row \(0\).
+\end{lemma}
+\begin{proof}
+Decompose the difference into sign-conformal simple cycles. Let
+\(X\) be the current matrix at the start of one cycle. If row \(0\)
+is on the cycle, use it as pivot in Lemma~\ref{bx:order}.
+Suppose it is outside the cycle. Write the desired changes as
+a decrease at \((r_i,c_i)\) and an increase at \((r_i,c_{i+1})\)
+for \(0\leq i<s\), with subscripts read modulo \(s\).
+Let \(D_i\) make these changes in row \(r_i\) and their opposites
+in row \(0\).
+
+At column \(c_i\) the pivot receives one from \(D_i\) and gives
+one to \(D_{i-1}\). If it is at its lower bound, require \(D_i\)
+first. If it is at its upper bound, require \(D_{i-1}\) first.
+Otherwise either order works. The resulting precedence conditions
+are acyclic unless the pivot entries at the cycle columns are all
+at their lower bounds or all at their upper bounds. Indeed the
+only possible directed circuit goes all the way around the cycle.
+For \(s=2\) the two conditions compare the same pair of rectangles
+and conflict exactly in these same exceptional cases.
+
+By negating the matrices and exchanging the negated bounds, it
+remains to treat the case where all the pivot entries on the cycle
+are at their lower bounds. On the columns put an arc \(u\to v\)
+if some nonpivot row \(r\) has
+\[
+                    X_{ru}<H_{ru},\qquad X_{rv}>L_{rv}.
+\]
+This row can compensate a unit transfer in the pivot from \(u\)
+to \(v\), provided the pivot has room. Let \(S\) be the set reachable
+from any column with \(X_{0u}>L_{0u}\), including those starting
+columns. Some cycle column is reachable. Otherwise \(T=S^c\)
+contains all the cycle columns and the pivot is at its lower bound
+throughout \(T\). In any other row either all entries on \(T\)
+are at their lower bounds or every entry on \(S\) is at its upper
+bound, since no arc leaves \(S\). The first alternative gives
+\(\sum_{j\in T}(F_{rj}-X_{rj})>0\), and the second gives the same
+inequality by the row sum. Here \(S\) is nonempty by the strict
+interior point and the pivot row sum. The pivot itself also has
+a strictly positive difference on \(T\), contradicting equality of
+the column sums.
+
+Choose a shortest path \(u_0,\ldots,u_m=c_0\) from a starting
+column to the cycle, relabelling its columns if necessary.
+All vertices after \(u_0\) start at the pivot lower bound, and
+only the final vertex belongs to the cycle. Transfer one pivot
+unit along the path, compensating each arc in a witnessing row.
+These steps are legal. At an internal vertex the preceding step
+has placed the pivot unit to be sent on, and if the same nonpivot
+row is used again the preceding decrease there only makes room
+for its increase.
+
+The pivot now has the extra unit at \(c_0\). Perform
+\(D_{s-1},D_{s-2},\ldots,D_1\), carrying that unit successively
+to \(c_{s-1},\ldots,c_1\). Let \(r\) be the witnessing row of
+the last path arc. If \(r\ne r_0\), perform \(D_0\) and reverse
+all the path transfers. On the cycle the only previously changed
+nonpivot position is \((r,c_0)\), which had decreased. It is
+either untouched by the cycle or receives an increase, so it
+stays within bounds, including on reversal.
+
+If \(r=r_0\), the required decrease at \((r_0,c_0)\) has already
+been made. Omit \(D_0\). Instead send the pivot unit from \(c_1\)
+to \(u_{m-1}\) with compensation in row \(r_0\). This supplies
+the desired increase at \((r_0,c_1)\) and reverses the effect
+at \(u_{m-1}\) of the last path arc. Reverse the earlier path
+transfers. Their columns lie outside the cycle and all their
+changes cancel. This completes the cycle in every case.
+\end{proof}
+
+\begin{theorem}\label{bx:tworestricted}
+The conclusion of Theorem~\ref{bx:main} holds if every move is
+also required to use a prescribed row. In particular for \(q=1\)
+one can take a row star, a layer tree and all column pairs, using
+\[
+                       (I-1)(K-1)\binom{J}{2}
+\]
+basic moves. The shortest dimension can be used for the unrestricted
+axis.
+\end{theorem}
+\begin{proof}
+At each fixed split in Lemma~\ref{bx:fixed}, the comparison
+matrix \(F=A+E/2\) and the complementary matrix \(P-F=B+E/2\)
+are within strictly less than one of their respective targets.
+Thus \(F\) lies strictly between the integer bounds for that
+split, with the required margins. Apply Lemma~\ref{bx:pivot}.
+In Lemma~\ref{bx:pass} the rectangle reaches the selected leaf
+unchanged, and the other child passes the opposite rectangle
+on the same rows. Hence the prescribed row remains in every
+basic move, at every height of the hierarchy.
+\end{proof}
+
+The distance estimate in Proposition~\ref{bx:distance} still
+applies after replacing \(R\) by \((J-1)R\). Indeed a shortest
+path to a cycle on \(s\) columns uses at most \(J-s\) arcs.
+The cost per cycle is at most \(s+2(J-s)\leq(J-1)s\), with
+\(2s\) units of sign-conformal progress.
+
+\paragraph{Why all column pairs occur in the matrix lemma.}
+If only a row star is allowed, the conclusion of
+Lemma~\ref{bx:pivot} for arbitrary such boxes can fail on omitting
+even one column pair. Suppose the pair \(a,b\) is missing among
+\(n\geq2\) columns. Take four rows, first row the pivot, and put
+\(X=0\). In the four rows respectively allow a positive unit in
+the column sets
+\[
+                   \{a\},\quad\{b\},\quad
+                   [n]\setminus\{b\},\quad\{a\}.
+\]
+Use interval \([0,1]\) there and \([-1,0]\) elsewhere. A rectangle
+from zero using the pivot must also use the second row and the
+missing pair. Such a rectangle gives a different feasible point.
+
+For a strict interior point divide the following matrix by \(4n\).
+The final column shown is repeated for every \(j\notin\{a,b\}\).
+\[
+\begin{array}{c|rrr}
+    &a&b&j\\\hline
+ 0 & n-1&-1&-1\\
+ 1 & 1-2n&3n-3&-1\\
+ 2 & 1&5-3n&3\\
+ 3 & n-1&-1&-1
+\end{array}
+\]
+All row and column sums vanish and every sign is as prescribed.
+This proves sharpness for the intermediate matrix lemma. It does
+not assert that all column pairs are necessary for paths between
+ordinary endpoints of three-way tables.
+
+\subsection{Three stars when there are three layers}\label{bx:threestars}
+
+For three layers the rank lower bound can be attained with a single
+unit of slack. The proof uses a two-layer argument in which one layer
+may already contain negative entries.
+
+\begin{lemma}\label{bx:asymmetric}
+Let \(X,X'\) be nonnegative integral matrices with identical margins,
+and let \(M\) be a nonnegative integral matrix of the same shape.
+Suppose \(Y=M-X\) and \(Y'=M-X'\) have nonnegative row and column
+sums and all their entries are at least \(-1\).
+One can join \((X,Y)\) to \((X',Y')\) by basic moves in which the
+row pair contains a prescribed row and the column pair contains a
+prescribed column. Both matrices stay entrywise at least \(-1\).
+\end{lemma}
+
+\begin{proof}
+Call the two prescribed indices \(0\). A positive step at \((i,j)\),
+with \(i,j\ne0\), adds one at \((i,j)\) and \((0,0)\) in the first
+matrix, subtracts one at \((i,0)\) and \((0,j)\), and makes the
+opposite changes in the second. A negative step reverses these
+changes.
+
+Split \(X'-X\) into sign-conformal simple cycles. At cycle boundaries
+the two matrices remain between their respective endpoints.
+It suffices to implement one cycle. Reverse its direction and
+interchange its endpoints if necessary so that \(X_{00}\) does
+not increase on completion. Call the starting pair \(X,Y\) for
+this cycle.
+
+\paragraph{Making room at the corner.}
+If \(Y_{00}=-1\), choose \(p,q\ne0\) with \(Y_{p0}\geq1\)
+and \(Y_{0q}\geq1\), possible by the nonnegative margins. Begin by
+taking a negative step at \((p,q)\). Indeed \(X_{00}\geq1\) by
+\(M_{00}\geq0\), and \(X_{pq}\geq0\). This preliminary step will be
+undone after the entire cycle. Write \(\widehat X,\widehat Y\)
+for the resulting pair or, when \(Y_{00}\geq0\), for the unchanged
+starting pair.
+
+Both the starting and finishing pairs with the preliminary step
+included meet the lower bound. For the finishing pair, the change
+on each of the two arms \(Y_{p0},Y_{0q}\) during the cycle is at
+worst a decrease by one before the extra decrease charged to the
+preliminary step. The first matrix without the preliminary step
+is nonnegative at either end. Thus a cycle entry that moves just
+once from its adjusted start to its adjusted finish is safe.
+We have \(\widehat Y_{00}\geq0\), \(\widehat X_{00}\geq0\), and
+all entries of \(\widehat X\) are nonnegative except possibly
+\((p,q)\).
+
+\paragraph{A cycle using a prescribed index.}
+Suppose the cycle uses row \(0\), transposing if it uses only
+column \(0\) among the two prescribed indices. Use that row as the
+pivot in Lemma~\ref{bx:order}, taking the descending order. The only
+temporary chord is a decrease by one in the pivot row. This is safe
+since each such entry of \(\widehat X\) is nonnegative.
+During this construction the corner is either unchanged, decreased
+temporarily, or decreased as its final change. Hence the second
+matrix has a nonnegative corner at each rectangle boundary.
+
+A rectangle using column \(0\) is already a permitted step.
+Any remaining rectangle on rows \(i,0\) increases \((i,j)\)
+and decreases \((i,k)\), where \(j,k\ne0\).
+Use a positive step at \((i,j)\) followed by a negative step at
+\((i,k)\). The extra temporary changes in the first matrix are
+an increase at \((0,0)\) and a decrease at \((i,0)\).
+The latter entry is still its adjusted starting value, since each
+nonpivot row occurs only once. Both changes are safe.
+
+\paragraph{A cycle avoiding the prescribed indices.}
+Write its increases as \((r_i,c_i)\) and its decreases as
+\((r_i,c_{i+1})\) for \(1\leq i\leq s\), with \(c_{s+1}=c_1\).
+Write \(P_i\) and \(N_i\) for a positive and a negative step at
+these respective positions. Each cycle position will change just
+once. The following orders control both arms and the corner.
+
+If \(\widehat Y_{00}\geq1\), use \(P_1\), followed by
+\(P_i,N_{i-1}\) for \(2\leq i\leq s\), and finish with \(N_s\).
+In each active row and column the positive step precedes the negative
+one. Each first-matrix arm thus decreases by at most one before
+being restored. The excess of positive over negative steps stays
+between zero and two, as permitted by the corner.
+
+It remains to consider \(\widehat Y_{00}=0\).
+Choose \(p\ne0\) with \(\widehat Y_{p0}\geq0\). If a preliminary
+step was used, its row \(p\) works. Otherwise existence follows
+from the column sum of \(Y\). If this row occurs in the cycle,
+rotate its indexing so that \(r_s=p\). Use
+\[
+        P_1,N_s,\qquad P_i,N_{i-1}\quad (2\leq i\leq s).
+\]
+Only row \(p\) sees the negative step first, so its first-matrix
+arm temporarily increases by one, which is allowed.
+All active columns see the positive step first and the excess at
+the corner stays in \(\{0,1\}\).
+
+If row \(p\) lies outside the cycle, rotate the indexing so
+\(c_1\ne q\) when a preliminary step was used, possible since
+\(s\geq2\). Use \(P_1\), a negative step at \((p,c_1)\), then
+\(P_i,N_{i-1}\) for \(2\leq i\leq s\), then a positive step at
+\((p,c_1)\) and finally \(N_s\). The auxiliary cell is initially
+nonnegative in \(\widehat X\) and temporarily decreases by one.
+Row \(p\) again has room for the temporary increase on its arm.
+Column \(c_1\) sees two successive positive-negative pairs.
+Every other arm sees just one such pair, and the excess at the
+corner again stays in \(\{0,1\}\).
+
+After this cycle undo the preliminary step if used. This returns
+the intended endpoint, and proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{bx:rankthree}
+For \(I,J\geq2\), the basic moves on three prescribed stars give
+a \((-1)\)-Markov basis for the \(I\times J\times3\) model.
+Consequently the minimum cardinality is \(2(I-1)(J-1)\).
+\end{theorem}
+\begin{proof}
+Use the centre of the layer star as the residual layer in
+Proposition~\ref{bx:direct}. At a fixed time adjust the two other
+rounded layers one at a time. Whenever one is adjusted, call its
+initial and final roundings \(X,X'\), and call the unchanged
+rounding of the other layer \(Z\). Write \(S\) for the prescribed
+sum of all layers. We have \(M=S-Z\geq0\), because \(S\) is integral
+and dominates the real target giving \(Z\) before rounding.
+The residual \(M-X\) or \(M-X'\) has nonnegative margins and is
+entrywise at least \(-1\) by the direct rounding estimate.
+Lemma~\ref{bx:asymmetric} implements the adjustment with the
+prescribed row and column stars and the selected layer edge.
+This proves sufficiency. The kernel dimension gives the matching
+lower bound as in Corollary~\ref{bx:rank}.
+\end{proof}
+
+Interchanging the axes proves the same minimum-cardinality assertion
+whenever one dimension is three. With such a dimension, any connected
+graph on that axis contains a spanning star. On the other two axes
+the theorem requires stars. Its conclusion concerns the lower bound
+on the path, without a two-sided window assertion.
+
+\section{The minimum number of moves for a one-unit floor}\label{bx:reserve}
+
+The next theorem gives a particular product of three trees.
+Whether every product of trees suffices with a one-unit floor
+in arbitrary dimensions is a separate question.
+
+\begin{theorem}\label{bx:minimum}
+For every \(I,J,K\geq2\) and every integer \(q\geq1\), the
+minimum cardinality of a \((-q)\)-Markov basis for the three-way
+line-sum model is
+\[
+                            (I-1)(J-1)(K-1).
+\]
+It is attained by basic moves. For a one-unit lower bound one
+can take two stars and a path, assigning the path to a shortest
+axis.
+\end{theorem}
+
+The lower bound was proved in Corollary~\ref{bx:rank}.
+Proposition~\ref{bx:ranktwo} and Theorem~\ref{bx:rankthree}
+handle a shortest axis of length two or three, respectively.
+For length three the layer star is also a path. Relabel the
+axes so that
+\[
+      4\leq K\leq I\leq J,\qquad
+      m=J-1,\qquad H_0=\lceil K/2\rceil .
+\]
+In particular \(m\geq H_0+1\). Take stars on the rows and columns
+and a path on the layers. We first describe how to move the
+column at the centre of its star, then how to fill the other
+columns. At most one unit in one layer will require special
+attention. The position of this unit is the reason for the
+unequal weights used below.
+
+Call the two star centres row \(0\) and column \(0\).
+Reserve column \(0\).
+The reserved column of a three-way table is an \(I\times K\)
+matrix, with rows the original rows and columns the layers.
+Write \(T\) for a real nonnegative table on the straight line
+between the ordinary endpoints and \(T^0\) for its reserved column.
+For a matrix to be a \emph{rounding} here means that it has the
+prescribed margins and stays between entrywise floor and ceiling.
+
+\paragraph{Moving the reserve.}
+At fixed \(T\) any two roundings of \(T^0\) can be joined by
+rectangles using row \(0\) and consecutive layers, with the following
+two properties at every intermediate reserve \(C\).
+\begin{enumerate}
+\item All entries are at least \(-1\), and the negative positions
+form a matching, with at most one in each row and each layer.
+\item All entries lie at or below the ceiling of \(T^0\), except
+possibly one extra unit in row \(0\). In a single step along a
+layer edge, any such excess before the step is at its source
+and any excess afterwards is at its destination, for a suitable
+orientation of that edge.
+\end{enumerate}
+Indeed, take sign-conformal simple cycles between the roundings.
+Write an individual cycle with increases at \((r_i,c_i)\) and
+decreases at \((r_i,c_{i+1})\), subscripts read cyclically. If
+row \(0\) occurs, rotate the indexing so \(r_0=0\). For every
+nonpivot row, in increasing index order, perform its desired
+transfer with compensation in row \(0\). On that pivot row
+the transfer goes from \(c_i\) to \(c_{i+1}\). Carry its unit
+forward along the simple layer path, using the same nonpivot
+row on every edge.
+
+The pivot has at most one extra positive unit, at the current
+vertex of the path. Between consecutive row transfers this is
+exactly the unit used to start the next transfer. The initial
+pivot debit is either a final decrease, when the pivot is on the
+cycle, or a temporary debit at the starting vertex. The only
+other possible debit below zero is in the current nonpivot row
+at the current path vertex. If that vertex is also the starting
+vertex, the initial pivot debit is cancelled. This proves both
+properties, including the assertion at the first and last steps.
+
+\paragraph{A useful simulation.}
+While a reserve \(C\) as above is fixed, an ordinary rectangle on
+two unreserved columns, using the pivot row and a permitted layer
+edge, can be simulated by two moves through the reserved column.
+The two possible orders give opposite temporary signs on the four
+reserve positions. By the matching property, any two negative
+positions there are diagonally opposite. Choose the order that
+increases all pre-existing negative positions there. The other
+positions can fall to \(-1\), and the unreserved entries change
+only once each, towards the intended endpoint. Thus it suffices
+to use the row star and layer path away from the reserve.
+A move involving the reserve already uses both stars.
+
+\paragraph{Hierarchy and targets.}
+Cut the layer path at a middle edge. In each half split off the
+vertex nearest that edge, then continue from the exposed end.
+We call an interval so obtained a block. Its entry vertex is
+its first vertex, nearest the middle. Each nontrivial block below
+the root splits into its entry vertex and the remaining interval.
+We require any rectangle passed into a block from its parent
+to reach the entry vertex. The two entry vertices of sibling blocks are adjacent.
+
+\paragraph{The moving unit.}
+Subscripts indexing a set of layers denote summation over that
+set, on unreserved columns for \(T_S\) and for the integer
+aggregate \(P\) of a block \(S\). Write
+\[
+ u_k(C)_i=C_{ik}-T^0_{ik},\qquad
+ B_S(C)_{ij}=T_S(i,j)-u_S(C)_i/m \quad(j\ne0),
+       \qquad u_S(C)=\sum_{k\in S}u_k(C).
+\]
+The columns of \(u\) sum to zero. In this notation \(B_S(C)\)
+has precisely the prescribed unreserved margins for block \(S\)
+when the reserve is \(C\). Indeed every column sum is unchanged,
+and the correction to a row sum is the negative of the change
+in the reserved entry. At the root \(u_S(C)=0\), and \(P=T_S\)
+is integral and prescribed. Throughout, an entrywise real bound
+on an integer matrix means the interval of allowed integers.
+A comparison strictly between its integer extremes can be
+rounded while preserving its integral margins.
+
+During a single reserve step let \(p\) and \(p'\) be the source
+and destination of the unit moving in the pivot row, and \(i\)
+the other row. Put \(\delta=e_0-e_i\). There is a common integral
+matrix \(D\) given by
+\[
+                 C=D+\delta e_p^{\mathsf T},
+         \qquad C'=D+\delta e_{p'}^{\mathsf T}.
+\]
+Indeed \(D\) uses column \(p\) of \(C'\) and all other columns
+of \(C\). By the moving-unit description, \(D\leq\lceil T^0\rceil\),
+so \(u_k(D)_r<1\) in every position. Its column sums are the
+prescribed ones. We do not require its row sums to be prescribed.
+In a fixed configuration mark the layer carrying the possible
+extra unit. Then
+\[
+               u_k(C)_r < 1+\mathbf1_{\{k=p,\ r=0\}}.
+\]
+When no entry exceeds its ceiling we may omit the mark, or choose
+either mark needed at a transition.
+
+\paragraph{The last pair of layers.}
+We record a cut calculation that will also be used inside the
+transitions. Consider a two-leaf block, whose entry leaf is \(L\)
+and whose other leaf is \(R\). For a given unreserved aggregate
+\(P\) and the actual reserve, require each leaf to be at least
+\(-1\). Thus the unreserved matrix \(X\) in the second leaf
+satisfies
+\begin{equation}\label{bx:terminalbox}
+                            -1\leq X\leq P+1 .
+\end{equation}
+In this calculation \(P\geq-2\), with \(P_{0j}\geq-1\)
+at every pivot position. At a change \(P\to P'\) that passes
+to \(L\), the same \(X\) is needed on both sides. In addition
+to row-star rectangles on unreserved columns we allow here the
+change on one unreserved column consisting of two opposite units
+on rows \(0,i\), compensated in the reserve of \(L\). The
+margins of \(X\) remain unchanged.
+
+In the following inequalities, numbers given as strict error
+radii may be increased by a sufficiently small positive amount.
+We justify this convention below. The following three cases all
+give existence, connectivity and passage to \(L\) in the sense
+just described. The two endpoint aggregates in a passage are
+required to satisfy the same listed bounds.
+
+\begin{enumerate}
+\item In the fixed-reserve case let \(\sigma=1\) if the block
+contains the mark and \(0\) otherwise. Use
+\[
+           |P-B_{\{L,R\}}(C)|<2-(2+\sigma)/m .
+\]
+\item In the transition case let the reserve in \(R\) be that
+of \(D\) and in \(L\) be that of \(D\) or that of \(D\) plus
+\(\delta\). Use
+\[
+          E=P-B_{\{L,R\}}(D),\qquad |E|<2-2/m .
+\]
+When \(I=4\) we shall use this only with the additional bounds
+\begin{equation}\label{bx:directed}
+             -1-\frac{\max(\delta_r,0)}m
+                  \leq E_{rj}\leq
+               1+\frac{\max(-\delta_r,0)}m .
+\end{equation}
+\item For \(I=5,m=4\) with no mark in the pair and unchanged
+reserve, the radius in the first case can be raised to \(13/8\).
+\end{enumerate}
+
+Here are the details. Take a row set \(A\) and unreserved column
+set \(H\). Denote the sizes of these sets and their complements by
+\(a,j\) and \(b,h\), respectively, so \(a+b=I\) and \(j+h=m\).
+Write \(w_R\) for the row sums of \(X\) and \(v_R\) for its
+column sums, and let
+\[
+  G=P(A,H)+aj+bh-w_R(A)+v_R(H^c).
+\]
+The integral transportation inequality for
+\eqref{bx:terminalbox} is \(G\geq0\), using upper bounds
+on \(A\times H\) and lower bounds on \(A^c\times H^c\).
+To keep \(X\) through a parent change, it becomes \(G\geq t\)
+where \(t\) counts the decreases of \(P\) in \(A\times H\).
+There are at most two. Thus \(G>0\) suffices except where
+\(t=2\), in which case we need \(G>1\) and necessarily
+\(a,j\geq2\) and \(0\in A\).
+
+For the nontrivial cuts assume \(a,b,j,h>0\).
+Use \(W=C\) in the fixed-reserve cases and \(W=D\) in the
+transition case. Write \(E=P-B_{\{L,R\}}(W)\).
+The row and column sums of \(E\) vanish, except that the row
+sums in the transition case can be \(-\delta\).
+Direct substitution gives
+\begin{align*}
+ G={}&aj+bh + T_L(A,H)+T_R(A^c,H^c)+E(A,H)\\
+     &\quad +\frac hm u_R(W)(A)-\frac jm u_L(W)(A).
+\end{align*}
+Only the margins of the unchanged leaf \(R\) enter this
+identity. Put
+\[
+              V=aj+bh,\quad z=\min(a,b)\min(j,h),
+              \quad c=1-1/m .
+\]
+By taking the complement of \(A\) in the first \(u\)-term, the
+last two terms together are strictly greater than
+\[
+             -V/m-\sigma\max(j,h)/m ,
+\]
+where \(\sigma=0\) for \(W=D\). With zero row and column sums
+and radius \(\rho\), the four rectangular sums of \(E\) give
+\(E(A,H)\geq-\rho z\). Whenever \(aj=z\), the direct bound
+on this rectangle improves by \(t\), since a position that
+decreases by one must have started one above the lower bound.
+In the transition case the estimate using \(H^c\) can cost
+one further unit from the changed row sums. We use that estimate
+only if \(j>h\). Thus
+\begin{equation}\label{bx:terminalcut}
+ G>cV-\rho z-\sigma\max(j,h)/m
+          -\mathbf1_{\{\text{transition and }j>h\}}
+          +t\mathbf1_{\{aj=z\}}.
+\end{equation}
+There is one transition case where the possible extra unit of
+loss needs a closer look. Suppose \(a=b=2,\ j=h+1,\ t=2\).
+Then \(I=K=4\), so the two-leaf child under consideration
+can arise only at the middle edge and \eqref{bx:directed}
+applies. If \(\delta(A)\leq0\), taking the complement of \(H\)
+costs nothing. Otherwise \(A\) contains the pivot and omits
+\(i\), so \(E(A,H^c)\leq2h\), giving \(E(A,H)\geq-1-2h\).
+Since \(V=2m\) and \(m=2h+1\), this yields
+\(G>cV-1-2h=2h-1\geq1\).
+
+We spell out the elementary comparisons in~\eqref{bx:terminalcut}.
+In the first case the right side is
+\[
+       c(V-2z)+\sigma\bigl(z-\max(j,h)\bigr)/m
+                + t\mathbf1_{\{aj=z\}} .
+\]
+If \(V=2z\) then \(a=b\) and \(j=h\), so the expression is at
+least \(t\). Otherwise \(V-2z\geq1\), and this gap is at least
+two when \(a,j\geq2\). Since \(z-\max(j,h)\geq2-m\), the bound
+suffices in either case. For the transition case with \(j\leq h\)
+use the same argument with \(\sigma=0\). If \(j>h\), then
+\[
+                     V-2z=a(j-h)+|a-b|h\geq2.
+\]
+For \(t=2\) it is at least three except in the exceptional case
+above. To see this, equality to two requires \(a=2\), \(j-h=1\)
+and \(a=b\).
+For \(m\geq4\), \(3c-1>1\). For \(m=3\) the same calculation
+gives \(3c-1=1\), which also suffices by strictness.
+In the last case \(cV-\rho z\) is at least \(1\). Indeed, write
+\[
+             V\geq2z+|a-b|\min(j,h)
+                         +\min(a,b)|j-h|.
+\]
+Since \(I=5\), we have \(|a-b|\geq1\) and
+\(\min(a,b)\leq2\). For \(v=\min(j,h)\leq2\) it follows that
+\[
+ cV-\tfrac{13}{8}z
+     \geq -z/8+3v/4+3(4-2v)/4
+     \geq v/2+3(4-2v)/4\geq1 .
+\]
+
+If a set or its complement is empty, the cut follows directly
+from the margins. For example \(j=m\) gives
+\(G=w_L(A)+am\), where \(w_L\) denotes the actual row sums in
+the entry leaf. Each is at least \(-1\), since the true target
+is nonnegative and the reserved entry exceeds its target by
+strictly less than two. Similarly \(j=0\) gives
+\(G=w_R(A^c)+bm\). For \(a=0\) or \(a=I\) use the nonnegative
+column sums of the corresponding leaf. The two identically zero
+cuts have \(t=0\).
+
+Consequently the transportation inequalities are strict for
+every nontrivial cut before a change, and hold weakly with the
+additional bounds needed to pass each change. In the former
+case tighten every interval of positive width slightly at both
+ends, leaving singleton intervals fixed. All cuts still hold,
+so a fractional point strictly inside every movable interval
+exists. The original integral box has an integer point and
+the pivot argument connects its integer points, since the
+pivot intervals are all movable. The same cut calculation
+provides a common integral second leaf when passing a change.
+The common bounds are nonempty cellwise because both parent
+values are at least \(-2\). These statements establish all three
+claims for a terminal pair.
+
+We use Lemma~\ref{bx:pivot} here and below also when some
+nonpivot intervals are singletons. It suffices that the pivot
+intervals all have positive width and that the fractional point
+is strictly interior in every interval of positive width. Indeed
+a difference cycle never uses a fixed position. In the
+unreachable-set argument each nonpivot row then contributes a
+nonnegative difference and the pivot still contributes a strictly
+positive one, which gives the same contradiction.
+
+\paragraph{Quantitative allowance.}
+At a fixed \(T\) only finitely many \(C,D\) will be used.
+Fix \(\varepsilon_0>0\) so that each of their entries satisfies
+\[
+     u_k(W)_r\leq 1+\sigma_k\mathbf1_{\{r=0\}}-\varepsilon_0 ,
+\]
+where \(\sigma_k\) is one at the marked leaf of \(C\), zero
+elsewhere, and everywhere zero for \(D\) or an unmarked \(C\).
+The projection terms in a nontrivial cut contribute at least
+\((hb+ja)\varepsilon_0/m=V\varepsilon_0/m\) of slack.
+Increasing any listed radius by \(\eta/m\) costs at most
+\(z\eta/m\). Since \(V\geq m\) and \(V\geq2z\), we may take
+\[
+                   0<\eta<\min(1,\varepsilon_0)/10 .
+\]
+In particular, for every \(I\leq7\) this gives at least
+\(\varepsilon_0\) of slack against a loss of at most \(7\eta\).
+For the exceptional directed estimate retain \eqref{bx:directed}
+without enlargement.
+
+\paragraph{Configurations with one reserve held fixed.}
+With a mark as above, put
+\[
+  b_S=|S|+\mathbf1_{\{p\in S\}}-\eta,\qquad
+  \rho_S=2-b_S/m ,
+\]
+omitting the indicator when there is no mark.
+Choose \(\eta>0\) sufficiently small for the strict projection
+and cut estimates. Require each nonsingleton block below the root
+to have its prescribed margins and
+\(|P-B_S(C)|<\rho_S\). In a singleton require just the prescribed
+margins and the lower bound \(-1\). The root sum is fixed as
+before. Every such aggregate is at least \(-1\), since
+\(u_S(C)_i<b_S\) and \(T_S\geq0\).
+A half at the root has \(b_S<m\) since
+\(m\geq\lceil K/2\rceil+1\). Hence ordinary rounding of the two
+complementary target aggregates gives a root split. The root
+intervals have a strict interior comparison, provided by the
+targets themselves.
+
+At a nonroot block of size at least three let \(L\) be the entry
+leaf, \(R\) the rest and \(E=P-B_S(C)\). Use the comparisons
+\[
+    F_L=B_L(C)+\beta E,\qquad F_R=B_R(C)+(1-\beta) E,
+           \qquad \beta=\frac{m-b_L}{2m-b_S}.
+\]
+We subtract \(\eta\) once per block, regardless of its size.
+Thus \(b_S=b_L+b_R+\eta\), and \(b_L\leq b_R\) even when
+the block has size three and its entry leaf is marked. Consequently
+\[
+  \tfrac12\leq\beta<1,\qquad
+  \beta\rho_S=1-b_L/m,\qquad
+  (1-\beta)\rho_S=1-(b_R+\eta)/m<\rho_R-1 .
+\]
+The comparison \(F_L\) is strictly above \(-1\), and \(F_R\)
+is within strictly less than \(\rho_R-1\) of its target.
+Thus a split exists and the pivot lemma connects the splits.
+At a cell where the parent will decrease by one,
+\(F_L>-1+\beta\) by applying the same lower estimate to the
+changed parent. The possible loss for the unchanged child
+\(R\) is therefore strictly below \(1-\beta\leq1/2\).
+Use the two-corner cut argument of Lemma~\ref{bx:two}:
+the two possible losses sum to strictly less than one, hence
+every integral cut inequality holds. The cell intervals are
+also nonempty by the same integrality argument. Since \(L\) requires
+only a lower bound, an increase of the parent causes no loss.
+For a two-leaf block use the terminal calculation instead.
+To see the induction explicitly, within a fixed split connect
+the two child configurations recursively. For a single rectangle
+between splits, first reach the two preparations just described
+in the children. One basic move on their adjacent entry vertices
+then gives the new split, after which use the connectivity within
+that split. This proves existence and connectivity of the
+fixed-reserve families in the full graph with floor \(-1\).
+Unreserved rectangles are implemented through column \(0\).
+Only the floor need hold at the intermediate step of a simulation.
+
+When a mark is optional the marked families are contained in the
+unmarked family, so they are connected to one another through it.
+
+\paragraph{A change of reserve.}
+Fix the separating split of the two layers \(p,p'\).
+Above this split the aggregate reserve and all block parameters
+are identical before and after the step. Choose a common admissible
+configuration above the split, using the particular choice
+described below for large nonroot splits, and keep it fixed. At this
+split one child loses the moving unit and the other receives it.
+In each child the affected layer is its entry leaf.
+
+We construct a box for each child's unreserved aggregate,
+common to both reserve choices. In this construction
+\[
+         E=P-B_S(D),\qquad E^*=P-B_S(C_{\rm actual})
+                           =E+\chi\delta\mathbf1^{\mathsf T}/m ,
+\]
+where \(\chi=1\) if the child contains the moving unit and
+\(0\) otherwise. In particular \(E^*\) has zero margins.
+The reference \(D\) is used only inside this change of reserve.
+
+For a change across the middle edge use the directed bounds
+\eqref{bx:directed} on each half. Both ordinary target matrices
+\(B_S(C),B_S(C')\) lie inside the corresponding boxes with
+at least one unit of room on either side. Rounding at each end
+therefore supplies a split also belonging to its own fixed-reserve
+family.
+
+For a change at a nonroot split of size two the terminal argument
+already gives strict interior points and existence on both sides.
+For size three use the singleton lower bound and the second case
+of the terminal calculation on the two-leaf child.
+Indeed, for either fixed reserve the comparison for that child
+differs from \(B_S(D)\) by strictly less than
+\(1-2/m+\eta/m\). When the child contains the mark, the target
+shift \(1/m\) is offset by its smaller fixed-reserve radius.
+Thus the same comparisons that give fixed-reserve splits lie
+strictly inside these common bounds and can be rounded on both
+sides.
+
+It remains to prepare a change at a nonroot split into a
+singleton and a continuing child \(S\) of size \(s\geq3\).
+Let \(\ell\) be the length of the half containing that split
+and \(d=\ell-s-1\) the number of earlier singleton exposures in
+this half. Round at the root. Before exposure number \(r+1\),
+\(0\leq r<d\), suppose the current error from the fixed-reserve
+target has magnitude strictly less than \(1+r/m\). This holds
+initially. Give the singleton comparison the proportion
+\((m-1)/(m+r)\) of the error and its complement to the remaining
+child. The singleton is unmarked, so its comparison exceeds
+\(-1\). After rounding, the new remaining error is strictly below
+\(1+(r+1)/m\) in magnitude. This is within the fixed-reserve
+radius since the remaining block has size \(\ell-r-1\), carries
+the mark, and \(m\geq\ell+1\). Thus the separating parent has
+entry errors of magnitude strictly below \(1+d/m\). This entire
+preparation is common to the two choices of reserve.
+
+At the separating split use just the floor on the singleton and
+the common box
+\begin{equation}\label{bx:commonlong}
+                       |E|<1+(H_0-s+1)/m
+\end{equation}
+on \(S\). For the end where \(S\) has mark indicator \(\chi\),
+allocate to \(S\) the proportion
+\((d+2-\chi)/(m+d)\) of the parent error, using the actual
+fixed-reserve targets. The singleton comparison differs from
+its target by strictly less than \(1-(2-\chi)/m\), so it
+exceeds \(-1\). On \(S\) the comparison differs from its
+actual target by strictly less than \((d+2-\chi)/m\), and from
+\(B_S(D)\) by strictly less than \((d+2)/m\). Since
+\(d+2+s=\ell+1\leq m\) and \(d+2\leq H_0-s+1\), both the
+ordinary fixed-reserve and the common bounds have a margin
+greater than one around this comparison. Thus rounding gives
+splits in both families at each end.
+
+
+\paragraph{Lifting within the common boxes.}
+We now verify that these common boxes permit the required
+configurations and passages. At size one there is nothing to
+show. For a size-two child, the directed root bounds give
+\(|E|\leq1+1/m\leq2-2/m\) since \(m\geq3\).
+In either size-two case \(P>-2\), since
+\(u_S(D)\leq2-2\varepsilon_0\) entrywise and
+\(|E|<2-2/m+\eta/m\).
+The second case of the terminal calculation applies, both at
+the root and for the size-two child of a nonroot split.
+
+For a child of size \(s\geq3\) let \(L\) be its entry
+leaf and \(R\) the remaining block. Compare with
+\begin{equation}\label{bx:smallcompare}
+     F_L=B_L(C_{\rm actual})+(1-\alpha)E^*,\qquad
+     F_R=B_R(D)+\alpha E^* .
+\end{equation}
+Within \(R\) there is no mark. Write \(t=H_0-s\). For both
+\eqref{bx:directed} and~\eqref{bx:commonlong} we have
+\[
+       |E|\leq 1+(t+1)/m .
+\]
+We choose
+\[
+       \alpha=\frac{t+2}{m+t+1-\chi}\leq\frac12 .
+\]
+Indeed \(m\geq H_0+1=s+t+1\geq t+4\).
+For the singleton use the cancellation
+\[
+  F_L=B_L(D)+(1-\alpha)E
+                 -\alpha\chi\delta\mathbf1^{\mathsf T}/m .
+\]
+Since \((1-\alpha)(m+t+1)+\alpha\chi=m-1\)
+and \(u_L(D)_r<1\), it follows that \(F_L>-1\).
+
+For the remainder the error satisfies
+\[
+ m\alpha|E^*|\leq\alpha(m+t+1+\chi)=t+2+2\alpha\chi
+                          \leq t+3 .
+\]
+If \(m\geq H_0+2\) or \(\chi=0\), the middle expression
+is at most \(m-s+1\). Thus \(F_R\) is within strictly less
+than \(\rho_R-1\) of its own target, with the usual unmarked
+fixed-reserve radius. Unless the transition is the exceptional
+one described next, use the ordinary fixed-reserve construction
+on \(R\).
+
+The sole remaining case with \(s\geq3\) is
+\(I=J=K=5,\ s=3,\ \chi=1\). Indeed \(K-1\leq m=H_0+1\)
+forces \(K\leq5\), and \(H_0\geq3\). The three-leaf child
+occurs at the root. Here \(m=4,\ \alpha=1/2\).
+The directed bounds~\eqref{bx:directed} after the target shift
+give \(|E^*|\leq5/4\) and \(E^*_{0j}\geq-1\). Consequently
+\[
+   |F_R-B_R(D)|\leq5/8,\qquad
+   F_R>-2,\qquad (F_R)_{0j}>-1 ,
+\]
+using \(u_R(D)_r<2\). For this transition use the enlarged
+unmarked pair radius \(13/8+\eta/m\) together with \(P_R\geq-2\)
+everywhere and \(P_R\geq-1\) on the pivot row, for \emph{both}
+values of \(\chi\). When \(\chi=0\) we have \(\alpha=2/5\),
+so \(|F_R-B_R(D)|\leq1/2\) and \(F_R>-1\) everywhere.
+The bounds therefore have a strict comparison on both sides
+and contain the ordinary unmarked family.
+At an entry where \(P_R=-2\) both leaf values are fixed at
+\(-1\), so the extension of the pivot lemma applies.
+
+In all cases these strict comparisons give existence by rounding
+and connectivity by the pivot lemma. For a rectangle change at
+fixed reserve, the comparison for \(L\) at a decreased position exceeds
+\(-1+(1-\alpha)\) by applying the same estimates to the new parent.
+Thus each possible cut loss is strictly below
+\(\alpha\leq1/2\), and the two-corner argument gives the
+unchanged \(R\). For a step changing the reserve, the unreserved
+part of the parent changes by opposite units in just one column.
+The old comparison is strict, so the single possible cut loss
+is strictly below one. The argument is integral since the
+unchanged remainder has the same prescribed margins throughout.
+The common intervals are again nonempty by integrality.
+In both cases the entry leaf takes the change.
+
+\paragraph{Finishing the transition.}
+At the separating split extend the unreserved boxes by the
+reserved column, allowing the two consecutive alternatives on
+the two rows involved and fixing all its other entries. The
+average of the two comparison matrices, extended by their
+respective reserve columns, supplies a strict interior point
+at every movable cell. For the size-two split one may use the
+two strictly interior fractional points from the terminal
+calculation. All full margins agree. The pivot lemma connects
+the splits. The reserved column sum enforces exactly the two
+specified alternatives. The preceding passages lift every
+step. Within a fixed split first use the child connectivity just
+proved for the common boxes. Make the single change at the two
+entry leaves and then use child connectivity again. As before,
+an unreserved move uses the two-step simulation. The endpoint
+splits were chosen also in the original fixed-reserve families. Their
+descendant configurations may be taken from those families
+since the remainder bounds used in the transition contain the
+ordinary no-mark bounds. Thus we have connected those two
+families through tables with entries at least \(-1\).
+
+\begin{proof}[Completion of the proof of Theorem~\ref{bx:minimum}]
+Subdivide the segment of ordinary endpoints at the finitely many
+integer crossings of the nonconstant entries of \(T^0\). At each
+subdivision point choose a rounding of \(T^0\), taking the actual
+reserve at the two endpoints. Keep the left rounding to the
+middle of each interval and the right rounding back to the
+middle. They remain valid roundings on their respective closed
+half-intervals. At the middle join these two choices by the
+fixed-time procedure above.
+
+On a closed half-interval use the unmarked family with its reserve
+held fixed. Each entry of \(C-T^0\) is affine and strictly less
+than one. Its maximum at the two ends thus gives a uniform
+positive gap, and taking the smallest of these gaps provides
+\(\varepsilon_0\) throughout the half-interval. Fix an admissible
+\(\eta\) there. Each valid integer configuration remains valid
+in a neighbourhood of its parameter value since the aggregate
+bounds are strict, the leaf floors are constant and the integral
+margins are fixed. The configurations at each parameter value
+exist and belong to a single component for the floor \(-1\).
+That component is locally constant and hence constant on the
+half-interval. At a joining time, different admissible choices
+of \(\eta\) give nested nonempty families for a given mark,
+and optional marks are joined via the unmarked family.
+
+At the endpoints the original ordinary tables have zero aggregate
+error and belong to the required families. All basic moves used
+the two stars and the layer path. This proves the one-unit upper
+bound and therefore the result for every \(q\geq1\).
+\end{proof}
+
+\section{Distances with two stars}\label{bx:costs}
+
+We now measure the least cost of a path. Its endpoints are Latin
+squares or, more generally, integer tables. Intermediate points
+are tables, even when both endpoints come from Latin squares.
+Represent a Latin square by its array of zeros and ones, with a one
+at \((i,j,k)\) exactly when the entry of the square at \((i,j)\)
+is symbol \(k\). A one-unit floor allows entries down to \(-1\).
+The two-sided window of Theorem~\ref{bx:main} also imposes an
+upper bound and a stronger lower bound on a common one.
+We specify which constraints each distance formula respects.
+Throughout, the two stars are prescribed on the row and column
+sets. The layer graph in this section need not be on a shortest
+axis.
+
+\subsection{Exact distances for a class of layer permutations}\label{bx:latindistance}
+
+The rank-sized basis admits explicit shortest paths in a range of
+examples. In this subsection the order of the axes is arbitrary.
+Take the stars with centres \(0,0\) on the first two axes and the
+path of layers \(0,\ldots,K-1\). For two integer tables \(U,V\)
+of equal line sums write
+\[
+       D_k=\sum_{\ell=0}^k(V_\ell-U_\ell),
+              \qquad 0\leq k<K-1 .
+\]
+Every \(D_k\) has zero row and column sums. Use a superscript
+\(\circ\) for the submatrix omitting the two star centres.
+
+\begin{proposition}\label{bx:distancecriterion}
+Suppose every \(D_k^\circ\) has entries in \(\{-1,0,1\}\),
+with at most one of each nonzero sign in each row and each column.
+Suppose also \(|D_k(0,0)|\leq1\). Then the shortest path length
+in the indicated basis, even within the two-sided one-unit window
+of Theorem~\ref{bx:main}, is
+\[
+                \sum_{k=0}^{K-2}\sum_{i,j\ne0}|D_k(i,j)|.
+\]
+\end{proposition}
+\begin{proof}
+A move at \((i,j)\) on layer edge \(k,k+1\) adds or subtracts
+\((e_i-e_0)(e_j-e_0)^{\mathsf T}\) in layer \(k\) and takes
+the opposite action in layer \(k+1\). In the collection of prefix
+sums restricted to noncentral positions this changes just one
+coordinate by one. This proves the lower bound with no window
+restriction.
+
+Use the edges in increasing order. On edge \(k,k+1\) perform one
+move of the indicated sign per nonzero entry of \(D_k^\circ\).
+The numbers of the two signs differ by at most one, since their
+signed difference is \(D_k(0,0)\). Interleave the lists so that
+the signs alternate, starting with the longer list if unequal.
+No ordering within a list is required. The action on layer \(k\)
+is exactly \(D_k\), by zero margins.
+
+At each position the nonzero changes along this edge alternate.
+At the corner this follows from the chosen interleaving, on either
+arm from the row and column hypotheses, and at an interior position
+there is at most one change. Thus both the prefix and suffix of
+the list of moves have entrywise magnitude at most one. During
+the list, layer \(k\) equals \(V_k\) minus the remaining suffix,
+and layer \(k+1\) equals \(U_{k+1}\) minus the completed prefix,
+where the signs of both sums are taken in layer \(k\).
+Earlier layers are final and later layers are initial. This proves
+the window bound and attains the stated length.
+\end{proof}
+
+\begin{corollary}\label{bx:latinshift}
+Let \(U\) be any Latin square of order \(n\geq2\) in indicator
+form, with symbol \(w\) at the intersection of the star centres.
+Relabel the symbols by a permutation \(\pi\) of \(0,\ldots,n-1\).
+Suppose at most one symbol crosses from \([0,k]\) to its complement
+for every \(k\). For each crossed cut let \(a_k\) be the symbol
+leaving \([0,k]\) and \(b_k\) the symbol entering it. The exact
+distance to the relabelled square, in the same basis and window,
+is
+\[
+     \sum_{\text{crossed } k}
+              (2n-4+\mathbf1_{\{w=a_k\}}+\mathbf1_{\{w=b_k\}}).
+\]
+In particular adding one modulo \(n\) has distance
+\[
+              2(n-1)(n-2)+1+(n-2)\mathbf1_{\{w=n-1\}} .
+\]
+\end{corollary}
+\begin{proof}
+For a crossed cut \(D_k\) is the permutation matrix of symbol
+\(b_k\) minus that of \(a_k\). Their supports are disjoint.
+A symbol occurs \(n-2\) times off the two central lines, plus
+one if it occurs at the corner. Apply
+Proposition~\ref{bx:distancecriterion}. For the cyclic shift
+we have \(a_k=k\) and \(b_k=n-1\) at every cut.
+\end{proof}
+
+For instance, interchanging two symbols \(a<b\) crosses exactly
+the cuts \(a\leq k<b\). Interchanging \(0,n-1\) with \(w=0\)
+gives a pair at distance \((n-1)(2n-3)\). This is a lower bound
+on the maximum distance between ordinary tables in the line-sum-one
+fibre for this particular basis and a one-unit floor.
+
+\subsection{The exact cost of grouping moves by layer edge}\label{bx:edgeorder}
+
+The preceding ordering rule is sensitive to its hypotheses. Even
+with a rank-sized basis, insisting on a single block of moves per
+layer edge can incur a cost growing linearly with the number of
+layers. The next examples permit an exact comparison.
+
+\begin{proposition}\label{bx:groupcost}
+For every \(I,J\geq4\) and \(K\geq3\) there are ordinary
+\(I\times J\times K\) tables of equal line sums whose distance
+in the two-star and layer-path basis is \(7(K-1)\), even inside
+the two-sided one-unit window. Among paths with a one-unit floor
+using each layer edge in just one contiguous block, the distance
+is \(11K-15\). No such grouped path stays in the two-sided
+one-unit window.
+\end{proposition}
+\begin{proof}
+Pad the following matrix by zero rows and columns as needed,
+keeping its top left entry at the star centres:
+\[
+ D=\begin{pmatrix}
+     1&-1&-1& 1\\
+    -1& 0& 0& 1\\
+    -1& 0& 0& 1\\
+     1& 1& 1&-3
+   \end{pmatrix},\qquad
+ U=(D^-,0,\ldots,0,D^+),\qquad V=(D^+,0,\ldots,0,D^-).
+\]
+Here \(D^+,D^-\geq0\) are the positive and negative parts, so
+\(D=D^+-D^-\). The zero margins of \(D\) give equal line sums.
+All \(K-1\) proper prefix differences are \(D\). Each requires
+at least seven moves by the coefficient bound in the proof of
+Proposition~\ref{bx:distancecriterion}.
+
+Use the following list of signed noncentral positions. A sign
+refers to the change in the earlier of two adjacent layers.
+\[
+    -(3,3),\quad +(1,3),\quad -(3,3),\quad +(3,1),\quad
+    -(3,3),\quad +(2,3),\quad +(3,2).
+\]
+For each position use the indicated move successively on all
+layer edges in increasing order, before starting the next
+position. While one such move travels down the path at most
+one intermediate layer is nonzero, with entries of magnitude at
+most one. In the first layer the corner change runs through
+\(-1,0,-1,0,-1,0,1\). The row and column arms at index \(3\)
+stay between zero and two in cumulative change. All other entries
+change monotonically. The last layer takes the opposite changes.
+This proves the window bound and attains \(7(K-1)\).
+
+Now group moves by layer edge. Edge \(k,k+1\) must precede
+edge \(k+1,k+2\), since the opposite order would force the
+initially zero layer \(k+1\) to equal \(D\) between those
+blocks, including the value \(-3\). Thus the blocks occur
+in increasing order. At the end of each block except the last,
+a formerly zero layer equals \(-D\), precluding the two-sided
+one-unit window because its entry at \((3,3)\) is \(3\).
+
+Call a move auxiliary if both of its noncentral indices differ
+from \(3\). At every such position the net coefficient on each
+edge is zero. A block beginning with the pair \((-D,Y)\)
+must start with a positive auxiliary move. Indeed, a negative
+move would decrease the corner from \(-1\), and a positive
+move involving index \(3\) would decrease at least one of the
+arms \((3,0),(0,3)\) from \(-1\). By reversing time and
+interchanging the two layers, a block ending in \((Y,-D)\)
+must likewise end with a positive auxiliary move. This reversal
+and interchange preserve the sign with respect to the earlier
+layer.
+
+The first and last blocks therefore each need at least two
+auxiliary moves, including the compensating negative one.
+An inner block takes \((-D,0)\) to \((0,-D)\), so it needs
+at least four auxiliary moves, since its first and last moves
+are both positive auxiliary moves. The seven necessary nonzero
+coefficients count with multiplicity and are separate from
+these auxiliary moves. Thus the total is at least
+\(2\cdot9+(K-3)\cdot11=11K-15\).
+
+For equality abbreviate \(+(i,j)\) to \(+ij\), and similarly
+for a negative move. The following two lists act on one layer
+edge each:
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ \text{last}  &+11&-33&+13&-33&+31&-33&+23&+32&-11\\
+ \text{inner} &+11&-33&+13&-11&+31&-33&+23&-11&+32&-33&+11
+\end{array}
+\]
+Use the first list on \((-D,D^+)\) to obtain \((0,D^-)\).
+For the opening block use that list in reverse order, with
+unchanged signs. Use the second list for each inner block.
+For a direct check let \(F\) be the cumulative change in the
+earlier layer during a list. In either list \(F\geq D-1\)
+entrywise. The first list also has \(F\leq D^++1\) and the
+second \(F\leq1\), as one verifies by adding the indicated
+rectangles. These inequalities give the floor on both layers.
+\end{proof}
+
+\subsection{Shortest paths for every relabelling}\label{bx:alllatin}
+
+We now allow any connected graph \(G\) on the symbols, retaining
+both stars.  Give a move the positive cost of its layer edge.
+Write \(d_G\) for shortest-path distance with these edge costs.
+Taking all costs equal to one recovers the ordinary move count.
+
+\begin{theorem}\label{bx:allperms}
+Let \(U\) be a Latin square of order \(n\ge2\), with symbol \(w\)
+at the intersection of the two star centres.  For every permutation
+\(\pi\) the exact cost of passing from \(U\) to its relabelling
+by \(\pi\) is
+\[
+        \sum_a (n-2+{\bf1}_{\{a=w\}})\,d_G(a,\pi(a)).
+\]
+The cost is the same in the unrestricted graph, with a one-unit
+floor, or within the two-sided one-unit window.  In fact some
+optimal path has all entries in \(\{-1,0,1\}\) and keeps the
+positions common to the two squares nonnegative.
+\end{theorem}
+
+\begin{proof}
+Every move transfers one unit between layers at exactly one
+noncentral cell, meaning a cell off both central lines.  At
+such a cell of original symbol \(a\), weighting the entries
+in layer \(k\) by \(d_G(a,k)\) gives a net increase
+\(d_G(a,\pi(a))\).  Each step changes that weighted sum by
+at most its cost.  There are \(n-2+{\bf1}_{\{a=w\}}\) such
+cells of symbol \(a\), proving the lower bound even for
+unrestricted signed paths.
+
+At the beginning of each stage there is a permutation matrix
+at every vertex of \(G\).  Each of these matrices has its
+own prescribed destination.  Call a vertex active if its
+matrix is misplaced.  From every active vertex choose a
+shortest path to its matrix's destination, and point to the
+first other active vertex along the path.  There is one since
+the destination is active.  These arrows contain a directed
+cycle.  We will send each matrix around one arrow of this
+cycle, following the indicated initial segment of its chosen
+shortest path.  The internal vertices of each segment are
+inactive.
+
+\paragraph{Sending a single unit.}
+To send a noncentral cell \((i,j)\) along a segment, transfer
+the rectangle
+\[
+                    (e_i-e_0)(e_j-e_0)^{\mathsf T}
+\]
+once along every edge, subtracting it at the departure end
+and adding it at the arrival end.  Complete all these steps
+before sending the next cell.  An internal layer first receives
+a temporary change equal to one sign of the rectangle, then
+returns to its original value.  Its permutation matrix meets
+the four positions in a matching, so all occupied positions
+there have the same rectangle sign.  Order the two incident
+edge steps so that the temporary change decreases those
+occupied entries.  These precedence requirements orient
+edges of a path on the steps and therefore admit a linear
+order.  Internal entries always stay in \([-1,1]\), and
+initially occupied entries there stay in \(\{0,1\}\).
+
+\paragraph{Scheduling the transfers at the cycle vertices.}
+For every arrow, the list of units to send consists of all
+noncentral cells occupied in its departing matrix.  During
+these transfers a cycle vertex has a noncentral matrix drawn
+from the union of its old and new disjoint permutation matrices.
+Its noncentral entries are therefore zero or one, with at most
+two ones in each row or column.  The unit margins keep the
+two central arms in \([-1,1]\).  If \(N\) is the number of
+ones in the noncentral matrix, the corner equals \(N-(n-2)\).
+
+Every list has \(n-2\) units except possibly one with an extra
+unit, belonging to the matrix that occupies the corner.
+Send this extra unit first if present.  Then perform \(n-2\)
+rounds, taking one unit from each list in cyclic order.  Start
+each round at the recipient of the extra unit, or anywhere if
+there was none.  At the beginning of a round the corners are
+all zero, except for the possible one at the starting vertex.
+Each successive transfer lowers the tail corner by one and
+raises the head corner by one.  Thus the corners stay in
+\([-1,1]\) and return to their initial values for that round.
+This also covers partial execution of a single transfer, since
+each of its two end layers changes only once.
+
+After the stage the noncentral entries, hence the entire
+matrices by their margins, have rotated one place around the
+cycle.  All the moved matrices have made strict progress along
+shortest paths.  The sum of their remaining distances strictly
+decreases, so the process terminates since there are finitely
+many assignments.  Every matrix has travelled exactly its
+original distance to destination.  Multiplying by its number
+of noncentral cells proves the cost formula.  A position shared
+by the original squares belongs to a matrix already at its
+destination.  Such a layer is used only internally, so the
+claimed window holds throughout.
+\end{proof}
+
+The same proof works for an ordered collection of pairwise
+disjoint permutation matrices of common size, with \(G\) on
+the actual layers and no extra term if no matrix occupies the
+corner.
+
+\begin{corollary}\label{bx:orbitdiam}
+For the usual unweighted path on \(0,\ldots,n-1\), the farthest
+relabelling of the given square is at distance
+\[
+          (n-2)\left\lfloor n^2/2\right\rfloor+
+                                 \max(w,n-1-w).
+\]
+The diameter of the set of relabellings, measured in the full
+move graph, is \((n-2)\lfloor n^2/2\rfloor+n-1\).
+\end{corollary}
+\begin{proof}
+The cut with \(r\) positions on its left is crossed by at most
+\(2\min(r,n-r)\) symbols.  Summing gives the first term after
+multiplication by \(n-2\), and the extra travel of \(w\) gives
+the second.  Exchange the lower and upper halves by arbitrary
+bijections, leaving the median fixed for odd \(n\).  This attains
+every cut bound and can send \(w\) to its farther endpoint
+unless \(w\) is the median.  In that case send the median to
+zero and redirect the symbol formerly sent to zero to the median.
+No cut count changes.  Finally choose a relabelling placing the
+corner at an endpoint to obtain the diameter.
+\end{proof}
+
+\subsection{Two consequences of the transfer rule}\label{bx:extra-latin}
+
+\begin{proposition}\label{bx:allpairs}
+Let \(U,V\) be any two Latin squares on the same symbols.
+Suppose that for every changed noncentral cell a shortest path
+in \(G\) between its two symbols can be chosen whose internal
+layers are unchanged as entire matrices.  Then the exact cost,
+even in the two-sided window, is
+\[
+                   \sum_{i,j\ne0} d_G(U_{ij},V_{ij}).
+\]
+In particular for the complete layer graph with unit costs the
+distance between any two Latin squares is their Hamming distance
+off the central lines.  The diameter of this set of squares is
+\((n-1)^2\).
+\end{proposition}
+\begin{proof}
+The potential lower bound applies cell by cell.  Make an arc
+from old to new symbol for every changed noncentral cell.
+The outdegree minus indegree at a layer is one if it loses the
+corner, minus one if it gains it, and zero otherwise.  If the
+corner changes there is a directed simple path from its old
+symbol to its new one, by summing these imbalances over the
+reachable set.  Send the indicated units successively along
+this path of arcs.  For each arc use the single-unit construction
+of Theorem~\ref{bx:allperms} on the chosen shortest path in \(G\).
+
+What remains in the arc multigraph is balanced.  Decompose it
+into directed simple cycles.  Send one cycle at a time in cyclic
+order, beginning at the final corner symbol if it occurs in the
+cycle.  Between completed transfers the vector of corners
+starts at a unit vector and travels to the final unit vector
+during the initial path.  During any subsequent cycle it loses
+one at the starting vertex and gains one at the current vertex,
+returning to the same vector when the cycle closes.
+In particular the corners stay in \([-1,1]\), with a common
+occupied corner always nonnegative.
+
+At a changing layer the noncentral matrix is contained in the
+union of its two endpoint matchings, so the same arm bound holds.
+Any arm position occupied at both endpoints has no incident
+noncentral change in its row or column, so stays occupied.
+Common noncentral entries stay fixed in all changing layers.
+The internal layers of the chosen shortest paths are unchanged
+between transfers, and the precedence rule applies to them.
+Thus the global window holds, with one shortest trip per changed
+noncentral cell.  In the complete graph a fixed-point-free
+permutation of all symbols attains the diameter bound.
+\end{proof}
+
+\begin{proposition}\label{bx:treediam}
+For a tree with edge costs \(c_e\), let \(s_e\) denote the size
+of either component after deletion of edge \(e\), and put
+\[
+   M=2\sum_e c_e\min(s_e,n-s_e),\qquad
+   B(w,t)=\sum_e c_e\,{\bf1}_{\{\text{a component of size }
+                    \le n/2\text{ contains both }w,t\}} .
+\]
+Among relabellings sending the corner symbol \(w\) to \(t\),
+the maximum distance from the initial square equals
+\[
+                    (n-2)(M-2B(w,t))+d_G(w,t).
+\]
+Thus maximization over \(t\) gives the farthest relabelling
+and maximization over both \(w,t\) gives the orbit diameter.
+\end{proposition}
+\begin{proof}
+After reserving the trip from \(w\) to \(t\), place one source
+at each vertex except \(w\) and one destination at each vertex
+except \(t\).  Each side of a cut has as many available ends
+of trips as its total number of sources and destinations.
+The lesser of these two totals bounds the number of additional
+trips through the edge.  Adding the prescribed trip gives
+\(2\min(s_e,n-s_e)\), less two precisely for the edges counted
+in \(B(w,t)\).  This includes a balanced cut with both prescribed
+ends on the same side.
+
+These bounds are simultaneous.  Choose a vertex at which every
+branch contains at most \(n-1\) of the \(2(n-1)\) available ends.
+One obtains such a vertex by walking into any heavier branch,
+since no edge can then be traversed backwards.
+Match sources to destinations, forbidding a pair in the same
+branch.  Ends at the chosen vertex are unrestricted.  A set of
+sources confined to one branch has enough neighbours by the
+branch bound, and every other nonempty set has all destinations
+as neighbours.  Hall's theorem supplies a matching.
+For each edge the side away from the chosen vertex contains at
+most half the ends, and all of them are matched to the other
+side.  This attains every cut bound.  Apply the distance formula
+with the prescribed extra corner cost.
+\end{proof}
+
+\subsection{Arbitrary Latin pairs with a one-unit floor}
+\label{bx:arbitraryfloor}
+
+\begin{theorem}\label{bx:latintransport}
+Let \(G\) be any connected layer graph with positive edge costs,
+with stars in the other two directions.  For arbitrary Latin
+squares \(U,V\) on these symbols the exact cost, both unrestricted
+and with a one-unit floor, is
+\[
+                       \sum_{i,j\ne0} d_G(U_{ij},V_{ij}).
+\]
+One can keep every common occupied position nonnegative.
+\end{theorem}
+
+\begin{proof}
+The lower bound is the cellwise potential from
+Theorem~\ref{bx:allperms}.  For each changed noncentral cell
+draw an arc from its old symbol to its new one and choose one
+shortest path in \(G\) for that arc.  Each edge of this path
+will transfer its cell's rectangle once, in the indicated
+direction.  We impose the following precedence rule throughout:
+the edges of each individual path are executed in reverse
+order, beginning with the edge into its destination.
+
+This rule settles all entries except corners, irrespective of
+the interleaving.  In a layer internal to a cell's path that
+cell is initially zero.  The outgoing transfer precedes the
+incoming one, so its successive values are \(0,-1,0\).
+In the two endpoint layers the changes are \(1\) to \(0\)
+and \(0\) to \(1\).  Thus positive noncentral entries lie in
+the union of the two endpoint matchings.  Each noncentral
+row or column sum in that layer is at most two, so the
+complementary arm entry is at least \(-1\) by the margins.
+If an arm is occupied at both endpoints, its row or column
+contains no positive noncentral entry at any time.
+
+Write \(w,t\) for the old and new corner symbols.
+The outdegree minus indegree in the arc multigraph is
+\(e_w-e_t\), since a layer has \(n-2\) noncentral ones
+plus its corner.  If \(w\ne t\), first choose a simple directed
+arc path from \(w\) to \(t\), which exists by summing the
+imbalances on the vertices reachable from \(w\).
+Execute its arcs successively, each shortest path in reverse
+edge order as prescribed.  The corner unit advances from
+one endpoint to the next.  During a path, each internal
+layer temporarily loses one at the corner and then regains it.
+Thus the floor holds, and the corner vector finishes at \(e_t\).
+
+Decompose the remaining balanced arc multigraph into directed
+simple cycles.  Each gives a closed walk in \(G\) partitioned
+into nonempty simple paths, one per arc.  We show by induction
+on the number of edges that such a walk can be scheduled
+from the corner vector \(e_t\), respecting the reverse precedence
+within every path, keeping the floor, and returning to \(e_t\).
+
+Call the joins between paths junctions, counting the starting
+and ending occurrence as one.  Suppose a junction occurs again
+at another point of the cyclic walk.  Cut at these occurrences
+to obtain two strictly shorter closed walks.  If the second
+occurrence is internal to a path, perform the walk containing
+the suffix of that path first and the walk containing its
+prefix second.  Otherwise use either order.  This cuts at most
+one path, and the chosen order enforces its only precedence
+across the two walks.  Apply the induction hypothesis to both.
+Each has net corner change zero, even when one cell's trip is
+divided between them.
+
+It remains to consider a walk in which no junction recurs
+anywhere, including internally on a path.  Start at a junction
+\(v\) and take successive paths in cyclic order, reversing the
+execution of the edges within each.  When the current junction
+is \(x\), the corner vector is \(e_t-e_v+e_x\).
+Only the starting junction can have a negative corner.
+It is never internal to the next path.  During that path the
+destination gains one, each internal vertex temporarily loses
+one and regains it, and the departure vertex loses one last.
+All corners therefore stay at least \(-1\), completing the
+induction.  The \(t\)-coordinate is always nonnegative, which
+also settles the case of a common corner.
+
+All changed noncentral cells have made one shortest trip.
+The final arms and corners are determined by the margins.
+The construction establishes a lower bound on entries only.
+\end{proof}
+
+\subsection{Diameter for a weighted layer tree}
+\label{bx:treelatinall}
+
+\begin{theorem}\label{bx:treefulldiam}
+Let \(G\) be a tree on \(n\ge2\) layers with positive edge costs
+\(c_e\), and let \(s_e\) denote the size of either component
+after deletion of \(e\).  Put
+\[
+                     M=2\sum_e c_e\min(s_e,n-s_e).
+\]
+The diameter of the set of all Latin squares, measured in the
+full graph either unrestricted or with a one-unit floor,
+is \((n-2)M+D\), where the following cases determine \(D\).
+\begin{enumerate}
+\item If no edge splits the tree in half, let \(o\) be its
+unique centroid and \(R=\max_x d_G(o,x)\).  Then \(D=2R\).
+\item If an edge of cost \(c\) splits the tree in half, let
+\(o_1,o_2\) be its ends and \(R_i\) the largest distance from
+\(o_i\) on its own side.  Then
+\[
+                D=\max(2R_1,2R_2,R_1+R_2+c).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A centroid is a vertex whose deletion leaves components of
+size at most \(n/2\).  Walking into a component of larger size
+until none exists shows existence.  A centroid must be on
+the larger side of each unbalanced cut, so two centroids can
+be separated only by a balanced edge.  A balanced edge
+is unique when it exists, since all other edges cut off a
+proper subset of one of its halves.  Both its ends are centroids.
+
+For a pair of squares with corner symbols \(w,t\), apply
+Theorem~\ref{bx:latintransport} and count the noncentral cell
+trips across each cut.  If \(S\) is the smaller side, the
+number of trips crossing the cut is at most
+\[
+              2(n-2)|S|+{\bf1}_{\{w\in S\}}+
+                                      {\bf1}_{\{t\in S\}},
+\]
+the total number of trip ends in \(S\).
+On a balanced cut the smaller of the two such bounds is
+\(n(n-2)+{\bf1}_{\{w,t\text{ on opposite sides}\}}\).
+Sum with edge costs.  The extra terms on unbalanced cuts
+give the distances of \(w,t\) to their respective nearest
+centroids.  This proves the upper bounds.  We attain them
+by arranging that no trip has both ends in a single branch
+away from a centroid.  At a balanced edge we also count the
+exceptional trips within one half explicitly.
+
+\paragraph{A unique centroid.}
+Choose a farthest symbol \(w\) and write \(S\) for its
+branch at \(o\).  Name the symbols by \(\mathbf Z/n\mathbf Z\)
+in cyclic order, with every branch contiguous.  Put \(w=0\)
+last in its branch and place \(o\) immediately before that
+branch.  If there is another branch of size \((n-1)/2\),
+place it immediately after \(w\).  There is at most one such
+other branch.  Then neither \(1\) nor \(2\) lies in \(S\).
+
+For a permutation \(\pi\) of the symbols and the transposition
+\(\tau=(0\,1)\), take the Latin squares
+\[
+            U_{ij}=i+j,\qquad V_{ij}=\pi(i+\tau(j)).
+\]
+Require \(\pi(1)=0\), so both corners equal \(w\).
+Write \(B(i)\) for the branch of \(i\), with \(B(o)=\varnothing\).
+It suffices to choose \(\pi\) so that
+\[
+    \pi(i)\notin B(i)\ \text{for every }i,\qquad
+    \pi(i)\notin B(i+1)\ \text{for }i\ne0 .
+\]
+The first condition handles the columns other than \(0,1\),
+and the second handles the noncentral part of column \(1\).
+The prescribed image of \(1\) is admissible.
+
+To complete the permutation, remove source \(1\) and target
+\(0\) and apply Hall's theorem on the target side.  A nonempty
+target set \(A\) contained in a branch of size \(b\) has at
+most \(b+1\) forbidden sources by contiguity, counting only
+sources forbidden for every target in \(A\).  For \(S\)
+the set has size at most \(b-1\), so the sum of these bounds
+is at most \(2b\le n-1\).  For other branches
+\(2b+1\le n-1\), except possibly when \(b=(n-1)/2\).
+In that case the block starts at \(1\), and that source
+has already been removed.  If \(A\) meets just two branches
+and avoids \(o\), only a transition between their two blocks
+can forbid both, and there is at most one such transition
+since \(o\) is a separate block.  Here \(|A|\le n-2\).
+If \(A\) includes \(o\) or meets three or more branches,
+every source has a neighbour.  Thus all sets have enough
+neighbours.  This proves attainment of \(2R\).
+
+\paragraph{A balanced edge.}
+A permutation exchanging the halves can send a farthest
+vertex of the first half to a farthest vertex of the second.
+Relabel a square with that first corner by this permutation.
+All noncentral trips cross the balanced edge, giving the
+extra term \(R_1+R_2+c\).
+
+For the term \(2R_1\) assume \(n=2m\ge4\), since the preceding
+construction suffices when \(n=2\).  Label the second half
+\(1,\ldots,m\), and the first half \(m+1,\ldots,2m-1,0\)
+with a farthest vertex named \(0\).
+Use the same \(U,V,\tau\) as above, choosing \(\pi\)
+to exchange halves with \(\pi(1)=0\) and \(\pi(m)=o_1\).
+These prescriptions are compatible since \(o_1\ne0\).
+All noncentral trips cross the balanced edge except the
+trip in column \(1\), row \(m\), from \(m+1\) to \(o_1\).
+This exception attains the balanced cut bound of
+\((n-1)^2-1\) and has no two ends in any smaller side.
+Thus every unbalanced bound is attained as well.
+Interchanging the halves gives the term \(2R_2\).
+\end{proof}
+
+For an unweighted path the formula reduces to
+\((n-2)\lfloor n^2/2\rfloor+n-1\).  For trees with very
+unequal branch lengths, attainment of the full diameter
+may require a pair beyond a single relabelling orbit.
+
+\section{Which endpoints are connected?}\label{bx:limits}
+
+A zero buffer does not suffice in general. In a \(3\times3\times2\)
+table let the layers be the identity permutation matrix and the cyclic
+shift by one. Take the other endpoint with the layers exchanged. The
+occupied positions of their sum form a six-cycle in the row-column
+bipartite graph, containing no four-cycle. A basic move preserving
+nonnegativity would need four occupied positions forming a four-cycle.
+This example extends by zero padding.
+
+Fix an integer \(q\geq1\) and call the set of \emph{all} integer tables
+of given line sums with entries at least \(-q\) the relaxed fibre.
+For the next result allow every pair of layers.
+
+A relaxed fibre is an ordinary fibre in disguise. Write \(A\) for the
+line-sum map and \(\mathbf 1\) for the all-ones table. Then
+\[
+ \{u\in\mathbf Z^{I\times J\times K}:Au=b,\ u\geq-q\}
+   \;=\;\mathcal F(b+qA\mathbf 1)-q\mathbf 1 ,
+\]
+and a basic move commutes with this translation. Yoshida and Barnhill
+use the same identity with \(q=1\) in the proof
+of~\cite[Theorem~6]{bx:yb}. So the relaxed fibre of \(b\) is connected
+by basic moves exactly when the ordinary fibre of \(b+qA\mathbf1\) is.
+It contains an ordinary nonnegative table exactly when that ordinary
+fibre contains a table with all entries at least \(q\). The next
+statement is therefore about ordinary fibres. Its negative half
+restates the classical obstruction: an ordinary table supported on an
+intercalate-free Latin square admits no basic move. The case \(n=3\)
+is the example of Yoshida and Barnhill quoted below, and it already
+settles the dichotomy. The general \(n\) only adds the count of
+components.
+
+\begin{observation}\label{bx:allrelaxed}
+For a fixed shape, every relaxed fibre containing an ordinary
+nonnegative table is connected by basic moves if and only if
+\(\min(I,J,K)\leq2\). More precisely, whenever
+\(3\leq n\leq\min(I,J,K)\) and \(n\ne4\), some relaxed fibre contains
+a strictly positive table and at least \(n!(n-1)!+1\) connected
+components.
+\end{observation}
+
+\begin{proof}
+With one layer the vertical line sums determine everything. With two,
+write \(M\) for the sum of the two layers, entrywise nonnegative by
+hypothesis. The first layer has specified row and column sums and
+integer intervals \([-q,M_{ij}+q]\). They all contain at least two
+integers. The cycle decomposition and Lemma~\ref{bx:order} connect
+any two first layers in these intervals, with the second layer
+determined by subtraction. Permuting the axes gives the positive
+assertion.
+
+For the obstruction let \(L\) be a Latin square of order \(n\) with
+no intercalate, that is, with no two-by-two subsquare using just
+two symbols. For odd \(n\) use \(L(r,s)=r+s\bmod n\).
+An intercalate would imply \(a+b=0\) and \(a=b\) for nonzero row
+and column differences \(a,b\), impossible. For even \(n\geq6\)
+we use the existence of Latin squares without intercalates recalled
+in~\cite[p.~2]{bx:aw}. The characterization itself only requires \(n=3\).
+
+First consider an \(n\times n\times n\) table supported on
+\(t=L(r,s)\), positive on that support and zero elsewhere.
+In a nonnegative basic step the four decreased cells would have to
+lie in this support. Their row-column pairs and layer labels would
+give an intercalate, so no first step is possible.
+
+Now partition the \(I\) rows, \(J\) columns and \(K\) layers into
+\(n\) nonempty classes each, of respective sizes \(a_r,b_s,c_t\).
+Choose a positive integer \(M\) divisible by every product
+\(a_r b_s c_t\) and greater than \(q\) times the largest such product.
+For a cell belonging to the three classes \(r,s,t\), put
+\[
+ U_e=\frac{M}{a_rb_sc_t}-q,\qquad
+ W^L_e=\frac{nM}{a_rb_sc_t}\,\mathbf 1_{\{t=L(r,s)\}}-q .
+\]
+The table \(U\) is strictly positive. All these tables have the same
+line sums. For instance, before subtracting \(q\) at every cell,
+a line across layers sums to \(nM/(a_rb_s)\) in either table.
+The Latin property gives the other two directions.
+
+Add \(q\) everywhere and sum the entries within each product of
+classes. This projects a path in the relaxed fibre to nonnegative
+tables. Each move projects to zero if two selected indices collapse
+in any axis, and to a basic move otherwise. The projection of
+\(W^L+q\) is supported precisely on \(t=L(r,s)\), with value \(nM\)
+there. By the preceding obstruction it remains unchanged throughout
+any such path. The projection of \(U+q\) has value \(M\)
+everywhere.
+
+Finally permute the rows of \(L\) fixing its first row, and permute
+its columns arbitrarily. Different choices give distinct squares,
+since the first row recovers the column permutation and a single
+column then recovers the row permutation. All retain the absence of
+intercalates. Their \(n!(n-1)!\) projections are pairwise different
+and are separated from that of \(U\).
+\end{proof}
+
+For \(n=3\), Yoshida and Barnhill~\cite[p.~5, after Proposition~7]{bx:yb}
+already give the isolated nonnegative table supported with weight
+three on a cyclic Latin square. Subtracting one in every cell gives the
+case \(c=0,q=1\) of the following construction.
+
+In equal dimensions \(n\) admitting such a Latin square, one obtains
+isolated vertices for every prescribed common line sum \(c\geq0\). Put
+\(c+q(n-1)\) on \(t=L(r,s)\) and \(-q\) elsewhere. Adding \(q\)
+gives the isolated support above, while the ordinary table with
+value \(c\) on that support and zero elsewhere has the same line
+sums. For example, \(c=1\) gives a fibre containing a Latin square.
+A strictly positive table exists in this fibre exactly when \(c\ge n\).
+The necessity follows by summing along one line. For sufficiency take
+\[
+                      1+(c-n)\mathbf 1_{\{t=L(r,s)\}} .
+\]
+
+\section{Local descent and its limits}\label{bx:local}
+There is a useful shorter local argument for small dimensions. A
+sign array is \emph{balanced} if each line containing a nonzero
+entry contains both signs. The sign array of an integer table of
+zero line sums is balanced. Say that a basic move agrees at a
+position when the two entries are nonzero with equal sign.
+
+\begin{proposition}\label{bx:agree}
+Let \(s=\min(I,J,K)\geq2\). For any prescribed nonzero position of a
+balanced sign array, there is a basic move agreeing there and agreeing
+in at least \(3+\lceil 3/(s-1)\rceil\) positions in total.
+\end{proposition}
+\begin{proof}
+Use the shortest dimension for layers. In the layer of the prescribed
+entry choose an opposite sign in its row and an opposite sign in its
+column. These three cells are corners of a rectangle with consistent
+alternating signs. For each, choose a cell with opposite sign on its
+line across layers. At least \(\lceil 3/(s-1)\rceil\) of these choices
+lie in the same other layer. Use that layer for the opposite rectangle.
+\end{proof}
+
+For an integer residual \(z=V-Z\) and a basic move \(b\) with \(a\)
+agreements, one has
+\[
+                 \|z-b\|_1-\|z\|_1=8-2a .
+\]
+Hence for \(s\leq3\) there is strict descent whenever \(z\ne0\).
+If \(V\) is nonnegative and \(Z\) has at most one negative entry, of
+value \(-1\), choose that position as anchor when present. This gives
+a legal descending step above the floor \(-1\). The step need not
+preserve the hypothesis of a single negative entry. The path theorems
+above avoid any such inductive assumption.
+
+The guarantees six, five and four, for shortest side two, three and
+at least four respectively, are best possible as bounds depending
+only on the shortest side. The six-cycle above gives the first example.
+For the others we display the layers of two zero-line-sum tables,
+using a dot for zero and signs for unit entries.
+\begin{verbatim}
+     5 by 6 by 3                     4 by 4 by 4
+
+ .+..-.  .-.+..  ...-+.        -.+.  +..-  ....  ..-+
+ +-....  ......  -+....        .+-.  .-.+  ..+-  ....
+ -.+...  +..-..  ..-+..        ....  -+..  +.-.  .-+.
+ ..-..+  .+...-  .-+...        +-..  ....  -..+  .+.-
+ ....+-  -....+  +...-.
+\end{verbatim}
+The maximum agreement over both orientations of every box is five
+and four respectively. The program \texttt{verify\_boxes.py}, described in
+Section~\ref{bx:verification}, makes these small enumerations. Zero padding the four-layer example to any larger cube
+cannot raise its maximum, since a box using a new index has at most
+four old cells.
+
+\section{Verification}\label{bx:verification}
+
+The general argument uses no finite search. The programs and the saved
+output of each one are published with this paper, in the folder
+\texttt{files}. The Python program \texttt{verify\_boxes.py}
+constructs paths on ten finite examples. A separate replay
+routine checks all eight changed cells after every move and compares
+the final array with the target. Both routines use the same input
+arrays. The first construction rounds layers independently. The
+second splits off one layer at a time and always pairs it with the
+last layer, so the finite runs cover a star of allowed layer pairs.
+The arbitrary connected graph assertion is proved above.
+
+Use Python 3.9 or later with its standard library.
+\begin{verbatim}
+python3 -I -B verify_boxes.py
+python3 -I -B verify_boxes.py --full
+\end{verbatim}
+The second command prints the paths. Each move lists a zero-based
+layer, two rows and two columns. The first listed row and column
+receive \(+1\) in that layer. The remaining three changes in it
+alternate along the rectangle, and the final layer receives the
+opposite rectangle. The program also checks the maximum agreement
+at each nonzero anchor of the three sharpness examples. In a negative
+test it removes the last move of the five-agreement path and requires
+rejection for both methods.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Input difference & Direct moves & Tree moves\\
+\midrule
+Six-cycle, \(3\times3\times2\) & 2 & 2\\
+Five agreements, \(5\times6\times3\) & 7 & 17\\
+Four agreements, \(4\times4\times4\) & 6 & 22\\
+Cyclic Latin squares, order three & 4 & 5\\
+Cyclic Latin squares, order four & 9 & 33\\
+Cyclic Latin squares, order five & 16 & 198\\
+Cyclic Latin squares, order six & 25 & 673\\
+Larger counts, \(4\times5\times3\) & 27 & 72\\
+Larger counts, \(3\times4\times4\) & 38 & 121\\
+Larger counts, \(4\times3\times5\) & 39 & 87\\
+\midrule
+Total & 173 & 1230\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These lengths describe one replay, with neither shortest paths nor
+the selective repair optimization in Proposition~\ref{bx:distance}
+required. The direct path in the last row reaches \(-2\) in its
+residual layer. The tree paths stay within the two-sided one-unit
+buffer in every case. In the order-six Latin example the tree path
+has as many as 43 negative entries outside the last layer at once.
+The bound on individual cell values permits many simultaneous
+negative entries.
+
+The three examples with larger counts are generated using seed
+13579 and integer combinations of ten randomly chosen basic moves.
+The path checks give no statistical evidence about the distribution
+of path lengths or about Markov chain convergence.
+
+\paragraph{Extra checks for the cardinality and distance results.}
+The other programs also use ordinary Python with assertions
+enabled. The eight small shapes checked by
+\texttt{verify\_minimum.py} include the cube of side
+four and the cube of side seven. A useful negative control concerns
+the loss \(\eta\) at a marked split. Charging it separately to each
+leaf gives a weight \(21/43<1/2\) at \(m=4,\eta=1/10\), which is
+too small for the argument.
+Charging it once per block gives \(21/41\). The program requires
+both comparisons. It tests the local arithmetic of the argument.
+The existence of a connected family at every interpolation time
+is proved in Section~\ref{bx:reserve}.
+
+The program \texttt{verify\_stars.py} replays paths restricted to
+three stars on three examples with three layers, for each of the 177
+choices of the star centres. For 47 Latin squares of orders two to nine,
+\texttt{verify\_latin\_distance.py} replays the paths for the shift and
+for all 919 transpositions of symbols. It finds the lengths of
+Corollary~\ref{bx:latinshift} and no entry outside the one-unit window.
+The example with grouped edges is replayed by
+\texttt{verify\_edge\_order.py} for \(K=3,4,5,8,16,33\), with the
+lengths of Proposition~\ref{bx:groupcost}. Relabellings are
+tested in \texttt{latin\_all.py}, on \(2\,488\) cases, and in
+\texttt{latin\_graph.py}, on \(4\,360\) cases with several layer
+graphs. Both cover orders two to six, and all cases agree with the
+formulas of Section~\ref{bx:costs}.
+There are two further tests.
+\begin{verbatim}
+python3 -I -B latin_floor.py
+python3 -I -B latin_tree.py
+\end{verbatim}
+The first replays \(118\,120\) moves on \(5\,984\) pairs.
+The second tests two cost assignments for each labelled tree
+on two through six symbols, \(2\,882\) instances in all.
+The value three occurs in a cell in these floor tests. The proofs
+requiring only a floor do not imply the two-sided window.
+
+\paragraph{Formal verification.}
+The folder \texttt{files/lean} holds three Lean~4.35.0
+checks, each with a script \texttt{check.sh} that verifies source
+digests, pins the compiler version, compiles with
+\texttt{-DwarningAsError=true} and accepts only the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+No library beyond the Lean core is imported, and no max-flow theorem
+is assumed. Run, from that folder,
+\begin{verbatim}
+sh split-v9/check.sh
+sh latin-v1/check.sh
+sh controls/check.sh
+\end{verbatim}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+File & SHA-256 (first 16 hex digits)\\
+\midrule
+\texttt{split-v9/CommonSplit.lean} & \texttt{6d6edad0f474b604}\\
+\texttt{latin-v1/OddLatin.lean.inc} & \texttt{af28e27d6ba5f5a6}\\
+\texttt{controls/Boundary.lean} & \texttt{393fd1859f6b9cda}\\
+\texttt{controls/Reject.lean} & \texttt{5e78d8bfdfc4f947}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full digests are in each folder's \texttt{sources.sha256}.
+The file \texttt{record.txt} in the same folder is the saved output of
+one run. In that run only \texttt{controls/check.sh} was executed in
+full. It joins \texttt{CommonSplit.lean} and \texttt{OddLatin.lean.inc}
+into one file and compiles it, so it covers both. For
+\texttt{split-v9} and \texttt{latin-v1} that run only compared the files
+with their digest lists, and \texttt{PASS} there means no more than that.
+The scripts \texttt{split-v9/check.sh} and \texttt{latin-v1/check.sh}
+were executed in an earlier run with the same files. Its output is
+\texttt{record-scripts.txt}, where the two folders are called
+\texttt{tree} and \texttt{latin}. All these steps succeeded. The published
+files agree with the digest lists. The outputs name the files that were
+checked but not their digests, so by themselves they do not prove which
+contents were compiled. The section on \texttt{controls} lists the 38 audited declarations
+of \texttt{CommonSplit.lean} and \texttt{OddLatin.lean.inc}, the three declarations of
+\texttt{Boundary.lean}, and the three rejected false statements of
+\texttt{Reject.lean}. It reports \texttt{AGREEMENT-BOUNDARIES-PASSED}.
+
+\emph{Definitions.} In the namespace \texttt{Hopper.Split} a table is a
+function from layers to integer matrices, \(\texttt{Fin }K\to
+(\texttt{Fin }I\times\texttt{Fin }J\to\mathbf Z)\). The layer index
+comes first. \texttt{SameLines u v} says that every row sum and every
+column sum within each layer, and every sum across the layers, agree.
+\texttt{Window u v x} says \texttt{SameLines x u} and
+\(\min(u,v)-1\leq x\leq\max(u,v)+1\) at every cell, as
+in~\eqref{bx:buffer}. For a relation \(g\) on layers,
+\texttt{Basic g x y} says that for two distinct layers \(i,j\) with
+\(g\,i\,j\), layer \(i\) changes by a unit rectangle
+\((e_a-e_b)(e_c-e_d)^{\mathsf T}\) with \(a\ne b\) and \(c\ne d\). The
+sum of layers \(i\) and \(j\) is unchanged, so layer \(j\) changes by
+the negative rectangle, and all other layers are unchanged.
+\texttt{Path ok step u v} is a finite chain of steps in which every
+table, endpoints included, satisfies \texttt{ok}. \texttt{Connected g}
+says that every proper nonempty set of layers has a \(g\)-edge leaving
+it.
+
+\emph{What is proved.}
+\begin{itemize}
+\item \texttt{graph\_iff}: for \(I,J\geq2\), \(K\geq1\) and a symmetric
+relation \(g\), \texttt{Connected g} holds if and only if every two
+integer tables \(u,v\) with \texttt{SameLines u v} are joined by a
+\texttt{Path} of \texttt{Basic g} steps inside \texttt{Window u v}.
+This is Theorem~\ref{bx:main}, both directions. The necessity proof
+uses the zero table and a signed rectangle transfer; the text above
+uses the nonnegative parts of a basic move instead.
+\item \texttt{relaxed\_markov}: for \(I,J,K\geq1\) and nonnegative
+\(u,v\) with \texttt{SameLines u v}, a path of basic moves on arbitrary
+layer pairs joins them through tables with the same line sums and all
+entries at least \(-1\). This is the affirmative answer to
+Problem~5.1 of~\cite{bx:adp} and to Conjecture~14 of~\cite{bx:yb}, in
+the formulation discussed in the introduction. The
+repository~\cite{bx:sato} gave this answer first.
+\item \texttt{odd\_failure}, \texttt{positive\_failure},
+\texttt{strict\_failure} (in \texttt{OddLatin.lean.inc}): for odd
+\(n\geq3\), \(q\geq1\) and \(c\geq0\), the table \texttt{square} with value \(c+nq-q\) on the
+cyclic Latin square \(t=r+s\bmod n\) and \(-q\) elsewhere has every
+line sum \(c\). No path of basic moves, for any layer relation, joins it
+to an ordinary nonnegative table of the same line sums through tables
+with entries at least \(-q\). For \(c=n\) the comparator is the all-ones
+table. For any order \(n\geq2\) with a supplied intercalate-free Latin
+square and any \(c\geq n\), the comparator is strictly positive. These
+are the \(n\times n\times n\) cases of Observation~\ref{bx:allrelaxed}.
+\item \texttt{Boundary.lean}: on \(2\times2\times2\) tables with no
+allowed layer pair the universal path property fails, deduced from
+\texttt{graph\_iff}. On \(3\times3\times3\) tables the all-ones table
+is not joined to every table of its relaxed fibre with floor \(-1\).
+\texttt{Reject.lean} states three false claims about the order-three
+example and an edge relation; Lean rejects all three.
+\end{itemize}
+
+\emph{What is not formalized.} Proposition~\ref{bx:direct}, the
+distance bounds of Proposition~\ref{bx:distance}, the ideal identity
+\(\mathfrak b:m=I_A\), Proposition~\ref{bx:minimal} and the bound
+\(2D+2qN\), Corollary~\ref{bx:rank}, Proposition~\ref{bx:ranktwo},
+Theorem~\ref{bx:tworestricted}, Lemma~\ref{bx:asymmetric},
+Theorem~\ref{bx:rankthree}, the cardinality and distance results in
+Sections~\ref{bx:reserve} and~\ref{bx:costs},
+Proposition~\ref{bx:agree}, the
+class projection to rectangular shapes, the component count and the
+even orders in Observation~\ref{bx:allrelaxed} rest on the written
+proofs in this paper. The opening comment of \texttt{CommonSplit.lean}
+describes only the beginning of that file.
+
+\paragraph{Status.}
+The arguments are presented for independent review.
+No claim of publication priority is made.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{bx:aw}
+J.~Allsop and I.~M.~Wanless,
+\emph{Latin squares without proper subsquares},
+\href{https://arxiv.org/abs/2310.01923}{arXiv:2310.01923},
+especially the historical account on page~2.
+
+\bibitem{bx:thesis}
+F.~Almendra Hern\'andez,
+\emph{Markov bases: their complexity and applications to network analysis},
+\href{https://escholarship.org/uc/item/2pq6k753}{Ph.D. dissertation},
+University of California, Davis, 2025.
+
+\bibitem{bx:adp}
+F.~Almendra-Hern\'andez, J.~A.~De Loera and S.~Petrovi\'c,
+\emph{Markov bases: a 25 year update},
+J. Amer. Statist. Assoc. \textbf{119} (2024), 1671--1686.
+\href{https://doi.org/10.1080/01621459.2024.2310181}{Journal version}.
+Numbering follows \href{https://arxiv.org/abs/2306.06270v3}{arXiv:2306.06270v3}.
+
+\bibitem{bx:bb}
+F.~Bunea and J.~Besag,
+\emph{MCMC in \(I\times J\times K\) contingency tables},
+Fields Inst. Commun. \textbf{26} (2000), 25--36.
+\href{https://sites.stat.washington.edu/NRCSE/pdf/trs37_mcmc.pdf}{Technical report}.
+
+\bibitem{bx:jm}
+M.~T.~Jacobson and P.~Matthews,
+\emph{Generating uniformly distributed random Latin squares},
+J. Combin. Des. \textbf{4} (1996), 405--437.
+
+\bibitem{bx:lee}
+S.~Lee, \emph{Markov chain Monte Carlo and exact conditional tests
+with three-way contingency tables},
+\href{https://hdl.handle.net/10945/59705}{Master's thesis},
+Naval Postgraduate School, 2018.
+
+\bibitem{bx:sato}
+satoof2, \emph{Connecting three-way contingency tables via basic moves
+with \(-1\) cell relaxation}, paper and Lean files, first version
+9 December 2026, read at commit ace3e5d of 11 December 2026 (UTC).
+\url{https://github.com/satoof2/minus-one-connectivity}.
+
+\bibitem{bx:yb}
+R.~Yoshida and D.~Barnhill,
+\emph{Connecting tables with allowing negative cell counts},
+J. Stat. Theory Pract. \textbf{18} (2024), article 28.
+\href{https://doi.org/10.1007/s42519-024-00381-8}{Journal version}.
+Numbering follows \href{https://arxiv.org/abs/2205.07167v2}{arXiv:2205.07167v2}.
+\end{thebibliography}
+
+\end{document}

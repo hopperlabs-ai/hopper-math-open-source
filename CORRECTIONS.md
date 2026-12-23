@@ -22,6 +22,8 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-23 · Second edition of M026.** The first edition did not say that its main bound was already public. For nonnegative three-way tables of every shape, satoof2 gave the bound of one negative unit first (github.com/satoof2/minus-one-connectivity, 9 December 2026, with a Lean proof), and with it the answers to Problem 5.1 of arXiv:2306.06270 and Conjecture 14 of arXiv:2205.07167. The paper credits this in the abstract, the introduction and the section on formal verification, and says which parts follow from it. No theorem or proof changed. [Second edition, with its programs and Lean files](releases/2026-12-23/v4/).
+
 **2026-12-23 · Fourteen more new papers, first editions.** [X36, X37, X38, X39, X41, X43, X44, X46, X47, X48, X50, X51, X53 and X55](releases/2026-12-23/v3/), with their programs. Each names our earlier working papers on the same ground. X50 is conditional and says on what. The first draft of X41 called one case new that follows from a theorem of Koike (2004); the paper credits it.
 
 **2026-12-23 · Second editions of eleven working papers.** [What changed in each](releases/2026-12-23/v2/). The first editions stay as they are.
