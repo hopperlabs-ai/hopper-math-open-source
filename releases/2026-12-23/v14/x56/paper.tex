@@ -1,0 +1,979 @@
+% Shared preamble for the HopperLabs research papers of 22 December 2026.
+% Same layout as "A question of Gowers on union-closed families" (version 1).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in,top=.9in,bottom=.85in]{geometry}
+\usepackage{amssymb,booktabs,microtype,array,graphicx,float,alltt}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\emergencystretch=2em
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\SU}{SU}
+\newcommand{\draftline}{Preprint, first edition, 22 December 2026. Read in full by AI readers (Claude). Human readers are welcome.}
+\newcommand{\hopperauthor}{\author{Eric Garthoffner}\address{HopperLabs}\urladdr{https://hopperlabs.ai}\date{\draftline}}
+
+\hypersetup{pdftitle={The degrees of local invariants that detect an irreducibly balanced qubit state},pdfauthor={Eric Garthoffner}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\OO}{\mathrm{O}}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\Oo}{\mathcal O}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\bp}{\bar p}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diff}{\operatorname{diff}}
+
+\title{The degrees of local invariants that detect an irreducibly balanced qubit state}
+\hopperauthor
+
+\begin{document}
+\begin{abstract}
+A set of binary words of length $d$ is irreducibly balanced if its sign vectors satisfy a linear relation with positive coefficients and no proper subset does. We ask in which degrees a polynomial invariant of $\SL(2,\C)^d$ can be nonzero on a $d$-qubit state supported on such a set. The degrees are known to be multiples of the sum $m$ of the coefficients, taken as coprime integers. We prove that every multiple $km$ with $k\ge2$ occurs, except for two opposite words on an odd number of sites, where only even $k$ occur. The degree $m$ occurs if $d$ or $m/2$ is even. If both are odd it can fail, and it does, for some words, for every odd $d\ge5$. One example answers negatively a question of Johansson, Ericsson, Singh, Sj\"oqvist and Williamson on topological phases, the phase factors that local unitary operations of determinant one can give a state.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $d\ge2$. The group $G=\SL_2(\C)^d$ acts on the space $(\C^2)^{\otimes d}$ of $d$-qubit states, one factor on each site. The sites are not permuted. In this paper an \emph{invariant} is a homogeneous polynomial $F$ on this space with $F(g\psi)=F(\psi)$ for all $g\in G$. Absolute values of such invariants are used as measures of entanglement \cite{OS,LT,DO}. We say that $F$ \emph{detects} a state $\psi$ if $F(\psi)\ne0$, and we ask: in which degrees is there an invariant that detects a given state? States that are detected in some positive degree are called semistable. There are good criteria for semistability, but the degrees are hard to determine even for simple states. The question makes sense for every reductive group. For forms and for tensors with three factors the set of these degrees was studied by B\"urgisser and Ikenmeyer \cite{BI}, who call it the degree monoid.
+
+We answer the question for the simplest sparse states. Let $e_0,e_1$ be the standard basis of $\C^2$. A word $a=a_1a_2\dots a_d\in\{0,1\}^d$ gives the basis vector $\ket a$, the tensor product of the vectors $e_{a_i}$ for $i=1,\dots,d$, and the sign vector with the entries $(-1)^{a_i}$.
+
+\begin{definition}[{\cite[Definition III.2]{OS}}]\label{def:ib}
+A finite nonempty set $\WW$ of words is \emph{irreducibly balanced} if there are positive integers $w_a$, $a\in\WW$, with
+\begin{equation}\label{balance}
+        \sum_{a\in\WW}w_a(-1)^{a_i}=0\qquad(i=1,\dots,d)
+\end{equation}
+and no nonempty proper subset of $\WW$ has this property. A state is irreducibly balanced if it has the form $\psi=\sum_{a\in\WW}\psi_a\ket a$ with such a set $\WW$ and all $\psi_a\ne0$.
+\end{definition}
+
+In that case the relation \eqref{balance} is unique up to a factor (Lemma~\ref{line}). We normalize it by $\gcd(w_a)=1$ and call the $w_a$ the \emph{weights} of $\WW$. Their sum is even, because each site splits it into two equal parts, and we write
+\[
+        m=\sum_{a\in\WW}w_a=2q .
+\]
+Let $\KK(\psi)$ be the set of integers $k\ge1$ such that some invariant of degree $km$ detects $\psi$.
+
+\subsection{Results}
+
+\begin{theorem}\label{main}
+Let $\psi$ be an irreducibly balanced state on $d\ge2$ sites with set of words $\WW$ and weights of sum $m=2q$.
+\begin{enumerate}
+\item[(a)] Every invariant whose degree is not a multiple of $m$ vanishes at $\psi$, and $\KK(\psi)$ depends only on $\WW$.
+\item[(b)] If $q>1$, then $\KK(\psi)$ contains every $k\ge2$.
+\item[(c)] If $d$ or $q$ is even, then $\KK(\psi)$ consists of all $k\ge1$.
+\item[(d)] If $q=1$, then $\WW$ consists of two opposite words. If moreover $d$ is odd, then $\KK(\psi)$ consists of the even positive integers.
+\end{enumerate}
+\end{theorem}
+
+So $\KK(\psi)$ is known except for the question whether $1\in\KK(\psi)$ when $d$ and $q>1$ are both odd. Then both answers occur. Write $0^n$ and $1^n$ for constant words.
+
+\begin{theorem}\label{one}
+The following sets are irreducibly balanced with the given weights.
+\begin{enumerate}
+\item[(a)] For odd $d\ge5$, the words $0^d$, $111\,0^{d-3}$, $011\,1^{d-3}$, $101\,1^{d-3}$, $110\,1^{d-3}$ with weights $2,1,1,1,1$. Here $m=6$, and every invariant of degree $6$ vanishes on the state.
+\item[(b)] On five sites, the words $11111$, $10000$, $01000$, $00110$, $00101$, $00011$ with weights $3,2,2,1,1,1$. Here $m=10$, and every invariant of degree $10$ vanishes on the state.
+\item[(c)] For odd $\ell\ge5$ and $d=\ell+2$, the words $11\,1^\ell$, $10\,0^\ell$, $01\,0^\ell$ and $00\,u_i$ for $1\le i\le\ell$, where $u_i$ is $1^\ell$ with the $i$th letter replaced by $0$. The weights are $\ell$, $\ell-1$, $\ell-1$ and $1,\dots,1$. Here $m=2(2\ell-1)$, and some invariant of degree $m$ detects the state.
+\end{enumerate}
+In \textup{(a)} and \textup{(b)} we have $\KK(\psi)=\{2,3,4,\dots\}$. In \textup{(c)} $\KK(\psi)$ consists of all positive integers.
+\end{theorem}
+
+\subsection{Consequences}
+Let $\C^{\WW}$ be the space of all states $\sum_{a\in\WW}\psi_a\ket a$, where the $\psi_a$ may vanish, and put $\pi(\psi)=\prod_a\psi_a^{w_a}$.
+
+\begin{corollary}\label{curve}
+The restrictions of all invariants to $\C^{\WW}$ form the algebra spanned by $1$ and the powers $\pi^k$ with $k\in\KK(\psi)$. So the image of $\C^{\WW}$ in the quotient of $(\C^2)^{\otimes d}$ by $G$ is a line with coordinate $\pi$ if $1\in\KK(\psi)$, the cuspidal cubic $y^2=x^3$ with $x=\pi^2$, $y=\pi^3$ if $q>1$ and $1\notin\KK(\psi)$, and a line with coordinate $\pi^2$ if $q=1$ and $d$ is odd.
+\end{corollary}
+
+\begin{corollary}\label{phases}
+Let $q>1$. The complex numbers $c$ with $g\psi=c\psi$ for some $g\in G$ are exactly the $m$-th roots of unity. The same holds with $\SU(2)^d$ in place of $G$.
+\end{corollary}
+
+If $e^{i\chi}\psi$ can be reached from $\psi$ by local determinant-one unitaries and only finitely many $\chi$ modulo $2\pi$ occur, these $\chi$ are called \emph{topological phases} of $\psi$ \cite{JES}. By Corollary~\ref{phases} the smallest positive one is $2\pi/m$ if $q>1$. The state in Theorem~\ref{one}(b) with all amplitudes equal is the five-qubit example (24) of \cite{JES}. Its smallest phase is $\pi/5=2\pi/10$. In \cite[Section VII, question (1)]{JES} it is asked whether every state with smallest phase $2\pi/n$, where $2\pi/n$ is not a multiple of any other value of the smallest phase, is detected by some generator of degree $n$ of the algebra of invariants. In \cite[Section VI]{JES} it is noted that this is true for up to five qubits. Theorem~\ref{one}(b) shows that the answer is no, already for five qubits. By part (a), the state $\ket{00000}+\ket{11100}+\ket{01111}+\ket{10111}+\ket{11011}$ is another counterexample, with $n=6$. Up to an exchange of the letters at all sites, a permutation of the sites and the choice of the amplitudes, this is the state $\Psi_5$ in the list of maximally entangled five-qubit states of Osterloh and Siewert \cite[(25)]{OSa}. What is proved here about it is that no invariant of degree $6$ detects it, and that it belongs to a family with this property for every odd $d\ge5$. Details are in Section~\ref{sec:cons}.
+
+\subsection{What was known}
+Irreducibly balanced states were introduced by Osterloh and Siewert \cite{OS}, who proved that each of them is detected by some invariant \cite[Theorem III.6]{OS} and that they have at most $d+1$ words \cite[Theorem III.2]{OS}. Four years earlier the same authors had listed five-qubit states with $2$, $4$, $5$ and $6$ words \cite[(23)--(26)]{OSa}. These are irreducibly balanced with $m=2,4,6,8$, and they are the first, second, fourth and seventh row of Table~\ref{tab} below. A table in \cite[Section IV]{OSa} gives the values on them of four invariants of degrees $8$, $12$, $12$, $12$, and it is remarked there that the number of words of such a state is related to the degree of the invariants that detect it. In \cite[Section III.A]{OS} this is put as follows: the degree of the invariant must fit with the length of the balanced parts of the state. The exact statement is part (a) of Theorem~\ref{main}. It is due to Johansson, Ericsson, Sj\"oqvist and Osterloh. In \cite[Section IV.C]{JEO} they show that an invariant that detects such a state has degree $hm$ for an integer $h\ge1$ and that it restricts to a multiple of $\pi^h$. They do not say which $h$ occur, and this is the question treated here. The phases $2\pi/m$ coming from diagonal unitaries are in \cite[Section V.B]{JES}. The smallest phases that occur for up to seven qubits are listed in \cite[Table I]{JES}, and the weights in \cite[Section VIII]{JES}.
+
+The dimensions of the spaces of invariants of five qubits were found by Luque and Thibon \cite{LT}, and \cite{DO} describes the invariants of degree at most $12$. For any number $d$ of qubits, Garsia, Musiker, Wallach and Xin \cite[Theorem 1.1]{GMWX} express the Hilbert series of the algebra of invariants through Kronecker products of characters of symmetric groups. They relate it to the system of equations for nonnegative integer weights on the vertices of the $d$-dimensional cube with equal sums on opposite faces \cite[Theorem 1.2]{GMWX}. The solutions of this system are the balanced lists of Section~\ref{sec:prelim}. These results count the invariants of each degree. They do not say which invariants vanish at a given state. For forms and three-factor tensors, \cite[Theorems 3.4 and 5.3]{BI} determine the group generated by the degree monoid, but not the monoid. Corollary~\ref{phases} is the analogue here. A related fact in another setting is Yeliussizov's theorem \cite{Y} that Rota's basis conjecture holds after passing to some multiple. Evaluations of invariants of small degree at unit tensors are studied in \cite{BI,AY} and lead to problems of Alon--Tarsi type.
+
+In December 2026 we searched for earlier statements on which multiples occur: the arXiv listings for ``irreducibly balanced'' and for polynomial invariants of qubits, the titles of the papers that cite \cite{OS,JES,JEO,J,BI}, and Zenodo, GitHub, hexagonmath.org and rstation.ai. A second search, for the states and for the balanced lists under other names, led to \cite{OSa} and \cite{GMWX}. Apart from our own earlier working paper named at the end of the next subsection, we have not found the statements of Theorems~\ref{main}(b)--(d) and \ref{one} in the literature. The states in Theorem~\ref{one}(a) for $d=5$ and in Theorem~\ref{one}(b) are in print, as said above. In the sources we read, other than that working paper, the vanishing of the invariants of degree $m$ on them is not stated.
+
+\subsection{What this paper does not show}
+We say nothing about states whose words satisfy more than one relation. For these a nonzero value of an invariant can depend on the amplitudes: all invariants vanish on $\ket{000}+\ket{011}+\ket{100}+\ket{111}$, which is a product state, but Cayley's hyperdeterminant is not zero for general amplitudes on the same four words. We do not treat qudits or invariants under permutations of the sites. We do not know in general when $1\in\KK(\psi)$ for odd $d$ and odd $q>1$. The theorems are about vanishing and nonvanishing. They say nothing about the size of an invariant or the cost of computing it.
+
+Some of the results of this paper are in an earlier working paper of ours, \href{https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/releases/2026-12-21/v2/x18}{X18} (section ``A separate invariant-degree test on binary supports''), public since 21 December 2026. It proves that the degree $2m$ always occurs, that the degree $m$ occurs if $d$ is even, and that no invariant of degree $6$ detects the state with $d=5$ in Theorem~\ref{one}(a). The proof of Proposition~\ref{double} in Section~\ref{sec:two} is taken from there. The state itself is from the literature \cite{OSa}. The proof of Theorem~\ref{one}(a) for all odd $d$ was written for the present paper. Two other working papers of ours of the same date are related. \href{https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/releases/2026-12-21/v2/x17}{X17} (Section~1) shows that the degree $m$ occurs, whatever the parities of $d$ and $q$, if one weight differs from all the others and the words are distinguished by a set of sites each of which has a second site with the same letters in all words. For these states it also has the statement of Corollary~\ref{phases}. The sets in Theorem~\ref{one} do not satisfy this condition. The bound of Lemma~\ref{hadamard} is in \href{https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/releases/2026-12-21/v2/x19}{X19} (Section~2, after Proposition~2.1), stated for the denominators of the vertices of the polytope of balanced weights.
+
+\subsection{Idea of the proof}
+By part (a) of Theorem~\ref{main} we may take all amplitudes equal to one, and an invariant of degree $km$ detects the state if and only if a sum over the orderings of a list of $km$ words is nonzero. For $k=1$ and even $d$ or $q$, and for $k=2$, we write down products of small invariant forms for which all terms of this sum have the same sign, or for which the sum is odd after a normalization.
+
+Since every $k\ge2$ is a sum of numbers $2$ and $3$, the main point is $k=3$ for odd $d$ and $q$. We assume that all invariants of degree $3m$ vanish at $\psi$. Inserting the matrix $\operatorname{diag}(1,-1)$ at one position and one site into an invariant form of degree $m$ gives a matrix-valued covariant of degree $m$, that is, a polynomial map from states to $2\times2$ matrices that commutes with the action of $G$, where $G$ acts on the matrices through conjugation by its factor at that site. Two such covariants can be substituted into a third form, which gives an invariant of degree $3m$. So all sums with two insertions vanish. In terms of the probability law that gives the word $a$ the weight $w_a/m$, this is a system of linear equations between conditional expectations of the signs $(-1)^{a_i}$. Replacing a determinant factor by another one and summing over a position gives more equations of this kind, still with only two insertions. In the end they force two signs to be independent. This is impossible for odd $q$.
+
+\section{Words, forms and the easy cases}\label{sec:prelim}
+
+\subsection{Weights}
+For a site $i$ let $Y_i(a)=a_i\in\{0,1\}$ and $X_i=(-1)^{Y_i}=1-2Y_i$. These are functions on $\WW$. For a function $f$ on $\WW$ and $v\in\R^{\WW}$ write $f\cdot v=\sum_af(a)v_a$. A \emph{relation} is a vector $v$ with $X_i\cdot v=0$ for all $i$. Put $s=\abs{\WW}$.
+
+\begin{lemma}\label{line}
+Let $\WW$ be irreducibly balanced.
+\begin{enumerate}
+\item[(a)] The relations form a line. It is spanned by a unique vector $w$ of positive integers with greatest common divisor $1$, and every integer relation is an integer multiple of $w$. Moreover $s\le d+1$.
+\item[(b)] If $\one\cdot v=0$ and $Y_i\cdot v=0$ for all $i$, then $v=0$. Equivalently, the functions $\one,X_1,\dots,X_d$ span the space of all functions on $\WW$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $v$ be a relation that is not a multiple of the positive relation $w$ in \eqref{balance}. Then for a suitable real $\lambda$ the vector $w-\lambda v$ has nonnegative entries, at least one zero entry, and is not zero. The set of nonnegative relations supported on its support is defined over $\Q$, so there is also one with positive integer entries on this support. This contradicts irreducibility. So the relations form a line, which contains a positive integer vector, hence a primitive one. If $\lambda w$ is an integer vector, then $\lambda$ is an integer by B\'ezout. The sign vectors have rank $s-1$, so $s-1\le d$. In (b), $v$ is a relation, so $v=\lambda w$, and $0=\one\cdot v=\lambda m$. The second statement is the dual one.
+\end{proof}
+
+The rank $s-1$ of the sign vectors and the bound $s\le d+1$ in part (a) are due to Osterloh and Siewert \cite[Theorem III.2 and the remarks after its proof]{OS}.
+
+\begin{lemma}\label{monomial}
+Let $F$ be an invariant of degree $n$. If $n=km$ with an integer $k$, then the restriction of $F$ to $\C^{\WW}$ is $c\,\pi^k$ with a constant $c$. If $n$ is not a multiple of $m$, the restriction is zero.
+\end{lemma}
+\begin{proof}
+The matrix $\operatorname{diag}(\lambda,\lambda^{-1})$ at site $i$ multiplies $\psi_a$ by $\lambda^{X_i(a)}$. So a monomial $\prod\psi_a^{n_a}$ that occurs in the restriction satisfies $X_i\cdot(n_a)=0$ for all $i$. By Lemma~\ref{line}, $(n_a)=kw$ with an integer $k$, and $n=km$.
+\end{proof}
+
+This argument is from \cite[Section IV.C]{JEO}. It proves Theorem~\ref{main}(a). From now on $\psi=\sum_{a\in\WW}\ket a$ has all amplitudes equal to one, and we write $\KK$ for $\KK(\psi)$. A product of invariants is an invariant, so $\KK$ is closed under addition. If $2,3\in\KK$, then $\KK$ contains every $k\ge2$.
+
+\subsection{Forms and orderings}
+Let $B$ be a set of sites. We use $n$-linear forms on $(\C^2)^{\otimes B}$ and call the numbers $1,\dots,n$ \emph{positions}. A form is \emph{invariant} if it does not change when the same $g\in\SL_2(\C)^B$ is applied to all arguments. Such a form is determined by its values on words. Using diagonal matrices as above, the value on a list of words is zero unless the list is \emph{balanced}, which means that at every site of $B$ it has as many letters $0$ as letters $1$. The multiplicities of the words in a balanced list are a solution of the system of equations studied in \cite{GMWX}. If $B$ and $B'$ are disjoint, the product of an $n$-linear form on $(\C^2)^{\otimes B}$ and one on $(\C^2)^{\otimes B'}$ is an $n$-linear form on $(\C^2)^{\otimes(B\cup B')}$. Its value on a list of words is the product of the two values.
+
+An $n$-linear invariant form $\Phi$ on $(\C^2)^{\otimes d}$ gives the invariant $F(\varphi)=\Phi(\varphi,\dots,\varphi)$ of degree $n$. Let $\Oo_k$ be the set of \emph{orderings} of the list $kw$, that is, of maps $\sigma\colon\{1,\dots,km\}\to\WW$ that take each value $a$ exactly $kw_a$ times, and write $\Phi(\sigma)$ for the value of $\Phi$ on $\ket{\sigma(1)},\dots,\ket{\sigma(km)}$. For $n=km$ we get, by Lemma~\ref{line},
+\begin{equation}\label{sum}
+           F(\psi)=\sum_{\sigma\in\Oo_k}\Phi(\sigma).
+\end{equation}
+We write $\Oo=\Oo_1$. Conversely every invariant $F$ of degree $n$ has a \emph{polarization}. This is the symmetric $n$-linear invariant form $\Phi$ with $F(\varphi)=\Phi(\varphi,\dots,\varphi)$; its value $\Phi(\varphi_1,\dots,\varphi_n)$ is $1/n!$ times the coefficient of $t_1t_2\cdots t_n$ in $F(t_1\varphi_1+\dots+t_n\varphi_n)$. Its value on a list in which the word $b$ occurs $n_b$ times is
+\begin{equation}\label{polar}
+   \Bigl[\prod_b\varphi_b^{n_b}\Bigr]F\cdot\frac{\prod_bn_b!}{n!},
+\end{equation}
+where $[\,\cdot\,]F$ denotes the coefficient of a monomial.
+
+\subsection{Three forms}\label{forms}
+Let $\varepsilon$ be the alternating form on $\C^2$ with $\varepsilon(e_0,e_1)=1$. It is invariant under $\SL_2(\C)$.
+
+\emph{Determinants.} For two sites and $f\ge0$ let $D_f$ be the polarization of $\det^f$, where $\det\varphi=\varphi_{00}\varphi_{11}-\varphi_{01}\varphi_{10}$. A balanced list of $2f$ words on two sites contains the words $00,01,10,11$ with multiplicities $f-b,b,b,f-b$ for some $b$. By \eqref{polar} the value of $D_f$ on it is
+\begin{equation}\label{D}
+   (-1)^b\binom fb\,\frac{(f-b)!^2\,b!^2}{(2f)!}=\frac{(-1)^b}{\binom{2f}f\binom fb}\ne0 .
+\end{equation}
+
+\emph{Cross pairings.} For one site and two disjoint ordered groups of $f$ positions each, let $P_f$ be the average over all bijections from the first group to the second of the products of $\varepsilon(\mbox{first},\mbox{second})$ over the $f$ pairs. If a balanced list has $b$ letters $1$ in the first group, then exactly $b!(f-b)!$ bijections pair opposite letters only, and each gives the sign $(-1)^b$. So the value is
+\begin{equation}\label{P}
+                       (-1)^b/\tbinom fb\ne0 .
+\end{equation}
+
+\emph{The discriminant.} On three sites consider the words $p_1,\dots,p_4=000,011,101,110$ and their opposites $\bp_j$. Let $x_j$ and $y_j$ be the coordinates belonging to $p_j$ and $\bp_j$, and put $z_j=x_jy_j$. Cayley's hyperdeterminant is
+\begin{equation}\label{Delta}
+  \Delta=\Lambda+4x_1x_2x_3x_4+4y_1y_2y_3y_4,\qquad
+  \Lambda=\sum_jz_j^2-2\sum_{i<j}z_iz_j ,
+\end{equation}
+see \cite[Chapter 14, Proposition 1.7]{GKZ} and \cite[Example 5.6]{Ott}. It is the discriminant of the binary quadratic form $\det(\lambda M_0+\mu M_1)$, where $M_0$ and $M_1$ are the $2\times2$ matrices of the coordinates whose first letter is $0$ and $1$. The groups at the second and third site do not change this determinant, and the group at the first site acts on $(\lambda,\mu)$ by substitutions of determinant one. So $\Delta$ is invariant.
+
+\subsection{The easy cases}
+
+\begin{lemma}\label{parity}
+Let $d$ be odd, let $\WW$ be any finite set of words, and let $n_a$, $a\in\WW$, be positive integers with $X_i\cdot n=0$ for all $i$ and with sum $2Q$, where $Q$ is even. Suppose that
+\begin{equation}\label{binrel}
+      \sum_{i\in R}Y_i\equiv\lambda\pmod2\quad\mbox{on }\WW
+\end{equation}
+for a nonempty set $R$ of sites and a constant $\lambda$. Then there is an invariant $2Q$-linear form for which the sum of the values over all orderings of the list $n$ is nonzero.
+\end{lemma}
+\begin{proof}
+Divide the $2Q$ positions into two groups of $Q$ positions. For an ordering let $b_i$ be the number of letters $1$ at site $i$ in the first group. Summing \eqref{binrel} over the first group gives $\sum_{i\in R}b_i\equiv\lambda Q\equiv0$ modulo $2$.
+
+If $\abs R$ is odd, take the cross pairing $P_Q$ at each site of $R$ and pair the other sites, whose number is even, by $D_Q$ on all $2Q$ positions. The value of each factor $D_Q$ is the same for all orderings. The product of the signs $(-1)^{b_i}$ from \eqref{P} is $1$. So all terms are nonzero and have the same sign.
+
+If $\abs R$ is even, choose $i\in R$ and $j\notin R$, which is possible because $d$ is odd. Take $P_Q$ at each site of $R\setminus\{i\}$. On the pair $i,j$ take the product of two forms $D_{Q/2}$, one for each group. Pair the other $d-\abs R-1$ sites by $D_Q$ on all positions. If the value on an ordering is not zero, then $b_i=Q/2$, so the cross pairings contribute the sign $(-1)^{Q/2}$. The two forms $D_{Q/2}$ contribute $(-1)^{b'+b''}$, where $b'+b''$ is the total number of words with letters $0,1$ at $i,j$. So all nonzero terms have the same sign. Such terms exist: if the list has the words $00,01,10,11$ at $i,j$ with multiplicities $Q-b,b,b,Q-b$, choose an integer $b'$ with $\max(0,b-Q/2)\le b'\le\min(b,Q/2)$ and put words with multiplicities $Q/2-b',b',b',Q/2-b'$ into the first group.
+\end{proof}
+
+\begin{proposition}\label{easy}
+Parts \textup{(c)} and \textup{(d)} of Theorem~\ref{main} hold.
+\end{proposition}
+\begin{proof}
+If $d$ is even, divide the sites into pairs and take the product of the forms $D_q$. By \eqref{D} all orderings in $\Oo$ give the same nonzero value, so $1\in\KK$.
+
+Let $d$ be odd and $q$ even. Consider the matrix with rows $\one,Y_1,\dots,Y_d$ and columns indexed by $\WW$. Its product with $w$ is $(2q,q,\dots,q)$, which is zero modulo $2$, and $w$ is not zero modulo $2$. So its rank over the field with two elements is less than $s\le d+1$, and there is a relation \eqref{binrel} with $R\ne\emptyset$. Lemma~\ref{parity} with $n=w$ gives $1\in\KK$.
+
+Let $q=1$. One word alone is not balanced, so there are two words $a,a'$ of weight $1$, and \eqref{balance} says that they are opposite. Let $d$ be odd. The matrix with $e_0\mapsto e_1$, $e_1\mapsto-e_0$ has determinant one. Applied at every site it maps $\psi_a\ket a+\psi_{a'}\ket{a'}$ to $\pm\psi_a\ket{a'}\pm\psi_{a'}\ket a$, and the product of the two signs is $(-1)^d=-1$, because the letters $1$ in $a$ and $a'$ together are $d$ in number. So it changes $\pi$ into $-\pi$. An invariant with restriction $c\,\pi^k$ and odd $k$ therefore has $c=0$. For $k=2$ take the polarization of $\Delta$ on three sites and pair the other $d-3$ sites by $D_2$. In the list $2w$ the pattern on the three sites is $x_j^2y_j^2$ for some $j$, which has coefficient $1$ in $\Delta$. So all orderings give the same nonzero value, and $2\in\KK$.
+\end{proof}
+
+It remains to prove Theorem~\ref{main}(b) for odd $d\ge3$ and odd $q\ge3$. This takes Sections~\ref{sec:two} to \ref{sec:end}.
+
+\section{The degree \texorpdfstring{$2m$}{2m}}\label{sec:two}
+
+\subsection{Three sites}
+Let $\theta_j\in\{1,-1\}^3$ be the sign vector of $p_j$, so $\theta_1=(1,1,1)$, $\theta_2=(1,-1,-1)$, $\theta_3=(-1,1,-1)$, $\theta_4=(-1,-1,1)$. The vectors $\theta_j$ span $\R^3$, and their only linear relation up to a factor is $\sum_j\theta_j=0$. The sign vector of $\bp_j$ is $-\theta_j$.
+
+Let $T$ be a set of three sites, which we call a \emph{triple}. For a balanced list let $n_j$ and $\bar n_j$ be the numbers of its words that restrict to $p_j$ and $\bp_j$ on $T$. Balance says $\sum_j(n_j-\bar n_j)\theta_j=0$, so $n_j-\bar n_j$ does not depend on $j$. This description of the balanced lists on three sites is also in \cite[Section 5.1]{GMWX}. If the number $n_j-\bar n_j$ is negative, we exchange the names of $p_j$ and $\bp_j$ for all $j$, and with them the names of the coordinates $x_j$ and $y_j$. This does not change $\Delta$. We put $\varsigma=-1$ if the names were exchanged and $\varsigma=1$ otherwise. In both cases the sign vector of $p_j$ is $\varsigma\theta_j$ and that of $\bp_j$ is $-\varsigma\theta_j$, and the number of letters $1$ in $p_j$ is even for $\varsigma=1$ and odd for $\varsigma=-1$. The vectors $\theta_j$ are not changed. The sign $\varsigma$ depends on the list and on $T$. It enters only in the proofs of Lemma~\ref{triple} and Corollary~\ref{cor:triple} and in the formula for the third moment before \eqref{third}. So for the list $w$ we can write
+\begin{equation}\label{counts}
+    n_j=r+c_j,\qquad\bar n_j=c_j,\qquad r,c_j\ge0,\qquad q=2r+c_1+c_2+c_3+c_4 .
+\end{equation}
+We call $T$ \emph{full} if all eight words on $T$ occur, that is, if all $c_j$ are positive.
+
+For $u\in\Z_{\ge0}^4$ put $\abs u=\sum u_j$ and let $o(u)$ be the number of odd entries. Let $v_2$ be the $2$-adic valuation.
+
+\begin{lemma}\label{val}
+Let $\abs u=2n$. Then $\lambda(u)=\prod_j\lfloor u_j/2\rfloor!\cdot[z^u]\Lambda^n/n!$ has $v_2(\lambda(u))=o(u)/2$. In particular $[z^u]\Lambda^n\ne0$.
+\end{lemma}
+\begin{proof}
+Expanding the power gives
+\[
+ \frac{[z^u]\Lambda^n}{n!}=\sum\ \prod_j\frac1{g_j!}\prod_{i<j}\frac{(-2)^{a_{ij}}}{a_{ij}!},\qquad 2g_j+\sum_{i\ne j}a_{ij}=u_j ,
+\]
+where $a_{ij}=a_{ji}\ge0$ and $g_j\ge0$ are integers. As $g_j\le\lfloor u_j/2\rfloor$, the numbers $\lfloor u_j/2\rfloor!/g_j!$ are integers. By Legendre's formula $a-v_2(a!)$ is the sum of the binary digits of $a$. It is positive for $a>0$, and for odd $a$ it is $1$ only if $a=1$. So the valuation of a term, after multiplication by $\prod\lfloor u_j/2\rfloor!$, is at least the number of pairs $i<j$ with $a_{ij}>0$. Every $j$ with $u_j$ odd belongs to a pair with $a_{ij}$ odd, so this number is at least $o(u)/2$. Equality for the valuation holds only if the pairs with $a_{ij}>0$ are $o(u)/2$ disjoint pairs that cover the odd entries, with $a_{ij}=1$. Then $g_j=\lfloor u_j/2\rfloor$ and the term is $(-2)^{o(u)/2}$. There are $1$, $1$ or $3$ such terms for $o(u)=0,2,4$. This is an odd number, so the sum has valuation exactly $o(u)/2$.
+\end{proof}
+
+For $r\ge0$, $c\in\Z_{\ge0}^4$ and $2n=\abs c+2r$ we obtain from \eqref{Delta} by choosing $\beta$ factors $4y_1y_2y_3y_4$, $r+\beta$ factors $4x_1x_2x_3x_4$ and $n-r-2\beta$ factors $\Lambda$
+\begin{equation}\label{coef}
+  \Bigl[\prod_jx_j^{r+c_j}y_j^{c_j}\Bigr]\Delta^n=\sum_{0\le\beta\le\min c_j}\frac{n!\,4^{r+2\beta}}{\beta!\,(r+\beta)!}\cdot\frac{[z^{c-\beta}]\Lambda^{n-r-2\beta}}{(n-r-2\beta)!},
+\end{equation}
+where $c-\beta$ is the vector with the entries $c_j-\beta$.
+
+\subsection{Two times the mass}
+
+\begin{proposition}\label{double}
+For every irreducibly balanced state $2\in\KK$.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{easy} let $d$ be odd. We use the list $2w$, whose sum is $2Q$ with $Q=2q$.
+
+\emph{Case 1: there is a relation \eqref{binrel} with $R\ne\emptyset$.} Lemma~\ref{parity} applies to $n=2w$.
+
+\emph{Case 2: some triple $T$ is not full.} The list $2w$ has the counts $2r+2c_j$, $2c_j$ on $T$, and some $c_j$ is zero. So only $\beta=0$ occurs in \eqref{coef} for $\Delta^q$, and the coefficient is a nonzero multiple of $[z^{2c}]\Lambda^{q-2r}$, which is not zero by Lemma~\ref{val}. Take the polarization of $\Delta^q$ on $T$ and the form $D_{2q}$ on pairs of the other sites. All orderings of $2w$ give the same nonzero value.
+
+\emph{Case 3: there is no relation \eqref{binrel} with $R\ne\emptyset$, and all triples are full.} Then $\one,Y_1,\dots,Y_d$ are linearly independent modulo $2$ as functions on $\WW$, so $d+1\le s$. By Lemma~\ref{line} $s=d+1$, and these functions are a basis of all functions on $\WW$ with values in the field $\Z/2$. As some triple is full, $s\ge8$ and $d\ge7$.
+
+Divide the $4q$ positions into two halves of $2q$ positions. Choose a site $\alpha$ and two perfect matchings $\omega,\omega'$ of the other $d-1$ sites. Take the cross pairing $P_{2q}$ between the halves at $\alpha$, the forms $D_q$ on the first half for the pairs in $\omega$, and the forms $D_q$ on the second half for the pairs in $\omega'$. Consider an ordering of $2w$ on which the product is not zero. The multiplicities of the words in the first half are $w+v$ and those in the second half $w-v$, with $\one\cdot v=0$ and $Y_i\cdot v=0$ for $i\ne\alpha$, because these sites are balanced in each half. In the first half the number of words with letters $0,1$ at a pair $i,j$ is $q-(Y_iY_j)\cdot(w+v)$, and in the second half it is $q-(Y_iY_j)\cdot(w-v)$. The number of letters $1$ at $\alpha$ in the first half is $q+Y_\alpha\cdot v$. By \eqref{D} and \eqref{P} the sign of the value is therefore a constant times
+\begin{equation}\label{sign}
+  (-1)^{\,v\cdot f},\qquad f=Y_\alpha+\sum_{ij\in\omega}Y_iY_j+\sum_{ij\in\omega'}Y_iY_j .
+\end{equation}
+If $f$ is, modulo $2$, a combination of $\one$ and the $Y_i$ with $i\ne\alpha$, then all nonzero terms have the same sign. The orderings with $v=0$ give nonzero terms, so then $2\in\KK$.
+
+Suppose there are four different sites $i,j,k,l$ such that $(Y_i+Y_j)(Y_k+Y_l)$, written modulo $2$ in the basis $\one,Y_1,\dots,Y_d$, has coefficient $1$ at some $Y_\alpha$ with $\alpha\notin\{i,j,k,l\}$. Let $\omega$ contain the pairs $ik$ and $jl$, let $\omega'$ contain $il$ and $jk$, and let the two matchings agree on the other $d-5$ sites. Then $f\equiv Y_\alpha+(Y_i+Y_j)(Y_k+Y_l)$ is a combination of $\one$ and the $Y_{i'}$ with $i'\ne\alpha$, and we are done.
+
+It remains to exclude that for all choices of $i,j,k,l$ there are $\lambda_0,\dots,\lambda_4\in\Z/2$ with
+\[
+ (Y_i+Y_j)(Y_k+Y_l)=\lambda_0+\lambda_1Y_i+\lambda_2Y_j+\lambda_3Y_k+\lambda_4Y_l .
+\]
+Consider words with $Y_k+Y_l=\lambda_1$. The terms with $Y_i$ cancel, and $\lambda_1Y_j=\lambda_0+\lambda_2Y_j+\lambda_3Y_k+\lambda_4(Y_k+\lambda_1)$. Since the triple $j,k,l$ is full, $Y_j$ and $Y_k$ take all four pairs of values here. So $\lambda_1=\lambda_2$, $\lambda_3=\lambda_4$, $\lambda_0=\lambda_1\lambda_3$, and
+\[
+       (Y_i+Y_j+\lambda_3)(Y_k+Y_l+\lambda_1)=0\quad\mbox{on }\WW .
+\]
+Fix $i,j$. The function $Y_i+Y_j$ divides $\WW$ into two nonempty classes. We have shown that for any two other sites $k,l$ the function $Y_k+Y_l$ is constant on at least one of them. It is not constant on both, since otherwise it would be a combination of $\one$ and $Y_i+Y_j$. Colour the pair $kl$ by the class on which $Y_k+Y_l$ is constant. If two edges of a triangle have the same colour, so has the third. Hence every triangle has only one colour, and all pairs $kl$ have the same colour. On the corresponding class of $\WW$, each word is determined by its letters at $i$ and at one other site $k$. Since the triple $i,j,k$ is full, there are exactly four words in this class, with all four pairs of letters at $i$ and $k$. The sum of the four values is $0$ modulo $2$ for $\one$ and for every $Y_{i'}$. This contradicts the fact that these functions span all functions.
+\end{proof}
+
+\section{Coefficients of powers of the discriminant}\label{sec:coef}
+
+Let $q\ge3$ be odd and $N=(q-1)/2$. A \emph{table} is a pair $(r,c)$ of an integer $r\ge0$ and a vector $c\in\Z_{\ge0}^4$ with
+\[
+     2r+c_1+c_2+c_3+c_4=q .
+\]
+It is \emph{full} if all $c_j$ are positive. The counts \eqref{counts} of a triple form a table, and the triple is full if and only if its table is. In this section $(r,c)$ is any table. It need not come from a set of words. Let $\epsilon_j$ be the $j$th unit vector in $\Z^4$ and put
+\begin{equation}\label{k}
+   k_j=\Bigl[\prod_ix_i^{r+c_i-\delta_{ij}}\,y_i^{c_i-\delta_{ij}}\Bigr]\Delta^N ,
+\end{equation}
+with $k_j=0$ if $c_j=0$. For the table of a triple this is the coefficient for the list from which one word $p_j$ and one word $\bp_j$ are removed. We call $j$ \emph{active} if $k_j\ne0$. Then $c_j>0$. For $\nu=1,2,3$ let
+\[
+  S_\nu=\sum_j\theta_{j\nu}k_j,\qquad\gamma_\nu=\sum_j\theta_{j\nu}c_j .
+\]
+The $\gamma_\nu$ are odd, because $\sum c_j=q-2r$ is odd.
+
+\begin{lemma}\label{euler}
+For every table the three products $\gamma_\nu S_\nu$ are equal. So either all three $S_\nu$ are nonzero, or $k_1=k_2=k_3=k_4$. If $k_i=k_j$ for some $i,j$ with $c_i\ne c_j$, then all four $k_j$ are equal.
+\end{lemma}
+\begin{proof}
+By \eqref{coef} there is a polynomial $\Xi(\Lambda,Z)$ in $\Lambda$ and $Z=z_1z_2z_3z_4$ with $k_j=[z^c]\,z_j\Xi$ for all $j$. Put $L_0=\sum_jz_j$, $L_\nu=\sum_j\theta_{j\nu}z_j$ and $E_\nu=\sum_j\theta_{j\nu}z_j\partial/\partial z_j$. Then $E_\nu L_\nu=L_0$, and $E_\nu Z=0$ because $\sum_j\theta_{j\nu}=0$. If $\nu,\nu',\nu''$ are the three indices, then
+\[
+                      E_\nu\Lambda=2L_{\nu'}L_{\nu''} .
+\]
+To see this write $\Lambda=2\sum z_j^2-L_0^2$, so $E_\nu\Lambda=4\sum_j\theta_{j\nu}z_j^2-2L_0L_\nu$. The coefficients of $z_j^2$ agree since $\theta_{j\nu'}\theta_{j\nu''}=\theta_{j\nu}$. For $i\ne j$ the vectors $\theta_i,\theta_j$ differ in exactly two places. If they differ at $\nu$, the coefficients of $z_iz_j$ on both sides are zero. If they agree at $\nu$, both are $-4\theta_{j\nu}$. Hence
+\[
+  \gamma_\nu S_\nu=[z^c]E_\nu(L_\nu\Xi)=[z^c]\bigl(L_0\Xi+2L_1L_2L_3\,\partial\Xi/\partial\Lambda\bigr)
+\]
+is the same number $S$ for all $\nu$. If $S=0$, then all $S_\nu=0$, and $(k_j)$ is orthogonal to the three vectors $(\theta_{j\nu})_j$, so it is constant.
+
+For $i\ne j$ let $\nu,\nu'$ be the places where $\theta_i,\theta_j$ differ. Inverting the sign transform gives
+\[
+ k_i-k_j=\tfrac12S\Bigl(\frac{\theta_{i\nu}}{\gamma_\nu}+\frac{\theta_{i\nu'}}{\gamma_{\nu'}}\Bigr),\qquad
+ c_i-c_j=\tfrac12(\theta_{i\nu}\gamma_\nu+\theta_{i\nu'}\gamma_{\nu'}) .
+\]
+The two brackets vanish under the same condition $\theta_{i\nu}\gamma_\nu=-\theta_{i\nu'}\gamma_{\nu'}$. So $k_i=k_j$ and $c_i\ne c_j$ imply $S=0$.
+\end{proof}
+
+\begin{lemma}\label{nonvan}
+Let $(r,c)$ be a table.
+\begin{enumerate}
+\item[(a)] If $r=0$ or if the table is not full, then $S_1,S_2,S_3$ are nonzero.
+\item[(b)] The numbers $k_1,\dots,k_4$ are not all zero.
+\item[(c)] If $c_i=0$ for some $i$, then $j$ is active if and only if $c_j>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Multiply $k_j$ by $r!\prod_i\lfloor c_i/2\rfloor!/(4^rN!)$, and let $k_j^{(\beta)}$ be the part of the result that comes from the index $\beta$ in \eqref{coef}. It is zero if $c_j\le\beta$. Otherwise put $c'=c-\beta$, that is, $c'_i=c_i-\beta$ for all $i$. Then
+\[
+  k_j^{(\beta)}=\frac{16^\beta r!}{\beta!(r+\beta)!}\prod_i\frac{\lfloor c_i/2\rfloor!}{\lfloor(c'_i-\delta_{ij})/2\rfloor!}\cdot\lambda(c'-\epsilon_j).
+\]
+If $c'_j$ is odd, then $o(c'-\epsilon_j)=o(c')-1$ and $\lfloor(c_j'-1)/2\rfloor=\lfloor c'_j/2\rfloor$. If $c_j'$ is even, then $o(c'-\epsilon_j)=o(c')+1$ and $\lfloor c'_j/2\rfloor!=\frac{c'_j}2\lfloor(c'_j-1)/2\rfloor!$. In both cases Lemma~\ref{val} gives
+\begin{equation}\label{vk}
+  v_2(k_j^{(\beta)})=v_2\Bigl(\frac{16^\beta r!}{\beta!(r+\beta)!}\Bigr)+\sum_iv_2\Bigl(\frac{\lfloor c_i/2\rfloor!}{\lfloor c'_i/2\rfloor!}\Bigr)+\frac{o(c')-1}2+v_2(c'_j).
+\end{equation}
+Here $o(c')$ is odd, because $\abs{c'}$ is odd. For $\beta=0$ this is $\frac12(o(c)-1)+v_2(c_j)$, so the least value $\frac12(o(c)-1)\le1$ is taken by an odd number of indices $j$, namely those with $c_j$ odd. If the table is not full, there is no other $\beta$. If $r=0$ and $\beta\ge1$, then \eqref{vk} is at least $4\beta-2v_2(\beta!)\ge2\beta+2>1$. So in both cases, among the numbers $\theta_{j\nu}k_j^{(\beta)}$ whose sum is a nonzero multiple of $S_\nu$, an odd number have the least valuation $\frac12(o(c)-1)$, and all others have a larger one. Hence $S_\nu\ne0$. This proves (a), and (c) follows from \eqref{vk} with $\beta=0$.
+
+For (b) suppose that there are tables, for the given $q$, with $k_1=\dots=k_4=0$. Among them choose one, $(r,c)$, for which $\abs c$ is as small as possible. By (a) it is full. For each $j$ let
+\[
+  k_j^+=\Bigl[\prod_ix_i^{r+c_i+\delta_{ij}}y_i^{c_i-1+\delta_{ij}}\Bigr]\Delta^N .
+\]
+Fix two indices $i\ne j$ and let $a,b$ be the other two. The words $\bp_i$ and $\bp_j$ have the same letter at exactly one place $\nu$. Changing the letter at $\nu$ turns $\bp_i,\bp_j,p_a,p_b$ into $p_j,p_i,\bp_b,\bp_a$. The Lie algebra of $\SL_2(\C)$ at this site annihilates $\Delta^N$. One of its elements acts as
+\[
+  x_j\frac{\partial}{\partial y_i}+x_i\frac\partial{\partial y_j}+y_b\frac\partial{\partial x_a}+y_a\frac\partial{\partial x_b} .
+\]
+Take the coefficient of $\prod_{i'}x_{i'}^{r+c_{i'}}y_{i'}^{c_{i'}}/(y_iy_j)$ in the result of this operation on $\Delta^N$. This gives
+\begin{equation}\label{lie}
+   c_i\,k_j+c_j\,k_i+(r+c_a+1)\,k_a^++(r+c_b+1)\,k_b^+=0 .
+\end{equation}
+As all $k_j$ vanish, the sum of any two of the four numbers $(r+c_j+1)k_j^+$ is zero. So all $k_j^+$ vanish. As $\sum c_j$ is odd, there are $i,j$ with $c_i\ne c_j$. Let $a,b$ be the other two indices and consider the pair $(r+1,\hat c)$ with
+\[
+     \hat c_i=c_i,\qquad\hat c_j=c_j,\qquad\hat c_a=c_a-1,\qquad\hat c_b=c_b-1 .
+\]
+It is a table for the same $q$: the entries of $\hat c$ are nonnegative because $(r,c)$ is full, and $2(r+1)+\abs{\hat c}=q$. Let $\hat k_1,\dots,\hat k_4$ be its coefficients \eqref{k}. Comparing the exponents we find $\hat k_i=k^+_j=0$ and $\hat k_j=k_i^+=0$, and $\hat c_i\ne\hat c_j$. By Lemma~\ref{euler} for the table $(r+1,\hat c)$ all four $\hat k$ are equal, hence zero. But $\abs{\hat c}=\abs c-2$. This contradicts the choice of $(r,c)$.
+\end{proof}
+
+A single $k_j$ can vanish although the table is full. Among the tables with odd $q\le15$ this happens exactly for $q=15$, $r=3$ and $c$ a permutation of $(1,1,1,6)$ or of $(1,1,2,5)$; see Section~\ref{sec:verification}. So (b) cannot be replaced by the statement that every $j$ with $c_j>0$ is active.
+
+From now on these lemmas are applied to the table \eqref{counts} of a triple $T$ for the list $w$. We then speak of the coefficients $k_j$, the sums $S_\nu$ and the active indices of $T$. If $j$ is active for $T$, then both $p_j$ and $\bp_j$ occur on $T$.
+
+\section{Insertions}\label{sec:ins}
+
+In Sections~\ref{sec:ins} to \ref{sec:end} let $d\ge3$ and $q\ge3$ be odd. These sections prove $3\in\KK$ by contradiction. The plan is as follows; the terms are defined below. We assume that no invariant of degree $3m$ detects $\psi$. This is \eqref{fail}. In the present section we define the set $J$ of the sites without unit change and the set $I\subseteq J$ of the accessible sites, and we turn the assumption into the linear rules \eqref{rule1} and \eqref{rule2} for sums with one or two insertions. A test form for each triple translates the rules into statements on conditional expectations of the sign functions of the sites (Lemma~\ref{triple} and Corollary~\ref{cor:triple}). Section~\ref{sec:reduction} shows that $\abs J\ge4$, that some site $X$ of $J$ is not accessible, and that $I$ contains a set $R$ of even size at least $4$ (Proposition~\ref{prop:reduction}). Section~\ref{sec:moments} compares third moments. It gives $\EE[ABC]\ne0$ for the sign functions $A,B,C$ of any three accessible sites, and then $\abs I\ge6$ (Corollary~\ref{six}). Section~\ref{sec:transfer} moves an insertion through a determinant factor. This turns \eqref{rule1} and \eqref{rule2} into the rules \eqref{T1} to \eqref{T3} and their consequences in Lemma~\ref{conseq}. Section~\ref{sec:end} takes the sign function $L$ of a site outside $J$, finds three accessible sites whose sign functions have the same correlation $t$ with $L$, and shows that $X$ is uncorrelated with one of them. This contradicts \eqref{rho}.
+
+\subsection{Accessible sites}
+A \emph{unit change} at the site $i$ is an integer vector $u\in\Z^{\WW}$ with $\one\cdot u=0$, $Y_{i'}\cdot u=0$ for $i'\ne i$ and $Y_i\cdot u=1$. Let $J$ be the set of sites that admit no unit change. Put $\Omega=\operatorname{diag}(1,-1)$. For a matrix $A$ let $A_i$ be the operator that applies $A$ at the site $i$. We have $\Omega_i\ket a=X_i(a)\ket a$.
+
+\begin{definition}
+A site $i\in J$ is \emph{accessible} if there is a polynomial map $\mathcal Z$ from $(\C^2)^{\otimes d}$ to the traceless $2\times2$ matrices, homogeneous of degree $m$, with $\mathcal Z(g\varphi)=g_i\,\mathcal Z(\varphi)\,g_i^{-1}$ for all $g=(g_1,\dots,g_d)\in G$ and all $\varphi$, and with $\mathcal Z(\psi)=\Omega$. A map with the first two properties is called a \emph{covariant} of degree $m$. Let $I\subseteq J$ be the set of accessible sites.
+\end{definition}
+
+\begin{lemma}\label{marks}
+Let $\Phi$ be an invariant $m$-linear form.
+\begin{enumerate}
+\item[(a)] If $i\in J$ and $\sum_{\sigma\in\Oo}X_i(\sigma(h))\Phi(\sigma)\ne0$ for some position $h$, then $i$ is accessible.
+\item[(b)] Let $i,i'\in I$ and let $h,h'$ be positions, where $i=i'$ and $h=h'$ are allowed. If every invariant of degree $3m$ vanishes at $\psi$, then $\sum_{\sigma\in\Oo}X_i(\sigma(h))X_{i'}(\sigma(h'))\Phi(\sigma)=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The trace form is nondegenerate on traceless matrices. So there is a unique traceless $\mathcal Z(\varphi)$ with
+\[
+   \operatorname{tr}(\mathcal Z(\varphi)A)=\Phi(\varphi,\dots,A_i\varphi,\dots,\varphi)\quad\mbox{for all traceless }A,
+\]
+where $A_i\varphi$ stands at the position $h$. Replacing $\varphi$ by $g\varphi$ and using the invariance of $\Phi$ replaces $A$ by $g_i^{-1}Ag_i$ on the right side, so $\mathcal Z(g\varphi)=g_i\mathcal Z(\varphi)g_i^{-1}$. Let $A$ be the matrix with $e_0\mapsto e_1$, $e_1\mapsto0$, or its transpose, and let $\varphi=\psi$. A nonzero term on the right side belongs to a balanced list which arises from a list of $m$ words in $\WW$ by changing the letter of one word at the site $i$. If $n_a$ are the multiplicities in the original list, then $\one\cdot n=2q$, $Y_{i'}\cdot n=q$ for $i'\ne i$ and $Y_i\cdot n=q\pm1$. So $\pm(n-w)$ is a unit change at $i$, which does not exist. Hence $\mathcal Z(\psi)$ is diagonal, and it is a multiple of $\Omega$. The multiple is not zero, because $\operatorname{tr}(\mathcal Z(\psi)\Omega)$ is the sum in (a). Dividing $\mathcal Z$ by it gives a map as in the definition.
+
+(b) Let $\mathcal Z$ and $\mathcal Z'$ be the maps for $i$ and $i'$. Replace the argument at position $h$ in $\Phi(\varphi,\dots,\varphi)$ by $\mathcal Z(\varphi)_i\varphi$ and the argument at $h'$ by $\mathcal Z'(\varphi)_{i'}\varphi$. If $h=h'$, use $\mathcal Z(\varphi)_i\mathcal Z'(\varphi)_{i'}\varphi$. Since $\mathcal Z(g\varphi)_i\,g\varphi=g\,\mathcal Z(\varphi)_i\varphi$, and similarly for $\mathcal Z'$ and for the composition, the result is an invariant. Its degree is $m+2m=3m$, and its value at $\psi$ is the sum in (b), because $\Omega_i$ and $\Omega_{i'}$ multiply each word by a sign and do not change the lists that contribute.
+\end{proof}
+
+From here to the end of Section~\ref{sec:end} we make the following assumption, from which we shall derive a contradiction:
+\begin{equation}\label{fail}
+  d\ge3\mbox{ and }q\ge3\mbox{ are odd, and every invariant of degree $3m$ vanishes at }\psi .
+\end{equation}
+
+We often identify a site with its sign function. By a \emph{row} we mean one of the functions $X_1,\dots,X_d$, and we write $A\in I$ and so on. Let $\FF$ be the space of functions on $\WW$ spanned by $\one$, the rows in $J\setminus I$ and the products $AB$ of two rows $A,B\in I$. For an invariant $m$-linear form $\Phi$, a position $h$ and a function $f$ on $\WW$ put
+\[
+    \Phi_h(f)=\sum_{\sigma\in\Oo}f(\sigma(h))\,\Phi(\sigma).
+\]
+Then the assumption \eqref{fail} implies, for all $\Phi$ and all positions $h,h'$,
+\begin{align}
+  \Phi_h(f)&=0\qquad(f\in\FF),\label{rule1}\\
+  \sum_{\sigma\in\Oo}A(\sigma(h))B(\sigma(h'))\Phi(\sigma)&=0\qquad(A,B\in I).\label{rule2}
+\end{align}
+For $f=\one$ this holds because otherwise the third power of an invariant of degree $m$ would be nonzero at $\psi$. For $f\in J\setminus I$ it is Lemma~\ref{marks}(a), and the rest is Lemma~\ref{marks}(b). We do not claim that $\Phi_h(A)=0$ for $A\in I$.
+
+\subsection{The test for a triple}
+Let $\EE$ be the expectation for the probability law on $\WW$ that gives $a$ the probability $w_a/m$. Every row has $\EE[X_i]=0$. For a triple $T$, a function $f$ on $\WW$ and a word $p$ on $T$ let $\EE[f|p]$ be the conditional expectation given that the word restricts to $p$ on $T$. Put
+\begin{equation}\label{bracket}
+   \br f_T=\sum_{j\,\mathrm{active}}k_j\bigl(\EE[f|p_j]-\EE[f|\bp_j]\bigr).
+\end{equation}
+Let $\Phi_T$ be the product of the following invariant forms. At each site of $T$ take $\varepsilon$ on two positions $h,h'$. On $T$ take the polarization of $\Delta^N$ on the other $m-2$ positions. Divide the $d-3$ other sites into pairs, and take $D_q$ on all positions for each pair.
+
+\begin{lemma}\label{triple}
+For every triple $T$ and every pairing of the other sites there is a constant $\kappa\ne0$ with $(\Phi_T)_h(f)=\kappa\br f_T$ for all functions $f$ on $\WW$.
+\end{lemma}
+\begin{proof}
+Each factor $D_q$ has the same nonzero value for all $\sigma\in\Oo$. The product of the three factors $\varepsilon$ is zero unless $\sigma(h)$ and $\sigma(h')$ restrict to opposite words on $T$. It is $\varsigma$ if these are $p_j,\bp_j$ in this order, and $-\varsigma$ for the reverse order, where $\varsigma=\pm1$ is the sign defined in Section~\ref{sec:two} for the list $w$ and the triple $T$: the number of letters $1$ in each $p_j$ is even for $\varsigma=1$ and odd for $\varsigma=-1$. Let $\sigma(h)=a$ restrict to $p_j$. The number of $\sigma\in\Oo$ with $\sigma(h)=a$ and with $\sigma(h')$ restricting to $\bp_j$ is $w_a\bar n_j(m-2)!/\prod_bw_b!$. By \eqref{polar}, the polarization of $\Delta^N$ has on each of them the value
+\[
+     k_j\cdot\frac{\prod_i(n_i-\delta_{ij})!\,(\bar n_i-\delta_{ij})!}{(m-2)!}
+     =\frac{k_j}{n_j\bar n_j}\cdot\frac{\prod_in_i!\,\bar n_i!}{(m-2)!}.
+\]
+So these $\sigma$ contribute $\varsigma\kappa'k_jw_af(a)/n_j$ with $\kappa'=\prod_in_i!\bar n_i!/\prod_bw_b!$, and the sum over all $a$ that restrict to $p_j$ is $\varsigma\kappa'k_j\EE[f|p_j]$. The reverse order gives $-\varsigma\kappa'k_j\EE[f|\bp_j]$ in the same way. So $\kappa$ is $\varsigma\kappa'$ times the common value of the factors $D_q$.
+\end{proof}
+
+\begin{corollary}\label{cor:triple}
+Assume \eqref{fail}.
+\begin{enumerate}
+\item[(a)] Let $X\in J\setminus I$. Every triple $T$ that contains $X$ is full, its four numbers $k_j$ are equal and nonzero, and $r\ne0$. If $T=\{X,A,B\}$, then $\br f_T$ is a nonzero multiple of
+\begin{equation}\label{cube}
+   \sum_{x,a,b=\pm1}xab\ \EE[f\,|\,X=x,A=a,B=b],
+\end{equation}
+which is $8$ times the coefficient of $XAB$ in the expansion of $\EE[f|X,A,B]$ in the eight products of $X,A,B$.
+\item[(b)] Let $T\subseteq I$ and $B\in I\setminus T$. Then $k_j(\EE[B|p_j]+\EE[B|\bp_j])$, read as zero if $j$ is not active, is the same number for all four $j$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Let $\varsigma=\pm1$ be the sign of Section~\ref{sec:two} for $T$. If $X_i$ is the row at the place $\nu$ of $T$, then $X_i=\varsigma\theta_{j\nu}$ on $p_j$ and $-\varsigma\theta_{j\nu}$ on $\bp_j$, so $\br{X_i}_T=2\varsigma S_\nu$. For $X\in J\setminus I$ this is zero by \eqref{rule1} and Lemma~\ref{triple}, so the $k_j$ are equal by Lemma~\ref{euler}. They are not zero by Lemma~\ref{nonvan}(b), and $T$ is full and $r\ne0$ by Lemma~\ref{nonvan}(a). So all eight words occur on $T$. The product of the three signs is $\varsigma$ on each $p_j$ and $-\varsigma$ on each $\bp_j$. Hence $\br f_T=k_1\sum_j(\EE[f|p_j]-\EE[f|\bp_j])$ is $\varsigma k_1$ times \eqref{cube}. In (b), $\br{X_iB}_T=\varsigma\sum_j\theta_{j\nu}k_j(\EE[B|p_j]+\EE[B|\bp_j])$ is zero for $\nu=1,2,3$ by \eqref{rule1}, so the four numbers form a constant vector.
+\end{proof}
+
+The next lemma will be used once, in Section~\ref{sec:end}, to change the sign of a row.
+
+\begin{lemma}\label{flip}
+Let $\alpha$ be a site, and let $\WW'$ be the set of words that arises from $\WW$ by exchanging the letters $0$ and $1$ at the site $\alpha$. Identify each word of $\WW$ with its image in $\WW'$, and so the functions on $\WW$ with the functions on $\WW'$. Then $\WW'$ is irreducibly balanced with the same weights. Its rows are those of $\WW$, except that $X_{\alpha}$ is replaced by $-X_{\alpha}$. The sets $J$ and $I$ are the same for $\WW'$ and for $\WW$, and every invariant of degree $3m$ vanishes at the sum $\psi'$ of the words of $\WW'$ if and only if \eqref{fail} holds for $\WW$.
+\end{lemma}
+\begin{proof}
+The equations \eqref{balance} for $\WW'$ are those for $\WW$, with one of them multiplied by $-1$. This gives the first two statements. Since $Y_{\alpha}$ is replaced by $1-Y_{\alpha}$, a unit change $u$ at a site $i$ for $\WW$ gives the unit change $u$ for $\WW'$ if $i\ne \alpha$, and $-u$ if $i=\alpha$. The matrix with $e_0\mapsto\sqrt{-1}\,e_1$ and $e_1\mapsto\sqrt{-1}\,e_0$ has determinant one. Let $g\in G$ be this matrix at the site $\alpha$ and the identity at the other sites. Then $g\psi=\sqrt{-1}\,\psi'$. As invariants are homogeneous, an invariant vanishes at $\psi'$ if and only if it vanishes at $\psi$. If $\mathcal Z$ is a map as in the definition of an accessible site $i$ for $\WW$, then $\mathcal Z(\psi')$ is a nonzero multiple of $\mathcal Z(g\psi)=g_i\,\Omega\,g_i^{-1}$. This is $\Omega$ for $i\ne \alpha$ and $-\Omega$ for $i=\alpha$. So a multiple of $\mathcal Z$ is a map as in the definition for $\WW'$. As $\WW$ arises from $\WW'$ in the same way, the sets $J$ and $I$ are the same for both.
+\end{proof}
+
+\section{Many accessible sites}\label{sec:reduction}
+
+The aim of this section is Proposition~\ref{prop:reduction}. We assume \eqref{fail} throughout.
+
+\begin{lemma}\label{divis}
+Let $v\in\Z^{\WW}$ and $h\in\Z$ with $\one\cdot v=2h$ and $Y_i\cdot v=h$ for all $i\in J$. Then $q$ divides $h$. Consequently no two words of $\WW$ differ at every site of $J$, there are no four words in $\WW$ (repetitions allowed) of which exactly two have the letter $1$ at each site of $J$, and $\abs J\ge4$.
+\end{lemma}
+\begin{proof}
+For $i\notin J$ let $u^{(i)}$ be a unit change at $i$. The vector $v+\sum_{i\notin J}(h-Y_i\cdot v)u^{(i)}$ is an integer relation with sum $2h$. By Lemma~\ref{line} it is $nw$ with $n\in\Z$, so $h=nq$. Two words that differ at every site of $J$ would give $h=1$, and four words as described would give $h=2$. Both are impossible for odd $q\ge3$. If $J$ were empty, every pair of words would differ at every site of $J$. If $\abs J$ is $1$ or $2$, a balanced list contains two words that differ on all of $J$. If $\abs J=3$, then in \eqref{counts} $\sum c_j$ is odd, so some $c_j>0$, and there are words that restrict to $p_j$ and $\bp_j$ on $J$. So $\abs J\ge4$.
+\end{proof}
+
+For two different words $a,b$ let $\diff(a,b)$ be the set of sites where they differ. For a given nonempty set $E$ of sites, a word $a$ has at most one partner $b$ with $\diff(a,b)=E$. So different unordered pairs with the same set $E$ are disjoint. By Lemma~\ref{divis}, $J\not\subseteq\diff(a,b)$ for all $a\ne b$.
+
+\begin{lemma}\label{indep}
+Let $\{a_\lambda,b_\lambda\}$, $\lambda=1,\dots,n$, be $n\ge1$ different unordered pairs of words with $\diff(a_\lambda,b_\lambda)=E$ for all $\lambda$. Then $J\setminus E$ is not empty, and the $n$ vectors $(X_i(a_\lambda))_{i\in J\setminus E}$ are linearly independent.
+\end{lemma}
+\begin{proof}
+We have just seen that $J\setminus E\neq\emptyset$. Suppose the vectors are dependent. As they are integer vectors, there are integers $t_\lambda$, not all even, with $\sum_\lambda t_\lambda X_i(a_\lambda)=0$ for all $i\in J\setminus E$. Then $t=\sum_\lambda t_\lambda$ is even, as one sees from any one of these equations. Let $v\in\Z^{\WW}$ have the entry $t_\lambda$ at $a_\lambda$ and at $b_\lambda$, and zeros elsewhere. Then $\one\cdot v=2t$. For $i\in E$ exactly one word of each pair has the letter $1$, so $Y_i\cdot v=t$. For $i\in J\setminus E$ the dependence gives $\sum_\lambda t_\lambda Y_i(a_\lambda)=t/2$, so again $Y_i\cdot v=t$. For the other sites $Y_i\cdot v=2\sum_\lambda t_\lambda Y_i(a_\lambda)$ is even. With unit changes $u^{(i)}$ we have
+\[
+     q\,v=t\,w+q\sum_{i\notin J}(Y_i\cdot v-t)\,u^{(i)} ,
+\]
+because both sides have the same product with $\one$ and with every $Y_i$, see Lemma~\ref{line}(b). The right side is even. Since $q$ is odd, all entries of $v$ are even. The pairs are disjoint, so all $t_\lambda$ are even, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{pairtest}
+Let $S$ be a set of sites with $\abs S\ge3$ odd, and let $T\subseteq S$ be a triple. There are an invariant $m$-linear form $\Phi$ and two positions $h,h'$ with the following property. For words $a\ne b$ let $\kappa(a,b)$ be the sum of $\Phi(\sigma)$ over all $\sigma\in\Oo$ with $\sigma(h)=a$, $\sigma(h')=b$. Then $\kappa(b,a)=-\kappa(a,b)$, and $\kappa(a,b)\ne0$ if and only if $a,b$ differ at every site of $S$ and the index $j$ for which they restrict to $p_j,\bp_j$ on $T$, in some order, is active.
+\end{lemma}
+\begin{proof}
+Take $\varepsilon$ on $h,h'$ at each site of $S$. On the other $m-2$ positions take the polarization of $\Delta^N$ on $T$ and $D_{q-1}$ on pairs of sites of $S\setminus T$. Take $D_q$ on all positions for pairs of the other sites. The numbers $\abs S-3$ and $d-\abs S$ are even. If $\sigma(h)=a$ and $\sigma(h')=b$ do not differ at every site of $S$, one of the factors $\varepsilon$ is zero. If they do, then the remaining list is balanced at the sites of $S$, and all factors are the same for all such $\sigma$. The factors $D$ are not zero, and the value of the polarization of $\Delta^N$ is $k_j$ times a positive number. Exchanging $a$ and $b$ changes the sign of $\abs S$ factors $\varepsilon$ and nothing else.
+\end{proof}
+
+We say that a pair $\{a,b\}$ of words is \emph{active on} a triple $T$ if $a,b$ restrict to $p_j,\bp_j$ on $T$, in some order, for an active index $j$. The next lemma is the form in which Lemma~\ref{pairtest} is used.
+
+\begin{lemma}\label{twosums}
+Assume \eqref{fail}. Let $T$ be a triple, let $E\supseteq T$ be a set of sites, and let $\alpha\in E$, where $\alpha\notin T$ if $\abs E$ is even. Put $S=E$ if $\abs E$ is odd and $S=E\setminus\{\alpha\}$ if $\abs E$ is even, and let $\Phi$, $h$, $h'$ and $\kappa$ be as in Lemma~\ref{pairtest} for $S$ and $T$. Let $\beta$ be a site outside $E$. Then
+\begin{align}
+  \sum_{\sigma\in\Oo}\Phi(\sigma)\bigl(X_\alpha(\sigma(h))-X_\alpha(\sigma(h'))\bigr)
+     &=4\sum\kappa(a,b)X_\alpha(a),\label{single}\\
+  \sum_{\sigma\in\Oo}\Phi(\sigma)\bigl(X_\alpha(\sigma(h))-X_\alpha(\sigma(h'))\bigr)\bigl(X_\beta(\sigma(h))+X_\beta(\sigma(h'))\bigr)
+     &=8\sum\kappa(a,b)X_\alpha(a)X_\beta(a).\label{two}
+\end{align}
+On the right the sums run over the unordered pairs $\{a,b\}$ of words that are active on $T$ and differ at every site of $E$, and that agree at $\beta$ in \eqref{two}. Each pair is written in one of its two orders, and the term does not depend on the order. Moreover:
+\begin{enumerate}
+\item[(a)] If $\alpha$ and $\beta$ are accessible, then the sum \eqref{two} is zero.
+\item[(b)] If $\alpha\in J$ and the sum \eqref{single} is not zero, then $\alpha$ is accessible.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The set $S$ has odd size at least $3$ and contains $T$, so Lemma~\ref{pairtest} applies. Collect the orderings $\sigma$ according to the words $a=\sigma(h)$ and $b=\sigma(h')$. If $a=b$, the first bracket is zero. If $a\ne b$, these orderings together contribute $\kappa(a,b)$ times the brackets, and $\kappa(a,b)=0$ unless $a,b$ differ at every site of $S$ and are active on $T$. The bracket $X_\alpha(a)-X_\alpha(b)$ is zero unless $a,b$ differ at $\alpha$, and then it is $2X_\alpha(a)$. Note that $S\cup\{\alpha\}=E$. The bracket $X_\beta(a)+X_\beta(b)$ is zero unless $a,b$ agree at $\beta$, and then it is $2X_\beta(a)$. The ordered pairs $(a,b)$ and $(b,a)$ give the same term, because $\kappa$ and $X_\alpha$ both change sign. This proves \eqref{single} and \eqref{two}. Multiplying out the two brackets in \eqref{two} gives four sums as in \eqref{rule2}, with $X_\alpha$ at $h$ or $h'$ and $X_\beta$ at $h$ or $h'$. This proves (a). The left side of \eqref{single} is $\Phi_h(X_\alpha)-\Phi_{h'}(X_\alpha)$, so (b) follows from Lemma~\ref{marks}(a).
+\end{proof}
+
+\begin{proposition}\label{prop:reduction}
+Assume \eqref{fail}. Then $J\setminus I\ne\emptyset$, no two rows are equal or opposite, and there is a set $R\subseteq I$ of even size $\abs R\ge4$ such that $\sum_{i\in R}Y_i$ is constant on $\WW$ modulo $2$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: $J\ne I$.} Suppose $J=I$. By Lemma~\ref{divis} we can choose a triple $T\subset J$, and $J\setminus T\ne\emptyset$. By Lemma~\ref{nonvan}(b) there is an active index.
+
+We claim that there are words $a,b$ that restrict to $p_j,\bp_j$ on $T$ for an active $j$ and differ at some site of $J\setminus T$. Suppose not. Then for every active $j$ and every $\beta\in J\setminus T$ the row $X_\beta$ has a constant value $\tau_{j\beta}$ on all words that restrict to $p_j$ or $\bp_j$. By Corollary~\ref{cor:triple}(b) the number $2k_j\tau_{j\beta}$ for active $j$ does not depend on $j$, and is zero if some $j$ is not active. So all $j$ are active. Since $\EE[X_\beta]=0$ for one chosen $\beta$, there are $j,j'$ with $\tau_{j\beta}=-\tau_{j'\beta}$. Then $k_j=-k_{j'}$, and therefore $\tau_{j\beta'}=-\tau_{j'\beta'}$ for all $\beta'\in J\setminus T$. Four words that restrict to $p_j,\bp_j,p_{j'},\bp_{j'}$ then contradict Lemma~\ref{divis}. This proves the claim.
+
+Let $i\in J\setminus T$ be a site where such a pair differs. Among all pairs of words that are active on $T$ and differ at $i$, choose one for which $E=\diff(a,b)$ is maximal with respect to inclusion. Then $E\supseteq T$. Use Lemma~\ref{twosums} with this $E$ and with $\alpha=i$. The pairs on the right side of \eqref{two} are active on $T$ and differ at every site of $E$, in particular at $i$. By maximality their difference sets are equal to $E$, so they agree at every site outside $E$. As $J=I$, the sum \eqref{two} is zero for every $\beta\in J\setminus E$ by Lemma~\ref{twosums}(a). By Lemma~\ref{indep} all coefficients $\kappa(a,b)X_i(a)$ vanish. But they are not zero, and there is at least one pair. This contradiction proves Step 1.
+
+\emph{Step 2: rows.} Let $X\in J\setminus I$. Two rows that are equal or opposite lie in a common triple with $X$ (take any third site if $X$ is one of them). This triple is not full, contrary to Corollary~\ref{cor:triple}(a).
+
+\emph{Step 3: two pairs of words have the same difference set.} Suppose that different unordered pairs of words always have different difference sets. Choose a site $\alpha\in J\setminus\{X\}$ as follows. If there is an inaccessible site in $J$ besides $X$, let $\alpha$ be such a site. Otherwise let $\alpha$ be any site of $J\setminus\{X\}$. It is then accessible. A triple that contains $X$ and $\alpha$ is full, so there are two words that differ at its three sites. Let $E$ be a maximal difference set of a pair of words that contains this triple. If $\abs E$ is even, then $\abs E\ge4$, and in all cases there is a triple $T\subseteq E$ that contains $X$, with $\alpha\notin T$ if $\abs E$ is even. All four indices are active on $T$ by Corollary~\ref{cor:triple}(a). Use Lemma~\ref{twosums} with $E$, $T$ and $\alpha$. By maximality only pairs with difference set $E$ occur on the right sides of \eqref{single} and \eqref{two}, and by assumption there is only one such pair. So \eqref{single} is not zero, and $\alpha$ is accessible by Lemma~\ref{twosums}(b). This excludes the first choice of $\alpha$. In the second case $X$ is the only inaccessible site of $J$. By Lemma~\ref{divis} there is $\beta\in J\setminus E$. As $X\in E$, the site $\beta$ is accessible. Then \eqref{two} has exactly one nonzero term, contrary to Lemma~\ref{twosums}(a).
+
+\emph{Step 4: a relation modulo $2$.} By Step 3 there are two disjoint pairs of words with the same difference set. The sum of the values at these four words is zero modulo $2$ for $\one$ and for each $Y_i$. So the matrix with rows $\one,Y_1,\dots,Y_d$ has rank less than $s\le d+1$ modulo $2$, and there is a relation \eqref{binrel} with $R\neq\emptyset$. Summing it with the weights $w_a$ gives $\abs R\,q\equiv2q\lambda\equiv0$, so $\abs R$ is even. If $\abs R=2$, two rows would be equal or opposite. So $\abs R\ge4$.
+
+\emph{Step 5: $R\subseteq I$.} Let $i\in R$. If $u$ were a unit change at $i$, then \eqref{binrel} would give $1=\sum_{i'\in R}Y_{i'}\cdot u\equiv\lambda\,\one\cdot u=0$. So $i\in J$. Choose a site $\alpha\notin R$, which exists because $d$ is odd. Divide the positions into two groups of $q$ positions, and let $h$ be a position in the first and $h'$ one in the second group. On the pair $i,\alpha$ take $D_1$ on $h,h'$, and $D_{(q-1)/2}$ on the rest of each group. At the sites of $R\setminus\{i\}$ take the cross pairing $P_q$ of the two groups. Pair the other sites by $D_q$ on all positions; their number $d-\abs R-1$ is even. Let $\Phi$ be the product, and let $\Phi(\sigma)\ne0$. The first group has $\frac12(q-1)+Y_i(\sigma(h))$ letters $1$ at the site $i$. By \eqref{binrel}, summed over the first group, the total number of letters $1$ at the sites of $R\setminus\{i\}$ in the first group is congruent to $\lambda q+\frac12(q-1)+Y_i(\sigma(h))$. So the cross pairings contribute a constant sign times $X_i(\sigma(h))$. The three determinant forms on $i,\alpha$ contribute $(-1)^b$, where $b$ is the number of all words with letters $0,1$ at $i,\alpha$. Hence $X_i(\sigma(h))\Phi(\sigma)$ has the same sign for all $\sigma$ with $\Phi(\sigma)\ne0$. Such $\sigma$ exist: put two words with opposite letters at $i$ and at $\alpha$ at the positions $h$ and $h'$. The rest has multiplicities $q-1-b',b',b',q-1-b'$ for the words $00,01,10,11$ at $i,\alpha$. Write $b'=b_1+b_2$ with $0\le b_1,b_2\le\frac12(q-1)$ and distribute the words to the two groups accordingly. By Lemma~\ref{marks}(a) $i$ is accessible.
+\end{proof}
+
+\section{A comparison of third moments}\label{sec:moments}
+
+We continue to assume \eqref{fail}. For rows $U\ne V$ put $\rho(U,V)=\EE[UV]$. If the words $00,01,10,11$ occur at the two sites with total weights $q-b,b,b,q-b$, then $\rho(U,V)=(q-2b)/q$. As $q$ is odd and $U\neq\pm V$ by Proposition~\ref{prop:reduction},
+\begin{equation}\label{rho}
+          0<\abs{\rho(U,V)}<1 ,
+\end{equation}
+and all four pairs of signs occur. For a triple $T=\{U,V,W\}$ the product $UVW$ is $\varsigma$ on the words that restrict to some $p_j$ on $T$ and $-\varsigma$ on the others, where $\varsigma=\pm1$ is the sign of Section~\ref{sec:two} for $T$. So the third moment is $\EE[UVW]=\frac\varsigma{2q}\sum_j(n_j-\bar n_j)=2\varsigma r/q$. By Corollary~\ref{cor:triple}(a),
+\begin{equation}\label{third}
+    \EE[XUV]\ne0\qquad\mbox{for }X\in J\setminus I\mbox{ and rows }U\ne V\mbox{ different from }X .
+\end{equation}
+
+\begin{proposition}\label{prop:moments}
+Let $X\in J\setminus I$ and let $A,B,C\in I$ be different. Then
+\[
+  \abs{\EE[ABC]}>\max\bigl(\abs{\EE[XAB]},\abs{\EE[XAC]},\abs{\EE[XBC]}\bigr)>0 .
+\]
+\end{proposition}
+\begin{proof}
+Let $\mathcal L$ be the law of $(A,B,C)$ given $X=1$, and let $\mathcal L'$ be the law of $(-A,-B,-C)$ given $X=-1$. Since all rows have mean zero, $\EE[A|X=1]=\EE[XA]=\EE[-A|X=-1]$, and similarly for $B$ and $C$. So $\mathcal L$ and $\mathcal L'$ have the same three one-site means. All four pairs of signs at two of the three sites have positive probability under both laws, because the triples that contain $X$ are full.
+
+\emph{The regressions agree in their linear terms.} Use the triple $T=\{X,B,C\}$. By \eqref{rule1}, $\br{AB}_T=\br{AC}_T=0$. By \eqref{cube}, $\br f_T$ is a nonzero multiple of the coefficient of $XBC$ in the expansion of $\EE[f|X,B,C]$, and for $f=AB$ and $f=AC$ this expansion is $B\cdot\EE[A|X,B,C]$ and $C\cdot\EE[A|X,B,C]$. So the coefficients of $XC$ and $XB$ in the expansion of $\EE[A|X,B,C]$ are zero, and there are real numbers $\xi_0,\dots,\xi_5$ with
+\[
+  \EE[A|X,B,C]=\xi_0+\xi_1X+\xi_2B+\xi_3C+\xi_4BC+\xi_5XBC .
+\]
+Under $\mathcal L$ the conditional expectation of the first sign given the values $b,c$ of the other two signs is therefore $\xi_2b+\xi_3c$ plus a constant plus a multiple of $bc$. Under $\mathcal L'$ it is $-\EE[A|X=-1,B=-b,C=-c]$, which again is $\xi_2b+\xi_3c$ plus a constant plus a multiple of $bc$. So the difference of the conditional expectations of the first sign at $(b,c)$ and at $(-b,-c)$ is $2(\xi_2b+\xi_3c)$ under $\mathcal L$ and under $\mathcal L'$. We say for short that the regression of the first sign on the other two has the same odd part under both laws. With the triples $\{X,A,C\}$ and $\{X,A,B\}$ we get the same for the regression of the second sign on the other two, and of the third.
+
+\emph{The change of probabilities.} Let $\alpha_j,\beta_j$ be the probabilities of the sign vectors $\theta_j,-\theta_j$ under $\mathcal L$, and $\alpha'_j,\beta_j'$ those under $\mathcal L'$. Equal total mass and equal means give $\sum_j(\alpha_j'-\alpha_j+\beta'_j-\beta_j)=0$ and $\sum_j(\alpha'_j-\alpha_j-\beta_j'+\beta_j)\theta_j=0$. So there is $\delta$ with
+\begin{equation}\label{change}
+   \alpha_j'-\alpha_j=\eta_j,\qquad\beta'_j-\beta_j=\eta_j-\delta,\qquad\sum_j\eta_j=2\delta .
+\end{equation}
+Under $\mathcal L$ the product of the three signs has expectation $\EE[ABC|X=1]$, under $\mathcal L'$ it has expectation $-\EE[ABC|X=-1]$. Therefore
+\begin{equation}\label{abc}
+  \EE[ABC]=\tfrac12\Bigl(\sum_j(\alpha_j-\beta_j)-\sum_j(\alpha'_j-\beta'_j)\Bigr)=-2\delta .
+\end{equation}
+Let $i\ne j$. The vectors $\theta_i$ and $-\theta_j$ agree at exactly two places, and they are the only two sign vectors with these two entries. So $\eta_i+\eta_j-\delta$ is the change of the probability of a pair of signs at two sites, say $B$ and $C$. The two laws have the same means there, so the changes for the four pairs of signs $(b,c)$ are $\tau bc$ with a constant $\tau$, and
+\[
+   4\tau=\EE[BC|X=-1]-\EE[BC|X=1]=-2\EE[XBC].
+\]
+With \eqref{third} we get
+\begin{equation}\label{pairs}
+   \abs{\eta_i+\eta_j-\delta}=\tfrac12\abs{\EE[XBC]}\neq0 .
+\end{equation}
+Every pair of the three sites arises in this way. So we have to show $\abs{\eta_i+\eta_j-\delta}<\abs\delta$ for all $i\neq j$.
+
+\emph{The key equation.} Let $i\ne j$. The vectors $\theta_i,\theta_j$ agree at exactly one place $\nu$. Condition on the signs at the other two places, first on those of $\theta_i$ and then on those of $\theta_j$, which are the opposite ones. The sign vectors with the first pair of values are $\theta_i$ and $-\theta_j$, and those with the second pair are $\theta_j$ and $-\theta_i$. So under $\mathcal L$ the conditional probabilities that the sign at $\nu$ has the common value $\theta_{i\nu}=\theta_{j\nu}$ are $\alpha_i/(\alpha_i+\beta_j)$ and $\alpha_j/(\alpha_j+\beta_i)$. Twice their difference is, up to the sign $\theta_{i\nu}$, the difference of the conditional expectations of the sign at $\nu$ at two opposite pairs of values of the other two signs. By the first step, used for the regression of the sign at $\nu$ on the signs at the other two places, this difference is the same under $\mathcal L'$:
+\[
+   \frac{\alpha_i}{\alpha_i+\beta_j}-\frac{\alpha_j}{\alpha_j+\beta_i}
+   =\frac{\alpha'_i}{\alpha'_i+\beta'_j}-\frac{\alpha'_j}{\alpha'_j+\beta'_i} .
+\]
+Collect the terms with $\alpha_i$, $\alpha'_i$ on the left and those with $\alpha_j$, $\alpha'_j$ on the right. With \eqref{change} this says
+\begin{equation}\label{key}
+  \frac{\eta_i\beta_j+\alpha_i(\delta-\eta_j)}{(\alpha_i+\beta_j)(\alpha_i'+\beta_j')}
+  =\frac{\eta_j\beta_i+\alpha_j(\delta-\eta_i)}{(\alpha_j+\beta_i)(\alpha_j'+\beta_i')} .
+\end{equation}
+The denominators are positive, since they are products of probabilities of pairs of signs.
+
+\emph{Conclusion.} Suppose $\delta=0$. Then $\sum\eta_j=0$, and the $\eta_j$ are not all zero by \eqref{pairs}. So $\eta_i>0>\eta_j$ for some $i,j$. The left side of \eqref{key} is positive and the right side is negative, because $\alpha_i+\beta_j>0$ and $\alpha_j+\beta_i>0$. This is impossible. So $\delta\ne0$. The two laws play symmetric roles, and exchanging them changes the signs of $\delta$ and all $\eta_j$. So let $\delta>0$. If there were $i,j$ with $\eta_i\ge\delta$ and $\eta_j\le0$, the left side of \eqref{key} would be at least $\delta(\alpha_i+\beta_j)/(\cdots)>0$ and the right side at most $0$. So either $\eta_j>0$ for all $j$, or $\eta_j<\delta$ for all $j$. Let $\{i,j,k,l\}=\{1,2,3,4\}$. In the first case $\eta_i+\eta_j>0$ and $\eta_i+\eta_j=2\delta-\eta_k-\eta_l<2\delta$. In the second case $\eta_i+\eta_j<2\delta$ and $\eta_i+\eta_j=2\delta-\eta_k-\eta_l>0$. In both cases $\abs{\eta_i+\eta_j-\delta}<\delta$.
+\end{proof}
+
+\begin{corollary}\label{six}
+$\EE[ABC]\ne0$ for all different $A,B,C\in I$, and $\abs I\ge6$.
+\end{corollary}
+\begin{proof}
+The first statement follows since $J\setminus I\neq\emptyset$. Let $R\subseteq I$ be the set in Proposition~\ref{prop:reduction}. If $R$ had only four elements $A,B,C,C'$, then $ABC=\pm C'$ on $\WW$ and $\EE[ABC]=\pm\EE[C']=0$. So the even number $\abs R$ is at least $6$.
+\end{proof}
+
+\section{Moving an insertion through a determinant}\label{sec:transfer}
+
+For two different rows $U,V$ and a function $f$ on $\WW$ define a function $\RR_{UV}f$ on $\WW$ by
+\[
+     (\RR_{UV}f)(a)=\EE\bigl[f\,\big|\,U=-U(a),\ V=-V(a)\bigr].
+\]
+By balance the event on the right has the same probability as $\{U=U(a),V=V(a)\}$, so it has positive probability. This operator is used only inside sums over orderings. No covariant is attached to $\RR_{UV}f$.
+
+Let $\Phi=\Phi'\,D_q$, where $D_q$ is the determinant form on the sites $U,V$ and all $m$ positions and $\Phi'$ is an invariant $m$-linear form on the other sites. For positions $h\ne n$ let $\Phi^{[h,n]}$ be the invariant $m$-linear form that arises from $\Phi$ when $D_q$ is replaced by the product of $\varepsilon$ on $(h,n)$ at $U$, of $\varepsilon$ on $(h,n)$ at $V$, and of $D_{q-1}$ on $U,V$ and the other $m-2$ positions. If $\Phi$ contains determinant forms $D_q$ on two disjoint pairs $\{U,V\}$ and $\{U',V'\}$, let $\Phi^{[h,n],[n,n']}$ arise from $\Phi$ by the replacement on $\{U,V\}$ with $(h,n)$ and on $\{U',V'\}$ with $(n,n')$, where $n\ne h$ and $n'\ne n$. The case $n'=h$ is allowed. The two replacements concern different sites, so they do not interfere.
+
+\begin{lemma}\label{transfer}
+For every single ordering $\sigma\in\Oo$, every position $h$ and every function $f$ on $\WW$,
+\begin{align}
+  \sum_{n\ne h}\Phi^{[h,n]}(\sigma)\,f(\sigma(n))&=2(2q-1)\,\Phi(\sigma)\,(\RR_{UV}f)(\sigma(h)),\label{move1}\\
+  \sum_{n\ne h}\ \sum_{n'\ne n}\Phi^{[h,n],[n,n']}(\sigma)\,f(\sigma(n'))&=4(2q-1)^2\,\Phi(\sigma)\,(\RR_{UV}\RR_{U'V'}f)(\sigma(h)).\label{move2}
+\end{align}
+\end{lemma}
+\begin{proof}
+We compare the two factors on $U,V$ for a fixed $\sigma$. Let the words $00,01,10,11$ occur at $U,V$ with multiplicities $q-b,b,b,q-b$ in $\sigma$. If $\sigma(n)$ is not opposite to $\sigma(h)$ at both sites, then $\Phi^{[h,n]}(\sigma)=0$. Otherwise there are two cases. If $\sigma(h)$ has equal letters at $U$ and $V$, the product of the two $\varepsilon$ is $1$, and the remaining list has multiplicities $q-1-b,b,b,q-1-b$. If the letters are different, the product of the two $\varepsilon$ is $-1$, and the remaining multiplicities are $q-b,b-1,b-1,q-b$. By \eqref{D} the quotient of the new factor by the old one is
+\[
+   \frac{\binom{2q}q\binom qb}{\binom{2q-2}{q-1}\binom{q-1}b}=\frac{2(2q-1)}{q-b}
+   \quad\mbox{or}\quad
+   \frac{\binom{2q}q\binom qb}{\binom{2q-2}{q-1}\binom{q-1}{b-1}}=\frac{2(2q-1)}b .
+\]
+In the second case the sign $(-1)^{b-1}$ and the sign $-1$ of the two $\varepsilon$ together give $(-1)^b$. In both cases the denominator is the number of positions $n$ such that $\sigma(n)$ is opposite to $\sigma(h)$ at $U$ and $V$, and $h$ is not one of these. So the left side of \eqref{move1} is $2(2q-1)\Phi(\sigma)$ times the average of $f(\sigma(n))$ over these positions. As $\sigma$ takes each value $a$ exactly $w_a$ times, this average is $(\RR_{UV}f)(\sigma(h))$.
+
+For \eqref{move2} fix $n$ and sum over all $n'\ne n$ first, including $n'=h$. By \eqref{move1} for the pair $\{U',V'\}$, with $n$ in place of $h$, this sum is $2(2q-1)\Phi^{[h,n]}(\sigma)(\RR_{U'V'}f)(\sigma(n))$. Then apply \eqref{move1} to the function $\RR_{U'V'}f$.
+\end{proof}
+
+The point of the lemma is that \eqref{move1} and \eqref{move2} hold for each ordering separately. No independence between the sites $U,V$ and the other sites is assumed.
+
+Let $T$ be a triple and call the rows outside $T$ \emph{external}. By Lemma~\ref{triple} we may choose the pairing of the external rows in $\Phi_T$ as we like. The bracket $\br f_T$ does not depend on it; only the constant $\kappa\ne0$ does. We assume \eqref{fail} and claim the following rules, in which $U,V,U',V'$ are different external rows:
+\begin{align}
+   \br{\RR_{UV}f}_T&=0\quad(f\in\FF),\label{T1}\\
+   \br{A\cdot\RR_{UV}B}_T&=0\quad(A,B\in I),\label{T2}\\
+   \br{\RR_{UV}\RR_{U'V'}f}_T&=0\quad(f\in\FF).\label{T3}
+\end{align}
+For the proof let $\Phi=\Phi_T$ with a pairing of the external rows that contains $\{U,V\}$, and for \eqref{T3} also $\{U',V'\}$. Let $h$ be the position of $\Phi_T$ in Lemma~\ref{triple}, the first of the two positions that carry the factors $\varepsilon$. Take \eqref{move1} as it stands, then \eqref{move1} for $f=B$ multiplied by $A(\sigma(h))$, then \eqref{move2}. In each case sum over $\sigma\in\Oo$ and use Lemma~\ref{triple} on the right side. This gives
+\begin{align*}
+   2(2q-1)\,\kappa\,\br{\RR_{UV}f}_T&=\sum_{n\ne h}\bigl(\Phi^{[h,n]}\bigr)_n(f),\\
+   2(2q-1)\,\kappa\,\br{A\cdot\RR_{UV}B}_T&=\sum_{n\ne h}\ \sum_{\sigma\in\Oo}A(\sigma(h))\,B(\sigma(n))\,\Phi^{[h,n]}(\sigma),\\
+   4(2q-1)^2\,\kappa\,\br{\RR_{UV}\RR_{U'V'}f}_T&=\sum_{n\ne h}\ \sum_{n'\ne n}\bigl(\Phi^{[h,n],[n,n']}\bigr)_{n'}(f).
+\end{align*}
+The forms $\Phi^{[h,n]}$ and $\Phi^{[h,n],[n,n']}$ are invariant $m$-linear forms. So the first and the third right side are zero by \eqref{rule1} for $f\in\FF$, and the second is zero by \eqref{rule2} for $A,B\in I$, with the two insertions at the different positions $h$ and $n$. On each right side the function $f$ stands at one position, or $A$ and $B$ stand at two. So at most two insertions of $\Omega$ are used, however many determinants were replaced. In \eqref{T2} nothing is assumed about $A$ and $B$ except that they are rows of $I$. No relation between $A$, $B$ and the sites of $T$, $U$, $V$ is used: $A$ and $B$ may be equal, and they may be rows of $T$ or of the pair $\{U,V\}$.
+
+Next we compute $\RR_{UV}$. Put $\rho=\rho(U,V)$ and write $\EE[f|U,V]=\alpha+\beta U+\gamma V+\delta UV$. Multiplying by $\one,U,V,UV$ and taking expectations we get
+\begin{equation}\label{reg}
+\begin{gathered}
+  \beta+\rho\gamma=\EE[Uf],\qquad\rho\beta+\gamma=\EE[Vf],\qquad\delta=\frac{\EE[UVf]-\rho\,\EE[f]}{1-\rho^2},\qquad\alpha=\EE[f]-\rho\delta,\\
+  \RR_{UV}f=\alpha-\beta U-\gamma V+\delta UV .
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{conseq}
+Assume \eqref{fail}. Let $T$ be a triple.
+\begin{enumerate}
+\item[(a)] $\br U_T=0$ for every $U\in I\setminus T$.
+\item[(b)] $\br{\RR_{UV}W}_T=0$ if $U,V,W$ are different external rows, $W\in I$, and there is a further external row $W'\in I$ different from $U,V,W$.
+\item[(c)] $\br{A(UV-\rho(U,V))}_T=0$ for $A\in I$ and different external rows $U,V\in I$.
+\item[(d)] Let $X\in J\setminus I$ and let $A,B,C\in I$ be different. Then the products $XAB$, $XA$ and $XB$ do not occur in the expansion of $\EE[C|X,A,B]$.
+\item[(e)] Let $A,B,C\in I$ be different. Any two sign vectors that $(A,B,C)$ takes on $\WW$ are joined by a chain of sign vectors that are taken, in which neighbours differ in one entry.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First let $U,V\in I$ be different. We show
+\begin{equation}\label{span}
+      \one,\ U,\ V,\ UV\ \in\ \RR_{UV}(\FF).
+\end{equation}
+The functions $\one$ and $UV$ are in $\FF$ and are fixed by $\RR_{UV}$. Choose $W\in I$ different from $U$ and $V$, and put $\mu=\EE[UVW]$, which is not zero by Corollary~\ref{six}. For $f=UW$ we have $\EE[Uf]=\EE[W]=0$ and $\EE[Vf]=\mu$. For $f=VW$ the two values are $\mu$ and $0$. By \eqref{reg} the two vectors $(\beta,\gamma)$ are linearly independent. This proves \eqref{span}.
+
+(a) By Corollary~\ref{six} there is $V\in I\setminus T$ different from $U$. Use \eqref{T1} and \eqref{span}. (b) By \eqref{span}, $W=\RR_{WW'}f$ with $f\in\FF$. Use \eqref{T3}. (c) Choose $B\in I$ different from $U$ and $V$. In \eqref{reg} for $f=B$ we have $\delta=\EE[UVB]/(1-\rho^2)\ne0$ and $\alpha=-\rho\delta$. So $\RR_{UV}B=\delta(UV-\rho)-\beta U-\gamma V$. Multiply by $A$ and use \eqref{T2}. The terms $AU$ and $AV$ vanish by \eqref{rule1}.
+
+(d) Use \eqref{cube} for $T=\{X,A,B\}$. By (a) $\br C_T=0$, and by \eqref{rule1} $\br{CA}_T=\br{CB}_T=0$. These are $8$ times the coefficients of $XAB$, $XB$ and $XA$, up to a common factor.
+
+(e) Since $\EE[ABC]\ne0$, we have $r\ne0$ for the triple $T=\{A,B,C\}$, so all four $p_j$ occur. As $\sum c_j$ is odd, some $c_j$ is odd. Suppose that $\bp_j$ is the only word among $\bp_1,\dots,\bp_4$ that occurs. Then by Lemma~\ref{nonvan}(c) $j$ is the only active index. Take $U\in I\setminus T$. By (a), $\EE[U|p_j]=\EE[U|\bp_j]$, and by $\br{AU}_T=0$, $\EE[U|p_j]=-\EE[U|\bp_j]$. So $\EE[U|\bp_j]=0$. This is impossible, because the words that restrict to $\bp_j$ have total weight $c_j$, which is odd. So at least two words $\bp_i,\bp_j$ occur. The word $\bp_i$ differs in one letter from the three words $p_k$ with $k\ne i$. So the words that occur are connected.
+\end{proof}
+
+\section{The end of the proof}\label{sec:end}
+
+We still assume \eqref{fail}. Fix $X\in J\setminus I$ and two different rows $A_0,B_0\in I$, and let $T_0=\{X,A_0,B_0\}$. We write $\br f_0$ for the sum \eqref{cube} for this triple.
+
+\subsection{A row outside \texorpdfstring{$J$}{J}}
+We have $\br{XA_0B_0}_0=8$. On the other hand $\br\one_0=0$, and $\br U_0=0$ for every row $U\in J$: for $U\in T_0$ this is clear from \eqref{cube}, for $U\in I\setminus T_0$ it is Lemma~\ref{conseq}(a), and for $U\in J\setminus I$ it is \eqref{rule1}. By Lemma~\ref{line}(b) the function $XA_0B_0$ is a combination of $\one$ and all rows. So there is a row $L\notin J$ with
+\[
+     M=\br L_0\ne0 .
+\]
+We shall use $L$ only as a function and in the pairs of Lemma~\ref{transfer}, never as an insertion.
+
+Let $I'=I\setminus\{A_0,B_0\}$. By Corollary~\ref{six} $\abs{I'}\ge4$. For $G\in I'$ put $t_G=\rho(L,G)$ and $M_G=\br{LG}_0$. For different $G,H\in I'$ put
+\[
+    \mu_{GH}=\EE[LGH],\qquad v_{GH}=t_H-t_G\,\rho(G,H) .
+\]
+Then
+\begin{equation}\label{pairM}
+     \mu_{GH}M=v_{GH}M_G,\qquad v_{GH}M=\mu_{GH}M_G .
+\end{equation}
+For the first equation use \eqref{T1} with $f=GH$ and the pair $L,G$. By \eqref{reg} with $\EE[Lf]=\mu_{GH}$, $\EE[Gf]=0$, $\EE[f]=\rho(G,H)$ and $\EE[LGf]=t_H$, the coefficients are $\beta=\mu_{GH}/(1-t_G^2)$ and $\delta=v_{GH}/(1-t_G^2)$. Since $\br\one_0=\br G_0=0$, we get $-\beta M+\delta M_G=0$. For the second equation use Lemma~\ref{conseq}(b) with the pair $L,G$, with $W=H$ and with $W'\in I'\setminus\{G,H\}$. This gives $\br{\RR_{LG}H}_0=0$. For $f=H$ we have $\EE[Lf]=t_H$, $\EE[Gf]=\rho(G,H)$, $\EE[f]=0$ and $\EE[LGf]=\mu_{GH}$, so now $\beta=v_{GH}/(1-t_G^2)$ and $\delta=\mu_{GH}/(1-t_G^2)$.
+
+Let $G\in I'$ and suppose there is $H\in I'$, $H\ne G$, with $\abs{t_H}\ge\abs{t_G}$. By \eqref{rho}, $t_G\ne0$ and $\abs{\rho(G,H)}<1$, so $v_{GH}\ne0$. Then \eqref{pairM} gives $M_G^2=M^2$. At most one element of $I'$ has no such $H$. So there are three different rows in $I'$ with $M_G=\pm M$.
+
+We may assume that $M_G=M$ for these three rows. To see this, exchange the letters $0$ and $1$ at the sites of those of the three rows that have $M_G=-M$. By Lemma~\ref{flip} the new set of words is irreducibly balanced with the same weights, it satisfies \eqref{fail}, and it has the same sets $J$ and $I$. The rows $X$, $A_0$, $B_0$ and $L$ are not changed. So the functional $\br{\,\cdot\,}_0$ and the number $M$ are not changed either. The rows $G$ at the sites in question are replaced by $-G$, and their numbers $M_G=\br{LG}_0$ change sign. Everything said so far in Sections~\ref{sec:ins} to \ref{sec:end} holds for the new set of words, with the same $X$, $A_0$, $B_0$ and $L$. We replace $\WW$ by the new set. The three rows, which now have $M_G=M$, are called the \emph{chosen rows}. For two chosen rows $G,H$ the first equation in \eqref{pairM}, used in both orders, gives
+\[
+   t_H-t_G\,\rho(G,H)=\mu_{GH}=t_G-t_H\,\rho(G,H),
+\]
+so $(t_H-t_G)(1+\rho(G,H))=0$ and $t_G=t_H$. Hence there is a number $t$ with
+\begin{equation}\label{t}
+    t_G=t,\qquad0<\abs t<1,\qquad\mu_{GH}=t\,(1-\rho(G,H))\ne0
+\end{equation}
+for all chosen rows $G\neq H$.
+
+\subsection{A vanishing conditional expectation}
+For a chosen row $G$ put
+\[
+    \zeta_G=(1-G)(L+t)=L+t-LG-tG .
+\]
+
+\begin{lemma}\label{zeta}
+Let $G$ be a chosen row and let $A,B\in I$ be different from each other and from $G$. Then $\EE[\zeta_G|X,A,B]=0$ for all eight values of $(X,A,B)$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1.} Let $f\in\FF$. By \eqref{T1} for $T_0$ and the pair $L,G$, and by \eqref{reg}, $0=\br{\RR_{LG}f}_0=(\delta-\beta)M$, since $\br L_0=\br{LG}_0=M$ and $\br\one_0=\br G_0=0$. So $\beta=\delta$. With the values of $\beta$ and $\delta$ from \eqref{reg} this says $\EE[Lf]-t\,\EE[Gf]=\EE[LGf]-t\,\EE[f]$, which is
+\[
+        \EE[\zeta_Gf]=0\qquad(f\in\FF).
+\]
+Take $f=\one,X,AB,GA,GB$, and note $G\zeta_G=-\zeta_G$. We see that $\zeta_G$ is orthogonal to $\one,X,AB,A,B$ with respect to $\EE$.
+
+\emph{Step 2.} Now let $T=\{X,A,B\}$. The rows $L$ and $G$ are external. Let $H$ be another chosen row; it may be $A$ or $B$. By \eqref{t}, \eqref{reg} for $f=H$ gives $\beta=\delta=u$ with $u=t(1-\rho(G,H))/(1-t^2)\ne0$, and $\gamma=\rho(G,H)-tu$, $\alpha=-tu$. So
+\begin{equation}\label{RH}
+  \RR_{LG}H=-u\,\zeta_G-\rho(G,H)\,G,\qquad
+  \RR_{LG}(GH)=-G\cdot\RR_{LG}H=-u\,\zeta_G+\rho(G,H).
+\end{equation}
+By \eqref{T1} with $f=GH$ and $\br\one_T=0$ we get $\br{\zeta_G}_T=0$. By \eqref{T2} with the insertions $A$ and $H$, $\br{A\cdot\RR_{LG}H}_T=0$, and $\br{AG}_T=0$ by \eqref{rule1}. So $\br{A\zeta_G}_T=0$. In the same way $\br{B\zeta_G}_T=0$.
+
+\emph{Step 3.} By \eqref{cube} these three equations say that the coefficients of $XAB$, $XB$ and $XA$ in the expansion of $\bar\zeta=\EE[\zeta_G|X,A,B]$ vanish. So $\bar\zeta$ is a combination of $\one,X,A,B,AB$, and by Step 1
+\[
+    \EE[\bar\zeta^{\,2}]=\EE[\zeta_G\,\bar\zeta]=0 .
+\]
+By Corollary~\ref{cor:triple}(a) all eight values of $(X,A,B)$ have positive probability. So $\bar\zeta=0$.
+\end{proof}
+
+\subsection{The contradiction}
+Let $G,H,K$ be the three chosen rows, in any order. Use the triple $T=\{X,L,G\}$. It contains $X$, so it is full. We claim that
+\begin{equation}\label{face}
+   \br F_T=\br{GF}_T=0\quad\mbox{for every combination $F$ of }\one,H,K,HK .
+\end{equation}
+Indeed $\br\one_T=\br G_T=0$ by \eqref{cube}, $\br H_T=\br K_T=0$ by Lemma~\ref{conseq}(a), and $\br{HK}_T=\br{GH}_T=\br{GK}_T=0$ by \eqref{rule1}. Finally $\br{GHK}_T=\rho(H,K)\br G_T=0$ by Lemma~\ref{conseq}(c) with $A=G$ and the pair $H,K$.
+
+By \eqref{cube}, \eqref{face} says that the coefficients of $XLG$ and $XL$ in the expansion of $\EE[F|X,L,G]$ vanish. So for $G=1$ the slope of this function in $L$,
+\[
+   \tfrac12\bigl(\EE[F|X=x,L=1,G=1]-\EE[F|X=x,L=-1,G=1]\bigr),
+\]
+does not depend on $x$. Put $l_x=\EE[L|X=x,G=1]$. Since $T$ is full, $\abs{l_x}<1$. As $L$ takes only two values, the slope is the conditional covariance of $L$ and $F$ divided by the conditional variance $1-l_x^2$ of $L$, given $X=x$ and $G=1$.
+
+Apply this to the indicator functions
+\[
+   F_0=\one_{\{H=-1\}}=\tfrac12(1-H),\qquad F_1=\one_{\{H=-1,K=1\}}=\tfrac14(1-H)(1+K).
+\]
+Lemma~\ref{zeta} for the chosen row $H$ and the rows $G,K$ says $\EE[F_0(L+t)|X,G,K]=0$. Averaging over $K$, or restricting to $K=1$, gives $\EE[(L+t)F_i|X=x,G=1]=0$ for $i=0,1$. So the conditional covariance of $L$ and $F_i$ is $-(t+l_x)\EE[F_i|X=x,G=1]$, and the slope of $F_i$ is
+\begin{equation}\label{slope}
+     -\frac{l_x+t}{1-l_x^2}\ \EE[F_i|X=x,G=1]\qquad(i=0,1).
+\end{equation}
+Both numbers are independent of $x$. The factor $\EE[F_0|X=x,G=1]$ is positive for $x=\pm1$, since the triple $\{X,G,H\}$ is full. If the slope of $F_0$ were zero, then $l_1=l_{-1}=-t$ and $\EE[L|G=1]=-t$. But $\EE[L|G=1]=\EE[LG]=t\neq0$. So the slope of $F_0$ is not zero, and we may divide. The quotient of the two slopes is
+\[
+     \Pr(K=1\,|\,X=x,\ G=1,\ H=-1),
+\]
+and it is independent of $x$. By Lemma~\ref{conseq}(d), $\EE[K|X,G,H]=\xi X+(\mbox{a function of $G$ and $H$})$ with a constant $\xi$. For $G=1$, $H=-1$ it does not depend on $X$. So $\xi=0$, and $K$ and $X$ are conditionally independent given $G$ and $H$.
+
+The roles of the three chosen rows can be exchanged. So each of them is conditionally independent of $X$ given the other two. It follows that $\EE[X|G,H,K]$ has the same value at any two sign vectors that occur and differ in one entry. By Lemma~\ref{conseq}(e) it is constant on all sign vectors that occur, and the constant is $\EE[X]=0$. Therefore $\EE[XG]=0$, contrary to \eqref{rho}. So \eqref{fail} is impossible, and $3\in\KK$ for all odd $d\ge3$ and odd $q\ge3$. Together with Proposition~\ref{easy} and Proposition~\ref{double} this proves Theorem~\ref{main}.\qed
+
+\section{The degree \texorpdfstring{$m$}{m} for odd \texorpdfstring{$d$ and odd $q$}{d and q}}\label{sec:one}
+
+\subsection{Mass six}
+We prove Theorem~\ref{one}(a). Let $d\ge5$ be odd and let the words be
+\[
+ a=0^d,\quad b_1=111\,0^{d-3},\quad b_2=011\,1^{d-3},\quad b_3=101\,1^{d-3},\quad b_4=110\,1^{d-3} .
+\]
+Let $n_0,n_1,\dots,n_4$ be the entries of a relation with sum $2h$, in this order. The letters $1$ at the first three sites and at the last site give $n_1+n_3+n_4=n_1+n_2+n_4=n_1+n_2+n_3=n_2+n_3+n_4=h$. So $n_1=\dots=n_4=h/3$ and $n_0=2h/3$. The relations form a line spanned by $(2,1,1,1,1)$. Hence the set is irreducibly balanced, $m=6$ and $q=3$.
+
+For a six-linear invariant form $\Theta$ at one site and $S\subseteq\{1,\dots,6\}$ let $\Theta(S)$ be its value when the arguments are $e_1$ at the positions in $S$ and $e_0$ at the others. It is zero unless $\abs S=3$. Let $S^c$ be the complement of $S$. The matrix with $e_0\mapsto e_1$, $e_1\mapsto-e_0$ gives $\Theta(S^c)=-\Theta(S)$ for $\abs S=3$. The Lie algebra elements $e_0\mapsto e_1\mapsto0$ and $e_1\mapsto e_0\mapsto0$ give
+\begin{equation}\label{lowering}
+   \sum_{x\in S^c}\Theta(S\setminus\{y\}\cup\{x\})=-\Theta(S)\quad(y\in S),\qquad
+   \sum_{y\in S}\Theta(S\setminus\{y\}\cup\{x\})=-\Theta(S)\quad(x\in S^c).
+\end{equation}
+For the first equation consider the two-element set $S\setminus\{y\}$, to which one position is added in all ways. For the second take the four-element set $S\cup\{x\}$ and remove one position in all ways.
+
+Every invariant six-linear form on $(\C^2)^{\otimes d}$ is a sum of products $\Theta_1\Theta_2\Theta_3\chi$, where $\Theta_i$ is an invariant form at the site $i$ and $\chi$ is a product of invariant forms at the $d-3$ other sites. All these sites have the same letters in our words. Let $\chi(S)$ be the value of $\chi$ when $S$ is the set of positions with the letter $1$ there. As $d-3$ is even, $\chi(S^c)=\chi(S)$. An ordering of the list is given by the set $S$ of the positions of $b_2,b_3,b_4$, a bijection $y\colon\{2,3,4\}\to S$, and the position $x\in S^c$ of $b_1$. The letters $1$ at the first site are then at $S\setminus\{y_2\}\cup\{x\}$, and at the second and third site with $y_3$ and $y_4$ in place of $y_2$. So the sum over all orderings is $\sum_S\chi(S)g(S)$ with
+\[
+   g(S)=\sum_{x\in S^c}\ \sum_{y}\ \Theta_1(S\setminus\{y_2\}\cup\{x\})\,\Theta_2(S\setminus\{y_3\}\cup\{x\})\,\Theta_3(S\setminus\{y_4\}\cup\{x\}).
+\]
+We show $g(S^c)=-g(S)$. Then the sum is zero, and Theorem~\ref{one}(a) follows with Theorem~\ref{main}.
+
+Consider the $3\times3$ matrices $A^{(i)}_{yx}=\Theta_i(S\setminus\{y\}\cup\{x\})$ with $y\in S$, $x\in S^c$. By \eqref{lowering} all row sums and all column sums of $A^{(i)}$ are equal to one number. The function $g(S)$ is the sum over the columns $x$ of the permanents of the $3\times3$ matrices formed by the columns $x$ of $A^{(1)},A^{(2)},A^{(3)}$. The complement of $S^c\setminus\{x\}\cup\{y\}$ is $S\setminus\{y\}\cup\{x\}$. So $-g(S^c)$ is the corresponding sum over the rows $y$. Both sums are the polarizations, up to the same factor, of the cubic forms
+\[
+    A\mapsto\sum_x\prod_yA_{yx}\quad\mbox{and}\quad A\mapsto\sum_y\prod_xA_{yx}
+\]
+on the vector space of $3\times3$ matrices whose row and column sums are all equal. So it is enough that the two cubic forms agree on this space. If $t_1,t_2,t_3$ have sum $c$, then $6t_1t_2t_3=c^3-3c\sum t_i^2+2\sum t_i^3$. So for a matrix with all row and column sums $c$, six times each of the two forms is $3c^3-3c\sum A_{yx}^2+2\sum A_{yx}^3$.\qed
+
+\subsection{Contraction of two sites}
+For parts (b) and (c) of Theorem~\ref{one} we contract the first two sites. Let $V=\C^2\otimes\C^2$ with the symmetric bilinear form $g=\varepsilon\otimes\varepsilon$, and let $U=\Sym^2\C^2\subset V$. We use the basis
+\[
+   u_+=e_1\otimes e_1,\qquad u_0=e_0\otimes e_1+e_1\otimes e_0,\qquad u_-=e_0\otimes e_0
+\]
+of $U$. We have $g(u_+,u_-)=1$ and $g(u_0,u_0)=-2$, and the other values on basis vectors, up to symmetry, are zero. For $d=\ell+2$ and a state $\varphi\in V\otimes(\C^2)^{\otimes\ell}$ let $Z(\varphi)\in(\C^2)^{\otimes\ell}\otimes(\C^2)^{\otimes\ell}$ be the contraction of $\varphi\otimes\varphi$ by $g$ in the two factors $V$. Collecting the two factors $\C^2$ of each site we view $Z(\varphi)$ as an element of $V^{\otimes\ell}$. It is invariant under the groups at the first two sites and equivariant for the others.
+
+\begin{lemma}\label{contract}
+Let $p\ge1$.
+\begin{enumerate}
+\item[(a)] Let $\lambda$ be a $p$-linear form on $U^{\otimes\ell}$ that is a product of $\SL_2(\C)$-invariant $p$-linear forms on $U$, one for each of the $\ell$ sites. If $Z(\varphi)\in U^{\otimes\ell}$ and $\lambda(Z(\varphi),\dots,Z(\varphi))\neq0$, then some invariant of degree $2p$ detects $\varphi$.
+\item[(b)] Suppose that $\varphi$ does not change when the first two sites are exchanged and that $Z(\varphi)\in U^{\otimes\ell}$. If some invariant of degree $2p$ detects $\varphi$, then there is a form $\lambda$ as in \textup{(a)} with $\lambda(Z(\varphi),\dots,Z(\varphi))\ne0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $\operatorname{pr}\colon V^{\otimes\ell}\to U^{\otimes\ell}$ be the symmetrization at each site. It is equivariant, and $\varphi'\mapsto\lambda(\operatorname{pr}Z(\varphi'),\dots,\operatorname{pr}Z(\varphi'))$ is an invariant of degree $2p$ which detects $\varphi$.
+
+(b) The form $g(v,v)$ is twice the determinant of the $2\times2$ matrix $v$. So $\SL_2(\C)^2$ acts on $V$ through $\SO(V)$. The kernel of $\SL_2(\C)^2\to\SO(V)$ is finite, both groups have dimension $6$, and $\SO(V)$ is connected. So this map is surjective. The exchange $\tau$ of the two factors of $V$ fixes $U$, which has dimension $3$, and is $-1$ on the line of alternating tensors. So $\tau$ and $\SO(V)$ generate $\OO(V)$. In the same way $\SL_2(\C)$ acts on $U$ through all of $\SO(U)$.
+
+Let $\Phi$ be the polarization of an invariant of degree $2p$ that detects $\varphi$. Since $\tau\varphi=\varphi$, the average of $\Phi$ and $\Phi\circ\tau$ has the same value at $\varphi$. It is invariant under $\OO(V)$ and under the groups at the other $\ell$ sites. We may assume that $\Phi$ has these properties. The first fundamental theorem of invariant theory for the orthogonal group \cite[10.2(a)]{KP} says that the polynomial invariants of $\OO(V)$ in several vectors of $V$ are generated by the values of $g$ on pairs of the vectors. So every multilinear form on $V$ that is invariant under $\OO(V)$ is a combination of products of forms $g$ on disjoint pairs of the arguments. We use this with coefficients in the space of $2p$-linear forms on $(\C^2)^{\otimes\ell}$: the form $\Phi$ is a sum $\sum_\omega g_\omega\lambda_\omega$ over the perfect matchings $\omega$ of the $2p$ positions, where $g_\omega$ is the product of the forms $g$ on the pairs of $\omega$ and $\lambda_\omega$ is a $2p$-linear form on $(\C^2)^{\otimes\ell}$. Averaging over $\SU(2)^\ell$ we may take the $\lambda_\omega$ invariant under $\SL_2(\C)^\ell$. The value of $g_\omega\lambda_\omega$ at $\varphi$ is obtained from $\lambda_\omega$ by putting a copy of $Z(\varphi)$ into each pair of $\omega$. So one of the $\lambda_\omega$ gives an invariant $p$-linear form on $V^{\otimes\ell}$ that is not zero at $Z(\varphi)$. Restrict it to $U^{\otimes\ell}$. The invariant $p$-linear forms on $U^{\otimes\ell}$ under $\SL_2(\C)^\ell$ are sums of products of invariant forms on $U$, one for each site, and one of these products is not zero at $Z(\varphi)$.
+\end{proof}
+
+Fix a volume form $\det$ on $U$. If $p$ is odd, every $\SO(U)$-invariant $p$-linear form on $U$ is a combination of products of one determinant of three arguments and $\frac12(p-3)$ factors $g$ on pairs of the others. This is the first fundamental theorem for $\SO(U)$ \cite[10.2(b)]{KP}, by which the invariants are generated by the values of $g$ and the determinants of three of the vectors; products of two determinants are polynomials in the values of $g$.
+
+\subsection{The words of Theorem~\ref{one}\textup{(b)} and \textup{(c)}}
+Let $\ell\ge3$, and let $\WW$ consist of the words $11\,1^\ell$, $10\,0^\ell$, $01\,0^\ell$, $00\,u_i$ as in Theorem~\ref{one}(c). For $\ell=3$ this is the set in part (b). Let an integer relation of sum $2h$ have the entries $n_1,n_2,n_3$ and $n'_1,\dots,n'_\ell$. Balance at the first two sites gives $n_1+n_2=n_1+n_3=h$, so $n_2=n_3$ and $n_1=\sum_in'_i$. Balance at the site $i+2$ gives $n_1+\sum_{j\ne i}n'_j=h$, so all $n'_i$ are equal to one number $n'$. Then $n_1=\ell n'$, $h=(2\ell-1)n'$ and $n_2=(\ell-1)n'$. So the set is irreducibly balanced with the weights stated, and $q=2\ell-1$ is odd.
+
+Let $\psi$ be the sum of the words. It does not change when the first two sites are exchanged. Since $g(e_1\otimes e_1,e_0\otimes e_0)=1$ and $g(e_1\otimes e_0,e_0\otimes e_1)=-1$, the contraction of the first word with the words $00\,u_i$, in both orders, and of the two words of weight $\ell-1$ with each other gives
+\begin{equation}\label{Z}
+   Z(\psi)=\sum_{i=1}^\ell u_+^{\otimes(i-1)}\otimes u_0\otimes u_+^{\otimes(\ell-i)}-2\,u_-^{\otimes\ell}\ \in\ U^{\otimes\ell}.
+\end{equation}
+This tensor does not change when the $\ell$ sites are permuted.
+
+\begin{proof}[Proof of Theorem~\ref{one}\textup{(b)}]
+Let $\ell=3$ and $q=5$. By Lemma~\ref{contract}(b) with $p=q$ and by the description of the invariant forms on $U$ after it, it is enough to show $\lambda(Z,\dots,Z)=0$ for $Z=Z(\psi)$ and every product $\lambda=\lambda_1\lambda_2\lambda_3$, where $\lambda_i$ is the product of $g$ on a pair $E_i$ of the five positions and the determinant of the other three positions. The three pairs $E_1,E_2,E_3$ form a graph on the five positions, which may have multiple edges. We show that there is an involution $\iota$ of the positions which maps the family $(E_1,E_2,E_3)$ to itself up to order and for which the product of the signs of the three determinants changes. Applying $\iota$ does not change the value $\lambda(Z,\dots,Z)$, because all five arguments are equal. It turns $\lambda$ into $-\lambda$ up to a permutation of the three sites, and $Z$ is symmetric. So the value is its own negative.
+
+If $\iota$ exchanges two edges $E_i,E_j$, then it maps the complement of $E_i$ to that of $E_j$ and back by the inverse map, so the two signs are equal and their product is $1$. If $\iota$ fixes an edge, the sign is that of $\iota$ on the complementary three positions. Now there are the following cases.
+\begin{itemize}
+\item At least two positions are on no edge. Exchange two of them. All three edges are fixed and all three signs are $-1$.
+\item There is a double edge $E_i=E_j$, and at most one position is on no edge. Then the third edge is disjoint from the double edge. Exchange the two ends of the double edge. The signs for the double edge are $1$, the third one is $-1$.
+\item The edges are different and at most one position is on no edge. Then the graph is a star with three edges, a path with three edges, or a path with two edges and a disjoint edge. In the first and third case exchange two ends that have a common neighbour. Two edges are exchanged and the third is fixed with the sign $-1$. In the second case reverse the path. The two outer edges are exchanged. The middle edge is fixed, and on its complement, which consists of the two ends and the isolated position, $\iota$ is a transposition.
+\end{itemize}
+In a graph with three different edges on five vertices the only other possibility is a triangle, which has two isolated positions. So all cases are covered.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{one}\textup{(c)}]
+Let $\ell\ge4$, not necessarily odd. By Lemma~\ref{contract}(a) with $p=q$ we need a product $\lambda$ of invariant $q$-linear forms on $U$, one for each site, with $\lambda(Z,\dots,Z)\ne0$. Name the $q=2\ell-1$ positions $\alpha_1,\dots,\alpha_\ell,\beta_1,\dots,\beta_{\ell-1}$. At each site take one determinant, whose arguments are two positions $\alpha$ and then one position $\beta$, and match the other $\ell-2$ positions $\alpha$ with the other $\ell-2$ positions $\beta$ by factors $g$. The two positions $\alpha$ in the determinant are, in this order, $\alpha_1,\alpha_2$ at the sites $1$ and $2$, and $\alpha_{i-1},\alpha_i$ at the site $i\ge3$. At the site $1$ match $\alpha_j$ with $\beta_{j-2}$ and at the site $2$ match $\alpha_j$ with $\beta_{j-1}$ for $3\le j\le\ell$. At the other sites the matching is arbitrary.
+
+The graph on the positions formed by all matched pairs is connected: the sites $1$ and $2$ give a path $\beta_1,\alpha_3,\beta_2,\alpha_4,\dots,\alpha_\ell,\beta_{\ell-1}$. The position $\alpha_1$ is matched at the site $3$, and $\alpha_2$ at the site $4$. (For $\ell=3$ the position $\alpha_2$ is never matched. The argument breaks down there, as it must.)
+
+Expand $\lambda(Z,\dots,Z)$ by choosing at each position one term of \eqref{Z}. Let $n$ positions carry a term with a factor $u_0$ and $q-n$ positions the term $-2u_-^{\otimes\ell}$. In a term that is not zero, each determinant has the arguments $u_+,u_0,u_-$ in some order, and each factor $g$ has the arguments $u_+,u_-$ or $u_0,u_0$. So the numbers of factors $u_+$ and $u_-$ are equal, that is, $n(\ell-1)=(q-n)\ell$, and $n=\ell$. There are then $\ell$ factors $u_0$ in all, one for each determinant, and none is left for the factors $g$. So each matched pair joins a position with a term of the first kind and one with the term $-2u_-^{\otimes\ell}$. Since the graph is connected and joins positions $\alpha$ to positions $\beta$, one kind of term is at all $\alpha$ and the other at all $\beta$. There are $\ell$ positions of the first kind, so these are the $\alpha_j$.
+
+Each $\alpha_j$ carries the factor $u_0$ at exactly one site, and there it is an argument of the determinant. Different $\alpha_j$ have different sites. Now $\alpha_\ell$ is an argument of the determinant only at the site $\ell$, and for $3\le j<\ell$ the position $\alpha_j$ only at the sites $j$ and $j+1$. So $\alpha_\ell,\alpha_{\ell-1},\dots,\alpha_3$ carry $u_0$ at the sites $\ell,\ell-1,\dots,3$. The positions $\alpha_1,\alpha_2$ carry it at the sites $1,2$ in one of the two orders. These two choices exchange the first two arguments in both determinants at the sites $1$ and $2$, so they give equal terms. Each term is $\pm(-2)^{\ell-1}\det(u_+,u_0,u_-)^\ell$, because the factors $g(u_+,u_-)$ are $1$. So $\lambda(Z,\dots,Z)=\pm2^\ell\det(u_+,u_0,u_-)^\ell\ne0$. This proves $1\in\KK$. For odd $\ell\geq5$ the numbers $d=\ell+2$ and $q$ are odd, and Theorem~\ref{main}(b) completes the proof. For even $\ell$ the statement is contained in Theorem~\ref{main}(c).
+\end{proof}
+
+\section{Quotient, phases and topological phases}\label{sec:cons}
+
+\begin{proof}[Proof of Corollary~\ref{curve}]
+The first statement is Lemma~\ref{monomial}. The image of $\C^{\WW}$ in the quotient is the image of the composition of $\pi\colon\C^{\WW}\to\C$, which is surjective, with the map from $\C$ to the spectrum of the algebra $\C[\pi^k:k\in\KK]$. This algebra is $\C[\pi]$, $\C[\pi^2,\pi^3]$ or $\C[\pi^2]$ by Theorem~\ref{main}, and the last map is surjective in all three cases.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{phases}]
+Let $g\psi=c\psi$. By Theorem~\ref{main}(b) there are invariants $F$ and $F'$ of degrees $2m$ and $3m$ with $F(\psi)\ne0\ne F'(\psi)$. Then $c^{2m}=1$ and $c^{3m}=1$, so $c^m=1$. Conversely let $c^m=1$. Consider the homomorphism
+\[
+     (\lambda_1,\dots,\lambda_d)\mapsto\Bigl(\prod_i\lambda_i^{X_i(a)}\Bigr)_{a\in\WW}
+\]
+of tori, over $\C^\times$ or over the unit circle. Its image is closed, so it is the set of all $(c_a)$ with $\prod_ac_a^{n_a}=1$ for every integer vector $n$ for which this character is trivial on the image. These $n$ are the integer relations, that is, the multiples of $w$. The point with all coordinates equal to $c$ lies in the image, because the sum of the $w_a$ is $m$ and $c^m=1$. So there are diagonal matrices $\operatorname{diag}(\lambda_i,\lambda_i^{-1})$ that together multiply every $\ket a$ by $c$.
+\end{proof}
+
+The diagonal part of this proof is in \cite[Section V.B]{JES}. The condition $q>1$ is needed. For two opposite words on an odd number of sites the matrix with $e_0\mapsto e_1$, $e_1\mapsto-e_0$ at every site, combined with a diagonal one, multiplies $\psi$ by $i$. So all fourth roots of unity occur although $m=2$. This agrees with $\KK=\{2,4,\dots\}$.
+
+\begin{corollary}\label{JESq}
+Let $\psi$ be one of the five-qubit states
+\[
+\begin{aligned}
+   &\ket{11111}+\ket{10000}+\ket{01000}+\ket{00110}+\ket{00101}+\ket{00011},\\
+   &\ket{00000}+\ket{11100}+\ket{01111}+\ket{10111}+\ket{11011} .
+\end{aligned}
+\]
+Its smallest topological phase is $2\pi/n$ with $n=10$ and $n=6$, respectively. All invariants of degree $n$ vanish at $\psi$, although, by the list in \cite[Table I]{JES}, $2\pi/n$ is not an integer multiple of any other number that occurs there as the smallest topological phase of a five-qubit state.
+\end{corollary}
+\begin{proof}
+The first two statements are Corollary~\ref{phases} and Theorem~\ref{one}. The list in \cite[Table I]{JES} for five qubits is $\pi,\pi/2,\pi/3,\pi/4,\pi/5$. Neither $\pi/5$ nor $\pi/3$ is an integer multiple of another number in this list. The list is the result of a computer search over irreducibly balanced states that is described in \cite[Section VI]{JES}. According to the caption of the table, integer multiples of these numbers are the only topological phases of five-qubit states. We have not checked this search.
+\end{proof}
+
+So the answer to question (1) in \cite[Section VII]{JES} is negative, and the remark on five qubits in \cite[Section VI]{JES} does not hold for these states. The remark is about generators of degree $n$, and these are in particular invariants of degree $n$. By Theorem~\ref{main}(b) and Theorem~\ref{one} the first state is detected in degrees $20$ and $30$ and the second in degrees $12$ and $18$.
+
+\begin{remark}\label{rem:J}
+Johansson \cite[Theorem 5]{J} considers a group of diagonal local symmetries that acts nontrivially on each qubit. It is called $H$ there, and we call it $\Gamma$. It is assumed that the invariant ring of the normalizer of $\Gamma$ on the fixed space of $\Gamma$ involves only one irreducibly balanced monomial up to complex conjugation, and that this monomial contains no conjugated coordinates. The conclusion is that the $\SL_2(\C)^d$-invariant polynomials on the closure of the stratum of $\Gamma$ have a single generator. We refer to version 5 of the preprint, the only one we have read. Let $\Gamma$ be the group of all diagonal elements $(c,g)$, $c\in\mathrm U(1)$, $g\in\SU(2)^5$, with $cg\psi=\psi$ for the first state in Corollary~\ref{JESq}. Its fixed space is spanned by the six words of $\psi$. To see this, let $x$ be a word fixed by $\Gamma$. By the duality used in the proof of Corollary~\ref{phases}, $x=\sum_an_aa$ in $\Z^5$ with integers $n_a$ of sum $1$. Let $n_1,n_2,n_3$ and $n_1',n'_2,n'_3$ belong to the words of weights $3,2,2$ and $1,1,1$. The letters of $x$ are $x_1=n_1+n_2$, $x_2=n_1+n_3$ and $x_{i+2}=n_1+\sum_jn'_j-n'_i$. Eliminating the other numbers gives $5n_1=x_3+x_4+x_5+2(x_1+x_2)-2$. The right side is between $-2$ and $5$, so $n_1$ is $0$ or $1$, and in both cases $x$ is one of the six words. No change of letters at a nonempty set of sites maps the six words to themselves, since such a map would fix the only word of weight $3$. In particular $\Gamma$ acts nontrivially at every site, and its normalizer contains no exchanges of letters. So $\pi$ is, up to conjugation, the only irreducibly balanced monomial, and the assumptions are satisfied as far as we can see. But by Theorem~\ref{one}(b) the invariants restrict to $\C[\pi^2,\pi^3]$, which is not generated by one element. In the proof in \cite{J}, two invariants are written as powers of one element of the function field, here $\pi$, and this element need not be a polynomial invariant.
+\end{remark}
+
+\section{Five sites, and a question}\label{sec:table}
+
+\subsection{A criterion that can be computed}
+\begin{lemma}\label{norm}
+Let $\WW$ be irreducibly balanced with weights of sum $m=2q$, and let $k\ge1$. For a nonnegative integer matrix $n=(n_{ab})_{a,b\in\WW}$ with all row and column sums given by $kw$ let $b_i(n)$ be the sum of the $n_{ab}$ with $a_i=1$, $b_i=0$. Then $k\in\KK$ if and only if
+\begin{equation}\label{Nsum}
+    \mathcal N_k=\sum_n\ \prod_{a,b}\frac1{n_{ab}!}\ \prod_{i=1}^d\frac{(-1)^{b_i(n)}}{\binom{kq}{b_i(n)}}
+\end{equation}
+is not zero.
+\end{lemma}
+\begin{proof}
+Let $\Pi$ be the orthogonal projection of $((\C^2)^{\otimes d})^{\otimes km}$ onto the vectors that are invariant under $\SU(2)^d$. All invariants of degree $km$ vanish at $\psi$ if and only if $\Pi\,\psi^{\otimes km}=0$, that is, if and only if $\langle\psi^{\otimes km},\Pi\,\psi^{\otimes km}\rangle=0$. The projection is the tensor product of the projections $\Pi_i$ for the sites. For two sequences $x,y$ of $2f$ letters with $f$ letters $1$ each, let $b$ be the number of positions with $x=1$, $y=0$. With $g=\left(\begin{smallmatrix}\alpha&-\bar\beta\\\beta&\bar\alpha\end{smallmatrix}\right)$ we get
+\[
+  \langle e_x,\Pi_ie_y\rangle=\int_{\SU(2)}\abs\alpha^{2(f-b)}(-1)^b\abs\beta^{2b}\,dg=(-1)^b\int_0^1t^{f-b}(1-t)^b\,dt=\frac{(-1)^b}{(f+1)\binom fb},
+\]
+because $\abs\alpha^2$ is uniformly distributed on $[0,1]$. Only orderings of the list $kw$ contribute to the inner product. A pair of orderings $\sigma,\sigma'$ has a matrix $n_{ab}=\abs{\{x:\sigma(x)=a,\sigma'(x)=b\}}$, and each matrix belongs to $(km)!/\prod n_{ab}!$ pairs.
+\end{proof}
+
+\begin{lemma}\label{hadamard}
+If $\WW$ is irreducibly balanced with $s$ words, then $q\le s^{s/2}/2^{s-1}$. In particular $q\le6$ for $d=5$ and $q\le2$ for $d=3$.
+\end{lemma}
+\begin{proof}
+Choose $s-1$ linearly independent rows $X_i$ and add the row $\one$. By Lemma~\ref{line}(b) this $s\times s$ matrix $A$ of signs is invertible, and $Aw=(0,\dots,0,2q)$. By Cramer's rule the cofactors of the row $\one$ are the entries of $\frac{\det A}{2q}w$. As $w$ is primitive, $\det A/(2q)$ is an integer. The cofactors are determinants of sign matrices of size $s-1$, so they are divisible by $2^{s-2}$. Hence $2^{s-2}$ divides $\det A/(2q)$, and $2q\cdot2^{s-2}\le\abs{\det A}\le s^{s/2}$ by Hadamard's inequality. For $s\le6$ this gives $q\le6$, for $s\le5$ it gives $q\le3$, and for $s\le4$ it gives $q\le2$.
+\end{proof}
+
+\subsection{The five-site types}
+Two irreducibly balanced sets have the same \emph{type} if they differ by a permutation of the sites and by exchanging the letters $0$ and $1$ at some sites. This does not change $\KK$. Table~\ref{tab} lists all types on five sites. It was \emph{computed} by enumerating, for every weight vector with $q\le6$, all choices of five balanced rows. For each type the sum $\mathcal N_1$ was computed exactly. It is zero for four of them, all with odd $q$, and the column of the first degrees follows from this and Theorem~\ref{main}. In all four cases the vanishing also follows without this computation, from Theorem~\ref{main}(d), Theorem~\ref{one} and the remarks below.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cllc>{\raggedright\arraybackslash}p{3.3cm}@{}}\toprule
+$m$ & words (weight, if not $1$) & $\mathcal N_1$ & first degree & in print\\\midrule
+$2$ & $00000$, $11111$ & $0$ & $4$ & \cite[(23)]{OSa}\\
+$4$ & $00000$, $11110$, $11101$, $00011$ & $21/4$ & $4$ & \cite[(24)]{OSa},\newline\cite[Fig.~1\,b)]{DO}\\
+$4$ & $00000$, $11110$, $11001$, $00111$ & $3$ & $4$ & \cite[Fig.~1\,c)]{DO}\\
+$6$ & $00000\,(2)$, $11110$, $11101$, $11011$, $00111$ & $0$ & $12$ & \cite[(25)]{OSa}\\
+$6$ & $00000$, $11101$, $11011$, $10110$, $01110$, $00001$ & $0$ & $12$ & \cite[(39)]{OS}, \cite[(20)]{JEO}\\
+$6$ & $00000$, $11110$, $11011$, $10101$, $01100$, $00011$ & $32/27$ & $6$ & \cite[(21)]{JES}\\
+$8$ & $00000\,(3)$, $11110$, $11101$, $11011$, $10111$, $01111$ & $965/2592$ & $8$ & \cite[(26)]{OSa}, \cite[(22)]{JES}\\
+$8$ & $00000\,(2)$, $11110\,(2)$, $11011$, $10101$, $01101$, $00011$ & $3155/5184$ & $8$ & \\
+$10$ & $00000\,(3)$, $11110\,(2)$, $11101\,(2)$, $10011$, $01011$, $00111$ & $0$ & $20$ & \cite[(24)]{JES}\\\bottomrule
+\end{tabular}
+\caption{The nine types of irreducibly balanced sets on five sites, with the smallest degree of an invariant that detects the state. In the fourth, fifth and last row, and for no other type with $q>1$, $\KK=\{2,3,4,\dots\}$. The last column names places where a state with these words is printed, up to the symmetries of a type; the amplitudes there may differ.}\label{tab}
+\end{table}
+
+The fourth row is the case $d=5$ of Theorem~\ref{one}(a), and the last row is part (b). The first, second, fourth and seventh rows are the words of the states $\Psi_2,\Psi_4,\Psi_5,\Psi_6$ of Osterloh and Siewert \cite[(23)--(26)]{OSa}, whose amplitudes are the square roots of the weights. A table in \cite[Section IV]{OSa} gives the values on these states of four invariants, called filters there. The filters are products of four, six, six and six expectation values that are quadratic in the state, so their degrees are $8,12,12,12$. By that table the only filter that is not zero on $\Psi_4$ has degree $12$, the only one for $\Psi_5$ has degree $12$, and the only one for $\Psi_6$ has degree $8$. This agrees with Theorem~\ref{main}(a). For $\Psi_5$ it shows that the entry $12$ of the fourth row was known as a degree that occurs. The state $\Psi_5$ is quoted again at the end of the section ``Beyond degree 12'' of \cite{DO}, and the second and third rows are the graph states b) and c) of \cite[Figure 1]{DO}. The fifth row is the state with the matrix \cite[(39)]{OS}, which is written out in \cite[(20)]{JEO}. In the parts of these sources that we read it is not said that the invariant of degree $6$ vanishes on the states of the fourth and the fifth row.
+
+The vanishing in the fourth and in the fifth row also has the following explanation. Five qubits have only one invariant of degree $6$ up to a factor, and it changes its sign when two sites are exchanged \cite{LT}, \cite[section ``Degree 6 and singly even $q$'']{DO}. The set in the fourth row does not change when the first two sites are exchanged, and the same is true for the fifth row. The state with all amplitudes one is then fixed, and the invariant vanishes. So there are three types on five sites for which the remark in \cite[Section VI]{JES} fails.
+
+The fifth row touches a second printed statement. In \cite[Section IV.E]{JEO} three states (21), (22), (23) are derived from the state (20) by partial spin flips, and they are said to have nonzero invariants of bidegrees $(5,1)$, $(4,2)$ and $(3,3)$. Here the invariants are polynomials in the coefficients of the state and their complex conjugates that are invariant under local unitary operations of determinant one, and the bidegree gives the two degrees. By \cite[Theorem IV.2]{JEO} the invariant induced by an invariant of degree $6h$ that detects (20) has bidegree $(5h,h)$, $(4h,2h)$ and $(3h,3h)$, respectively. As no invariant of degree $6$ detects (20), this construction needs $h\ge2$ and gives the bidegrees $(10,2)$, $(8,4)$, $(6,6)$ at least. We do not decide whether other invariants of bidegrees $(5,1)$, $(4,2)$, $(3,3)$ are nonzero on these three states.
+
+The list in \cite[Table IV]{JES} of sets with six words on five sites gives only the weights and one partial sum. Its entry for six weights $1$ contains the two types in the fifth and sixth row. The state printed as (23) there is not irreducibly balanced, because its words $11111$, $10000$, $01001$, $00110$ are balanced by themselves. The type with the weights $2,2,1,1,1,1$ that exists is in the eighth row.
+
+That there is only one type on five sites with odd $q\ge5$ can be seen by hand. We have $s\le6$ by Lemma~\ref{line}. By Lemma~\ref{hadamard}, $q\le3$ if $s\le5$ and $q\le6$ if $s=6$. So $s=6$ and $q=5$, and the matrix of signs has rank $5$. A word of weight at least $5$ would be opposite to all other words. The other partitions of $10$ into six parts are $(4,2,1^4)$, $(3,3,1^4)$, $(2^4,1^2)$ and $(3,2,2,1,1,1)$. For $(4,2,1^4)$ the words on the side of the word of weight $4$ at a site are this word and one word of weight $1$, so there are only four possible rows up to sign. For $(3,3,1^4)$ the two words of weight $3$ are on different sides at every site, and for $(2^4,1^2)$ the two words of weight $1$ are. In both cases these two words are opposite and balanced by themselves. For $(3,2,2,1,1,1)$ the word of weight $3$ is on the same side as one word of weight $2$ or two words of weight $1$. These are five rows, and all of them are needed.
+
+\subsection{A question}
+
+\begin{question}
+For which irreducibly balanced sets with odd $d$ and odd $q>1$ is $1\in\KK$? Does $1\notin\KK$ occur with $q\ge7$?
+\end{question}
+
+Theorem~\ref{one}(a) gives exclusions with $q=3$ for every odd $d\ge5$, and part (b) gives one with $q=5$. We have no example with $q\ge7$. On seven sites we computed the following. For $q=3$ there are $17$ types, and $1\notin\KK$ for two of them, the one in Theorem~\ref{one}(a) and one with six words of weight $1$. For $q=5$ and at most six words there are five types, all with $1\in\KK$. For seven or eight words we took random samples of $200$ sets each with $q=5$, $7$ and $9$ and found $1\in\KK$ for all of them. This is a small sample, not evidence for a theorem.
+
+\section{Verification}\label{sec:verification}
+
+The proofs of the two theorems and of Corollaries~\ref{curve} and \ref{phases} do not depend on a computer. Corollary~\ref{JESq} uses in addition the list of smallest phases in \cite[Table I]{JES}, which was computed there. Table~\ref{tab} and the numbers in the last paragraph of Section~\ref{sec:table} are computed. Five programs in Python accompany the paper, together with a file \texttt{common.py} of shared functions. They use exact integer and rational arithmetic and only the standard library. They also test the identities on which the proofs rest.
+
+The program \texttt{coefficients.py} expands $\Delta^N$ and checks Lemma~\ref{val} for $\abs u\le20$, Lemma~\ref{euler} and Lemma~\ref{nonvan} for all $5012$ tables of Section~\ref{sec:coef} with odd $3\le q\le15$, and the coefficient in Case 2 of Proposition~\ref{double} for $q\le8$. It also lists the full tables with a vanishing coefficient $k_j$. For the last sentence of Lemma~\ref{euler} it checks the two displayed formulas at the end of the proof. The hypothesis of that sentence, $k_i=k_j$ with $c_i\ne c_j$, holds for none of these tables, so the sentence itself is not tested by an example. The program \texttt{transfer.py} compares \eqref{D} and \eqref{P} with the definitions, checks Lemma~\ref{transfer} on $140$ random orderings for seven sets of words, including the terms with $n'=h$, and checks Lemma~\ref{triple} with its constant by summing over all orderings for the sets with $q=3$ on five sites. The program \texttt{families.py} checks \eqref{Z}, evaluates the form in the proof of Theorem~\ref{one}(c) for $\ell=4,\dots,7$, evaluates all $1000$ products of forms in the proof of part (b) and finds the involution for each, and computes $\mathcal N_1=0$ for the sets in part (a) with $d\le13$. It also confirms the list of fixed words in Remark~\ref{rem:J} with coefficients up to $3$.
+
+The programs \texttt{five\_sites.py} and \texttt{seven\_sites.py} make the enumerations. To show that $k\in\KK$ they look for a product of brackets, that is, a perfect matching of the $km$ positions at each site, for which the sum \eqref{sum} is not zero. This sum is an integer, and it is computed exactly. To show $1\notin\KK$ they compute \eqref{Nsum}. For all types with $q>1$ on five sites, and all types with $q=3$ on seven sites, they find such products for $k=2$ and $k=3$, in agreement with Theorem~\ref{main}.
+
+The programs do not check the statements that assume \eqref{fail}. These are the rules \eqref{rule1} and \eqref{rule2}, Corollary~\ref{cor:triple}, Sections~\ref{sec:reduction} and \ref{sec:moments}, the rules \eqref{T1} to \eqref{T3}, Lemma~\ref{conseq} and Section~\ref{sec:end}. They derive a contradiction from \eqref{fail}, so there is no example to test. A reader who wants to rely on the table must trust the enumeration and the evaluation of \eqref{Nsum}. No part of the paper has been formalized in a proof assistant.
+
+\subsection*{Use of AI}
+The examples, proofs, programs and text were produced with substantial assistance from AI systems. All checks so far were made by AI systems. Human readers are welcome.
+
+\begin{thebibliography}{99}\small
+\bibitem{AY} A.~Amanov and D.~Yeliussizov, \emph{Fundamental invariants of tensors, Latin hypercubes, and rectangular Kronecker coefficients}, Int. Math. Res. Not. IMRN 2023, no.~20, 17552--17599, \href{https://arxiv.org/abs/2202.11059}{arXiv:2202.11059}.
+\bibitem{BI} P.~B\"urgisser and C.~Ikenmeyer, \emph{Fundamental invariants of orbit closures}, J. Algebra \textbf{477} (2017), 390--434, \href{https://arxiv.org/abs/1511.02927}{arXiv:1511.02927}. Theorem numbers refer to the preprint.
+\bibitem{DO} D.~\v Z.~\raisebox{.42ex}{\rule{.4em}{.05em}}\kern-.4em Dokovi\'c and A.~Osterloh, \emph{On polynomial invariants of several qubits}, J. Math. Phys. \textbf{50} (2009), 033509, \href{https://arxiv.org/abs/0804.1661}{arXiv:0804.1661}.
+\bibitem{GMWX} A.~Garsia, G.~Musiker, N.~Wallach and G.~Xin, \emph{Invariants, Kronecker products, and combinatorics of some remarkable Diophantine systems}, Adv. in Appl. Math. \textbf{42} (2009), 392--421, \href{https://arxiv.org/abs/0810.0060}{arXiv:0810.0060}. Theorems and sections are numbered as in the preprint, which is an extended version.
+\bibitem{GKZ} I.~M.~Gelfand, M.~M.~Kapranov and A.~V.~Zelevinsky, \emph{Discriminants, resultants, and multidimensional determinants}, Birkh\"auser, Boston, 1994. Reprinted in the series Modern Birkh\"auser Classics.
+\bibitem{J} M.~Johansson, \emph{Local unitary symmetries and entanglement invariants}, J. Phys. A \textbf{47} (2014), 465301, \href{https://arxiv.org/abs/1401.2110v5}{arXiv:1401.2110v5}.
+\bibitem{JEO} M.~Johansson, M.~Ericsson, E.~Sj\"oqvist and A.~Osterloh, \emph{Classification scheme of pure multipartite states based on topological phases}, Phys. Rev. A \textbf{89} (2014), 012320, \href{https://arxiv.org/abs/1307.6993}{arXiv:1307.6993}.
+\bibitem{JES} M.~Johansson, M.~Ericsson, K.~Singh, E.~Sj\"oqvist and M.~S.~Williamson, \emph{Topological phases and multiqubit entanglement}, Phys. Rev. A \textbf{85} (2012), 032112, \href{https://arxiv.org/abs/1202.0716v2}{arXiv:1202.0716v2}. Sections, equations and tables are numbered as in the preprint.
+\bibitem{KP} H.~Kraft and C.~Procesi, \emph{Classical invariant theory, a primer}, preliminary version, 1996, available at \href{https://dmi.unibas.ch/fileadmin/user_upload/dmi/Personen/Kraft_Hanspeter/Classical_Invariant_Theory.pdf}{the first author's page at the University of Basel}.
+\bibitem{LT} J.-G.~Luque and J.-Y.~Thibon, \emph{Algebraic invariants of five qubits}, J. Phys. A \textbf{39} (2006), 371--377, \href{https://arxiv.org/abs/quant-ph/0506058}{arXiv:quant-ph/0506058}.
+\bibitem{OSa} A.~Osterloh and J.~Siewert, \emph{Entanglement monotones and maximally entangled states in multipartite qubit systems}, Int. J. Quantum Inf. \textbf{4} (2006), 531--540, \href{https://arxiv.org/abs/quant-ph/0506073}{arXiv:quant-ph/0506073}. Sections and equations are numbered as in the preprint.
+\bibitem{OS} A.~Osterloh and J.~Siewert, \emph{The invariant-comb approach and its relation to the balancedness of multipartite entangled states}, New J. Phys. \textbf{12} (2010), 075025, \href{https://arxiv.org/abs/0908.3818}{arXiv:0908.3818}. Definitions and theorems are numbered as in the preprint.
+\bibitem{Ott} G.~Ottaviani, \emph{Introduction to the hyperdeterminant and to the rank of multidimensional matrices}, in: Commutative Algebra, Springer, New York, 2013, 609--638, \href{https://arxiv.org/abs/1301.0472}{arXiv:1301.0472}.
+\bibitem{Y} D.~Yeliussizov, \emph{Saturation of Rota's basis conjecture}, \href{https://arxiv.org/abs/2107.12926}{arXiv:2107.12926}, 2021.
+\end{thebibliography}
+\end{document}

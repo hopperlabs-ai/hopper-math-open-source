@@ -22,6 +22,8 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-23 · New paper, first edition: X56.** [The degrees of local invariants that detect an irreducibly balanced qubit state](releases/2026-12-23/v14/x56/).
+
 **2026-12-23 · Second editions, X13.** The first editions stay available.
 
 - [X13](releases/2026-12-23/v13/x13/) (proof): The first edition used definitions and estimates from two chapters that were not printed. Both chapters are now printed at the end. The paper also says which remarks still depend on an unpublished earlier volume. No statement changed.
