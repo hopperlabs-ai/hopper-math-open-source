@@ -1,0 +1,459 @@
+% Shared preamble for the HopperLabs research papers of 22 December 2026.
+% Same layout as "A question of Gowers on union-closed families" (version 1).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in,top=.9in,bottom=.85in]{geometry}
+\usepackage{amssymb,booktabs,microtype,array,graphicx,float,alltt}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\emergencystretch=2em
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\SU}{SU}
+\newcommand{\draftline}{Preprint, edition of 23 December 2026. Read in full by AI readers (Claude). Human readers are welcome.}
+\newcommand{\hopperauthor}{\author{Eric Garthoffner}\address{HopperLabs}\urladdr{https://hopperlabs.ai}\date{\draftline}}
+
+\usepackage{tikz}
+\hypersetup{pdftitle={Three-layer tables that need many negative cells at once},pdfauthor={Eric Garthoffner}}
+\newcommand{\bd}{\partial}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\Floor}[1]{\Bigl\lfloor #1\Bigr\rfloor}
+\newcommand{\repo}{https://github.com/satoof2/minus-one-connectivity}
+
+\title{Three-layer tables that need many negative cells at once}
+\hopperauthor
+
+\begin{document}
+\begin{abstract}
+Two nonnegative integer three-way tables with the same line sums can be joined by basic moves, which change eight cells by one unit, if cells may become negative on the way. We ask how many cells must be negative at the same time. With two layers one is always enough (Bunea and Besag). Public notes of December 2026 show, for cubical tables, that no fixed total of negative units is enough. We count cells instead, with no limit on depth, and show that three layers already need arbitrarily many. When all line sums are zero or one, the number forced by the worst pair of tables grows linearly in the shorter of the other two sides, and we give explicit constants. The upper bound holds on a path where every cell stays within one unit of the range of its two end values. It does not cover larger line sums.
+\end{abstract}
+\maketitle
+\begingroup\small\noindent An explanation in plain words, with a figure, is on page~\pageref{inplainwords}.\par\endgroup
+
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The question}
+A \emph{table} of shape $I\times J\times K$ is an array $Z=(Z_{ijk})$ of integers, which may be negative. We call the first index the row, the second the column and the third the layer. A \emph{line} is a set of cells with two indices fixed, and a \emph{line sum} is the sum of $Z$ over a line. A \emph{basic move} chooses rows $i\ne i'$, columns $j\ne j'$ and layers $k\ne k'$ and adds
+\[
+ (e_i-e_{i'})\otimes(e_j-e_{j'})\otimes(e_k-e_{k'})
+\]
+to the table. It changes eight cells by $\pm1$ and keeps all line sums. A \emph{path} from $U$ to $V$ is a sequence of tables from $U$ to $V$ in which consecutive tables differ by a basic move.
+
+In statistics one samples from the nonnegative tables with given line sums in order to test for no three-way interaction. Two such tables need not be joined by a path of nonnegative tables. A standard remedy is to let entries become negative on the way \cite{BB,YB,ADP}. The cost has two sides: how negative a cell becomes, and how many cells are negative at once. This paper is about the second. Let $\nu(Z)$ be the number of cells with $Z_{ijk}<0$. For nonnegative tables $U$, $V$ with the same line sums let
+\begin{itemize}
+\item $\nu_*(U,V)$ be the least possible value of $\max_t\nu(Z_t)$ over all paths $(Z_t)$ from $U$ to $V$, with no limit on how negative an entry may be;
+\item $\nu_1(U,V)$ be the same minimum over the paths on which every cell stays in the \emph{window}
+\begin{equation}\label{window}
+ \min(U_{ijk},V_{ijk})-1\ \le\ Z_{ijk}\ \le\ \max(U_{ijk},V_{ijk})+1 .
+\end{equation}
+\end{itemize}
+We put $\nu_1=\infty$ if no path stays in the window. For two layers, and for three layers with line sums $0$ or $1$, there is one by Proposition~\ref{two} and Theorem~\ref{all}. Some path always exists: change all layers but one from $U$ to $V$ as in Section~\ref{sec:rect} and compensate in the last. So $\nu_*$ is finite, and $\nu_*\le\nu_1$.
+
+\subsection*{What was known}
+For two layers one negative cell, equal to $-1$, is always enough. This is a theorem of Bunea and Besag \cite[Proposition~3]{BB}; see Proposition~\ref{two} below. For all shapes the public repository \cite{Repo}, begun on 9 December 2026, states, with a Lean proof, that entries never need to go below $-1$. For three layers this was asked in \cite[Problem~5.1]{ADP}. The notes in the repository, dated 10 December 2026, show that \emph{no fixed number of negative units is enough}. For $n\times n\times n$ tables, called cubes below, with line sums $0$ or $1$ they give pairs for which every path contains a table whose negative entries add up, in absolute value, to at least a constant times $\sqrt n$, then $n$ and $n^{2-o(1)}$, and they give a general upper bound of order $n^2\log n$. The method is to bound the boundary of a set of vertices in a cubic graph by the negative mass. Ours is of the same kind. So the phenomenon was public before this paper, and we only treat a shape and a way of counting that those notes do not single out: three layers, and the number of negative cells when there is no limit on depth. For three layers and $\min(I,J)\le4$ another note in the repository, \texttt{notes/V014-three-by-four.md}, states that a total of one negative unit is always enough, for all line sums. Its proof is computer-assisted, and we have not checked it. If entries stay at least $-1$, the total of the negative units is the number of negative cells. Without that limit a large total may sit in a few cells. How many cells must be negative at once is also the question of Tukimiya \cite[Sections~1.1 and~6]{T}, for entries at least $-1$. By \cite[Theorem~1]{T} one cell is not always enough then, even if all line sums are positive.
+
+Three layers are the first hard case. De~Loera and Onn \cite[Theorem~1.2]{DLO} showed that every set of moves that joins any two nonnegative $I\times J\times3$ tables with the same line sums, without negative entries on the way, contains arbitrarily complicated moves when $I$ and $J$ vary. Almendra-Hern\'andez, De~Loera and Petrovi\'c \cite[Theorem~4.4 and Proposition~4.5]{ADP} showed that this can remain so, and that basic moves can fail at any depth, if only the cells of a badly chosen set may become negative. These results limit the place of the negative cells, not their number at one time. Yoshida and Barnhill \cite[Remark~10]{YB} asked for upper bounds on the number of cells that must be allowed to equal $-1$. For Latin squares, which are the $n\times n\times n$ tables with all line sums equal to one, a single cell equal to $-1$ is enough by Jacobson and Matthews \cite{JM}.
+
+\subsection*{The result}
+
+\begin{theorem}\label{main}
+Let $I,J\ge3$ and $d=\min(I,J)$. Consider pairs $U,V$ of nonnegative integer $I\times J\times3$ tables with the same line sums, all of them $0$ or $1$.
+\begin{enumerate}
+\item[(a)] For every such pair $\nu_1(U,V)\le\floor{d/2}+1$. There is a path in the window \eqref{window} that keeps this bound and has at most $2d-2$ moves.
+\item[(b)] There is such a pair with $\nu_*(U,V)>\floor{d/3}/24$. It can be chosen so that $U$ and $V$ are the only nonnegative tables with their line sums.
+\end{enumerate}
+\end{theorem}
+
+So in this class the largest value of $\nu_*$, and that of $\nu_1$, lies between about $d/72$ and $d/2+1$. Part (b) also holds for more than three layers (Remark~\ref{layers}).
+
+\subsection*{Idea of the proof}
+Let $G$ be a connected cubic bipartite graph with an edge colouring by three colours. We use the vertices as rows, the edges as columns and the colours as layers. In each row the nonzero cells of $U$ and $V$ form a six-cycle, on which $U$ and $V$ are the two perfect matchings (Figure~\ref{fig}), and the column of an edge forces its two end rows to agree. A table on the way from $U$ to $V$ assigns to each vertex one of the two patterns. Where neighbouring vertices disagree, some cell nearby is negative, and we show that one negative cell pays for at most three disagreeing edges. On the way some table has about half of the vertices in each state. So $\nu_*$ is at least a third of the smallest balanced cut of $G$, and there are cubic graphs with large balanced cuts. For (a) we change one layer completely, then a second one, always compensating in the third, and choose the layers so that few cells of the third become negative.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.95,vv/.style={circle,draw,inner sep=0pt,minimum size=12pt,font=\scriptsize,fill=white},
+ uu/.style={circle,draw,fill=black,inner sep=0pt,minimum size=11pt},ww/.style={circle,draw,fill=white,inner sep=0pt,minimum size=11pt}]
+ \foreach \x in {0,1,2}{\coordinate (l\x) at (0,-1.1*\x); \coordinate (r\x) at (2.7,-1.1*\x);}
+ \foreach \x in {0,1,2}{\draw[line width=1.1pt] (l\x)--(r\x);}
+ \draw[dashed,line width=.8pt] (l0)--(r1) (l1)--(r2) (l2)--(r0);
+ \draw[dotted,line width=1.1pt] (l0)--(r2) (l1)--(r0) (l2)--(r1);
+ \foreach \x in {0,1,2}{\node[vv] at (l\x){$\x$};\node[vv] at (r\x){$\x$};}
+ \node[vv,fill=black!25] at (l0){$0$};
+ \node[font=\small] at (1.35,-2.95){colours: 0 solid, 1 dashed, 2 dotted};
+ \begin{scope}[shift={(6.3,0)}]
+  \foreach \j in {0,1,2}{\foreach \k in {0,1,2}{\draw[black!35] (1.2*\j-.5,-1.1*\k-.45) rectangle (1.2*\j+.5,-1.1*\k+.45);}}
+  \foreach \j in {0,1,2}{\node[font=\small,black!55] at (1.2*\j,-1.1*\j){$\times$};}
+  \draw[line width=.9pt] (0,-1.1)--(0,-2.2)--(1.2,-2.2) (1.2,0)--(2.4,0)--(2.4,-1.1);
+  \draw[line width=.9pt] (1.2,-2.2) .. controls (1.62,-1.5) and (1.62,-.7) .. (1.2,0);
+  \draw[line width=.9pt] (2.4,-1.1) .. controls (1.7,-1.42) and (.7,-1.42) .. (0,-1.1);
+  \foreach \j/\k in {0/1,1/2,2/0}{\node[uu] at (1.2*\j,-1.1*\k){};}
+  \foreach \j/\k in {0/2,1/0,2/1}{\node[ww] at (1.2*\j,-1.1*\k){};}
+  \foreach \j in {0,1,2}{\node[font=\small] at (1.2*\j,.75){$e_\j$};\node[font=\small,anchor=east] at (-.65,-1.1*\j){layer \j};}
+ \end{scope}
+\end{tikzpicture}
+\caption{Left: $K_{3,3}$ with its three colours, which gives tables of shape $6\times9\times3$. Right: the row of the grey vertex, restricted to its three incident edges $e_0,e_1,e_2$ of colours $0,1,2$. Black cells hold the ones of $U$, white cells the ones of $V$. Crosses mark the forbidden cells, whose layer is the colour of the edge.}\label{fig}
+\end{figure}
+
+\subsection*{What is not shown}
+None of the constants is claimed to be best possible. Part (a) needs line sums $0$ or $1$ and says nothing about other three-layer tables. For $d\ge660$ the pairs in (b) exist by a counting argument. Explicit pairs are given in Propositions~\ref{torus} and~\ref{explicit}. The first has a bound of order $\sqrt d$ only. The second has a linear bound, but only for special sizes, and with $n/35$ in place of $n/24$ for a graph with classes of size $n$. For cubes the notes \cite{Repo} have much stronger growth. We prove nothing about the running time of a sampler.
+
+We have not found the statements of Theorem~\ref{main} in the literature. An earlier working paper of ours, \href{https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/releases/2026-12-21/v2/m026}{M026} (Theorem~1.1), shows that a path in the window \eqref{window} exists for all shapes and all line sums, so $\nu_1$ is always finite. Lemmas~\ref{cycles} and~\ref{order} and the route of Theorem~5.1 are as in its Section~2. Here we count the negative cells. In December 2026 we searched arXiv, zbMATH, GitHub, Zenodo, Hexagon, rStation and the web for work on negative cells and basic moves.
+
+\section{Rectangles and two layers}\label{sec:rect}
+
+Let $A$ and $B$ be integer matrices with the same row and column sums. For distinct rows $r_0,\dots,r_{s-1}$ and distinct columns $c_0,\dots,c_{s-1}$ with $s\ge2$, the \emph{alternating cycle} on them is the matrix with entries $+1$ at $(r_i,c_i)$ and $-1$ at $(r_i,c_{i+1})$ for $0\le i<s$, where $c_s=c_0$. An alternating cycle with $s=2$ is called a \emph{rectangle}.
+
+\begin{lemma}\label{cycles}
+$B-A$ is a sum of alternating cycles such that, when they are added to $A$ one after the other, every entry moves only towards its value in $B$.
+\end{lemma}
+\begin{proof}
+Draw a directed graph on the rows and columns. For each unit of a positive entry $(B-A)_{rc}$ draw an arc from $c$ to $r$, and for each unit of a negative entry an arc from $r$ to $c$. Row and column sums of $B-A$ are zero, so at each vertex as many arcs arrive as leave. Hence the arcs split into simple directed cycles. Such a cycle passes through distinct rows and columns alternately, and it uses at least two rows, because no entry is both positive and negative. It is an alternating cycle.
+\end{proof}
+
+\begin{lemma}\label{order}
+An alternating cycle with $s$ rows is the sum of rectangles $D_{s-1},\dots,D_1$ such that, when they are added in this order, each position of the cycle changes exactly once, and after each step at most one other position differs from its initial value. That position is in row $r_0$, is not on the cycle, and is one \emph{less} than its initial value.
+\end{lemma}
+\begin{proof}
+Let $D_i$ have $+1$ at $(r_i,c_i)$ and $(r_0,c_{i+1})$ and $-1$ at $(r_i,c_{i+1})$ and $(r_0,c_i)$. In row $r_i$ with $i\ge1$ the sum of all $D_i$ has the entries of the cycle. In row $r_0$ the sum telescopes to $+1$ at $c_s=c_0$ and $-1$ at $c_1$, as it should. After $D_{s-1},\dots,D_i$ with $i\ge2$, row $r_0$ has changed by $+1$ at $c_0$ and by $-1$ at $c_i$, and $(r_0,c_i)$ is not on the cycle.
+\end{proof}
+
+We call this position the \emph{temporary corner}. A rectangle in one layer together with its negative in another layer is a basic move. The same is true with the roles of rows, columns and layers exchanged.
+
+\begin{proposition}[Bunea and Besag {\cite[Proposition~3]{BB}}]\label{two}
+Any two nonnegative tables with two layers and the same line sums are joined by a path on which at most one cell at a time is negative, and it equals $-1$.
+\end{proposition}
+\begin{proof}
+The line sums fix the sum of the two layers. Apply Lemmas~\ref{cycles} and~\ref{order} to the first layers of $U$ and $V$ and compensate in the second layer. Apart from the temporary corner, every entry of the first layer lies between its two end values, and so does the entry of the second layer. At the temporary corner the first layer is one less than such a value, so at least $-1$, and the second layer is one more. In particular the path stays in the window \eqref{window}, so $\nu_1\le1$.
+\end{proof}
+
+One negative cell cannot always be avoided. In the example of Skilling \cite[(3.2)]{BB}, $U$ has ones at $(1,2,1)$, $(2,1,1)$, $(3,3,1)$, $(1,1,2)$, $(2,3,2)$, $(3,2,2)$ and $V$ is $U$ with its layers exchanged. The six occupied positions $(i,j)$ contain no rectangle, so every basic move from $U$ lowers a zero.
+
+\section{Tables from cubic graphs}\label{sec:graph}
+
+Let $G$ be a simple connected cubic bipartite graph with vertex classes $L$ and $R$ of size $n$ and edge set $E$, so $\abs E=3n$. By K\"onig's theorem $E$ is a disjoint union of three perfect matchings. We number them by $\Z/3$ and write $j(e)$ for the number of the matching containing $e$, its \emph{colour}. Define tables of shape $2n\times3n\times3$ with rows $L\cup R$, columns $E$ and layers $\Z/3$ as follows. For each edge $e$ and each end $v$ of $e$,
+\begin{equation}\label{UV}
+\begin{aligned}
+ U_{v,e,j(e)+1}&=1,& V_{v,e,j(e)-1}&=1&&\text{if }v\in L,\\
+ U_{v,e,j(e)-1}&=1,& V_{v,e,j(e)+1}&=1&&\text{if }v\in R,
+\end{aligned}
+\end{equation}
+and all other cells are zero. We call layer $j(e)$ the \emph{forbidden layer} of the column $e$, and the cells $(v,e,k)$ with $v\in e$ and $k\ne j(e)$ \emph{permitted}. The three kinds of line sums are
+\begin{equation}\label{sums}
+ (v,e,\cdot):\ \begin{cases}1&v\in e\\0&v\notin e,\end{cases}\qquad
+ (\cdot,e,k):\ \begin{cases}1&k\ne j(e)\\0&k=j(e),\end{cases}\qquad
+ (v,\cdot,k):\ 1,
+\end{equation}
+for $U$ and for $V$. For the last one note that the three edges at $v$ have different colours.
+
+In other words, a nonnegative three-layer table with line sums $0$ or $1$ is a proper $3$-edge-colouring of a bipartite graph between rows and columns, with prescribed colour sets at the vertices. Here this graph is $G$ with every edge subdivided once. The pair $(U,V)$ is a $2$-simultaneous edge colouring in the sense of \cite{BO}, and in another language a Latin bitrade with three symbols \cite{Cav}.
+
+\begin{lemma}\label{onlytwo}
+$U$ and $V$ are the only nonnegative tables with the line sums \eqref{sums}.
+\end{lemma}
+\begin{proof}
+Let $Z$ be such a table. By \eqref{sums} it is zero outside the permitted cells. In row $v$ it places the three layers on the three edges at $v$, one on each, and no edge receives its own colour. Three letters have only two permutations without fixed points, $k\mapsto k+1$ and $k\mapsto k-1$. So row $v$ of $Z$ is row $v$ of $U$ or row $v$ of $V$. The two ends of an edge $e$ use different layers in column $e$, so by \eqref{UV} they make the same choice. As $G$ is connected, $Z=U$ or $Z=V$.
+\end{proof}
+
+For $S\subseteq L\cup R$ let $\bd S$ be the set of edges with exactly one end in $S$, and let
+\[
+ b(G)=\min\bigl\{\abs{\bd S}:\ \bigl|\abs S-n\bigr|\le1\bigr\}
+\]
+be the size of a smallest nearly balanced cut. For a table $Z$ with the line sums \eqref{sums} define $S(Z)$ as follows. Give the incidence $(v,e)$ with $v\in e$ the label $V$ if, of the two permitted cells of this incidence, only the one occupied by $V$ holds a positive entry of $Z$. In all other cases give it the label $U$. Let $S(Z)$ be the set of vertices $v$ with at least two labels $U$ among their three incidences. So $S(U)$ is the whole vertex set and $S(V)$ is empty. The choice of the label $U$ in the other cases is arbitrary. We call the more frequent label at $v$ the label of $v$, and the other one, if it occurs, the \emph{minority label} at $v$. It occurs at one incidence at most.
+
+\begin{lemma}[Cut lemma]\label{cut}
+Every integer table $Z$ with the line sums \eqref{sums} satisfies $\abs{\bd S(Z)}\le3\,\nu(Z)$.
+\end{lemma}
+\begin{proof}
+We charge every edge of $\bd S(Z)$ to a negative cell and show that no cell is charged more than three times.
+
+\emph{Preparation.} If the line $(\cdot,e,j(e))$, whose sum is zero, contains a negative cell, let $f(e)$ be one of them, chosen once and for all.
+
+(i) If column $e$ has no negative cell, the labels at its two ends agree. In this case the column is zero in its forbidden layer and in all rows other than its two ends. By \eqref{sums} each end holds a single one, and the two ones are in different permitted layers. By \eqref{UV} the labels agree.
+
+(ii) If row $v$ has no negative cell and there is a minority label at $v$, then some edge $e'$ at $v$ has $Z_{v,e',j(e')}=1$. In this case row $v$ is zero outside its three incident columns, and there it places the three layers on the three edges, one on each. If no edge received its own colour, the row would be that of $U$ or that of $V$ and the three labels would agree. Note that $f(e')$ exists.
+
+\emph{Charging.} Let $e=vw$ be an edge of $\bd S(Z)$. The labels of $v$ and $w$ differ.
+
+(a) The labels of the incidences $(v,e)$ and $(w,e)$ agree. Then exactly one of them is a minority label, say that of $(v,e)$. If row $v$ has a negative cell, charge $e$ to such a cell, chosen once for each row.
+
+(b) As in (a), but row $v$ has no negative cell. Charge $e$ to $f(e')$, where $e'$ is as in (ii), chosen once for each $v$.
+
+(c) The labels of $(v,e)$ and $(w,e)$ differ. By (i) column $e$ has a negative cell. If it has one outside its forbidden layer, charge $e$ to such a cell. If not, charge $e$ to $f(e)$, which exists.
+
+\emph{Counting.} Consider a negative cell $q$ in row $u$ and column $e$. Since each vertex has at most one minority label, $q$ is charged at most once under (a), and then through the vertex $u$. Under (c) it is charged at most once, by $e$ itself. If $q$ is not in the forbidden layer of $e$, it is not charged under (b), so it is charged at most twice. If $q$ is in the forbidden layer, it is charged under (b) only if $q=f(e)$, and only through ends $v$ of $e$ with $Z_{v,e,j(e)}=1$ whose row has no negative cell. There are at most two such ends. So the total is at most $1+2+1$. If it were four, both ends of $e$ would be of this kind. As $(v,e,\cdot)$ has sum one and no negative cell, both permitted cells of $(v,e)$ would be zero, and the same at the other end. Then both incidences of $e$ have the label $U$, and $e$ is not charged under (c), a contradiction.
+\end{proof}
+
+\begin{proposition}\label{graphbound}
+Let $v_1,\dots,v_{2n}$ be any ordering of the vertices of $G$ and let $w$ be the largest value of $\abs{\bd\{v_1,\dots,v_i\}}$ for $1\le i<2n$. Then
+\[
+ \tfrac13\,b(G)\ \le\ \nu_*(U,V)\ \le\ \nu_1(U,V)\ \le\ w+3 .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Lower bound.} The label of $v$ depends only on row $v$, and a basic move changes only two rows. So $\abs{S(Z)}$ changes by at most two in each step of a path. It is $2n$ at $U$ and $0$ at $V$. Hence some table $Z$ on the path has $\bigl|\abs{S(Z)}-n\bigr|\le1$, and Lemma~\ref{cut} gives $3\nu(Z)\ge b(G)$.
+
+\emph{Upper bound.} Change the rows $v_1,\dots,v_{2n-1}$ in this order from their values in $U$ to their values in $V$, always compensating in the last row $v_*=v_{2n}$. As a matrix on columns and layers, the difference of the two values of a row is an alternating cycle in the sense of Section~\ref{sec:rect}, namely the six-cycle of Figure~\ref{fig}. The three edges at the vertex play the part of the rows $r_i$ there, and the layers that of the columns $c_i$. So $s=3$, and Lemma~\ref{order} takes two moves.
+
+When the rows in $S=\{v_1,\dots,v_i\}$ have been changed, the last row is $U_{v_*}+\sum_{v\in S}(U_v-V_v)$. For $v\in e$ the matrix $U_v-V_v$ has in column $e$ one $+1$ and one $-1$, in the permitted layers. For the two ends of $e$ the signs are opposite. So an edge with both ends in $S$ contributes nothing. An edge $e\in\bd S$ whose other end is not $v_*$ contributes one entry $+1$ and one entry $-1$ to the last row. If the other end is $v_*$, these two units turn the entries of $U_{v_*}$ in column $e$ into those of $V_{v_*}$. Hence at this stage at most $\abs{\bd S}\le w$ cells are negative, and all entries are in $\{-1,0,1\}$ and satisfy \eqref{window}. For $i=2n-1$ only edges at $v_*$ are left in $\bd S$, and the table is $V$.
+
+Between two such stages, one move of the two has been made. On the six-cycle every entry of the active row and of the last row has its value before or after the change of this row. The temporary corner lies in the forbidden layer of its column, because each of the three edges has two cells on the six-cycle and its third cell is the forbidden one. There both rows were zero before. Now the active row has $-1$ and the last row has $+1$. The last row has been lowered in two cells of the cycle, and otherwise has been raised only. So at most $\abs{\bd S}+3$ cells are negative, where $S$ is the set before the change, and \eqref{window} holds. For the first row $S=\emptyset$, and the same count gives at most $3$.
+\end{proof}
+
+Theorem~\ref{all} below gives the additional bound $\nu_1(U,V)\le n+1$.
+
+\section{Graphs with large balanced cuts}\label{sec:cuts}
+
+\subsection*{Torus graphs}
+For $m\ge3$ let $G_m$ have the two vertex classes $L=R=(\Z/m)^2$, with $x\in L$ joined to $x$, $x+a$ and $x+b$ in $R$, where $a=(1,0)$ and $b=(0,1)$. These are the edges of colour $0$, $1$ and $2$. The graph is simple and connected, and $n=m^2$. It is the hexagonal grid on a torus.
+
+\begin{lemma}\label{toruscut}
+$b(G_m)\ge2m$.
+\end{lemma}
+\begin{proof}
+For each pair of colours, the edges of these two colours form $m$ disjoint cycles of length $2m$ which contain all vertices. In the three cases the left vertices of a cycle form a coset of the subgroup generated by $a$, $b$ or $a-b$, and so do its right vertices. Any two of these three elements form a basis of $(\Z/m)^2$. So two cycles from different families have exactly one left and one right vertex in common.
+
+Let $\bigl|\abs S-m^2\bigr|\le1$, and call a cycle mixed if it meets $S$ and its complement. Let $h_1,h_2,h_3$ be the numbers of mixed cycles in the three families. A mixed cycle has at least two edges in $\bd S$, and every edge is in two of the cycles, so $\abs{\bd S}\ge h_1+h_2+h_3$.
+
+Suppose first that $S$ and its complement both contain a whole cycle. These two cycles are disjoint, so they belong to the same family. Every cycle of the other two families meets both and is mixed. So $h_1+h_2+h_3\ge2m$.
+
+Otherwise let $T$ be one of $S$ and its complement that contains no whole cycle. Every cycle through a vertex of $T$ is mixed. For two families $i\ne j$ each vertex of $T$ is a common vertex of two mixed cycles, so $m^2-1\le\abs T\le2h_ih_j$ and $h_i+h_j\ge2\sqrt{h_ih_j}\ge\sqrt{2(m^2-1)}$. Adding the three inequalities gives $h_1+h_2+h_3\ge\frac32\sqrt{2(m^2-1)}$. This is at least $2m$, because $\frac92(m^2-1)\ge4m^2$ for $m\ge3$.
+\end{proof}
+
+This argument, with all three families, is the one of \cite[Section~4]{T}, where $m=6$. For $m\ge6$ divisible by $3$ the same graph occurs in \cite[note on the total deficit, Theorem~2(2)]{Repo}, with the bound $4m/3$ from two of the three families.
+
+\begin{proposition}\label{torus}
+For $m\ge3$ the tables of shape $2m^2\times3m^2\times3$ defined by $G_m$ satisfy
+\[
+ \tfrac23m\ \le\ \nu_*(U,V)\ \le\ \nu_1(U,V)\ \le\ 2m+8 .
+\]
+\end{proposition}
+\begin{proof}
+The lower bound is Lemma~\ref{toruscut} with Proposition~\ref{graphbound}. For the upper bound order $(\Z/m)^2$ by the second coordinate and then by the first, and take the two copies of each point one after the other. Let $P$ be the set of the first $p$ points. The cut of the two copies of $P$ has $\abs{(P+a)\mathbin\triangle P}+\abs{(P+b)\mathbin\triangle P}$ edges. The first term is at most $2$, since only one line in direction $a$ can be partly in $P$. The second is at most $2m$, since each of the $m$ cycles in direction $b$ meets $P$ in an interval. One more vertex adds at most $3$ edges. So $w\le2m+5$.
+\end{proof}
+
+\subsection*{A count}
+The next lemma is a first-moment count of small cuts. This is a standard method for random regular graphs, see Bollob\'as \cite{Bo} and Kolesnik and Wormald \cite[Sections~2 and~7]{KW}. We need explicit constants, bipartite graphs and every $n\ge220$, so we give the proof.
+\begin{lemma}\label{count}
+For every $n\ge220$ there is a simple connected cubic bipartite graph $G$ with classes of size $n$ and $b(G)>n/8$.
+\end{lemma}
+\begin{proof}
+Let $\pi_0,\pi_1,\pi_2$ be independent uniformly random bijections $L\to R$, and let $G$ be the union of the three matchings $\{v,\pi_k(v)\}$, with multiple edges counted as often as they occur.
+
+\emph{Small cuts are unlikely.} Let $X\subseteq L$ and $Y\subseteq R$ have sizes $x$ and $y$ with $\abs{x+y-n}\le1$. The cut of $X\cup Y$ has $\sum_k\abs{\pi_k(X)\mathbin\triangle Y}\ge3\abs{x-y}$ edges. If it has at most $n/8$, then $\abs{x-y}\le n/24$ and
+\begin{equation}\label{xmid}
+ \abs{x-n/2}\le n/48+1/2 .
+\end{equation}
+For such $x$ we have
+\begin{equation}\label{binom}
+ \binom nx\ \ge\ \frac{2^{\,n-n/300-2/25}}{n+1}.
+\end{equation}
+Indeed, the largest binomial coefficient is at least $2^n/(n+1)$. By symmetry let $x\le n/2$. We go down from $\floor{n/2}$ to $x$ in at most $n/48+1/2$ steps from $k$ to $k-1$, with $k\ge x+1\ge\frac{23}{48}n+\frac12\ge\frac{9n+9}{19}$. Each step multiplies the coefficient by $k/(n-k+1)\ge9/10>2^{-4/25}$.
+
+The three sets $\pi_k(X)$ are independent and uniform among the $x$-element subsets of $R$. Given $Y$, they are determined by the three sets $\pi_k(X)\mathbin\triangle Y$, which together form a subset of at most $n/8$ elements of a set with $3n$ elements. The number of such subsets is at most
+\[
+ \sum_{i\le n/8}\binom{3n}i\ \le\ 16^{n/8}\Bigl(1+\frac1{16}\Bigr)^{3n}\ \le\ 2^{\,n/2+21n/80}=2^{\,61n/80},
+\]
+because $\binom{3n}i\le16^{n/8}\binom{3n}i16^{-i}$ for $i\le n/8$, and $\log_2\frac{17}{16}<\frac7{80}$. There are at most $4^n$ pairs $(X,Y)$. By \eqref{binom} the probability that some cut of $X\cup Y$ with $\abs{x+y-n}\le1$ has at most $n/8$ edges is at most
+\begin{equation}\label{fail}
+ 2^{\,2n+61n/80}\Bigl((n+1)\,2^{-n+n/300+2/25}\Bigr)^3=(n+1)^3\,2^{\,6/25-91n/400}.
+\end{equation}
+
+\emph{Simple connected graphs are not too unlikely.} Given $\pi_0$, there are $(n-1)!$ choices of $\pi_1$ for which $\pi_0^{-1}\pi_1$ is a single $n$-cycle. Then the first two matchings are disjoint and form a cycle through all vertices. Given both, choose $\pi_2$ vertex by vertex so that it avoids them. As long as $r\ge5$ vertices of $L$ and $r$ of $R$ are free, the next vertex has at least $r-2$ choices. When four and four are left, join two of them if they are not joined by $\pi_0$ or $\pi_1$. In this graph every vertex has at least two neighbours. So a set of one or two vertices of $L$ has at least two neighbours, and a set of three or four is joined to all four vertices of $R$, since each of these misses at most two. By Hall's theorem there is a perfect matching. This gives at least $(n-2)(n-3)\cdots3=(n-2)!/2$ choices of $\pi_2$. Hence $G$ is simple and connected with probability at least
+\[
+ \frac{(n-1)!}{n!}\cdot\frac{(n-2)!}{2\,n!}=\frac1{2n^2(n-1)}>\frac1{2(n+1)^3}.
+\]
+
+\emph{Conclusion.} It remains to see that \eqref{fail} is at most $\frac12(n+1)^{-3}$, that is, $2^{31/25}(n+1)^6\le2^{91n/400}$. For $n=220$ the two sides are $2^{47.97}$ and $2^{50.05}$, rounded in the second decimal. For larger $n$ the inequality persists, because $6\log_2(n+1)$ has derivative at most $6/(221\ln2)<0.04$ there, less than $91/400$.
+\end{proof}
+
+\subsection*{Explicit graphs with linear cuts}
+The next lemma is the usual spectral bound for balanced cuts, see \cite[Section~2]{KW}. We include the short proof.
+\begin{lemma}\label{spectral}
+Let $G$ be a connected cubic bipartite graph with classes of size $n$, and suppose that every eigenvalue of its adjacency matrix other than $\pm3$ is at most $\lambda<3$ in absolute value. Then $b(G)\ge(3-\lambda)(n^2-1)/(2n)$.
+\end{lemma}
+\begin{proof}
+Let $A$ be the adjacency matrix, and let $S$ consist of $x$ vertices of $L$ and $y$ of $R$. The eigenvalues $3$ and $-3$ are simple, with eigenvectors $\mathbf 1$ and $\mathbf 1_L-\mathbf 1_R$. Write $\mathbf 1_S=\alpha\mathbf 1+\beta(\mathbf 1_L-\mathbf 1_R)+g$ with $g$ orthogonal to both. Then $\alpha=(x+y)/2n$, $\norm g^2=(x+y)-2n\alpha^2-2n\beta^2$ and
+\[
+ \abs{\bd S}=\mathbf 1_S^{\mathsf T}(3-A)\mathbf 1_S\ \ge\ 12n\beta^2+(3-\lambda)\norm g^2\ \ge\ (3-\lambda)\Bigl((x+y)-\frac{(x+y)^2}{2n}\Bigr),
+\]
+since $12\ge2(3-\lambda)$. If $x+y=n+t$ with $\abs t\le1$, the last bracket is $(n^2-t^2)/2n$.
+\end{proof}
+
+\begin{proposition}\label{explicit}
+Let $t\ge2$ be even and $n=8^t-2^t$. There is an explicit pair $U,V$ as in \eqref{UV} of shape $2n\times3n\times3$ with $\nu_*(U,V)>n/35$.
+\end{proposition}
+\begin{proof}
+Morgenstern \cite[Theorems~5.11 and~5.13]{Mo}, with $q=2$, gives an explicit Cayley graph $\Gamma$ of $\mathrm{PSL}_2(\mathbb F_{2^t})$, a group of order $n$, with respect to the three generators
+\[
+ \begin{pmatrix}1&\gamma+\delta\iota\\(\gamma+\delta\iota+\delta)\xi&1\end{pmatrix},\qquad(\gamma,\delta)\in\{(1,0),(0,1),(1,1)\},
+\]
+where $\iota^2+\iota+1=0$ and $\xi$ generates the field over $\mathbb F_2$. It is connected and not bipartite, and all its eigenvalues other than $3$ are at most $2\sqrt2$ in absolute value. The generators have trace zero, so they are involutions, and they are distinct and not the identity. Hence $\Gamma$ is a simple cubic graph, and its edges are coloured by the generators. Let $G$ have two copies of the vertex set as classes, with $g\in L$ joined to $gs\in R$ for each generator $s$. The adjacency matrix of $G$ has the eigenvalues $\pm\mu$ for the eigenvalues $\mu$ of $\Gamma$. So $G$ is a simple connected cubic bipartite graph which satisfies Lemma~\ref{spectral} with $\lambda=2\sqrt2$. By Proposition~\ref{graphbound}
+\[
+ \nu_*(U,V)\ \ge\ \frac{3-2\sqrt2}{6}\Bigl(n-\frac1n\Bigr)\ >\ \frac n{35}
+\]
+since $n\ge60$.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+\begin{theorem}\label{all}
+Let $U,V$ be nonnegative $I\times J\times3$ tables with the same line sums, all $0$ or $1$, and let $d=\min(I,J)$. For layers $a\ne b$ let $N_{ab}$ be the number of positions $(i,j)$ at which $V$ has a one in layer $a$ and $U$ has a one in layer $b$. Then for all $a\ne b$
+\[
+ \nu_1(U,V)\le N_{ab}+1,\qquad\mbox{and}\qquad \min_{a\ne b}N_{ab}\le\floor{d/2}.
+\]
+For all $a\ne b$ there is a path in the window \eqref{window} with at most $N_{ab}+1$ negative cells at a time and at most $2d-2$ moves.
+\end{theorem}
+\begin{proof}
+A layer of $U$ has at most one $1$ in each row and column, so it has at most $d$ ones, and $U$ has at most $3d$. A position counted by some $N_{ab}$ holds a one of $U$ in layer $b$, and it is counted for only one pair $(a,b)$. So the six numbers add up to at most $3d$, which gives the second inequality.
+
+Let $c$ be the third layer. Change layer $a$ from $U$ to $V$ by Lemmas~\ref{cycles} and~\ref{order}, compensating in layer $c$. Then change layer $b$ in the same way. After this the layers $a$ and $b$ are those of $V$, so $Z=V$.
+
+Consider a table $Z$ on this path and a position $(i,j)$. Let $s\in\{0,1\}$ be the sum of the line $(i,j,\cdot)$. Suppose first that $(i,j)$ is not the temporary corner. Then $Z_{ija}\in\{U_{ija},V_{ija}\}$ and $Z_{ijb}\in\{U_{ijb},V_{ijb}\}$. In the first phase layer $b$ is that of $U$, in the second phase layer $a$ is that of $V$. So $Z_{ijc}=s-Z_{ija}-Z_{ijb}$ differs by at most one from $U_{ijc}$ (first phase) or $V_{ijc}$ (second phase), and \eqref{window} holds. If $Z_{ijc}<0$, then $s=1$ and $Z_{ija}=Z_{ijb}=1$. In the first phase $Z_{ijb}=U_{ijb}=1$, hence $U_{ija}=0$ and $Z_{ija}=V_{ija}=1$. In the second phase $Z_{ija}=V_{ija}=1$, hence $V_{ijb}=0$ and $Z_{ijb}=U_{ijb}=1$. In both cases $(i,j)$ is counted by $N_{ab}$, and $Z_{ija}$, $Z_{ijb}$ are not negative.
+
+Now let $(i,j)$ be the temporary corner, say in layer $a$. By Lemma~\ref{order} it lies in the row $r_0$ of the cycle and not on the cycle. In row $r_0$ the only one of $U$ in layer $a$ and the only one of $V$ in layer $a$ are on the cycle. So $U_{ija}=V_{ija}=0$ and $Z_{ija}=-1$. The cell in layer $c$ is $s+1-Z_{ijb}$. Here $Z_{ijb}=U_{ijb}\le s$. So this is positive, and it exceeds $U_{ijc}$ by one. For a corner in layer $b$ the same holds with $a$ and $V$ in place of $b$ and $U$. So \eqref{window} holds here too, and the corner adds one negative cell. Altogether $\nu(Z)\le N_{ab}+1$.
+
+A cycle with $s$ rows takes $s-1$ moves. The cycles used in one layer have no common row and no common column, since each row and column has at most one position where $V-U$ is positive. So a layer that changes takes at most $d-1$ moves.
+\end{proof}
+
+For the pairs \eqref{UV} all six numbers $N_{ab}$ equal $n=d/2$, so this method cannot give less than $\floor{d/2}$ for them. Proposition~\ref{torus} shows that another route can be much better. The bound $\floor{d/2}+1$ is not attained for every shape: for $3\times3\times3$ it is $2$, but a computer finds $\nu_1\le1$ for all pairs with line sums $0$ or $1$ (Section~\ref{sec:verif}).
+
+\section{Proof of Theorem~\ref{main}}\label{sec:proof}
+
+Part (a) is Theorem~\ref{all}. For (b) we first show that \emph{padding} does not help. Let $U',V'$ be tables of shape $I'\times J'\times K'$ and let $U,V$ of shape $I\times J\times K$ arise from them by adding rows, columns or layers of zeros. Map each new row to some old row, each new column to some old column and each new layer to some old layer, and add up the cells with the same image. This linear map sends $U,V$ to $U',V'$ and a basic move to a basic move or to zero. So it turns a path from $U$ to $V$ into a path from $U'$ to $V'$, if repetitions are left out. A negative cell of the image has a negative cell among its preimages. So $\nu$ does not increase, and $\nu_*(U',V')\le\nu_*(U,V)$. If $U'$ and $V'$ are the only nonnegative tables with their line sums, then the same is true for $U$ and $V$, because all cells in the new lines with sum zero vanish.
+
+Now let $N=\floor{d/3}\ge1$. For $n\le N$ a table of shape $2n\times3n\times3$ can be padded to shape $I\times J\times3$, because $3n\le d$.
+
+\emph{Case $N\le8$.} Pad the $3\times3\times2$ tables of Skilling at the end of Section~\ref{sec:rect}. Their $\nu_*$ is at least $1>N/24$. The occupied positions form a six-cycle, so there are only two nonnegative tables with these line sums.
+
+\emph{Case $9\le N<220$.} Let $m=\floor{\sqrt N}\ge3$ and pad the tables of Proposition~\ref{torus}, for which $n=m^2\le N$. They have $\nu_*\ge2m/3$. This is larger than $N/24$ if $16m>N$. For $m\le13$ this holds because $N\le m^2+2m<16m$. For $m=14$ it holds because $N<220<224$.
+
+\emph{Case $N\ge220$.} Pad the tables of a graph from Lemma~\ref{count} with $n=N$. By Proposition~\ref{graphbound} they have $\nu_*\ge b(G)/3>N/24$.
+
+In the last two cases Lemma~\ref{onlytwo} shows that $U$ and $V$ are the only nonnegative tables with their line sums.\qed
+
+\begin{remark}\label{layers}
+The same padding, now with layers of zeros, shows that for all $K\ge3$ and $I,J\ge3$ there are $I\times J\times K$ tables with line sums $0$ or $1$ and $\nu_*(U,V)>\floor{\min(I,J)/3}/24$. For cubes the notes \cite{Repo} have much stronger bounds for the total negative mass.
+\end{remark}
+
+\section{Three small pairs}\label{sec:small}
+
+For small graphs $\nu_*$ can be found by computer. All tables that can be reached from $U$ with at most $c$ negative cells at a time, without a limit on depth, form a finite set in the cases below, and one checks whether $V$ is among them. The Heawood graph is the graph on two copies of $\Z/7$ with $x$ joined to $x$, $x+1$ and $x+3$. These edges have the colours $0$, $1$ and $2$ in this order. For $K_{3,3}$, the graph on two copies of $\Z/3$, the shifts $0$, $1$ and $2$ give the colours in the same way, and in the cube graph the colour is the direction of the edge. The numbers of tables can depend on the colouring.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ $G$ & shape & $b(G)$ & \multicolumn{2}{c}{tables reached with} & $\nu_*=\nu_1$ & moves\\
+ & & & $c=1$ & $c=2$ & & \\\midrule
+ $K_{3,3}$ & $6\times9\times3$ & $4$ & $19$ & $2954$, with $V$ & $2$ & $8$\\
+ cube graph & $8\times12\times3$ & $4$ & $25$ & $5930$, with $V$ & $2$ & $12$\\
+ Heawood & $14\times21\times3$ & $6$ & $43$ & $5818$, without $V$ & $3$ & $24$\\\bottomrule
+\end{tabular}
+\end{center}
+The last column is the length of a path in the window \eqref{window} with at most $\nu_*$ negative cells at a time. Such paths were found by computer and can be replayed (Section~\ref{sec:verif}). For the first two graphs the lower bound follows by hand. In $K_{3,3}$ a set with $x$ and $y$ vertices in the two classes has a cut of $3(x+y)-2xy$ edges, which is at least $4$ if $2\le x+y\le4$. In the cube graph three vertices span at most two edges and four span at most four, so $b\ge4$. Proposition~\ref{graphbound} gives $\nu_*\ge4/3$, so $\nu_*\ge2$. For the Heawood graph it gives only $\nu_*\ge2$, and the value $3$ depends on the search.
+
+For the total of the negative units the note on the total deficit in \cite{Repo} has small exact values too. On paths with entries at least $-1$ it finds $2$ for a pair of shape $6\times6\times6$ and $3$ for a pair of shape $7\times7\times7$.
+
+\section{Relation to the public notes}\label{sec:repo}
+
+The note on the total deficit in \cite{Repo} treats pairs $X,Y$ given by the black and the white faces of a triangulated surface with vertices in three colours. Its Theorem~2(1) bounds the boundary of a set of faces in the dual cubic graph by $6\sum\max(0,-Z_{ijk})$, for every integer table $Z$ with the right line sums. It is stated for cubes, but its proof uses only that the line sums are $0$ or $1$, that no cell is occupied by both $X$ and $Y$, and that each cell on three lines of sum one is occupied by one of them. The pairs \eqref{UV} have these properties. So the inequality applies to them as well, and with graphs $G$ that have linear cuts it would give a lower bound of order $n$ for the \emph{sum} of the negative entries. What we add is a bound for the number of cells when depth is not limited, which is at most that sum, and explicit constants.
+
+The note on general shapes bounds the total negative mass from above on paths with entries at least $-1$. For three layers and line sums $0$ or $1$ its formula gives less than $8d$, which already has the right order. The first note on lower bounds for cubes, which proves the order $n^{3/2}$, also has a route that changes the layers cycle by cycle and compensates in a fixed one. For $n\times n\times n$ tables whose sums across the layers are $0$ or $1$ it obtains the bound $w+n+1$, where $w$ is the size of a cut. Theorem~\ref{all} uses the same kind of route and counts more closely for three layers. The note on cactus margins shows that a total of one negative unit is enough, for every number of layers, if the positions $(i,j)$ with a positive sum across the layers are the edges of a graph between rows and columns in which every edge lies on at most one cycle. The pairs \eqref{UV} are not of this kind, because $G$ is cubic. We read these notes, which are in Japanese, in the version of 11 December 2026. We did not run the programs or the Lean files of the repository, and nothing in this paper depends on them.
+
+\section{Open questions}\label{sec:open}
+\begin{enumerate}
+\item What is the limit, if it exists, of the largest $\nu_*(U,V)$ divided by $d$ for $d\times d\times3$ tables with line sums $0$ or $1$? By Theorem~\ref{main} it lies between $1/72$ and $1/2$. Does $\nu_1$ have the same limit?
+\item What is the order of growth for three layers when the line sums are arbitrary? Our lower bound applies. The general bound in \cite{Repo} is of order $IJ$ in the worst case.
+\item Bunea and Besag conjectured that a single cell equal to $-1$ is enough for every shape if all line sums are positive \cite[Section~4]{BB}. For cubes with all line sums equal this follows from work of Jacobson and Matthews and of Cameron, see \cite[Sections~1.2 and~1.6]{T}. It fails in general, with counterexamples of shape $96\times96\times144$ in \cite{Repo} and $24\times24\times36$ in \cite[Theorem~1]{T}, both with Lean proofs that we have not run. They force a total of at least two negative units, so at least two negative cells at a time if entries stay at least $-1$. Whether one cell of unlimited depth would be enough for those pairs is not stated there. What happens for three layers with positive line sums if $\min(I,J)\ge5$? For $\min(I,J)\le4$ see the note named in Section~\ref{sec:intro}. We make no claim here. The tables of this paper have many lines with sum zero.
+\end{enumerate}
+
+\section{Verification}\label{sec:verif}
+The proof of Theorem~\ref{main} is complete as written and does not depend on a computer. In Section~\ref{sec:small} the lower bound for the Heawood pair, the numbers of tables reached and the three paths come from programs. These are ancillary files to this paper, with their output.
+
+\texttt{exact.cpp} finds $b(G)$ for $K_{3,3}$, the cube graph, the Heawood graph and $G_3,G_4,G_5$ by running through all subsets of one vertex class, with the best set of each size in the other class. The values are $4,4,6,7,8,11$. It makes the searches of Section~\ref{sec:small} and tests Lemma~\ref{cut} at every table reached in them; equality occurs. \texttt{search.py} repeats the six searches without a limit on depth in another language, generates the moves in another way, and finds the same numbers of tables. For the value $\nu_*=3$ of the Heawood pair a reader must trust one of these two programs. \texttt{shape333.py} computes $\nu_1$ for all $1308$ unordered pairs of different $3\times3\times3$ tables with the same line sums, all $0$ or $1$. It is $0$ for $864$ of them and $1$ for the other $444$.
+
+\texttt{tables.py} replays the routes of Proposition~\ref{graphbound} and Theorem~\ref{all} for eleven graphs with $3\le n\le80$ and checks the window and the number of negative cells after each move. It does the same for Theorem~\ref{all} on $2000$ random pairs and for Proposition~\ref{two} on $3000$. It tests Lemma~\ref{cut} on $16800$ tables from random walks without a limit on depth, replays the three paths of Section~\ref{sec:small}, and checks in exact arithmetic the spectral bound in Proposition~\ref{explicit} for $t=2$, where $n=60$, and the numerical inequalities in Lemma~\ref{count} and in the case $9\le N<220$. It also evaluates the union bound of Lemma~\ref{count} exactly, and by that computation the conclusion of the lemma holds for $57\le n<1024$ as well.
+
+The programs do not check the arguments for general $n$, or the theorem of Morgenstern beyond $t=2$. Nothing has been formalized in a proof assistant.
+
+\subsection*{Use of AI}
+The examples, proofs, programs and text were produced with substantial assistance from AI systems. All checks so far were made by AI systems. Human readers are welcome.
+
+% --- explanation in plain words, added in this edition ---
+\section*{In plain words}\label{inplainwords}\phantomsection\addcontentsline{toc}{section}{In plain words}
+This section explains the result to readers from other fields. The proofs do not use it. The figure can be turned and moved at \texttt{math.hopperlabs.ai/papers/x51}.
+
+\medskip\noindent\textbf{How many cells of a table must go below zero at the same time?} Turn one table of counts into another with the same totals by small steps, and some cells may have to dip below zero on the way. With two layers one such cell is enough. With three layers no fixed number is enough. In the worst tables with totals 0 or 1 it grows in step with the shorter side.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figure.pdf}
+\caption{Left. One step changes eight cells. A table in two layers. Its totals along every line must stay as they are. A step adds one at four corners of a box and takes one away at the other four. The first step pushes one cell to minus one. Right. On a larger grid the number grows. The same kind of table from a six-sided grid on a torus, halfway on a route of the paper. Violet rows are changed already. Each gold edge carries one cell below zero. However the points are split into two halves, the number of gold edges is at least twice the width of the grid. The tables, the steps, the cells below zero and the gold edges are computed exactly from the definitions of the paper. The chain of steps on the cube was found by a search and is replayed here. The torus shows the route of Proposition 4.3 halfway. Where a cell is drawn next to the cube is only a way to show it.}
+\end{figure}
+
+\medskip\noindent\textbf{A block of counts.} Sort the people of a survey by age group, by town and by answer. You get a block of counts: a table with rows, columns and layers. Add the counts along any straight line through the block and you get a total. To judge how unusual the survey is, statisticians compare it with many other tables that have exactly the same totals. For that they need a way to walk from one such table to the next.
+
+\medskip\noindent\textbf{The smallest step.} The smallest change that keeps every total picks two rows, two columns and two layers. They meet in eight cells, the corners of a box. Add one at four corners and take one away at the other four, so that two corners joined by an edge of the box get opposite signs. Sometimes every such step would take one from a cell that holds zero. The usual way out is to allow counts below zero on the way.
+
+\medskip\noindent\textbf{Two layers are easy.} How many cells must be below zero at the same moment? With two layers one cell is always enough, and it never goes deeper than minus one. Bunea and Besag proved this in 2000. For tables shaped like a cube, public notes from December 2026 showed that no fixed total of negative units is enough. This paper counts cells instead, lets each of them go as deep as it likes, and looks at three layers.
+
+\medskip\noindent\textbf{Why three layers need many.} The paper builds tables from a network in which every point has three neighbors. Each point is a row of the table, and it is either in its first state or in its last. Where two neighbors disagree, a cell nearby is below zero, and one such cell pays for at most three disagreements. Somewhere on the way about half of the points have changed. In a well connected network many links then join changed and unchanged points.
+
+\medskip\noindent\textbf{What the paper adds.} Take tables with three layers in which all totals are 0 or 1, and call the shorter of the other two sides $d$. The paper shows that half of $d$, rounded down, plus one cells below zero at a time are always enough. It also shows that some pairs of tables need more than a third of $d$, rounded down, divided by 24. So in the worst case the number grows in proportion to $d$. The exact factor is open.
+
+\medskip\noindent\textbf{Try the smallest case.}
+\begin{enumerate}
+\item Draw a table with 3 rows and 3 columns twice, as a top and a bottom layer. In the top layer write 1 in row 1 column 2, row 2 column 1 and row 3 column 3. In the bottom layer write 1 in row 1 column 1, row 2 column 3 and row 3 column 2. All other cells hold 0.
+\item Check the totals. Every row and every column of each layer adds up to 1. The goal is the same table with the two layers exchanged. It has the same totals.
+\item A step picks two rows and two columns. In the top layer it adds 1 at two opposite corners of the rectangle and takes 1 away at the other two. In the bottom layer it does the opposite.
+\item To stay at zero or above, all four corners would have to be among the six places that hold a 1 in some layer. Rows 1 and 2 share only column 1 there, rows 1 and 3 only column 2, rows 2 and 3 only column 3. So no step works.
+\item Take rows 1 and 2 and columns 1 and 3. In the top layer add 1 at row 1 column 1 and at row 2 column 3, and take 1 away at row 1 column 3 and at row 2 column 1. Now the top layer holds minus 1 in row 1 column 3.
+\item Take rows 1 and 3 and columns 2 and 3. In the top layer add 1 at row 3 column 2 and at row 1 column 3, and take 1 away at row 3 column 3 and at row 1 column 2. The layers are exchanged, and no cell is below zero.
+\end{enumerate}
+Two steps are enough, and one cell had to be at minus one in between. The first scene of the figure shows exactly these two steps.
+
+\medskip\noindent\textbf{Why it matters.} Tests in statistics sample the tables with given totals by a random walk made of these steps. Allowing negative cells is a standard way to keep the walk from getting stuck. The paper shows that for three layers a walk that allows only a fixed number of negative cells at a time cannot join all pairs of tables once the tables are large enough.
+
+\medskip\noindent\textbf{What stays open.} The exact factor: for large $d$ the worst number divided by $d$ lies between about 1/72 and 1/2. The growth for three layers with larger totals. The paper proves nothing about how fast a sampler built on such steps runs.
+% --- end of the explanation ---
+
+\begin{thebibliography}{99}\small
+\bibitem{ADP} F.~Almendra-Hern\'andez, J.~A.~De~Loera and S.~Petrovi\'c, \emph{Markov bases: a 25 year update}, J. Amer. Statist. Assoc. \textbf{119} (2024), 1671--1686, \href{https://arxiv.org/abs/2306.06270v3}{arXiv:2306.06270v3}.
+\bibitem{BO} B.~Bagheri~Gh. and B.~Omoomi, \emph{On the simultaneous edge coloring of graphs}, \href{https://arxiv.org/abs/1311.5046v1}{arXiv:1311.5046v1}, 2013.
+\bibitem{Bo} B.~Bollob\'as, \emph{The isoperimetric number of random regular graphs}, European J. Combin. \textbf{9} (1988), 241--244. Known to us through \cite{KW}.
+\bibitem{BB} F.~Bunea and J.~Besag, \emph{MCMC in $I\times J\times K$ contingency tables}, in: Monte Carlo Methods, Fields Inst. Commun. \textbf{26}, Amer. Math. Soc., 2000, 25--36. Numbering as in the \href{https://sites.stat.washington.edu/NRCSE/pdf/trs37_mcmc.pdf}{technical report} NRCSE-TRS 37.
+\bibitem{Cav} N.~J.~Cavenagh, \emph{The theory and application of latin bitrades: a survey}, Math. Slovaca \textbf{58} (2008), 691--718, \href{https://doi.org/10.2478/s12175-008-0103-2}{doi:10.2478/s12175-008-0103-2}.
+\bibitem{DLO} J.~A.~De~Loera and S.~Onn, \emph{Markov bases of three-way tables are arbitrarily complicated}, J. Symbolic Comput. \textbf{41} (2006), 173--181, \href{https://doi.org/10.1016/j.jsc.2005.04.010}{doi:10.1016/j.jsc.2005.04.010}.
+\bibitem{JM} M.~T.~Jacobson and P.~Matthews, \emph{Generating uniformly distributed random Latin squares}, J. Combin. Des. \textbf{4} (1996), 405--437. Known to us through \cite{BB} and \cite{T}.
+\bibitem{KW} B.~Kolesnik and N.~Wormald, \emph{Lower bounds for the isoperimetric numbers of random regular graphs}, SIAM J. Discrete Math. \textbf{28} (2014), 553--575. Numbering as in \href{https://arxiv.org/abs/1311.6555v2}{arXiv:1311.6555v2}.
+\bibitem{Mo} M.~Morgenstern, \emph{Existence and explicit constructions of $q+1$ regular Ramanujan graphs for every prime power $q$}, J. Combin. Theory Ser.~B \textbf{62} (1994), 44--62. Numbering as in \href{https://www.cs.ubc.ca/sites/default/files/tr/1991/TR-91-11.pdf}{Technical Report 91-11}, University of British Columbia, 1991.
+\bibitem{Repo} \texttt{satoof2}, \emph{Connecting three-way contingency tables with $-1$ relaxation}, GitHub repository \href{\repo/tree/ace3e5df4954ca82683f9883e868ba4410cdc486}{\texttt{minus-one-connectivity}}, commit \texttt{ace3e5d}, 11 December 2026. The bound $-1$ for all shapes is Theorem~1 of its file \texttt{README.md}. The counterexample in Section~\ref{sec:open} is in \texttt{notes/V014-positive-counterexample.md}. We also cite five files in the folder \texttt{notes} whose names begin with the date \texttt{2026-12-10}: \texttt{total-deficit-obstruction.md} (the note on the total deficit), \texttt{cubic-deficit-lower.md} and \texttt{near-quadratic-deficit.md} (the first and the second note on lower bounds for cubes), \texttt{general-deficit.md} (the note on general shapes) and \texttt{cactus-deficit.md} (the note on cactus margins).
+\bibitem{T} A.~Tukimiya, \emph{Single-defect connectivity of triangle decompositions}, Hexagon preprint \href{https://hexagonmath.org/abs/2612.04755}{hexagon:2612.04755v1}, 20 December 2026.
+\bibitem{YB} R.~Yoshida and D.~Barnhill, \emph{Connecting tables by allowing negative cell counts}, J. Stat. Theory Pract. \textbf{18} (2024), article 28. Numbering as in \href{https://arxiv.org/abs/2205.07167v2}{arXiv:2205.07167v2}.
+\end{thebibliography}
+\end{document}

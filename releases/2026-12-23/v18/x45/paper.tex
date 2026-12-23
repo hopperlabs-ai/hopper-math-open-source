@@ -1,0 +1,467 @@
+% Shared preamble for the HopperLabs research papers of 22 December 2026.
+% Same layout as "A question of Gowers on union-closed families" (version 1).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in,top=.9in,bottom=.85in]{geometry}
+\usepackage{amssymb,booktabs,microtype,array,graphicx,float,alltt}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\emergencystretch=2em
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\SU}{SU}
+\newcommand{\draftline}{Preprint, edition of 23 December 2026. Read in full by AI readers (Claude). Human readers are welcome.}
+\newcommand{\hopperauthor}{\author{Eric Garthoffner}\address{HopperLabs}\urladdr{https://hopperlabs.ai}\date{\draftline}}
+
+\hypersetup{pdftitle={Recovering polynomials on traceless matrices from symmetric slices},pdfauthor={Eric Garthoffner}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\res}{res}
+
+\title{Recovering polynomials on traceless matrices from symmetric slices}
+\hopperauthor
+
+\begin{document}
+\begin{abstract}
+How many $14$-dimensional subspaces are needed to determine every homogeneous polynomial of degree $d$ on the $24$-dimensional space of traceless complex $5\times5$ matrices by its restrictions? A symmetric slice is a subspace conjugate to the $14$-dimensional space of traceless symmetric matrices. No eleven subspaces of dimension $14$, in any position, determine all quintics, and we give twelve explicit symmetric slices that do. Twelve generic subspaces do as well, but badly placed ones do not. The first $2$, $4$, $5$, $8$ and $12$ slices of our list determine all polynomials of degree $1$, $2$, $3$, $4$ and $5$, and these numbers are least possible. For the twelve slices, and for twelve generic subspaces, we find the rank of the restriction map in every degree. The lower bounds are proved by hand. That the listed slices suffice rests on exact rank computations modulo $13$ and $73$, for quintics by three separate programs.
+\end{abstract}
+\maketitle
+\begingroup\small\noindent An explanation in plain words, with a figure, is on page~\pageref{inplainwords}.\par\endgroup
+
+
+\section{Introduction}
+
+\subsection*{The question}
+Throughout, $V$ is the space of complex $5\times5$ matrices of trace zero, so $\dim V=24$. For a vector space $E$ of dimension $n$ we write $P_d(E)$ for the space of homogeneous polynomials of degree $d$ on $E$, and $p_d(n)=\binom{n+d-1}{d}$ for its dimension. (Over a finite field we mean polynomials, not functions.) For an invertible $5\times5$ matrix $M$ put
+\[
+  W(M)=\{X\in V:\ MXM^{-1}\ \text{is symmetric}\}.
+\]
+This is the image of the traceless symmetric matrices under $S\mapsto M^{-1}SM$, a subspace of dimension $14$. We call a subspace of this form a \emph{symmetric slice}. For subspaces $W_1,\dots,W_s$ of $V$ we consider the restriction map
+\[
+  \rho_d\colon P_d(V)\longrightarrow\bigoplus_{i=1}^sP_d(W_i),\qquad F\longmapsto(F|W_1,\dots,F|W_s),
+\]
+where $F|W_i$ is the restriction of $F$ to $W_i$. We say that $W_1,\dots,W_s$ \emph{determine polynomials of degree $d$} if $\rho_d$ is injective. How many symmetric slices are needed to determine polynomials of degree $d$, and can such slices be written down? A quintic on $V$ has $p_5(24)=98280$ coefficients and its restriction to one slice has $p_5(14)=8568$, so eleven slices are too few. We show that twelve suffice.
+
+\subsection*{The results}
+Let $\omega=e^{2\pi i/3}$ and
+\begin{equation}\label{list}
+\begin{gathered}
+ \nu=\frac{8+5\omega}{7},\qquad \alpha=\frac{-2+73\omega}{-2+73\omega^2},\qquad \beta=\frac{-15+13\omega}{-15+13\omega^2},\qquad R(v)=I_5-\frac{2\,vv^{t}}{v^{t}v},\\
+ U=\diag(\nu,\nu^{-1},\omega,\omega^{-1},1)\,R(a)\,R(b),\qquad a=(1,2,-1,1,2)^t,\quad b=(0,1,3,2,-1)^t,\\
+ D=\diag(\alpha^{4}\beta,\ \alpha^{5}\beta^{2},\ \alpha^{-6}\beta^{3},\ \alpha^{-4}\beta^{-4},\ \alpha\beta^{-2}),\qquad
+ W_j=W(UD^j)\quad(0\le j\le11).
+\end{gathered}
+\end{equation}
+Here $I_5$ is the identity matrix, and $\omega^2$ is the complex conjugate of $\omega$. The numbers $\nu,\alpha,\beta$ have absolute value $1$, and $U$ and $D$ are unitary matrices of determinant $1$ with entries in $\Q(\omega)$.
+
+\begin{theorem}\label{main}
+\textup{(a)} Let $d\ge1$ and $1\le s\le 2d+2$, and let $W_1,\dots,W_s$ be arbitrary subspaces of dimension $14$ of a complex vector space of dimension $24$. Then
+\[
+   \rank\rho_d\ \le\ b_d(s):=s\,p_d(14)-\binom s2\,p_d(4).
+\]
+In particular $\rank\rho_5\le 8568\,s-56\binom s2$ for $s\le12$. For $s=11$ this is $91168<98280$, so no eleven subspaces of dimension $14$ determine polynomials of degree five.
+
+\textup{(b)} The twelve symmetric slices $W_0,\dots,W_{11}$ of \eqref{list} determine polynomials of degree five. For every set of $s\le11$ of them, $\rank\rho_5=b_5(s)$.
+
+\textup{(c)} The slices $W_0,W_1$ determine polynomials of degree one, $W_0,\dots,W_3$ those of degree two, $W_0,\dots,W_4$ those of degree three, and $W_0,\dots,W_7$ those of degree four. On the other hand no $1$, $3$, $4$, $7$ subspaces of dimension $14$ determine polynomials of degree $1$, $2$, $3$, $4$, respectively.
+\end{theorem}
+
+For eleven subspaces the plain count $\rank\rho_5\le11\cdot8568=94248<98280$ already shows that they cannot determine all quintics. The sharper bound in (a) is the one that the slices of (b) attain. Together, (a)--(c) say that the least number of $14$-dimensional subspaces that can determine polynomials of degree $1,2,3,4,5$ is $2,4,5,8,12$, and that the initial segments of the single ordered list \eqref{list} realize all five numbers.
+
+The numbers are those of inclusion and exclusion, since in general position two $14$-dimensional subspaces of $V$ meet in dimension $4$, three meet in $0$, and $p_5(4)=56$. For eleven subspaces $98280-11\cdot8568+55\cdot56=7112$, and at least this many independent quintics vanish on all eleven. For twelve, $98280-12\cdot8568+66\cdot56=-840$, and here $840$ counts conditions, as follows.
+
+\begin{theorem}\label{all}
+Let $W_0,\dots,W_{11}$ be the slices \eqref{list}, or a generic $12$-tuple of subspaces of dimension $14$ of $V$.
+\begin{enumerate}
+\item[(a)] $\rank\rho_d=p_d(24)$ for $d\le5$, and $\rank\rho_d=12\,p_d(14)-66\,p_d(4)$ for $d\ge6$.
+\item[(b)] Let $f_j\in P_d(W_j)$ be polynomials with $f_i=f_j$ on $W_i\cap W_j$ for all $i,j$. If $d\ge6$, there is $F\in P_d(V)$ with $F|W_j=f_j$ for all $j$. If $d=5$, there is such an $F$ if and only if the $f_j$ satisfy $840$ further independent linear conditions.
+\item[(c)] The ideal of $W_0\cup\dots\cup W_{11}$ has Castelnuovo--Mumford regularity $7$.
+\end{enumerate}
+\end{theorem}
+
+Here and below, a statement holds for \emph{generic} $12$-tuples if it holds on a nonempty Zariski open subset of the product of twelve Grassmannians. It does not hold for all of them: for twelve equal subspaces $\rank\rho_5=8568$, and for twelve subspaces inside one hyperplane $\rank\rho_5\le p_5(23)=80730$. Theorem~\ref{main}(a) and the lower bounds in Theorem~\ref{main}(c) are the only statements of this paper about arbitrary subspaces. The set of $(M_1,\dots,M_{12})\in GL_5(\C)^{12}$ for which $W(M_1),\dots,W(M_{12})$ satisfy a given open condition is open, and by \eqref{list} it is nonempty for the conditions used here. So Theorem~\ref{all} also holds for twelve generic symmetric slices.
+
+\subsection*{Earlier work}
+Let $X=\bigcup_i\PP(W_i)\subset\PP(V)=\PP^{23}$. The kernel of $\rho_d$ is the degree $d$ part of the ideal of $X$, so $\rank\rho_d$ is the value $HF(X,d)$ of the Hilbert function of $X$. There is a dual form of the question. Regard the elements of $V$ as linear forms in $24$ variables, on the dual space of $V$. Then $\rho_d$ is injective if and only if every form of degree $d$ in these variables is a sum $f_1+\dots+f_s$, where $f_i$ is a polynomial in the $14$ linear forms of a basis of $W_i$. Carlini, Catalisano and Geramita \cite[Section~5, Proposition~5.3]{CCG2} ask this question and answer it for $d=2$ and generic linear forms.
+
+One says that $X$ has \emph{maximal rank} if for every $d$ the map from $P_d(V)$ to the sections of $\cO_X(d)$ is injective or onto. Hartshorne and Hirschowitz \cite{HH} proved this for generic lines in $\PP^N$, $N\ge3$. For generic linear spaces of higher dimension the Hilbert function is largely unknown, see \cite[Introduction]{CT1} and \cite[Introduction]{Al}. In this language Theorem~\ref{all} says that a union of twelve generic linear spaces of dimension $13$ in $\PP^{23}$ has maximal rank. The closest conjecture that we know of is in codimension two. Dumnicki, Le Van, Malara, Szemberg, Szpond and Tutaj-Gasi\'nska conjecture that every finite union of generic linear subspaces of codimension two in $\PP^N$ has maximal rank \cite[Conjecture~1.2]{DLM}. For $N\ge4$ the components are forced to meet, as ours are. Theorem~\ref{all} is an instance of the same statement in codimension ten.
+
+What is known in general concerns large degrees or small ones. Derksen and Sidman \cite[Theorem~2.1]{DS} proved that the ideal of a union of $n$ linear spaces, in any position, is $n$-regular. Derksen \cite[Corollaries~4.7 and~4.8]{Der} gave the Hilbert polynomial of a union of $n$ linear spaces that meet transversally, and it agrees with the Hilbert function in degrees $d\ge n$. For our twelve slices this gives $\rank\rho_d$ for $d\ge12$. For $s\le d$ generic subspaces of dimension $14$ it gives $\rank\rho_d=b_d(s)$. As the rank is semicontinuous (see Section~\ref{sec:bound}), this proves Theorem~\ref{main}(a) for $s\le d$. The pairs $(d,s)=(2,3)$, $(3,4)$, $(4,7)$, $(5,11)$ used in (b) and (c) lie outside that range. For generic linear spaces the regularity bound was lowered by Conca and Tsakiris \cite{CT1} and by Hong, Huang and Tsakiris \cite{HHT}, who found the order of growth in $n$ for subspaces of a fixed dimension. For $n=12$ in $\PP^{23}$ these bounds are not smaller than $12$.
+
+At the other end, Carlini, Catalisano and Geramita \cite[Theorem~4.3]{CCG2} determined $HF(X,2)$ for every generic configuration of linear spaces. In our case their theorem gives rank $285$ for three and $300$ for four generic subspaces, so for generic subspaces the case $d=2$ of Theorem~\ref{main} is theirs, and by semicontinuity so is the case $d=2$ of part (a). In \cite{CCG1} they conjectured that a generic configuration with disjoint components has $HF(X,d)=\min\{p_d(N+1),hp_X(d)\}$, where $hp_X$ is the Hilbert polynomial. A line and three planes in $\PP^3$ show that this formula can fail when components meet \cite[Example~7.2]{CCG1}. For this case they suggested, from experiments, that $HF(X,d)$ equals $p_d(N+1)$ up to some degree and $hp_X(d)$ afterwards \cite[Section~7]{CCG1}. Theorem~\ref{all}(a) is one case of this pattern. In \cite{CT2} Conca and Tsakiris study a complex whose first cohomology is, in our case, the space of matching families modulo restrictions of Section~\ref{sec:matching}.
+
+\subsection*{What is new}
+We add the bound of Theorem~\ref{main}(a) for $d\ge3$ and $d<s\le2d+2$, the explicit slices of (b), the ordered list of (c), and Theorem~\ref{all}. We have not found these statements in the literature. In December 2026 we searched arXiv, Crossref and the web for work on Hilbert functions and regularity of subspace arrangements and of configurations of linear spaces, on the postulation of unions of linear spaces, and on sums of forms in fewer variables. One step in the proof of Theorem~\ref{all}, from eleven subspaces to twelve (Lemma~\ref{addone}), is a special case of known results of Caviglia \cite{Cav} and, for generic subspaces, of Conca and Tsakiris \cite{CT1}. Where the references name an arXiv version, theorem and section numbers are those of that version.
+
+\subsection*{Idea of the proofs}
+For Theorem~\ref{main}(a) we restrict to the subspaces one at a time. The $i$-th step adds at most the dimension of the polynomials on $W_i$ that vanish on its intersections with the earlier subspaces. When these intersections have dimension $4$ and impose independent conditions, the sum is $b_d(s)$. A configuration built from points of a conic shows that this happens for generic subspaces as long as $s\le2d+2$, and semicontinuity of the rank carries the bound to every position. For (b) the difficulty is the size of the matrix of $\rho_5$, which is $98280\times102816$. The slices \eqref{list} are defined over $\Q(\omega)$. Modulo a prime above $13$ the matrix $D$ has order $12$, the twelve reduced slices form one orbit of conjugation by $D$, and the matrix splits into twelve blocks with $8568$ columns. Each block has full row rank. A minor that is nonzero modulo a prime is nonzero in characteristic zero. In characteristic zero $D$ has infinite order, and this splitting is not available. For quartics we use the prime $73$, modulo which $D$ has order $8$. Theorem~\ref{all} follows from the ranks in degree five by sheaf cohomology, without further large computations.
+
+\subsection*{What is not shown}
+The paper does not say which twelve subspaces determine quintics, beyond the explicit list and the generic case. It does not treat matrices of other sizes. The proofs of Theorem~\ref{main}(b), of the positive half of (c), and of Theorem~\ref{all} depend on computer calculations. No part has been checked in a proof assistant.
+
+\subsection*{Motivation}
+Let $A$ be a complex abelian variety of dimension ten on which an imaginary quadratic field acts so that both eigenspaces on the tangent space have dimension five. Such varieties, said to be of Weil type \cite{Weil}, form families of dimension $25$, see \cite[Introduction]{FF}. The tangent space of the period domain of such a family at a point is the space of all $5\times5$ matrices. For unitary $M$ the space $\C I_5\oplus W(M)$ is tangent to a subdomain of a simpler kind, a translate of the $15$-dimensional Siegel space that parametrizes five-dimensional abelian varieties. Restricting functions to such subdomains leads to the maps $\rho_d$ (see Remark~\ref{trace}). This is the origin of the question only. The paper builds no algebraic cycle and proves no case of the Hodge conjecture.
+
+\section{Upper bounds in any position}\label{sec:bound}
+
+In this section $V$ is any vector space of dimension $24$ over $\C$, except in Lemma~\ref{filter}.
+
+\begin{lemma}\label{filter}
+Let $W_1,\dots,W_s$ be subspaces of a finite-dimensional vector space $V$ and $d\ge0$. Let $K_i\subset P_d(W_i)$ be the space of polynomials that vanish on $W_i\cap W_j$ for all $j<i$. Then $\rank\rho_d\le\sum_{i=1}^s\dim K_i$.
+\end{lemma}
+\begin{proof}
+Let $N_i$ be the space of $F\in P_d(V)$ vanishing on $W_1,\dots,W_i$, so that $N_0=P_d(V)$ and $N_s=\ker\rho_d$. Restriction to $W_i$ embeds $N_{i-1}/N_i$ in $P_d(W_i)$, and its image lies in $K_i$, because an element of $N_{i-1}$ vanishes on $W_j\supset W_i\cap W_j$ for $j<i$. Hence $\rank\rho_d=\sum_i\dim N_{i-1}/N_i\le\sum_i\dim K_i$.
+\end{proof}
+
+\begin{lemma}\label{conic}
+Let $d\ge1$ and $1\le n\le 2d+1$. There are subspaces $L_1,\dots,L_n$ of dimension $4$ of $\C^{14}$ such that the restriction map $P_d(\C^{14})\to\bigoplus_{k=1}^nP_d(L_k)$ is onto.
+\end{lemma}
+\begin{proof}
+Polynomials on a subspace extend, so we may work in $\C^3\otimes\C^4=\C^{12}$, with coordinates $x_{eq}$ for $e\in\{0,1,2\}$ and $q\in\{1,2,3,4\}$. Choose distinct $t_1,\dots,t_n\in\C$ and let $L_k=(1,t_k,t_k^2)\otimes\C^4$, with coordinates $u_1,\dots,u_4$, so that $x_{eq}=t_k^{e}u_q$ on $L_k$. Fix a monomial $u=u_{q(1)}\cdots u_{q(d)}$. For $0\le m\le2d$ choose $e(1),\dots,e(d)\in\{0,1,2\}$ with sum $m$. Then the monomial $y_m=x_{e(1)q(1)}\cdots x_{e(d)q(d)}$ restricts to $t_k^{m}\,u$ on $L_k$. So for every polynomial $c(t)=\sum_{m=0}^{2d}c_mt^m$ the form $\sum_mc_my_m$ restricts to $c(t_k)\,u$ on $L_k$ for all $k$. Since $n\le2d+1$, for each $k$ there is such a $c$ with $c(t_k)=1$ and $c(t_l)=0$ for $l\ne k$. So the image contains every monomial placed in one summand.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(a)]
+Let $\mathcal B$ be the set of $s$-tuples $B=(B_1,\dots,B_s)$ of complex $24\times14$ matrices of rank $14$. It is a nonempty Zariski open subset of an affine space, hence irreducible. Let $W_i$ be the column space of $B_i$. Every $s$-tuple of subspaces of dimension $14$ arises. In monomial bases $\rho_d$ is the map $F\mapsto(F(B_iz))_i$, whose matrix has entries polynomial in $B$. So for each $m$ the set where $\rank\rho_d\ge m$ is open. Let $\mu$ be the largest rank and $\mathcal U$ the nonempty open set where it occurs.
+
+For $2\le i\le s$ let $\mathcal C_i\subset\mathcal B$ be the set where (1) $W_i+W_j=V$, equivalently $\dim W_i\cap W_j=4$, for all $j<i$, and (2) the restriction map $P_d(W_i)\to\bigoplus_{j<i}P_d(W_i\cap W_j)$ is onto.
+
+\emph{$\mathcal C_i$ is open.} Condition (1) says that for each $j<i$ some $24\times24$ minor of $(B_i\,|\,B_j)$ is nonzero. Where a given minor $\Delta$ is nonzero, Cramer's rule gives four solutions $(x,y)$ of $B_ix=B_jy$ that form a basis of the solution space and whose coordinates are polynomials in $B$ divided by $\Delta$. The vectors $x$ form a basis of $W_i\cap W_j$ in the coordinates of $W_i$ given by $B_i$. The matrix of the map in (2), in monomial bases, has entries polynomial in these vectors $x$. So (2) is, locally on the set where (1) holds, the nonvanishing of some minor of size $(i-1)p_d(4)$.
+
+\emph{$\mathcal C_i$ is nonempty.} Take any $W_i$ and a complement $Z$ of $W_i$ in $V$. As $i-1\le2d+1$, Lemma~\ref{conic} gives $L_j\subset W_i$ for $j<i$ with the restriction to $\bigoplus_{j<i}P_d(L_j)$ onto. Put $W_j=L_j\oplus Z$ for $j<i$ and take $W_j$ arbitrary for $j>i$. If $l+z\in W_i$ with $l\in L_j$ and $z\in Z$, then $z\in W_i\cap Z=0$. Hence $W_i\cap W_j=L_j$, and (1) and (2) hold.
+
+Since $\mathcal B$ is irreducible, $\mathcal U\cap\mathcal C_2\cap\dots\cap\mathcal C_s$ is nonempty. At a point of it, $K_i$ in Lemma~\ref{filter} is the kernel of the onto map in (2), so $\dim K_i=p_d(14)-(i-1)p_d(4)$, and the lemma gives $\mu\le\sum_{i=1}^s\bigl(p_d(14)-(i-1)p_d(4)\bigr)=b_d(s)$. For $d=5$ we have $p_5(14)=8568$ and $p_5(4)=56$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccccccc@{}}\toprule
+$d$ & $p_d(24)$ & $p_d(14)$ & $p_d(4)$ & $s_d$ & $(s_d-1)\,p_d(14)$ & $b_d(s_d-1)$ & $b_d(s_d)$\\\midrule
+$1$ & $24$ & $14$ & $4$ & $2$ & $14$ & $14$ & $24$\\
+$2$ & $300$ & $105$ & $10$ & $4$ & $315$ & $285$ & $360$\\
+$3$ & $2600$ & $560$ & $20$ & $5$ & $2240$ & $2120$ & $2600$\\
+$4$ & $17550$ & $2380$ & $35$ & $8$ & $16660$ & $15925$ & $18060$\\
+$5$ & $98280$ & $8568$ & $56$ & $12$ & $94248$ & $91168$ & $99120$\\\bottomrule
+\end{tabular}
+\smallskip
+\caption{The counts behind the least numbers $2,4,5,8,12$, denoted $s_d$.}\label{counts}
+\end{table}
+
+\begin{proof}[Proof of the negative half of Theorem~\ref{main}(c)]
+In Table~\ref{counts} we have $s_d-1\le2d+2$ for each $d$, so part (a) applies to $s_d-1$ subspaces and gives $\rank\rho_d\le b_d(s_d-1)<p_d(24)$. For $d=1,3,4,5$ the plain count $(s_d-1)\,p_d(14)<p_d(24)$ suffices. For $d=2$ it does not, since $3\cdot105=315\ge300$, and the bound $285$ is needed.
+\end{proof}
+
+For $d=2$ and generic subspaces these numbers agree with \cite[Theorem~4.3]{CCG2}. In the notation used there $n=23$, all $m_i=13$, and $v=4(s-1)$. Case (ii)(c) gives $300-3\cdot105+3\cdot10=15$ independent quadrics through three subspaces, and cases (ii)(a) and (i) give none through four and through five or more. So the threshold is $4$ there too.
+
+\section{The twelve slices and their reductions}\label{sec:slices}
+
+Let $K=\Q(\omega)$. We use the four ring homomorphisms $\Z[\omega]\to\F_p$, $\omega\mapsto w$, with
+\[
+ (p,w)=(13,3),\ (13,9),\ (73,8),\ (73,64),
+\]
+where $w^2+w+1=0$ in $\F_p$. Their kernels are the primes of $\Z[\omega]$ above $13$ and $73$. Let $\Lambda\subset K$ be the localization of $\Z[\omega]$ at one of them. We call the induced map $\Lambda\to\F_p$ the \emph{reduction} $(p,w)$ and denote it by a bar. The denominators occurring in \eqref{list} are $7$, $a^ta=11$, $b^tb=15$ and divisors of the norms $49$, $5479$, $589$ of $8+5\omega$, $-2+73\omega$, $-15+13\omega$. None is divisible by $13$ or $73$. Hence $U$, $D$ and their inverses have entries in $\Lambda$, and $(\bar\nu,\bar\alpha,\bar\beta)$ is
+\begin{equation}\label{red}
+(7,7,1)\text{ at }(13,3),\quad(2,2,1)\text{ at }(13,9),\quad(59,1,22)\text{ at }(73,8),\quad(26,1,10)\text{ at }(73,64).
+\end{equation}
+In $\F_{13}$ the elements $7$ and $2$ have order $12$, and in $\F_{73}$ the elements $22$ and $10$ have order $8$. Put $h=(4,5,-6,-4,1)$ and $g=(1,2,3,-4,-2)$. The diagonal entries of $D$ are $d_i=\alpha^{h_i}\beta^{g_i}$, so
+\begin{equation}\label{Dred}
+ \bar d_i=\theta^{h_i}\ \text{ at }(13,w),\ \theta=\bar\alpha\in\{7,2\},\qquad
+ \bar d_i=\eta^{g_i}\ \text{ at }(73,w),\ \eta=\bar\beta\in\{22,10\}.
+\end{equation}
+The program \texttt{small\_checks.py} (subcommand \texttt{exact}) verifies in exact arithmetic in $\Q(\omega)$ that $U$ is unitary of determinant $1$, that $\abs{d_i}=1$ and $\sum h_i=\sum g_i=0$, the norms above, and \eqref{red}. It also checks that $d_2/d_1=\alpha\beta$ is not a root of unity, so conjugation by $D$ has infinite order.
+
+Let $T(X)=D^{-1}XD$. Then $T$ multiplies the entry $X_{ab}$ by $d_b/d_a$, and since $UD^jXD^{-j}U^{-1}$ is symmetric exactly when $D^jXD^{-j}\in W_0$, we have
+\begin{equation}\label{orbit}
+  W_j=T^j(W_0)\qquad(0\le j\le11).
+\end{equation}
+As coordinates on $V$ we use the $24$ entries $x_{ab}$ with $(a,b)\ne(5,5)$. The matrices $U^{-1}SU$, where $S$ runs through the $14$ matrices $E_{ab}+E_{ba}$ $(a<b)$ and $E_{aa}-E_{55}$ $(a\le4)$, form a basis of $W_0$ with coordinates in $\Lambda$, and applying $T^j$ gives a basis of $W_j$. Let $B_j$ be the resulting $24\times14$ matrix over $\Lambda$. Its reduction $\bar B_j$ has rank $14$, because $S\mapsto\bar U^{-1}S\bar U$ is injective. We write $\bar V=\F_p^{24}$, and $\bar W_j\subset\bar V$ for the column space of $\bar B_j$. It is the space of traceless $X$ over $\F_p$ with $\bar M_jX\bar M_j^{-1}$ symmetric, where $M_j=UD^j$.
+
+\begin{lemma}\label{lift}
+Let $\Lambda$ be a discrete valuation ring with fraction field $K$ and residue field $k$, and let $A$ be a matrix over $\Lambda$ with $n$ columns. Then $\rank_KA\ge\rank_k\bar A$. If the two ranks are equal, then $\ker A\cap\Lambda^n$ has a $\Lambda$-basis whose reduction is a basis of $\ker\bar A$.
+\end{lemma}
+\begin{proof}
+A minor of $A$ that is nonzero modulo the maximal ideal is nonzero, which gives the inequality. Let $m$ be the common rank. After permuting rows and columns,
+\[
+ A=\begin{pmatrix}A_1&A_2\\A_3&A_4\end{pmatrix}
+\]
+with $A_1$ an $m\times m$ matrix invertible over $\Lambda$. Since $\rank_KA=m$, we get $A_4=A_3A_1^{-1}A_2$. Thus the vectors $(-A_1^{-1}A_2e,e)$, with $e$ a standard basis vector of $\Lambda^{n-m}$, form a basis of $\ker A\cap\Lambda^n$, and the same formula over $k$ gives a basis of $\ker\bar A$.
+\end{proof}
+
+The \emph{overlaps} of a slice $W_j$ are the spaces $W_i\cap W_j$ with $i\ne j$.
+
+\begin{proposition}\label{overlaps}
+For the slices \eqref{list}, over $\C$:
+\begin{enumerate}
+\item[(i)] $\dim W_i\cap W_j=4$ for $i\ne j$, and $W_i\cap W_j\cap W_l=0$ for distinct $i,j,l$.
+\item[(ii)] For every $j$ and every $d\ge3$ the restriction map $P_d(W_j)\to\bigoplus_{i\ne j}P_d(W_i\cap W_j)$ is onto.
+\item[(iii)] Let $A\subset\{0,\dots,11\}$ and $d\ge3$. The pair difference map
+\[
+ \delta_d^A\colon\bigoplus_{j\in A}P_d(W_j)\to\bigoplus_{\substack{i,j\in A\\ i<j}}P_d(W_i\cap W_j),\qquad (f_j)\mapsto\bigl(f_i|(W_i\cap W_j)-f_j|(W_i\cap W_j)\bigr),
+\]
+is onto, so $\dim\ker\delta_d^A=b_d(\abs A)$. For all twelve slices $\rank\delta_1=144$ and $\rank\delta_2=660$.
+\end{enumerate}
+The same statements hold over $\F_{13}$ for the spaces $\bar W_j$ at $(13,3)$ and at $(13,9)$.
+\end{proposition}
+\begin{proof}
+At $(13,3)$ and at $(13,9)$ the program (subcommand \texttt{geometry}) finds the following. The matrix $(\bar B_i\,|\,\bar B_j)$ has rank $24$ for all $66$ pairs. The $48\times42$ matrix with rows $(\bar B_i,-\bar B_j,0)$ and $(\bar B_i,0,-\bar B_l)$, whose kernel is the triple intersection, has rank $42$ for all $220$ triples. For each $j$ the restriction of $P_3(\bar W_j)$ to the eleven overlaps has rank $220=11\,p_3(4)$. The maps $\delta_1$ and $\delta_2$, of sizes $264\times168$ and $660\times1260$, have ranks $144$ and $660$.
+
+By Lemma~\ref{lift} the first two ranks are at least $24$ and $42$ over $K$, which gives (i). By the second half of the lemma, each overlap has a basis over $\Lambda$ reducing to a basis of the reduced overlap. In such bases the matrices of the restriction maps in (ii) and of $\delta_1,\delta_2$ have entries in $\Lambda$ and reduce to the matrices computed, so their ranks over $K$ are at least $220$, $144$, $660$. The first and the last are the largest possible. For $\delta_1$, the kernel contains the $24$-dimensional space $\rho_1(P_1(V))$, so $\rank\delta_1\le168-24$.
+
+Let the map in (ii) be onto in degree $d$, and let $f\in P_{d+1}(L)$ for an overlap $L$ of $W_j$. Write $f=\sum_m\ell_mf_m$ with $\ell_m$ linear and $f_m\in P_d(L)$. Extend $\ell_m$ to a linear form on $W_j$ and choose $F_m\in P_d(W_j)$ restricting to $f_m$ on $L$ and to $0$ on the other overlaps. Then $\sum_m\ell_mF_m$ restricts to $f$ on $L$ and to $0$ on the other overlaps. This proves (ii) for all $d\ge3$, over any field. For (iii), let a target $(f_{ij})$ be given. Treat the elements $i$ of $A$ in decreasing order. For the largest one put $f_i=0$. For each later $i$ use (ii) to choose $f_i$ with $f_i=f_{ij}+f_j$ on $W_i\cap W_j$ for all $j>i$ in $A$.
+\end{proof}
+
+\section{Quintics}\label{sec:quintic}
+
+\subsection{Weights}
+Fix a reduction $(13,w)$ and let $\theta\in\{7,2\}$ be as in \eqref{Dred}. Then $\bar T$ multiplies the coordinate $x_{ab}$ by $\theta^{h_b-h_a}$, so $\bar T^{12}=1$. We call $h_b-h_a$ modulo $12$ the \emph{weight} of $x_{ab}$, and the sum of the weights of its factors the weight of a monomial. Thus $P_d(\bar V)=\bigoplus_{t}P_d(\bar V)_t$ with $F\circ\bar T^{j}=\theta^{jt}F$ for $F\in P_d(\bar V)_t$, where $t$ runs through $\Z/12$. Let $\res\colon P_d(\bar V)\to P_d(\bar W_0)$ be the map $F\mapsto F|\bar W_0$, let $\res_t$ be its restriction to $P_d(\bar V)_t$, and $H_t=\im\res_t$.
+
+\begin{proposition}\label{blocks}
+Over $\F_{13}$, the rank of $\rho_d$ on $\bar W_0,\dots,\bar W_{11}$ equals $\sum_t\rank\res_t$.
+\end{proposition}
+\begin{proof}
+By \eqref{orbit}, $f\mapsto(f\circ\bar T^{j})|\bar W_0$ identifies $P_d(\bar W_j)$ with $P_d(\bar W_0)$. Under these identifications $\rho_d$ sends $F=\sum_tF_t$ to the family with $j$-th member $\sum_t\theta^{jt}\res_t(F_t)$. So $\rho_d=\Theta\circ\bigoplus_t\res_t$, where $\Theta$ is the endomorphism $(y_t)_t\mapsto(\sum_t\theta^{jt}y_t)_j$ of $P_d(\bar W_0)^{12}$. As $\theta$ has order $12$ and $12\ne0$ in $\F_{13}$, $\Theta$ is invertible, with inverse $(z_j)_j\mapsto(\tfrac1{12}\sum_j\theta^{-jt}z_j)_t$.
+\end{proof}
+
+\subsection{The certificate}
+For $d=5$ the matrix of $\res_t$ has $n_t=\dim P_5(\bar V)_t$ rows, one for each quintic monomial of weight $t$ in the $24$ coordinates, and $8568$ columns. The numbers $n_t$ depend only on $h$. They are the same at $(13,3)$ and at $(13,9)$ and add up to $98280$. Three separately written programs compute the ranks of these twelve matrices.
+
+\emph{The first program} (\texttt{first/blocks.c} with its driver \texttt{first/check.py}, at $(13,3)$ only) brings $\bar B_0$ to reduced echelon form, so that $14$ of the coordinates $x_{ab}$ restrict to coordinates of $\bar W_0$ and the other ten restrict to linear forms in them. For each $t$ it expands the $n_t$ products of five linear forms in integers, checks every expansion by evaluating it at one point, and reduces the rows modulo $13$ by Gaussian elimination. It reports the rank and the minor formed by all $n_t$ rows and the pivot columns. The other $8568-n_t$ columns are listed in \texttt{first/receipt.json}.
+
+\emph{The second program} (\texttt{second/views\_quintic.py}, at $(13,3)$ and at $(13,9)$) was written from the definitions without use of the first. It takes the $14$ matrices $\bar U^{-1}S\bar U$ themselves as a basis, builds the rows by successive multiplication with numerical arrays, and computes the rank and the kernel of each block with the FLINT library. So the two programs work with different matrices for the same maps $\res_t$. Both build $\bar D$ as $\diag(\bar\nu^{h_i})$, which is correct by \eqref{red} and \eqref{Dred}.
+
+\emph{The third program} (\texttt{third/quintic.py}, at $(13,3)$ and at $(13,9)$) was written from the text of this paper without use of the other two. It uses values instead of coefficients. It chooses $8568$ random points $z_1,z_2,\dots$ of $\bar W_0$ and computes the rank of the matrix with entries $m(z_k)$, where $m$ runs through the $n_t$ monomials of weight $t$. This is the matrix of $\res_t$ followed by evaluation at the points. Its rank is therefore at most $\rank\res_t$, and if it equals $n_t$, then $\res_t$ is injective. The program also checks that the points separate the polynomials in $P_5(\bar W_0)$, that is, that evaluation at them is injective. It has its own elimination routine, in exact integer arithmetic.
+
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}l*{12}{r}@{}}\toprule
+weight $t$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$\\\midrule
+rank & $8204$ & $8190$ & $8186$ & $8190$ & $8194$ & $8190$ & $8176$ & $8190$ & $8194$ & $8190$ & $8186$ & $8190$\\
+minor & $7$ & $7$ & $9$ & $7$ & $5$ & $8$ & $6$ & $3$ & $2$ & $3$ & $2$ & $9$\\\bottomrule
+\end{tabular}
+\smallskip
+\caption{The twelve quintic blocks modulo $13$. First row: the number of rows of the block. It equals the rank computed by the first program at $(13,3)$ and by the second and third programs at $(13,3)$ and at $(13,9)$. Second row: a minor of full size at $(13,3)$, from the first program, for the rows in the order of \texttt{first/blocks.c} and the basis of $\bar W_0$ in reduced echelon form. Only the fact that it is not zero matters.}\label{blocktable}
+\end{table}
+
+The file \texttt{compare\_tables.py} compares the five computed lists of ranks, the numbers $n_t$ recounted from $h$, and Table~\ref{blocktable}. They agree in all entries.
+
+\begin{proof}[Proof of Theorem~\ref{main}(b), first assertion]
+By Table~\ref{blocktable} each $\res_t$ is injective. By Proposition~\ref{blocks} the reduction of $\rho_5$ at $(13,3)$ has rank $\sum_tn_t=98280$. The matrix of $\rho_5$ in the bases $B_j$ has entries in $\Lambda$, so by Lemma~\ref{lift} its rank over $K$, and hence over $\C$, is at least $98280=\dim P_5(V)$.
+\end{proof}
+
+Reduction modulo a prime can lower the rank of a matrix over $\Lambda$ but cannot raise it. So full rank at one prime above $13$ proves full rank over $\C$, while a loss of rank there would prove nothing.
+
+A block of weight $t$ can be injective only if $n_t\le8568$. This guided the choice of $h$. For $h=(-2,-1,0,1,2)$ there are $8692$ quintic monomials of weight $0$, and the method fails.
+
+\subsection{Eleven slices}
+
+\begin{proposition}\label{eleven}
+Over $\C$, and over $\F_{13}$ for the reductions at $(13,3)$ and $(13,9)$, the rank of $\rho_5$ on any eleven of the twelve slices is $91168$.
+\end{proposition}
+\begin{proof}
+Work over $\F_{13}$ and let $N$ be the space of quintics vanishing on $\bar W_1,\dots,\bar W_{11}$. In the notation of the proof of Proposition~\ref{blocks}, $F\in N$ means $\rho_5(F)=(y,0,\dots,0)$ with $y=\res(F)$. Applying $\Theta^{-1}$, this says $\res_t(F_t)=\tfrac1{12}y$ for all $t$. Hence $y\in Q:=\bigcap_tH_t$, and conversely every $y\in Q$ arises. As $\rho_5$ is injective, $\res$ maps $N$ isomorphically onto $Q$. All three programs compute, for each $t$, a basis of the annihilator $H_t^\perp\subset P_5(\bar W_0)^*$, which is the kernel of the block matrix acting on columns and has dimension $8568-n_t$, and then the rank of all these $12\cdot8568-98280=4536$ vectors together. The result is
+\[
+ \dim\sum_tH_t^\perp=1456,
+\]
+for the first program at $(13,3)$ and for the second and third at $(13,3)$ and at $(13,9)$. So $\dim Q=8568-1456=7112$ and the rank on $\bar W_1,\dots,\bar W_{11}$ is $98280-7112=91168$. Since $\bar T$ permutes the twelve reduced slices cyclically, the same holds for any eleven of them. By Lemma~\ref{lift} the rank over $K$ on any eleven of the $W_j$ is at least $91168$, and by Theorem~\ref{main}(a) it is at most $91168$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(b), second assertion]
+Let $A$ be a set of $s\le11$ of the slices and $(f_j)_{j\in A}\in\ker\delta_5^A$. Add slices one at a time until eleven are reached: for a new slice $W_m$, Proposition~\ref{overlaps}(ii) gives $f_m\in P_5(W_m)$ with $f_m=f_j$ on $W_m\cap W_j$ for all $j$ already present. The resulting family on eleven slices lies in the kernel of the corresponding $\delta_5$, which has dimension $b_5(11)=91168$ by Proposition~\ref{overlaps}(iii) and contains the image of $\rho_5$, of the same dimension by Proposition~\ref{eleven}. So the family is the restriction of a quintic $F$, and $F$ restricts to $(f_j)_{j\in A}$. Thus the image of $\rho_5$ on $A$ is $\ker\delta_5^A$, of dimension $b_5(s)$.
+\end{proof}
+
+\section{Degrees one to four}\label{sec:low}
+
+\begin{proof}[Proof of the positive half of Theorem~\ref{main}(c)]
+For $d\le3$ the matrices are small and no symmetry is needed. The subcommand \texttt{prefix} of \texttt{small\_checks.py} computes, at each of the four reductions, the rank of $\rho_d$ on the first $s$ reduced slices. It finds $24$ for $(d,s)=(1,2)$, $300$ for $(2,4)$ and $2600$ for $(3,5)$, the last from a $2600\times2800$ matrix. It also finds $285$ for $(2,3)$ and $2120$ for $(3,4)$, the values $b_d(s_d-1)$ of Table~\ref{counts}. By Lemma~\ref{lift} the ranks over $\C$ are at least these, and $24$, $300$, $2600$ are the dimensions of $P_d(V)$.
+
+For $d=4$ we use the reduction $(73,8)$, with $\eta=22$ of order $8$. By \eqref{Dred} and \eqref{orbit} the reduced slices $\bar W_0,\dots,\bar W_7$ form an orbit of $\bar T$, which now has order $8$ and multiplies $x_{ab}$ by $\eta^{g_b-g_a}$. The proof of Proposition~\ref{blocks} applies with $12$ replaced by $8$, since $8\ne0$ in $\F_{73}$. The quartic monomials of weight $t\in\Z/8$ number
+\[
+ 2206,\ 2184,\ 2202,\ 2184,\ 2204,\ 2184,\ 2202,\ 2184\qquad(t=0,\dots,7),
+\]
+with sum $17550$, and the subcommand \texttt{quartic} finds that each of the eight blocks, with $2380$ columns, has full row rank. The same holds at $(73,64)$ with $\eta=10$. The third program (\texttt{third/small.py}) finds the same ranks in degrees one to four. Hence $\rho_4$ on $W_0,\dots,W_7$ has rank $17550$ over $\C$.
+\end{proof}
+
+Modulo $73$ the slices $W_{j+8}$ and $W_j$ have the same reduction, so for $d=4$ only the first eight slices are used.
+
+\section{Matching families and all degrees}\label{sec:matching}
+
+In this section we prove Theorem~\ref{all}. Let $W_0,\dots,W_{11}$ be subspaces of dimension $14$ of $V$ with the following properties.
+\begin{enumerate}
+\item[(H1)] $\dim W_i\cap W_j=4$ for $i\ne j$, and $W_i\cap W_j\cap W_l=0$ for distinct $i,j,l$.
+\item[(H2)] For every $j$ the restriction map $P_3(W_j)\to\bigoplus_{i\ne j}P_3(W_i\cap W_j)$ is onto.
+\item[(H3)] The rank of $\rho_5$ on any eleven of the subspaces is $91168$.
+\item[(H4)] $\rho_5$ is injective on $W_0,\dots,W_{11}$.
+\end{enumerate}
+The slices \eqref{list} have these properties by Proposition~\ref{overlaps}, Proposition~\ref{eleven} and Theorem~\ref{main}(b). Each property is an open condition: for (H1) and (H4) this is clear, for (H2) see the argument for $\mathcal C_i$ in Section~\ref{sec:bound}, and by Theorem~\ref{main}(a) the rank in (H3) can never be larger. So they hold for generic $12$-tuples, and it is enough to derive Theorem~\ref{all} from (H1)--(H4).
+
+A family $(f_j)\in\bigoplus_jP_d(W_j)$ is \emph{matching} if $f_i=f_j$ on $W_i\cap W_j$ for all $i,j$. Let $\Gamma_d=\ker\delta_d$ be the space of matching families. It contains $\rho_d(P_d(V))$. We use the same notation for some of the twelve subspaces. The last paragraph of the proof of Proposition~\ref{overlaps} used only (H2), so $\delta_d$ is onto for all $d\ge3$ and any set of $s$ of the subspaces, and then $\dim\Gamma_d=b_d(s)$ by (H1).
+
+\subsection{Two lemmas}
+Let $S=\bigoplus_dP_d(V)$ be the polynomial ring and $\PP=\PP(V)=\PP^{23}$. For some of the subspaces, let $I\subset S$ be the ideal of their union $X\subset\PP$ and $\cI$ its sheaf. An ideal is $r$-regular if it is generated in degrees at most $r$, its first syzygies are generated in degrees at most $r+1$, and so on \cite[Definition~1.1]{DS}. As $I$ is saturated, \cite[Theorem~1.2]{DS} says that the following are equivalent: $I$ is $r$-regular; $H^i(\cI(r-i))=0$ for all $i\ge1$; $H^i(\cI(m))=0$ for all $i\ge1$ and $m\ge r-i$.
+
+Conca and Tsakiris \cite[Sections~3 and~4]{CT2} describe the regularity of $I$ in this way, by the cohomology of their complex, for linearly general subspaces of codimension two. The following lemma is the version that we need.
+
+\begin{lemma}\label{sheaf}
+Let $s\ge1$ of the subspaces be given and assume \textup{(H1)}.
+\textup{(i)} $H^1(\cI(d))\cong\Gamma_d/\rho_d(S_d)$ for $d\ge0$.
+\textup{(ii)} For $r\ge2$ the ideal $I$ is $r$-regular if and only if $\rho_{r-1}(S_{r-1})=\Gamma_{r-1}$ and $\delta_{r-2}$ is onto.
+\end{lemma}
+\begin{proof}
+Write $L_j=\PP(W_j)$ and $L_{ij}=\PP(W_i\cap W_j)$. A point of $X$ lies on one or on two of the $L_j$, and the ideal of $L_{ij}$ is the sum of the ideals of $L_i$ and $L_j$. So there is an exact sequence
+\[
+ 0\to\cO_X\to\bigoplus_j\cO_{L_j}\to\bigoplus_{i<j}\cO_{L_{ij}}\to0 .
+\]
+Twisting by $d\ge0$ and taking cohomology gives $H^0(\cO_X(d))=\Gamma_d$ and $H^1(\cO_X(d))=\coker\delta_d$. For $q\ge2$ the group $H^q(\cO_X(m))$ lies between $H^{q-1}$ of a sum of sheaves $\cO_{L_{ij}}(m)$ on projective $3$-spaces and $H^q$ of a sum of sheaves $\cO_{L_j}(m)$ on projective $13$-spaces, and these vanish unless $q=4$, $m\le-4$ or $q=13$, $m\le-14$. From $0\to\cI\to\cO_{\PP}\to\cO_X\to0$ we get (i), and $H^i(\cI(m))\cong H^{i-1}(\cO_X(m))$ for $2\le i\le22$, and $H^{23}(\cI(m))=0$ for $m\ge-23$. Hence for $r\ge2$ we have $H^i(\cI(r-i))=0$ for all $i\ge3$, while $H^1(\cI(r-1))\cong\Gamma_{r-1}/\rho_{r-1}(S_{r-1})$ and $H^2(\cI(r-2))\cong\coker\delta_{r-2}$. This proves (ii).
+\end{proof}
+
+\begin{lemma}\label{addone}
+Assume \textup{(H1)}. Let $I'$ be the ideal of the union $Y$ of $W_1,\dots,W_s$ and $I$ the ideal of the union of $W_0,W_1,\dots,W_s$. If $I'$ is $r$-regular, then $I$ is $(r+1)$-regular.
+\end{lemma}
+\begin{proof}
+Let $\cI'$ and $\cI$ be the sheaves of $I'$ and $I$, let $L=\PP(W_0)$, and let $x_1,\dots,x_{10}$ be a basis of the linear forms that vanish on $W_0$. Let $\cJ\subset\cO_L$ be the image of $\cI'$ under $\cO_{\PP}\to\cO_L$. The kernel of $\cI'\to\cJ$ consists of the sections of $\cI'$ that vanish on $L$, so
+\begin{equation}\label{IIJ}
+ 0\to\cI\to\cI'\to\cJ\to0
+\end{equation}
+is exact. We claim that the Koszul complex of $x_1,\dots,x_{10}$ with coefficients in $\cI'$ is a resolution of $\cJ$:
+\begin{equation}\label{koszul}
+ 0\to\cI'(-10)\to\cdots\to\cI'(-q)^{c(q)}\to\cdots\to\cI'(-1)^{10}\to\cI'\to\cJ\to0,\qquad c(q)=\binom{10}q .
+\end{equation}
+This may be checked at the points $x\in\PP$. If $x\notin L$, some $x_i$ is a unit at $x$, the Koszul complex is exact, and $\cJ$ is zero at $x$. If $x\in L$ and $x\notin Y$, then $\cI'=\cO_{\PP}$ near $x$ and $x_1,\dots,x_{10}$ is a regular sequence, so \eqref{koszul} is the usual resolution of $\cO_L$. Let $x\in L\cap Y$. By (H1) exactly one of the spaces $L_j=\PP(W_j)$ with $j\ge1$ contains $x$. Near $x$ the sheaf $\cO_{\PP}/\cI'$ is $\cO_{L_j}$, and the restrictions of $x_1,\dots,x_{10}$ to $W_j$ are linearly independent, because their common zero space $W_0\cap W_j$ has dimension $4=14-10$. So $x_1,\dots,x_{10}$ is a regular sequence at $x$ both on $\cO_{\PP}$ and on $\cO_{\PP}/\cI'$. The long exact sequence of Koszul homology of $0\to\cI'\to\cO_{\PP}\to\cO_{\PP}/\cI'\to0$ shows that the higher Koszul homology of $\cI'$ vanishes at $x$ and that $\cI'/(x_1,\dots,x_{10})\cI'\to\cO_{\PP}/(x_1,\dots,x_{10})=\cO_L$ is injective. Its image is $\cJ$. This proves the claim.
+
+Split \eqref{koszul}, twisted by $m$, into short exact sequences. If $H^{i+q}(\cI'(m-q))=0$ for $0\le q\le10$, then $H^i(\cJ(m))=0$. If $H^q(\cI'(m-q))=0$ for $1\le q\le10$, then $H^0(\cI'(m))\to H^0(\cJ(m))$ is onto. Since $I'$ is $r$-regular, $H^i(\cI'(m))=0$ whenever $i\ge1$ and $i+m\ge r$. Hence $H^i(\cJ(r-i))=0$ for $i\ge1$, and $H^0(\cI'(r))\to H^0(\cJ(r))$ is onto. Now \eqref{IIJ} gives $H^1(\cI(r))=0$, because $H^1(\cI'(r))=0$, and $H^i(\cI(r+1-i))=0$ for $i\ge2$, because this group lies between $H^{i-1}(\cJ(r-(i-1)))=0$ and $H^i(\cI'(r+1-i))=0$. So $I$ is $(r+1)$-regular.
+\end{proof}
+
+Lemma~\ref{addone} is a special case of known results. The proof is included to make the paper self-contained. Let $J$ be the ideal of $W_0$. By the local computation above, the modules $\Tor_i(S/I',S/J)$ with $i\ge1$ have finite length. So \cite[Corollary~3.4]{Cav} bounds the regularity of $S/(I'+J)$ by that of $S/I'$, and the exact sequence $0\to S/I\to S/I'\oplus S/J\to S/(I'+J)\to0$ gives the lemma. For an ideal $J$ generated by generic linear forms, the lemma is \cite[Lemma~20(i)]{CT1}.
+
+\subsection{Proof of Theorem~\ref{all}}
+For the eleven subspaces $W_1,\dots,W_{11}$ we have $\dim\Gamma_5=b_5(11)=91168=\rank\rho_5$ by (H3), so $\rho_5(S_5)=\Gamma_5$. Also $\delta_4$ is onto. By Lemma~\ref{sheaf}(ii) their ideal is $6$-regular. By Lemma~\ref{addone} the ideal of all twelve is $7$-regular. So $H^1(\cI(d))=0$ for $d\ge6$, and by Lemma~\ref{sheaf}(i) every matching family of degree $d\ge6$ is a restriction. In particular
+\[
+ \rank\rho_d=\dim\Gamma_d=b_d(12)=12\,p_d(14)-66\,p_d(4)\qquad(d\ge6).
+\]
+If $F\in P_d(V)$ with $d\le5$ vanishes on all twelve subspaces, so does $F\ell^{5-d}$ for a linear form $\ell\ne0$. Hence $\rho_d$ is injective for $d\le5$ by (H4). This proves (a), and (b) for $d\ge6$. For $d=5$ the restrictions form a subspace of dimension $98280$ in the space $\Gamma_5$ of dimension $b_5(12)=99120$, and $99120-98280=840$. This also shows that $H^1(\cI(5))\ne0$, so the ideal is not $6$-regular.\qed
+
+\begin{remark}\label{defect}
+For the slices \eqref{list}, and for generic $12$-tuples, the dimensions in degrees up to six are as follows.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+$d$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\\midrule
+$\rank\rho_d$ & $24$ & $300$ & $2600$ & $17550$ & $98280$ & $320040$\\
+$\dim\Gamma_d$ & $24$ & $600$ & $5400$ & $26250$ & $99120$ & $320040$\\
+$\dim\Gamma_d/\rho_d(P_d(V))$ & $0$ & $300$ & $2800$ & $8700$ & $840$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+For $d\ge3$ the second row is $b_d(12)$. For $d=1,2$ it is $168-144$ and $1260-660$ by Proposition~\ref{overlaps}(iii). These two ranks are the largest possible when any two of the subspaces span $V$, so they are also the generic ones.
+\end{remark}
+
+\begin{remark}
+For at most eleven of the subspaces, every matching family of degree $d\ge5$ is a restriction. For eleven this is the $6$-regularity above, by Lemma~\ref{sheaf}(i). A matching family on fewer extends to a matching family on eleven, as in the proof of Theorem~\ref{main}(b).
+\end{remark}
+
+\section{Remarks}
+
+\begin{remark}[All $25$ entries]\label{trace}
+Every $5\times5$ matrix is $uI_5+X$ with $X\in V$, and each space $\C I_5\oplus W_j$ contains the line $\C I_5$. A polynomial $F$ of degree $d$ on all matrices is $\sum_mu^{d-m}F_m(X)$ with $F_m\in P_m(V)$, and its restriction to $\C I_5\oplus W_j$ is $\sum_mu^{d-m}F_m|W_j$. So the spaces $\C I_5\oplus W_j$ determine $F$ if and only if the $W_j$ determine polynomials of each degree $m\le d$. By Theorems~\ref{main} and~\ref{all}, the twelve spaces $\C I_5\oplus W_j$ determine polynomials of degree at most five in the $25$ entries, and no eleven subspaces of dimension $15$ containing $\C I_5$ do.
+\end{remark}
+
+\begin{remark}[A simpler list]
+Let $W_j'=W(UE^j)$ with $E=\diag(\nu^{4},\nu^{5},\nu^{-6},\nu^{-4},\nu)$. By \eqref{red}, $E$ and $D$ have the same reductions at $(13,3)$ and $(13,9)$. So Proposition~\ref{overlaps}, Theorem~\ref{main}(b), Proposition~\ref{eleven} and Theorem~\ref{all} hold for $W_0',\dots,W_{11}'$ as well. The factor $\beta$ in $D$ serves only to make the first eight slices an orbit modulo $73$.
+\end{remark}
+
+\section{Verification}
+
+The files named in the text are supplied with the paper as ancillary files (\texttt{anc}). Section~\ref{sec:bound}, Lemmas~\ref{lift}, \ref{sheaf} and~\ref{addone}, Proposition~\ref{blocks}, and the derivation of Theorem~\ref{all} from (H1)--(H4) do not depend on a computer. The other statements depend on the following.
+
+\emph{The small computations} (22 December 2026). The program \texttt{small\_checks.py}, in Python with NumPy and python-flint, checks the arithmetic of Section~\ref{sec:slices}, including \eqref{orbit}; computes the ranks quoted in the proofs of Proposition~\ref{overlaps} and of Theorem~\ref{main}(c), the latter at all four reductions for $d\le3$ and at the two reductions modulo $73$ for $d=4$; recounts all $n_t$; and compares the block decomposition with a direct computation in degree $2$. It also tests Lemma~\ref{conic} for $d\le5$ and, modulo $32003$, Lemma~\ref{addone} on unions of lines in $\PP^3$, planes in $\PP^4$ and $3$-spaces in $\PP^5$. The calls are in \texttt{run\_small.sh}, the outputs in \texttt{anc/out}. The program \texttt{third/small.py} computes the ranks for Proposition~\ref{overlaps} and Theorem~\ref{main}(c) a second time, at the same reductions, by values at random points and without FLINT.
+
+\emph{The quintic computations.} The third program was run on 22 December 2026. For the other two we use saved outputs. The first was run on 21 December 2026, which produced \texttt{first/receipt.json}, and on 22 December 2026 on a second computer. The second was run on 21 December 2026. The result files of all runs are included, with the logs that were kept. To repeat Theorem~\ref{main}(b) and the rank in Proposition~\ref{eleven} a reader can use any one of the three. (1)~\texttt{sh run\_quintic.sh 3} in \texttt{anc/third} needs Python with NumPy, about $70$ seconds of processor time and $3.3$ gigabytes of memory. (2)~\texttt{python3 check.py} in \texttt{anc/first} takes about $62$ seconds of processor time and $182$ megabytes. As supplied it runs only under macOS, because it calls \texttt{/usr/bin/clang} and tests for the macOS format of the compiled file. (3)~\texttt{python3 views\_quintic.py 13 3 -{}-annihilators} in \texttt{anc/second} needs NumPy and python-flint. It took $1281$ seconds. Its memory was not recorded. We estimate at least $5$ gigabytes.
+
+\emph{What must be trusted.} For Theorem~\ref{main}(b) and Theorem~\ref{all}: that at least one of the three quintic programs computes the twelve ranks and the number $1456$ correctly, and that \texttt{small\_checks.py} or \texttt{third/small.py} computes the ranks in Proposition~\ref{overlaps} correctly. The quintic programs agree with each other and at two primes. Each block rank is the largest possible, and $1456$ is the largest value that Theorem~\ref{main}(a) allows. For Theorem~\ref{main}(c): one of the same two small programs, which agree at all the reductions named above. The programs do not check the reasoning that leads from ranks modulo a prime to the statements over $\C$.
+
+\section*{Use of AI}
+The examples, proofs, programs and text were produced with substantial assistance from AI systems. All checks so far were made by AI systems. Human readers are welcome.
+
+% --- explanation in plain words, added in this edition ---
+\section*{In plain words}\label{inplainwords}\phantomsection\addcontentsline{toc}{section}{In plain words}
+This section explains the result to readers from other fields. The proofs do not use it. The figure can be turned and moved at \texttt{math.hopperlabs.ai/papers/x45}.
+
+\medskip\noindent\textbf{How many slices does it take to know a formula on a whole space?} A formula of degree 5 on a certain space of dimension 24 is to be found from what it does on slices of dimension 14. Eleven slices are never enough. The paper writes down twelve that are. For degrees 1 to 5 the least numbers of slices are 2, 4, 5, 8 and 12.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figure.pdf}
+\caption{Left. A formula that hides from the slices. Ordinary space, cut by planes through its center. The grains show a formula of degree 4 on a globe: out where it is positive, in where it is negative. It is zero on every gold plane, so these planes cannot tell it from nothing. Right. What the twelve slices show, degree by degree. A post for each degree. Its whole height stands for all coefficients of a formula of that degree, the gold part for what the twelve slices show. Up to degree 5 they show everything. From degree 6 on they show less and less. The beads, threads and posts only arrange them.}
+\end{figure}
+
+\medskip\noindent\textbf{A formula and its slices.} A polynomial is a formula built from variables by adding and multiplying, like $x^{2}$ + 3xy. If you only know it on a flat slice of the space, for example on a plane through the center, you know a part of it. Different formulas can agree on a slice. With more slices in different positions, less and less can hide. How many slices are needed until nothing can hide?
+
+\medskip\noindent\textbf{Counting in ordinary space.} In ordinary space a formula of degree 4 has 15 coefficients. On one plane through the center you see 5 numbers. Two planes show 9 and not 10, because they share a line and one number is seen twice. Three planes show 12, four show 14, and five show all 15. A formula that is zero on four planes is a multiple of the product of their four equations.
+
+\medskip\noindent\textbf{The space of the paper.} The paper works in a space of dimension 24: the tables of numbers with 5 rows and 5 columns whose diagonal adds up to zero. A slice has dimension 14. It consists of the symmetric tables of this kind, seen in other coordinates. A formula of degree 5 has 98280 coefficients there, and one slice shows 8568 of them. Two slices always share a piece of dimension at least 4. A piece of dimension 4 is worth 56.
+
+\medskip\noindent\textbf{Twelve, and no fewer.} The count of ordinary space works here too. It shows that eleven slices cannot be enough for degree 5, however they are placed. Twelve might be. The paper writes down twelve explicit slices and shows that they are enough. The first 2, 4, 5 and 8 slices of the same list are enough for the degrees 1, 2, 3 and 4, and no smaller numbers are possible there.
+
+\medskip\noindent\textbf{How it was checked.} That the twelve slices are enough comes down to the rank of a table with 98280 rows and 102816 columns. The paper computes it exactly, with whole numbers modulo 13, where the table falls into twelve blocks. Three separately written programs agree on the result. The lower bounds are proved by hand. No part of the paper was checked by a proof assistant.
+
+\medskip\noindent\textbf{Try it in ordinary space.}
+\begin{enumerate}
+\item A formula of degree 2 in $x$, $y$ and $z$ has 6 coefficients, one each for $x^{2}$, $y^{2}$, $z^{2}$, xy, xz and yz.
+\item On the plane $z = 0$ only $x^{2}$, xy and $y^{2}$ are left. This plane shows 3 coefficients.
+\item On the plane $y = 0$ you see $x^{2}$, xz and $z^{2}$. But $x^{2}$ was seen before, on the line that the two planes share. Together they show 3 + 3 $- $ 1 = 5.
+\item One coefficient is missing. Indeed the formula yz is zero on both planes, so they cannot see it.
+\item Add the plane $x = 0$. It shows $y^{2}$, yz and $z^{2}$. The count is 3 $\times $ 3 $- $ 3 = 6, and yz is seen now.
+\item The same count in the paper, for degree 5 and twelve slices: 8568 $\times $ 12 $- $ 56 $\times $ 66 = 99120, more than the 98280 that are needed. For eleven slices it gives 91168, which is too few.
+\end{enumerate}
+Three planes are the least number for degree 2 in ordinary space. In the space of the paper the same count shows that degree 5 needs at least twelve slices. That its twelve slices really are enough is what the paper proves, with exact computer calculations.
+
+\medskip\noindent\textbf{Why it matters.} The same question can be turned around: can every formula of degree 5 in 24 variables be written as a sum of twelve formulas that each use only 14 combinations of the variables? Unions of flat slices that meet each other are little understood. This paper adds one case in which the count by inclusion and exclusion is exactly right.
+
+\medskip\noindent\textbf{What stays open.} Which twelve slices work, beyond the listed ones and those in general position. Tables of other sizes. A proof that does not rely on computer calculations. The question came from the study of Hodge classes, but the paper builds no cycle and proves no case of the Hodge conjecture.
+% --- end of the explanation ---
+
+\begin{thebibliography}{99}\small
+\bibitem{Al} T.~Aladpoosh, \emph{Postulation of generic lines and one double line in {\normalsize$\mathbb P^n$} in view of generic lines and one multiple linear space}, Selecta Math.\ (N.S.) 25 (2019), article~9; \href{https://arxiv.org/abs/1606.02974}{arXiv:1606.02974v1}.
+\bibitem{CCG1} E.~Carlini, M.~V.~Catalisano and A.~V.~Geramita, \emph{Bipolynomial Hilbert functions}, J.~Algebra 324 (2010), 758--781; \href{https://arxiv.org/abs/0910.3569}{arXiv:0910.3569v1}.
+\bibitem{CCG2} E.~Carlini, M.~V.~Catalisano and A.~V.~Geramita, \emph{Subspace arrangements, configurations of linear spaces and the quadrics containing them}, J.~Algebra 362 (2012), 70--83; \href{https://arxiv.org/abs/0909.3802}{arXiv:0909.3802v2}.
+\bibitem{Cav} G.~Caviglia, \emph{Bounds on the Castelnuovo--Mumford regularity of tensor products}, Proc.\ Amer.\ Math.\ Soc.\ 135 (2007), 1949--1957; \href{https://arxiv.org/abs/math/0510395}{arXiv:math/0510395v1}.
+\bibitem{CT1} A.~Conca and M.~C.~Tsakiris, \emph{On the Castelnuovo--Mumford regularity of subspace arrangements}, J.~Eur.\ Math.\ Soc.\ (2026), published online; \href{https://arxiv.org/abs/2402.02305}{arXiv:2402.02305v2}.
+\bibitem{CT2} A.~Conca and M.~C.~Tsakiris, \emph{A complex associated to a family of ideals and applications to subspace arrangements}, \href{https://arxiv.org/abs/2610.13450}{arXiv:2610.13450v1}, 2026.
+\bibitem{Der} H.~Derksen, \emph{Hilbert series of subspace arrangements}, J.~Pure Appl.\ Algebra 209 (2007), 91--98; \href{https://arxiv.org/abs/math/0510584}{arXiv:math/0510584v1}.
+\bibitem{DS} H.~Derksen and J.~Sidman, \emph{A sharp bound for the Castelnuovo--Mumford regularity of subspace arrangements}, Adv.\ Math.\ 172 (2002), 151--157; \href{https://arxiv.org/abs/math/0109035}{arXiv:math/0109035v1}.
+\bibitem{DLM} M.~Dumnicki, M.~Le Van, G.~Malara, T.~Szemberg, J.~Szpond and H.~Tutaj-Gasi\'nska, \emph{Postulation of lines in {\normalsize$\mathbb P^3$} revisited}, J.~Symbolic Comput.\ 135 (2026), article 102525; \href{https://arxiv.org/abs/2411.11379}{arXiv:2411.11379v1}.
+\bibitem{FF} S.~Floccari and L.~Fu, \emph{The Hodge conjecture for Weil fourfolds with discriminant 1 via singular OG6-varieties}, J.~Math.\ Pures Appl.\ 210 (2026), article 103876; \href{https://arxiv.org/abs/2504.13607}{arXiv:2504.13607v2}.
+\bibitem{HH} R.~Hartshorne and A.~Hirschowitz, \emph{Droites en position g\'en\'erale dans l'espace projectif}, in: Algebraic geometry (La R\'abida, 1981), Lecture Notes in Math.\ 961, Springer, 1982, 169--188.
+\bibitem{HHT} X.~Hong, Y.-S.~Huang and M.~C.~Tsakiris, \emph{Order-tight bounds for the Castelnuovo--Mumford regularity of subspace arrangements}, \href{https://arxiv.org/abs/2612.24661}{arXiv:2612.24661v1}, 2026.
+\bibitem{Weil} A.~Weil, \emph{Abelian varieties and the Hodge ring}, in: Collected papers, vol.~3, Springer, 1979, 421--429.
+\end{thebibliography}
+\end{document}

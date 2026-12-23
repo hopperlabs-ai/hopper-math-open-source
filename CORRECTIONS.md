@@ -22,6 +22,8 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-23 · Explanations in plain words, with a figure: X37, X39, X42, X43, X44, X45, X46, X47, X49, X50, X51, X52, X53, X55.** [New editions](releases/2026-12-23/v18/). No statement or proof changed.
+
 **2026-12-23 · Corrected editions, X09, X10, X11, X17, J05, J06, X07, X12, X21, X23, X24, X25, X26, X27, X28, X29, X35, X18, X30, X13.** The earlier editions stay available.
 
 - [X09](releases/2026-12-23/v17/x09/) (credit): The first edition gave its finite result on Jensen polynomials of the Riemann xi function without a reference, so it read as new. It was known: Griffin, Ono, Rolen, Thorner, Tripp and Wagner (2022, Corollary 1.3) cover these 336 cases and far more, after Csordas, Norfolk and Varga, Dimitrov and Lucas, and Chasse. The corrected edition credits them and calls its computation an independent recomputation. Statement and proof are unchanged. The front line of the edition before this one said that AI readers had read the paper in full. On record is a second reading of the corrections, and the line says that now.
