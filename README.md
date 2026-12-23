@@ -4,6 +4,17 @@
 
 [Read the research](https://math.hopperlabs.ai/) · [Explore the figures](#explore-the-figures) · [Reproduce the results](REPRODUCE.md) · [Browse the catalog](catalog.json) · [Suggest a correction](CORRECTIONS.md)
 
+## New papers · 23 December 2026
+
+- **[Inversion on an abelian variety and the Barnes-Wall lattice](releases/2026-12-23/v1/x40/paper.pdf)** (X40)
+- **[Klein covers of genus four curves and the ramification of the Prym map in genus seven](releases/2026-12-23/v1/x42/paper.pdf)** (X42)
+- **[Recovering polynomials on traceless matrices from symmetric slices](releases/2026-12-23/v1/x45/paper.pdf)** (X45)
+- **[How far an exponential tilt of the sphere moves in chordal distance](releases/2026-12-23/v1/x49/paper.pdf)** (X49)
+- **[Rearranging many words with one list of switches](releases/2026-12-23/v1/x52/paper.pdf)** (X52)
+- **[The E7 lattice on hyperplane sections of a Kummer threefold](releases/2026-12-23/v1/x54/paper.pdf)** (X54)
+
+[What each one shows, what was known before, and what is open](releases/2026-12-23/v1/). Written with AI systems and read in full by AI readers. Human reading: open. More papers of this series follow as they are built.
+
 ## New paper · 22 December 2026
 
 **[A question of Gowers on union-closed families](releases/2026-12-22/v1/gowers-cutoff/)** by Eric Garthoffner. In 2016 Gowers asked whether every union-closed family has, at each size cutoff, a point that passes a counting test. A family of 2,137 sets on 112 points, built from the Fano plane, has a cutoff where every point fails. [Paper](releases/2026-12-22/v1/gowers-cutoff/paper.pdf) · [Checker](releases/2026-12-22/v1/gowers-cutoff/check.py) · [Lean proof](proofs/2026-12-22/v1/gowers-cutoff/) · [Earlier work](releases/2026-12-22/v1/gowers-cutoff/#earlier-work)

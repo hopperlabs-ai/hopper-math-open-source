@@ -1,0 +1,436 @@
+% Shared preamble for the HopperLabs research papers of 22 December 2026.
+% Same layout as "A question of Gowers on union-closed families" (version 1).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in,top=.9in,bottom=.85in]{geometry}
+\usepackage{amssymb,booktabs,microtype,array,graphicx,float,alltt}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\emergencystretch=2em
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\SU}{SU}
+\newcommand{\draftline}{Preprint, first edition, 22 December 2026. Checked by AI systems only. No person has checked the mathematics.}
+\newcommand{\hopperauthor}{\author{Eric Garthoffner}\address{HopperLabs}\urladdr{https://hopperlabs.ai}\date{\draftline}}
+
+\usepackage{tikz}
+\hypersetup{pdftitle={Rearranging many words with one list of switches},pdfauthor={Eric Garthoffner}}
+\DeclareMathOperator{\EE}{E}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Prob}{P}
+\newcommand{\cU}{U}
+\newcommand{\cD}{D}
+
+\title{Rearranging many words with one list of switches}
+\hopperauthor
+
+\begin{document}
+\begin{abstract}A switch names at most $d$ of $m$ positions, and every word may permute its letters inside the switch freely. Take $N$ pairs of words of length $m$, each pair being two arrangements of the same letters, at most $q$ different. How short can one list of switches be that carries the first word of every pair to the second? We determine the worst case up to a constant factor, for all $N$ and $2\le d,q\le m$. About $\log m/\log d$ pairs can be as hard as all pairs together. With fewer pairs and a moderate number of letters, one list can be much shorter than lists that serve the pairs one by one or serve all pairs. For distinct letters and $d=2$ the answer follows from known results. We also find the order of the largest diameter of fibres of tables with fixed one-way margins. The proofs give existence only, no running time.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A switch is a device that can permute the letters of a word on a few fixed positions. A fixed list of switches that can rearrange \emph{every} word as we like is a permutation network if the letters are distinct, and similar networks have been studied for words with repeated letters. The order of their size is well understood: what we prove about one list for all words is close to published work of Ngo \cite{Ngo}, of Ngo, Wang and Pan \cite{NWP}, and of Lin and Shi \cite{LS}. The subject of this paper is what lies between one word and all words: one list for $N$ given words. Section~\ref{sec:known} says in detail what was known.
+
+\subsection{The question}\label{sec:question}
+A \emph{word} of length $m$ puts a letter on each of the positions $1,\dots,m$. A \emph{switch of capacity $d$} is a set $S$ of at most $d$ positions. A word may \emph{use} the switch by permuting the letters that stand on the positions of $S$ in any way. All other letters stay in place. A list of switches $S_1,\dots,S_L$ \emph{carries} a word $w$ to a word $w'$ if one can choose, for $i=1,\dots,L$ in this order, a permutation of the letters on $S_i$ so that $w$ is turned into $w'$. Then every letter occurs equally often in $w$ and in $w'$. A pair $(w,w')$ of words with equal letter counts is called a \emph{balanced pair}.
+
+A list \emph{serves} a family of balanced pairs $(w_j,w_j')$, $j=1,\dots,N$, if it carries $w_j$ to $w_j'$ for every $j$. \emph{The positions are common to all pairs. The permutations inside the switches are chosen separately for every pair}, with full knowledge of the pair. The family is indexed: pairs may be repeated, and different pairs may use different letters.
+
+\begin{example}\label{ex}
+Let $m=4$ and $d=2$, and write $ij$ for the switch $\{i,j\}$. Consider the three pairs
+\[
+  1122\to2211,\qquad 1212\to2121,\qquad 1221\to2112 .
+\]
+Each of them alone needs two switches. The list $14,23$ serves the first two pairs at once, by $1122\to2121\to2211$ and $1212\to2211\to2121$. It cannot change the word $1221$, which has equal letters on the positions $1,4$ and on $2,3$. The shortest list that serves all three pairs has length four (Section~\ref{sec:small}). One such list is $12,13,14,24$. The words after each switch are as follows, with a dash where a word leaves the switch unused.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+start & 12 & 13 & 14 & 24\\\midrule
+1122 & -- & 2112 & -- & 2211\\
+1212 & 2112 & 1122 & 2121 & --\\
+1221 & -- & 2211 & -- & 2112\\\bottomrule
+\end{tabular}
+\end{center}
+\end{example}
+
+Let $\cD(m,N,q,d)$ be the largest value, over all families of $N$ balanced pairs of words of length $m$ with at most $q$ letters in each pair, of the length of a shortest list of switches of capacity $d$ that serves the family. Let $\cU(m,q,d)$ be the length of a shortest list that serves \emph{every} balanced pair of words of length $m$ with at most $q$ letters. Thus $\cD\le\cU$, with equality when $N$ is at least the number of such pairs up to renaming the letters. We assume $2\le d,q\le m$, since a larger $d$ or $q$ gives nothing more than $m$. Logarithms have base $2$, and $\ln$ is the natural logarithm. Constants are absolute unless we say otherwise, and $X\asymp Y$ means that $cY\le X\le CY$ with constants $c,C>0$.
+
+\begin{theorem}\label{main}
+Let $N\ge1$ and $2\le d,q\le m$, and put
+\[
+   H(m,N,q,d)=1+\frac{\log\min(N,q)}{\log d}+\frac{N\log q}{\log m+N\log d}.
+\]
+Then
+\begin{equation}\label{eq:main}
+   \cD(m,N,q,d)\asymp\frac md\,H(m,N,q,d)
+   \qquad\mbox{and}\qquad
+   \cU(m,q,d)\asymp\frac md\Bigl(1+\frac{\log q}{\log d}\Bigr).
+\end{equation}
+The lower constants can be taken to be $1/12$ and $1/8$.
+\end{theorem}
+
+The proof of the upper bounds shows only that such lists exist. It gives no bound on the time needed to find them.
+
+\subsection{What the formula says}\label{sec:reading}
+If $N\ge\log m/\log d$, then the third term of $H$ is at least $\log q/(2\log d)$, so $\cD$ and $\cU$ have the same order. \emph{In the worst case, about $\log m/\log d$ pairs are as hard as all pairs together.} If $N<\log m/\log d$, then $\log m\le\log m+N\log d<2\log m$, and
+\begin{equation}\label{eq:small}
+   \cD(m,N,q,d)\asymp\frac md\Bigl(1+\frac{\log\min(N,q)}{\log d}+\frac{N\log q}{\log m}\Bigr).
+\end{equation}
+
+There are two simple strategies. A single pair can be served with $O(m/d)$ switches, so one can serve the pairs one after the other at cost $O(Nm/d)$. Or one can take a list that serves every pair, at cost $\cU$. If $q=m$ and $d=2$, then $\cD\asymp m\min(N,\log m)$, so the better of the two is optimal up to a constant. The same holds for every $d$ and for $q\ge m^{\varepsilon}$ with a fixed $\varepsilon>0$, with constants that depend on $\varepsilon$: if $N\ge\log m/\log d$, then $\cD$ and $\cU$ have the same order, and if $N<\log m/\log d$, then the third term of $H$ is larger than $\varepsilon N/2$. It also holds if $\log q=O(\log d)$, since then $\cU=O(m/d)$. So a saving by more than a constant factor is possible only if $\log q$ is large compared with $\log d$ and small compared with $\log m$.
+
+Such a saving does occur. Let $d=2$ and let both $N$ and $\log q$ be about $\sqrt{\log m}$. Each simple strategy costs about $m\sqrt{\log m}$, while \eqref{eq:small} gives the order $m\log\log m$. Figure~\ref{fig} shows the general picture for a fixed capacity, with $N=(\log m)^x$ and $\log q=(\log m)^y$. The better of the two simple strategies then costs about $m(\log m)^{\min(x,y)}$ if $x,y>0$, and this is of larger order than $\cD$ everywhere inside the unit square.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=4.8cm,y=3.0cm,font=\normalsize]
+ \fill[black!7] (0,0)--(1,0)--(0,1)--cycle;
+ \fill[black!17] (1,0)--(1,1)--(0,1)--cycle;
+ \fill[black!28] (1,0)--(1.75,0)--(1.75,1)--(1,1)--cycle;
+ \draw (0,1)--(1,0) (1,0)--(1,1) (0,1)--(1.75,1);
+ \draw[->] (0,0)--(1.86,0) node[right]{$x$};
+ \draw[->] (0,0)--(0,1.13) node[above]{$y$};
+ \node[below] at (0,0){$0$};\node[below] at (1,0){$1$};\node[left] at (0,1){$1$};
+ \node[align=center] at (.31,.29){$m\log\log m$\\[2pt]second term};
+ \node[align=center] at (.70,.68){$m(\log m)^{x+y-1}$\\[2pt]third term};
+ \node[align=center] at (1.375,.5){$m(\log m)^{y}$\\[2pt]one list for all pairs};
+\end{tikzpicture}
+\caption{The order of $\cD$ for a fixed capacity $d$, when $\log N=x\log\log m$ and $\log\log q=y\log\log m$ with fixed $x$, $y$ and $m\to\infty$. If $N$ or $q$ is bounded, the order is $m$. On the diagonal it is $m\log\log m$.}\label{fig}
+\end{figure}
+
+If $d\ge m^{\varepsilon}$ for a fixed $\varepsilon>0$, then $H\le1+2/\varepsilon$, and any number of pairs costs $O_\varepsilon(m/d)$ switches. This is not new in substance, see the remark on Parker and Parberry \cite{PP} in Section~\ref{sec:known}.
+
+\begin{remark}\label{rem:cayley}
+Replacing equal letters by different ones only makes the task harder. So for $q=m$ the worst case is attained by pairs of words with $m$ distinct letters, that is, by $N$ permutations. Hence $\cD(m,N,m,d)$ is the diameter of the Cayley graph of the group $\Sym(m)^N$ whose generators are the elements of all subgroups $\Sym(S)^N$ with $\abs S\le d$.
+\end{remark}
+
+\subsection{Tables with fixed one-way margins}
+Consider $N$ categorical variables with at most $q$ states each. A \emph{table} of size $m$ is a multiset of $m$ records, where a record gives a state to each variable. The \emph{one-way margins} of a table say how often each state of each variable occurs. The \emph{fibre} of given margins is the set of all tables with these margins. A \emph{move} replaces at most $d$ records of a table by as many others without changing the margins. The \emph{diameter} of a fibre is the largest number of moves needed between two of its tables.
+
+\begin{corollary}\label{cor:tables}
+Let $N\ge2$ and $2\le d,q\le m$. The largest diameter of a fibre of tables of size $m$ with $N$ variables with at most $q$ states each has order $\frac md H(m,N,q,d)$.
+\end{corollary}
+
+For $N=1$ a fibre consists of a single table. The difference between the corollary and Theorem~\ref{main} is that records have no order. The proof shows that this changes only the constants.
+
+\subsection{What was known}\label{sec:known}
+\emph{One word, or all words.} Lists of transpositions that realize every permutation are the classical permutation networks. There are such lists with $\sum_{i\le m}\lceil\log i\rceil$ switches for every $m$, see \cite[Theorem~1]{GJRS} and the history given there (Waksman \cite{Waksman}, Goldstein and Leibholz, Beauquier and Darrot). For larger $d$, Parker and Parberry \cite[Section~4]{PP} sort $m=d^r$ values, where $d$ is a perfect square, with fewer than $4r^2$ layers of sorters and mergers with $d$ inputs. Other $m$ and $d$ are reduced to this case by rounding $d$ down to a square and adding values that are larger than all others, whose places are then known in advance. So a bounded number of layers is enough if $d$ is at least a fixed power of $m$. Chv\'atal's notes \cite{Chvatal} describe sorting networks of depth $O(1+\log m/\log d)$ made from sorters with $d$ inputs, which gives the upper bound for $\cU(m,m,d)$ in \eqref{eq:main}. The counting lower bound, of order $m\log m/(d\log d)$, is in the paper of Beigel and Gill \cite{BG} on sorting $m$ objects with a device that sorts $d$ of them. A paper of M.~Zhang and Y.~Zhang \cite{ZZ} is, by its title, about the same case. We have not been able to read it.
+
+For repeated letters and bounded capacity the bound for $\cU$ is not new in substance. Ngo \cite[Theorem~5.3]{Ngo} proved that a network which sends $wf$ inputs to $f$ groups of $w$ outputs, where the places inside a group are free, has size at least of order $wf\log f$, and Ngo, Wang and Pan \cite[Corollary~VI.4]{NWP} proved the matching upper bound by concentrators and recursion on~$f$. Lin and Shi \cite[Theorem~1.2]{LS} sort $n$ elements with $k$-bit keys in $O(n\min(k,\log n))$ steps with a fixed pattern of memory accesses. For two letters Peserico \cite[Theorem~1]{Peserico} has a linear algorithm of this kind. For transfers of large blocks, Lin, Shi and Xie \cite[Corollary~5.1]{LSX} give a randomized sorting method with a fixed pattern and $O(\lceil n/B\rceil\log K/\log\log K)$ transfers of blocks of size $B$ for $K$ possible keys, under conditions on the sizes of the cache and the block. If the pattern may depend on the data, the right number of transfers is of order $(n/B)\log_{M/B}K$, where $M$ is the size of the memory, by Matias, Segal and Vitter \cite{MSV}. We need the bound for all $d$ and $q$, did not find it in this form, and give a complete proof.
+
+\emph{Several given words.} For distinct letters and $d=2$ the question is not new. Afshar \cite{Afshar} asked in 1982 for a shortest list of transpositions that realizes every permutation of a given set. He discusses how hard such a list is to find and gives no bounds on its length. It is already NP-complete to decide whether a given list of transpositions realizes one given permutation, by a theorem of Garey, Johnson, Miller and Papadimitriou \cite{GJMP}, see \cite[Theorem~3.1]{Simon}. For the size of networks there are the following results. If $N$ permutations differ pairwise at every point, then an acyclic graph with $m$ inputs and $m$ outputs that realizes each of them by vertex-disjoint paths has at least $3m\log_3N$ edges. This is due to Pippenger and Valiant \cite{PV}, in the form stated in \cite[Theorem~3.1]{Valiant}. Our second lower bound is a version of it for letters and switches of any capacity. Hromkovi\v c, Kanarek, Klasing, Lory\'s, Unger and Wagener \cite{HKKLUW} study the size of networks of bounded degree for a given set of permutations, each realized by edge-disjoint or by vertex-disjoint paths. In their Section~2.1 they note that size $O(mN)$ is enough for any $N$ permutations and that random sets of $N\le\log m$ permutations need size of order $mN$, by a counting argument of R.~Werchner. Their appendix states this argument for $o(\log m)$ permutations and sketches it. A list of $L$ switches of capacity two is a network of degree at most $4$ with $L+2m$ vertices, in which every permutation that the list can perform is realized by edge-disjoint paths. So their bound gives $L$ of order at least $mN$ once $N$ exceeds a constant, and for bounded $N$ the first term of $H$ is enough. In this way the order $m\min(N,\log m)$ of $\cD$ for $q=m$ and $d=2$ follows from their paper. Our third lower bound uses the same counting, and Proposition~\ref{prop:lower}(c) contains a complete proof. They also show that special sets can be much easier: the $\log m$ cyclic shifts by powers of two need only order $m\log\log m$. In December 2026 we searched zbMATH Open, arXiv, OpenAlex, Crossref, Zenodo, the sites \url{https://hexagonmath.org} and \url{https://rstation.ai}, and the web for permutation and switching networks, sorting with few distinct keys, permuting in external memory, and diameters of fibres. We did not use MathSciNet. We found no earlier treatment of $N$ given words with repeated letters or with switches of large capacity.
+
+\emph{Related questions.} Groenland, Johnston, Radcliffe and Scott \cite{GJRS} ask for the shortest list of transpositions that can bring $t$ labelled counters to any $t$ positions, and find the exact answer for $t=2$. Aggarwal and Vitter use a counting bound and a potential of the form $\sum x\log x$, similar to one of Floyd, for permuting and transposing with a bounded memory \cite[Theorems~3.2 and~3.3]{AV}. The $n\times n\times n$ Rubik's cube has diameter of order $n^2/\log n$, because parts in equal configurations are solved by shared moves \cite{DDELW}. Shmalo \cite{Shmalo} studies how fast several $0$--$1$ columns are mixed by one common random network. For the fibres of a fixed matrix, Stanley and Windisch \cite[Propositions~3.7 and~3.8]{SW} show that the diameter grows linearly along multiples of a polytope. Here the number of variables and of states varies with $m$.
+
+\subsection{The idea}
+The three terms of $H$ stand for three obstructions. Every position whose letter must change has to be named. If $a=\min(N,q)$ equal words are sent to $a$ different cyclic shifts, then the letters met at one position must spread from one value to $a$ values, and a switch on $s$ positions adds at most $s\log s$ to the sum of the entropies. Finally there are $q^{\Omega(mN)}$ families, but a switch and its use by $N$ words have at most $m^d(d!)^N$ descriptions.
+
+For the upper bound with few pairs we divide the words into groups of at most $g=\lfloor\log m/(4\log q)\rfloor$. The words of one group can be read as a single word whose letters are $g$-tuples, with at most $m^{1/4}$ different tuples. The two ends of a group need not contain the same tuples equally often. This is repaired by a shuffle common to all groups: a random permutation of the positions, followed by a different translation for each word of a group inside small blocks. After it, the number of positions with a given tuple is at both ends close to $m$ times the product of the letter frequencies. One permutation per group then matches almost all positions, and the few others are repaired word by word. Only the matching and the repair are paid for each group. They cost $O(m/d)$ switches per group, which gives the third term of \eqref{eq:small}. The translations give the second term.
+
+\subsection{What the paper does not show}\label{sec:limits}
+Theorem~\ref{main} gives orders of magnitude in the worst case. The upper constants are not computed. A special family may need far fewer switches. The lists for a given family, and the list that serves all pairs, contain permutations found by a probabilistic argument. A random choice works with positive probability, but we give no algorithm with a bound on its running time. We say nothing about the number of rounds if disjoint switches act at the same time, or about random walks on fibres. The gain from grouping is asymptotic: for two letters, groups of $g$ words need $m\ge2^{4g}$ in our proof.
+
+\section{Lower bounds}\label{sec:lower}
+
+\begin{lemma}\label{lem:entropy}
+Let $u_1,\dots,u_a$ be words of length $m$. Let $e_i$ be the Shannon entropy of the letter $u_J(i)$, where $J$ is uniform in $\{1,\dots,a\}$, and put $\Phi=\sum_{i=1}^me_i$. If each of the $a$ words uses a switch with $s$ positions in its own way, then $\Phi$ grows by at most $s\log s$.
+\end{lemma}
+\begin{proof}
+Let $S$ be the switch, let $X$ be uniform in $S$ and independent of $J$, and put $Y=u_J(X)$. The law of $Y$ is the average over $j$ of the letter frequencies of $u_j$ on $S$, so it is the same before and after the switch. Now write $\Ent$ for the entropy of a random variable. Then $\frac1s\sum_{i\in S}e_i$ is the conditional entropy $\Ent(Y\mid X)$, and
+\[
+   \Ent(Y)-\log s=\Ent(Y)-\Ent(X)\le\Ent(X,Y)-\Ent(X)=\Ent(Y\mid X)\le\Ent(Y).
+\]
+So the average of $e_i$ over $S$ lies in the same interval of length $\log s$ before and after. The other $e_i$ do not change.
+\end{proof}
+
+\begin{proposition}\label{prop:lower}
+Let $N\ge1$, $2\le d,q\le m$ and $a=\min(N,q)$. Then
+\[
+ \mathrm{(a)}\ \cD\ge\frac{2m}{3d},\qquad
+ \mathrm{(b)}\ \cD\ge\frac md\cdot\frac{\log a}{2\log d},\qquad
+ \mathrm{(c)}\ \cD\ge\frac md\cdot\frac{N\log q}{4(\log m+N\log d)},\qquad
+ \mathrm{(d)}\ \cU\ge\frac md\cdot\frac{\log q}{4\log d}.
+\]
+\end{proposition}
+\begin{proof}
+(a) Let $w$ have the letter $1$ on the first $\lfloor m/2\rfloor$ positions and $2$ elsewhere, and let $w'$ have $1$ on the last $\lfloor m/2\rfloor$ positions and $2$ elsewhere. If $m$ is odd, the middle position carries $2$ in both words. The words differ on $2\lfloor m/2\rfloor$ positions, and each of them must be named by some switch. So $N$ copies of this pair need at least $2\lfloor m/2\rfloor/d$ switches, and $2\lfloor m/2\rfloor\ge2m/3$ for all $m\ge2$.
+
+(b) Let $a\ge2$ and $m_0=a\lfloor m/a\rfloor$. Then $m_0>m/2$. Let $w(i)\equiv i$ modulo $a$ for $i\le m_0$, with letters $1,\dots,a$, and let $w(i)=1$ for $i>m_0$. For $j=1,\dots,a$ let $w'_j(i)\equiv i+j$ modulo $a$ for $i\le m_0$ and $w'_j(i)=1$ for $i>m_0$. Take the $a$ pairs $(w,w_j')$ and $N-a$ pairs of equal words. For the first $a$ words the sum $\Phi$ of Lemma~\ref{lem:entropy} is $0$ at the start and $m_0\log a$ at the end. Each switch adds at most $d\log d$, so there are at least $m\log a/(2d\log d)$ switches.
+
+(c) Put $\ell=\lfloor m/q\rfloor$. Let $w$ consist of $\ell$ groups of $q$ positions, each with the letters $1,\dots,q$ in this order, and of the letter $1$ on the remaining positions. Permuting separately in each group gives $(q!)^\ell$ different words. Since $i(q+1-i)\ge q$ for $1\le i\le q$, we have $(q!)^2\ge q^q$. As $\ell\ge m/(2q)$, there are at least $q^{m/4}$ rearrangements of $w$, and at least $q^{mN/4}$ families of the form $(w,w_1'),\dots,(w,w_N')$.
+
+Suppose that each of these families is served by a list of length at most $L$. We add unused switches, so that all lists have length exactly $L$. A non-empty set of at most $d$ positions is given by a $d$-tuple of positions, in increasing order with the last one repeated, so there are at most $m^d$ switches. Each word uses it in at most $d!$ ways. The $L$ switches and the $N$ choices at each of them determine the family, so $q^{mN/4}\le(m^d(d!)^N)^L$. Now $\log d!\le d\log d$ gives (c).
+
+(d) One list of length $L=\cU$ must carry the word $w$ of (c) to at least $q^{m/4}$ words. Hence $(d!)^L\ge q^{m/4}$.
+\end{proof}
+
+Write $H=1+H_2+H_3$ with the three terms in the order of Theorem~\ref{main}. The proposition gives $\cD\ge\frac md\max(\frac23,\frac12H_2,\frac14H_3)\ge\frac md\cdot\frac14\max(1,H_2,H_3)\ge\frac md\cdot\frac H{12}$. In the same way (a) and (d) give $\cU\ge\frac md\cdot\frac18(1+\frac{\log q}{\log d})$.
+
+\section{Two tools}\label{sec:tools}
+
+We use two obvious rules. If one list carries $w$ to $w'$ and a second one carries $w'$ to $w''$, then the first followed by the second carries $w$ to $w''$. If a list carries $w$ to $w'$, then the reversed list carries $w'$ to $w$, with the inverse permutations. We say that a list \emph{performs} a permutation $\pi$ of the positions if suitable choices move the letter on position $i$ to position $\pi(i)$ for all $i$, whatever the word is.
+
+\begin{lemma}\label{lem:batch}
+Let $2\le d\le m$.
+\begin{enumerate}
+\item[(i)] A list of $n$ switches of capacity $2$ can be replaced by a list of at most $1+3n/d$ switches of capacity $d$ which can do the same and more.
+\item[(ii)] Each permutation of the $m$ positions is performed by a list of at most $1+3m/d$ switches of capacity~$d$.
+\item[(iii)] Pairwise disjoint switches of capacity $d$ with $n$ positions in total can be replaced by at most $1+2n/d$ switches of capacity $d$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Replace every $\lfloor d/2\rfloor$ consecutive switches by their union, and use $\lfloor d/2\rfloor\ge d/3$. (ii) A cycle is the product of two reflections of its cyclic order. Hence each permutation is a product of two involutions, that is, of at most $m$ transpositions. Apply (i). (iii) Go through the switches in any order and unite them greedily as long as the union has at most $d$ positions. Two consecutive unions have more than $d$ positions together. So $k$ unions satisfy $\lfloor k/2\rfloor d\le n$.
+\end{proof}
+Since $m\ge d$, a bounded number of additional switches is absorbed in $O(m/d)$. We use this without further mention.
+
+The second tool is a form of the Azuma--Hoeffding inequality.
+
+\begin{lemma}\label{lem:martingale}
+Let $f$ be a real function on the permutations of $\{1,\dots,m\}$ such that $\abs{f(\tau\sigma)-f(\sigma)}\le c$ for all permutations $\sigma$ and all transpositions $\tau$. Let $\sigma$ be uniformly random and $\mu=\EE f(\sigma)$. Then $\Var f(\sigma)\le c^2m$, and $\Prob(f(\sigma)\ge\mu+s)\le\exp(-s^2/(2c^2m))$ for $s\ge0$.
+\end{lemma}
+\begin{proof}
+Let $f_k$ be the conditional expectation of $f(\sigma)$ given $\sigma(1),\dots,\sigma(k)$. Fix $\sigma(1),\dots,\sigma(k-1)$ and let $x\ne y$ be two possible values of $\sigma(k)$. The map $\sigma\mapsto(x\,y)\sigma$ is a bijection from the permutations with $\sigma(k)=x$ to those with $\sigma(k)=y$, and it changes $f$ by at most $c$. So the possible values of $f_k$ differ by at most $c$. As $f_{k-1}$ is their average, $Y_k=f_k-f_{k-1}$ satisfies $\abs{Y_k}\le c$ and has conditional mean zero. Therefore $\Var f(\sigma)=\sum_k\EE Y_k^2\le c^2m$. By convexity of the exponential function on $[-tc,tc]$, the conditional mean of $\exp(tY_k)$ is at most $\cosh(tc)\le\exp(t^2c^2/2)$. Hence $\EE\exp(t(f(\sigma)-\mu))\le\exp(t^2c^2m/2)$ for $t\ge0$. Markov's inequality with $t=s/(c^2m)$ proves the claim.
+\end{proof}
+
+\section{Lists that serve every pair}\label{sec:universal}
+
+\subsection{Two letters}
+An \emph{$n$-superconcentrator} is an acyclic directed graph with $n$ inputs and $n$ outputs, which are $2n$ different vertices, such that, for every $k$ and any sets of $k$ inputs and $k$ outputs, there are $k$ vertex-disjoint directed paths from the given inputs to the given outputs. The matching between them is not prescribed. Valiant introduced these graphs and showed that a linear number of edges is enough. Pippenger \cite{Pippenger} proved that $40n$ edges suffice for every $n$. In his construction the inputs and the outputs are different vertices. See also \cite[Section~1.3.1]{HLW}; Definition~1.3 there allows the two sets to overlap.
+
+\begin{lemma}\label{lem:two}
+For every $m\ge2$ there is a list of $O(m)$ switches of capacity $2$ that serves all balanced pairs of words of length $m$ with at most two letters.
+\end{lemma}
+\begin{proof}
+If $m<82$, take all pairs of positions and repeat this list $m$ times. Every permutation is a product of fewer than $m$ transpositions, so this list serves everything. Let $m\ge82$ and $b=\lfloor m/82\rfloor$. Take a $b$-superconcentrator with at most $40b$ edges, delete repeated edges and then all isolated vertices, and call the result $G$. By the defining property with $k=1$, every input and every output lies on a path with at least one edge. So no input or output is deleted, and $G$ is still a $b$-superconcentrator. It has at most $80b$ vertices. Divide the positions into $\lceil m/b\rceil$ groups of at most $b$ positions. For each ordered pair $(P,P')$ of groups, where $P=P'$ is allowed, we now define a list $\Lambda(P,P')$. The whole list consists of the lists $\Lambda(P,P')$ in any fixed order.
+
+There are at least $m-2b\ge80b$ positions outside $P\cup P'$. Place the vertices of $G$ on different ones of them. Add an edge from each position of $P$ to its own input, and an edge from each output to its own position of $P'$. Let $F$ be the list of the edges, read as pairs of positions, in this order: the edges that leave $P$, then the edges of $G$ sorted by the rank of their tail in a topological order, then the edges that enter $P'$. No pair of positions occurs twice in $F$, also if $P=P'$, because the inputs of $G$ are different from its outputs. Then $\Lambda(P,P')$ is $F$ followed by the reversal of $F$ without the edges that enter $P'$. It has at most $84b$ switches.
+
+Let $I\subseteq P$ and $I'\subseteq P'$ be disjoint sets of the same size. By the property of $G$ there are vertex-disjoint paths, in the graph with the added edges, which start in $I$, end in $I'$ and use all of $I\cup I'$. Let the word use exactly the switches on these paths, whenever they occur. We look at one path $v_0,v_1,\dots,v_\ell$, which carries the letters $c_0,c_1,\dots,c_\ell$. Its edges occur in $F$ in the order of the path, and in the second part of $\Lambda(P,P')$ in the opposite order and without the last edge. So the letters on the path change as follows:
+\[
+  (c_0,c_1,\dots,c_\ell)\ \longmapsto\ (c_1,\dots,c_\ell,c_0)\ \longmapsto\ (c_\ell,c_1,\dots,c_{\ell-1},c_0).
+\]
+The end points have exchanged their letters, and all borrowed positions have their old letters again.
+
+Now let $(w,w')$ be a balanced pair with the letters $0,1$. There are as many positions with $w=1,w'=0$ as with $w=0,w'=1$. Match them in any way. For the ordered pair $(P,P')$ let $I$ be the set of the positions of the first kind in $P$ that are matched to a position in $P'$, and let $I'$ be the set of their partners. Then $\Lambda(P,P')$ can exchange the ones on $I$ with the zeros on $I'$ and changes nothing else. It does not matter that the paths may match $I$ to $I'$ in another way. After all ordered pairs of groups the word is $w'$. The length is at most $\lceil m/b\rceil^2\cdot84b=O(m)$, since $m/b\le164$.
+\end{proof}
+
+\subsection{More letters, capacity two}
+
+\begin{lemma}\label{lem:split}
+Let $n_1\ge n_2\ge\dots\ge n_v\ge1$ be integers with sum $m$, where $v\ge3$. Put $k=\lfloor m/2\rfloor$ and $u=\lfloor v/2\rfloor$. There are integers $0\le x_i\le n_i$ with $\sum x_i=k$ such that $x_i>0$ for at most $u+1$ indices and $x_i<n_i$ for at most $u+1$ indices.
+\end{lemma}
+\begin{proof}
+For $0\le t\le u$ let $A_t=\{1,\dots,t\}\cup\{v-u+t+1,\dots,v\}$, a set of $u$ indices, and let $n(A_t)$ be the sum of its $n_i$. The set $A_0$ contains the $u$ smallest counts. As $2u\le v$, we have $n(A_0)\le m/2$, hence $n(A_0)\le k$. If some $n(A_t)$ exceeds $k$, take the first such $t$ and put $A=A_{t-1}$ and $j=t$. Then $n(A)\le k<n(A_t)\le n(A)+n_j$. Otherwise put $A=A_u=\{1,\dots,u\}$ and $j=u+1$. Since $u+1\ge v/2$, we have $n(A)+n_j\ge m/2\ge k$. In both cases let $x_i=n_i$ for $i\in A$, $x_j=k-n(A)$, and $x_i=0$ otherwise. Then $x_i>0$ only for $i\in A\cup\{j\}$, and $x_i<n_i$ only outside $A$, that is, for at most $v-u\le u+1$ indices.
+\end{proof}
+
+If a word with the letter counts $n_i$ is arranged so that letter $i$ occurs $x_i$ times on the first $k$ positions, then each half contains at most $u+1$ different letters. For $v\le2$ letters any choice of $x_i$ with sum $k$ has at most two letters in each half. So if a bound $Q\ge2$ for the number of letters is given, then in all cases both halves can be made to have at most
+\begin{equation}\label{eq:Q}
+   \lfloor Q/2\rfloor+1=2+\lfloor(Q-2)/2\rfloor
+\end{equation}
+letters. After $t$ halvings the bound is $2+\lfloor(Q-2)/2^t\rfloor$.
+
+\begin{proposition}\label{prop:two}
+For $2\le q\le m$ there is a list of $O(m\log q)$ switches of capacity $2$ that serves all balanced pairs of words of length $m$ with at most $q$ letters.
+\end{proposition}
+\begin{proof}
+We define a list for every interval $I$ of positions and every bound $Q\ge2$ for the number of letters. If $\abs I\le1$, it is empty. If $Q=2$, it is the list of Lemma~\ref{lem:two}. For $Q>2$ divide $I$ into a first part of $\lfloor\abs I/2\rfloor$ positions and a second part. The list for $(I,Q)$ is the list of Lemma~\ref{lem:two} on $I$, followed by the lists for the two parts with the bound \eqref{eq:Q}, followed by the reversal of the list of Lemma~\ref{lem:two} on $I$.
+
+This list serves a balanced pair $(w,w')$ on $I$ with at most $Q$ letters. Choose the numbers $x_i$ as above. They depend only on the letter counts, so they are the same for $w$ and $w'$. Mark $x_i$ occurrences of each letter $i$ in $w$. The marks form a word with two letters, and the first list can carry the marked occurrences to the first part. In the same way the first list carries $w'$ to a word $w_1'$ with $x_i$ letters $i$ in the first part, so its reversal carries $w_1'$ back to $w'$. Between these steps the lists for the two parts do the rest, by induction.
+
+After $\lceil\log q\rceil$ halvings the bound is $2$. So there are at most $1+\lceil\log q\rceil$ levels, and on each level the lists of Lemma~\ref{lem:two} have total length $O(m)$.
+\end{proof}
+
+\subsection{Large capacity}
+
+\begin{proposition}\label{prop:broad}
+For $2\le d,q\le m$ there is a list of $O\bigl(\frac md(1+\frac{\log q}{\log d})\bigr)$ switches of capacity $d$ that serves all balanced pairs of words of length $m$ with at most $q$ letters.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: $q\le\sqrt d$.} We name the letters of each pair $1,\dots,q$. Divide the positions into $B=\lceil m/d\rceil\le2m/d$ blocks, where block $j$ has $b_j\le d$ positions. Call a word \emph{sorted} if the letters in each block are in increasing order. A sorted word is given by the letter counts in its blocks, so there are at most $(d+1)^{qB}$ sorted words. For a permutation $\sigma$ and a sorted word $z$ let $\sigma z$ be the word obtained by moving the letter on position $i$ to position $\sigma(i)$. Let $x_{jc}$ be the number of letters $c$ of $\sigma z$ in block $j$, and let $n_c$ be the number of letters $c$ in $z$. Put
+\[
+   s=4\sqrt{m\,qB\ln(2d+2)} .
+\]
+We claim that there is \emph{one} permutation $\sigma$ such that for all sorted words $z$
+\begin{equation}\label{eq:spread}
+   \sum_{j,c}\Bigl|x_{jc}-\frac{b_jn_c}m\Bigr|\le2s .
+\end{equation}
+Let $\sigma$ be uniformly random. Fix $z$ and a set $T_j\subseteq\{1,\dots,q\}$ for each block, and let $f(\sigma)=\sum_j\sum_{c\in T_j}x_{jc}$. This is the number of positions $i$ such that the letter $z(i)$ belongs to the set $T_j$ of the block $j$ that contains $\sigma(i)$. If $\sigma$ is multiplied by a transposition from the left, then only two values $\sigma(i)$ change, so $f$ changes by at most $2$. The mean of $f$ is $\sum_j\sum_{c\in T_j}b_jn_c/m$. By Lemma~\ref{lem:martingale} with $c=2$, the probability that $f$ exceeds its mean by at least $s$ is at most $\exp(-s^2/(8m))=(2d+2)^{-2qB}$. There are at most $(d+1)^{qB}2^{qB}=(2d+2)^{qB}$ choices of $z$ and the sets $T_j$. So some $\sigma$ has no such excess for any choice. If $T_j$ contains the letters $c$ with $x_{jc}>b_jn_c/m$, this says that the positive terms $x_{jc}-b_jn_c/m$ have sum less than $s$. All these terms together have sum $0$, and \eqref{eq:spread} follows.
+
+Fix this $\sigma$, and put $R=\min(m,\lceil2s\rceil)$. The list consists of the following parts: (1)~the $B$ blocks as switches; (2)~a list that performs $\sigma$, by Lemma~\ref{lem:batch}(ii); (3)~the $B$ blocks again; (4)~the list of Lemma~\ref{lem:two}, in batches as in Lemma~\ref{lem:batch}(i); (5)~on the first $R$ positions, a single switch if $R\le d$, and otherwise the list of Proposition~\ref{prop:two} in batches; (6)~the reversals of (4), (2) and (1), in this order.
+
+We follow a balanced pair $(w,w')$. By (1) and (2) we get from $w$ to $\sigma z$, where $z$ is $w$ sorted in each block. Let $z'$ be the sorted form of $w'$. The words $\sigma z$ and $\sigma z'$ have the same counts $n_c$, so by \eqref{eq:spread} the sum over $j,c$ of the differences of their letter counts in the blocks is at most $4s$. By (3) we permute $\sigma z$ in each block so that it agrees with $\sigma z'$ on as many positions as possible. In one block the least number of disagreements is half the sum over $c$ of the differences of the letter counts. So the result $y$ differs from $y'=\sigma z'$ only on a set $Z$ of at most $2s$ positions. By (4) there is a permutation $\tau$, performed by the list, which takes $Z$ to the first $\abs Z\le R$ positions. Now $\tau y$ and $\tau y'$ have the same letter counts $n_c$ and agree outside the first $R$ positions. Hence they have the same letter counts on the first $R$ positions, and (5) carries $\tau y$ to $\tau y'$. Finally (6) leads from $\tau y'$ to $y'$, to $z'$ and to $w'$.
+
+The parts (1) to (4) and (6) have $O(m/d)$ switches. If $R>d$, then $q\le R$, and (5) has $O(1+(R/d)\log q)$ switches with $R\le2s+1$. Since $B\le2m/d$ and $q\le\sqrt d$,
+\[
+   \frac{s\log q}m\le4\sqrt{\frac{2q\ln(2d+2)}d}\cdot\frac{\log d}2\le2\sqrt2\,d^{-1/4}\sqrt{\ln(2d+2)}\,\log d ,
+\]
+which is bounded. So the total is $O(m/d)$.
+
+\emph{Step 2: any $q$.} If $d<16$, use Proposition~\ref{prop:two} in batches. Let $d\ge16$ and $r=2^{\lfloor(\log d)/2\rfloor}$. Then $4\le r\le\sqrt d$ and $\log r\ge\frac14\log d$. As in the proof of Proposition~\ref{prop:two} we define a list for every interval $I$ and every bound $Q\ge2$ for the number of letters, now by three rules.
+\begin{itemize}
+\item If $\abs I\le d$, the list is the single switch $I$.
+\item If $\abs I>d$ and $Q\le\sqrt d$, it is the list of Step~1, with $O(\abs I/d)$ switches.
+\item If $\abs I>d$ and $Q>\sqrt d$, halve $I$ as before $\log r$ times into $r$ intervals. The list begins with the list $\Lambda$ of Step~1 for words on $I$ with at most $r$ letters. Then come the lists for the $r$ intervals with the bound $2+\lfloor(Q-2)/r\rfloor$, and finally the reversal of $\Lambda$.
+\end{itemize}
+The third rule is correct for the same reason as before. Applying \eqref{eq:Q} $\log r$ times to the letter counts of a balanced pair, we find common letter counts for each of the $r$ intervals, with at most $2+\lfloor(Q-2)/r\rfloor$ letters in each. Label every occurrence of a letter by the number of the interval to which it shall go. This is a word with at most $r\le\sqrt d$ letters, and $\Lambda$ carries it to the word that has label $i$ on the whole $i$-th interval.
+
+In the third rule the lists for those of the $r$ intervals that have at most $d$ positions are single disjoint switches. By Lemma~\ref{lem:batch}(iii) they can be united to at most $1+2\abs I/d$ switches. Since $\abs I>d$, the additive constants are absorbed, and the interval $I$ costs $O(\abs I/d)$ switches, not counting the intervals inside it that have more than $d$ positions. The intervals of one level are disjoint, so each level costs $O(m/d)$. After $t$ levels the bound is $2+\lfloor(q-2)/r^t\rfloor$, so there are at most $2+\log q/\log r\le2+4\log q/\log d$ levels. If $m=d$, one switch is enough.
+\end{proof}
+
+\section{A list for \texorpdfstring{$N$}{N} given pairs}\label{sec:N}
+
+Proposition~\ref{prop:broad} proves the upper bound for $\cU$. It also proves the upper bound for $\cD$ if $N\ge q$, by the second term of $H$, and if $N\log d\ge\log m$, by the third term. So let $N<q$ and $N\log d<\log m$. We have to serve given pairs $(w_1,w_1'),\dots,(w_N,w_N')$ with
+\begin{equation}\label{eq:goal}
+   O\Bigl(\frac md\Bigl(1+\frac{\log N}{\log d}+\frac{N\log q}{\log m}\Bigr)\Bigr)
+\end{equation}
+switches of capacity $d$. A single pair needs only $O(m/d)$ switches, by Lemma~\ref{lem:batch}(ii). This settles $N=1$, and also $q>m^{1/8}$, where we serve the pairs one after the other and $N\log q/\log m>N/8$. Let $N\ge2$ and $q\le m^{1/8}$, and put
+\[
+   g=\min\Bigl(N,\Bigl\lfloor\frac{\log m}{4\log q}\Bigr\rfloor\Bigr).
+\]
+Then $2\le g\le\frac14\log m$. Divide the pairs into $\lceil N/g\rceil$ groups of at most $g$ pairs. Since $\lfloor x\rfloor\ge x/2$ for $x\ge1$, we have
+\begin{equation}\label{eq:groups}
+   \lceil N/g\rceil\le1+\frac{8N\log q}{\log m}.
+\end{equation}
+
+\subsection{The shuffle}
+Let $r=\min(g,d)$, $h=\lceil\log g/\log r\rceil$ and $b=r^h$. If $g\le d$, then $h=1$ and $b=g$. If $g>d$, then $h\le1+\log g/\log d$ and $g\le b<dg$. In both cases $g\le b\le g^2$, and $g^2\le(\log m)^2/16\le m$. Divide the positions into $\lfloor m/b\rfloor$ full blocks of $b$ positions and a remainder of fewer than $b$ positions. Identify the positions of each full block with the elements of the group $(\Z/r)^h$, and choose $g$ distinct elements $a_1,\dots,a_g$ of this group.
+
+The \emph{shuffle} with a permutation $\rho$ of the positions consists of two steps. First every word is moved by $\rho$. Then, in every full block, the $i$-th word of each group is translated by $a_i$: the letter on position $x$ goes to position $x+a_i$. The remainder is left alone. The first step costs $O(m/d)$ switches. The second step is made in $h$ stages, one for each coordinate of $(\Z/r)^h$. In one stage the positions of the full blocks are divided into disjoint lines of $r\le d$ positions, and every word rotates each line in its own way. By Lemma~\ref{lem:batch}(iii) a stage costs at most $1+2m/d$ switches. So the shuffle costs
+\begin{equation}\label{eq:shuffle}
+   O\Bigl(\frac md\Bigl(1+\frac{\log N}{\log d}\Bigr)\Bigr)
+\end{equation}
+switches for all groups together. We apply the same shuffle to the first words $w_j$ and to the second words $w_j'$.
+
+\begin{lemma}\label{lem:mix}
+Consider one group, and let $\rho$ be uniformly random. For a $g$-tuple $c$ of letters let $X_c$ be the number of positions on which the $g$ shuffled first words of the group show the tuple $c$, and let $X_c'$ be the same number for the second words. Then
+\[
+   \tfrac12\EE\sum_c\abs{X_c-X_c'}\le2g\,m^{3/4}+3g^2 .
+\]
+\end{lemma}
+\begin{proof}
+If the group has fewer than $g$ pairs, add pairs of equal words. Let $p_i$ be the letter frequencies of the $i$-th first word, which are also those of the $i$-th second word. Put $p(c)=\prod_ip_i(c_i)$. Only the at most $q^g\le m^{1/4}$ tuples $c$ with $p(c)>0$ can occur.
+
+\emph{The mean.} On position $x$ of a full block, the $i$-th shuffled word shows the letter that this word had originally on $\rho^{-1}(x-a_i)$. The $g$ positions $x-a_i$ are different. So the tuple on $x$ consists of the letters of the $g$ words on $g$ different positions, chosen uniformly without repetition. If the positions were chosen independently, the tuple would be $c$ with probability $p(c)$. The two laws of the positions agree if there is no repetition in the independent choice, so they differ by at most $\binom g2/m$ in total variation. Hence the law of the tuple on $x$ has $\ell_1$-distance at most $g^2/m$ from $p$. For the fewer than $b$ positions of the remainder this distance is at most $2$. Summing over all positions we get $\sum_c\abs{\EE X_c-m\,p(c)}\le g^2+2b\le3g^2$.
+
+\emph{The deviation.} If $\rho$ is multiplied by a transposition from the left, then after the first step two positions exchange their contents in every word. The translations move the letters of the $g$ words on one position to at most $g$ positions. So the shuffled tuples change on at most $2g$ positions, and $X_c$ changes by at most $2g$. By Lemma~\ref{lem:martingale} we have $\Var X_c\le4g^2m$, so $\EE\abs{X_c-\EE X_c}\le2g\sqrt m$. Summing over at most $m^{1/4}$ tuples we get $\sum_c\EE\abs{X_c-\EE X_c}\le2g\,m^{3/4}$.
+
+The same bounds hold for $X_c'$, with the same numbers $m\,p(c)$. The triangle inequality gives $\EE\sum_c\abs{X_c-X_c'}\le4g\,m^{3/4}+6g^2$.
+\end{proof}
+
+\subsection{End of the proof}
+The list for the given pairs begins with the shuffle and ends with its reversal. Between them, each group has its own list, during which the other groups leave all switches unused. For one group let $V=\frac12\sum_c\abs{X_c-X_c'}$. A single permutation of the positions, the same for all words of the group, matches equal $g$-tuples as far as possible. After it the shuffled first words show the same $g$-tuples as the shuffled second words on all but at most $V$ positions. This costs $O(m/d)$ switches by Lemma~\ref{lem:batch}(ii). On the remaining positions each of the $g$ words separately has the same letter counts at both ends, because each whole word is balanced and equal tuples show equal letters in every word. So each word needs at most $V$ transpositions there, and all $g$ words together at most $gV$. In batches this costs at most $1+3gV/d$ switches. By Lemma~\ref{lem:mix},
+\[
+   \EE(gV)\le2g^2m^{3/4}+3g^3=O(m),
+\]
+because $g\le\frac14\log m$. So the expected cost of one group is $O(m/d)$. By \eqref{eq:groups} and \eqref{eq:shuffle} the expected length of the whole list is at most \eqref{eq:goal}, and some permutation $\rho$ gives a list that is not longer than the expected value. In the present case $\min(N,q)=N$ and $\log m+N\log d<2\log m$, so \eqref{eq:goal} is $O(\frac mdH)$. This completes the proof of Theorem~\ref{main}.\qed
+
+\section{Tables: proof of Corollary~\ref{cor:tables}}\label{sec:tables}
+
+Write the records of a table as the rows of an array with $m$ rows and $N$ columns, in any order. The columns are words of length $m$, and the margins are their letter counts. A move replaces the rows in a set $S$ of at most $d$ positions by other rows. The margins stay the same exactly if each column is only rearranged on $S$. So a move is the use of a switch of capacity $d$ by the $N$ columns, and conversely.
+
+\emph{Upper bound.} Order the records of two tables of the same fibre in any way. The $N$ pairs of columns are balanced pairs with at most $q$ letters, and a list that serves them gives a path of the same length.
+
+\emph{Lower bound.} Let $H_2$ and $H_3$ be the second and the third term of $H$, as in Section~\ref{sec:lower}. A path of length $L$ between two tables, starting from any order of the records of the first table, gives $L$ switches and a certain order of the records of the last table. We go through the cases of Proposition~\ref{prop:lower}.
+
+(a) Use two variables and let the others be constant. The first table has $\lfloor m/2\rfloor$ records $(1,1)$ and $\lfloor m/2\rfloor$ records $(2,2)$. The second one has $\lfloor m/2\rfloor$ records $(1,2)$ and as many $(2,1)$. If $m$ is odd, add one record $(1,1)$ to both. The margins agree. A move adds at most $d$ records with two different entries, so at least $2\lfloor m/2\rfloor/d\ge2m/(3d)$ moves are needed. Here we use $N\ge2$.
+
+(b) Take the words $w$ and $w'_1,\dots,w'_a$ of Proposition~\ref{prop:lower}(b) as the first $a$ columns of the two tables, and constant columns otherwise. The sum $\Phi$ of Lemma~\ref{lem:entropy} does not depend on the order of the records. So the bound $\frac md\cdot\frac12H_2$ holds as before.
+
+(c) Let all columns of the first table be the word $w$ of Proposition~\ref{prop:lower}(c). There are at least $q^{mN/4}$ arrays whose columns are rearrangements of $w$. They give at least $q^{mN/4}/m!$ different tables. If the diameter is $L$, then all of them are reached from the first array by $L$ switches and the choices of the columns, up to the order of the records. Hence
+\[
+   L\ \ge\ \frac{\frac14mN\log q-m\log m}{d(\log m+N\log d)} .
+\]
+If $N\log q\ge8\log m$, the numerator is at least $\frac18mN\log q$, and $L\ge\frac md\cdot\frac18H_3$. If $N\log q<8\log m$, then $H_3<8$, and (a) gives $L\ge\frac{2m}{3d}\ge\frac md\cdot\frac1{12}H_3$.
+
+Together the largest diameter is at least $\frac md\max(\frac23,\frac12H_2,\frac1{12}H_3)\ge\frac md\cdot\frac H{36}$.\qed
+
+\section{Small exact values}\label{sec:small}
+
+The values in this section are computations with the program \texttt{small\_values.py}, for capacity $d=2$.
+
+\emph{All pairs.} The shortest list that serves every balanced pair of words of length $m$ has length
+\[
+   \cU(m,q,2)=1,\ 3,\ 5,\ 8\qquad\text{for }m=2,\ 3,\ 4,\ 5,
+\]
+for every $q$ with $2\le q\le m$. (The minimum is the same for $q=2$ and for $q=m$, and $\cU$ does not decrease in $q$.) For $m=5$ one shortest list is $12,13,45,14,12,35,13,25$. The numbers are equal to $\sum_{i\le m}\lceil\log i\rceil$. For large $m$ the lengths for two letters and for $m$ letters are different, since they are of order $m$ and $m\log m$.
+
+\emph{Few pairs.} For $m=4$ the worst families of $N$ pairs need the following numbers of switches.
+\begin{center}
+\begin{tabular}{@{}lcccccccc@{}}\toprule
+ & $N=1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ to $17$ & $N\ge18$\\\midrule
+$q=2$ & 2 & 3 & 4 & 4 & 4 & 4 & 4 & 5\\
+$q=3$ & 2 & 4 & 4 & 4 & 4 & 5 & 5 & 5\\
+$q=4$ & 3 & 4 & 4 & 5 & 5 & 5 & 5 & 5\\\bottomrule
+\end{tabular}
+\end{center}
+So four permutations of four positions can be as hard as all of them, while eighteen pairs are needed with two letters. The three pairs of Example~\ref{ex} are a worst family for $N=3$, $q=2$.
+
+\emph{Tables.} For tables of size $m$ with $N$ variables with two states, the largest diameters are $2,2,3$ for $N=2$ and $2,3,4$ for $N=3$, in both cases for $m=4,5,6$, and $3$ for $N=4$, $m=4$. For $m=4$ these are one or two less than in the row $q=2$ above, because the records have no order.
+
+\section{Verification}\label{sec:verification}
+
+The proofs are complete as written, apart from the cited existence of superconcentrators with linearly many edges, and they do not depend on a computer. Section~\ref{sec:small} does. Two programs in Python accompany the paper.
+The program \texttt{small\_values.py} computes the values of Section~\ref{sec:small} with integers only. For the lists that serve all pairs it goes through all lists by increasing length. It keeps the set of permutations that a list can perform, up to renaming the positions, and drops switches that do not enlarge this set. The lists it finds are tested again on words. For the worst families it finds, by exhaustive branching, the smallest number of pairs such that every list of a given length fails for one of them. For tables it builds each fibre and runs a breadth-first search from every table. A reader must trust the program and the interpreter.
+
+The program \texttt{construction\_steps.py} tests single steps of the proofs. It checks Lemma~\ref{lem:split} for all $4364$ sequences of at least three letter counts with sum at most $22$. For $m=8$ it builds the fixed list of Lemma~\ref{lem:two}, with a complete bipartite graph as superconcentrator, and serves all $12870$ balanced pairs with two letters. It builds lists as in Proposition~\ref{prop:two} for $m\le21$ and serves $276$ random pairs, and it tests Lemma~\ref{lem:entropy} on $4000$ random switches. Finally it runs the shuffle and the matching of Section~\ref{sec:N} for one group with $m=2^{16}$, $2^{18}$ and $2^{20}$. The mean number of unmatched positions is there below $2$ percent of the bound of Lemma~\ref{lem:mix}. These tests prove nothing for general $m$, and the probabilistic argument in Proposition~\ref{prop:broad} is not tested by a program.
+
+\section{Use of AI}
+
+The examples, proofs, programs and text were produced with substantial assistance from AI systems. All checks so far were made by AI systems. No person has checked the mathematics.
+
+\begin{thebibliography}{99}\small
+\bibitem{Afshar} S.~K.~Afshar, \emph{On the complexity of permutation network design}, ACM SIGACT News 14:3 (1982), 31--35, \href{https://doi.org/10.1145/990511.990515}{doi:10.1145/990511.990515}.
+\bibitem{AV} A.~Aggarwal and J.~S.~Vitter, \emph{The input/output complexity of sorting and related problems}, Comm.\ ACM 31 (1988), 1116--1127, \href{https://doi.org/10.1145/48529.48535}{doi:10.1145/48529.48535}.
+\bibitem{BG} R.~Beigel and J.~Gill, \emph{Sorting $n$ objects with a $k$-sorter}, IEEE Trans.\ Comput.\ 39 (1990), 714--716, \href{https://doi.org/10.1109/12.53587}{doi:10.1109/12.53587}.
+\bibitem{Chvatal} V.~Chv\'atal, \emph{Lecture notes on the new AKS sorting network}, Technical report DCS-TR-294, Rutgers University, 1992, \href{https://doi.org/10.7282/T379487B}{doi:10.7282/T379487B}. (We have read the abstract only.)
+\bibitem{DDELW} E.~D.~Demaine, M.~L.~Demaine, S.~Eisenstat, A.~Lubiw and A.~Winslow, \emph{Algorithms for solving Rubik's cubes}, \href{https://arxiv.org/abs/1106.5736}{arXiv:1106.5736}, 2011.
+\bibitem{GJMP} M.~R.~Garey, D.~S.~Johnson, G.~L.~Miller and C.~H.~Papadimitriou, \emph{The complexity of coloring circular arcs and chords}, SIAM J.\ Algebraic Discrete Methods 1 (1980), 216--227, \href{https://doi.org/10.1137/0601025}{doi:10.1137/0601025}. (Cited after \cite{Afshar} and \cite{Simon}.)
+\bibitem{GJRS} C.~Groenland, T.~Johnston, J.~Radcliffe and A.~Scott, \emph{Short reachability networks}, Discrete Math.\ Theor.\ Comput.\ Sci.\ 27:3 (2025), no.~14, \href{https://arxiv.org/abs/2208.06630}{arXiv:2208.06630}.
+\bibitem{HLW} S.~Hoory, N.~Linial and A.~Wigderson, \emph{Expander graphs and their applications}, Bull.\ Amer.\ Math.\ Soc.\ 43 (2006), 439--561, \href{https://doi.org/10.1090/S0273-0979-06-01126-8}{doi:10.1090/S0273-0979-06-01126-8}.
+\bibitem{HKKLUW} J.~Hromkovi\v c, P.~Kanarek, R.~Klasing, K.~Lory\'s, W.~Unger and H.~Wagener, \emph{On the size of permutation networks and consequences for efficient simulation of hypercube algorithms on bounded-degree networks}, SIAM J.\ Discrete Math.\ 23 (2009), 1612--1645, \href{https://doi.org/10.1137/060669164}{doi:10.1137/060669164}.
+\bibitem{LS} W.-K.~Lin and E.~Shi, \emph{Optimal sorting circuits for short keys}, SODA 2022, 3583--3629, \href{https://arxiv.org/abs/2102.11489}{arXiv:2102.11489}.
+\bibitem{LSX} W.-K.~Lin, E.~Shi and T.~Xie, \emph{Can we overcome the $n\log n$ barrier for oblivious sorting?}, SODA 2019, 2419--2438; cited after the full version, \href{https://eprint.iacr.org/2018/227}{Cryptology ePrint Archive 2018/227}.
+\bibitem{MSV} Y.~Matias, E.~Segal and J.~S.~Vitter, \emph{Efficient bundle sorting}, SIAM J.\ Comput.\ 36 (2006), 394--410, \href{https://doi.org/10.1137/S0097539704446554}{doi:10.1137/S0097539704446554}. (We have read the abstract only.)
+\bibitem{Ngo} H.~Q.~Ngo, \emph{WDM switching networks, rearrangeable and nonblocking $[w,f]$-connectors}, SIAM J.\ Comput.\ 35 (2005), 766--785, \href{https://doi.org/10.1137/S0097539704442714}{doi:10.1137/S0097539704442714}.
+\bibitem{NWP} H.~Q.~Ngo, Y.~Wang and D.~Pan, \emph{Rearrangeable and nonblocking $[w,f]$-distributors}, IEEE/ACM Trans.\ Netw.\ 17 (2009), 990--1001, \href{https://doi.org/10.1109/TNET.2008.2001728}{doi:10.1109/TNET.2008.2001728}.
+\bibitem{PP} B.~Parker and I.~Parberry, \emph{Constructing sorting networks from $k$-sorters}, Inform.\ Process.\ Lett.\ 33 (1989), 157--162, \href{https://doi.org/10.1016/0020-0190(89)90196-8}{doi:10.1016/0020-0190(89)90196-8}.
+\bibitem{Peserico} E.~Peserico, \emph{Deterministic oblivious distribution (and tight compaction) in linear time}, \href{https://arxiv.org/abs/1807.06719}{arXiv:1807.06719}, 2018.
+\bibitem{Pippenger} N.~Pippenger, \emph{Superconcentrators}, SIAM J.\ Comput.\ 6 (1977), 298--304, \href{https://doi.org/10.1137/0206022}{doi:10.1137/0206022}.
+\bibitem{PV} N.~Pippenger and L.~G.~Valiant, \emph{Shifting graphs and their applications}, J.\ ACM 23 (1976), 423--432, \href{https://doi.org/10.1145/321958.321962}{doi:10.1145/321958.321962}. (Cited after \cite{Valiant} and \cite{HKKLUW}.)
+\bibitem{Shmalo} Y.~Shmalo, \emph{Mixing of the Aldous--Fill crossover chain via random switching networks}, 15 November 2026, \href{https://doi.org/10.5281/zenodo.24257129}{doi:10.5281/zenodo.24257129}.
+\bibitem{Simon} H.~U.~Simon, \emph{The word problem for products of symmetric groups}, \href{https://arxiv.org/abs/2506.13655}{arXiv:2506.13655}, 2025.
+\bibitem{SW} C.~Stanley and T.~Windisch, \emph{Heat-bath random walks with Markov bases}, Adv.\ Appl.\ Math.\ 92 (2018), 122--143; numbering of \href{https://arxiv.org/abs/1605.08386}{arXiv:1605.08386}.
+\bibitem{Valiant} L.~G.~Valiant, \emph{Graph-theoretic arguments in low-level complexity}, Mathematical Foundations of Computer Science 1977, Lecture Notes in Comput.\ Sci.\ 53, Springer, 1977, 162--176, \href{https://doi.org/10.1007/3-540-08353-7_135}{doi:10.1007/3-540-08353-7\_135}.
+\bibitem{Waksman} A.~Waksman, \emph{A permutation network}, J.\ ACM 15 (1968), 159--163, \href{https://doi.org/10.1145/321439.321449}{doi:10.1145/321439.321449}. (We have read the abstract only.)
+\bibitem{ZZ} M.~Zhang and Y.~Zhang, \emph{Arbitrary-size permutation networks using arbitrary-radix switches}, Theoret.\ Comput.\ Sci.\ 962 (2023), 113939, \href{https://doi.org/10.1016/j.tcs.2023.113939}{doi:10.1016/j.tcs.2023.113939}. (Not read.)
+\end{thebibliography}
+\end{document}

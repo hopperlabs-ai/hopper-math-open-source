@@ -80,7 +80,7 @@ def working_papers(base, release, record):
             expected.add(path)
             require(release['sha256'][path] == f['sha256'] and
                     (base / path).stat().st_size == f['bytes'] > 0, path)
-        require(names in ({'paper.pdf', 'paper.tex'}, {'paper.pdf', 'paper.md'}), key)
+        require(names - {'programs.zip'} in ({'paper.pdf', 'paper.tex'}, {'paper.pdf', 'paper.md'}), key)
         note, anchor = item['notes'].split('#')
         require(re.fullmatch(r'notes-\d\d\.md', note) and anchor == key, key)
         require('## ' + item['code'] in (base / note).read_text(encoding='utf8').splitlines(), key)

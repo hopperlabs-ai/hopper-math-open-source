@@ -1,0 +1,444 @@
+% Shared preamble for the HopperLabs research papers of 22 December 2026.
+% Same layout as "A question of Gowers on union-closed families" (version 1).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in,top=.9in,bottom=.85in]{geometry}
+\usepackage{amssymb,booktabs,microtype,array,graphicx,float,alltt}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\emergencystretch=2em
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\SU}{SU}
+\newcommand{\draftline}{Preprint, first edition, 22 December 2026. Checked by AI systems only. No person has checked the mathematics.}
+\newcommand{\hopperauthor}{\author{Eric Garthoffner}\address{HopperLabs}\urladdr{https://hopperlabs.ai}\date{\draftline}}
+
+\hypersetup{pdftitle={How far an exponential tilt of the sphere moves in chordal distance},pdfauthor={Eric Garthoffner}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sp}{S^{d-1}}
+\newcommand{\Lone}{\mathcal L}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dv}{div}
+
+\title[Exponential tilts of the sphere in chordal distance]{How far an exponential tilt of the sphere\\ moves in chordal distance}
+\hopperauthor
+
+\begin{document}
+\begin{abstract}
+Tilt the uniform probability measure on the unit sphere of a Euclidean space of dimension at least two by the exponential of a linear function with gradient $h$. How far does it move when $h$ changes, in the Wasserstein distance of order one for the Euclidean distance? An estimate of Leake and Li shows that the first-order response is largest for changes orthogonal to $h$, where it is the variance of a coordinate orthogonal to $h$. We bound the response in every direction by an explicit function of this variance and of the angle between the change and $h$. We compute the distance when the two gradients have equal length, where every optimal potential is a linear function plus a constant, and express it as a one-dimensional integral when they are parallel. The exact response to a change that is neither orthogonal nor parallel to $h$ remains unknown.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}
+
+Let $d\ge2$, let $\sigma$ be the uniform probability measure on the unit sphere $\Sp\subset\R^d$, and for $h\in\R^d$ let
+\[
+  \mu_h(du)=\frac{e^{h\cdot u}}{Z(\abs h)}\,\sigma(du),\qquad Z(R)=\int e^{R\,e\cdot u}\,\sigma(du)\quad(\abs e=1).
+\]
+These are the von Mises--Fisher laws; $Z$ does not depend on the unit vector $e$. We measure distances on the sphere by the Euclidean distance $\abs{u-u'}$ of $\R^d$, the \emph{chordal} distance, write $\Lone$ for the set of functions $f\colon\Sp\to\R$ with $\abs{f(u)-f(u')}\le\abs{u-u'}$, and put
+\[
+   W_1(\mu,\nu)=\sup_{f\in\Lone}\Bigl(\int f\,d\mu-\int f\,d\nu\Bigr).
+\]
+By the Kantorovich--Rubinstein theorem \cite[Theorem~10.8]{DS} this is the least value of $\int\abs{u-u'}\,\pi(du,du')$ over all couplings $\pi$ of $\mu$ and $\nu$. A function $f\in\Lone$ with $\int f\,d(\mu-\nu)=W_1(\mu,\nu)$ is an \emph{optimal potential} for $(\mu,\nu)$.
+
+How does $W_1(\mu_h,\mu_k)$ compare with $\abs{h-k}$? In Dobrushin's uniqueness criterion in its Wasserstein form \cite[Theorem~3.5]{DS}, for spins in $\Sp$ with interaction $\sum J_{ij}\,u_i\cdot u_j$, the law of one spin given the others is $\mu_h$ with $h$ linear in the other spins, and a bound $W_1(\mu_h,\mu_k)\le C\abs{h-k}$ gives uniqueness of the Gibbs measure when $C\sup_i\sum_j\abs{J_{ij}}<1$; this is how Levin \cite{Lev} treated $N$-vector models. One-site estimates of the same kind on $S^3\cong\SU(2)$ are used in lattice gauge theory \cite{BB,Raj,Rem,Mih}.
+
+Put $m(R)=Z'(R)/Z(R)$, $L(R)=m'(R)$, and $T(R)=m(R)/R$ for $R>0$, $T(0)=1/d$. In terms of the modified Bessel functions $I_\nu$ (Lemma~\ref{radial}),
+\[
+   m(R)=\frac{I_{d/2}(R)}{I_{d/2-1}(R)},\qquad T(R)=\frac{I_{d/2}(R)}{R\,I_{d/2-1}(R)},\qquad L(R)=1-(d-1)\,T(R)-R^2\,T(R)^2 .
+\]
+If $h=Re$ with $\abs e=1$ and $U$ has law $\mu_h$, then $\E U=m(R)e$, so $m(R)$ is the mean resultant length of the law, and the covariance matrix $\Sigma$ of $U$ has eigenvalue $L(R)$ on $\R e$ and eigenvalue $T(R)$ on $e^\perp$. We call $T$ the \emph{transverse variance}. The \emph{response} of $\mu_h$ in the direction $w\in\R^d$ is
+\[
+   D(h,w)=\sup_{f\in\Lone}\Cov_{\mu_h}\bigl(f(U),\,w\cdot U\bigr).
+\]
+It is the first-order change of the distance: by Lemma~\ref{onesided},
+\begin{equation}\label{first}
+   \bigl|\,W_1(\mu_h,\mu_{h+tw})-\abs t\,D(h,w)\,\bigr|\le\abs w^2t^2\qquad(t\in\R).
+\end{equation}
+So $D(h,w)$ is the right derivative of $t\mapsto W_1(\mu_h,\mu_{h+tw})$ at $t=0$, and $-D(h,w)$ is the left derivative. For $w\ne0$ they differ, and there is no two-sided derivative.
+
+Fix $R\ge0$ and a unit vector $e$, and write $h=Re$. Every $w\in\R^d$ is $w=v+ce$ with $v\perp e$ and $c\in\R$. For $0\le r\le1$ put
+\begin{equation}\label{aJ}
+   a(r)=\frac{Z(Rr)}{Z(R)},\qquad J=J(R)=\int_0^1r^{d-1}a(r)^3\bigl(1-m(Rr)^2\bigr)\,dr .
+\end{equation}
+
+\begin{theorem}\label{main}
+Let $d\ge2$, $R\ge0$, $h=Re$ and $w=v+ce$ as above, and write $T=T(R)$, $L=L(R)$. Then
+\begin{equation}\label{chain}
+\sqrt{T^2\abs v^2+L^2c^2}\le D(h,w)\le\int_0^1r^{d-1}a(r)\sqrt{\abs v^2+c^2a(r)^2\bigl(1-m(Rr)^2\bigr)}\,dr\le\sqrt{T^2\abs v^2+TJc^2},
+\end{equation}
+\begin{equation}\label{Jbound}
+   J\le\frac{d\,T^2}{3-2dT}.
+\end{equation}
+If $R=0$ or $c=0$, the four members of \eqref{chain} are equal to $T\abs w$. If $R>0$ and $c\ne0$, all three inequalities in \eqref{chain} are strict. If $R>0$, then $0<J<L<\sqrt{TJ}<T<1/d$ and \eqref{Jbound} is strict; if $R=0$, then $J=L=T=1/d$. In particular, for $\abs w=1$,
+\begin{equation}\label{closed}
+   D(h,w)\le T\,\sqrt{1-\frac{3(1-dT)}{3-2dT}\,c^2}\,.
+\end{equation}
+\end{theorem}
+
+So $D(h,w)=T\abs w$ when $w\perp h$, and $D(0,w)=\abs w/d$ for every $w$, with any choice of $e$; for $w=0$ every term is $0$. The right side of \eqref{closed} depends only on $d$, $T$ and the cosine $c$ of the angle between $w$ and the field; for $R>0$ and $c\ne0$ it is smaller than $T$, as $dT<1$. 
+
+Since $J\le L$, \eqref{chain} also gives $\abs{\Sigma w}\le D(h,w)\le\sqrt{T\,w\cdot\Sigma w}$ with a second explicit upper bound. It is the bound \eqref{closed} with $dT^2/(3-2dT)$ replaced by $L$. For $d\ge3$, $R>0$ and $c\ne0$ the bound \eqref{closed} is the smaller of the two (Lemma~\ref{versusL}). For $d=2$ it is the larger one at large fields; numerically the change occurs at $R=2.771$.
+
+\begin{theorem}\label{equal}
+Let $d\ge2$.
+\begin{enumerate}
+\item[(i)] If $\abs h=\abs k=R$, then $W_1(\mu_h,\mu_k)=T(R)\,\abs{h-k}$.
+\item[(ii)] If moreover $h\ne k$ and $n=(h-k)/\abs{h-k}$, then the optimal potentials for $(\mu_h,\mu_k)$ are exactly the functions $u\mapsto n\cdot u+\gamma$ with $\gamma\in\R$.
+\item[(iii)] Let $h\in\R^d$ and let $n$ be a unit vector with $n\cdot h=0$. A function $f\in\Lone$ satisfies $\Cov_{\mu_h}(f(U),n\cdot U)=D(h,n)$ if and only if $f(u)=n\cdot u+\gamma$ for some $\gamma\in\R$.
+\end{enumerate}
+\end{theorem}
+
+For $\rho\in\R$ let $p_\rho(\theta)$, $0\le\theta\le\pi$, be the density of the angle between $U$ and $e$ when $U$ has law $\mu_{\rho e}$. It is a constant, which depends on $d$ and $\rho$, times $\sin^{d-2}\theta\;e^{\rho\cos\theta}$.
+
+\begin{theorem}\label{parallel}
+Let $d\ge2$ and $\abs e=1$. Let $q=p_\rho-p_{\rho'}$ with real numbers $\rho>\rho'$, or let $q(\theta)=(\cos\theta-m(R))\,p_R(\theta)$ with $R\ge0$. Then there is $\omega\in(0,\pi)$ with $q>0$ on $(0,\omega)$ and $q<0$ on $(\omega,\pi)$. For each $\theta\in[0,\omega]$ there is exactly one $\tau(\theta)\in[\omega,\pi]$ with $\int_\theta^{\tau(\theta)}q=0$. The number
+\begin{equation}\label{nested}
+   \int_0^{\omega}2\sin\frac{\tau(\theta)-\theta}2\;q(\theta)\,d\theta
+\end{equation}
+is equal to $W_1(\mu_{\rho e},\mu_{\rho'e})$ in the first case and to $D(Re,e)$ in the second.
+\end{theorem}
+
+\subsection*{What was known}
+We could not open \cite{Lev} and describe it from the quotations in \cite[\S4.1 and \S8]{Rem}. Levin bounds $W_1(\mu_h,\mu_k)$ by $\sqrt5\,\abs{h-k}/d$, states $D(h,w)\le\abs w/d$ for $w\perp h$ (his Lemma~3.2), which he proves by a reflection, through $D(h,w)\le T\abs w$, and conjectures that $\sqrt5$ can be replaced by $1$ in his uniqueness theorem, which would follow if the supremum over $f$ were largest at zero field (his Remark~3.7). Royer \cite{Roy} treats the same laws for the arc length distance by the Cauchy--Schwarz inequality and a bound for the variance of Lipschitz functions. A function in $\Lone$ is also $1$-Lipschitz for arc length, so his argument (proofs of Lemma~1.2 and Corollary~2.3) gives $D(h,w)\le\abs w/\sqrt{d(d-3)}$ for $d\ge4$ and all $h$. Wu \cite[Proposition~5.5]{Wu} argues in the same way for the chordal distance.
+
+In dimension four, Bhattacharjee and Bhattacharya \cite[Theorem~7]{BB} proved $D(h,w)\le\abs w/4$ for all $h$ (Theorem~C.4 in the later version \cite{BB2}). Rajabu \cite[Part~II, Theorem~7.6]{Raj} stated $D(h,w)\le T(\abs h)\abs w$ for $\abs h\le4$, with a computer-assisted proof. R\'emondi\`ere \cite[Theorem~6]{Rem} proved that $\max_{\abs w=1}D(h,w)=T(\abs h)$ for all $h$, that for $h\ne0$ the maximum is attained exactly for $w\perp h$, that $T$ is strictly decreasing, and the oblique estimate recalled in \eqref{rem3}. Mihajlovic \cite[Proposition~8.8]{Mih} proved Theorem~\ref{equal}(i) for $d=4$ by a reflection coupling.
+
+In every dimension, Leake and Li \cite[Lemma~25]{LL} proved $\abs{\Cov_{\mu_h}(f(U),w\cdot U)}\le\abs w/d$ for $f\in\Lone$ and all $h$. In particular the supremum in Levin's remark is largest at zero field. The vector field of Section~\ref{sec:proof} is theirs, and the display before their equation~(16) is our bound for one sphere of radius $r$; they then use $a(r)\le1$ and $1-m^2\le1$. If the factor $a(r)$ is kept, integration over $r$ gives the second inequality of \eqref{chain}. Since $a^2(1-m^2)\le1$, with strict inequality for $r<1$ when $h\ne0$, and $\int_0^1r^{d-1}a\,dr=T$, this gives at once, in every dimension,
+\begin{equation}\label{known-max}
+   D(h,w)\le T(\abs h)\,\abs w,\qquad W_1(\mu_h,\mu_k)\le\abs{h-k}\int_0^1T\bigl(\abs{k+t(h-k)}\bigr)\,dt\le\frac{\abs{h-k}}d ,
+\end{equation}
+and $D(h,w)<T(\abs h)\abs w$ when $h\ne0$ and $w$ is not orthogonal to $h$. So the largest response, and the fact that only transverse changes attain it, are not new here.
+
+\subsection*{What is new, and what is not shown}
+New, to our knowledge, are the third inequality of \eqref{chain} with \eqref{Jbound}, that is, a bound in every dimension that depends only on $d$, $T$ and the angle; the strictness in \eqref{chain}; Theorem~\ref{equal}(i) for $d\ne4$, by the reflection also used in \cite{Mih}, and the uniqueness statements (ii) and (iii) for all $d$; and Theorem~\ref{parallel} for these laws, by reduction to a known one-dimensional problem. We have not found these statements in the literature. In December 2026 we searched arXiv, Zenodo and the web, not exhaustively, and read the cited statements in the works above, except \cite{Lev}.
+
+We do not determine $D(h,w)$ when $h\ne0$ and $w$ is neither orthogonal nor parallel to $h$; no bound in \eqref{chain} is exact there. The upper bounds are not the best possible: in every case we computed, another vector field gives a smaller one, and in dimension four \eqref{closed} is not uniformly better than the sharper of the two bounds in \cite{Rem} (Section~\ref{sec:four}). For two fields that are neither parallel nor of equal length we have no exact distance. The results concern one tilted law; we make no statement about systems of many spins or lattice models.
+
+\emph{Idea of the proofs.} For Theorem~\ref{main} we extend $f\in\Lone$ to the unit ball, write the covariance as the integral of the gradient against the divergence-free field of \cite{LL}, and apply the Cauchy--Schwarz inequality twice. The equation $(r^{d-1}a')'=R^2r^{d-1}a$ gives three identities between integrals of powers of $a$, which with the monotonicity of $T$ give \eqref{Jbound}. Theorem~\ref{equal} rests on a reflection. Theorem~\ref{parallel} reduces to a transport problem on $[0,\pi]$ with a concave cost, whose solution is classical \cite{GM,McC}; we write down an optimal potential.
+
+\section{Preliminaries and three radial identities}
+
+\begin{lemma}\label{onesided}
+The inequality \eqref{first} holds for all $h,w\in\R^d$ and $t\in\R$, and $D(h,w)>0$ for $w\ne0$. For every continuously differentiable path $t\mapsto h(t)$, $0\le t\le1$, we have $W_1(\mu_{h(0)},\mu_{h(1)})\le\int_0^1D\bigl(h(t),h'(t)\bigr)\,dt$.
+\end{lemma}
+\begin{proof}
+Let $p_s(u)=e^{(h+sw)\cdot u}/Z(\abs{h+sw})$ be the density of $\mu_{h+sw}$ with respect to $\sigma$, and write $\E_s$, $\Var_s$ for mean and variance under $\mu_{h+sw}$. The function $s\mapsto Z(\abs{h+sw})=\int e^{(h+sw)\cdot u}\sigma(du)$ is smooth. With $X_s=w\cdot U-\E_s(w\cdot U)$ we get $\partial_sp_s=p_sX_s$ and $\partial_s^2p_s=p_s(X_s^2-\E_sX_s^2)$, hence $\int\abs{\partial_s^2p_s}\,d\sigma\le2\Var_s(w\cdot U)\le2\abs w^2$. Let $f\in\Lone$. Its values lie in an interval of length at most $2$, so $\abs{f-\gamma}\le1$ for a constant $\gamma$. Since $\int f\,\partial_sp_0\,d\sigma=\Cov_{\mu_h}(f(U),w\cdot U)$ and $\int(p_t-p_0-t\,\partial_sp_0)\,d\sigma=0$, Taylor's formula gives
+\[
+   \int f\,d(\mu_{h+tw}-\mu_h)-t\Cov_{\mu_h}\bigl(f(U),w\cdot U\bigr)=\int_0^t(t-s)\int(f-\gamma)\,\partial_s^2p_s\,d\sigma\,ds ,
+\]
+and the right side is at most $\abs w^2t^2$ in absolute value. Over $f\in\Lone$ the supremum of the first term is $W_1(\mu_{h+tw},\mu_h)$, and that of $t\Cov_{\mu_h}(f(U),w\cdot U)$ is $\abs t\,D(h,w)$, because $-f\in\Lone$ when $f\in\Lone$. Suprema of two families that differ termwise by at most $\varepsilon$ differ by at most $\varepsilon$; this proves \eqref{first}. If $w\ne0$, the function $u\mapsto w\cdot u/\abs w$ is in $\Lone$ and gives $D(h,w)\ge\Var_{\mu_h}(w\cdot U)/\abs w>0$.
+
+For the last statement, fix $f\in\Lone$. The derivative of $t\mapsto\int f\,d\mu_{h(t)}$ is the covariance of $f(U)$ and $h'(t)\cdot U$ under $\mu_{h(t)}$, which is at most $D(h(t),h'(t))$. This bound is measurable in $t$, as a supremum of continuous functions, and at most $2\abs{h'(t)}$. Integrate over $[0,1]$ and take the supremum over $\pm f$, $f\in\Lone$.
+\end{proof}
+
+The next lemma is well known; we include the short proof. The resulting bound $w\cdot\Sigma w\le\abs w^2/d$ is quoted from Dyson, Lieb and Simon in \cite[Theorem~1.3]{Roy}.
+
+\begin{lemma}\label{radial}
+\begin{enumerate}
+\item[(i)] $Z$ is an even entire function with $Z''+\frac{d-1}sZ'=Z$ for $s>0$, and $Z(s)=\sum_{j\ge0}\zeta_js^{2j}$ with $\zeta_0=1$ and $\zeta_{j+1}=\zeta_j/\bigl(2(j+1)(d+2j)\bigr)$. In particular $Z'>0$ on $(0,\infty)$.
+\item[(ii)] $m(0)=0$, and $0<m(s)<1$ and $m(s)=I_{d/2}(s)/I_{d/2-1}(s)$ for $s>0$.
+\item[(iii)] $T$ is continuous and strictly decreasing on $[0,\infty)$, and $T(s)<1/s$.
+\item[(iv)] If $h=Re$ with $\abs e=1$ and $\Pi$ is the orthogonal projection onto $\R e$, then $\E_{\mu_h}U=m(R)e$ and the covariance matrix of $U$ under $\mu_h$ is $\Sigma=T(R)(1-\Pi)+L(R)\Pi$. Moreover $L=T+RT'=1-(d-1)T-R^2T^2$, so $0<L(R)<T(R)$ for $R>0$, and $L(0)=1/d$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The function $y\mapsto\int e^{y\cdot u}\sigma(du)=Z(\abs y)$ on $\R^d$ is entire, and its Laplacian is $\int\abs u^2e^{y\cdot u}\sigma(du)=Z(\abs y)$. For a radial function this is the stated equation. $Z(s)=\int\cosh(s\,e\cdot u)\,\sigma(du)$ is even with $Z(0)=1$, and the equation gives the recursion.
+
+(ii) $m(s)$ is the mean of $e\cdot U$ under $\mu_{se}$, and $\abs{e\cdot U}<1$ almost surely; $m=Z'/Z>0$ by (i). By the recursion, $Z(s)$ is a constant times $s^{-\nu}I_\nu(s)$ with $\nu=\frac d2-1$, and $(s^{-\nu}I_\nu)'=s^{-\nu}I_{\nu+1}$.
+
+(iii) By the recursion, $2(j+1)\zeta_{j+1}=\zeta_j/(d+2j)$, so $T(s)=Z'(s)/(sZ(s))$ is the mean of $1/(d+2N)$ when $N$ takes the value $j$ with probability proportional to $\zeta_js^{2j}$; this also holds for $s=0$. Its derivative in $s$ is $(2/s)\Cov(N,1/(d+2N))$, which is negative for $s>0$: with an independent copy $N'$ of $N$, twice this covariance is the mean of $(N-N')\bigl(\frac1{d+2N}-\frac1{d+2N'}\bigr)$, which is negative whenever $N\ne N'$. Also $T<1/s$ by (ii).
+
+(iv) The gradient of $\log Z(\abs h)$ in $h$ is the mean of $U$ and its Hessian is the covariance matrix. For $h\ne0$ these are $m(R)e$ and $m'(R)\Pi+\frac{m(R)}R(1-\Pi)$. For $h=0$ the covariance matrix is $1/d$ times the identity by symmetry, and $L(0)=Z''(0)=2\zeta_1=1/d$. The trace of $\Sigma$ is $\E\abs U^2-\abs{\E U}^2$, that is, $(d-1)T+L=1-m^2$. Finally $L=(RT)'=T+RT'<T$ by (iii), and $L>0$ as the variance of $e\cdot U$.
+\end{proof}
+
+Now let $R>0$. Write $m_r=m(Rr)$ and, for $j=1,2,3$,
+\[
+   I_j=\int_0^1r^{d-1}a(r)^j\,dr,\qquad B_j=\int_0^1r^{d-1}a(r)^j\,m_r^2\,dr ,
+\]
+so that $J=I_3-B_3$. By Lemma~\ref{radial}, $0<a(r)<1$ for $r<1$, $a(1)=1$, and $0\le m_r<1$.
+
+\begin{lemma}\label{ids}
+For $R>0$ and $j=1,2,3$ we have $T=I_j+(j-1)B_j$. In particular $I_1=T$, $J=T-3B_3$ and $3I_3=T+2J$.
+\end{lemma}
+\begin{proof}
+We have $a'(r)=RZ'(Rr)/Z(R)=R\,a(r)\,m_r$, and Lemma~\ref{radial}(i) gives
+\begin{equation}\label{radialode}
+   (r^{d-1}a')'=R^2r^{d-1}a .
+\end{equation}
+Multiply by $a^{j-1}$ and integrate over $[0,1]$. The right side becomes $R^2I_j$. As $a(1)=1$ and $a'(1)=R\,m(R)$, integration by parts turns the left side into $R\,m(R)-(j-1)\int_0^1r^{d-1}a^{j-2}(a')^2\,dr=R\,m(R)-(j-1)R^2B_j$. Divide by $R^2$.
+\end{proof}
+
+\begin{lemma}\label{Jlemma}
+For $R>0$ we have $0<J<d\,T^2/(3-2dT)<T$.
+\end{lemma}
+\begin{proof}
+$J>0$ because the integrand in \eqref{aJ} is positive. Since $T$ is strictly decreasing, $T(Rr)>T(R)$ for $0<r<1$, that is, $m_r>r\,m(R)$. Also $(a^3)'=3Ra^3m_r$. Hence
+\[
+   3B_3=\frac1R\int_0^1r^{d-1}m_r\,(a^3)'\,dr>\frac{m(R)}R\int_0^1r^d(a^3)'\,dr=T(1-dI_3)
+\]
+by an integration by parts. By Lemma~\ref{ids}, $J=T-3B_3<dTI_3=dT(T+2J)/3$, that is, $(3-2dT)J<dT^2$. Finally $dT<1$ by Lemma~\ref{radial}(iii), so $3-2dT>1$ and $dT^2/(3-2dT)<T$.
+\end{proof}
+
+The next lemma is used only for comparisons, not in the proofs of the theorems.
+
+\begin{lemma}\label{versusL}
+If $d\ge3$ and $R>0$, then $d\,T^2/(3-2dT)<L$. For every $d\ge2$ the quotient of the left side by the right side tends to $2d/(3(d-1))$ as $R\to\infty$. For $d=2$ the limit is $4/3$, so the inequality fails at all large $R$.
+\end{lemma}
+\begin{proof}
+For $0<x\le1/d$ put $G(x)=(1-(d-1)x)\,x^{-2}-d/(3-2dx)$, and let $Q(R)=G(T(R))-R^2$ for $R\ge0$. By Lemma~\ref{radial}(iv), $L-dT^2/(3-2dT)=T^2Q$. The function $Q$ is continuous on $[0,\infty)$ and $Q(0)=G(1/d)=0$. Let $R>0$. We have $RT'=L-T$, so $RQ'=G'(T)(L-T)-2R^2$. Insert $L=dT^2/(3-2dT)+T^2Q$ and $R^2=G(T)-Q$. This gives $RQ'=P+EQ$ with
+\[
+   E=2+T^2G'(T)=d+1-\frac2T-\frac{2d^2T^2}{(3-2dT)^2},\qquad
+   P=\frac{1-dT}{T(3-2dT)}\Bigl(d-3+\frac{6d^2T^2}{(3-2dT)^2}\Bigr).
+\]
+As $2/T>2d$, we have $E<1-d<0$, and $P>0$ because $d\ge3$ and $dT<1$. So $Q'(R)>0$ whenever $R>0$ and $Q(R)\le0$. Suppose $Q(R_1)\le0$ for some $R_1>0$. Then the minimum of $Q$ over $[0,R_1]$ is at most $0$. It is not attained at any $R_2\in(0,R_1]$, because $Q'(R_2)>0$ and $Q$ is smaller just to the left of $R_2$. So it is attained only at $0$, and $Q(R_1)>Q(0)=0$, a contradiction.
+
+For the limit let $X=R(1-e\cdot U)$, where $U$ has law $\mu_{Re}$. Its density on $(0,2R)$ is proportional to $x^{(d-3)/2}(2-x/R)^{(d-3)/2}e^{-x}$. As $R\to\infty$, dominated convergence on $(0,R)$ and the factor $e^{-x}$ on $(R,2R)$ show that the mean and the variance of $X$ tend to those of the law with density proportional to $x^{(d-3)/2}e^{-x}$ on $(0,\infty)$, which are both $(d-1)/2$. Hence $RT=m=1-\E X/R\to1$ and $R^2L=\Var X\to(d-1)/2$, and the quotient $d(RT)^2/((3-2dT)R^2L)$ tends to $2d/(3(d-1))$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}\label{sec:proof}
+
+Let $R\ge0$, $h=Re$ and $w=v+ce$. Let $B$ be the closed unit ball, $A$ the surface area of $\Sp$, and $\varphi(z)=e^{h\cdot z}/Z(R)$ for $z\in\R^d$. The next lemma is the common starting point of \cite[proof of Lemma~25]{LL}, \cite[Lemma~9]{Rem} and \cite[Part~II, Proposition~7.1]{Raj}.
+
+\begin{lemma}\label{L1}
+Let $W$ be a vector field, continuously differentiable near $B$, with $\dv W=0$ in $B$ and $W(u)\cdot u=\varphi(u)\,w\cdot(u-\E_{\mu_h}U)$ for $\abs u=1$. Then for every $F$ that is continuously differentiable near $B$,
+\begin{equation}\label{green}
+   \Cov_{\mu_h}\bigl(F(U),w\cdot U\bigr)=\frac1A\int_B\nabla F(z)\cdot W(z)\,dz ,\qquad\mbox{and}\qquad D(h,w)\le\frac1A\int_B\abs W\,dz .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The field $FW$ has divergence $\nabla F\cdot W$, so $\int_B\nabla F\cdot W\,dz=A\int F(u)\,W(u)\cdot u\,\sigma(du)$, and the last integral is the covariance, because $\varphi$ is the density of $\mu_h$ on the sphere. Now let $f\in\Lone$. The function $F(z)=\inf\{f(u)+\abs{z-u}:u\in\Sp\}$ is $1$-Lipschitz on $\R^d$ and equals $f$ on the sphere. Let $\kappa_\varepsilon\ge0$ be smooth with integral $1$ and support in the ball of radius $\varepsilon$, and $F_\varepsilon=F*\kappa_\varepsilon$. Then $F_\varepsilon$ is smooth and $1$-Lipschitz, so $\abs{\nabla F_\varepsilon}\le1$ everywhere, and $\abs{F_\varepsilon-F}\le\varepsilon$. By the identity, $\Cov_{\mu_h}(F_\varepsilon(U),w\cdot U)\le A^{-1}\int_B\abs W$. As $\varepsilon\to0$ the left side tends to $\Cov_{\mu_h}(f(U),w\cdot U)$, because $F_\varepsilon\to f$ uniformly on the sphere.
+\end{proof}
+
+By Lemma~\ref{radial}(i) the functions $z\mapsto a(\abs z)=Z(R)^{-1}\sum_{j\ge0}\zeta_jR^{2j}\abs z^{2j}$ and $z\mapsto b(\abs z)$, where $b(r)=Z(R)^{-1}\sum_{j\ge1}2j\,\zeta_jR^{2j-1}r^{2j-2}$, are power series in $\abs z^2$ that converge on all of $\R^d$, so they are smooth, also at the origin. For $r>0$ we have $b(r)=Z'(Rr)/(rZ(R))$, hence
+\begin{equation}\label{ab}
+   a'(r)=R\,r\,b(r),\qquad r\,b'(r)+d\,b(r)=R\,a(r),\qquad r\,b(r)=a(r)\,m(Rr),
+\end{equation}
+the second by Lemma~\ref{radial}(i). Following \cite[proof of Lemma~25]{LL}, put
+\[
+    H_w(z)=\varphi(z)\Bigl(v+c\bigl(a(\abs z)\,e-b(\abs z)\,z\bigr)\Bigr)\qquad(z\in\R^d).
+\]
+
+\begin{lemma}[Leake and Li]\label{flux}
+The field $H_w$ is smooth and satisfies the hypotheses of Lemma~\textup{\ref{L1}}, and
+\begin{equation}\label{L1bound}
+   \frac1A\int_B\abs{H_w}\,dz=\int_0^1r^{d-1}a(r)\,\E_{\mu_{rh}}\Bigl|v+c\,a(r)\bigl(e-m(Rr)\,U\bigr)\Bigr|\,dr .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $\nabla\varphi=R\varphi e$. Let $r=\abs z>0$. Then $\dv(\varphi v)=R\varphi\,e\cdot v=0$,
+\[
+  \dv\bigl(\varphi\,a(r)e\bigr)=\varphi\Bigl(Ra+\frac{a'}r\,e\cdot z\Bigr),\qquad \dv\bigl(\varphi\,b(r)z\bigr)=\varphi\bigl(Rb\,e\cdot z+rb'+db\bigr),
+\]
+and the two are equal by \eqref{ab}. So $\dv H_w=0$ for $z\ne0$, and at $0$ by continuity. On the sphere $a(1)=1$ and $b(1)=m(R)$, so $H_w(u)\cdot u=\varphi(u)(w\cdot u-c\,m(R))$, and $c\,m(R)=w\cdot\E_{\mu_h}U$. For \eqref{L1bound} use polar coordinates, $\int_BF(z)\,dz=A\int_0^1r^{d-1}\int F(ru)\,\sigma(du)\,dr$: for fixed $r$ the measure $\varphi(ru)\,\sigma(du)$ is $a(r)\,\mu_{rh}(du)$, and $r\,b(r)=a(r)\,m(Rr)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+\emph{Zero field.} If $R=0$, then $a\equiv1$, $b\equiv0$, $m\equiv0$ and $H_w\equiv w$, whatever unit vector $e$ is used to split $w$. So $J=\int_0^1r^{d-1}dr=1/d=T=L$, \eqref{Jbound} is an equality, and all bounds in \eqref{chain} are equal to $\abs w/d$ once \eqref{chain} is proved.
+
+\emph{Lower bound.} For a unit vector $n$ the function $u\mapsto n\cdot u$ is in $\Lone$, so $D(h,w)\ge n\cdot\Sigma w$; the supremum over $n$ is $\abs{\Sigma w}$, and $\Sigma w=Tv+Lc\,e$ by Lemma~\ref{radial}(iv).
+
+\emph{Upper bounds.} Fix $r\in[0,1]$. Under $\mu_{rh}$ the vector $U$ has mean $m_re$ and $\abs U=1$, so $\E\abs{e-m_rU}^2=1-2m_r^2+m_r^2$ and, as $v\perp e$, the mixed term $2c\,a\,v\cdot(e-m_r^2e)$ vanishes:
+\begin{equation}\label{angular}
+   \E_{\mu_{rh}}\bigl|v+c\,a\,(e-m_rU)\bigr|^2=\abs v^2+c^2a^2\bigl(1-m_r^2\bigr).
+\end{equation}
+By the Cauchy--Schwarz inequality the expectation in \eqref{L1bound} is at most the square root of this. With Lemmas~\ref{L1} and~\ref{flux} we get the second inequality of \eqref{chain}; this is the display before (16) in \cite{LL}, with the factor $a(r)$ kept. The measure $r^{d-1}a(r)\,dr$ on $[0,1]$ has mass $T$ (Lemma~\ref{ids}, and trivially for $R=0$), and the Cauchy--Schwarz inequality for it gives
+\[
+  \int_0^1r^{d-1}a\sqrt{\abs v^2+c^2a^2(1-m_r^2)}\,dr\le\Bigl(T\int_0^1r^{d-1}a\bigl(\abs v^2+c^2a^2(1-m_r^2)\bigr)dr\Bigr)^{1/2}=\sqrt{T\bigl(T\abs v^2+Jc^2\bigr)} .
+\]
+For $R>0$, Lemma~\ref{Jlemma} gives \eqref{Jbound}, strictly, and \eqref{closed} follows. If $c=0$, all members of \eqref{chain} are $T\abs v$.
+
+\emph{Order of the constants.} Let $R>0$. Apply \eqref{green} to $F(z)=e\cdot z$, $w=e$ and $W=H_e$. The left side is $L$. On the right, $e\cdot H_e(ru)=\varphi(ru)(a(r)-r\,b(r)\,e\cdot u)$, whose integral over $\sigma$ is $a(r)^2(1-m_r^2)$ by \eqref{ab}. Hence $L=\int_0^1r^{d-1}a^2(1-m_r^2)\,dr$. Comparing with \eqref{aJ} and using $0<a<1$ on $(0,1)$ we get $J<L$. By the Cauchy--Schwarz inequality for the measure $r^{d-1}a\,dr$, $L^2\le T\int_0^1r^{d-1}a^3(1-m_r^2)^2\,dr<TJ$. Finally $J<T<1/d$ by Lemmas~\ref{Jlemma} and~\ref{radial}.
+
+\emph{Strictness.} Let $R>0$ and $c\ne0$. For $0<r\le1$ the vector $y=v+ca\,e$ is not zero and $c\,a\,m_r\ne0$, so $\abs{y-c\,a\,m_rU}^2=\abs y^2+c^2a^2m_r^2-2c\,a\,m_r\,y\cdot U$ is not almost surely constant; the Cauchy--Schwarz inequality after \eqref{angular} is strict for these $r$, and so is the second inequality of \eqref{chain}. Next, $a^2(1-m_r^2)=a^2-(a')^2/R^2$ has the derivative $2a'(a-a''/R^2)=2(d-1)(a')^2/(rR^2)>0$ by \eqref{radialode}. So the integrand under the root in \eqref{chain} is not constant and the third inequality is strict.
+
+Suppose, finally, that $D(h,w)=\abs{\Sigma w}$, and let $n=\Sigma w/\abs{\Sigma w}$. Let $\lambda(u)=\varphi(u)(w\cdot u-c\,m(R))$ and $\lambda^\pm=\max(\pm\lambda,0)$. The measures $\lambda^+\sigma$ and $\lambda^-\sigma$ have the same positive mass. By the Kantorovich--Rubinstein theorem, applied after division by this mass, and compactness, they have a coupling $\pi$ with
+\[
+   \int\abs{u-u'}\,d\pi=\sup_{f\in\Lone}\int f\,\lambda\,d\sigma=D(h,w)=n\cdot\Sigma w=\int n\cdot u\,\lambda(u)\,\sigma(du)=\int n\cdot(u-u')\,d\pi .
+\]
+So $\pi$-almost surely $u-u'=\abs{u-u'}\,n$, and $u\ne u'$ because $\lambda(u)>0>\lambda(u')$. Two different points of the sphere whose difference is a multiple of $n$ are exchanged by the reflection $u\mapsto\bar u$ in $n^\perp$. So the reflection maps $\lambda^+\sigma$ to $\lambda^-\sigma$; by continuity $\lambda^+(\bar u)=\lambda^-(u)$ for all $u$, hence $\lambda(\bar u)=-\lambda(u)$. If $u\perp n$, then $\bar u=u$ and $\lambda(u)=0$, that is, $w\cdot u=c\,m(R)$. The same holds for $-u$, so $c\,m(R)=0$, a contradiction.
+\end{proof}
+
+\begin{remark}\label{arc}
+For the arc length distance, which Royer \cite{Roy} uses, the constant $1/d=D(0,n)$ $(\abs n=1)$ fails in every dimension: $u\mapsto\arcsin(n\cdot u)$ is $1$-Lipschitz for arc length, and for $X=n\cdot U$ with $U$ uniform, $\Cov(\arcsin X,X)=\E[X\arcsin X]>\E X^2=1/d$. For $d=4$ this is in \cite[footnote~14]{BB} and, with the exact constant $8/(9\pi)$ at zero field, in \cite[Part~II, Proposition~7.2]{Raj}.
+\end{remark}
+
+\section{Fields of equal length}\label{sec:equal}
+For a unit vector $n$ write $\bar u=u-2(n\cdot u)n$ for the reflection of $u$ in the hyperplane $n^\perp$. Note $\abs{u-\bar u}=2\abs{n\cdot u}$.
+
+\begin{lemma}\label{rigid}
+Let $d\ge2$, let $n$ be a unit vector and let $f\in\Lone$ satisfy
+\begin{equation}\label{saturate}
+    f(u)-f(\bar u)=2\,n\cdot u\qquad\mbox{for all }u\in\Sp\mbox{ with }n\cdot u>0 .
+\end{equation}
+Then there is a constant $\gamma$ with $f(u)=n\cdot u+\gamma$ for all $u\in\Sp$.
+\end{lemma}
+\begin{proof}
+Let $B'$ be the closed unit ball of the hyperplane $n^\perp$; if $d=2$ it is a segment, and its two end points are the only $u\in S^1$ with $n\cdot u=0$. For $y\in B'$ put $s_y=\sqrt{1-\abs y^2}$. The points of the sphere are $y\pm s_yn$ with $y\in B'$, and the reflection exchanges $y+s_yn$ and $y-s_yn$. Define $f_0(y)=\frac12\bigl(f(y+s_yn)+f(y-s_yn)\bigr)$. By \eqref{saturate}, which holds trivially when $s_y=0$, we have $f(y\pm s_yn)=f_0(y)\pm s_y$ for all $y\in B'$. Let $y,z\in B'$. Since $f\in\Lone$, we have $f_0(y)+s_y-f_0(z)+s_z=f(y+s_yn)-f(z-s_zn)\le\sqrt{\abs{y-z}^2+(s_y+s_z)^2}$, and the same holds with $y$ and $z$ exchanged. If $s_y+s_z>0$, then, since $\sqrt{x^2+t^2}-x\le t^2/(2x)$ for $x>0$,
+\begin{equation}\label{quadratic}
+   \abs{f_0(y)-f_0(z)}\le\sqrt{\abs{y-z}^2+(s_y+s_z)^2}-(s_y+s_z)\le\frac{\abs{y-z}^2}{2(s_y+s_z)} .
+\end{equation}
+Now let $y,z$ be interior points of $B'$. The segment from $y$ to $z$ lies in the interior, and on it $s\ge s_*>0$. Divide it into $M$ equal parts with end points $y=y_0,\dots,y_M=z$. By \eqref{quadratic}, $\abs{f_0(y)-f_0(z)}\le\sum_i\abs{f_0(y_i)-f_0(y_{i-1})}\le M\cdot\abs{y-z}^2/(4s_*M^2)$, which tends to $0$ as $M\to\infty$. So $f_0$ is constant, equal to some $\gamma$, on the interior of $B'$. As $f$ is continuous, so is $f_0$, and $f_0=\gamma$ on all of $B'$; for $d=2$ this step covers the two end points. Hence $f(y\pm s_yn)=\gamma\pm s_y=n\cdot(y\pm s_yn)+\gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{equal}]
+(i) and (ii). If $h=k$ there is nothing to prove, so let $h\ne k$; then $R>0$. Since $\abs h=\abs k$, we have $n\cdot h=(R^2-h\cdot k)/\abs{h-k}=\abs{h-k}/2$, so $\bar h=h-\abs{h-k}n=k$. Let $\psi_h=e^{h\cdot u}/Z(R)$ be the density of $\mu_h$. Then $\psi_k(u)=\psi_h(\bar u)$, the difference $\psi_h(u)-\psi_k(u)$ has the sign of $(h-k)\cdot u$, that is, of $n\cdot u$, and it changes sign under the reflection. As $\sigma$ is invariant under the reflection, for every $f\in\Lone$
+\begin{equation}\label{fold}
+   \int f\,d(\mu_h-\mu_k)=\int_{\{n\cdot u>0\}}\bigl(f(u)-f(\bar u)\bigr)\bigl(\psi_h-\psi_k\bigr)(u)\,\sigma(du)\le\int_{\{n\cdot u>0\}}2\,n\cdot u\,\bigl(\psi_h-\psi_k\bigr)\,d\sigma ,
+\end{equation}
+because $f(u)-f(\bar u)\le\abs{u-\bar u}=2\,n\cdot u$ and $\psi_h-\psi_k>0$ on $\{n\cdot u>0\}$. For $f(u)=n\cdot u$ there is equality, and then the left side is $n\cdot(\E_{\mu_h}U-\E_{\mu_k}U)=T(R)\,n\cdot(h-k)=T(R)\abs{h-k}$ by Lemma~\ref{radial}(iv). This proves (i) and shows that $n\cdot u+\gamma$ is an optimal potential. Conversely, let $f$ be an optimal potential. Then equality holds in \eqref{fold}. On the open set $\{n\cdot u>0\}$ the function $2\,n\cdot u-f(u)+f(\bar u)$ is continuous and nonnegative and $\psi_h-\psi_k$ is positive, and $\sigma$ charges every nonempty open subset of the sphere. So the function vanishes there, which is \eqref{saturate}, and Lemma~\ref{rigid} gives $f(u)=n\cdot u+\gamma$.
+
+(iii). Now $\bar h=h$, so $\mu_h$ is invariant under the reflection and $\E_{\mu_h}(n\cdot U)=0$. For $f\in\Lone$ we get $\Cov_{\mu_h}(f(U),n\cdot U)=\tfrac12\,\E_{\mu_h}[(f(U)-f(\bar U))\,n\cdot U]\le\E_{\mu_h}[(n\cdot U)^2]=T(\abs h)$, since $(f(u)-f(\bar u))\,n\cdot u\le\abs{u-\bar u}\,\abs{n\cdot u}=2(n\cdot u)^2$. There is equality for $f(u)=n\cdot u+\gamma$, so $D(h,n)=T(\abs h)$. If there is equality for some $f\in\Lone$, then $(f(u)-f(\bar u))\,n\cdot u=2(n\cdot u)^2$ for $\mu_h$-almost every $u$, hence for all $u$ by continuity, since $\mu_h$ has a positive density. Dividing by $n\cdot u>0$ gives \eqref{saturate}, and Lemma~\ref{rigid} applies.
+\end{proof}
+
+\begin{remark}\label{coupling}
+In \cite[Proposition~8.8]{Mih} (i) is proved for $d=4$ by leaving the mass with density $\min(\psi_h,\psi_k)$ in place and moving the rest from $u$ to $\bar u$. No other coupling $\pi$ is optimal: as $n\cdot u$ is an optimal potential, $u-u'=\abs{u-u'}\,n$ holds $\pi$-almost surely, so mass stays in place or moves from a point $u$ with $n\cdot u>0$ to $\bar u$. Hence mass arrives at the points with $n\cdot u>0$ only from themselves, and the marginals determine $\pi$. For costs that are strictly concave functions of the distance, and measures on $\R^d$ that do not charge rectifiable sets of dimension $d-1$, Gangbo and McCann \cite[Example~1.5 and pp.~153--154]{GM} note that reflection in a hyperplane is an optimal map; the cost $\abs{u-u'}$ is the limiting, linear case. The inequality in (iii) is the reflection argument attributed to Levin in \cite[\S4.1]{Rem}; see also \cite[Lemma~6]{BB} and \cite[(8.29)]{Mih}. General theorems on the uniqueness of potentials, such as \cite[Theorem~1.2]{Ford}, assume a continuously differentiable cost, and the Euclidean distance is not differentiable on the diagonal.
+\end{remark}
+
+\section{Parallel fields}\label{sec:parallel}
+
+\begin{proof}[Proof of Theorem~\ref{parallel}]
+\emph{The density $q$.} In both cases $q$ is continuous on $[0,\pi]$ with $\int_0^\pi q=0$, and on $(0,\pi)$ it is a positive function times $e^{(\rho-\rho')x}-x_0$, respectively $x-x_0$, with $x=\cos\theta$ and a constant $x_0$. This factor is strictly decreasing in $\theta$, and it takes both signs because the integral is zero. So $\omega$ exists. The function $G(\theta)=\int_0^\theta q$ increases strictly from $0$ on $[0,\omega]$ and decreases strictly to $0$ on $[\omega,\pi]$. Hence for $\theta\in[0,\omega]$ there is exactly one $\tau(\theta)\in[\omega,\pi]$ with $G(\tau(\theta))=G(\theta)$. The map $\tau\colon[0,\omega]\to[\omega,\pi]$ is a strictly decreasing continuous bijection with $\tau(0)=\pi$ and $\tau(\omega)=\omega$; on $(0,\omega)$ it is continuously differentiable with $q(\tau(\theta))\,\tau'(\theta)=q(\theta)$. The substitution $\theta=\tau(s)$ on $[\omega,\pi]$ gives, for every bounded measurable function $\xi$ on $[0,\pi]$,
+\begin{equation}\label{pairing}
+   \int_0^\pi\xi\,q\,d\theta=\int_0^{\omega}\bigl(\xi(s)-\xi(\tau(s))\bigr)\,q(s)\,ds .
+\end{equation}
+
+\emph{Reduction to the angle.} Let $\eta=\mu_{\rho e}-\mu_{\rho'e}$, respectively $\eta(du)=(e\cdot u-m(R))\,\mu_{Re}(du)$. The number to compute is $\sup_{f\in\Lone}\int f\,d\eta$. The signed measure $\eta$ is invariant under the compact group of orthogonal maps that fix $e$, which acts transitively on the points of the sphere at a given angle to $e$, also for $d=2$, where it has two elements. Averaging $f\in\Lone$ over this group keeps it in $\Lone$ and does not change $\int f\,d\eta$, so we may assume $f(u)=\xi(\theta(u))$, where $\theta(u)$ is the angle between $u$ and $e$; then $\int f\,d\eta=\int_0^\pi\xi q\,d\theta$. The angle between two points at angles $\theta$ and $\theta'$ to $e$ is at least $\abs{\theta-\theta'}$, with equality when they lie on one half great circle from $e$ to $-e$. So the least chordal distance between two such points is $\ell(\theta,\theta')=2\sin(\abs{\theta-\theta'}/2)$.
+
+\emph{Upper bound.} For $f\in\Lone$ as above, $\xi(s)-\xi(\tau(s))\le\ell(s,\tau(s))$, and $q>0$ on $(0,\omega)$. So \eqref{pairing} is at most \eqref{nested}.
+
+\emph{A potential.} For $\theta\in[0,\pi]$ let $\delta(\theta)\in[0,\pi/2]$ be half the distance from $\theta$ to its partner, that is, $\delta(s)=\delta(\tau(s))=(\tau(s)-s)/2$ for $s\in[0,\omega]$. This is a continuous function. Let $g$ be the function on $[0,\pi]$ with $g(0)=0$ and $g'=-\cos\delta$. We claim that for $0\le s\le\omega\le y\le\pi$
+\begin{equation}\label{claim}
+   g(s)-g(y)\le\ell(s,y),\qquad\mbox{with equality for }y=\tau(s).
+\end{equation}
+Equality for $y=\tau(s)$: both sides are continuous in $s\in[0,\omega]$ and vanish at $s=\omega$, and on $(0,\omega)$ both have the derivative $\cos\delta(s)\,(\tau'(s)-1)$. For the inequality fix $s$. The derivative of $\ell(s,y)-g(s)+g(y)$ in $y$ is $\cos\frac{y-s}2-\cos\delta(y)$. Let $s'\in[0,\omega]$ be the partner of $y$, so that $\delta(y)=(y-s')/2$. If $y>\tau(s)$, then $s'<s$, so $\delta(y)>(y-s)/2$ and the derivative is positive; if $y<\tau(s)$, then $s'>s$ and it is negative. So the minimum over $y\in[\omega,\pi]$ is at $y=\tau(s)$, where the value is $0$.
+
+\emph{Lower bound.} Put
+\[
+   f(u)=\min\bigl\{g(\theta(u'))+\abs{u-u'}:u'\in\Sp,\ \theta(u')\ge\omega\bigr\} .
+\]
+As a minimum of $1$-Lipschitz functions of $u$, $f$ is in $\Lone$. For given $\theta(u')$ the least value of $\abs{u-u'}$ is $\ell(\theta(u),\theta(u'))$. So $f(u)=\xi(\theta(u))$ with $\xi(\theta)=\min_{y\ge\omega}\bigl(g(y)+\ell(\theta,y)\bigr)$. By \eqref{claim}, $\xi=g$ on $[0,\omega]$. For $\theta\ge\omega$ the choice $y=\theta$ gives $\xi(\theta)\le g(\theta)$. Since $q\le0$ on $[\omega,\pi]$, \eqref{pairing} for $g$ and \eqref{claim} give
+\[
+   \int f\,d\eta=\int_0^\pi\xi\,q\,d\theta\ge\int_0^\pi g\,q\,d\theta=\int_0^{\omega}\bigl(g(s)-g(\tau(s))\bigr)q(s)\,ds=\int_0^{\omega}\ell(s,\tau(s))\,q(s)\,ds . \qedhere
+\]
+\end{proof}
+
+Once the problem is reduced to the angle, the optimality of the decreasing map $\tau$ is classical. For $x<x'\le y<y'$ in $[0,\pi]$ the strict concavity of $s\mapsto2\sin(s/2)$ gives $\ell(x,y')+\ell(x',y)<\ell(x,y)+\ell(x',y')$, so in an optimal plan from the positive to the negative part of $q$ larger angles go to smaller ones. For costs that are strictly concave functions of the distance on the line, Gangbo and McCann \cite[p.~153]{GM} state that the unique non-increasing map is optimal when the first measure lies to the left of the second; see also McCann's no-crossing rule \cite[Theorem~2.5 and Proposition~2.11]{McC}.
+
+\section{Other fields, and dimension four}\label{sec:four}
+
+Let $R>0$ and $h=Re$. Lemma~\ref{L1} gives an upper bound for every field with the right flux.
+
+\begin{lemma}\label{energy}
+Let $W$ satisfy the hypotheses of Lemma~\textup{\ref{L1}} for $w=e$, and put $\Phi(W)=\frac1A\int_B\abs W^2/\varphi\,dz$. Then $D(h,v+ce)\le\sqrt{T^2\abs v^2+T\,\Phi(W)\,c^2}$ for all $v\perp e$ and $c\in\R$.
+\end{lemma}
+\begin{proof}
+The field $\varphi v+cW$ satisfies the hypotheses of Lemma~\ref{L1} for $w=v+ce$, since $\dv(\varphi v)=0$ and $v\cdot\E_{\mu_h}U=0$. By the Cauchy--Schwarz inequality, $(\int_B\abs{\varphi v+cW})^2\le\int_B\varphi\cdot\int_B\abs{\varphi v+cW}^2/\varphi$. Here $\frac1A\int_B\varphi=I_1=T$, and the last integral is $\abs v^2\int_B\varphi+2c\int_Bv\cdot W+c^2\int_B\abs W^2/\varphi$. By \eqref{green} with $F(z)=v\cdot z$, the middle integral is $A\Cov_{\mu_h}(v\cdot U,e\cdot U)=0$.
+\end{proof}
+
+(a) For the field $H_e$ of Leake and Li, \eqref{angular} with $v=0$, $c=1$ gives $\Phi(H_e)=J$, and Lemma~\ref{energy} is the last bound in \eqref{chain}.
+
+(b) R\'emondi\`ere \cite[(4)--(6)]{Rem} uses, for $d=4$, a field that depends on $x=e\cdot z$ instead of $\abs z$. Its analogue in $\R^d$ is $V(z)=\alpha(x)\,e+\beta(x)(z-xe)$ with $\beta=-\alpha'/(d-1)$ and
+\[
+   \alpha(x)=\frac{d-1}{(1-x^2)^{(d-1)/2}}\int_x^1(s-m)(1-s^2)^{(d-3)/2}\chi(s)\,ds,\qquad m=m(R),\quad\chi(x)=e^{Rx}/Z(R).
+\]
+Then $\dv V=\alpha'+(d-1)\beta=0$, and differentiation of $(1-x^2)^{(d-1)/2}\alpha$ gives $x\alpha+(1-x^2)\beta=(x-m)\chi$, which is the required flux. Near $x=1$ the integral is $(1-x)^{(d-1)/2}$ times an analytic function, and near $x=-1$ the same holds with $1+x$, because the integral over $[-1,1]$ is zero. So $\alpha$ and $\beta$ extend analytically to a neighbourhood of $[-1,1]$, and $V$ is smooth near $B$. The slice $\{e\cdot z=x\}$ of $B$ is a ball of radius $\sqrt{1-x^2}$ in dimension $d-1$, on which $\abs{z-xe}^2$ has mean $\frac{d-1}{d+1}(1-x^2)$. Therefore
+\[
+   \Phi(V)=K:=T\int_{-1}^1\Bigl(\alpha^2+\frac{d-1}{d+1}(1-x^2)\beta^2\Bigr)\chi^{-2}\,d\nu ,
+\]
+where $\nu$ is the probability measure on $(-1,1)$ with density proportional to $(1-x^2)^{(d-1)/2}e^{Rx}$.
+
+(c) For $d=4$, Rajabu \cite[Part~II, Proposition~7.3 and its proof]{Raj} proves the inequality of Lemma~\ref{energy} for the gradient of the harmonic function with the prescribed flux.
+
+For $w=v+ce$ with $\abs w=1$ we give the upper bounds names:
+\begin{equation}\label{names}
+   D_J=\sqrt{T^2\abs v^2+TJc^2},\qquad D_K=\sqrt{T^2\abs v^2+TKc^2},\qquad D_{\mathrm{cl}}=T\sqrt{1-\tfrac{3(1-dT)}{3-2dT}\,c^2}.
+\end{equation}
+So $D_J$ is the last member of \eqref{chain}, $D_K$ comes from the field in (b), and $D_{\mathrm{cl}}$ is the closed form \eqref{closed}. By \eqref{Jbound}, $D_J<D_{\mathrm{cl}}$ for $c\ne0$. We computed $J$ and $K$ in double precision for the $42$ pairs with $d\in\{2,3,4,5,8,20\}$ and $R\in\{0.5,1,2,4,8,16,32\}$. In all of them $K<J$, and $\sqrt{K/J}$ lies between $0.872$ and $1$. So there $D_K<D_J$ for $c\ne0$; we have no proof that $K<J$ always. The merit of $D_{\mathrm{cl}}$ is that it is explicit in $d$, $T$ and $c$.
+
+\begin{table}[t]
+\centering\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rccccccccc@{}}\toprule
+ & & & & & & & & \multicolumn{2}{c@{}}{angle below which}\\\cmidrule(l){9-10}
+$R$ & $L$ & $D(Re,e)$ & $D_K$ & $D_J$ & $D_{\mathrm{cl}}$ & $D_{\mathrm{Rem}}$ & $T$ & $D_J<D_{\mathrm{Rem}}$ & $D_{\mathrm{cl}}<D_{\mathrm{Rem}}$\\\midrule
+$0.5$ & $0.24239$ & $0.24333$ & $0.24364$ & $0.24365$ & $0.24368$ & $0.24367$ & $0.24744$ & $66^\circ$ & none\\
+$1$ & $0.22173$ & $0.22518$ & $0.22628$ & $0.22634$ & $0.22671$ & $0.22668$ & $0.24019$ & $66^\circ$ & none\\
+$2$ & $0.16271$ & $0.17270$ & $0.17550$ & $0.17616$ & $0.17903$ & $0.17940$ & $0.21656$ & $66^\circ$ & $18^\circ$\\
+$4$ & $0.07344$ & $0.08966$ & $0.09316$ & $0.09579$ & $0.10284$ & $0.10863$ & $0.16451$ & $66^\circ$ & $39^\circ$\\
+$8$ & $0.02161$ & $0.03440$ & $0.03653$ & $0.03939$ & $0.04438$ & $0.05772$ & $0.10241$ & $71^\circ$ & $56^\circ$\\
+$16$ & $0.00566$ & $0.01236$ & $0.01328$ & $0.01479$ & $0.01694$ & $0.02992$ & $0.05674$ & $76^\circ$ & $67^\circ$\\
+$32$ & $0.00144$ & $0.00439$ & $0.00474$ & $0.00538$ & $0.00619$ & $0.01528$ & $0.02980$ & $80^\circ$ & $74^\circ$\\\bottomrule
+\end{tabular}
+\medskip
+\caption{Dimension four, rounded. Columns $2$ to $8$ are for $w=e$: the lower bound $L$, the exact response (Theorem~\ref{parallel}) and upper bounds. The last two give, for $\abs w=1$, the angle to the field below which our bound is the smaller one; ``none'' means that $D_{\mathrm{cl}}>D_{\mathrm{Rem}}$ at every angle computed with $c\ne0$.}\label{tables}
+\end{table}
+
+\subsection*{Comparison with R\'emondi\`ere's bounds}
+Let $d=4$, $R>0$, $\abs w=1$ and $c\ne0$. In our notation (for $R$ and $T-L$ he writes $\kappa$ and $\Delta$) Theorem~6 and Lemmas~10 and~11 of \cite{Rem} state $T-c^2(T-L)\le D(h,w)\le D_{\mathrm{Rem}}\le D'_{\mathrm{Rem}}$ with
+\begin{equation}\label{rem3}
+   D_{\mathrm{Rem}}=T+\tfrac16c^2\,\Xi=T-\tfrac12c^2(T-L)-\tfrac16c^2\,\mathcal S,\qquad D'_{\mathrm{Rem}}=T-\tfrac12c^2(T-L)
+\end{equation}
+and explicit integrals $\Xi<0$ and $\mathcal S\ge0$, see (8) and (9) there. One has $\Xi=3(K-T)$. His upper bound comes from the field in (b) and the pointwise inequality $\sqrt P\le(P+\varphi^2)/(2\varphi)$ in place of the Cauchy--Schwarz inequality.
+
+\emph{Proved, for every $R>0$ and $c\ne0$.}
+\begin{enumerate}
+\item[(1)] His lower bound is $w\cdot\Sigma w$. Ours, $\abs{\Sigma w}$, is larger unless $c=\pm1$.
+\item[(2)] $D_J<D_{\mathrm{cl}}<D'_{\mathrm{Rem}}$. Indeed $D_{\mathrm{cl}}<\sqrt{T\,w\cdot\Sigma w}=T\sqrt{1-c^2(T-L)/T}$ by Lemma~\ref{versusL}, and this is at most $D'_{\mathrm{Rem}}$, because $\sqrt{1-x}\le1-\frac12x$.
+\item[(3)] $D_K\le D_{\mathrm{Rem}}$, because $D_K^2=T^2+Tc^2(K-T)=T(T+\frac13c^2\Xi)\le(T+\frac16c^2\Xi)^2$.
+\item[(4)] $D_{\mathrm{cl}}<D_{\mathrm{Rem}}$ if $T(R)<3c^2/(16+8c^2)$. Indeed, by (8) in \cite{Rem}, $\Xi$ is a sum of nonnegative averages minus $\E_{\mu_h}[1-(e\cdot U)^2]=3T$. So $D_{\mathrm{Rem}}\ge T(1-\frac12c^2)$, and squaring shows that the condition on $T$ is equivalent to $D_{\mathrm{cl}}<T(1-\frac12c^2)$.
+\end{enumerate}
+Since $T(R)<1/R$, the condition in (4) holds for given $c\ne0$ and all large $R$. For $c=\pm1$ it is $T<1/8$, which holds for $R\ge8$; there $D_{\mathrm{Rem}}\ge T/2$, while $D_{\mathrm{cl}}\le T\sqrt{2T}\le\sqrt2\,R^{-3/2}$.
+
+\emph{Computed} (double precision, $4001$ angles for each $R$ in Table~\ref{tables}). Near the field $D_J$ is smaller than $D_{\mathrm{Rem}}$ for each $R$ in Table~\ref{tables}, and $D_{\mathrm{cl}}$ is smaller for $R\ge2$ there; near the transverse direction both are larger. The table gives the angles at which this changes. For $R=0.5$ and $R=1$ the bound $D_{\mathrm{cl}}$ is larger at every computed angle. $D_J$ is smaller by up to $0.018$ and larger by at most $6.3\cdot10^{-5}$. $D_{\mathrm{cl}}$ is smaller by up to $0.013$ and larger by at most $10^{-3}$.
+
+\section{Verification}\label{sec:verification}
+The proofs above are complete as written and none depends on a computer. Only the numbers in Section~\ref{sec:four} and the value $R=2.771$ after Theorem~\ref{main} are computed. The folder \texttt{anc} contains six programs and their outputs. \texttt{radial\_identities.py} evaluates with $30$ digits, for $42$ pairs $(d,R)$ with $2\le d\le20$ and $0.01\le R\le40$, the identities of Lemma~\ref{ids} and $L=I_2-B_2$ (largest relative error $7\cdot10^{-30}$) and the inequalities $T'<0$, $0<J<L<T<1/d$, \eqref{Jbound} and, for $d\ge3$, Lemma~\ref{versusL} (no failure); it also confirms the formulas for $E$ and $P$ symbolically. \texttt{field\_check.py} confirms $\dv H_w=0$ symbolically for $d\le5$ and, numerically for $d=2,3$, the identity \eqref{green} for a test function that is neither linear nor symmetric (error $1.3\cdot10^{-14}$). \texttt{parallel\_fields.py} compares \eqref{nested} with the value of the potential of Section~\ref{sec:parallel} for $d=2,3,4,8$ and six fields (difference at most $2\cdot10^{-5}$). \texttt{other\_fields.py} and \texttt{dim4\_table.py} produce the numbers of Section~\ref{sec:four}.
+
+\texttt{dual\_lp.py} replaces the sphere by $150$ points of the circle, or $190$ points of $S^2$, and solves the dual problem for the discrete weights as a linear program. On the circle the values lie between the outer members of \eqref{chain} and agree with Theorem~\ref{equal}(i) to $5\cdot10^{-5}$. On $S^2$ they agree with the theory only up to the error of replacing $\mu_h$ by $190$ point masses: in three of eight cases the discrete value is above the upper bound, by at most $0.0011$, and it differs from $T\abs{h-k}$ by up to $0.0038$. The same method agrees with \eqref{nested} to $6\cdot10^{-5}$ on the circle and to $0.0042$ on $S^2$. No program checks Lemma~\ref{onesided}, the strictness in \eqref{chain} or the uniqueness in Theorem~\ref{equal}, and nothing has been formalized.
+
+\subsection*{Use of AI}
+The examples, proofs, programs and text were produced with substantial assistance from AI systems. All checks so far were made by AI systems. No person has checked the mathematics.
+
+\begin{thebibliography}{99}\small
+\bibitem{BB} D.~Bhattacharjee and U.~Bhattacharya, \emph{Mass gap of lattice Yang--Mills theory up to the Dobrushin ceiling}, Hexagon preprint \href{https://hexagonmath.org/pdf/2610.00341v1}{hexagon:2610.00341v1}, 18 October 2026.
+\bibitem{BB2} D.~Bhattacharjee, U.~Bhattacharya and four further authors, \emph{The Yang--Mills mass gap from one bound at one scale}, Zenodo, version 5.2.0, \href{https://doi.org/10.5281/zenodo.24196600}{doi:10.5281/zenodo.24196600}, 13 November 2026.
+\bibitem{DS} T.~C.~Dorlas and B.~Savoie, \emph{On the Wasserstein distance and the Dobrushin uniqueness theorem}, \href{https://arxiv.org/abs/2305.19371v4}{arXiv:2305.19371v4}, 2025.
+\bibitem{Ford} W.~Ford, \emph{Quantitative uniqueness of Kantorovich potentials}, \href{https://arxiv.org/abs/2603.29595v2}{arXiv:2603.29595v2}, 2026.
+\bibitem{GM} W.~Gangbo and R.~J.~McCann, \emph{The geometry of optimal transportation}, Acta Math. \textbf{177} (1996), 113--161, \href{https://doi.org/10.1007/BF02392620}{doi:10.1007/BF02392620}.
+\bibitem{LL} J.~Leake and A.~Li, \emph{Beyond the Bochner method: optimal spectral gaps for block dynamics of spin systems like the $O(N)$ model}, \href{https://arxiv.org/abs/2611.05228v1}{arXiv:2611.05228v1}, 3 November 2026.
+\bibitem{Lev} S.~L.~Levin, \emph{Application of Dobrushin's uniqueness theorem to $N$-vector models}, Comm. Math. Phys. \textbf{78} (1980), 65--74. Not consulted.
+\bibitem{McC} R.~J.~McCann, \emph{Exact solutions to the transportation problem on the line}, Proc. R. Soc. Lond. A \textbf{455} (1999), 1341--1380, \href{https://doi.org/10.1098/rspa.1999.0364}{doi:10.1098/rspa.1999.0364}.
+\bibitem{Mih} A.~Mihajlovic, \emph{SU(2) Yang--Mills: spectral bounds, vacuum concentration, and criteria for the continuum limit}, \href{https://arxiv.org/abs/2611.11534v1}{arXiv:2611.11534v1}, 8 November 2026.
+\bibitem{Raj} H.~T.~Rajabu, \emph{Explicit strong-coupling mass gap and a robust landing interface for four-dimensional SU(2) lattice Yang--Mills theory}, with working notes, Parts I--III, 2026, \href{https://doi.org/10.5281/zenodo.23691339}{doi:10.5281/zenodo.23691339}.
+\bibitem{Rem} K.~R\'emondi\`ere, \emph{Dobrushin uniqueness for the four-dimensional SU(2) Wilson lattice gauge measure for $\beta<2/9$, with interval/Lean certificates}, version 1.6, 2026, \href{https://doi.org/10.5281/zenodo.24150556}{doi:10.5281/zenodo.24150556}.
+\bibitem{Roy} G.~Royer, \emph{Study of Dobrushin's critical coupling in rotator models}, Ann. Inst. H. Poincar\'e Phys. Th\'eor. \textbf{44} (1986), 29--38, \href{http://www.numdam.org/item/AIHPA_1986__44_1_29_0/}{Numdam}.
+\bibitem{Wu} L.~Wu, \emph{Poincar\'e and transportation inequalities for Gibbs measures under the Dobrushin uniqueness condition}, Ann. Probab. \textbf{34} (2006), 1960--1989, \href{https://arxiv.org/abs/math/0611635}{arXiv:math/0611635}.
+\end{thebibliography}
+\end{document}
