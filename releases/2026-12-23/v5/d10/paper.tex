@@ -1,0 +1,603 @@
+% HopperLabs Mathematics.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.04in,bottom=1.03in,headheight=19pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\usepackage{fontspec,unicode-math}
+\IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+  \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+  BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+}{\setmainfont{Latin Modern Roman}}
+\IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+  \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+}{\setsansfont{Latin Modern Sans}}
+\IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+\setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.045]
+}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{deep}{HTML}{006757}
+\definecolor{soft}{HTML}{E8F3EF}
+\definecolor{quiet}{HTML}{41596D}
+\definecolor{rust}{HTML}{923F24}
+\definecolor{ruleline}{HTML}{A5BDC0}
+\usepackage[unicode=true,bookmarks=true,colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={HopperLabs Mathematics},pdfsubject={Working preliminary manuscript},pdftitle={Matching losses in union-closed families}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\textbf{\color{deep}HopperLabs}\enspace\color{quiet}Mathematics  \quad / \quad D10}
+\fancyhead[R]{\small\sffamily\color{rust}Public draft \enspace\textperiodcentered\enspace Preliminary}
+\fancyfoot[L]{\small\sffamily\color{quiet}Matching losses}
+\fancyfoot[R]{\small\sffamily\color{quiet}21 December 2026 \enspace / \enspace\textbf{\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2.7pt}
+\setlength{\emergencystretch}{2.8em}\tolerance=1800
+\widowpenalty=9500\clubpenalty=9500\displaywidowpenalty=9500\raggedbottom
+\allowdisplaybreaks[2]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\eyebrow}[1]{\par\noindent{\sffamily\small\bfseries\color{deep}#1}\par\nobreak}
+\newcommand{\discoverytitle}[3]{%
+\pdfbookmark[0]{Matching losses in union-closed families}{paper}
+\eyebrow{EXTREMAL SET THEORY \quad / \quad WORKING PAPER}
+\vspace{6pt}
+{\raggedright\noindent\bfseries\fontsize{23}{28}\selectfont #1\par}
+\vspace{6pt}
+{\sffamily\small\noindent\color{quiet}#2\par}
+\vspace{1pt}
+{\sffamily\small\noindent\color{quiet}This paper was written with the help of AI systems. No person has checked the mathematics.\par}
+\vspace{1pt}
+\noindent\textcolor{ruleline}{\rule{\linewidth}{0.65pt}}\par\nobreak
+\noindent\textcolor{deep}{\sffamily\small\bfseries ABSTRACT}\enspace #3\par\medskip}
+\newcommand{\statusbox}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}\small#1\end{minipage}}\endgroup\par\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\small\emph{Status.} This is a working draft. It has not been refereed, and the priority of its results is open.}
+\AddToHook{env/thebibliography/begin}{\small\setlength{\parskip}{0pt}}
+
+\newsavebox{\discwide}
+\newenvironment{disctable}{%
+\begin{center}\small\setlength{\tabcolsep}{4.8pt}\renewcommand{\arraystretch}{1.16}\begin{lrbox}{\discwide}}{%
+\end{lrbox}\ifdim\wd\discwide>\linewidth\typeout{TABLE fitted \the\wd\discwide\space on line \the\inputlineno}\resizebox{\linewidth}{!}{\usebox{\discwide}}\else\usebox{\discwide}\fi\end{center}}
+\newcommand{\fitdisplay}[2]{%
+\begingroup\setbox0=\hbox{\small#2}\dimen0=\dimexpr\linewidth-2\wd0-6pt\relax
+\setbox2=\hbox{\ensuremath{\displaystyle #1}}%
+\par\addvspace{6pt}\noindent\makebox[\linewidth][c]{%
+\ifdim\wd2>\dimen0\typeout{FORMULA fitted \the\wd2\space on line \the\inputlineno}\resizebox{\dimen0}{!}{\box2}\else\box2\fi}%
+\ifdim\wd0>0pt\hspace*{-\wd0}\box0\fi\par\addvspace{6pt}\endgroup}
+\hypersetup{hypertexnames=false}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\color{ink}
+\discoverytitle{Matching losses in\\ union-closed families}{Finite witness and asymptotic proofs}{At an abundant point of a finite union-closed family, inject the sets omitting the point into sets containing it. How much must one pair shrink, or how many original elements must it lose, when both the point and injection are chosen optimally? A separating family of \(8{,}436\) members on \(23\) points forces a size decrease of at least one and the loss of at least five original points. Smaller families on \(22\) and \(23\) points force losses of six and seven. Among separating families on \(n\) points admitting an abundant point, the worst values of the two costs both equal \(n-\tfrac12\ell-\tfrac12\sqrt{\ell\ln\ell}+O(\sqrt{\ell/\ln\ell}\,\ln\ln\ell)\), where \(\ell=\log_2 n\).}
+
+\statusbox{An abundant point is assumed to exist. The family may have other points with insufficient frequency. Our paper D11, \emph{Matching when every point is abundant}, treats the case where every point is abundant. Our paper D12, \emph{A common failing rank in union-closed families}, studies the effect of choosing the point afresh at each rank.}
+
+\noindent{\small\emph{Numbering.} Equation and proof-step numbers are local to each main section.}\par
+
+\section{A finite obstruction to increasing injections}\label{sec:finite}
+On 23 points there is a separating union-closed family of 8,436 sets with the following three properties.
+
+\begin{itemize}
+\tightlist
+\item
+  Four choices of point \(x\) allow an injection from the sets omitting \(x\) to the sets containing it.
+\item
+  For each choice, every injection must decrease the size of at least one set. It must also discard at least five original points on at least one pair.
+\item
+  One injection for each choice attains both bounds simultaneously. Exactly one pair shrinks, by one, and every other pair strictly grows.
+\end{itemize}
+
+This answers the \href{https://gowers.wordpress.com/2016/02/22/func4-further-variants/}{strict-increase question discussed by Kalai and Gowers} in the negative under the definitions of Section~\ref{sec:basic}. It also defeats the weaker requirement that sizes never decrease. The example has \(D=1\) and \(L=5\).
+
+\textbf{An independent counterexample.} A negative answer to the strict-increase question was made public on 20 December 2026 in the GitHub collection \href{https://github.com/richcfno1/formal-math-studies/tree/main/studies/kalai-size-increasing-injection}{\emph{formal-math-studies}} of the author richcfno1 \cite{boards}. That union-closed family lives on the 36 cells of a six-by-six board. The six diagonal cells fail the counting condition for sets of size at least 30, and the other thirty cells are not abundant. The proof is formalized in Lean. The construction differs from ours. We make no claim of priority, and none of our examples is claimed to be smallest.
+
+\subsection{Construction}
+
+Let \(D_0=\{1,2,3,4\}\), \(A=\{1,2,3\}\) and \(B=\{1,2,4\}\). Use two further six-point sets \(Y,Z\) and seven markers \(W=\{c,w_1,\dots,w_6\}\), all disjoint from each other and the core \(D_0\).
+
+The lower layer consists of
+
+\begin{itemize}
+\tightlist
+\item
+  the empty set,
+\item
+  \(A\cup S\) for \(S\subseteq Y\), with a second version \(A\cup S\cup\{c\}\) whenever \(|S|\ge4\),
+\item
+  the corresponding sets with \(B,Z\) in place of \(A,Y\),
+\item
+  all \(D_0\cup S\) with \(S\subseteq Y\cup Z\cup\{c\}\).
+\end{itemize}
+
+Its size is \(1+2(64+22)+8192=8365\). It is closed under union, since the permission to include \(c\) persists when more tags are added and the two branches join into the last class.
+
+Every upper member includes \(Y\cup Z\). Its remaining choices of markers and core trace are given by the table. Here \(\mathcal P\) denotes a power set.
+
+\begin{disctable}\begin{tabular}{llr}\toprule
+{\sffamily\bfseries\color{deep}Markers included} & {\sffamily\bfseries\color{deep}Allowed core traces} & {\sffamily\bfseries\color{deep}Number}\\
+\midrule
+All & \(\mathcal P(D_0)\) & 16\\
+All except one of \(c,w_1,\ldots,w_4\) & \(\mathcal P(\{3,4\})\cup\{A,B,D_0\}\) & \(5\cdot7\)\\
+All except \(w_5\) & \(\mathcal P(A)\cup\{B,D_0\}\) & 10\\
+All except \(w_6\) & \(\mathcal P(B)\cup\{A,D_0\}\) & 10\\
+\bottomrule\end{tabular}\end{disctable}
+
+This gives 71 sets. Each allowed trace family is closed under unions and under adjoining \(A\) or \(B\). Two different missing markers yield all markers upon union. Adjoining a lower member either stays in the same marker class or fills the missing marker. This proves closure. The lower layer distinguishes the tags and \(c\) from each other and from the remaining markers. The full-marker class distinguishes all core points. Each marker can be omitted separately, and the lower layer contains the bare sets \(A\) and \(B\). These facts give separation.
+
+\textbf{Precedents.} The pattern of two triples occurs in \href{https://arxiv.org/pdf/1903.02317\#page=6}{Pulaj, Theorem 8 and Table 1} on which small subfamilies force an abundant point in their own union. \href{https://arxiv.org/pdf/1902.08765\#page=35}{Marić, Vučković and Živković, Appendix A.2} explicitly use repeated trace families on layers missing one marker and the full power set on the layer with every marker. We use that principle to create a frequency reversal across a size threshold.
+
+\subsection{One pair must cross}
+
+The frequencies of the four core points in the entire family are \(8399,8399,8313,8313\). A tag has frequency \(4215\), the marker \(c\) has frequency \(4204\), and every other marker has frequency at most \(64\). The halfway count is \(4218\). Exactly the four core points admit an injection.
+
+In the \textbf{upper layer alone}, every core point is present 35 times. For each choice there are 36 upper sources competing for only 35 upper targets. Every upper set has at least 18 points, and every lower set at most 17. A forced pair crossing to the lower layer loses at least five of the markers outside \(\{c\}\).
+
+\subsection{How to attain both optima}
+
+Fix the selected core point \(x\). Send the upper member with empty trace and missing marker \(w_1\) to \(D_0\cup Y\cup Z\cup\{c\}\). This pair goes from 18 to 17 and loses exactly five points. For full-marker upper sources, simply add \(x\). On the remaining upper members, order the sources and targets separately by trace size and pair by position. The numbers in order of trace sizes 0 through 4 are
+
+\begin{disctable}\begin{tabular}{lll}\toprule
+{\sffamily\bfseries\color{deep}Selected point} & {\sffamily\bfseries\color{deep}Remaining sources} & {\sffamily\bfseries\color{deep}Remaining targets}\\
+\midrule
+1 or 2 & \((6,14,7,0,0)\) & \((0,2,4,14,7)\)\\
+3 or 4 & \((6,10,4,7,0)\) & \((0,6,7,7,7)\)\\
+\bottomrule\end{tabular}\end{disctable}
+
+The table gives strict growth at every position. These pairs lose at most one marker and three core points. Send the empty set to \(A\) if \(x\in A\), otherwise to \(B\). Any other lower source lies on the opposite branch. Enlarge its core to \(D_0\) while retaining its tag and marker choices. Its image cannot be the previously used largest lower target because at least one tag group is absent.
+
+The program \texttt{check.mjs}, published beside this paper, enumerates the whole family. It verifies 116 generators against every member, proves they generate the entire family, checks all point pairs for separation, and constructs the four injections. This generator check includes the empty set. Closure under adjoining one generator at a time implies closure under every member. Its integer output, \texttt{checked.json}, also records the number of pairs at every loss, with a fixed tie-breaking order.
+
+\subsection{Why the order of the choices matters}
+
+For a single point \(x\) to allow strict growth it is necessary and sufficient for \textbf{every} integer \(r\) that
+
+\fitdisplay{|\{B:x\in B,\ |B|>r\}|\ge|\{A:x\notin A,\ |A|\ge r\}|.}{}
+
+Necessity follows by counting. For sufficiency pair by descending size, always using the largest available target. \href{https://gowers.wordpress.com/2016/02/13/func3-further-strengthenings-and-variants/}{The original discussion} also asks about letting \(x\) vary with \(r\). In this example point 1 works for \(0\le r\le16\) and a fixed tag works for \(17\le r\le23\), which the program checks directly. This example passes the test with a varying point. A simultaneous failure at every point requires a different construction, given in D12. In the weak nondecrease version, choosing a different point for each \(r\) amounts to testing abundance on the union-closed family of members of size at least \(r\).
+
+\subsection{Smaller families with larger losses}
+
+The same plan works with a larger core and fewer sets. Let \(D_0\) be a core, \(Y\) a set of tags numbered from 1, and \(w_1,\ldots,w_6\) six markers. The second family has one further point \(z\), the gate.
+
+The \textbf{lower layer} consists of the empty set, all \(D_0\cup S\) with \(S\subseteq Y\), and for each listed branch \(A\) with forbidden tags \(B\) all \(A\cup S\) with \(S\subseteq Y\setminus B\). Every member of the \textbf{upper layer} contains \(Y\), the gate if there is one, and at least five markers. With all markers present its core trace is arbitrary. With only \(w_j\) missing, the trace is a branch, or \(D_0\), or a member of \(\mathcal K_j\). We write \(1234\) for \(\{1,2,3,4\}\).
+
+\begin{disctable}\begin{tabular}{lll}\toprule
+ & {\sffamily\bfseries\color{deep}First family} & {\sffamily\bfseries\color{deep}Second family}\\
+\midrule
+Core, tags, gate & 5 points, 11 tags, no gate & 6 points, 10 tags, gate \(z\)\\
+Branches \(A\) with & \(1234\,(1,2,3,4)\),\ \ \(1235\,(5,6,7,8)\), & \(12345\,(1,2)\),\ \ \(12346\,(3,4)\),\ \ \(12356\,(5,6,7)\),\\
+forbidden tags \(B\) & \(1245\,(1,9,10,11)\) & \(12456\,(8,9,10)\),\ \ \(13456\,(5,6,7)\),\ \ \(23456\,(8,9,10)\)\\
+\(\mathcal K_1,\ \mathcal K_2\) & \(\mathcal P(1234),\ \mathcal P(1245)\) & \(\mathcal P(13456),\ \mathcal P(23456)\)\\
+\(\mathcal K_3,\ \mathcal K_4\) & \(\mathcal P(345),\ \mathcal P(345)\) & \(\mathcal P(1234),\ \mathcal P(1235)\)\\
+\(\mathcal K_5\) & \(\varnothing,3,5,25,35,235\) & \(\mathcal P(1246)\)\\
+\(\mathcal K_6\) & \(\varnothing,3,5,13,35,135\) & \(\mathcal P(1256)\)\\
+\midrule
+Points, lower, upper, total & \(22,\ 2433,\ 114,\ 2547\) & \(23,\ 2049,\ 232,\ 2281\)\\
+Abundant points & the 5 core points & the 6 core points\\
+Losses at each of them & \(D=1,\ L=6\) & \(D=1,\ L=7\)\\
+\bottomrule\end{tabular}\end{disctable}
+
+Closure under union follows as before. Two different branches join to \(D_0\), a branch keeps its forbidden tags out, and each \(\mathcal K_j\) is closed under union and becomes a branch or \(D_0\) when a branch is adjoined.
+
+The lower bounds for the losses are short. Every core point is absent from at least two more upper sets than contain it, 58 against 56 in the first family and at least 117 against at most 115 in the second. Every injection therefore sends at least two upper sets to lower targets. Upper sets have at least 16 points and lower sets at most 16, and \(D_0\cup Y\) is the only lower set with 16. So one of the two pairs shrinks and \(D\ge1\). That pair loses at least five markers, the gate if there is one, and at least one tag, because its target is not \(D_0\cup Y\) and no other lower set contains \(Y\). This gives \(L\ge6\) and \(L\ge7\).
+
+That these bounds are attained is a computation. The program \texttt{smaller.py}, also published beside this paper, builds both families from the table, checks union closure, separation and the abundant points, and finds at every abundant point one injection that attains both values. It also confirms by matching that no smaller value is possible. Deleting members by computer leads a little further, from a variant of the first family to a 22-point family of \(2{,}531\) sets with \(D=1\) and \(L=6\), and to a 23-point subfamily of the second family with \(2{,}253\) sets, \(D=1\) and \(L=7\). Both have the same abundant points as above. They are listed in \texttt{families.json} and pass the same program.
+
+
+\section{The two costs and their first-order bounds}\label{sec:basic}
+
+
+Let \(\mathcal F\) be a finite union-closed family with ground set \(\bigcup\mathcal F=[n]\). Write \(\mathcal F_x\) and \(\mathcal F_{\bar x}\) for the sets containing and omitting \(x\). An element is \textbf{abundant} if \(|\mathcal F_x|\ge|\mathcal F|/2\). Exactly for those elements there exists an injection \(\phi:\mathcal F_{\bar x}\longrightarrow\mathcal F_x\). Call a family \textbf{separating} if any two points differ in their membership in at least one set.
+
+For a family having at least one abundant element define
+
+\fitdisplay{L(\mathcal F)=
+ \min_{x,\phi}\ \max_{A\in\mathcal F_{\bar x}} |A\setminus\phi(A)| .}{}
+
+The minimum ranges over the injections above. The maximum on an empty source is zero. A low cost means that one can assign \textbf{distinct} destinations while retaining almost everything in each source. Also define \(D(\mathcal F)\) by replacing the cost with \(\max\{0, |A|-|\phi(A)|\}\). This is the largest unavoidable drop in cardinality, optimized over the same choices. Always \(D\le L\).
+
+\textbf{Theorem.} Take the maximum of either statistic over separating union-closed families on \(n\) points having at least one abundant element. As \(n\to\infty\), both maxima are
+
+\fitdisplay{n-\tfrac12\log_2 n+O\!\left(\sqrt{\log n\,\log\log n}\right).}{}
+
+\textbf{Sharper expansion.} Section~\ref{sec:second} determines the sign and coefficient of the correction inside this error term. The shorter argument below also proves a statement about every point of maximum frequency that the sharper proof does not address separately.
+
+\textbf{Stronger upper statement.} For \textbf{every} maximum-frequency point of a separating family one can pair \(\min\{|\mathcal F_x|,|\mathcal F_{\bar x}|\}\) distinct sources with equally many distinct targets within the same bound. This assertion needs no abundance hypothesis. When \(x\) is rare the pairing exhausts only the target side, so it does not decide Frankl\textquotesingle s conjecture.
+
+Thus even a matching allowed to replace elements freely may have to send a nearly full set to a tiny set. Our paper D11 treats the stronger requirement that \textbf{every} element be abundant. There the leading term of the maximum of \(L\) changes to \(n/2\) (D11, Section 1), and that of the maximum of \(D\) to \(2n/7\) (D11, Sections 2 and 3).
+
+\href{https://gowers.wordpress.com/2016/02/13/func3-further-strengthenings-and-variants/}{Gil Kalai\textquotesingle s containment question and Alec Edgington\textquotesingle s counterexample} concern \(L=0\). Edgington used the empty set and the cyclic intervals of lengths 2 through 5 on five points. Four sources containing a particular opposite pair have only three possible containing targets. \href{https://gowers.wordpress.com/2016/02/22/func4-further-variants/}{Kalai\textquotesingle s next question} asks for a strict increase in cardinality. The construction below excludes even nondecrease. A separate negative answer to the strict question, on 36 points and with a Lean proof, is in \cite{boards}. We have not established the priority of the statement about nondecrease or of these quantitative results.
+
+The small example of Section~\ref{sec:finite} separates the two orders of quantifiers in the public discussion. One point must work at every cardinality threshold for an injection to exist. Changing that point between thresholds can change the answer.
+
+\textbf{Boundary.} Frankl\textquotesingle s conjecture asks whether the required abundant element always exists. We assume that existence to define the two optima. The argument offers no proof of Frankl\textquotesingle s conjecture.
+
+The proof has three ingredients. A counting obstruction forces large sources and small destinations. A lower-tail form of Reimer\textquotesingle s average size theorem shows that very small sets are rare. An entropy argument shows that most of the information in a typical member lies on coordinates of nonnegligible frequency.
+
+\subsection{1. An injection that would suffice}
+
+Write \(M=|\mathcal F|\). Fix any maximum-frequency point \(x\) and write \(q=|\mathcal F_x|\). For an integer \(0<k<n/2\) write \(b\) for the number of members of size above \(n-k\), \(b_y\) and \(b_{\bar y}\) for the counts among these containing and omitting \(y\), and \(a_x\) for the number of targets containing \(x\) of size below \(k\).
+
+Suppose a pairing of the maximum possible cardinality \(\min(q,M-q)\) fails at loss at most \(n-k\). Then
+
+\fitdisplay{b_{\bar x}>q-a_x.}{(1)}
+
+Indeed, a target of size at least \(k\) works for any source, since at most \(n-k\) elements lie outside it. If there are enough such targets, assign them first to all sources of size above \(n-k\). Every remaining source can go anywhere. Match until the smaller side is exhausted.
+
+Choose \(X\) uniformly in \(\mathcal F_x\) and put \(p_y=\Pr(y\in X)\). For each \(y\), the members containing both points and the large members omitting \(x\) but containing \(y\) are disjoint. Therefore
+
+\fitdisplay{q p_y+b_{\bar x}-b_{\bar y}\le |\mathcal F_y|\le q,
+\qquad q p_y<b_{\bar y}+a_x.}{(2)}
+
+Also \((n-k)b\le\sum_y b_y\le nq\) by the maximum-frequency choice of \(x\). The point of (2) is that the \(b_{\bar y}\) have a small \textbf{sum}, whereas \(a_x\) is paid separately for each coordinate. Only the coordinates contributing significant information can afford that latter cost.
+
+\subsection{2. A size tail from the rising map}
+
+We give details to isolate what is needed from \href{https://doi.org/10.1017/S0963548302005230}{Reimer\textquotesingle s average size theorem}. Let \(A\) be uniform on any nonempty union-closed family of size \(M\) on an \(n\)-point set. Put \(s=\log_2 M>0\). Then
+
+\fitdisplay{\mathbb E|A|\ge s/2,\qquad
+\Pr(|A|\le s/2-d)\le e^{-d^2/(2s)}+2^{-d/2}\quad(d>0).}{(3)}
+
+Raise coordinates one at a time. At coordinate \(i\), replace a current set \(C\) by \(C\cup\{i\}\) if that set is absent, otherwise leave \(C\) fixed. Each step is injective and establishes upward closure in direction \(i\). A previously established upward direction \(j\) is retained. If a set moves, its \(j\)-enlargement was present and either moves too or already has its \(i\)-enlargement. If a set without \(i\) stays, its \(i\)-enlargement and the \(j\)-enlargement of that companion were present, so its \(j\)-enlargement stays. Sets containing \(i\) stay automatically. The final family is an upset. Write \(R(A)\) for the image of an original member.
+
+At every stage the current family is closed under union with any \textbf{original} member \(B\). Indeed, take \(C\) in the family just before a step. By induction \(C\cup B\) belongs to that same family. If the new image of \(C\) union \(B\) contains \(i\), it is the \(i\)-enlargement of \(C\cup B\) and is present after the step. Otherwise \(C\) had its \(i\)-companion before the step, hence so did \(C\cup B\). This proves the assertion by induction. Consequently \(B\subseteq R(A)\) implies \(B\subseteq A\). Otherwise at the step of adding the last missing point of \(B\) to the image of \(A\), the desired enlargement was already available by union with \(B\).
+
+The Boolean intervals \([A,R(A)]\) are therefore disjoint. For \(Z=|R(A)|-|A|\) we obtain \(\mathbb E 2^Z\le2^{n-s}\), whence \(\mathbb E Z\le n-s\) and \(\Pr(Z\ge n-s+d/2)\le2^{-d/2}\).
+
+Let \(Y\) be the complement of \(R(A)\), uniform on a downset of size \(M\). For \(z\ge1\) and \(p=\log_2(1+z)\), its generating function satisfies
+
+\fitdisplay{\sum_{Y\text{ in downset}} z^{|Y|}\le M^p.}{}
+
+Induct on the number of coordinates, splitting into sections of sizes \(u\ge v\). The inequality needed is \(u^p+zv^p\le(u+v)^p\). If \(v>0\), divide by \(v^p\) and use monotonicity of \((x+1)^p-x^p\) for \(x\ge1\). The empty section is immediate. Thus \(\mathbb E e^{\lambda |Y|}\le((1+e^\lambda)/2)^s\) for \(\lambda\ge0\). Differentiating at zero from the right gives \(\mathbb E|Y|\le s/2\). Using \(\cosh u\le e^{u^2/2}\) gives \(\Pr(|Y|\ge s/2+d/2)\le e^{-d^2/(2s)}\) by the exponential bound with \(\lambda=2d/s\). Now \(|A|=n-|Y|-Z\) gives both parts of (3). A one-member family satisfies the expectation bound directly.
+
+\subsection{3. Rare coordinates carry little information}
+
+Here is the entropy fact we will use. Let \(X\) be uniform on \textbf{any} nonempty union-closed family of size \(q\). For an integer \(m\ge2\) take \(\eta=1/(8m^3)\) and let \(U\) consist of coordinates having probability less than \(\eta\) in \(X\). Write \(X_U\) for the membership bits on \(U\). With entropy measured in bits,
+
+\fitdisplay{H(X_U)\le \frac8m\log_2 q,\qquad
+\mathbb E |X\setminus U|\ge(1/2-4/m)\log_2 q .}{(4)}
+
+This uses the union-entropy idea of \href{https://arxiv.org/abs/2211.09055}{Gilmer}. Take \(m\) independent copies and form their union. Its entropy is at most \(\log_2 q\). Reveal just the coordinates in \(U\) in a fixed order. At a coordinate condition on the preceding bits of \textbf{all copies}, which give at least as much information as the preceding bits of the union. The conditional probabilities \(p_i\) for the current bit in the copies are independent identically distributed random variables before the conditioning data are fixed. Each has mean below \(\eta\). The conditional entropy of the union bit at those data is
+
+\fitdisplay{h\left(1-\prod_{i=1}^m(1-p_i)\right),}{}
+
+where \(h\) denotes binary entropy.
+
+Put \(\delta=1/(4m^2)\). When all \(p_i\le\delta\), let \(S=\sum_i p_i\le 1/(4m)\) and \(w=1-\prod_i(1-p_i)\). Then \((1-m\delta)S\le w\le S\). For \(S>0\),
+
+\fitdisplay{h(w)\ge (1-m\delta)S\log_2(1/S),\qquad
+\sum_i h(p_i)\le S\log_2(em/S).}{}
+
+The second bound follows by concavity and \(h(u)\le u\log_2(e/u)\). Since \(em\le 1/S\) and \(1-m\delta\ge1/2\), the first expression is at least a quarter of the second. The case \(S=0\) is automatic. When exactly one value \(p_j\) exceeds \(\delta\), concavity gives \(h(w)\ge(1-m\delta)h(p_j)\) by conditioning on whether some other bit equals one.
+
+In all cases we therefore retain at least a quarter of each \(h(p_i)\) whenever \textbf{all the other} values are small. That event is independent of \(p_i\) and has probability at least \(1-(m-1)\eta/\delta\ge1/2\). Taking expectations and summing the chain rule gives \(\log_2 q\ge(m/8)H(X_U)\). Conditioning on the entire pattern \(X_U\) leaves a uniform union-closed family on the remaining coordinates. Apply the expectation part of (3) to every such fiber. Averaging gives \(\mathbb E|X\setminus U|\ge\frac12 H(X_{U^c}\mid X_U)\), proving (4).
+
+\textbf{Relationship to earlier entropy results.} There is also a shorter deduction of a stronger rare-bit bound from \href{https://arxiv.org/pdf/2211.11504\#page=1}{Sawin, Theorem 2}. Start with marginal upper bound \(u_0=\eta\le1/4\). Repeatedly take the union of two independent copies, replacing \(u\) by \(2u-u^2\). Stop on first reaching \(1/4\). The final bound is at most \(7/16\). At each previous step Sawin\textquotesingle s entropy multiplier is \(h(2u-u^2)/h(u)\). These telescope to at least \(h(1/4)/h(\eta)\). With at most \(q\) outcomes at the last step, the original projected entropy is at most \(h(\eta)\log_2 q/h(1/4)\). We included the elementary argument above to make the required estimate self-contained.
+
+\subsection{4. Completing the upper bound}
+
+Separation gives \(M\ge n\). To see this, order the points by nondecreasing frequency. For each \(i<n\), the union of all members omitting \(i\) contains every later point. Indeed, separation and the frequency order give a member containing each such point and omitting \(i\). These \(n-1\) different unions, together with the full ground set, give the bound.
+
+First, \(q\) is at least a fixed fraction of \(M\) even if abundance is unknown. Apply (4) to the full family with \(m=16\). If all coordinates had probability below \(1/(8\cdot16^3)\), they would carry all \(\log_2 M\) bits, contradicting the first inequality of (4) for \(M>1\). Hence \(s=\log_2 q\ge\log_2 n-O(1)\). Of course \(s\le n\).
+
+Put \(\ell=\log_2 n\) and take
+
+\fitdisplay{k=\left\lfloor \ell/2-5\sqrt{\ell\ln\ell}\right\rfloor .}{}
+
+This is positive for large \(n\), and \(k\le s/2-4\sqrt{s\ln s}\) by eventual monotonicity of the right side as a function of \(s\). Apply (3) directly to the union-closed subfamily \(\mathcal F_x\). We get \(a_x/q=O(s^{-8})\). Suppose a pairing fails. Use (4) on \(\mathcal F_x\) with \(m=\lceil\sqrt{s}\rceil\). By (2), summing over the high-probability coordinates \(y\notin U\),
+
+\fitdisplay{(q-a_x/\eta)\sum_{y\notin U}p_y
+ \le\sum_{y\notin U} b_{\bar y}
+ \le kb .}{}
+
+The first inequality uses \(|U^c|\le(\sum_{y\notin U}p_y)/\eta\). The denominator is at least \(q(1-O(s^{-13/2}))\). With \(b\le nq/(n-k)\), the expected number of high-probability coordinates is at most \(k(1+O(k/n+s^{-13/2}))=k+o(1)\). By (4) the expectation is at least \(s/2-O(\sqrt{s})\). This exceeds \(k+o(1)\) for large \(n\), a contradiction. For a family with an abundant point this pairs every source, proving the claimed upper estimate on \(L\) and hence on \(D\).
+
+\subsection{5. A separating family that forces the drop}
+
+We give the construction for \textbf{every} sufficiently large \(n\). All sets below are ordinary subsets of a labelled ground set. Write
+
+\fitdisplay{m=2\lceil\log_2\log_2 n\rceil,\quad
+p=1+\lceil\log_2(17^m(n+1))\rceil,\quad
+t=n-6m-p .}{}
+
+Use \(m\) disjoint main triples \(A_i\), each with a disjoint auxiliary triple \(W_i\), a tag set \(Y\) of size \(p\) and a final set \(V\) of \(t\) points. Pair the three positions of \(W_i\) with those of \(A_i\). We have \(p=\log_2 n+O(\log\log n)\) and \(\binom m{m/2}\ge2^m/(m+1)\ge p\) for large \(n\).
+
+\subsubsection{The lower layer}
+
+Assign each tag \(y\) its own distinct subset \(S_y\subseteq[m]\) of size \(m/2\). Let \(\mathcal F_0\) contain the empty set and the following sets.
+
+\begin{itemize}
+\tightlist
+\item
+  Take a support \(S\subseteq[m]\) of size at least \(m/2\) and include \textbf{all} points of each \(A_i\) with \(i\in S\).
+\item
+  Add an arbitrary subset of \(Y\), with the sole restriction that when \(S=S_y\) the tag \(y\) is forbidden.
+\item
+  Include no auxiliary or final points.
+\end{itemize}
+
+Two distinct supports at the bottom nonempty level have a union of larger size, and the tag restriction is preserved on equal supports. The layer is union-closed.
+
+\subsubsection{The upper layer}
+
+For each \(i\) take a 17-member family \(\mathcal J_i\) on \(A_i\cup W_i\).
+
+\begin{itemize}
+\tightlist
+\item
+  With all of \(W_i\) present, take any subset of \(A_i\), giving eight choices.
+\item
+  With just the \(j\)th point of \(W_i\) missing, take the empty subset of \(A_i\), its \(j\)th singleton, or the whole triple. This gives nine choices in total.
+\end{itemize}
+
+This is related to the standard rare-core witness in \href{https://www.uni-ulm.de/fileadmin/website_uni_ulm/mawi.inst.081/Henning/UCSurvey.pdf\#page=15}{Bruhn and Schaudt\textquotesingle s survey, page 15}, following \href{https://doi.org/10.1016/0097-3165\%2892\%2990068-6}{Poonen}. The distinct missing-marker layers and full power set also occur in \href{https://arxiv.org/pdf/1902.08765\#page=35}{Marić, Vučković and Živković, Appendix A.2}. The use here is to place a simultaneous frequency reversal above a large rank gap.
+
+This family is union-closed, remains inside itself upon adjoining \(A_i\), and each point of \(A_i\) occurs in exactly eight choices. The second layer \(\mathcal F_1\) consists of all of \(Y\), independent choices from the \(\mathcal J_i\), and all of \(V\) or \(V\) with just one point missing. Thus
+
+\fitdisplay{|\mathcal F_1|=17^m(t+1)=B.}{}
+
+This layer is union-closed. A union with a lower-layer set only fills some of the main triples, so the union of the two layers \(\mathcal F=\mathcal F_0\cup\mathcal F_1\) is also union-closed.
+
+The labels are separated. In the lower layer the supports at size \(m/2\) distinguish different main triples. The full support permits arbitrary tags. Main points within the same triple are separated by the eight unconstrained choices in the upper layer. Its auxiliary and final points are each individually omissible with the others of those types present. These points never occur in the lower layer, which already contains every main point and tag somewhere.
+
+\subsubsection{\texorpdfstring{Which choices of \(x\) admit an injection?}{Which choices of x admit an injection?}}
+
+Measure each frequency by occurrences minus omissions. In \(\mathcal F_0\) every tag has surplus \(-1-2^{p-1}\) from the empty set and its one forbidden support. Since \(2^{p-1}\ge17^m(n+1)> B\), no tag becomes abundant in the full family. No auxiliary or final point is abundant either, since \(|\mathcal F_0|>B\).
+
+For a main point, the contribution from supports of size greater than \(m/2\) is \(\binom{m-1}{m/2}2^p\) by telescoping the counts with and without its index. The balanced middle layer could lose at most \(\binom{m-1}{m/2}2^{p-1}\) from halving the choices at some supports. The empty set contributes \(-1\). This lower bound on the resulting surplus exceeds \(B\) for large \(n\). Thus \textbf{only the main points are abundant}, and all of them are.
+
+\subsubsection{Why a large source needs a small destination}
+
+For each main point there are \(9\cdot17^{m-1}(t+1)\) upper-layer sources and only \(8\cdot17^{m-1}(t+1)\) upper-layer targets. Every injection must send at least
+
+\fitdisplay{d=17^{m-1}(t+1)\ \ge\ 2^p/136}{}
+
+distinct sources to the lower layer for large \(n\). Here \(2^p\le4\cdot17^m(n+1)\) and \(t+1\ge(n+1)/2\).
+
+The number of lower-layer sets omitting fewer than \(p/2-\sqrt{pm}\) tags is at most \(2^{m+p}\exp(-2m)=o(d)\) by the binomial tail estimate. There are at most \(2^m\) possible supports per tag pattern. Thus at least one forced lower-layer target contains at most \(p/2+\sqrt{pm}\) tags. It has size at most \(3m+p/2+\sqrt{pm}\). Its source has size at least \(t-1+p+2m=n-4m-1\), since each auxiliary triple contributes at least two points. The cardinality drops by at least
+
+\fitdisplay{n-p/2-\sqrt{pm}-7m-1
+=n-\tfrac12\log_2 n-O\!\left(\sqrt{\log n\,\log\log n}\right).}{}
+
+This proves the lower estimate for \(D\), hence also for \(L\). In fact at least \((1-o(1))d\) upper-layer sources must incur this drop for each injection.
+
+\subsection{6. Where a tempting shortcut fails}
+
+An early attempt tried to infer that a fixed positive proportion of \textbf{all} members must be small if every matching fails. Comparing the total counts can bound the number of middle-sized sets \textbf{omitting} the chosen point by the number of small sets. It provides no such bound for middle-sized sets containing it. The proof above uses the maximum-frequency choice, then bounds the information in the low-frequency coordinates of that point\textquotesingle s subfamily and uses the rising map on conditional families. An average-size assertion on the original family alone would miss the difficulty.
+
+The program \texttt{check.mjs} checks the 17-member building block and the 23-point family of Section~\ref{sec:finite}, which is a smaller explicit variant with strict cardinality loss. The proof of the growing result is the argument above. The estimates are not extrapolations of a finite search.
+
+
+\section{The second term and the error estimate}\label{sec:second}
+Use \(D_n,L_n\) for the extreme values of the two matching costs in Section~\ref{sec:basic}. The maximum is over separating union-closed families on \([n]\) with at least one abundant point. Inside each cost we minimize over the eligible points and all injections. Put \(\ell=\log_2 n\) and \(w(s)=\sqrt{s\ln s}\), where \(\ln\) is natural.
+
+\textbf{Theorem.} Both costs have the same first two corrections to \(n\). \fitdisplay{Q_n = n-\tfrac12\ell-\tfrac12 w(\ell)
+ +O\!\left(\sqrt{\ell/\ln\ell}\,\ln\ln\ell\right),
+ \qquad Q_n\in\{D_n,L_n\}.}{(1)} For clarity, each sequence separately has the asymptotic expansion on the right. This does not assert equality for fixed \(n\). We prove the upper bound with any fixed \(0<c<1/2\) in place of the coefficient \(1/2\) of \(w(\ell)\), and exhibit a construction reaching that coefficient asymptotically. The last step tracks the smaller remainder. The upper bound uses simultaneous failure at \textbf{all} abundant points. The earlier estimate for \textbf{every} maximum-frequency point separately, even if none is abundant, has a different quantifier.
+
+The proof keeps the complete rectangular obstruction furnished by Hall\textquotesingle s theorem. If it contains many small targets close to Reimer\textquotesingle s size threshold, most of their information can be concentrated on an almost minimal set of points. Many huge sources then force an excess of incidences on that set. Too many of its coordinates would each need a large supply of sets omitting them.
+
+\subsection{1. A cut and its two possible sizes}
+
+Let \(M=|\mathcal F|\), \(d=\log_2 M\ge \ell\), and \(k=\lfloor\ell/2+cw(\ell)\rfloor\). The lower bound on \(d\) uses separation. Suppose no abundant \(x\) has an injection with loss at most \(n-k\). The cheap edges join sources \(A\) omitting \(x\) to targets \(B\) containing \(x\) whenever \(|A\setminus B|\le n-k\). Write \(q_x=|\mathcal F_x|\). By Hall\textquotesingle s theorem, for each abundant \(x\) there are nonempty classes of sources \(S_x\) and targets \(T_x\) such that
+
+\fitdisplay{|S_x|+|T_x|>q_x,\qquad
+ |A^c\cup B|<k\quad(A\in S_x,\ B\in T_x).}{(2)}
+
+Take a deficient source class and the complement of its cheap neighborhood. The union of the omissions and the target in (2) is essential.
+
+\textbf{Many targets.} If \(|T_x|\ge Md^{-10}\), every \(A\in S_x\) omits fewer than \(14w(d)\) points. Fix \(E=A^c\) of size \(e<k\) and partition the family by trace on \(E\). The fibers smaller than \(M2^{-e}d^{-12}\) contain at most \(Md^{-12}\) members in total. Every other fiber, restricted to points outside \(E\), is union-closed with logarithmic size \(s\ge d-e-12\log_2 d\). A member of \(T_x\) in any fiber has outside size less than \(k-e\). If \(e\ge14w(d)\), this is at least \(6w(d)\) below \(s/2\) for large \(d\), using \(k\le d/2+cw(d)\). The lower tail in equation (3) of Section~\ref{sec:basic} bounds the surviving proportion in each such fiber by \(O(d^{-18})\) since \(s\le d\). This contradicts the size of \(T_x\).
+
+\textbf{A maximum-frequency point has many targets.} Choose such a point \(x\), which is abundant by hypothesis. Write \(q=q_x\), \(S=S_x\), \(T=T_x\). Suppose \(|T|<Md^{-10}\). Choose \(B\in T\) of greatest size \(r\). For \(X\) uniform on \(\mathcal F_x\) put \(p_y=\Pr(y\in X)\), and let \(e_y\) count the members of \(S\) omitting \(y\). The two disjoint populations containing \(y\), inside \(\mathcal F_x\) and inside \(S\), give \fitdisplay{q p_y+|S|-e_y\le q,\qquad q p_y< |T|+e_y.}{}
+
+Put \(m=\lceil d\rceil\), \(\eta=1/(8m^3)\) and \(U=\{y:p_y<\eta\}\). The projected entropy estimate, equation (4) of Section~\ref{sec:basic}, gives \(H(X[U])\le 8\). Conditioning on \(U\cup B\) costs at most \(8+r\) bits. Apply Reimer\textquotesingle s average bound to the union-closed conditional fibers. On the other hand, each member of \(S\) omits fewer than \(k-r\) points outside \(B\). Summing the incidence bound over the coordinates outside \(U\cup B\) gives
+
+\fitdisplay{\frac{\log_2q-8-r}{2}
+ \le \mathbb E|X\setminus(U\cup B)|
+ \le \frac{(k-r)|S|}{q-|T|/\eta}
+ \le k-r+o(1).}{(3)}
+
+Here \(|S|\le M-q\le q\) and \(|T|/(\eta q)=O(d^{-7})\). Consequently \(r\le2k-d+O(1)=O(w(\ell))\) and \(d\le2k+O(1)\). All members of \(T\) have size at most \(r\). The same lower tail in \(\mathcal F_x\) now gives \(|T|/q\le e^{-\Omega(d)}\).
+
+Union with \(B\) takes \(S\) to targets of size greater than \(n-k\) with multiplicity at most \(2^r\). These targets contain \(x\), so none belongs to \(S\). All sources in \(S\) are themselves that large. If \(b\) counts all members larger than \(n-k\), summing incidences gives
+
+\fitdisplay{|S|(1+2^{-r})\le b \le nq/(n-k).}{}
+
+This is impossible, since \(|S|>q-|T|\) and \(2^{-r}\) dominates \(e^{-\Omega(d)}+k/n\) as \(d\ge\ell\to\infty\). We have proved that for a maximum-frequency point \(|T|\ge Md^{-10}\).
+
+\subsection{2. A concentration lemma for small sets}
+
+\textbf{Lemma.} Suppose \(\mathcal T\subseteq\mathcal F\) has at least \(Md^{-10}\) members, each of size at most \(d/2+O(w(d))\). Put \(E=w(d)=\sqrt{d\ln d}\). There is a set \(J\) with \(|J|\le d+O(E)\) such that a class \(\mathcal A\subseteq\mathcal T\) supported entirely inside \(J\) has \fitdisplay{\log_2|\mathcal A|\ge d-O(E\log d).}{(4)}
+
+Here and below the entropy of a set-valued variable is the Shannon entropy of its indicator vector, in bits. Write \(R(A)\) for the rising image in the \textbf{whole} family, and \(Y=[n]\setminus R(A)\). As \(A\) ranges over \(\mathcal F\), \(Y\) ranges bijectively over a downset \(\mathcal D\) of size \(M\). The intervals \([A,R(A)]\) are pairwise disjoint. These facts and the upper tail for \(|Y|\) are proved in step 2 of Section~\ref{sec:basic}.
+
+Discard from \(\mathcal T\) all \(A\) with \(|Y|>d/2+4w(d)\). The bound \(\Pr_{\mathcal D}(|Y|>d/2+t)\le\exp(-2t^2/d)\) removes at most \(Md^{-32}\) sets. Denote the remaining class by \(\mathcal T_0\) and take \(A\) uniform on it. Then
+
+\fitdisplay{H(Y)=\log_2|\mathcal T_0|=d-O(\log d),\qquad
+ \mathbb E(|A|+|Y|)\ge H(Y),\qquad
+ \mathbb E|Y|\ge d/2-O(w(d)).}{(5)}
+
+The middle inequality follows by averaging the disjoint interval volumes \(2^{n-|A|-|Y|}\) and Jensen\textquotesingle s inequality. Also \(|Y|\le d\) for every downset member, since all its subsets are present.
+
+\subsubsection{Conditional probabilities in an arbitrary order}
+
+Fix any order of the coordinates. At the \(i\)th position let \(p_i\) be the conditional probability of a one in \(Y\), given its actual prefix, and \(q_i\) that probability at the same prefix under uniform \(\mathcal D\). Downward closure gives \(q_i\le1/2\). The relative entropy chain rule gives
+
+\fitdisplay{\sum_i\mathbb E D_{\rm KL}(\operatorname{Bern}(p_i)\Vert \operatorname{Bern}(q_i))
+ =\log_2(M/|\mathcal T_0|)=O(\log d).}{}
+
+The elementary bound \(D_{\rm KL}(p\Vert q)\ge2(p-q)^2/\ln2\) follows by the second derivative in \(p\). The expected number of \(p_i>1/2\) is at most \(2\mathbb E|Y|\le2d\). Cauchy--Schwarz gives \(\sum_i\mathbb E(p_i-1/2)_+=O(w(d))\).
+
+For the binary entropy \(h\) define \(b(p)=h(p)\) on \([0,1/4]\) and \(b(p)=|p-1/2|\) on \((1/4,1]\). We have, uniformly in the order,
+
+\fitdisplay{\sum_i\mathbb E b(p_i)=O(w(d)).}{(6)}
+
+Indeed \(\sum_i\mathbb E(h(p_i)-2p_i)=H(Y)-2\mathbb E|Y|\le O(w(d))\) by (5). For \(p\le1/4\), \(h(p)-2p\ge h(p)/3\) by concavity and \(h(1/4)>3/4\). Between \(1/4\) and \(1/2\) the secant gives \(h(p)-2p\ge1/2-p\). Above \(1/2\), \(h(p)-2p\ge-4(p-1/2)\). The preceding positive-part estimate now proves (6).
+
+\subsubsection{Two copies with partially shared information}
+
+Fix the rising map and its coordinate order once and for all. We use a fresh random order, independent of \(Y\), only to choose a partition of the coordinates. For any fixed partition \(P,Q\), write \(U=Y[P]\) and \(V=Y[Q]\). Expose \(P\) first in (6), and then use a different order exposing \(Q\) first. As \(h(p)\le2p+2b(p)\), we have \fitdisplay{H(U)\le2\mathbb E|U|+O(E),\qquad H(V)\le2\mathbb E|V|+O(E).}{} Consequently \(I(U;V)=H(U)+H(V)-H(Y)=O(E)\) by (5) and the upper bound on \(|Y|\) after trimming.
+
+Choose \(P\) as the prefix of a uniform random order, of independent uniform length between \(\lceil n/3\rceil\) and \(\lfloor 2n/3\rfloor\). The expected penalty \(b\) at the next bit is \(O(E/n)\) by averaging (6). Given the prefix positions and their pattern, the next position is uniform on \(Q\). Hence the expected sum of \(b\) over the conditional one-bit marginals of \(V\) given \(U\) is \(O(E)\). The partition law is symmetric, so the reverse sum has the same bound. Fix a partition with the sum of these two \textbf{expected} penalties \(O(E)\).
+
+For a pattern \(u\), let \(K_Q(u)\) be the positions in \(Q\) with conditional probability of a one, given \(U=u\), greater than \(1/4\). Define \(K_P(v)\) in the other direction. The total entropy of the outside bits \(V[Q\setminus K_Q(U)]\) conditional on \(U\) is \(O(E)\) by subadditivity and the small-marginal branch of \(b\). The reverse statement holds too. In addition, \fitdisplay{\mathbb E|K_Q(U)|\le 2\mathbb E|V|+O(E),\qquad
+ \mathbb E|K_P(V)|\le 2\mathbb E|U|+O(E).}{} These bounds follow by summing \(1/2\le p+|p-1/2|\) for the marginals above \(1/4\).
+
+Simply revealing \(U,V\) to choose the two sets would reveal everything. Instead, conditional on the actual pair \((U,V)\), independently sample \(U'\) from the law of \(U\) given \(V\), and \(V'\) from the law of \(V\) given \(U\). Thus \((U',V)\) and \((U,V')\) each have the original joint law. Conditional independence gives
+
+\fitdisplay{I(Y;U',V')\le I(Y;U')+I(Y;V')=2I(U;V)=O(E).}{}
+
+The inequality follows by subadditivity for the unconditional entropies and additivity conditional on \(Y\). For example \(U'\) depends on \(Y\) only through \(V\), so \(I(Y;U')=I(V;U')=I(V;U)\).
+
+Set \(K=K_Q(U')\cup K_P(V')\). Reveal the auxiliary data \(Z=(U',V',Y[K^c])\), with the last bit vector indexed by its known positions. The last part costs only \(O(E)\) additional conditional entropy by the two joint laws and the outside-bit bounds above. Thus \(H(Y\mid Z)\ge d-O(E)\), whereas \(\mathbb E|K|\le d+O(E)\). At every value \(z\) of \(Z\), the conditional entropy \(H_z=H(Y\mid Z=z)\) is at most both \(d\) and \(|K(z)|\). The two nonnegative quantities \(d-H_z\) and \(|K(z)|-H_z\) have sum of expectation \(O(E)\). Fix a value \(z\) where both are \(O(E)\). This fixes a set \(K\) of size at most \(d+O(E)\) and the entire pattern of \(Y\) outside it. At least \(2^{d-O(E)}\) different values of \(Y\) have that pattern, by the conditional entropy lower bound. Uniformity after conditioning on \(Z\) is unnecessary.
+
+\subsubsection{Returning from the rising images}
+
+Let \(\mathcal T_1\) consist of all members of \(\mathcal T_0\) having this exterior pattern of \(Y\). The intervals \fitdisplay{[A\cap K,\ K\setminus Y]\quad(A\in\mathcal T_1)}{} are disjoint in the smaller cube. A common point of two would extend to their original intervals by taking their identical upper endpoint outside \(K\). With \(A\) now uniform on \(\mathcal T_1\), the volume argument of (5) gives
+
+\fitdisplay{\mathbb E|A\cap K|\ge\log_2|\mathcal T_1|-\mathbb E|Y\cap K|
+ \ge d/2-O(E).}{}
+
+Consequently \(s=\mathbb E|A\setminus K|=O(E)\). It matters that the \textbf{intervals} survive the restriction. Distinct traces alone would give a weaker estimate.
+
+To control the entropy of the exterior, let \(W_1,\ldots,W_m\) be independent copies of \(A\setminus K\), and \(W\) their union. The union is a projection of a member of \(\mathcal F\), so \(H(W)\le d\). Conditional on \(W\), each \(W_i\) is a subset of it. By concavity of binary entropy,
+
+\fitdisplay{m H(W_1)\le d+\sum_i H(W_i\mid W)
+ \le d+m\,\mathbb E|W|\, h(s/\mathbb E|W|)
+ \le d+m s\log_2(em).}{}
+
+The middle expression uses the mean number of occupied coordinates over all conditional subsets, weighting by their available lengths. The final step uses \(\mathbb E|W|\le ms\). The case \(s=0\) is immediate. Taking \(m=\lceil d\rceil\) gives \(H(A\setminus K)=O(E\log d)\). By averaging size divided by \(E\) plus negative log probability divided by \(E\log d\), fix an exterior pattern of size \(O(E)\) and negative log probability \(O(E\log d)\). Adjoining that pattern to \(K\) gives the required \(J\), and the corresponding subfamily gives (4).
+
+\subsection{3. A lower bound on every source class}
+
+Here we need the other side of a size distribution. Very many unusually small sets are impossible by the earlier tail bound. We now need a minimum number of sets \textbf{above} a threshold slightly larger than half the logarithmic size.
+
+A downset of size \(Q\) contains at least as many sets of size at most \(r\) as the binary initial segment of length \(Q\), consisting of the bit vectors for integers from 0 through \(Q-1\). We include the verification. Write \(W_j(a)\) for the number of integers in \([0,a)\) having at least \(j\) ones, for any integer \(j\). Then for \(a\ge b\ge0\),
+
+\fitdisplay{W_j(a+b)\ge W_j(a)+W_{j-1}(b).}{(7)}
+
+Use strong induction on \(a+b\) simultaneously for all \(j\). In particular \(W_j\) is superadditive at smaller totals. The case \(b=0\) is immediate. Write \(a=P+u\) with \(P=2^m\) and \(0\le u<P\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(u+b\le P\), the difference on adding \(b\) is \(W_{j-1}(u+b)-W_{j-1}(u)\), so superadditivity suffices.
+\item
+  If \(b=P+v\ge P\) then \(v\le u\). Splitting at \(P\) and \(2P\) reduces (7) to \(W_{j-1}(u+v)\ge W_{j-1}(u)+W_{j-2}(v)\).
+\item
+  Otherwise \(b<P<u+b\). Put \(a'=P-u\), \(t=b-a'\). The difference on adding \(b\) is \(W_{j-1}(P)-W_{j-1}(P-a')+W_{j-1}(t)\). The last \(a'\) positions in \([0,P)\) have at least as many strings of weight \(\ge j-1\) as \([t,t+a')\). To see this, reflect by \(z\mapsto P-1-z\), which sends weight \(s\) to \(m-s\). The initial interval of length \(a'\) minimizes the count of weights at least \(m-j+2\) by smaller-total superadditivity. This proves the comparison and (7).
+\end{itemize}
+
+Split a downset by its last coordinate into sections of sizes \(a\ge b\). By induction on dimension its count of sets of size at least \(j\) is at most \(W_j(a)+W_{j-1}(b)\le W_j(a+b)\). Taking complements of the size events proves the asserted lower count.
+
+Choose constants \fitdisplay{2c^2<2c_1^2<\theta<1/2,\qquad c_1>c.}{} For any abundant \(y\), put \(u=\lfloor\log_2 q_y\rfloor\ge d-2\). Apply the downset count to the complementary rising images of the subfamily \(\mathcal F_y\). Its initial segment contains a full \(u\)-cube of mass at least half. The rising displacement \(Z=|R(X)|-|X|\) for uniform \(X\in\mathcal F_y\) satisfies \fitdisplay{\Pr(Z>n-\log_2 q_y+2\log_2 d)\le d^{-2}}{} by the interval-volume bound. With \(Y=[n]\setminus R(X)\), the identity \(|X|=n-|Y|-Z\) gives
+
+\fitdisplay{\Pr(|X|\ge k)
+ \ \ge\ \tfrac12\Pr\big(\operatorname{Bin}(u,1/2)\le u/2-c_1w(u)\big)-d^{-2}
+ \ \ge\ d^{-\theta}}{(8)}
+
+for large \(d\). Indeed \(u/2+c_1w(u)-2\log_2d\ge k\) since \(u\ge\ell-2\), \(u\ge d-2\) and \(c_1>c\). For the last inequality, sum \(\lfloor\sqrt{u/\ln u}\rfloor\) consecutive binomial probabilities immediately below the cutoff. Stirling\textquotesingle s estimate gives each mass \(u^{-1/2-2c_1^2+o(1)}\) uniformly there. This follows by expanding the natural-log binary entropy at \(1/2\) with quadratic coefficient \(-2\) and bounded fourth-order remainder. The sum is at least \(u^{-2c_1^2+o(1)}\). The constant slack in \(\theta\) absorbs the factors and the displacement error.
+
+These targets are all outside \(T_y\) by (2). Consequently, \textbf{for every abundant point}, \fitdisplay{|S_y|>q_y-|T_y|\ge \tfrac12 M d^{-\theta}.}{(9)}
+
+\subsection{4. An inequality for families stable under union}
+
+The next lemma turns the existence of a dense collection of patterns into a bound valid in \textbf{every} exterior fiber.
+
+\textbf{Lemma.} Let \(\mathcal G\) be a nonempty union-closed family on a set of \(r\) coordinates. Let \(\mathcal A\) be a nonempty class of patterns such that \(B\cup A\in\mathcal G\) whenever \(B\in\mathcal G\), \(A\in\mathcal A\). Write \(\uparrow\mathcal G\) for all supersets of members of \(\mathcal G\) in this cube. Then \fitdisplay{\frac{|\uparrow\mathcal G|}{|\mathcal G|}
+ \ \le\ \frac{2^r}{|\mathcal A|}.}{(10)}
+
+\textbf{Precedent and short derivation.} This density inequality follows from \href{https://arxiv.org/pdf/1208.5371\#page=6}{Rodaro, Theorem 1 and Corollary 1} and positive correlation of increasing events in a product space. Put \(\mathcal H=\langle\mathcal A,\mathcal G,\varnothing\rangle\) under union. It contains \(\mathcal G\) as an upward-closed subfamily relative to \(\mathcal H\). The rising map in \(\mathcal H\) sends \(\mathcal G\) bijectively onto \(R(\mathcal H)\cap\uparrow\mathcal G\), by the original-member property proved in step 2 of Section~\ref{sec:basic}. Both intersected families are upsets. Positive correlation gives \(|\mathcal G|\ge|\mathcal H|\,|\uparrow\mathcal G|/2^r\). \href{https://arxiv.org/pdf/1208.5371\#page=20}{Rodaro, Theorem 3} also uses the interval-volume estimate localized to an upward closure. We include two further derivations to make clear exactly what stability must supply.
+
+\textbf{Proof by preimage counts.} Let \(\mathcal H\) be generated under union by \(\mathcal G,\mathcal A\) and the empty set. The stability persists for all \(H\in\mathcal H\) by adjoining one generator at a time. Thus any \(\mathcal H\) member containing a \(\mathcal G\) member belongs to \(\mathcal G\). For \(Z\) a uniform subset of the \(r\) coordinates, let \(C(Z)\) be the union of all members of \(\mathcal H\) inside \(Z\). This is the largest such member. Write \(w(H)\) for its number of preimages at \(H\in\mathcal H\).
+
+If \(H\subseteq H'\) are in \(\mathcal H\), then \(w(H)\ge w(H')\). Indeed \(Z'\) over \(H'\) maps injectively to \(H\cup(Z'\setminus H')\) over \(H\). The latter is contained in \(Z'\), so its largest member is contained in \(H'\) and therefore in \(H\). One recovers \(Z'\) by adjoining \(H'\).
+
+Both \(1/w(C(Z))\) and \(\mathbf1_{\{C(Z)\in\mathcal G\}}\) are increasing functions of \(Z\). The second event is exactly \(Z\in\uparrow\mathcal G\). Increasing functions of independent bits have nonnegative covariance. For one bit this follows by multiplying the two increments. Induction conditions on the last bit, using the result for each section and then for the two conditional means. Applying it here gives \fitdisplay{|\mathcal G|/2^r\ge (|\mathcal H|/2^r)\,(|\uparrow\mathcal G|/2^r),}{} which implies (10).
+
+\textbf{Independent linear proof.} Use the real vector space with orthonormal basis \(e_S\) indexed by subsets. Put \(T_B e_S=e_{S\cup B}\). The \(T_B\) commute and are idempotent. Then \fitdisplay{P=I-\prod_{B\in\mathcal G}(I-T_B)}{} sends the coordinate span of \(\mathcal A\) into the coordinate span of \(\mathcal G\), by expansion and stability. Also \(\ker P=\bigcap_{B\in\mathcal G}\ker T_B\) since \(T_BP=T_B\) and the reverse inclusion follows directly. The row space of \(T_B\) consists of functions ignoring the coordinates of \(B\), so it has as orthogonal basis the Walsh characters \(S\mapsto(-1)^{|S\cap R|}\) with \(R\cap B=\varnothing\). The sum of the row spaces has exactly \(|\uparrow\mathcal G|\) basis characters, by taking complements of their labels. The orthogonal projection onto this sum has constant diagonal \(|\uparrow\mathcal G|/2^r\), since each normalized character has squared entries \(2^{-r}\). Its compression to the coordinate span of \(\mathcal A\) has eigenvalues in \([0,1]\). Its trace is therefore at most its rank, in turn at most the rank of \(P\) restricted to that span, since the orthogonal projection has the same kernel as \(P\). This gives \(|\mathcal A|\,|\uparrow\mathcal G|/2^r\le|\mathcal G|\).
+
+\textbf{Size consequence.} For \(B\) uniform on \(\mathcal G\) the rising intervals lie inside \(\uparrow\mathcal G\). Hence their volumes and (10) give \fitdisplay{\mathbb E (|R(B)|-|B|)\le\log_2\frac{|\uparrow\mathcal G|}{|\mathcal G|}
+ \le r-\log_2|\mathcal A|.}{} The images are uniform on an upset. Under the uniform cube measure the upset indicator is increasing and the function \((r/2-|S|)_+\) is decreasing. The same covariance argument bounds its mean on the upset by its cube mean, at most \(\sqrt r/2\) by the variance. Consequently \fitdisplay{\mathbb E(r/2-|B|)_+ \le \sqrt r/2+r-\log_2|\mathcal A| .}{(11)}
+
+\subsection{5. Counting omissions in the nearly full members}
+
+Apply step 2 to the target class of a maximum-frequency point. This is allowed by step 1 and \(k\le d/2+cw(d)\). Hence (4) holds, with \(r=|J|=d+O(E\log d)\), using also \(2^r\ge|\mathcal A|\).
+
+Partition \(\mathcal F\) by the bits outside \(J\). On \(J\), every nonempty fiber is union-closed and stable under adjoining any member of \(\mathcal A\) because those members live entirely inside \(J\). Average (11) over the fibers. For uniform \(X\in\mathcal F\) this gives \fitdisplay{\mathbb E(r/2-|X\cap J|)_+=O(w(d)\log d).}{(12)}
+
+Let \(\rho\) be the fraction of all members omitting at most \(14w(d)\) points. For a maximum-frequency point the first part of step 1 applies to every source in its cut. By (9) we have \(\rho\ge\tfrac12 d^{-\theta}\). Every one of the nearly full members contains at least \(r-14w(d)\) points of \(J\). Consequently
+
+\fitdisplay{\sum_{y\in J}(q_y-M/2)
+ \ \ge\ M\big[\rho(r/2-14w(d))-O(w(d)\log d)\big]
+ \ \ge\ \Omega(M\rho d),}{(13)}
+
+since \(\theta<1/2\). At least \(\Omega(\rho d)\) points in \(J\) have \(q_y-M/2\ge c_0M\rho\) for some fixed \(c_0>0\). Indeed, the points below this threshold contribute at most \(c_0 rM\rho\) and each other point contributes at most \(M/2\).
+
+For each such \(y\) we have \(|T_y|>2q_y-M\ge Md^{-10}\) since \(|S_y|\le M-q_y\). Thus every member of their source classes belongs to the \textbf{same} population of \(\rho M\) nearly full sets. Any one can be a source only at points it omits. By (9),
+
+\fitdisplay{14\rho M w(d)\ \ge\ \sum_{\text{these }y}|S_y|
+ \ \ge\ \Omega(\rho M d^{1-\theta}).}{}
+
+This is impossible for \(\theta<1/2\). Retaining the common factor \(\rho\) on both sides is important. Counting all members on the left would lose part of the coefficient. This proves the desired upper bound for each \(c<1/2\).
+
+\subsection{6. Matching the coefficient by sharing permissions}
+
+The construction of Section~\ref{sec:basic} used a separate exceptional support for each tag. That obtained the leading term but spent too many choices to reach the sharp correction. Here each tag can be used whenever the support meets a small assigned set of indices. Many of these assigned sets fit on a small common block. We will use the uniform measure on the \textbf{actual lower members}, so the tag tail does not incur an extra factor for all the possible supports.
+
+Take \fitdisplay{s=\left\lceil\tfrac12\log_2\ell+3\log_2\log_2\ell\right\rceil,\quad b=2^s,
+ \quad g=\left\lceil 2\ell/b\right\rceil,\quad m=gs^2.}{} Thus \(m=O(\sqrt\ell/\log\ell)=o(w(\ell))\), \(s=o(m)\) and \(gb\ge2\ell\). There are \(g\) disjoint blocks of \(s^2\) indices, each with \(b\) potential tag positions. For each such position \(y\) in a block assign an \(s\)-subset \(R_y\) of the block such that \fitdisplay{\sum_{z\ne y}2^{|R_y\cap R_z|}\le 4e b}{(14)} within the block. Here \(e\) denotes the base of the natural logarithm.
+
+To see existence, draw \(2b\) independent uniform \(s\)-subsets. For a fixed \(s\)-set \(R\) and an independent draw \(R'\), expand \(2^{|R\cap R'|}\) as the number of subsets of \(R\) contained in \(R'\). Each specified set of \(j\) positions is included with probability at most \(s^{-j}\), so the expectation is at most \((1+1/s)^s\le e\). The expected sum over ordered distinct pairs is less than \(4e b^2\). Fix a sample with smaller total and keep the \(b\) positions of smallest row sum. Each retained sum is at most \(4eb\). Repetitions would be harmless. Any initial selection of the positions still satisfies the bound.
+
+\subsubsection{The two layers and the number of tags}
+
+Use the same \(m\) main triples \(A_i\) and \(m\) auxiliary triples \(W_i\) as in step 5 of Section~\ref{sec:basic}. For \(p\) actual tags use the first \(p\) positions in a fixed enumeration. The remaining \(t=n-6m-p\) points form the final group. The upper layer is unchanged. It includes all the tags, takes an independent 17-state choice for each triple pair, and takes all the final points or all but one. Its size is \(B(p)=17^m(t+1)\).
+
+For a lower member use an arbitrary support \(S\subseteq[m]\). Include precisely the main triples with indices in \(S\), and take an arbitrary subset of the tags \(y\) for which \(R_y\cap S\ne\varnothing\). Include no other points. Taking a union preserves every permission already granted. Joining a lower member to an upper member still just fills some main triples. The family is union-closed, contains the empty set and is separating by the individual supports, the arbitrary tag choices at full support and the available upper choices.
+
+Let \(H(S)\) count the inactive tags. Over the \textbf{uniform supports}, \(\mathbb E H=p/b\) since each \(s\)-set has probability \(1/b\) of being missed. The lower-layer count \(Q(p)\) thus satisfies \fitdisplay{2^{m+p-p/b}\le Q(p)=2^{m+p}\mathbb E 2^{-H}\le2^{m+p}.}{} The lower bound uses Jensen. Adding one tag multiplies \(Q\) by at most two.
+
+Choose \(p\) minimal with \(Q(p)\ge2^{13}bB(p)\). For large \(n\) this gives \fitdisplay{\lfloor\ell\rfloor<p\le\lceil\ell+5m\rceil,\qquad
+ 2^{13}bB(p)\le Q(p)<3\cdot 2^{13}bB(p).}{(15)} Indeed at \(\lfloor\ell\rfloor\) the ratio to the desired lower bound is at most \(2(2/17)^m/(2^{13}b)<1\). At \(p_1=\lceil\ell+5m\rceil\le2\ell\le gb\), the lower count is at least \(n\,2^{6m-g}\) since \(p_1/b\le g\). This suffices by \(6>\log_2 17\) and \(g+s=o(m)\). Monotonicity gives existence, and minimality gives the factor three because \(B(p-1)/B(p)\le3/2\) for \(t\ge1\). Write \(B,Q\) for the chosen counts.
+
+\subsubsection{Frequencies}
+
+Under the \textbf{uniform lower members}, a support has probability proportional to \(2^{-H(S)}\). These weights factor by blocks. Fix a tag \(y\). Under uniform supports conditional on missing \(R_y\), the expected number of inactive tags in its own block is at most \fitdisplay{1+\frac1b\sum_{z\ne y}2^{|R_y\cap R_z|}\le1+4e<12.}{} By Jensen, the conditional expected weight from the block is at least \(2^{-12}\). The unconditional expected block weight is at most one. Cancelling the other block factors proves that \(y\) is inactive with probability at least \(2^{-12}/b\) under the uniform lower members. Active tags are independent fair choices given the support. Hence the lower surplus of \(y\), occurrences minus omissions, is at most \(-2^{-12}Q/b\). This dominates its upper surplus \(B\) by (15).
+
+If \(i\) occurs in \(R_y\), pair supports omitting \(i\) with the corresponding supports containing it. The count of lower members at the latter support never decreases. It at least doubles whenever \(y\) was inactive, since that tag becomes allowed. Every inactive support omits \(i\). It follows that the lower surplus of each point in \(A_i\) is at least \(2^{-12}Q/b\), greater than \(B\). Thus at least one point is abundant. All abundant points are main points, since the auxiliary and final points occur in at most \(B\) sets and \(Q>B\).
+
+\subsubsection{Forced drop}
+
+For each abundant point, every injection sends at least \(B/17\) upper sources to lower targets by the 17-state counts. Given any lower support, its tag count is stochastically dominated by \(\operatorname{Bin}(p,1/2)\). Put \fitdisplay{z=\sqrt{(p/2)(s+20)\ln 2}.}{} At most \(Qe^{-2z^2/p}=Q/(2^{20}b)<3B/128<B/17\) lower members have more than \(p/2+z\) tags. One forced destination therefore has size at most \(3m+p/2+z\), while the source has size at least \(n-4m-1\). This proves \fitdisplay{D_n\ge n-p/2-z-7m-1
+ =n-\ell/2-\big(1/2+o(1)\big)w(\ell),}{} since \(p=\ell+O(m)\) and \(s\ln2=\tfrac12\ln\ell+O(\ln\ln\ell)\). Together with the upper bound for every fixed \(c<1/2\) and \(D_n\le L_n\), this gives the asserted coefficient. The result is about the worst families possessing an abundant point. It leaves the general existence question untouched.
+
+\subsection{7. Keeping the remainder}
+
+Set \(v(s)=\sqrt{s/\ln s}\ln\ln s\). To quantify the upper error take \fitdisplay{k=\lfloor\ell/2+w(\ell)/2-2v(\ell)\rfloor.}{} Steps 1 and 2 are uniform for this choice, since \(k\le d/2+w(d)/2\) and the difference \(7w(d)-w(d)/2-6\log_2 d\) still exceeds \(6w(d)\) eventually. In step 3 replace the binomial threshold deviation by \(w(u)/2-(3/2)v(u)\). The rank comparison behind (8) persists, since \fitdisplay{u/2+w(u)/2-(3/2)v(u)-2\log_2d\ \ge\ k}{} eventually. Indeed \(d\le u+2\), the resulting left side with \(d\) replaced by \(u+2\) is eventually increasing in \(u\), and \(u\ge\ell-2\). The extra \(v(\ell)/2\) absorbs the logarithmic term and rounding.
+
+For \(a=w(u)/2-(3/2)v(u)\) the exponent in the lower binomial tail has \fitdisplay{2a^2/u=\tfrac12\ln u-3\ln\ln u+o(1).}{} Over the same \(\lfloor\sqrt{u/\ln u}\rfloor\) consecutive terms the exponent varies by \(O(1)\), and the fourth-order error is \(O((\ln u)^2/u)\). Stirling therefore gives a probability bounded below by a constant times \(u^{-1/2}(\ln u)^{5/2}\). The displacement error is negligible. For all large \(d\), (8) and (9) hold with \(d^{-\theta}\) replaced by \(d^{-1/2}(\ln d)^2\). In (13) the new lower bound for \(\rho d\) dominates \(w(d)\log d\), and the final lower bound after cancelling \(\rho M\) dominates \(w(d)\). This proves the upper error in (1).
+
+For the lower construction, \(m=O(\sqrt\ell/\log\ell)\) and \fitdisplay{z^2=\tfrac14\ell\ln\ell+O(\ell\ln\ln\ell),}{} so \(z=w(\ell)/2+O(v(\ell))\). The difference \(p-\ell=O(m)\) is smaller. This proves the full statement (1).
+
+The error notation concerns \(n\to\infty\). It supplies no claim about the best constant for a small labelled family.
+
+\subsection*{Reproduction and scope of the checks}
+The programs and their outputs are published beside this paper, in the folder \texttt{files}. Each runs alone and uses exact arithmetic. The first two also contain checks for our paper D11.
+\begin{itemize}
+\item \texttt{check.mjs} (Node.js, output \texttt{checked.json}) checks the \(23\)-point family of Section~\ref{sec:finite} and the \(17\)-member building block of Section~\ref{sec:basic}.
+\item \texttt{lemmas.mjs} (Node.js, output \texttt{lemmas.json}) tests steps of Section~\ref{sec:second} on small cases. It tests that the rising intervals are disjoint for the \(2{,}480\) union-closed families on four points that contain the empty set, and inequality (10) for all their \(57{,}472\) nonempty upper ideals. It tests inequality (7) for \(a\ge b\ge0\), \(a+b\le512\) and \(1\le j\le11\). It tests (14) and the frequency estimates for one system of \(16\) tags on \(16\) indices, over all \(65{,}536\) supports. No violation occurs.
+\item \texttt{smaller.py} (Python 3.10 or later, output \texttt{smaller.out.txt}) checks the four smaller families of Section~\ref{sec:finite}. It reads \texttt{families.json}, which must lie next to it.
+\end{itemize}
+The claims about both asymptotic coefficients require the analytic arguments above.
+\begin{thebibliography}{99}
+\bibitem{func3} W. T. Gowers. \href{https://gowers.wordpress.com/2016/02/13/func3-further-strengthenings-and-variants/}{\emph{FUNC3: Further strengthenings and variants, February 2016}}.
+\bibitem{func4} W. T. Gowers. \href{https://gowers.wordpress.com/2016/02/22/func4-further-variants/}{\emph{FUNC4: Further variants, February 2016}}.
+\bibitem{boards} richcfno1. \href{https://github.com/richcfno1/formal-math-studies/tree/main/studies/kalai-size-increasing-injection}{\emph{A 36-point counterexample to Kalai's size-increasing injection conjecture}}. GitHub repository formal-math-studies, 20 December 2026, with a Lean proof.
+\bibitem{hall} P. Hall. \href{https://doi.org/10.1112/jlms/s1-10.37.26}{\emph{On representatives of subsets}}.
+\bibitem{pulaj} J. Pulaj. \href{https://arxiv.org/abs/1903.02317}{\emph{Characterizing 3-sets in union-closed families}}. arXiv:1903.02317.
+\bibitem{mvz} F. Marić, B. Vučković and M. Živković. \href{https://arxiv.org/abs/1902.08765}{\emph{Fully automatic, verified classification of all Frankl-complete (FC(6)) set families}}. arXiv:1902.08765.
+\bibitem{reimer} D. Reimer. \href{https://doi.org/10.1017/S0963548302005230}{\emph{An average set size theorem}}.
+\bibitem{rodaro} E. Rodaro. \href{https://arxiv.org/abs/1208.5371}{\emph{Union-closed vs upward-closed families of finite sets}}. arXiv:1208.5371.
+\bibitem{gilmer} J. Gilmer. \href{https://arxiv.org/abs/2211.09055}{\emph{A constant lower bound for the union-closed sets conjecture}}. arXiv:2211.09055.
+\bibitem{sawin} W. Sawin. \href{https://arxiv.org/abs/2211.11504}{\emph{An improved lower bound for the union-closed set conjecture}}. arXiv:2211.11504.
+\end{thebibliography}
+
+\disclosure
+\end{document}
