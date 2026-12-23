@@ -27,8 +27,9 @@
 - **[The E7 lattice on hyperplane sections of a Kummer threefold](releases/2026-12-23/v1/x54/paper.pdf)** (X54)
 - **[Frequency bands of random digit series below the critical power](releases/2026-12-23/v3/x55/paper.pdf)** (X55)
 - **[The degrees of local invariants that detect an irreducibly balanced qubit state](releases/2026-12-23/v14/x56/paper.pdf)** (X56)
+- **[Lagrangian surfaces in the theta divisor of an abelian fourfold with an automorphism of order four](releases/2026-12-23/v15/x57/paper.pdf)** (X57)
 
-What each one shows, what was known before, and what is open: [X40 to X54](releases/2026-12-23/v1/) and [the other fourteen](releases/2026-12-23/v3/). Later: [X56](releases/2026-12-23/v14/). Written with AI systems and read in full by AI readers. Human readers are welcome.
+What each one shows, what was known before, and what is open: [X40 to X54](releases/2026-12-23/v1/) and [the other fourteen](releases/2026-12-23/v3/). Later: [X56](releases/2026-12-23/v14/). Later: [X57](releases/2026-12-23/v15/). Written with AI systems and read in full by AI readers. Human readers are welcome.
 
 63 older working papers have a second edition: [11 papers](releases/2026-12-23/v2/), [M026](releases/2026-12-23/v4/), [8 papers](releases/2026-12-23/v5/), [10 papers](releases/2026-12-23/v7/), [5 papers](releases/2026-12-23/v8/), [2 papers](releases/2026-12-23/v9/), [3 papers](releases/2026-12-23/v10/), [18 papers](releases/2026-12-23/v11/), [4 papers](releases/2026-12-23/v12/), [X13](releases/2026-12-23/v13/). [The problems we know of in others](CORRECTIONS.md#release-history) are listed.
 
