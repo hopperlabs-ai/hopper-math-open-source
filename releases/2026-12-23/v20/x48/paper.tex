@@ -1,0 +1,707 @@
+% Shared preamble for the HopperLabs research papers of 22 December 2026.
+% Same layout as "A question of Gowers on union-closed families" (version 1).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in,top=.9in,bottom=.85in]{geometry}
+\usepackage{amssymb,booktabs,microtype,array,graphicx,float,alltt}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\emergencystretch=2em
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\SU}{SU}
+\newcommand{\draftline}{Preprint, edition of 23 December 2026. Read in full by AI readers (Claude). Human readers are welcome.}
+\newcommand{\hopperauthor}{\author{Eric Garthoffner}\address{HopperLabs}\urladdr{https://hopperlabs.ai}\date{\draftline}}
+
+\usepackage{tikz}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{9}{8}{6}
+\setlength{\intextsep}{8pt plus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt}
+\hypersetup{pdftitle={First-order lifting for conjugation cubes of a cycle in a cuspidal model},pdfauthor={Eric Garthoffner}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\w}{\omega}
+\newcommand{\ten}{\otimes}
+\newcommand{\we}{\wedge}
+\newcommand{\si}{\psi}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\Icom}{I}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\res}{res}
+
+\title[First-order lifting for conjugation cubes]{First-order lifting for conjugation cubes of a cycle\\ in a cuspidal model}
+\hopperauthor
+
+\begin{document}
+\begin{abstract}
+We work in an explicit algebraic model suggested by the cuspidal plane cubic; no comparison with sheaves on that curve or on smooth elliptic curves is proved. An object on $m$ vertices has first-order directions indexed by the ordered pairs $(l,k)$ of vertices. They imitate the parameters of abelian varieties of Weil type of dimension $2m$. We glue the $2^q$ copies of an oriented $m$-cycle that arise from $q$ disjoint swaps of non-neighbours. Over a field containing a primitive cube root of unity, and with nonzero gluing arrows, a direction $(l,k)$ with $l\ne k$ lifts exactly when $\{l,k\}$ is a swapped pair or is joined by an edge in every copy. This gives the number of lifting directions and its maximum for given $m$ and $q$. All directions lift only for $m=4$, $q=2$. The lifts are explicit, and functionals with at most eight terms detect the directions that fail.
+\end{abstract}
+\maketitle
+\begingroup\small\noindent An explanation in plain words, with a figure, is on page~\pageref{inplainwords}.\par\endgroup
+
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Take the oriented cycle $C$ given by $0\to1\to2\to\cdots\to m-1\to0$, where $m\ge4$, and choose $q\ge0$ pairwise disjoint pairs $\pi_\beta=\{u_\beta,v_\beta\}$ of vertices that are not neighbours in $C$. We call them the \emph{swapped pairs}. For $x\in\{0,1\}^q$ let $\tau_x$ be the product of the transpositions $(u_\beta\,v_\beta)$ with $x_\beta=1$, and let $C_x=\tau_x(C)$ be the oriented cycle obtained by renaming the vertices. We thus have $2^q$ oriented cycles on the same vertices, one at each corner of a cube. Two corners that differ in the coordinate $x_\beta$ are joined by a gluing map with a coefficient $\eta_\beta$. The resulting object is the \emph{conjugation cube} of the title. A \emph{common edge} is a pair $\{i,j\}$ that is joined by an edge, in one direction or the other, in every copy $C_x$. We write $\Icom$ for the set of common edges. Figure~\ref{fig} shows an example.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.85,v/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=14pt,font=\footnotesize},
+ com/.style={->,>=stealth,line width=1.7pt},oth/.style={->,>=stealth,line width=.5pt},sw/.style={dashed,black!55,line width=.5pt}]
+ \foreach \i in {0,...,4}{ \node[v] (A\i) at ({90-72*\i}:1.45) {\i}; }
+ \begin{scope}[xshift=6.2cm]
+  \foreach \i in {0,...,4}{ \node[v] (B\i) at ({90-72*\i}:1.45) {\i}; }
+ \end{scope}
+ \draw[sw] (A0)--(A2); \draw[sw] (B0)--(B2);
+ \draw[com] (A0)--(A1); \draw[com] (A1)--(A2); \draw[oth] (A2)--(A3); \draw[com] (A3)--(A4); \draw[oth] (A4)--(A0);
+ \draw[com] (B2)--(B1); \draw[com] (B1)--(B0); \draw[oth] (B0)--(B3); \draw[com] (B3)--(B4); \draw[oth] (B4)--(B2);
+ \node[font=\small] at (0,-1.95) {copy $C_0=C$}; \node[font=\small] at (6.2,-1.95) {copy $C_1=\tau(C)$};
+ \node[font=\small] at (3.1,.27) {gluing map}; \draw[->,>=stealth,line width=.8pt] (2.2,-.05)--(4.0,-.05);
+\end{tikzpicture}
+\caption{The cube for $m=5$ and the single swapped pair $\{0,2\}$ (dashed). The common edges $\{0,1\},\{1,2\},\{3,4\}$ are thick. In the cuspidal model $5+2(1+3)=13$ of the $25$ directions lift.}\label{fig}
+\end{figure}
+
+We study these objects in an explicit differential graded algebra, the \emph{cuspidal model} of Section~\ref{sec:model}. There every object has $m^2$ \emph{first-order directions}, indexed by the ordered pairs $(l,k)$ of vertices. A direction \emph{lifts} if its obstruction is a boundary.
+
+\subsection{Why the question is asked}
+Abelian varieties of Weil type of dimension $2m$ have $m^2$ moduli \cite[\S1.1]{Markman}. Markman's strategy for proving that their Hodge--Weil classes are algebraic starts from objects on an abelian variety $X$ of dimension $m$ and deforms an associated object on $X\times\hat X$ in all these directions. He carries it out for $m=3$ and discriminant $-1$ \cite[Theorems 1.4.1 and 1.5.1]{Markman}, and the case $m=2$ follows \cite[\S1.6]{Markman}. For $m=3$ the first step is an object on a Jacobian that deforms to first order along a $9$-dimensional subspace of $HH^2(X)$ \cite[the text after Theorem 1.4.1]{Markman}. For $m\ge4$, the range of this paper, he leaves the question open \cite[\S12]{MarkmanSecant}. Our question ``for which gluings do all $m^2$ directions lift?'' is a toy version of the first step, in a model suggested by a product of $m$ cuspidal cubics $y^2=x^3$ in place of smooth curves (see Section~\ref{sec:origin}). This is motivation only. No result of this paper carries over to sheaves, on smooth or on cuspidal curves, without further proof.
+
+In the model a single oriented cycle has $3m$ lifting directions (the case $q=0$ below). For $m=4$ this is $12$ of $16$. The four missing directions belong to the two pairs of opposite vertices, and they are repaired by swapping both pairs.
+
+\subsection{Results}
+All counts below concern the cuspidal model.
+
+\begin{theorem}\label{thm:field}
+Let $\Bbbk$ be a field that contains a primitive cube root of unity. Let $m\ge4$, let $q\ge0$ pairwise disjoint pairs of non-neighbours of the oriented $m$-cycle be given, and let the coefficients $\eta_\beta\in\Bbbk$ be nonzero. In the cuspidal model over $\Bbbk$ the direction $(l,k)$ lifts to the conjugation cube if and only if $l=k$, or $\{l,k\}$ is one of the swapped pairs, or $\{l,k\}$ is a common edge.
+
+Consequently exactly $m+2(q+\abs{\Icom})$ of the $m^2$ directions lift. For $m=4$ this number is $12$, $14$, $16$ for $q=0,1,2$. All $m^2$ directions lift if and only if $m=4$ and $q=2$.
+\end{theorem}
+
+The characteristic of $\Bbbk$ is not $3$, because a primitive cube root of unity exists. Characteristic $2$ is allowed. The following criterion is more general and shows what each hypothesis is needed for. We write $R^\times$ for the group of units of a ring $R$.
+
+\begin{theorem}\label{thm:ring}
+Let $R$ be a nonzero commutative ring with an element $\w$ such that $\w^2+\w+1=0$. Let $m\ge4$, let $q\ge0$ pairwise disjoint pairs of non-neighbours be given, and let $\eta_\beta\in R$ be arbitrary. In the cuspidal model over $R$ every direction $(l,l)$ lifts to the conjugation cube. For $l\ne k$ the direction $(l,k)$ lifts if and only if $3\in R^\times$ and $\{l,k\}$ is either a common edge or a swapped pair $\pi_\beta$ with $\eta_\beta\in R^\times$.
+\end{theorem}
+
+\begin{theorem}\label{thm:max}
+Let $m\ge5$ and $1\le q\le m/2$. Among the conjugation cubes with $q$ swapped pairs on the $m$-cycle, over a field as in Theorem~\ref{thm:field} and with nonzero coefficients, the largest number of lifting directions is
+\[
+\begin{array}{ll}
+ 3m-2 & \mbox{if } 3q<m,\\
+ 3m & \mbox{if } 3q=m,\\
+ 5m-6q & \mbox{if } 3q>m \mbox{ and } (m,q)\ne(5,2),\\
+ 9 & \mbox{if } (m,q)=(5,2).
+\end{array}
+\]
+In particular the number never exceeds $3m$, the value for a single cycle. For $q\ge1$ it equals $3m$ exactly when $m=3q$ and the cycle is divided into $q$ consecutive triples such that the two ends of every triple form a swapped pair.
+\end{theorem}
+
+So swapping copies repairs everything for $m=4$ and never improves on the single cycle for $m\ge5$.
+
+\subsection{Idea of the proof}
+A small Koszul complex replaces the model, and $(l,k)$ lifts exactly when one element $t_{lk}$ is a boundary (Proposition~\ref{prop:compare}). For swapped pairs and common edges we write down an element whose boundary is a multiple of $t_{lk}$. In the other cases we set all variables except those of $l$ and $k$ to zero. Then only $l$, $k$ and their partners matter, and we give a linear functional that vanishes on all boundaries and is $1$ on $t_{lk}$. Exchanging $l$ and $k$ and transposing matrices reduces the number of cases.
+
+\subsection{What is new, and what is not shown}
+The tools are standard: twisted complexes \cite[\S1]{BondalKapranov}, matrix factorizations \cite{Dyckerhoff,Orlov} and Koszul matrix factorizations \cite[\S2]{KhovanovRozansky}. Apart from two earlier working papers of ours, we have not found Theorems~\ref{thm:field}--\ref{thm:max}, or a study of these gluings, in the literature. \href{https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/releases/2026-12-21/v2/j06}{J06} (Part I, Theorems~3 and~4) has the case $q=0$: exactly $3m$ of the $m^2$ directions lift to the oriented $m$-cycle. Its Theorem~5 states the complex \eqref{K} and the criterion of Proposition~\ref{prop:compare} for gluings of every rank over the complex numbers, without proof. \href{https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/releases/2026-12-21/v2/x21}{X21} has the case $m=4$, $q=2$ with explicit lifts of all sixteen directions, the nilpotent endomorphism of that object, and a proof of the comparison of Proposition~\ref{prop:compare} for maps between two weighted cycles on four vertices. In December 2026 we searched arXiv and the web for combinations of ``Koszul matrix factorization'', ``sum of cubes'', ``commuting square-zero matrices'', ``cuspidal cubic'', ``twisted complexes'', ``Weil type'' and ``products of elliptic curves''.
+
+The paper does not show that any direction lifts, or fails to lift, for a sheaf on a product of curves. It says nothing about lifting beyond first order, about gluings other than conjugation cubes, or about algebraic cycles. The one cube to which all directions lift has a nonzero endomorphism with square zero (Remark~\ref{rem:simple}).
+
+\section{The model}\label{sec:model}
+
+Throughout, $R$ is a nonzero commutative ring with an element $\w$ such that $\w^2+\w+1=0$. Then $\w^3=1$ and $(1-\w)(1-\w^2)=3$, and $\w^2$ satisfies the same equation as $\w$. Vertices are elements of $\Z/m$.
+
+\subsection{The algebra}
+Let $\cA$ be the graded $R$-algebra with generators $a$ of degree $1$ and $h$ of degree $-1$ and with the relations $h^2=0$ and $ah+ha=1$. The element $u=a^2$ is central, since $a^2h=a-aha=ha^2$. Let $R[u]\langle\theta\rangle$ be the free $R[u]$-module with basis $1,\theta$, and let $\theta$ and $\partial$ act on it by $1\mapsto\theta,\ \theta\mapsto0$ and $1\mapsto0,\ \theta\mapsto1$. Then $a=\theta+u\partial$, $h=\partial$ defines an action of $\cA$. It shows that $\cA$ is free over $R[u]$ with basis $1,a,h,ah$, and that $\cA$ is the full algebra of $R[u]$-linear endomorphisms. The graded commutator with $\delta=u\theta-u^2\partial$ is a derivation $d$ of degree $3$ with
+\begin{equation}\label{dg}
+   da=0,\qquad dh=a^2,\qquad d(ah)=-a^3 ,
+\end{equation}
+and $d^2=0$ because $\delta^2=-u^3$ is central. In other words, $\cA$ is the endomorphism algebra of the matrix factorization $(u,-u^2)$ of $-u^3$. By \eqref{dg}, $d$ maps $u^ih$ to $u^{i+1}$ and $u^iah$ to $-u^{i+1}a$. Hence $\cA$ is the direct sum of $R1\oplus Ra$, with zero differential, and a contractible complex, and the inclusion $R1\oplus Ra\to\cA$ is a homotopy equivalence of complexes of free $R$-modules.
+
+Let $S=R[b_0,\dots,b_{m-1}]/(b_0^2,\dots,b_{m-1}^2)$ with $b_j$ of degree $2$ and $db_j=0$. The algebra of the model is the graded tensor product $\cB_m=\cA^{\ten m}\ten S$. It has letters $a_j,h_j,b_j$ for every vertex $j$. Letters $a,h$ with different indices anticommute, and the $b_j$ are central. Degrees are counted in units of one third. So the differential has degree $3$, and signs depend on the parity of the degree.
+
+For $c\in(\Z/3)^m$ let $\si_c$ be the algebra automorphism with $a_j\mapsto\w^{c_j}a_j$, $h_j\mapsto\w^{-c_j}h_j$ and $b_j\mapsto\w^{-c_j}b_j$. It commutes with $d$ because $\w^{2c_j}=\w^{-c_j}$. We write $\varepsilon_j$ for the unit vectors of $(\Z/3)^m$.
+
+\subsection{Gluings}
+\begin{definition}
+A \emph{gluing} of rank $r$ is a family $M=(M_0,\dots,M_{m-1})$ of $r\times r$ matrices over $S$ whose entries are linear forms in the $b_j$, such that
+\begin{equation}\label{mc}
+   M_iM_j=M_jM_i\ \text{ for all }i,j,\qquad \sum_jM_j^3=0 .
+\end{equation}
+Its \emph{gluing element} is $\xi=\sum_j(a_jM_j-h_jM_j^2)\in\Mat_r(\cB_m)$, of degree $3$. Gluings are the objects of the model.
+\end{definition}
+
+\begin{lemma}
+Every gluing satisfies $d\xi+\xi^2=0$.
+\end{lemma}
+\begin{proof}
+We have $d\xi=-\sum_ja_j^2M_j^2$. In $\xi^2$ the mixed terms for $i\ne j$ cancel, because the $M_j$ commute and odd letters at different vertices anticommute. The term for $j$ is $a_j^2M_j^2-(a_jh_j+h_ja_j)M_j^3=a_j^2M_j^2-M_j^3$.
+\end{proof}
+
+For example, $M_j=b_{j-1}$ is a gluing of rank one with $\xi=\sum_ja_jb_{j-1}$. It is the oriented cycle $C$, with the edge $j-1\to j$ recorded by $a_jb_{j-1}$.
+
+For $c\in(\Z/3)^m$ put $L_j=\w^{c_j}\si_c(M_j)$. Thus \emph{$L_j$ is obtained from $M_j$ by multiplying the coefficient of $b_s$ by $\w^{c_j-c_s}$}. Then $\si_c(\xi)=\sum_j(a_jL_j-h_jL_j^2)$, and
+\begin{equation}\label{Dc}
+   D_cX=dX+\si_c(\xi)\,X-(-1)^{\deg X}\,X\,\xi
+\end{equation}
+defines a differential of degree $3$ on $\Mat_r(\cB_m)$, since $\xi$ and $\si_c(\xi)$ both satisfy the equation of the lemma. For $c=0$ it is the \emph{endomorphism complex} of the gluing. The complexes for the various $c$ have a product: if $X$ belongs to $c$ and $X'$ to $c'$, then $\si_{c'}(X)X'$ belongs to $c+c'$ and
+\begin{equation}\label{leib}
+  D_{c+c'}\bigl(\si_{c'}(X)X'\bigr)=\si_{c'}(D_cX)X'+(-1)^{\deg X}\si_{c'}(X)\,D_{c'}X' .
+\end{equation}
+
+\subsection{Directions}
+Every vertex $j$ carries two elements of degree $3$,
+\[
+   \gamma_j^+=b_j(a_j+\w^2h_jM_j),\qquad \gamma_j^-=b_j(a_j+\w h_jM_j).
+\]
+If $M_j=0$, both are $b_ja_j$. The terms with $h_j$ make them closed for a twisted differential.
+\begin{lemma}\label{lem:gamma}
+$D_{\varepsilon_j}\gamma_j^+=0$ and $D_{-\varepsilon_j}\gamma_j^-=0$.
+\end{lemma}
+\begin{proof}
+Let $\zeta=\w$ and $c=\varepsilon_j$, or $\zeta=\w^2$ and $c=-\varepsilon_j$. In both cases the element is $b_j(a_j+\zeta^{-1}h_jM_j)$. A factor $b_j$ kills the variable $b_j$ in all other factors. So $\si_c(\xi)$ may be replaced by $\zeta a_jM_j-\zeta^{-1}h_jM_j^2$ plus the terms of $\xi$ at the other vertices, and these last terms cancel in \eqref{Dc} by commutation. What remains is $b_j$ times
+\[
+  \zeta^{-1}a_j^2M_j+(\zeta a_jM_j-\zeta^{-1}h_jM_j^2)(a_j+\zeta^{-1}h_jM_j)+(a_j+\zeta^{-1}h_jM_j)(a_jM_j-h_jM_j^2).
+\]
+The coefficient of $a_j^2M_j$ is $\zeta^{-1}+\zeta+1=0$, that of $a_jh_jM_j^2$ is $1-1=0$, and that of $h_ja_jM_j^2$ is $-\zeta^{-1}+\zeta^{-1}=0$.
+\end{proof}
+
+\begin{definition}\label{def:lift}
+Let $(l,k)$ be an ordered pair of vertices and $c=\varepsilon_l-\varepsilon_k$. The \emph{obstruction} of the direction $(l,k)$ is $O_{lk}=\si_{-\varepsilon_k}(\gamma_l^+)\,\gamma_k^-\in\Mat_r(\cB_m)$, which is a cocycle for $D_c$ by \eqref{leib}. The direction $(l,k)$ \emph{lifts} to the gluing $M$ if $O_{lk}=D_cX$ for some $X$.
+\end{definition}
+
+The words come from deformation theory. A sheaf $F$ deforms to first order along a class in $HH^2$ exactly when the image of the class in $\Ext^2(F,F)$ is zero. Here $\gamma_l^+$ and $\gamma_k^-$ stand for the images of two classes in $HH^1$, and $O_{lk}$ for the image of their product; see Section~\ref{sec:origin}.
+
+If $l=k$, then $O_{ll}=0$, because it contains $b_l^2$. So the $m$ diagonal directions lift to every gluing, over every $R$. The other directions belong to $m(m-1)$ different vectors $c$, hence to different complexes. So over a field the number of lifting directions is the dimension of the space of all combinations of directions whose obstruction vanishes. From now on $l\ne k$.
+
+\subsection{The Koszul complex}\label{sec:koszul}
+Let $\Lambda$ be the exterior algebra over $R$ on $e_0,\dots,e_{m-1}$, and let $\cK=\Lambda\ten S\ten\Mat_r(R)$ with $\deg e_j=1$ and $\deg b_j=2$. We write $e_j\we$ for exterior multiplication and $\iota_j$ for contraction, so $\iota_j(e_j\we\alpha)=\alpha$ if $\alpha$ does not contain $e_j$. For $l\ne k$ and $c=\varepsilon_l-\varepsilon_k$ let $\cK_{lk}$ be $\cK$ with the map of degree $3$
+\begin{equation}\label{K}
+   \partial X=\sum_j\Bigl(e_j\we(L_jX-XM_j)-\iota_j(L_j^2X+L_jXM_j+XM_j^2)\Bigr),
+\end{equation}
+and let $t_{lk}=b_lb_k\,e_l\we e_k\ten1$. Since the matrices commute among themselves and $\sum_jL_j^3=\sum_jM_j^3=0$, we get
+$\partial^2X=-\sum_j(L_j^3X-XM_j^3)=0$. Indeed, let commuting variables $y_j$ act as $L_j$ from the left and $z_j$ as $M_j$ from the right. Then $\cK_{lk}$ comes from the Koszul matrix factorization of $\sum_j(z_j^3-y_j^3)$ given by the sequences $y_j-z_j$ and $-(y_j^2+y_jz_j+z_j^2)$ \cite[\S2]{KhovanovRozansky}. Also $\partial t_{lk}=0$: modulo $b_l,b_k$ the matrices $L_j$ and $\w^{c_j}M_j$ agree, so the wedge terms vanish for $j\ne l,k$ and the contractions contain the factor $1+\w+\w^2$.
+
+\begin{proposition}\label{prop:compare}
+Let $M$ be a gluing and $l\ne k$. There is a map of complexes $\Phi:\cK_{lk}\to(\Mat_r(\cB_m),D_c)$ that induces an isomorphism on cohomology and satisfies $\Phi(t_{lk})=O_{lk}$. Hence $(l,k)$ lifts to $M$ if and only if $t_{lk}\in\partial(\cK_{lk}^3)$, where $\cK^3_{lk}$ is the part of degree $3$.
+\end{proposition}
+\begin{proof}
+Let $\lambda_j$ and $\mu_j$ be left multiplication by $L_j$ and right multiplication by $M_j$ on $\Mat_r(S)$. These $2m$ operators commute. On $\Mat_r(\cB_m)=\cA^{\ten m}\ten\Mat_r(S)$ consider the odd operators $\rho_j=a_j-h_j(\lambda_j+\mu_j)$, where $a_j,h_j$ act by left multiplication. They anticommute for different $j$, and we define
+\[
+    \Phi(e_i\we e_j\we\cdots\ten Y)=\rho_i\,\rho_j\cdots(Y)\qquad(i<j<\cdots).
+\]
+
+\emph{$\Phi$ is a map of complexes.} On $w\ten Y$ with $w=w_0\cdots w_{m-1}$ and $w_j$ a word in the letters at $j$, we have $D_c=\sum_jD^{(j)}$, where $D^{(j)}$ acts on the factor $w_j$ with the usual sign for passing $w_0\cdots w_{j-1}$, namely by
+\[
+   w_j\mapsto dw_j+(a_j\lambda_j-h_j\lambda_j^2)w_j-(-1)^{\deg w_j}w_j(a_j\mu_j-h_j\mu_j^2).
+\]
+The map \eqref{K} is a sum over $j$ of the same kind, and $\Phi$ is a tensor product over the vertices. So it suffices to treat one vertex and the elements $1$ and $e_j$. We omit the index $j$. First, $D(1)=a(\lambda-\mu)-h(\lambda^2-\mu^2)=(\lambda-\mu)\rho=\Phi(\partial1)$. Next, $D(\rho)=-a^2(\lambda+\mu)+(a\lambda-h\lambda^2)\rho+\rho(a\mu-h\mu^2)$. Here the terms with $a^2$ cancel, and both $ah$ and $ha$ get the coefficient $-(\lambda^2+\lambda\mu+\mu^2)$. As $ah+ha=1$, this is $D(\rho)=-(\lambda^2+\lambda\mu+\mu^2)=\Phi(\partial e)$.
+
+\emph{$\Phi$ is an isomorphism on cohomology.} Filter both complexes by the number of factors $b_j$. The filtrations are finite, and $\lambda_j$, $\mu_j$ raise the filtration. On the associated graded complexes, $\partial$ becomes $0$, $D_c$ becomes $d$, and $\Phi$ becomes the inclusion $e_j\mapsto a_j$ of $\Lambda\ten S\ten\Mat_r(R)$. This is a tensor product of the homotopy equivalences $R1\oplus Ra\to\cA$ and an identity map, so it is a homotopy equivalence. By induction on the filtration and the five lemma $\Phi$ is an isomorphism on cohomology.
+
+\emph{The element $t_{lk}$.} After multiplication by $b_lb_k$ the matrices $L_l,L_k$ become $\w M_l,\w^{2}M_k$. So $\Phi(t_{lk})=b_lb_k\bigl(a_l-(1+\w)h_lM_l\bigr)\bigl(a_k-(1+\w^2)h_kM_k\bigr)=O_{lk}$.
+\end{proof}
+
+Formula \eqref{K} and the map $\Phi$ make sense for every $c\in(\Z/3)^m$, and the proof shows that $\Phi$ is always a map of complexes and an isomorphism on cohomology. This explains the elements $\gamma_j^\pm$. For $c=\pm\varepsilon_j$ we have $b_jL_j=\w^{\pm1}b_jM_j$, and $b_jL_i=b_jM_i$ for $i\ne j$. So $b_je_j$ is a cocycle, because the only possible term of its boundary is $-b_j(1+\w+\w^2)M_j^2=0$, and $\Phi(b_je_j)=b_j\bigl(a_j-(1+\w^{\pm1})h_jM_j\bigr)=\gamma_j^\pm$.
+
+\subsection{Two symmetries}\label{sec:sym}
+\begin{lemma}\label{lem:sym}
+Let $M$ be a gluing and $l\ne k$. Then $M^\tr=(M_0^\tr,\dots,M_{m-1}^\tr)$ is a gluing, and the following hold.
+\begin{enumerate}
+\item[(a)] The complex $\cK_{lk}$ formed with $\w$ is the complex $\cK_{kl}$ formed with $\w^2$, and $t_{kl}=-t_{lk}$. So $(l,k)$ lifts to $M$ for $\w$ if and only if $(k,l)$ lifts to $M$ for $\w^2$.
+\item[(b)] $(l,k)$ lifts to $M$ for $\w$ if and only if $(l,k)$ lifts to $M^\tr$ for $\w^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The complex depends on $\w$ and $(l,k)$ only through the numbers $\w^{c_j-c_s}$, and $c$ changes sign when $l$ and $k$ are exchanged.
+
+(b) For $A\subseteq\Z/m$ let $e_A$ be the ordered exterior monomial, $n=\abs A$ and $c_A=\sum_{j\in A}c_j$. Define
+\[
+  \Psi(e_A\ten Y)=(-1)^{n(n+1)/2}\,\w^{-c_A}\,e_A\ten\si_{-c}(Y)^\tr .
+\]
+Let $\partial'$ be the differential of $\cK_{kl}$ for $M^\tr$ and $\w$, with matrices $L_j'=\w^{-c_j}\si_{-c}(M_j^\tr)$, and put $Y'=\si_{-c}(Y)^\tr$. Then
+$\si_{-c}(L_jY)^\tr=\w^{c_j}Y'M_j^\tr$ and $\si_{-c}(YM_j)^\tr=\w^{c_j}L_j'Y'$. So the term $L_jY-YM_j$ becomes $-\w^{c_j}(L_j'Y'-Y'M_j^\tr)$, and $L_j^2Y+L_jYM_j+YM_j^2$ becomes $\w^{2c_j}$ times the corresponding expression for $Y'$. When $e_A$ is replaced by $e_j\we e_A$, the constant in $\Psi$ changes by $(-1)^{n+1}\w^{-c_j}$, and together with $-\w^{c_j}$ this is $(-1)^n$. When $e_A$ is replaced by $\iota_je_A$, it changes by $(-1)^n\w^{c_j}$, and together with $\w^{2c_j}$ this is again $(-1)^n$. So $\Psi\partial=(-1)^n\partial'\Psi$. Moreover $\Psi$ is bijective and $\Psi(t_{lk})=-t_{lk}=t_{kl}$. So $(l,k)$ lifts to $M$ if and only if $(k,l)$ lifts to $M^\tr$, both for $\w$. Now apply (a) to $M^\tr$.
+\end{proof}
+
+Everything proved for $\w$ holds for $\w^2$, since $\w$ was an arbitrary root of $X^2+X+1$.
+
+\subsection{Where the model comes from}\label{sec:origin}
+This subsection is motivation and is not used in any proof. Over a field of characteristic different from $2$ and $3$ write an elliptic curve as $y^2=x^3+a_4xz^4+a_6z^6$, with weights $3,2,1$ for $y,x,z$. By a theorem of Orlov its derived category is equivalent to the category of graded matrix factorizations of $W=y^2-x^3-a_4xz^4-a_6z^6$, because $3+2+1=6$ is the degree of $W$ \cite[Theorem 3.11(iii) and Remark 3.12]{Orlov}. The residue field and its grading shifts give basic objects of this category, and higher products on the endomorphisms of the residue field show the coefficients of $W$ \cite[Theorem 5.9]{Dyckerhoff}. The algebra $\cA\ten R[b]/(b^2)$ imitates these endomorphisms: $a$ and $h$ belong to the variable $x$ and the term $x^3$, the letter $b$ belongs to $z$, and $y$ contributes only a quadratic term. Here $b$ has no higher products, so nothing is left of $a_4$ and $a_6$, as for the cuspidal cubic $y^2=x^3$. This explains the name. (For the cuspidal cubic Lekili and Perutz prove a related statement, the formality of the endomorphism algebra of the sum of the structure sheaf and the skyscraper sheaf at the point at infinity \cite[Lemma 3.4]{LekiliPerutz}.) We neither prove nor need a comparison between $\cB_m$ and sheaves on smooth curves or on the cuspidal cubic.
+
+On a product of $m$ curves, $\cB_m$ plays the role of the endomorphism algebra of a sum of box products of such objects, and a gluing that of a twisted complex built from $r$ copies of this sum. The vectors $c$ label characters of a finite symmetry group. The first Hochschild cohomology of a smooth elliptic curve is two-dimensional, and $\gamma_j^+$, $\gamma_j^-$ play the role of the images of a basis for the $j$-th curve. The $m^2$ products of a first basis vector for $l$ and a second one for $k$ correspond to the directions, and $O_{lk}$ to the obstruction in $\Ext^2$. In \cite[Proposition 8.3.9]{Markman} the analogous map $HH^2(X)\to\Ext^2(F,F)$ on an abelian threefold has rank $6$, hence a kernel of dimension $9=3^2$. We make no claim about what happens when the omitted terms are restored.
+
+\section{Conjugation cubes}\label{sec:cubes}
+
+Let $C$, $\pi_\beta=\{u_\beta,v_\beta\}$ and $\tau_x$ be as in Section~\ref{sec:intro}, and let $\eta_\beta\in R$ be arbitrary. Rows and columns of matrices of size $r=2^q$ are indexed by $x\in\{0,1\}^q$, and $E_{xy}$ is the matrix unit. We write $x+\beta$ for $x$ with $x_\beta=0$ replaced by $1$. The vertex before $j$ in the copy $C_x$ is $p_x(j)=\tau_x(\tau_x(j)-1)$. Let $N_\beta=\sum_{x:\,x_\beta=0}E_{x,x+\beta}$. Put
+\begin{equation}\label{cube}
+   M_j=B_j+A_j,\quad B_j=\sum_xb_{p_x(j)}E_{xx},\quad
+   A_j=\begin{cases}\ \ \eta_\beta(b_{u_\beta}+b_{v_\beta})N_\beta& j=u_\beta,\\ -\eta_\beta(b_{u_\beta}+b_{v_\beta})N_\beta& j=v_\beta,\\ \ \ 0& \text{otherwise.}\end{cases}
+\end{equation}
+For $j$ in the pair $\pi_\beta$ we write $\eta_j$ for the coefficient at $j$, that is $\eta_{u_\beta}=\eta_\beta$ and $\eta_{v_\beta}=-\eta_\beta$. In characteristic $2$ these are equal. The order of the two vertices in a pair only affects the sign of $\eta_\beta$, and the order of the pairs only the numbering of the copies.
+
+\begin{lemma}\label{lem:cube}
+The matrices \eqref{cube} form a gluing.
+\end{lemma}
+\begin{proof}
+The following rule will be used several times. If $x_\beta=0$ and $j\notin\pi_\beta$, then
+\begin{equation}\label{rule}
+   p_{x+\beta}(j)=\tau_\beta(p_x(j)),\qquad \tau_\beta=(u_\beta\,v_\beta),
+\end{equation}
+because $\tau_{x+\beta}=\tau_\beta\tau_x$ and $\tau_\beta(j)=j$. If $\{j,j'\}=\pi_\beta$, then $p_{x+\beta}(j)=\tau_\beta(p_x(j'))=p_x(j')$; here $p_x(j')\notin\pi_\beta$ since $j$ and $j'$ are not neighbours in $C_x$.
+
+\emph{Commutation.} The $B$'s commute, and so do the $A$'s. Let $s_\beta=b_{u_\beta}+b_{v_\beta}$. For $j\notin\pi_\beta$ the entry of $[B_j,s_\beta N_\beta]$ at $(x,x+\beta)$ is $(b_{p_x(j)}-b_{\tau_\beta p_x(j)})s_\beta$. This is $0$ or $\pm(b_{u_\beta}-b_{v_\beta})(b_{u_\beta}+b_{v_\beta})=0$. So $[M_i,M_j]=0$ unless $\{i,j\}=\pi_\beta$. In that case it equals $\mp\eta_\beta s_\beta[B_{u_\beta}+B_{v_\beta},N_\beta]$, and this vanishes because $B_{u_\beta}+B_{v_\beta}$ has the same entry at $x$ and at $x+\beta$.
+
+\emph{Cubes.} We have $B_j^2=0$, $A_j^2=0$ and $A_jB_jA_j=0$, since $N_\beta$ cannot be applied twice. So $M_j^3=B_jA_jB_j$. Its entry at $(x,x+\beta)$ is $\eta_js_\beta b_{p_x(u_\beta)}b_{p_x(v_\beta)}$, and the contributions of $u_\beta$ and $v_\beta$ cancel.
+\end{proof}
+
+The gluing \eqref{cube} is the \emph{conjugation cube} of $(C,\{\pi_\beta\},\{\eta_\beta\})$. For $q=0$ it is the oriented cycle itself. If $j$ is in a swapped pair, we say that $j$ is \emph{moved}, and we write $j'$ for its partner.
+
+\begin{lemma}\label{lem:common}
+Let $\{l,k\}$ not be a swapped pair. Let $U=\{l,l'\}$ if $l$ is moved and $U=\{l\}$ otherwise, and define $V$ in the same way for $k$. Then $\{l,k\}\in\Icom$ if and only if $\{i,j\}$ is an edge of $C$ for all $i\in U$, $j\in V$. If $\{l,k\}\in\Icom$ and both $l$ and $k$ are moved, then $m=4$ and $q=2$.
+\end{lemma}
+\begin{proof}
+$\{l,k\}$ is an edge of $C_x$ if and only if $\tau_x\{l,k\}$ is an edge of $C$. As the pairs are disjoint and $\{l,k\}$ is not one of them, $\tau_x\{l,k\}$ runs through all $\{i,j\}$ with $i\in U$, $j\in V$. If $U$ and $V$ have two elements and all four $\{i,j\}$ are edges of $C$, then $C$ contains a cycle of length $4$, so $m=4$ and $q=2$.
+\end{proof}
+
+\begin{lemma}\label{lem:transpose}
+Let $M$ be the cube of $(C,\{\pi_\beta\},\{\eta_\beta\})$, and let $\tau$ be the product of all the transpositions $(u_\beta\,v_\beta)$. Then $M^\tr$ is, after renaming the copies $x\mapsto(1,\dots,1)-x$, the cube of $(\tau(C),\{\pi_\beta\},\{\eta_\beta\})$. Both cubes have the same common edges.
+\end{lemma}
+\begin{proof}
+Transposition and the renaming exchange $x$ and $x+\beta$ twice, so $N_\beta$ is preserved. The diagonal entry of $M_j$ that was at $\bar x=(1,\dots,1)-x$ is now at $x$. It belongs to the copy $\tau_{\bar x}(C)=\tau_x(\tau(C))$.
+\end{proof}
+
+\section{Directions that lift}\label{sec:lift}
+
+The two identities of this section hold for arbitrary $\eta_\beta\in R$, and $3$ need not be invertible.
+
+\begin{proposition}\label{prop:swap}
+Let $\{l,k\}=\pi_\beta$ be a swapped pair, and let $\eta_l$ be the coefficient at $l$. Then in $\cK_{lk}$
+\[
+   \partial\bigl((e_l-\w^2e_k)(\w^2b_l+b_k)\ten N_\beta^\tr\bigr)=(\w-1)\,\eta_l\,t_{lk} .
+\]
+\end{proposition}
+\begin{proof}
+Put $\sigma=\w^2b_l+b_k$, $Y=\sigma N_\beta^\tr$ and $s=b_l+b_k$. The nonzero entries of $Y$ are at $(x+\beta,x)$ with $x_\beta=0$.
+
+\emph{Vertices $j\ne l,k$.} We show $L_jY=YM_j$. The arrows of the other swapped pairs commute with $N_\beta^\tr$, and they contain neither $b_l$ nor $b_k$, so they are the same in $L_j$ and $M_j$. For the diagonal parts let $i=p_x(j)$. By \eqref{rule} the entry at $(x+\beta,x)$ is $(\si_c(b_{\tau_\beta(i)})-b_i)\sigma$. It is $0$ for $i\ne l,k$. It is $(\w b_k-b_l)\sigma=0$ for $i=l$ and $(\w^2b_l-b_k)\sigma=0$ for $i=k$.
+
+\emph{Vertices $l$ and $k$.} Write matrices as $2\times2$ blocks according to $x_\beta=0,1$. Let $B$ and $B'$ be the blocks of $B_l$ and $B_k$ for $x_\beta=0$, with entries $b_{p_x(l)}$ and $b_{p_x(k)}$. They do not contain $b_l,b_k$, and $B^2=B'^2=0$. With $\eta=\eta_l$, and by the proof of Lemma~\ref{lem:cube},
+\begin{gather*}
+ M_l=\begin{pmatrix}B&\eta s\\0&B'\end{pmatrix},\qquad
+ L_l=\begin{pmatrix}\w B&\eta s_l\\0&\w B'\end{pmatrix},\\
+ M_k=\begin{pmatrix}B'&-\eta s\\0&B\end{pmatrix},\qquad
+ L_k=\begin{pmatrix}\w^2B'&-\eta s_k\\0&\w^2B\end{pmatrix},
+\end{gather*}
+where $s_l=b_l+\w^2b_k$ and $s_k=\w b_l+b_k$. The element in question is $e_lY-\w^2e_kY$. The coefficient of $e_l\we e_k$ in its boundary is
+\[
+  -\w^2(L_lY-YM_l)-(L_kY-YM_k)=
+  \begin{pmatrix}\eta(s_k-\w^2s_l)\sigma&0\\ 0&\eta(\w^2-1)s\sigma\end{pmatrix},
+\]
+where the lower left entry is $(-B'+\w^2B-\w^2B+B')\sigma=0$. Since $s_k\sigma=-b_lb_k$, $s_l\sigma=-\w^2b_lb_k$ and $s\sigma=-\w b_lb_k$, both diagonal entries equal $(\w-1)\eta b_lb_k$.
+
+It remains to see that the contractions cancel, that is $Q_l=\w^2Q_k$ for $Q_j=L_j^2Y+L_jYM_j+YM_j^2$. The products of three linear forms in $b_l,b_k$ vanish, and one gets
+\begin{align*}
+ Q_l&=\begin{pmatrix}\eta s_l\sigma\,(B+\w B+\w B')&0\\ \w\sigma BB'&\eta s\sigma\,(B+B'+\w B')\end{pmatrix},\\
+ Q_k&=\begin{pmatrix}-\eta s_k\sigma\,(B'+\w^2B+\w^2B')&0\\ \w^2\sigma BB'&-\eta s\sigma\,(B+B'+\w^2B)\end{pmatrix}.
+\end{align*}
+The lower left entries agree. The upper left entries of $Q_l$ and $\w^2Q_k$ are both $\eta b_lb_k(\w B-B')$. The lower right entries are both $\eta s\sigma(B-\w^2B')$.
+\end{proof}
+
+\begin{proposition}\label{prop:edge}
+Let $\{l,k\}$ be a common edge. Then the element $Y\in\cK_{lk}^3$ defined below satisfies $\partial Y=3\,t_{lk}$.
+\end{proposition}
+
+We define $Y$ in three cases. (A) Neither $l$ nor $k$ is moved, and the edge is $l\to k$ in $C$, hence in every copy. (B) $l$ is moved and $k$ is not. (C) Both are moved, and the edge is $l\to k$ in $C$. Then $m=4$ and $q=2$ by Lemma~\ref{lem:common}, and $C$ is $l\to k\to l'\to k'\to l$. In all other cases one of these three holds after $l$ and $k$ are exchanged, and we define $Y$ to be minus the element for $(k,l)$ formed with $\w^2$. By Lemma~\ref{lem:sym}(a) this reduces the proposition to the three cases.
+
+Write $Y=\sum_{x\le y}Y_{xy}\ten E_{xy}$. The diagonal entries are
+\begin{equation}\label{Y0}
+   Y_{xx}=(1-\w^2)\,b_ke_l\ \text{ if } l\to k\text{ in }C_x,\qquad Y_{xx}=(\w-1)\,b_le_k\ \text{ if } k\to l\text{ in }C_x .
+\end{equation}
+If $l$ is moved by the pair $\pi_\beta$, then for $x_\beta=0$
+\begin{equation}\label{Y1}
+   Y_{x,x+\beta}=\begin{cases}\ \ \eta_l\,(b_l+b_{l'})(\w e_l-e_{l'})&\text{if } l\to k\text{ in }C_x,\\ -\eta_l\,(\w^2b_l+b_{l'})(e_l-e_{l'})&\text{if } k\to l\text{ in }C_x.\end{cases}
+\end{equation}
+In case (C), if $k$ is moved by $\pi_\gamma$, then for $x_\gamma=0$
+\begin{equation}\label{Y1k}
+   Y_{x,x+\gamma}=\begin{cases}\ \ \eta_k\,(\w b_k+b_{k'})(e_k-e_{k'})&\text{if } l\to k\text{ in }C_x,\\ -\eta_k\,(b_k+b_{k'})(\w^2e_k-e_{k'})&\text{if } k\to l\text{ in }C_x,\end{cases}
+\end{equation}
+and finally, with copies written as $(x_l,x_k)$,
+\begin{equation}\label{Y2}
+   Y_{00,11}=(1-\w^2)\,\eta_l\eta_k\,Z,\qquad Z=(\w b_l-b_{l'})e_k+b_le_{k'} .
+\end{equation}
+All other entries are $0$. Exchanging $l$ and $k$, replacing $\w$ by $\w^2$ and changing the sign turns \eqref{Y1} into \eqref{Y1k} and \eqref{Y0} into itself.
+
+\begin{proof}[Proof of Proposition~\ref{prop:edge}]
+All matrices $M_j$, $L_j$ and $Y$ are upper triangular for the partial order of $\{0,1\}^q$. So the entry of $\partial Y$ at $(x,y)$ involves only the copies between $x$ and $y$. We compute these entries for increasing $y$.
+
+\emph{Diagonal entries.} Let $i\to v$ be the edge $\{l,k\}$ with its direction in $C_x$, so $Y_{xx}$ is a multiple of $b_ve_i$. The contraction at $i$ vanishes, because the diagonal entries of $L_i^2$, $L_iM_i$ and $M_i^2$ contain $b_{p_x(i)}^2$. For $j\ne i$ the entry of $L_j-M_j$ is $(\w^{c_j-c_p}-1)b_p$ with $p=p_x(j)$. If $j\ne v$, then $p\ne i$, and the entry is $0$ or a multiple of $b_v$, which is killed by $b_v$. So only $j=v$, $p=i$ remains. For $(i,v)=(l,k)$ we get $(1-\w^2)(\w-1)b_lb_k\,e_k\we e_l=3b_lb_k\,e_l\we e_k$. For $(i,v)=(k,l)$ we get $(\w-1)(\w^2-1)b_lb_k\,e_l\we e_k=3b_lb_k\,e_l\we e_k$. In both cases this is the entry of $3t_{lk}$.
+
+\emph{Pairs that do not meet $\{l,k\}$.} Let $\pi_\gamma$ be such a pair. Then $C_x$ and $C_{x+\gamma}$ contain the edge $\{l,k\}$ in the same direction. So the entries of $Y$ do not change when $x_\gamma$ and $y_\gamma$ are changed together, and $Y$ commutes with $N_\gamma$. The arrows of $\pi_\gamma$ are the same in $L_j$ and $M_j$. Finally $Y$ does not contain $e_j$ for $j\in\pi_\gamma$, so these arrows do not enter a contraction. Hence they contribute nothing to $\partial Y$. This proves case (A). In the remaining cases it leaves the entries where $y$ is obtained from $x$ by pairs that meet $\{l,k\}$.
+
+\emph{Entries at $(x,x+\beta)$, where $\pi_\beta=\{l,l'\}$.} By the first remark we may replace the cube by its $2\times2$ block for $x$ and $x+\beta$. This is the cube with the single pair $\{l,l'\}$ on the cycle $C_x$, and we write $0,1$ for $x,x+\beta$. Both $\{l,k\}$ and $\{l',k\}$ are edges of $C_x$, so $k$ lies between $l$ and $l'$.
+
+Assume first that $l\to k\to l'$ in $C_x$. Let $g$ be the vertex before $l$. As $m\ge4$, $g\notin\{l,k,l'\}$. Put $\eta=\eta_l$ and $s=b_l+b_{l'}$. Then
+\begin{gather*}
+ M_l=\begin{pmatrix}b_g&\eta s\\0&b_k\end{pmatrix},\quad
+ L_l=\begin{pmatrix}\w b_g&\eta(b_l+\w b_{l'})\\0&\w^2b_k\end{pmatrix},\quad
+ M_k=\begin{pmatrix}b_l&0\\0&b_{l'}\end{pmatrix},\quad
+ L_k=\begin{pmatrix}\w b_l&0\\0&\w^2b_{l'}\end{pmatrix},\\
+ M_{l'}=\begin{pmatrix}b_k&-\eta s\\0&b_g\end{pmatrix},\quad
+ L_{l'}=\begin{pmatrix}\w b_k&-\eta(\w^2b_l+b_{l'})\\0&b_g\end{pmatrix},\quad
+ Y=\begin{pmatrix}(1-\w^2)b_ke_l&\eta s(\w e_l-e_{l'})\\0&(\w-1)b_le_k\end{pmatrix}.
+\end{gather*}
+Put $f_j=(L_j)_{00}-(M_j)_{11}$. For $j\notin\{l,l',k\}$ the vertex $i$ before $j$ in $C_x$ is neither $l$ nor $k$. So $f_j=0$, or $i=l'$ and $f_j=b_{l'}-b_l$. In both cases $f_js=0$, and such $j$ contribute nothing. The wedge terms of $\partial Y$ at $(0,1)$ are
+\[
+   \sum_{j\in\{l,l',k\}}e_j\we\bigl(f_jY_{01}+(L_j)_{01}Y_{11}-Y_{00}(M_j)_{01}\bigr),
+\]
+with $f_l=\w b_g-b_k$, $f_{l'}=\w b_k-b_g$, $f_k=\w b_l-b_{l'}$ and $sf_k=(\w-1)b_lb_{l'}$. Collecting the coefficients we find
+\begin{align*}
+ e_l\we e_k:&\quad \eta(b_l+\w b_{l'})(\w-1)b_l-\w\eta sf_k=\bigl(\w(\w-1)-\w(\w-1)\bigr)\eta b_lb_{l'}=0,\\
+ e_{l'}\we e_k:&\quad -\eta(\w^2b_l+b_{l'})(\w-1)b_l+\eta sf_k=\bigl(-(\w-1)+(\w-1)\bigr)\eta b_lb_{l'}=0,\\
+ e_l\we e_{l'}:&\quad -\eta s\bigl(f_l+\w f_{l'}+(1-\w^2)b_k\bigr)=0 .
+\end{align*}
+In the contraction at $l$ the terms at $(0,1)$ are
+\[
+ \w b_g\bigl((1-\w^2)b_k\,\eta s+\w\eta s\,b_k\bigr)+(1-\w^2)b_k\,\eta s(b_g+b_k)=\bigl((1+\w)(1-\w^2)+\w^2\bigr)\eta s\,b_gb_k=\w\,\eta s\,b_gb_k .
+\]
+In the contraction at $l'$ they are $\w b_k\cdot(-\eta s)\cdot b_g$. The sum is $0$. The contraction at $k$ has no entry at $(0,1)$, since $M_k$ and $L_k$ are diagonal.
+
+Assume now that $l'\to k\to l$ in $C_x$. Then $l\to k\to l'$ in $C_{x+\beta}$. We apply the map $\Psi$ of Lemma~\ref{lem:sym}(b) to the case just treated, for the cycle $C_{x+\beta}$ and with $\w^2$ in place of $\w$. By Lemma~\ref{lem:transpose} the transposed gluing is the cube on $C_x$, after the two copies are renamed. So $\Psi$ takes values in $\cK_{kl}$ formed with $\w^2$, which is $\cK_{lk}$ formed with $\w$ by Lemma~\ref{lem:sym}(a). On elements of exterior degree one $\Psi$ transposes the matrix and replaces $e_l,e_k,e_{l'}$ by $-\w e_l,-\w^2e_k,-e_{l'}$ and $b_l,b_k,b_{l'}$ by $\w^2b_l,\w b_k,b_{l'}$. The three entries of $Y$, formed with $\w^2$, become
+\begin{align*}
+  (0,0):&\quad (1-\w)\,b_ke_l\ \mapsto\ -(1-\w)\w^2\,b_ke_l=(1-\w^2)\,b_ke_l,\\
+  (0,1):&\quad \eta(b_l+b_{l'})(\w^2e_l-e_{l'})\ \mapsto\ -\eta(\w^2b_l+b_{l'})(e_l-e_{l'}),\\
+  (1,1):&\quad (\w^2-1)\,b_le_k\ \mapsto\ -(\w^2-1)\w\,b_le_k=(\w-1)\,b_le_k .
+\end{align*}
+Transposition and the renaming of the copies together keep the place $(0,1)$ and exchange $(0,0)$ and $(1,1)$. So these are the entries \eqref{Y0} and \eqref{Y1} for the present case. As $\Psi$ commutes with the differentials up to sign, their boundary has entry $0$ at $(0,1)$. This proves case (B). In case (C) it also proves that the entries at $(x,x+\gamma)$ vanish, by the exchange of $l$ and $k$ noted after \eqref{Y2}.
+
+\emph{The entry at $((0,0),(1,1))$ in case (C).} The copies $(0,0)$ and $(1,1)$ are both equal to $C$, and the other two are the reversed cycle. No contraction contributes. Indeed, each $M_j$ contains arrows of one pair only, and $Y_{x,x+\beta}$ contains only $e_l,e_{l'}$, whose matrices have no arrows of $\pi_\gamma$, and conversely. For $Y_{00,11}$ the contraction at $j$ contains $b_{p(j)}^2$. Let
+\[
+  s_l=b_l+b_{l'},\quad \tilde s_l=\w^2b_l+b_{l'},\quad s_k=b_k+b_{k'},\quad\tilde s_k=\w b_k+b_{k'} .
+\]
+The arrows of $L_l,L_{l'},L_k,L_{k'}$ carry $\w\eta_l\tilde s_l$, $-\eta_l\tilde s_l$, $\w^2\eta_k\tilde s_k$ and $-\eta_k\tilde s_k$. So the four entries \eqref{Y1}, \eqref{Y1k} contribute $\eta_l\eta_k$ times
+\begin{multline*}
+ -\tilde s_ls_k(\w e_l-e_{l'})\we(\w^2e_k-e_{k'})+\tilde s_l\tilde s_k(e_l-e_{l'})\we(\w^2e_k-e_{k'})\\
+ +s_ls_k(\w e_l-e_{l'})\we(e_k-e_{k'})-s_l\tilde s_k(e_l-e_{l'})\we(e_k-e_{k'})
+\end{multline*}
+\[
+ =\bigl(s_k(\w e_l-e_{l'})-\tilde s_k(e_l-e_{l'})\bigr)\we\bigl(s_l(e_k-e_{k'})-\tilde s_l(\w^2e_k-e_{k'})\bigr).
+\]
+The first factor is $(\w-1)\vartheta$ with $\vartheta=b_{k'}e_l+b_ke_{l'}$, and the second is $-(1-\w^2)Z$. The entry $Y_{00,11}$ contributes $f\we Y_{00,11}$ with $f=\sum_j\bigl((L_j)_{00,00}-(M_j)_{11,11}\bigr)e_j=(\w-1)(\vartheta+b_le_k)$. As $b_le_k\we Z=0$, this contribution is $(\w-1)(1-\w^2)\eta_l\eta_k\,\vartheta\we Z$, and the sum is $0$.
+\end{proof}
+
+\section{Directions that do not lift}\label{sec:block}
+
+\begin{proposition}\label{prop:three}
+If $3\notin R^\times$, then no direction $(l,k)$ with $l\ne k$ lifts to any conjugation cube over $R$.
+\end{proposition}
+\begin{proof}
+The complex $\cK_{lk}$ and $t_{lk}$ are compatible with ring homomorphisms. So we may replace $R$ by a residue field of a maximal ideal that contains $3$. In characteristic $3$ we have $\w^2+\w+1=(\w-1)^2$, hence $\w=1$ and $L_j=M_j$. Let $\varphi(X)$ be the trace of the coefficient of $b_lb_k\,e_l\we e_k$ in $X$. It vanishes on $\partial\cK_{lk}$, because $\Tr(M_jY-YM_j)=0$ and $\Tr(M_j^2Y+M_jYM_j+YM_j^2)=3\Tr(M_j^2Y)=0$. But $\varphi(t_{lk})=2^q\ne0$.
+\end{proof}
+
+The rest of this section proves the following statement.
+
+
+\begin{proposition}\label{prop:block}
+Let $l\ne k$, and let $\{l,k\}$ be neither a swapped pair nor a common edge. Then $(l,k)$ does not lift, for arbitrary $\eta_\beta\in R$ and without any condition on $3$.
+\end{proposition}
+
+\subsection{Reduction to at most four vertices}\label{sec:local}
+Let $U$ and $V$ be as in Lemma~\ref{lem:common} and $T=U\cup V$, which has at most four elements. The sets $U$, $V$ are disjoint because $\{l,k\}$ is not a swapped pair. We write $l_0=l$, $l_1=l'$, $k_0=k$, $k_1=k'$. Consider only the copies $x$ in which the pairs that do not meet $\{l,k\}$ are not swapped. Such a copy is given by $(x_l,x_k)$, where a coordinate is absent if the vertex is not moved. An absent coordinate counts as $0$. Let $n\in\{1,2,4\}$ be the number of these copies, and
+\[
+   \cK^\circ=\Lambda(e_j:j\in T)\ten R[b_l,b_k]/(b_l^2,b_k^2)\ten\Mat_n(R).
+\]
+Let $\res:\cK_{lk}\to\cK^\circ$ be the linear map that sets $b_s=0$ for $s\ne l,k$, drops all $e_A$ with $A\not\subseteq T$, and keeps the block of the $n$ copies.
+
+\begin{lemma}
+The map $\res$ commutes with the differentials if $\cK^\circ$ is given the differential \eqref{K} with $j$ running through $T$ and with the matrices $\res M_j$, $\res L_j$.
+\end{lemma}
+\begin{proof}
+Setting $b_s=0$ is compatible with \eqref{K}. Afterwards the arrows of a pair that does not meet $\{l,k\}$ are zero, so all matrices are block diagonal with respect to these pairs, and we may pass to one block. Let $j\notin T$. In the block $M_j$ is diagonal, and $p_x(j)=\tau_x(j-1)$. If $j-1\in U$, then $p_x(j)\in U$ and the entries of $M_j$ are $0$ or $b_l$. If $j-1\in V$, they are $0$ or $b_k$. Otherwise they are $0$. So for a given $j$ only one of the variables $b_l,b_k$ occurs, its square is zero, and the contraction at $j$ vanishes. Therefore the elements $e_A$ with $A\not\subseteq T$ span a subcomplex, which we may divide out.
+\end{proof}
+
+So it is enough to find an $R$-linear functional $\varphi$ on $\cK^\circ$ in degree $6$ that vanishes on the boundaries and takes the value $1$ on $\res(t_{lk})=b_lb_k\,e_l\we e_k\ten1$. As $R\ne0$, this proves Proposition~\ref{prop:block}. Write
+\[
+   \res M_j=b_lF_j+b_kG_j,\qquad \res L_j=\alpha_jb_lF_j+\beta_jb_kG_j ,
+\]
+with $(\alpha_l,\alpha_{l'},\alpha_k,\alpha_{k'})=(1,\w^2,\w,\w^2)$ and $(\beta_l,\beta_{l'},\beta_k,\beta_{k'})=(\w^2,\w,1,\w)$.
+If $l$ is moved, let $N_l$ be the matrix that raises $x_l$ from $0$ to $1$, and define $N_k$ similarly. Then
+\begin{equation}\label{FG}
+   F_l=\eta_lN_l,\quad F_{l'}=-\eta_lN_l,\qquad G_k=\eta_kN_k,\quad G_{k'}=-\eta_kN_k ,
+\end{equation}
+with $F_l=0$ or $G_k=0$ if $l$ or $k$ is not moved. The remaining matrices are diagonal with entries $0$ and $1$. By the definition of $p_x$,
+\begin{equation}\label{diag}
+\begin{aligned}
+  (F_{k_e})_{xx}=1&\iff l_{x_l}\to k_{e+x_k}\text{ is an edge of }C,\\
+  (G_{l_e})_{xx}=1&\iff k_{x_k}\to l_{e+x_l}\text{ is an edge of }C,
+\end{aligned}
+\end{equation}
+where indices are added modulo $2$. The edges between $U$ and $V$ are all that matters. In degree $3$, $\cK^\circ$ is spanned by the elements $e_pb_kY$, $e_pb_lY$ and $e_p\we e_q\we e_sY$, and in degree $6$ by $e_p\we e_qb_lb_kY$, $e_T\,b_lY$ and $e_T\,b_kY$, the last two only if $\abs T=4$. We define $\varphi$ by matrices $\Gamma_{pq}=-\Gamma_{qp}$ and a matrix $\Delta_{pqst}$ that is alternating in its indices:
+\[
+   \varphi(e_p\we e_q\,b_lb_kY)=\Tr(\Gamma_{pq}Y),\qquad \varphi(e_p\we e_q\we e_s\we e_t\,b_lY)=\Tr(\Delta_{pqst}Y),
+\]
+and $\varphi=0$ on elements with four $e$'s and $b_k$. Put $H_j=F_jG_j+G_jF_j$ and
+\[
+   \Theta_j(\Gamma)=\alpha_j\beta_j\Gamma H_j+\alpha_jG_j\Gamma F_j+\beta_jF_j\Gamma G_j+H_j\Gamma .
+\]
+Using $\Tr(PQ)=\Tr(QP)$ in the expansion of \eqref{K}, we see that $\varphi$ vanishes on all boundaries if and only if the following equations hold for all distinct $p,q,s\in T$, with sums over $j\in T$:
+\begin{align}
+ (\mathrm I_p)&&\textstyle\sum_j(\alpha_j\Gamma_{jp}F_j-F_j\Gamma_{jp})&=0,\notag\\
+ (\mathrm{II}_p)&&\textstyle\sum_j(\beta_j\Gamma_{jp}G_j-G_j\Gamma_{jp})&=0,\label{ABC}\\
+ (\mathrm{III}_{pqs})&&\textstyle\sum_j(\alpha_j\Delta_{jpqs}F_j-F_j\Delta_{jpqs})&=\Theta_p(\Gamma_{qs})+\Theta_q(\Gamma_{sp})+\Theta_s(\Gamma_{pq}).\notag
+\end{align}
+The three lines come from $e_pb_kY$, $e_pb_lY$ and $e_p\we e_q\we e_sY$. The value on $\res(t_{lk})$ is $\Tr\Gamma_{lk}$.
+
+\subsection{Which patterns of edges occur}
+No two vertices are joined in both directions, and every vertex has one edge out and one edge in. By Lemma~\ref{lem:common} at least one pair $\{i,j\}$ with $i\in U$, $j\in V$ is not an edge. We claim that, up to exchanging $l$ and $k$, one of three cases holds. \emph{Case} (a): some $l_i\in U$ has no edge into $V$, and some $k_j\in V$ has no edge into $U$. \emph{Case} (b): every vertex of $U$ has an edge into $V$, there is no edge from $V$ to $U$, and $\abs V=2$. \emph{Case} (c): $\abs U=\abs V=2$, and the edges between $U$ and $V$ form a path $l_i\to k_b\to l_{1-i}\to k_{1-b}$.
+
+Suppose (a) fails. After exchanging $l$ and $k$ we may assume that every vertex of $U$ has an edge into $V$. If there is no edge from $V$ to $U$, then $\abs V=2$, since otherwise $\abs U=1$ and $l\to k$ is a common edge. This is (b). If there is an edge from $V$ to $U$, then at least $\abs U+1$ and at most $\abs U\abs V-1$ pairs are joined. So $\abs U=\abs V=2$ and there are exactly three edges, one of them $k_b\to l_{1-i}$, say. The edge out of $l_{1-i}$ does not go back to $k_b$, so it goes to $k_{1-b}$. The edge out of $l_i$ then goes to $k_b$. This is (c).
+
+The exchange of $l$ and $k$ is harmless by Lemma~\ref{lem:sym}(a). We now give $\varphi$ in each case, and write $E_x$ for $E_{xx}$.
+
+\subsection{Case (a): one copy suffices}
+Let $x=(i,j)$ be the copy with $x_l=i$, $x_k=j$. (Here $i=0$ if $l$ is not moved, and $j=0$ if $k$ is not moved.) Let $\Delta=0$ and
+\[
+ \Gamma_{l_ek_f}=\mu_e\nu_f\,E_x,\qquad \mu_0=\nu_0=1,\quad
+ \mu_1=\begin{cases}\w&i=0\\1&i=1,\end{cases}\quad
+ \nu_1=\begin{cases}\w^2&j=0\\1&j=1,\end{cases}
+\]
+and $\Gamma_{pq}=0$ if $p,q$ are both in $U$ or both in $V$. By \eqref{diag} and the choice of $i$ and $j$,
+\begin{equation}\label{zero}
+  F_{k},F_{k'}\text{ vanish at all copies with }x_l=i,\qquad G_{l},G_{l'}\text{ vanish at all copies with }x_k=j .
+\end{equation}
+$(\mathrm I_{k_f})$: only $j=l,l'$ occur, and by \eqref{FG} the sum is $\nu_f\eta_l\bigl((1-\w^2\mu_1)E_xN_l-(1-\mu_1)N_lE_x\bigr)$. If $i=0$, then $N_lE_x=0$ and $\w^2\mu_1=1$. If $i=1$, then $E_xN_l=0$ and $\mu_1=1$. If $l$ is not moved, there is nothing to check. $(\mathrm I_{l_e})$: only $F_k,F_{k'}$ occur, and they vanish at $x$. The equations $(\mathrm{II}_p)$ follow in the same way, with $1-\w\nu_1$ in place of $1-\w^2\mu_1$. $(\mathrm{III})$: in $\Theta_j(E_x)$ with $j\in U$ every term contains $G_j$ at a copy that differs from $x$ at most in $x_l$, so it is $0$ by \eqref{zero}. The same holds for $j\in V$ with $F_j$. Finally $\Tr\Gamma_{lk}=1$.
+
+\subsection{Case (b): two copies}
+Now $G_l=G_{l'}=0$. Let $l\to k_e$ be the edge out of $l$. We use only the two copies with $x_l=0$ and denote them by $0,1$, the value of $x_k$. So $E_0,E_1$ are the diagonal matrix units there, and $N=E_{01}$ is the block of $N_k$. Let $\Delta=0$, $\Gamma_{pq}=0$ for $p,q$ both in $U$ or both in $V$, and
+\[
+   \Gamma_{l_ik}=\mu_i\,E_{1-e},\qquad \Gamma_{l_ik'}=\mu_i\,\nu\,E_e,\qquad \mu_0=1,\ \mu_1=\w,\qquad
+   \nu=\begin{cases}-\w^2&e=0\\-1&e=1.\end{cases}
+\]
+By \eqref{diag}, in the block $x_l=0$ we have $F_k=E_e$ and $F_{k'}=E_{1-e}$. So $F_k$ vanishes where $\Gamma_{l_ik}$ lives, and $F_{k'}$ vanishes where $\Gamma_{l_ik'}$ lives. This gives $(\mathrm I_{l_i})$, and $(\mathrm I_k)$, $(\mathrm I_{k'})$ hold as in case (a) for $x_l=0$. The equations $(\mathrm{II}_k)$, $(\mathrm{II}_{k'})$ are trivial. The sum in $(\mathrm{II}_{l_i})$ is $-\mu_i\eta_k$ times
+\[
+   E_{1-e}N-NE_{1-e}-\nu(\w E_eN-NE_e)=\begin{cases}(-1-\w\nu)N&e=0\\(1+\nu)N&e=1\end{cases}\ =0 .
+\]
+In $(\mathrm{III})$ we have $\Theta_l=\Theta_{l'}=0$, and only the triples $(l_i,k,k')$ remain. They require $\Theta_{k'}(E_{1-e})=\nu\,\Theta_k(E_e)$. Here $H_k=\eta_kN$ and $H_{k'}=-\eta_kN$ on the block. Therefore $\Theta_k(E_e)=(1+\w)\eta_kN=-\w^2\eta_kN$ and
+\[
+  \Theta_{k'}(E_{1-e})=-\eta_k\bigl((1+\w)E_{1-e}N+(1+\w^2)NE_{1-e}\bigr)=\begin{cases}\w\,\eta_kN&e=0\\ \w^2\eta_kN&e=1,\end{cases}
+\]
+and the equation holds in both cases. Again $\Tr\Gamma_{lk}=1$.
+
+\subsection{Case (c): three edges}\label{sec:three}
+By Lemmas~\ref{lem:sym}(b) and \ref{lem:transpose} we may replace $C$ by $\tau(C)$ and $\w$ by $\w^2$. In $\tau(C)$ the path is $l_{1-i}\to k_{1-b}\to l_i\to k_b$. So we may assume $i=0$, and the path is $l\to k_b\to l'\to k_{1-b}$ with $b=0$ or $1$. Write $4\times4$ matrices as tensor products, with the first factor for $x_l$ and the second for $x_k$, and put
+\[
+  P_0=E_{00},\quad P_1=E_{11},\quad N=E_{01};\qquad P_0N=N=NP_1,\quad P_1N=NP_0=N^2=0 .
+\]
+So $N_l=N\ten1$ and $N_k=1\ten N$. Table~\ref{tab:three} lists the diagonal matrices, computed from \eqref{diag}, and the functional. It has eight terms.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l|l|l@{}}
+ & $b=0$:\quad $l\to k\to l'\to k'$ & $b=1$:\quad $l\to k'\to l'\to k$\\\hline
+ $F_k$,\ \ $F_{k'}$ & $P_0\ten P_0+P_1\ten P_1$,\ \ $P_0\ten P_1+P_1\ten P_0$ & $P_0\ten P_1+P_1\ten P_0$,\ \ $P_0\ten P_0+P_1\ten P_1$\\
+ $G_l$,\ \ $G_{l'}$ & $P_1\ten P_0$,\ \ $P_0\ten P_0$ & $P_1\ten P_1$,\ \ $P_0\ten P_1$\\\hline
+ $\Gamma_{lk}$ & $P_0\ten P_1$ & $P_0\ten P_0+(\w^2-\w)\,\eta_l\eta_k\,N\ten N$\\
+ $\Gamma_{lk'}$ & $-\w^2P_0\ten P_0$ & $-P_0\ten P_1$\\
+ $\Gamma_{l'k}$ & $-\w P_1\ten P_0$ & $-\w^2P_1\ten P_1$\\
+ $\Gamma_{l'k'}$ & $\w P_1\ten P_1+(1-\w^2)\,\eta_l\eta_k\,N\ten N$ & $\w P_1\ten P_0$\\
+ $\Gamma_{kk'}$ & $-\eta_l(\w^2N\ten P_0+N\ten P_1)$ & $-\eta_l(N\ten P_0+N\ten P_1)$\\
+ $\Delta_{ll'kk'}$ & $-\eta_l\,N\ten P_0$ & $-\w\eta_l\,N\ten P_1$
+\end{tabular}
+\vspace{4pt}
+\caption{The functional for three edges. The remaining matrix $\Gamma_{ll'}$ is $0$.}\label{tab:three}
+\end{table}
+
+Clearly $\Tr\Gamma_{lk}=1$. Table~\ref{tab:check} lists the nonzero summands of the equations \eqref{ABC}. For $(\mathrm I_p)$ and $(\mathrm{II}_p)$ the summand of the index $j$ is given after the letter $j$, and the sum is $0$. The equations $(\mathrm I_l)$, $(\mathrm I_{l'})$ have only zero summands. For $(\mathrm{III}_{pqs})$ the nonzero terms on the right are given. The left side is $0$ for the triples $lkk'$ and $l'kk'$, because it contains $N^2=0$ in the first factor. All entries follow from the rules above and $1+\w+\w^2=0$. For example, let $b=0$ and consider $(\mathrm{III}_{ll'k})$. The left side comes from $j=k'$ and $\Delta_{k'll'k}=-\Delta_{ll'kk'}=\eta_lN\ten P_0$, so it is $\eta_l\bigl(\w^2(N\ten P_0)F_{k'}-F_{k'}(N\ten P_0)\bigr)=\w^2\eta_lN\ten P_0$. On the right $\Theta_{l'}(\Gamma_{kl})=0$, since $G_{l'}$ and $\Gamma_{kl}$ live on different values of $x_k$, which $F_{l'}$ does not change. With $H_l=\eta_lN\ten P_0$ one finds $\Theta_l(\Gamma_{l'k})=-\w\eta_l(\w^2+1)N\ten P_0=\w^2\eta_lN\ten P_0$. This proves Proposition~\ref{prop:block}.\qed
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l|l|l|l@{}}
+ & factor & $b=0$ & $b=1$\\\hline
+ $(\mathrm I_k)$ & $\eta_l$ & $l$: $N\ten P_1$;\ \ $l'$: $-\w N\ten P_0$; & $l$: $N\ten P_0$;\ \ $l'$: $-\w^2N\ten P_1$;\\
+ & & $k'$: $\w N\ten P_0-N\ten P_1$ & $k'$: $-N\ten P_0+\w^2N\ten P_1$\\
+ $(\mathrm I_{k'})$ & $\eta_l$ & $l$: $-\w^2N\ten P_0$;\ \ $l'$: $\w N\ten P_1$; & $l$: $-N\ten P_1$;\ \ $l'$: $\w N\ten P_0$;\\
+ & & $k$: $\w^2N\ten P_0-\w N\ten P_1$ & $k$: $-\w N\ten P_0+N\ten P_1$\\
+ $(\mathrm{II}_l)$ & $\eta_k$ & $k$: $P_0\ten N$;\ \ $k'$: $-P_0\ten N$ & $k$: $-P_0\ten N$;\ \ $k'$: $P_0\ten N$\\
+ $(\mathrm{II}_{l'})$ & $\eta_k$ & $k$: $\w P_1\ten N$;\ \ $k'$: $-\w P_1\ten N$ & $k$: $-\w^2P_1\ten N$;\ \ $k'$: $\w^2P_1\ten N$\\
+ $(\mathrm{II}_k)$ & $\eta_l\eta_k$ & only zero summands & $l$: $(\w-1)N\ten N$;\ \ $k'$: $(1-\w)N\ten N$\\
+ $(\mathrm{II}_{k'})$ & $\eta_l\eta_k$ & $l'$: $-(1-\w^2)N\ten N$;\ \ $k$: $(1-\w^2)N\ten N$ & only zero summands\\\hline
+ $(\mathrm{III}_{lkk'})$ & $\eta_k$ & $\Theta_k=-\w P_0\ten N$,\ \ $\Theta_{k'}=\w P_0\ten N$ & $\Theta_k=-\w^2P_0\ten N$,\ \ $\Theta_{k'}=\w^2P_0\ten N$\\
+ $(\mathrm{III}_{l'kk'})$ & $\eta_k$ & $\Theta_k=P_1\ten N$,\ \ $\Theta_{k'}=-P_1\ten N$ & $\Theta_k=P_1\ten N$,\ \ $\Theta_{k'}=-P_1\ten N$\\
+ $(\mathrm{III}_{ll'k})$ & $\eta_l$ & left $=\Theta_l=\w^2N\ten P_0$ & left $=\Theta_l=N\ten P_1$\\
+ $(\mathrm{III}_{ll'k'})$ & $\eta_l$ & left $=\Theta_{l'}=N\ten P_0$ & left $=\Theta_{l'}=\w N\ten P_1$
+\end{tabular}
+\vspace{4pt}
+\caption{The equations \eqref{ABC} for Table~\ref{tab:three}, up to the factor in the second column.}\label{tab:check}
+\end{table}
+
+\subsection{Proof of Theorems \ref{thm:field} and \ref{thm:ring}}
+\begin{proof}[Proof of Theorem~\ref{thm:ring}]
+The directions $(l,l)$ were treated after Definition~\ref{def:lift}. Let $l\ne k$. By Proposition~\ref{prop:three} we may assume $3\in R^\times$. Then $1-\w$ is a unit, since $(1-\w)(1-\w^2)=3$. A common edge lifts by Propositions~\ref{prop:edge} and \ref{prop:compare}. A swapped pair $\pi_\beta$ with $\eta_\beta\in R^\times$ lifts by Propositions~\ref{prop:swap} and \ref{prop:compare}. If $\{l,k\}$ is neither a common edge nor a swapped pair, it does not lift by Proposition~\ref{prop:block}.
+
+Finally let $\{l,k\}=\pi_\beta$ and $\eta_\beta\notin R^\times$. We pass to the residue field of a maximal ideal that contains $\eta_\beta$. There all $M_j$ are block diagonal with respect to $x_\beta$. The block $x_\beta=0$ is the conjugation cube on $C$ with the remaining swapped pairs. If $(l,k)$ lifted to the whole gluing, it would lift to this block. But for the block $\{l,k\}$ is not a swapped pair, and it is not a common edge because $l,k$ are not neighbours in $C$. This contradicts Proposition~\ref{prop:block}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:field}]
+In a field with a primitive cube root of unity $\w$ we have $\w^2+\w+1=0$ and $3\ne0$. So Theorem~\ref{thm:ring} gives the criterion. Swapped pairs are not edges of $C=C_0$, so they are different from the common edges, and each unordered pair gives two directions. This proves the count. For $m=4$ the pairs of non-neighbours are $\{0,2\}$ and $\{1,3\}$. By Lemma~\ref{lem:common} all four edges are common for $q=0,1,2$, and the count is $4+2(q+4)$. For $m\ge5$ we show in Proposition~\ref{prop:count} that $q+\abs{\Icom}\le m$, so at most $3m<m^2$ directions lift.
+\end{proof}
+
+\section{Counting common edges}\label{sec:count}
+
+Let $m\ge5$. For $q=0$ all $m$ edges are common. Let $q\ge1$. Let $f=m-2q$ be the number of vertices that are not moved, let $\kappa$ be the number of connected components of the graph that $C$ induces on them, and let $z$ be the number of \emph{centres}, that is, unmoved vertices whose two neighbours form a swapped pair.
+
+\begin{proposition}\label{prop:count}
+Let $m\ge5$ and $q\ge1$. Then $\abs{\Icom}=f-\kappa+2z$, and
+\begin{equation}\label{deficit}
+   q+\abs{\Icom}=m-(q-z)-(\kappa-z),\qquad z\le q,\quad z\le\kappa .
+\end{equation}
+In particular $q+\abs{\Icom}\le m$. Equality holds if and only if $m=3q$ and $C$ is divided into $q$ consecutive triples whose ends form the swapped pairs.
+\end{proposition}
+\begin{proof}
+We use Lemma~\ref{lem:common}. An edge between unmoved vertices is always common. The unmoved vertices induce $\kappa$ disjoint paths, since $q\ge1$, so there are $f-\kappa$ such edges. Let $\{i,j\}$ be an edge with $i$ unmoved and $j$ moved. It is common exactly when $\{i,j'\}$ is also an edge, that is, when $i$ is a centre. Each centre gives two common edges. An edge between two moved vertices is not common for $m\ge5$. This proves the formula for $\abs{\Icom}$, and \eqref{deficit} follows from $f=m-2q$.
+
+Both neighbours of a centre are moved, so a centre is a component by itself, and $z\le\kappa$. Two different centres have different pairs of neighbours, since $i-1,i+1$ determine $i$ for $m\ne4$. So $z\le q$. Equality $q+\abs{\Icom}=m$ means $z=q=\kappa$. Then all components are centres, $f=q$ and $m=3q$, and the $q$ triples consisting of a centre and its neighbours are disjoint and fill $C$. The converse is clear.
+\end{proof}
+
+\begin{proposition}\label{prop:max}
+Let $m\ge5$ and $1\le q\le m/2$. The maximum of $q+\abs{\Icom}$ over all choices of $q$ pairs is $m-1$ if $3q<m$, $m$ if $3q=m$, $2m-3q$ if $3q>m$ and $(m,q)\ne(5,2)$, and $2$ if $(m,q)=(5,2)$.
+\end{proposition}
+\begin{proof}
+\emph{Upper bounds.} If $3q<m$, then $f>q\ge z$. So some unmoved vertex is not a centre, hence $\kappa\ge z+1$, and \eqref{deficit} gives $q+\abs{\Icom}\le m-1$. For $3q=m$ use Proposition~\ref{prop:count}. If $3q>m$, then $\abs{\Icom}=f-(\kappa-z)+z\le f+z\le2f$, so $q+\abs{\Icom}\le q+2(m-2q)=2m-3q$. Let $(m,q)=(5,2)$. Then $f=1$. If the unmoved vertex $i$ were a centre, the other pair would be $\{i+2,i+3\}$, which are neighbours. So $z=0$, $\kappa=1$, $\abs{\Icom}=0$ and $q+\abs{\Icom}=2$ for every choice.
+
+\emph{Examples.} If $3q\le m$, take the pairs $\{3t,3t+2\}$ for $0\le t<q$. Then $z=q$. If $3q=m$ we have $\kappa=q$. If $3q<m$, the vertices $3q,\dots,m-1$ form one more component, so $\kappa=q+1$. By \eqref{deficit} the bounds are attained.
+
+Let $3q>m$ and $n=q-f\ge1$, so that $m=3f+2n$. In each of the following examples the unmoved vertices are exactly $f$ centres. Then $\kappa=z=f$ and $\abs{\Icom}=2f$, so the bound is attained.
+
+If $n\ge2$, take $\{3t,3t+2\}$ for $0\le t<f$ and $\{3f+i,3f+n+i\}$ for $0\le i<n$. The two vertices of a pair of the second kind have distance $n$ and $m-n=3f+n$ along the cycle, and both are at least $2$. This includes $f=0$.
+
+If $n=1$ and $f\ge2$, then $m=3f+2$. Take $\{0,4\}$, $\{1,3\}$ and $\{3t+2,3t+4\}$ for $1\le t<f$. These pairs are disjoint, and the remaining vertices $2$ and $3t+3$ $(1\le t<f)$ are centres. The pair $\{0,4\}$ consists of non-neighbours because $m\ge8$.
+
+If $n=1$ and $f\le1$, then $m\ge5$ forces $f=1$ and $(m,q)=(5,2)$.
+\end{proof}
+
+Theorem~\ref{thm:max} follows from Theorem~\ref{thm:field} and Propositions~\ref{prop:count} and \ref{prop:max}. Table~\ref{tab:count} lists small cases.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rr|r|rr@{\qquad\quad}rr|r|rr@{\qquad\quad}rr|r|rr@{}}
+ $m$&$q$&cubes&least&most&$m$&$q$&cubes&least&most&$m$&$q$&cubes&least&most\\\hline
+ 4&0&1&12&12&5&2&5&9&9&7&0&1&21&21\\
+ 4&1&2&14&14&6&0&1&18&18&7&1&14&15&19\\
+ 4&2&1&16&16&6&1&9&12&16&7&2&49&11&19\\
+ 5&0&1&15&15&6&2&18&10&18&7&3&35&13&17\\
+ 5&1&5&13&13&6&3&4&12&12&&&&&
+\end{tabular}
+\vspace{4pt}
+\caption{Number of cubes with given $m,q$ and the least and largest number of lifting directions, in the cuspidal model (not for smooth elliptic curves).}\label{tab:count}
+\end{table}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}\label{rem:simple}
+Call a gluing over a field \emph{simple} if the cohomology of its endomorphism complex $(\Mat_r(\cB_m),D_0)$ in degree $0$ consists of the scalars. By the remark after Proposition~\ref{prop:compare} for $c=0$, where $L_j=M_j$, this cohomology is the algebra of all constant matrices that commute with every $M_j$, since $\cK$ has no elements of degree $-3$. Let $m=4$ and $q=2$, the only case in which all directions lift. The copies $(0,0)$ and $(1,1)$ are the same cycle, so the matrix unit $E_{(0,0),(1,1)}$ commutes with all $M_j$. It is a nonzero endomorphism with square zero, and this gluing is not simple. We do not know whether a simple gluing exists to which all $m^2$ directions lift.
+\end{remark}
+
+\begin{remark}
+We assumed that the swapped pairs are disjoint. Suppose instead that $q=2$ and both coordinates $0,1$ belong to the same pair $\{u,v\}$, with coefficients $\eta_0,\eta_1$. The matrices still commute. We have $A_u^2=2\eta_0\eta_1(b_u+b_v)^2N_0N_1=4\eta_0\eta_1b_ub_vN_0N_1$, and the products $B_uA_u^2$, $A_u^2B_u$, $A_uB_uA_u$ in $M_u^3$ contribute $4b_{u-1}$, $4b_{u-1}$, $4b_{v-1}$ times $\eta_0\eta_1b_ub_vN_0N_1$. For $M_v^3$ the roles of $u$ and $v$ are exchanged. This gives
+\[
+   \sum_jM_j^3=12\,\eta_0\eta_1\,(b_{u-1}+b_{v-1})\,b_ub_v\,N_0N_1 .
+\]
+So over a field of characteristic different from $2$ and $3$ one of $\eta_0,\eta_1$ must vanish. In characteristics $2$ and $3$ this does not follow from \eqref{mc}, so disjointness is an extra assumption there. We do not study such gluings, nor pairs that share exactly one vertex.
+\end{remark}
+
+\section{Verification}\label{sec:verify}
+
+The proofs above are complete as written and do not rely on a computer. The following programs, supplied with the paper in the directory \texttt{anc} together with their output, check signs and formulas. All but the last three verify exact identities over $\Z[\w]$ with the $\eta_\beta$ as indeterminates.
+\begin{itemize}
+\item \texttt{strict.py}: $d\xi+\xi^2=0$, the closedness of $\gamma_j^\pm$, $\Phi(b_je_j)=\gamma_j^\pm$, $\Phi(t_{lk})=O_{lk}$, and $\Phi\partial=D_c\Phi$ in one direction and in low degree, for six cubes with $4\le m\le6$.
+\item \texttt{symmetries.py}: Lemmas~\ref{lem:transpose} and \ref{lem:sym}(b) for $m=4,5$, the latter on sample elements, and the three entries computed with $\Psi$ in the proof of Proposition~\ref{prop:edge} for $m\le7$.
+\item \texttt{lifts.py}: Lemma~\ref{lem:cube} and the formulas of Propositions~\ref{prop:swap} and \ref{prop:edge} for all cubes with $4\le m\le7$, all swapped pairs and all common edges, in both orders.
+\item \texttt{three.py}: every entry of Tables~\ref{tab:three} and \ref{tab:check}. \texttt{local.py}: the functionals of Section~\ref{sec:block} for each of the $44$ patterns of edges between $U$ and $V$ that can occur. \texttt{blocked.py}: the same functionals on the whole complex $\cK_{lk}$ for all cubes with $m=4,5$.
+\item \texttt{counts.py}: Propositions~\ref{prop:count} and \ref{prop:max} for all cubes with $m\le10$, the examples in the proof of Proposition~\ref{prop:max} for $m\le40$, and Table~\ref{tab:count}.
+\item \texttt{ranks.py}: Theorem~\ref{thm:ring} for $m=4,5$ over $\mathbb F_7$, $\mathbb F_4$ and $\mathbb F_3$, for one cube from each rotation class and some cubes with a coefficient $\eta_\beta=0$. It computes ranks of $\partial$ and uses none of our lifts or functionals.
+\item \texttt{independent.py}: Theorem~\ref{thm:field} for $m=4,5$ over the field with $1000003$ elements, for one cube from each rotation class and one choice of the coefficients ($96$ directions). It was written separately and shares no code with the others.
+\end{itemize}
+To rely on these checks one must trust the programs, the Python interpreter and, for the last two, the library FLINT. The programs do not check the arguments for general $m$ and $q$, or anything in Section~\ref{sec:origin}. The proofs have not been formalized.
+
+\subsection*{Use of AI}
+The examples, proofs, programs and text were produced with substantial assistance from AI systems. All checks so far were made by AI systems. Human readers are welcome.
+
+% --- explanation in plain words, added in this edition ---
+\section*{In plain words}\label{inplainwords}\phantomsection\addcontentsline{toc}{section}{In plain words}
+This section explains the result to readers from other fields. The proofs do not use it. The figure can be turned and moved at \texttt{math.hopperlabs.ai/papers/x48}.
+
+\medskip\noindent\textbf{When does gluing copies of a ring free all of its moves?} Only for a ring of four points in which both pairs of opposite points are swapped. Then all 16 moves are free. A ring of $m$ points alone has $3m$ free moves out of $m^{2}$, and from five points on no swapping gets beyond $3m$. All this holds in a simplified model, not yet for real curves.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figure.pdf}
+\caption{Left. A ring, its swapped copy, and the glue. Six points on a ring. In a copy, two points trade places. The copies are stacked and glued along dashed threads. A gold wall is an edge of every copy. The flat ring below sums up: gold pairs are free, rose pairs are blocked. Right. The board of moves, at its best. One tile for every move from point $l$ to point $k$. The ring has no first point, so the board closes up into a doughnut. Gold tiles are free, for the best choice of swaps. The paler ones go from a point to itself. The copies of the ring, the common edges and all counts are computed from the definitions, and the best choice of swaps is found by trying all of them. The rule that decides which moves are free is the paper's Theorem 1.1. It is not derived again here.}
+\end{figure}
+
+\medskip\noindent\textbf{Points on a ring.} Put four or more points on a ring and let an arrow run from each point to the next. In this paper such a ring stands for an algebraic object, and the object can try to change a little in certain basic ways. There is one such way for every ordered pair of points, so a ring of $m$ points has $m^{2}$ of them. We call them moves. A move is free if the object can follow it, and blocked if something stands in the way.
+
+\medskip\noindent\textbf{A ring alone.} For a single ring the rule is short. The move from a point to itself is always free. The move between two different points is free exactly when they are neighbors on the ring. Each point has itself and two neighbors, so $3m$ of the $m^{2}$ moves are free. For four points that is 12 of 16. The four blocked moves belong to the two pairs of opposite points.
+
+\medskip\noindent\textbf{Swap two points and glue.} To free a blocked pair, make a copy of the ring in which the two points trade places, and glue the copy to the original. The paper proves that the move between the swapped points is now free. But there is a price. Two points that were neighbors may no longer be neighbors in the copy, and then their move is blocked. After the gluing, a pair of different points is free exactly when it is swapped, or joined by an edge in every copy.
+
+\medskip\noindent\textbf{Why four is special.} On a ring of four points, swap two opposite points. Each of them still sits between the same two neighbors, so no edge is lost and two moves are gained: 14 of 16. Swap the other opposite pair as well, with four copies glued in a square, and all 16 moves are free. From five points on, the swaps together always cost at least as much as they gain.
+
+\medskip\noindent\textbf{What the paper adds.} The paper gives the exact rule for every ring and every set of swaps, with a formula for the number of free moves. It finds the largest number that a given count of points and swaps allows. From five points on it never exceeds $3m$, the value of the ring alone, and it reaches $3m$ only when the ring splits into triples whose two ends are swapped. The model is only suggested by a curve with a sharp point. Nothing is claimed for that curve or for smooth curves.
+
+\medskip\noindent\textbf{Try the smallest case.}
+\begin{enumerate}
+\item Write five points on a ring: 0 $\to $ 1 $\to $ 2 $\to $ 3 $\to $ 4 $\to $ 0. The neighbors are 01, 12, 23, 34 and 40.
+\item Let 0 and 2 trade places. The copy reads 2 $\to $ 1 $\to $ 0 $\to $ 3 $\to $ 4 $\to $ 2, and its neighbors are 21, 10, 03, 34 and 42.
+\item Which pairs are neighbors in both rings? Only 01, 12 and 34. These are the three common edges.
+\item Count the free moves: 5 from a point to itself, and 2 for each good pair. The good pairs are the swapped pair and the three common edges.
+\item 5 + 2 $\times $ (1 + 3) = 13 of 25.
+\end{enumerate}
+The ring alone has 5 + 2 $\times $ 5 = 15 free moves. The swap gained one pair and lost two, so it made things worse. This is the example of Figure 1 in the paper.
+
+\medskip\noindent\textbf{Why it matters.} One plan for a case of the Hodge conjecture needs an object that can change in all $m^{2}$ ways at once. Markman carried the plan out for $m = 3$ in one case. From four on it is open. This toy version shows what gluing swapped copies can do and where it must stop.
+
+\medskip\noindent\textbf{What stays open.} Nothing is shown for sheaves on real curves, smooth or with a sharp point. The paper says nothing beyond the first small change, or about other ways of gluing. The one object with all moves free carries an unwanted extra map to itself, and the paper does not know whether another kind of gluing avoids it.
+% --- end of the explanation ---
+
+\begin{thebibliography}{9}\small
+\bibitem{BondalKapranov} A.~I.~Bondal and M.~M.~Kapranov, \emph{Enhanced triangulated categories}, Mat.\ Sb.\ \textbf{181} (1990), 669--683; English translation: Math.\ USSR-Sb.\ \textbf{70} (1991), 93--107.
+\bibitem{Dyckerhoff} T.~Dyckerhoff, \emph{Compact generators in categories of matrix factorizations}, Duke Math.\ J.\ \textbf{159} (2011), 223--274; theorem numbers from \href{https://arxiv.org/abs/0904.4713}{arXiv:0904.4713v5}.
+\bibitem{KhovanovRozansky} M.~Khovanov and L.~Rozansky, \emph{Matrix factorizations and link homology}, Fund.\ Math.\ \textbf{199} (2008), 1--91; section numbers from \href{https://arxiv.org/abs/math/0401268}{arXiv:math/0401268v2}.
+\bibitem{LekiliPerutz} Y.~Lekili and T.~Perutz, \emph{Arithmetic mirror symmetry for the 2-torus}, \href{https://arxiv.org/abs/1211.4632}{arXiv:1211.4632v1}, 2012.
+\bibitem{Markman} E.~Markman, \emph{Cycles on abelian $2n$-folds of Weil type from secant sheaves on abelian $n$-folds}, \href{https://arxiv.org/abs/2502.03415}{arXiv:2502.03415v2}, 2025.
+\bibitem{MarkmanSecant} E.~Markman, \emph{Secant sheaves and Weil classes on abelian varieties}, \href{https://arxiv.org/abs/2509.23403}{arXiv:2509.23403v2}, 2026.
+\bibitem{Orlov} D.~Orlov, \emph{Derived categories of coherent sheaves and triangulated categories of singularities}, in: Algebra, arithmetic, and geometry: in honor of Yu.~I.~Manin, vol.~II, Progr.\ Math.\ \textbf{270}, Birkh\"auser, 2009, 503--531; theorem numbers from \href{https://arxiv.org/abs/math/0503632}{arXiv:math/0503632v3}.
+\end{thebibliography}
+\end{document}

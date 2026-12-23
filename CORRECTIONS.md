@@ -22,6 +22,8 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-23 · Explanations in plain words, with a figure: X36, X38, X41, X48.** [New editions](releases/2026-12-23/v20/). No statement or proof changed.
+
 **2026-12-23 · Explanations in plain words, with a figure: X54.** [New editions](releases/2026-12-23/v19/). No statement or proof changed.
 
 **2026-12-23 · Explanations in plain words, with a figure: X37, X39, X42, X43, X44, X45, X46, X47, X49, X50, X51, X52, X53, X55.** [New editions](releases/2026-12-23/v18/). No statement or proof changed.

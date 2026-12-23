@@ -6,19 +6,19 @@
 
 ## New papers · 23 December 2026
 
-- **[Middle syzygies of torsion twists on curves of genus four, six and eight](releases/2026-12-23/v3/x36/paper.pdf)** (X36)
+- **[Middle syzygies of torsion twists on curves of genus four, six and eight](releases/2026-12-23/v20/x36/paper.pdf)** (X36)
 - **[A threefold analogue of Schoen surfaces](releases/2026-12-23/v18/x37/paper.pdf)** (X37)
-- **[When is an abelian cover of a curve finitely determined by its Prym variety?](releases/2026-12-23/v6/x38/paper.pdf)** (X38)
+- **[When is an abelian cover of a curve finitely determined by its Prym variety?](releases/2026-12-23/v20/x38/paper.pdf)** (X38)
 - **[Vector bundles on abelian varieties that pass the weak semiregularity test and do not deform](releases/2026-12-23/v18/x39/paper.pdf)** (X39)
 - **[Inversion on an abelian variety and the Barnes-Wall lattice](releases/2026-12-23/v16/x40/paper.pdf)** (X40)
-- **[Multiplying sections of two torsion twists of the canonical bundle](releases/2026-12-23/v6/x41/paper.pdf)** (X41)
+- **[Multiplying sections of two torsion twists of the canonical bundle](releases/2026-12-23/v20/x41/paper.pdf)** (X41)
 - **[Klein covers of genus four curves and the ramification of the Prym map in genus seven](releases/2026-12-23/v18/x42/paper.pdf)** (X42)
 - **[Secant objects on abelian fourfolds and the limits of inversion symmetry](releases/2026-12-23/v18/x43/paper.pdf)** (X43)
 - **[Curves behind the exterior square of a unitary abelian variety](releases/2026-12-23/v18/x44/paper.pdf)** (X44)
 - **[Recovering polynomials on traceless matrices from symmetric slices](releases/2026-12-23/v18/x45/paper.pdf)** (X45)
 - **[Fourier mass and extreme values of random digit series](releases/2026-12-23/v18/x46/paper.pdf)** (X46)
 - **[Decay of maximal correlation without a prefactor from tilted influence sums](releases/2026-12-23/v18/x47/paper.pdf)** (X47)
-- **[First-order lifting for conjugation cubes of a cycle in a cuspidal model](releases/2026-12-23/v3/x48/paper.pdf)** (X48)
+- **[First-order lifting for conjugation cubes of a cycle in a cuspidal model](releases/2026-12-23/v20/x48/paper.pdf)** (X48)
 - **[How far an exponential tilt of the sphere moves in chordal distance](releases/2026-12-23/v18/x49/paper.pdf)** (X49)
 - **[Integral Weil classes that are not algebraic](releases/2026-12-23/v18/x50/paper.pdf)** (X50)
 - **[Three-layer tables that need many negative cells at once](releases/2026-12-23/v18/x51/paper.pdf)** (X51)
