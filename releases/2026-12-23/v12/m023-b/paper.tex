@@ -1,0 +1,497 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-05.md for review status.
+\newcommand{\ArticleTitle}{Exact Markov degree on a four-cycle and squarefree reductions on longer cycles}
+\newcommand{\RunningTitle}{Markov degree on cycles}
+\newcommand{\SeriesLabel}{ALGEBRAIC STATISTICS}
+\newcommand{\ArticleAbstract}{For a four-cycle with state counts \(2,p,k,q\) in cyclic order and \(p,q,k\ge2\), we prove that the Markov degree of the edge-margin model is \(2\max\{\min(k,\max(p,q)),\min(k-1,p+q-5)\}\). A mixed cycle can force a larger move than any cycle supported on a single arm. The proof decomposes integral flows and identifies two families of fibres consisting of two disjoint tables. For a cycle of any length with one specified binary vertex we prove normality and construct a Gröbner basis with squarefree leading monomials. Its degree is bounded by the sum of the other state counts.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M023-B \quad / \quad Referee draft, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{The cost of changing a table}
+
+A record on a labelled cycle assigns a state to each vertex. A table is a
+multiset of records. Its report consists of the two-way margins for the
+edges, with a separate entry for each pair of states at the endpoints.
+We impose no other margins. In particular, on a triangle the report
+contains three two-way margins. A \emph{fibre} consists of all
+nonnegative integral tables with a given report.
+
+A move replaces a subtable by one with the same report. Its degree is the
+number of records replaced, after cancelling common records. The two
+sides have equal size, since summing any edge margin gives that size.
+The \emph{Markov degree}, or width, is the least \(h\) such that moves of
+degree at most \(h\) connect every nonempty fibre. A fibre consisting of
+two disjoint tables of size \(h\) gives an immediate lower bound of \(h\).
+
+\paragraph{An example with two sources of cost.}
+Let the vertices in order be \(A,U,B,V\), with \(A\) binary and the
+other state counts \(p,k,q\). We call \(U,V\) arms and \(B\)-states
+columns. Two samples with the same report may use quite different
+numbers of \(A=1\) records in the individual columns, because the pair
+\(A,B\) is unobserved. The cost of changing those numbers can exceed
+the cost of a cycle supported on a single arm.
+\[
+\begin{array}{cccrr}
+\toprule
+p&q&k& 2\min(k,\max(p,q)) &\text{width}\\
+\midrule
+2&2&2&4&4\\
+6&6&3&6&6\\
+6&6&7&12&12\\
+6&6&8&12&14\\
+6&9&11&18&20\\
+\bottomrule
+\end{array}
+\]
+Theorem~\ref{ck:fourcycle} gives the formula behind the table. Its
+proof assigns a cost to each column of a cycle in a network. When
+that cost is large, either an extra path splits the cycle or the
+available colours force a bound on its length. Two families of
+two-table fibres show that both terms are necessary.
+
+\paragraph{Algebraic conventions.}
+Write \(R\) for the record types and \(D\) for the zero--one matrix
+mapping a table \(u\) to its vector of margin counts. Over a field let
+\(I_D\) be the kernel of \(z_r\mapsto y^{D e_r}\) for \(r\in R\).
+Grouping terms with the same image shows that the coefficients of a
+polynomial in \(I_D\) sum to zero separately in every fibre. Thus
+\(I_D\) is spanned by differences \(z^u-z^v\) within fibres. Multiplying
+a binomial by a monomial adds the same background table on both
+sides. Connectivity by a set of moves therefore implies ideal
+generation, by telescoping along paths. Conversely, within any fixed
+fibre the span of all translates of those moves has coefficient sum
+zero on each connected component. Generation forces connectivity.
+
+In Section~\ref{ck:cycles} we construct a term order and moves whose
+leading monomials generate the initial ideal for arbitrary cycle
+length. A squarefree leading monomial uses each record type at most
+once. Normality means that \(D\mathbb N^R\) equals the intersection of
+its real cone with its generated lattice. The proof gives the stronger
+realizability statement for every integral point of the cone.
+
+
+\section{Two arms and the four-cycle}\label{ck:twoarms}
+
+For two arms one can use one network for the entire projection.
+Write \(p,q\) for the sizes of the two arms, \(U,V\) for their
+disjoint colour sets, and \(m=\max(p,q)\). The cyclic order of
+the sizes is \(2,p,k,q\). Engstr\"om, Kahle and Sullivant
+\cite[Lemmas~5.9 and~5.12]{ck:eks} give small cases and bounds.
+Rauh and Sullivant~\cite[Theorem~47]{ck:rs} give a Gr\"obner basis
+for \(k=3\), with arbitrary \(p,q\).
+
+\begin{theorem}\label{ck:fourcycle}
+For \(k,p,q\ge2\) the Markov degree is
+\[
+             2\max\{\min(k,m),\ \min(k-1,p+q-5)\}.
+\]
+For \(k\ge2\) and \(\min(p,q)=1\) the degree is two, including
+the case \(p=q=1\).
+\end{theorem}
+\begin{proof}
+If one arm is constant, the other arm's two margins determine
+its multisets of \(A\) and \(B\) values separately in each
+colour. Arbitrary pairings within each colour are connected by
+transpositions of degree two. This applies even if the remaining
+arm has one colour. Using just one colour, the two pairings of
+two distinct \(A\) values and two distinct \(B\) values show
+necessity, since the margins distinguish individual records.
+
+Now let \(p,q\ge2\). Use the graph
+\[
+                      U\ \longrightarrow\ [k]\ \longrightarrow\ V .
+\]
+The capacities are the two sets of column-colour counts.
+An integral flow of the \(A=1\) records has the prescribed
+colour supplies on \(U\), colour demands on \(V\), and balance
+at each column. Its complement in the capacities describes
+\(A=0\). Conversely any such flow gives a table, by pairing
+the two arms in each cell \((A,B)\). Pairings for a fixed
+flow are connected by transpositions.
+
+Differences of flows decompose into unit simple cycles by
+orienting gains forward and losses backward and decomposing
+the resulting balanced multigraph. Performing those cycles
+successively respects capacities. Call any unit cycle feasible
+if its forward steps have spare capacity and its backward
+steps have positive flow. A column on the cycle is a
+\emph{transition} when its two neighbours are on different
+colour sides. At a transition the two incident steps both go forward or both go backward, changing
+the two incident flows by the same sign. Change one record's \(A\)
+value, first pairing its two required colours by a transposition
+if needed. At any other column, interchange the two indicated
+colours of one arm between an \(A=1\) record and an \(A=0\)
+record. Thus a transition costs one and an interior column
+costs two, apart from separate transpositions.
+
+Suppose the cycle visits \(a\) colours of \(U\), \(b\) colours
+of \(V\), and has \(2t\) transitions. Its \(a+b\le k\)
+columns include \(a-t\) interiors between two \(U\) colours
+and \(b-t\) interiors between two \(V\) colours.
+Its cost is \(2(a+b-t)\). When \(t=0\) this is at most
+\(2\min(k,m)\).
+
+\paragraph{Reducing a mixed cycle.}
+Suppose \(t\ge1\). We can split a feasible cycle into two
+successively feasible cycles of strictly smaller cost in either
+of the following cases.
+\begin{enumerate}
+\item At an interior column \(i\) between two \(U\) colours,
+a \(V\) colour on the cycle has positive capacity. Its edge
+to \(i\) is a chord. Choose an available direction on this
+edge and close it by the directed segment of the cycle going
+back to the starting vertex. After this change the chord is
+available in reverse for the other segment.
+\item At two distinct interiors between \(U\) colours,
+an off-cycle \(V\) colour gives a two-edge path, available in
+one direction, from one of these columns to the other.
+Use this path in place of the chord and then reverse it.
+\end{enumerate}
+The same reductions apply with \(U,V\) exchanged.
+In either case each column at which we split was an interior
+and is now a transition in both pieces. The other columns
+keep their costs in exactly one piece. Thus the two positive
+costs sum to the original cost. The second piece restores the
+temporary edges, giving exactly the desired flow. The
+table above that flow can be adjusted by transpositions.
+Induction on cost therefore suffices.
+
+In a mixed cycle admitting neither reduction,
+\[
+               q\ge b+\min(2,a-t),\qquad
+               p\ge a+\min(2,b-t).
+\]
+Indeed at an interior between \(U\) colours both \(A\) values
+must occur, since one edge gains and another loses. Its
+\(V\) colours must be off the cycle by the first reduction.
+If two such interiors have just one off-cycle colour available
+between them, its edge at either column can be used in either
+direction, giving the second reduction. This proves the first
+inequality, and the second follows by symmetry.
+If \(a-t\le2\) or \(b-t\le2\), we obtain \(a+b-t\le m\).
+Otherwise \(a+b\le p+q-4\), so
+\(a+b-t\le\min(k-1,p+q-5)\). This proves the upper bound.
+
+\paragraph{Two-table fibres.}
+Assume by symmetry that \(p=m\). Put \(r=\min(k,m)\), use
+columns \(1,\ldots,r\), and take distinct \(U\) colours
+\(u_1,\ldots,u_r\), with indices modulo \(r\). In column \(i\) put
+\(u_i,u_{i+1}\) once each. Use the same two \(V\) colours once each
+in every active column. Prescribe the first of them always at \(A=1\)
+and the second always at \(A=0\). Each \(u_i\) must occur exactly
+once at \(A=1\) across its two columns. All other capacities are zero.
+There must be one \(A=1\) choice in each column, and choosing the
+first colour or the second in a single column propagates around the
+cycle. The only tables choose all first colours or all second colours
+for \(A=1\). The \(V\) pairings are forced, so these tables have
+disjoint supports and size \(2r\). This proves the first lower bound.
+
+Suppose
+\(D=\min(k-1,p+q-5)>\min(k,m)\). Then \(D>m\), and we can
+choose \(a+b=D+1\) with \(1\le a\le p-2\) and \(1\le b\le q-2\)
+since \(D+1\le p+q-4\). Both \(a,b\) are at least four.
+
+Form a cyclic list of \(a\) distinct \(U\) colours followed by
+\(b\) distinct \(V\) colours. Place one distinct column between
+each two consecutive colours, including the last and first.
+Every listed colour has capacity one in each of its two
+neighbouring columns and \(A=1\) total one. A transition column
+has size one. An interior has size two, and on its missing side
+put two reserve colours of that side, one position each, the
+same two at every such interior. One reserve colour is entirely
+assigned to \(A=1\), the other entirely to \(A=0\), fixed by
+their totals. Unused columns and colours are empty.
+
+At an interior exactly one of the two adjacent incidences is
+assigned to \(A=1\). At a transition both incidences have the
+same \(A\) value. At every listed colour exactly one incidence
+has \(A=1\). Starting with either value at one incidence
+determines the rest consistently, since the number of switches
+around the list is \((a+b)+(a+b-2)\), which is even.
+In either assignment the pairing at every column is forced.
+The two tables have disjoint supports and each has
+\(2+2(a+b-2)=2D\) records.
+\end{proof}
+
+\paragraph{A comparison with triangle widths.}
+Conjecture~5.18 of~\cite{ck:eks}, read literally, proposes the
+maximum width of triangles on three cyclically consecutive
+vertices. Its failure in this generality already follows from
+Lemmas~5.9 and~5.12 of the same paper. The cycle with sizes
+\((2,m,2,m)\) has width four, while the consecutive triple
+\((m,2,m)\) has triangle width \(2m\). Even with only one
+binary vertex the discrepancy can be arbitrarily large.
+For \((2,m,3,m)\) and \(m\ge3\), the four-cycle has width six,
+also obtainable from~\cite[Theorem~47]{ck:rs} and the
+fixed-projection example, while the same triple occurs.
+
+
+\section{A squarefree initial ideal for cycles}\label{ck:cycles}
+
+Consider a cycle with vertices in the order
+\(A,Y_1,\ldots,Y_s\), \(s\ge2\), with \(A\) binary and each
+\(Y_j\) having \(d_j\ge2\) states. We prescribe just the edge
+margins, also for a triangle. There may be other binary
+vertices. If all vertices are binary, normality is a special case
+of Sullivant's theorem that the marginal semigroup of a binary graph
+model is normal exactly when the graph has no \(K_4\)
+minor~\cite[Theorem~1.2]{ck:normal}. Here the other vertices may
+have any number of states. Ho\c{s}ten and Sullivant~\cite{ck:cycprior} study
+cyclic marginal polytopes and Gr\"obner bases for reducible
+models. Rauh and Sullivant~\cite[Theorem~47]{ck:rs} give a
+squarefree Gr\"obner basis for the four-cycle with opposite
+sizes two and three. We use a network to obtain a single
+term order construction in all lengths when one vertex is binary.
+
+The separation into reductions of the projection and reductions
+within a fixed flow follows the principle of
+Rauh and Sullivant~\cite[Theorem~16]{ck:rs}. The suffix exchanges
+within one flow are the chain quadrics of Sturmfels and
+Welker~\cite[Theorem~4.3]{ck:sw}, used separately at each value of \(A\).
+We give the details to control the leading term when the same record
+supplies more than one edge of a cycle.
+
+\begin{theorem}\label{ck:cycleflow}
+The semigroup of edge margins is normal. The toric ideal has a
+Gr\"obner basis with squarefree leading monomials and degrees
+at most \(\sum_{j=1}^s d_j\).
+\end{theorem}
+\begin{proof}
+Make a directed graph with layer \(j\) consisting of the states
+of \(Y_j\) and all edges from each layer to the next. Prescribe
+capacity on an edge by the corresponding cell of the adjacent
+margin. For consistent margins the capacities balance at all
+interior vertices. Each record consists of its \(A\) value and
+a path from the first to the last layer.
+
+The paths with \(A=1\) give a flow \(X\), with supplies and
+demands in the first and last layers prescribed by the two
+margins involving \(A\). The other paths give its complement
+in the capacities. Conversely an integral feasible flow and
+its complement can each be decomposed into paths because the
+graph is acyclic. Hence any integral margins in the real cone
+are realizable. Indeed a real table gives a feasible real flow,
+and integral capacities and balances give an integral flow by
+the integral flow theorem. This proves normality.
+
+\paragraph{Term order.}
+Give each record its own variable. Order monomials first by
+degree, then lexicographically by their \(A=1\) edge counts
+\(X\) in a fixed edge order, and finally lexicographically by
+the negatives of their record counts in increasing record
+order. Use the lexicographic order of \((A,Y_1,\ldots,Y_s)\)
+for records. This is an additive total order, with \(1\)
+least, and a well-order since each degree is finite.
+
+Suppose \(X\) is not the lexicographically least flow of the
+fibre. Decompose the difference towards a smaller flow into
+simple directed unit cycles in the residual graph, using
+forward arcs for gains and reverse arcs for losses. All cycles
+use each edge in a common direction when they use it at all.
+A cycle through the first changed edge decreases the flow
+lexicographically.
+
+For each gain of this cycle select one record of the current
+table with \(A=0\) using the edge, and for each loss select
+one with \(A=1\) using the edge. Take just one copy of each
+distinct selected record type. This suffices even if a type
+was selected several times, since each required edge changes
+by only one unit. Apply the cycle to the flow of this subtable
+with its own edge capacities. All new flows and complements
+are nonnegative by selection, and the cycle preserves balances
+also in the first and last layers. Decompose them into paths.
+The resulting move decreases \(X\) and its leading monomial is
+squarefree. Its degree is at most the length of the simple
+cycle, hence at most \(\sum_j d_j\).
+
+\paragraph{Sorting paths within a flow.}
+For two records of equal \(A\) passing through a common vertex,
+suppose their prefixes up to that vertex are strictly ordered
+but their next states are in the opposite strict order.
+Exchanging the two suffixes preserves \(X\) and gives a
+squarefree quadratic leading monomial. It decreases the term
+order because the earlier prefix now receives the smaller
+next state, increasing the count of the earliest affected
+record.
+
+With no such inversion the table is unique for the prescribed
+\(X\). The initial states for each \(A\) are given. At a
+vertex the known multiset of prefixes in increasing order
+must be paired with its outgoing next states in increasing
+order. Ties leave the same multiset of extended prefixes.
+Induction over layers proves uniqueness. Thus every monomial
+other than the least of its fibre admits one of the indicated
+reductions. These binomials form a Gr\"obner basis, since
+every leading monomial of a polynomial in the toric ideal has
+a smaller term in its own fibre.
+\end{proof}
+
+
+\section{Sharpness, limits and finite checks}
+
+\begin{example}[The first strict increase for equal arms]
+For \(p=q=6\), \(k=8\), use the cyclic list
+\[
+       u_1,u_2,u_3,u_4,v_1,v_2,v_3,v_4.
+\]
+Column \(i\) separates positions \(i\) and \(i+1\), cyclically.
+The two transition columns are \(4,8\). Columns \(1,2,3\)
+each use reserves \(v_5,v_6\), and columns \(5,6,7\) use reserves
+\(u_5,u_6\). The first reserve of either pair goes to \(A=1\).
+The assignment at column \(4\) forces every other entry, including
+the opposite assignment at column \(8\). Thus changing a single
+transition requires replacing all fourteen records. If the arms have
+equal size at most five, \(p+q-5\le\max(p,q)\) precludes this increase.
+\end{example}
+
+\begin{corollary}
+For \(p,q,k\ge2\) a strict increase over \(2\min(k,m)\) occurs
+exactly when \(\min(p,q)\ge6\) and \(k\ge m+2\). For fixed
+\(p,q\) the maximum width over all \(k\) is
+\(2\max(m,p+q-5)\).
+\end{corollary}
+\begin{proof}
+If \(k\le m\), the second term inside the maximum is at most
+\(k-1\). For \(k>m\), both \(k-1\) and \(p+q-5\) must exceed
+\(m\) for a strict increase. This is the stated condition. Taking
+\(k\ge \max(m,p+q-4)\) attains the displayed ceiling.
+\end{proof}
+
+\paragraph{Two different minima.}
+For a four-cycle the general construction gives the upper bound
+\(p+k+q\) on the degree in the indicated Gr\"obner basis. The
+exact width addresses connectivity with free choice of direction.
+The two bounds need not be equal. We make no assertion of
+degree optimality for the term order, or of a formula for the
+width of longer cycles.
+
+\paragraph{Reproduction.}
+The accompanying \texttt{evidence/check.py} constructs the
+lower-bound fibres from their margins and lists their tables.
+It also enumerates small tables without using flow decomposition.
+It groups them by complete reports, orders them as in
+Theorem~\ref{ck:cycleflow}, and checks that every table above the
+minimum contains a squarefree subtable with a smaller replacement
+within the stated degree bound. These checks examine the direction
+of reduction and cancellations. The proofs above are uniform in the
+table size.
+
+\begin{thebibliography}{5}
+\bibitem{ck:sw}
+B.~Sturmfels and V.~Welker.
+\href{https://doi.org/10.1016/j.jalgebra.2012.03.028}{Commutative
+algebra of statistical ranking}.
+\emph{Journal of Algebra} 361 (2012), 264--286.
+
+
+\bibitem{ck:eks}
+A.~Engstr\"om, T.~Kahle and S.~Sullivant.
+\href{https://doi.org/10.1007/s10801-013-0450-0}{Multigraded
+commutative algebra of graph decompositions}.
+\emph{Journal of Algebraic Combinatorics} 39 (2014), 335--372.
+\bibitem{ck:cycprior}
+S.~Ho\c{s}ten and S.~Sullivant.
+\href{https://doi.org/10.1006/jcta.2002.3301}{Gr\"obner bases
+and polyhedral geometry of reducible and cyclic models}.
+\emph{Journal of Combinatorial Theory, Series A} 100 (2002), 277--301.
+
+
+\bibitem{ck:rs}
+J.~Rauh and S.~Sullivant.
+\href{https://doi.org/10.1016/j.jsc.2015.07.003}{Lifting Markov bases and
+higher codimension toric fiber products}.
+\emph{Journal of Symbolic Computation} 74 (2016), 276--307.
+Numbering follows \href{https://arxiv.org/abs/1404.6392}{arXiv:1404.6392}.
+
+\bibitem{ck:normal}
+S.~Sullivant.
+\href{https://doi.org/10.1007/s10463-010-0296-3}{Normal binary graph
+models}.
+\emph{Annals of the Institute of Statistical Mathematics} 62 (2010), 717--726.
+Numbering follows \href{https://arxiv.org/abs/0906.1784}{arXiv:0906.1784}.
+\end{thebibliography}
+
+\end{document}

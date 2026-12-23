@@ -22,6 +22,13 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-23 · Second editions, M023-B, M026-B, X18, X30.** The first editions stay available.
+
+- [M023-B](releases/2026-12-23/v12/m023-b/) (credit): The corrected edition says that for cycles in which every vertex is binary, the normality part of Theorem 3.1 is a special case of a theorem of Sullivant on binary graph models (arXiv:0906.1784, Theorem 1.2). No statement or proof changed.
+- [M026-B](releases/2026-12-23/v12/m026-b/) (credit): The corrected edition credits the connectivity result with an allowance of one at every position to an earlier public repository by satoof2, first version of 9 December 2026, with a Lean proof. Our companion paper M026 adds a two-sided version. No statement or proof changed.
+- [X18](releases/2026-12-23/v12/x18/) (credit): The corrected edition credits Johansson, Ericsson, Sjöqvist and Osterloh (arXiv:1307.6993) for the fact that the detecting degrees are multiples of one number, and Đoković and Osterloh, after Luque and Thibon, for the invariant of degree six of five qubits. No statement or proof changed.
+- [X30](releases/2026-12-23/v12/x30/) (credit): The corrected edition says that internal partitions of large 5-regular graphs were already known (Lin and Zeng; Bärnkopf, Nagy and Paulovics). What this paper adds is that both sides have linear size. No statement or proof changed.
+
 **2026-12-23 · Second editions, D15, G25, G33, J05, J06, X07, X12, X19, X20, X21, X23, X24, X25, X26, X27, X28, X29, X35.** The first editions stay available.
 
 - [D15](releases/2026-12-23/v11/d15/) (statement): The first edition called the sharp constant open. The corrected edition says that our paper D22 settles it to leading order. The theorems and proofs of this paper are unchanged.
@@ -146,13 +153,13 @@ We record substantive changes here, with links to the affected versions. A corre
 - [G33](releases/2026-12-21/v2/g33/): the rational statement for all six words would also follow from OpenAI, *Abelian covers, Gale correspondences, and the Hodge conjecture for powers* (6 October 2026), Theorem 1.2. Corrected in the [second edition](releases/2026-12-23/v11/g33/).
 - [G44](releases/2026-12-21/v2/g44/): Faber, *Prym varieties of triple cyclic covers* (Math. Z. 199, 1988), for m = 3. Corrected in the [second edition](releases/2026-12-23/v10/g44/).
 - [X11](releases/2026-12-21/v2/x11/): Tunnell for the two counts, Coates and Wiles, and Monsky for the Selmer matrix. Corrected in the [second edition](releases/2026-12-23/v9/x11/).
-- [X18](releases/2026-12-21/v2/x18/): Johansson, Ericsson, Sjöqvist and Osterloh (arXiv:1307.6993) for the divisibility step, and Đoković and Osterloh (2008) for the sign change.
+- [X18](releases/2026-12-21/v2/x18/): Johansson, Ericsson, Sjöqvist and Osterloh (arXiv:1307.6993) for the divisibility step, and Đoković and Osterloh (2008) for the sign change. Corrected in the [second edition](releases/2026-12-23/v12/x18/).
 - [X19](releases/2026-12-21/v2/x19/): Shah (arXiv:2006.04701) and Shitov for intervals of determinants of binary matrices. Corrected in the [second edition](releases/2026-12-23/v11/x19/).
 - [X20](releases/2026-12-21/v2/x20/): De Loera and Onn for universality of three-way tables. Corrected in the [second edition](releases/2026-12-23/v11/x20/).
 - [X21](releases/2026-12-21/v2/x21/): Markman (arXiv:2509.23403), Question 11.4, for the first-order test, and Severn's claim for split eightfolds. Corrected in the [second edition](releases/2026-12-23/v11/x21/).
-- [X30](releases/2026-12-21/v2/x30/): Lin and Zeng (arXiv:2610.19014) for internal partitions of 5-regular graphs, and Csóka, Fekete, Nagy and Szemerédi for the recolouring method.
-- [M023-B](releases/2026-12-21/v2/m023-b/): Sullivant (2009) when all vertices are binary.
-- [M026-B](releases/2026-12-21/v2/m026-b/): satoof2, *minus-one-connectivity* (9 December 2026), as for M026.
+- [X30](releases/2026-12-21/v2/x30/): Lin and Zeng (arXiv:2610.19014) for internal partitions of 5-regular graphs, and Csóka, Fekete, Nagy and Szemerédi for the recolouring method. Corrected in the [second edition](releases/2026-12-23/v12/x30/).
+- [M023-B](releases/2026-12-21/v2/m023-b/): Sullivant (2009) when all vertices are binary. Corrected in the [second edition](releases/2026-12-23/v12/m023-b/).
+- [M026-B](releases/2026-12-21/v2/m026-b/): satoof2, *minus-one-connectivity* (9 December 2026), as for M026. Corrected in the [second edition](releases/2026-12-23/v12/m026-b/).
 
 **2026-12-23 · Six new papers, first editions.** [X40, X42, X45, X49, X52 and X54](releases/2026-12-23/v1/), with their programs. Each has a note on earlier work and on what it does not show. From this release on, a working paper may come with a `programs.zip`; `tools/verify.py` accepts it.
 

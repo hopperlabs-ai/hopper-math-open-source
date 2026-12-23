@@ -1,0 +1,442 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-05.md for review status.
+\newcommand{\ArticleTitle}{Fixed loans and exact distances in two-layer tables}
+\newcommand{\RunningTitle}{Fixed loans and pivot distances}
+\newcommand{\SeriesLabel}{ALGEBRAIC STATISTICS  /  FIBRE CONNECTIVITY}
+\newcommand{\ArticleAbstract}{Two-layer contingency tables with fixed line sums need not be connected by unit box moves. How many units can one add in fixed positions to restore connectivity? For \(m\) rows, \(n\) columns and \(s=\min(m,n)\ge 2\), the sharp worst case is \(s-2\) if the line sums are known. With a single choice before the line sums are given, the minimum increases to \(\max(s,2s-4)\) for \(s\ge 3\). Both bounds connect the entire enlarged fibre. Requiring every move to use a prescribed column yields a different sharp answer. In that metric we give an exact distance formula for arbitrary pairs by minimizing the number of additional cells required for directed reachability. For permutation exchanges we characterize all least loans by polygon quadrangulations and determine exactly when the shortest possible path survives under a larger loan.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M026-B \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cost}{\operatorname{cost}}
+\section{A fixed allowance for the whole walk}
+Fix \(m,n\ge 2\). A fibre \(\F\) consists of all nonnegative integral \(m\times n\times 2\) arrays with given sums over each line parallel to a coordinate axis. We consider only nonempty initial fibres. Write a table as \((X,H-X)\). Thus the capacities \(H_{ij}\) and the row and column sums of \(X\) are fixed, with \(0\le X\le H\). A move adds
+\[
+ R(a,b;j,q)=e_{aj}+e_{bq}-e_{aq}-e_{bj}
+\]
+to \(X\), and subtracts it from the other layer. Here \(a\ne b\), \(j\ne q\), and \(e_{ij}\) is a matrix unit. Both signs are available. All intermediate entries must be nonnegative.
+
+A \emph{loan} \(W=(U,V)\) is a pair of nonnegative integer matrices. Add it to every table in \(\F\). Let \(\F[W]\) be the full fibre with these new line sums. Its capacities are \(H+U+V\). The translated set \(\F+W\) lies in \(\F[W]\) and may be smaller. A walk from \(A+W\) to \(B+W\) returns the same loan at precisely the same cells. Subtracting \(W\) throughout gives a walk from \(A\) to \(B\) with fixed coordinatewise lower bounds \(-W\). The cost is the total mass \(|W|=\sum_{ij}(U_{ij}+V_{ij})\).
+
+\begin{theorem}[Sharp costs]\label{th:cost}
+Put \(s=\min(m,n)\). The following three choices of information give the indicated optimal worst-case costs.
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Loan chosen from & Allowed rectangles & Cost\\
+\midrule
+Two endpoints & All & \(s-2\)\\
+One fibre & All & \(s-2\)\\
+Dimensions alone & All & \(0\) if \(s=2\), else \(\max(s,2s-4)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+If all moves must use a prescribed column \(p\), the dimension-only cost is zero for \(n=2\) and \(m+s-2\) for \(n\ge 3\). If in addition \(W\) must lie in \(p\), the latter value is \(2m-2\). In each statement with a common loan, the same optimum holds for connecting all translates and for connecting the whole enlarged fibre.
+\end{theorem}
+
+For example, the unrestricted costs in a \(5\times 7\) table are \(3,3,6\). A prescribed pivot raises the last to \(8\). In the transposed \(7\times 5\) shape a pivot costs \(10\) if loans may be placed anywhere, and restricting the loan to that column costs \(12\).
+
+\plate{A whole-fibre upper bound is proved by connecting one lifted witness to every feasible enlarged table. For a lower bound it suffices to separate two translated endpoints. The price of controlling all additional tables is therefore zero at the stated optima, although a specific loan can work for only the weaker objective.}
+
+\subsection{Relation to earlier connectivity results}
+The basic moves for these arrays have degree four. Bunea and Besag \cite[Proposition 3]{BB} treat two layers with one negative entry of size one allowed at a time. A temporary deficit can move to another position during that walk. A fixed loan must cover the entire set of positions where deficits may occur, with their required multiplicities. The distinction also enters the support-restricted relaxation of Almendra-Hernández, De Loera and Petrović \cite[Definition 4.1]{ADP} and subsequent work on three layers \cite[Theorem 1.3.17 and Proposition 1.3.18]{AH}. For three-way tables of every size, basic moves connect any two nonnegative tables with equal line sums if every entry may go down to \(-1\) on the way. This was proved by satoof2 \cite{sato}. The repository holds a paper and a formalization in Lean~4, which we have not run. Its first version is of 9 December 2026, and it was public before our companion study \cite{agreement}. The companion study proves a two-sided version: along one walk every entry also stays at most one above the larger of its two endpoint values. Such an allowance of one in every position has a different cost function from a fixed loan. None of our proofs needs that allowance.
+
+The pivot metric is useful in its own right. A row with zero pivot capacity cannot participate at all. Even after removing those rows, counting the changed entries gives a lower bound which need not be attained. We first prove an exact formula, then use its connectivity criterion to obtain Theorem~\ref{th:cost}. We finish with equality cases for permutation exchanges and a monomial interpretation of dimension-only loans.
+
+\section{The directed graph of a table}
+From now through Section~\ref{sec:single}, let \(H,X,Y\) be the actual capacities and first layers of the walk under consideration, including any loan. Use row vertices \(i\), column vertices \(j\), kept distinct even for equal indices. In the residual digraph \(\R(X)\) put
+\[
+ i\longrightarrow j\quad\text{if }X_{ij}<H_{ij},\qquad
+ j\longrightarrow i\quad\text{if }X_{ij}>0.
+\]
+The first arc permits an increase, the second a decrease. Both may occur. A directed simple cycle of length at least four specifies a legal unit change, even if a single rectangle does not realize it. A pair of opposite arcs at a single cell gives zero change and is always excluded when speaking of a cycle change.
+
+\begin{lemma}[Reachability]\label{lem:reach}
+The directed reachability relation is constant throughout a fibre. The assertion also holds on any specified set of positions if all changes take place on that set.
+\end{lemma}
+\begin{proof}
+Represent each nonzero entry of \(Y-X\) by its absolute value in arcs oriented for the required change. At every vertex indegree equals outdegree. These arcs split into directed simple cycles, all of length at least four because each position has a unique sign. Execute the cycles as unit changes in any order. Each position changes monotonically, so every step is feasible. After a cycle is changed, its reversed arcs are available. A lost arc can be replaced by the complementary path on the reversed cycle. The converse follows by undoing the change. The entire argument takes place on the chosen positions.
+\end{proof}
+
+Fix a pivot column \(p\). A \emph{token} at \(i\) is a unit of \(X_{ip}\), a \emph{vacancy} a unit of \(H_{ip}-X_{ip}\). A set of rows is mixed if it has a token and a vacancy, possibly on the same row. Discard all rows with \(H_{ip}=0\). If any discarded row differs at the endpoints the pivot distance is infinite. Otherwise keep these rows fixed and suppress them from the graph. Every remaining row has positive pivot capacity.
+
+A pivot move can be recorded as a passage \(a\to j\to b\) with \(j\ne p\). It uses one token at \(a\) and one vacancy at \(b\), increases \(X_{aj}\) and decreases \(X_{bj}\). The token moves from \(a\) to \(b\). All support and capacity statements below refer to these actual first-layer and complementary entries.
+
+\subsection{The formula}
+Let \(D\) be the set of changed nonpivot positions, and let
+\[
+ L=\sum_{j\ne p}\sum_i \max(0,Y_{ij}-X_{ij}).
+\]
+An auxiliary set \(Z\) may contain any unchanged, positive-capacity nonpivot positions. Keep all pivot cells and precisely \(D\cup Z\) off the pivot. Let \(b\) be the minimum cardinality of \(Z\) for which \emph{both vertices of every cell in \(D\)} lie in the strongly connected component of \(p\) in this restricted initial digraph. Set \(b=\infty\) if no such set exists. For identical endpoints take \(b=0\).
+
+\begin{theorem}[Exact pivot distance]\label{th:distance}
+After the frozen-row test, the minimum number of pivot moves is
+\[
+                       \dist_p(X,Y)=L+b .
+\]
+When finite, an optimal walk can keep all changed nonpivot entries monotone and use each of exactly \(b\) unchanged nonpivot cells once in each direction.
+\end{theorem}
+
+The minimization is finite and may involve many subsets. Deciding connectivity alone requires just one reachability calculation, by taking all eligible cells. No polynomial running time for minimizing \(|Z|\) is asserted.
+
+\begin{proof}[Lower bound]
+Take the unchanged nonpivot cells actually touched as \(Z\). Every move is a directed rectangle through \(p\) at its time of use. By Lemma~\ref{lem:reach} its vertices lie in the initial pivot component of the restricted graph. Every changed cell must be touched. Each move makes exactly one nonpivot increase. In addition to the \(L\) required increases, every touched unchanged cell requires at least one. This proves the lower bound, including the obstruction at infinity.
+\end{proof}
+
+\section{Constructing a shortest walk}\label{sec:construct}
+We prove the upper bound in three steps. First, a list of transfers can be reordered under a precise local condition. Second, a connected component of changed cells with mixed loads can be scheduled directly. Finally, components missing one resource can be inserted without paying for an auxiliary cell a second time.
+
+\subsection{Ordering transfers}
+\begin{lemma}\label{lem:order}
+Let a loop-free directed multigraph describe individual token transfers between rows of positive integral capacity. Suppose the specified initial and final loads are feasible and their difference is the net inflow. If every nontrivial weak component starts mixed, all transfers can be executed once in a suitable order.
+\end{lemma}
+\begin{proof}
+Execute legal arcs as long as possible. At a stop, consider the empty vertices. They can receive no remaining arc from a loaded vertex, since that arc would be legal. Feasibility of their final total then prevents any remaining arc leaving that set. Similarly, the full vertices have no outgoing arc to its complement and hence no incoming arc from it. An arc between two interior vertices would be legal. Thus each nontrivial residual weak component is entirely empty or entirely full, and its remaining graph is balanced at every vertex.
+
+Each such component meets an already executed arc. Otherwise it was an original nontrivial component in the same pure state. For an empty component, immediately before the last executed transfer touching it, the component contained a single token at the departing vertex. Insert there an Euler circuit of the remaining arcs starting at that vertex, carrying this token throughout and returning it. Every recipient is empty when the token arrives. For a full component carry the unique vacancy in the reverse graph. The inserted circuits restore all loads at the insertion time. If both endpoints of the same executed move require insertions, the two circuits use disjoint vertices. This completes the order.
+\end{proof}
+
+\subsection{The changed components}
+Orient and repeat the cells of \(D\) according to the sign and magnitude of \(Y-X\). Take the weak components of this directed multigraph, including isolated rows, and omit columns with no changed cell. Every column is balanced. At a row \(i\) the excess of outgoing arcs over incoming arcs equals \(X_{ip}-Y_{ip}\). Thus each component preserves its total pivot load. A component starting entirely empty or entirely full has zero excess at every row and admits an Euler circuit if nontrivial.
+
+\begin{lemma}\label{lem:mixed}
+All mixed components can be scheduled at the cost of their required nonpivot increases alone.
+\end{lemma}
+\begin{proof}
+Work separately in each. If all rows balance, start an Euler circuit at a row and pair the arcs at each column as they follow one another along the circuit. This gives a connected list of transfers. Otherwise balance the rows using a temporary vertex \(p\), adding an arc from \(p\) for each unit of positive excess and an arc to \(p\) for each unit of negative excess. Take an Euler circuit starting at \(p\), cut it at the visits to \(p\), and remove its incident arcs. Each resulting walk starts at a token row and ends at a row with a vacancy. Pair the consecutive arcs through the nonpivot columns along each walk. Every weak component of the resulting transfer graph contains at least one such walk and hence starts mixed.
+
+There are no transfer loops because a changed position has only one sign. Lemma~\ref{lem:order} orders the transfers with feasible pivot loads. Their nonpivot effects are legal in every order by monotonicity. An isolated mixed row needs no transfers.
+\end{proof}
+
+\subsection{Inserting a pure component}
+Fix any admissible \(Z\). At an intermediate stage of the construction we have a valid walk performing precisely the changes of a collection of components, called scheduled. All mixed components are scheduled at the start. We also retain every auxiliary column used so far. Call the vertices of scheduled components and the retained columns \emph{available}. We maintain three properties.
+\begin{enumerate}
+\item Every available row has a token at some time and a vacancy at some time. Every available column other than \(p\) occurs in a scheduled passage.
+\item No cell of an unscheduled component has been changed, and none of its rows has participated in any move.
+\item The cost is the number of required nonpivot increases already scheduled plus the number of distinct auxiliary cells used. Each such cell has both endpoints available and was used once in each direction.
+\end{enumerate}
+The first property follows for a moved row from the loads immediately before and after its move. An unmoved available row is initially mixed. An insertion below preserves the old walk at all old times except that a passage may be split into two with a detour between them. The original start and end states of that passage still occur.
+
+Suppose an unscheduled entirely empty component \(E\) has a changed cell. Take a simple directed path in the restricted initial graph from \(p\) to \(E\). Stop at the first vertex belonging to \emph{any} unscheduled empty component, now denoted \(E\), possibly an isolated row. Its predecessor cannot be \(p\). The last step comes from an available vertex or an unscheduled full component \(F\), unless it comes from a column in no component and not yet retained. In the latter case take the last two steps, starting at a row which is available or belongs to such an \(F\). These crossing steps all use unused cells of \(Z\). A cell of \(D\) would join vertices of the same component. A previously used auxiliary cell would have both endpoints available.
+
+If only full nontrivial components remain, take a path from one of them to \(p\) and use the reversed argument with the two layers exchanged. Below, an Euler circuit of an empty component means transferring a single token along its directed circuit. For a full component use a vacancy along the reversed circuit. At an isolated row the circuit is empty.
+
+\begin{description}
+\item[From an available row to a column of \(E\).]
+Let the crossing be \(a\to j\). At a time when \(a\) has a token, take an Euler circuit of \(E\) starting and ending at \(j\). Prepend \(a\to j\) and append \(j\to a\), pairing passages at the columns. The first recipient in \(E\) is empty. The token follows the circuit and returns to \(a\), where it finds the vacancy it left. The auxiliary position \((a,j)\) had its initial vacancy and is restored. This uses one extra move.
+
+\item[From an available column to a row of \(E\).]
+Let the crossing be \(j\to u\). Replace a scheduled passage \(a\to j\to b\) by \(a\to j\to u\), an Euler circuit of \(E\) from \(u\), and \(u\to j\to b\). The still untouched \((u,j)\) permits the first decrease. Its restoration supplies the increase in the last passage. The circuit never uses \(j\), and the old change at \((b,j)\) waits undisturbed. The extra cost is one.
+
+\item[From an available row through an unused column.]
+For \(a\to j\to u\), wait for a token at \(a\), send it to \(u\) by this passage, run the circuit of \(E\) from \(u\), then reverse the passage. Retain \(j\). The cost beyond the circuit is two.
+
+\item[From a full component to an empty component.]
+For a crossing \(a\to j\) from a row of \(F\) to a column of \(E\), use the first construction. Just after its first passage the vacancy at \(a\) allows insertion of the reversed circuit of \(F\), returning the vacancy there. For a crossing from a column of \(F\) to a row of \(E\), interchange layers, which reverses all arcs and exchanges \(F,E\), and apply the same construction. For a two-step crossing through an unused column the third construction also leaves a vacancy at the starting row. Run the two circuits before reversing the passage. This schedules both components at the stated cost.
+\end{description}
+
+Each passage is between distinct rows. In the first construction the entry and exit positions at \(j\) belonging to \(E\) have opposite signs and are distinct. A reversed circuit for a full component is read in the complementary layer, so it performs exactly the intended first-layer changes. During an insertion the newly used crossing positions have their initial contents before their first use. In particular no availability of an old auxiliary cell at an arbitrary time has been assumed. Splitting a passage at a retained column preserves the two old nonpivot effects with their signs unchanged.
+
+Each insertion makes at least one new component available and maintains all three properties. The process therefore schedules every changed position. Its cost is at most \(L+|Z|\), which proves Theorem~\ref{th:distance} by choosing a smallest \(Z\). \hfill\(\square\)
+
+\begin{corollary}[Scaling]\label{cor:scale}
+If all capacities and both endpoints are multiplied by a positive integer \(q\), the distance becomes \(qL+b\). The same law holds when two original endpoints are multiplied by \(q\) and the same fixed loan is then added to each, with \(L,b\) measured at \(q=1\) including that loan.
+\end{corollary}
+\begin{proof}
+The changed positions and all positivity tests on each of the two layers are unchanged. In the second case each entry of either layer has the form \(qa+w\) with \(a,w\ge 0\). The number of required increases scales by \(q\).
+\end{proof}
+
+\section{Cycles and components}\label{sec:single}
+\begin{corollary}[Single-cycle distance]\label{cor:single}
+Suppose the difference is one directed simple cycle \(C\) of length \(2k\) and every cycle row has positive pivot capacity. The distance is \(k-1\) when \(p\) belongs to \(C\), and \(k\) when \(p\) is absent and the cycle rows are mixed. If those rows are empty it is \(k+\ell\), where \(\ell\) is the shortest directed distance from \emph{any} pivot token row to \emph{any} vertex of \(C\) in the residual graph with the pivot and zero-capacity pivot rows removed. Infinity is allowed. For full rows use the same rule after exchanging layers.
+\end{corollary}
+\begin{proof}
+In the first two cases the cycle already belongs to the pivot component using only its changed positions and the pivot. In the empty case the cycle reaches \(p\) through any cycle row. In the opposite direction a simple path from \(p\) must start with a token row, and every step from that row up to and including first contact with \(C\) uses a distinct auxiliary position. Conversely such a path attaches the whole directed cycle. This gives exactly \(b=\ell\). Exchanging layers reverses every arc, including those of the target cycle.
+\end{proof}
+
+In particular first contact may occur at a column. For instance, take a binary \({3\times3}\) capacity matrix with rows supported on \(\{1,2\},\{1,2,3\},\{1,2,3\}\) and pivot \(1\). Put one first-layer unit in columns \(1,2,3\) of rows \(1,2,3\) respectively. Exchange the last two units. Both cycle rows are pivot-empty. Row \(1\) sees column \(2\) in one step, giving distance three. The passages are \(1\to2\to2\), \(2\to3\to3\), \(3\to2\to1\), with the middle label denoting a column.
+
+\begin{corollary}[Connectivity test]\label{cor:test}
+Keep the frozen rows fixed. Two feasible tables are connected by pivot moves if and only if all their differing nonpivot cells have both endpoints in the pivot component of the full remaining residual graph. If all rows have positive pivot capacity, a whole fibre is connected exactly when at one witness each directed simple cycle of length at least four belongs to the pivot component.
+\end{corollary}
+\begin{proof}
+The first assertion is the existence of some \(Z\) in Theorem~\ref{th:distance}. For the second, a cycle outside the component gives a separated feasible endpoint by one unit change. Conversely every difference from the witness decomposes into directed cycles there, by Lemma~\ref{lem:reach}.
+\end{proof}
+
+\subsection{Why separate shortest walks can be longer}
+Take five rows labelled \(0,\dots,4\), a pivot \(p\) and five more columns \(1,\dots,5\). Every indicated position has capacity one and other positions have capacity zero. Give all rows pivot capacity, with a single pivot token at row \(0\). On rows and columns \(1,2\) and separately on \(3,4\) use full \(2\times2\) blocks with first-layer tokens on their diagonals. In column \(5\) put tokens at rows \(1,3\) and a vacancy at row \(0\).
+
+Exchange both diagonals, leaving the fifth column unchanged. Either cycle alone costs four, since its first contact is two steps from the token row. For both changes, \(L=4\) and \(b=3\). All three positions of column \(5\) are necessary for directed access and suffice. Send the pivot token from \(0\) to \(1\), from \(1\) to \(3\), then from \(3\) to \(0\), each time via column \(5\). Between these passages switch the block just reached using its two pivot transfers. The seven moves use each auxiliary position only once in each direction. Scaling gives \(4q+3\) in place of \(4q+4\).
+
+\section{Choosing one loan after seeing the line sums}\label{sec:fibre}
+Return to the original capacities \(H\). A position is \emph{variable} if its value in the first layer varies over \(\F\). Form the undirected bipartite graph of variable positions, ignoring isolated vertices. Its components will be called active.
+
+\begin{lemma}[One witness suffices]\label{lem:variable}
+At any \(X\in\F\) a position is variable exactly when one of its permitted arcs lies on a directed simple cycle of length at least four. The oriented residual graph restricted to each active component is strongly connected.
+\end{lemma}
+\begin{proof}
+A change in one position between two members occurs on one of the cycles of the signed difference. Conversely a cycle permits a change. All cells on that cycle are variable. Thus each variable edge joins mutually reachable vertices using only variable positions, proving the second assertion.
+\end{proof}
+
+To test a position, remove \emph{both} directions there and ask for a return path for at least one initially permitted orientation. Removing only the tested direction could report a constant interior entry as variable.
+
+\begin{theorem}[Prescribed active column]\label{th:active}
+Suppose \(p\) has \(d>0\) variable positions. There is a loan in column \(p\) of mass at most \(m-d\), chosen from one witness for the fibre, for which every table in \(\F[W]\) is connected to every other by pivot moves.
+\end{theorem}
+\begin{proof}
+First put one vacancy at every zero-capacity position of \(p\), including rows outside the active graph. In the active component containing \(p\), the pivot already has a token and a vacancy on distinct rows by a cycle through \(p\). In each other active component inspect the loads on its rows \emph{after} covering the zeros. If all are empty, switch one newly lent vacancy there to a token, if possible. With no new vacancy, add a token at any of its rows. If all are full, add a vacancy at any of its rows. Each component has at least two rows, so a switch leaves a vacancy. A full component has no newly lent vacancy. Only one unit per row is ever lent and none is lent on a variable pivot position.
+
+At the lifted witness all rows have positive pivot capacity. Any directed simple cycle of length at least four avoiding \(p\) uses unchanged columns. Hence it was already a legal cycle at the original witness and belongs to an active component. The original directed paths within that component persist, and the supplied token and vacancy join it to \(p\) in both directions. Cycles through \(p\) require no check. Corollary~\ref{cor:test} proves the assertion for the entire enlarged fibre.
+\end{proof}
+
+A non-singleton fibre has a variable edge and hence an active column with at least two variable positions. Transpose if necessary to obtain mass at most \(s-2\). A singleton needs no loan. These conclusions prove the first two upper bounds of Theorem~\ref{th:cost}. Section~\ref{sec:polygon} will prove sharpness even for a specified pair.
+
+\subsection{An extra row really can matter}
+For a \(6\times6\) binary capacity matrix let the row supports be
+\[
+ \{1,2\},\quad\{1,2\},\quad\{3,4\},\quad
+ \{3,4,5\},\quad\{5,6\},\quad\{1,6\}.
+\]
+Take first-layer margins \((1,1,1,2,1,1)\) and \((2,1,1,1,1,1)\). Columns \(3,4\) force \(X_{45}=1\) by the sums in rows \(3,4\). Hence
+\[
+ (X_{55},X_{56},X_{66},X_{61})=(0,1,0,1).
+\]
+The two independent permutation blocks on the first and second pairs of rows give four tables. Lend a token at \((3,1)\) and a vacancy at \((4,1)\). The first block can switch directly using column \(1\). The second can switch by Corollary~\ref{cor:single}, since its rows are now mixed. Thus the translates are connected.
+
+But a lifted witness also permits the first-layer change
+\[
+ e_{41}-e_{45}+e_{55}-e_{56}+e_{66}-e_{61}.
+\]
+No supported rectangle can ever change row \(5\), since no other row covers both \(5,6\). The enlarged fibre is disconnected even for unrestricted moves. Adding the missing vacancy at \((5,1)\) makes Theorem~\ref{th:active} apply. This example also explains why simply conditioning on the old active graph is insufficient.
+
+\section{Choosing before the line sums}\label{sec:univ}
+A dimension-only loan must work for every nonempty initial fibre of the given shape. We first impose a prescribed pivot, then allow all rectangles.
+
+\subsection{A prescribed pivot}
+If \(n=2\) every difference splits into rectangles using \(p\), so take \(W=0\). Suppose \(n\ge3\). With a loan supported only on \(p\), put a token at the first row, a vacancy at the second and both at every remaining row. The cost is \(2m-2\). Every row has positive capacity and every pair is mixed. Hence every directed cycle at a lifted witness is attached to \(p\), proving the whole-fibre result. Merely requiring a token and vacancy on every pair would miss a possible uncovered row.
+
+When \(n<m\) and loans are allowed anywhere there is a less expensive construction. Choose a distinguished row \(r\). Lend a pivot token there, pivot vacancies on all other rows, and a vacancy at \(r\) on all but one nonpivot column. This costs \(m+n-2\). At the lifted witness any nonpivot cycle has a vacancy on a cycle row, because at least two rows occur. If it has no pivot token, it avoids \(r\) and contains some column \(j\) with a lent vacancy at \(r\). Then \(p\to r\to j\) reaches the cycle and the cycle reaches \(p\). Corollary~\ref{cor:test} applies. This check at the witness avoids assuming a particular vacancy remains free after an earlier change.
+
+\begin{lemma}[First contact]\label{lem:first}
+Let two or more columns be untouched by the loan. Suppose the original table is supported on these columns and a set \(A\) of rows. Assume that one layer of the loan has no unit anywhere on rows \(A\). Up to the first move on a chosen column, that layer is identically zero outside the chosen columns on rows \(A\). Consequently the first contact cannot use exactly one chosen column.
+\end{lemma}
+\begin{proof}
+Before first contact, the indicated outside sums on these rows stay zero by the row margins. The first move on exactly one chosen column must use two rows in \(A\) since that column has no other capacity. Its outside column must supply one decrement in the missing layer on one of those rows. This is impossible.
+\end{proof}
+
+For the lower bound, every row must receive some capacity in \(p\). Otherwise an isolated exchange on that row and another using two nonpivot columns cannot be made with pivot moves. If at most one nonpivot column is free of loans, this already costs at least \(m+n-2\). If two are free and the total is below \(2m-2\), one layer has at most \(m-2\) units. Choose two rows it misses and exchange the two alternating matchings on these rows and the two free columns between layers. Every pivot move touching those columns would contradict Lemma~\ref{lem:first}. The lower bound is therefore \(\min(2m-2,m+n-2)\), and it is \(2m-2\) for a pivot-supported loan. The upper constructions attain both.
+
+\subsection{All rectangles}
+Transpose to take \(m=s\le n\). If \(m=2\) every cycle is a rectangle. For \(m\ge4\), fix \(p\), lend a token on each of rows \(1,2\), a vacancy on each of rows \(3,4\), and both on the remaining rows, all in \(p\). For \(m=3\) lend two tokens on the first two rows, one each, and a vacancy on the third. In both cases every row has positive capacity in \(p\) and every triple of rows is mixed.
+
+To go from a lifted witness to any enlarged target, split the difference into directed unit cycles conformally, as in Lemma~\ref{lem:reach}. First do the cycles avoiding \(p\). Use a direct rectangle for length four and Corollary~\ref{cor:single} for longer cycles. Each completed change restores the pivot column exactly. Next do the cycles containing \(p\) by the through-pivot case of that corollary. Thus the enlarged fibre is connected.
+
+\begin{lemma}\label{lem:small}
+For \(m=3\le n\), no loan of mass at most two works for all translated pairs.
+\end{lemma}
+\begin{proof}
+Choose three columns containing the entire support of the loan. In this \(3\times3\) square some perfect matching avoids its at most two occupied positions, since there are three disjoint perfect matchings. The complementary six-cycle contains the whole loan. Exchange its two matchings between layers. The supported positions contain no rectangle.
+\end{proof}
+
+\begin{lemma}\label{lem:contract}
+If \(4\le m\le n\), no loan of mass at most \(2m-5\) works for all translated pairs.
+\end{lemma}
+\begin{proof}
+Take the bipartite graph of positions with a loan in either layer, including all isolated vertices. At least \(m+n-(2m-5)\ge5\) connected components remain.
+
+Suppose at least three components contain rows and at least three contain columns. Choose three row components and three column components with at most one in common. Indeed with at least six components Hall's condition holds for three row slots and three column slots, because any mixed set of slots has the whole component set as its neighbourhood. With five components choose a common mixed component first, then assign two disjoint slots of each kind among the remaining four by the same argument.
+
+Take one representative of each kind from each chosen component. Arrange a six-cycle alternating between the representatives, putting the two from the same component next to one another if there is such a pair. Exchange its two alternating matchings. After contracting the loan components, the crossing positions in the allowed support form just a simple cycle of length five or six. A supported rectangle projects modulo two to an even subgraph on at most four crossing edges, hence to zero. The required difference projects to the full cycle, a contradiction.
+
+Otherwise fewer than three components contain rows, or fewer than three contain columns. In the first case at least three columns are isolated. One layer of the loan has at most \(m-3\) units. Pick three rows it misses, and exchange the matchings of a six-cycle there on three isolated columns. A first move touching two of those columns is impossible for lack of a rectangle on the six-cycle. A first move touching one is excluded by Lemma~\ref{lem:first}. The other case is the transpose, since \(n\ge m\) also leaves at least three columns missed by the smaller layer.
+\end{proof}
+This proves the unrestricted dimension-only assertion, including its whole-fibre version.
+
+\subsection{The corresponding ideal quotient}
+Over any field write \(z^A\) for the monomial with table \(A\) as exponent. Let \(J\) be generated by the two monomials of each rectangle move taken in difference, and \(I\) by all differences with common line sums. Then \(I\) is the kernel of the monomial map sending each cell variable to the product of its incident line variables. In particular \(I\) is prime and contains no monomial.
+
+\begin{corollary}\label{cor:colon}
+The least total degree of a monomial \(z^W\) satisfying \(J:z^W=I\) is zero for \(s=2\) and \(\max(s,2s-4)\) otherwise. If the generators of \(J\) are restricted to rectangles through \(p\), it is zero for \(n=2\) and \(m+s-2\) otherwise.
+\end{corollary}
+\begin{proof}
+The vector space spanned by all monomial multiples of the generators is the span of the edge differences in the nonnegative move graph. Modulo that span each component contributes one basis vector, as is seen by summing coefficients separately on each component. Hence \(z^W(z^A-z^B)\in J\) exactly for connected translates. The reverse inclusion \(J:z^W\subseteq I\) follows from primeness. Apply the dimension-only bounds.
+\end{proof}
+
+\section{Sharpness and equality for permutation exchanges}\label{sec:polygon}
+Let \(P\) be a permutation matrix and \(I_0\) the identity of the same size. Exchange the two layers of \((I_0,P)\), padding both with zeros if desired. The nontrivial cycles of the permutation have lengths \(d_1,\dots,d_c\), each at least two. Put \(D_*=\sum_i d_i\). The support of the difference consists of \(c\) vertex-disjoint even polygons, the \(i\)th of length \(2d_i\). The two colours alternate around each. At fixed points the two layers share an isolated position.
+
+\begin{theorem}[Every minimum loan]\label{th:polygons}
+The least mass is \(D_*-2c\). A minimum loan consists, independently on each polygon, of one unit on every internal diagonal of a noncrossing quadrangulation, in either layer. Even with arbitrary loans the length is at least \(D_*-c\). A given loan allows a walk of that length precisely when it contains a minimum loan entrywise.
+\end{theorem}
+For one cycle of length \(s\) the cost is \(s-2\), proving the outstanding lower bound in Theorem~\ref{th:cost}.
+
+\begin{proof}
+Choose a smallest subset of the rectangles occurring in any proposed walk whose sum modulo two is the boundary \(B\) of the polygons. Such a subset exists by taking the odd occurrences first. Its \(f\) vectors are linearly independent over \(\mathbb F_2\). Divide its rectangles into \(h\) components by shared edges. Distinct components have disjoint edge sets. In each, the sum is nonzero by independence, is supported on \(B\), and is an even subgraph. Thus it contains one or more whole polygons. In particular \(h\le c\).
+
+In each component start with one square and successively add squares sharing an edge with the preceding union. The first uses four vertices and each subsequent one adds at most two. All \(2D_*\) boundary vertices occur, so
+\[
+          2D_*\le 2f+2h,\qquad f\ge D_*-c.
+\]
+The cycle space of the initial position support has dimension \(c\), including the isolated common edges and any padding. Each loan unit can raise this dimension by at most one. Independence gives \(f\le c+|W|\), whence \(|W|\ge D_*-2c\). The path length is at least \(f\).
+
+Equality \(f=D_*-c\) follows either from equality in the mass bound or from a walk of length \(D_*-c\). Assume this equality. Then \(h=c\), every component accounts for exactly one polygon, there are no extra vertices, and distinct components share no vertices. Every added square uses two new vertices, sharing exactly one old edge. The union has \(4h+3(f-h)=3f+h\) edges. Outside \(B\) there are exactly \(D_*-2c\) edges. Counting square incidences gives
+\[
+        4f=2D_*+2(D_*-2c).
+\]
+By parity every boundary edge occurs at least once and every other edge at least twice. Thus all multiplicities are exactly these minima. Each newly attached square is glued to an exposed edge of the preceding disk. It replaces that edge on the outer boundary by a three-edge path through two new vertices. This induction constructs a quadrangulated disk with all vertices on its boundary, whose final cyclic order is the prescribed polygon up to reversal. Its diagonals were absent from the original support, so each requires at least one loan unit. Together they give the claimed minimum subloan.
+
+Conversely choose such a quadrangulation and one unit in either layer on each diagonal. Every edge joins opposite vertex types, since a diagonal cuts off an even polygon. Orient every face consistently with the required directed boundary. The four sides of each face therefore give a signed rectangle, and the faces use every common edge in opposite directions. The first face on a diagonal must consume the lent unit, the second restores it. This orders the two adjacent faces. The adjacency graph across diagonals is a tree on each polygon, as follows by cutting at a diagonal and inducting. The precedence conditions are acyclic. In any linear extension every boundary use is permitted and every internal use is permitted by its order. There are \(d_i-1\) rectangles and \(d_i-2\) diagonals per polygon. Larger loans preserve the same walk.
+\end{proof}
+
+For a minimum loan every available rectangle is a face. Indeed a four-cycle in the polygon disk has no interior vertices and cannot be subdivided by diagonals into smaller quadrilaterals. A shortest walk uses each face exactly once. The signed direction on the boundary determines the adjacent faces, then all others by cancellation along shared diagonals. Hence the shortest walks correspond exactly to the linear extensions just described, allowing arbitrary interleaving of the different polygons.
+
+\begin{corollary}[Counting minimum loans]
+Their number is
+\[
+              2^{D_*-2c}
+              \prod_{i=1}^{c}
+              \frac{1}{2d_i-1}\binom{3(d_i-1)}{d_i-1}.
+\]
+\end{corollary}
+\begin{proof}
+Fix a boundary edge on one labelled polygon. Removing its incident quadrilateral leaves three ordered subpolygons, allowing an empty subproblem at an edge. With one power of \(z\) per face the counting series satisfies \(T=1+zT^3\). Lagrange inversion on \(T-1\) gives \([z^a]T=\binom{3a}{a}/(2a+1)\). Each internal edge has two independent choices of layer.
+\end{proof}
+
+\subsection{A feasible larger loan with no minimum subloan}
+Index rows and columns by \(0,\ldots,4\), and put \(P_{i,i+1}=1\) with indices modulo five. Use
+\[
+ U=e_{31}+e_{42},\qquad V=e_{30}+e_{14}+e_{20}.
+\]
+The chords at \((3,1),(1,4),(4,2),(2,0)\) are pairwise crossing diameters in the decagon. With only one further chord, no three can form a quadrangulation. Define
+\[
+\begin{array}{lll}
+ A=R(0,3;1,0),& B=R(3,4;4,0),& C=R(3,1;1,4),\\
+ D'=R(1,4;2,4),& E=R(4,2;2,0),& F'=R(2,3;3,0).
+\end{array}
+\]
+The legal order \(A,B,C,D',E,F',B\) performs the exchange. One can check legality by reading the two decrements of each sign in turn. For a length lower bound, intersecting the row supports in pairs gives exactly these six rectangles up to sign. The entries \((0,1),(1,1),(1,2),(2,2),(2,3)\) force net coefficients \(1\) on \(A,C,D',E,F'\), respectively. Entry \((3,4)\) then forces coefficient \(2\) on \(B\). The shortest walk has length seven, even though the unrestricted optimum over all loans is four.
+
+\section{Evidence and boundaries}\label{sec:checks}
+All assertions above use written proofs. The accompanying program \texttt{check.py} tests the distance formula against breadth-first search on actual first-layer states, without scheduling transfers or using a reachability oracle to decide the search result. It checks entire enlarged fibres independently of the construction proof and enumerates possible minimum supports and layer choices for small cyclic exchanges. For instance the \(17{,}840\) distinct nonempty binary-capacity \(3\times3\) starting fibres include \(1{,}457\) nonsingletons. The dimension-only loans reached every enlarged state in both the unrestricted and the prescribed-pivot tests. In the six-row example the reachable count changed from six out of ten to sixteen out of sixteen. The full results and exact ranges appear in \texttt{check.json}.
+
+The distance formula charges one increase per pivot move. This accounting ceases to hold when unrestricted rectangles may change two nonpivot columns simultaneously. The polygon argument treats a special family for that metric. It leaves open a general efficient distance computation in either metric. All costs concern nonempty original fibres. The universal constructions make essential use of a translated witness, and we make no assertion for formally shifted margins of an infeasible starting system.
+
+\begin{thebibliography}{9}
+\bibitem{BB}
+F. Bunea and J. Besag.
+MCMC in \(I\times J\times K\) contingency tables.
+\emph{Fields Institute Communications} \textbf{26} (2000), 25--36.
+\href{https://sites.stat.washington.edu/NRCSE/pdf/trs37_mcmc.pdf\#page=10}{Technical report, Proposition 3}.
+
+\bibitem{ADP}
+F. Almendra-Hernández, J. A. De Loera and S. Petrović.
+Markov bases, a 25 year update.
+\emph{Journal of the American Statistical Association} \textbf{119} (2024), 1671--1686.
+\href{https://arxiv.org/pdf/2306.06270v3\#page=14}{Preprint, Section 4}.
+
+\bibitem{AH}
+F. Almendra Hernández.
+\href{https://www.math.ucdavis.edu/~webfiles/dissertations/202503_Felix_Almendra_Hernandez_Dissertation.pdf\#page=34}{Doctoral dissertation}, University of California, Davis, 2025.
+Theorem 1.3.17 and Proposition 1.3.18.
+
+\bibitem{agreement}
+HopperLabs Mathematics.
+One unit of slack connects three-way tables with fixed line sums.
+Companion manuscript M026, preliminary edition, 2026. Used for context only.
+
+\bibitem{sato}
+satoof2.
+Connecting three-way contingency tables via basic moves with \(-1\) cell relaxation.
+Paper and Lean files, first version 9 December 2026.
+\url{https://github.com/satoof2/minus-one-connectivity}.
+\end{thebibliography}
+
+\end{document}
