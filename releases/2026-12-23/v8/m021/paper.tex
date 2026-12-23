@@ -1,0 +1,1752 @@
+% HopperLabs Mathematics. M021.
+\newcommand{\ArticleTitle}{The first failures of the Ehrhart strip conjecture}
+\newcommand{\RunningTitle}{The first Ehrhart strip failures}
+\newcommand{\SeriesLabel}{LATTICE POLYTOPES  /  ROOT LOCATION}
+\newcommand{\ArticleAbstract}{For the zeros of the Ehrhart polynomial of a \(d\)-dimensional lattice polytope, the first violations of the proposed bounds \(-d\leq\operatorname{Re}z\leq d-1\) occur in different dimensions. The upper bound first fails in dimension fourteen, for exactly \(129\) polynomials. The least normalized volume is \(17\). The lower bound first fails in dimension seventeen, for which the unique volume minimizer is an empty simplex of volume \(27\) from the affine plane of order three. For reflexive polytopes the first failure occurs in dimension eighteen. The proof combines inequalities on \(h^*\), exact half-plane tests and restrictions on finite simplex groups. We give reproducible integer computations and explicit certificates for the extremal examples.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M021 \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip
+ \noindent{\small This paper was written with the help of AI systems. No person has checked the mathematics.}\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{The first dimension of failure}
+
+Dilate a lattice polytope by an integer factor \(n\) and count the lattice
+points in the result. The count \(L_P(n)\) is a polynomial in \(n\), of
+degree \(d=\dim P\). Its values on nonnegative integers are positive. Its
+zeros in the complex plane are much less constrained. Beck, De Loera,
+Develin, Pfeifle and Stanley proposed that every zero should lie in
+\begin{equation}\label{eq:strip}
+             -d\leq \operatorname{Re} z\leq d-1 .
+\end{equation}
+They proved the assertion for real zeros and studied the first low
+dimensions \cite[Conjecture 1.4]{beck}. Braun and Develin obtained the
+bound through dimension five \cite[Theorems 3.3 and 3.5]{braun}.
+Higashitani disproved the conjecture with simplices whose
+\(h^*\)-polynomials have the form \(1+mt^k\)
+\cite[Theorem 1.1 and Example 2.1]{higashitani}. In that family the
+first violation occurs in dimension fifteen, for \(h^*=1+9t^8\), with a
+zero whose real part lies in \([14.3,14.4)\); he reports violations in
+every dimension from \(15\) to \(100\). Ohsugi and Shibata found a smooth
+Fano polytope of dimension \(124\) whose Ehrhart polynomial has a zero
+with real part about \(123.53\) \cite{ohsugi}. Ferroni and Higashitani
+\cite[Sections 4.3 and 4.4]{fh} survey other questions about zeros,
+including real-rootedness and concentration on the line
+\(\operatorname{Re}z=-1/2\). Here the question is the least dimension
+of a violation of \eqref{eq:strip} among all lattice polytopes.
+The family in Section~2, with
+\(h^*=1+mt^7+mt^8\), is a two-term relative of Higashitani's.
+
+We determine where the first failure occurs and classify all the
+polynomials responsible for it. We use the lattice induced on the affine
+span, after translating a vertex to the origin. The normalized volume
+\(N\) is \(d!\) times volume in lattice units. Write
+\[
+ \sum_{n\geq0}L_P(n)t^n=\frac{h^*_P(t)}{(1-t)^{d+1}},
+ \qquad h^*_P(t)=\sum_{j=0}^d h_jt^j .
+\]
+In a fixed dimension the two polynomials determine one another.
+A simplex is \emph{empty} if its only lattice points are its vertices.
+
+\begin{theorem}\label{thm:strip}
+Let \(P\) be a lattice polytope of positive dimension \(d\).
+\begin{enumerate}
+\item If \(d\leq13\), every zero of \(L_P\) satisfies
+\(-d\leq\operatorname{Re}z<d-1\).
+For \(d\leq14\), the only possible zero on or to the left of
+\(\operatorname{Re}z=-d\) is \(-d\).
+\item In dimension fourteen exactly \(129\) distinct Ehrhart polynomials
+violate \eqref{eq:strip}. They are given in Table~\ref{tab:all}.
+Each has two zeros outside the strip, a simple conjugate pair to the
+right of \(13\). Every polytope giving one of these polynomials is an
+empty simplex with cyclic simplex group.
+\item Their normalized volumes are precisely
+\(\{17,18,\ldots,53\}\cup\{55\}\).
+The unique polynomial at volume \(17\) has \(h^*=1+8t^7+8t^8\).
+The largest real part of any zero in dimension fourteen is attained
+only for \(h^*=1+13t^7+13t^8\) and lies strictly between
+\(13.325619586\) and \(13.325619587\).
+\end{enumerate}
+\end{theorem}
+
+The two sides first fail in different dimensions. The left boundary
+holds through dimension sixteen (Theorem~\ref{ehr:left16thm}). A
+volume-\(27\) empty simplex crosses it in dimension seventeen, and is
+the unique minimizer up to lattice isomorphism
+(Theorems~\ref{ehr:leftthreshold} and~\ref{ehr:min17}).
+For reflexive polytopes the first failure is in dimension eighteen
+(Theorem~\ref{ehr:refthreshold}). These thresholds concern the
+original strip in~\eqref{eq:strip}.
+
+Different simplices can have the same Ehrhart polynomial and count
+only once in this list. The narrower half-strip problem for reflexive polytopes
+\cite{heg} uses different bounds.
+
+Our proof is computer-assisted. A half-plane test in the spirit of
+Braun and Develin becomes especially effective after pairing the
+\(h^*\)-coefficients. Through dimension thirteen it excludes every
+crossing of the two boundary lines. In dimension fourteen one pair of
+indices, \(7\) and \(8\), requires separate treatment. We bound its
+multiplicity and that of every other term before enumerating anything.
+The resulting list has \(800\) elements, independently of the volume
+of the original polytope. All finite tests use integers.
+
+\section{A small example}
+
+We first give a counterexample that can be checked without the
+classification. For odd \(N=2m+1>1\), let
+\[
+ w=(N-2,1,1,\underbrace{N-1,1,\ldots,N-1,1}_{\text{six pairs}}),
+ \qquad \Lambda=\mathbf Z^{15}+\mathbf Z\,w/N .
+\]
+Take the simplex with vertices the fifteen coordinate vectors in the
+affine lattice cut out by \(\sum_i x_i=1\) in \(\Lambda\).
+The coordinate sum takes integer values on \(\Lambda\).
+In particular, translating by a vertex identifies this with an ordinary
+fourteen-dimensional lattice simplex.
+
+Every point in the nonnegative orthant of \(\Lambda\) has a unique
+decomposition into a nonnegative integer vector and a representative
+of \(\Lambda/\mathbf Z^{15}\) in \([0,1)^{15}\). Counting by coordinate
+sum gives a denominator \((1-t)^{15}\). The numerator counts the
+representatives by the sum of their coordinates, their \emph{height}.
+For \(1\leq j<N\), each complementary pair in \(jw/N\) contributes one
+to the height after taking fractional parts. The first three coordinates
+contribute one for \(j<N/2\) and two for \(j>N/2\). Thus
+\begin{equation}\label{eq:family}
+ \begin{aligned}
+ h^*(t)&=1+mt^7+mt^8,\\
+ L_P(z)&=\binom{z+14}{14}
+      +m\left(\binom{z+7}{14}+\binom{z+6}{14}\right).
+ \end{aligned}
+\end{equation}
+The normalized volume is \(N\).
+
+Here is a short certificate for \(m=8\). Set \(p(T)=14!\,L_P(13+T)\),
+\(D=10^6\), and \(u=118638+18211063\,i\). Integer evaluation gives
+\begin{equation}\label{eq:disk}
+  14^2\big|D^{14}p(u/D)\big|^2
+       <10^2\big|D^{13}p'(u/D)\big|^2 .
+\end{equation}
+For a polynomial \(\sum a_jT^j\) of degree \(n\) the scaled evaluation
+here is simply \(\sum a_j u^jD^{n-j}\), so \eqref{eq:disk} can be
+verified using pairs of integers. If \(p(u/D)\ne0\), then
+\(p'(u/D)/p(u/D)=\sum_\alpha (u/D-\alpha)^{-1}\), where the sum
+runs over all fourteen roots with multiplicity. The triangle inequality and \eqref{eq:disk} put a root
+within \(10/D\) of \(u/D\). The same conclusion is immediate if
+\(p(u/D)=0\). The corresponding root of \(L_P\) has real part greater
+than \(13.118\).
+
+\section{Pairing the coefficients}
+
+Stanley's nonnegativity theorem gives \(h_j\geq0\) \cite{stanley80}.
+We have \(h_0=1\), \(h_1=|P\cap M|-d-1\) for the ambient lattice \(M\),
+and \(N=\sum h_j\). Write \(s=\deg h_P^*\). We use two inequalities,
+valid for every lattice polytope \(P\) of dimension \(d\), not only for
+simplices:
+\begin{align}
+ \sum_{j=0}^{i}h_{d-j}&\leq\sum_{j=0}^{i}h_{1+j}
+     &&(0\leq i<\lfloor d/2\rfloor),\label{eq:right}\\
+ \sum_{j=0}^{i}h_j&\leq\sum_{j=0}^{i}h_{s-j}
+     &&(0\leq i\leq s).\label{eq:left}
+\end{align}
+The first goes back to Hibi. He proved the weaker form
+\(\sum_{j=0}^{i}h_{d-j}\leq\sum_{j=0}^{i+1}h_{j}\), in which \(h_0\)
+also appears on the right \cite{hibi90}. The form \eqref{eq:right} is
+the sum of \(h_d\leq h_1\) (by reciprocity \(h_d\) counts the interior
+lattice points, and \(P\) has at least \(d+1\) vertices, none of them
+interior) and of
+\(\sum_{j=1}^{i}h_{d-j}\leq\sum_{j=1}^{i}h_{1+j}\). The latter was
+proposed by Hibi \cite{hibi94} (see \cite[Remark 1.2]{stapledon} and
+\cite[Section 2.2]{fh}) and proved by Stapledon
+\cite[Theorem 2.19]{stapledon}, who writes the sum
+\eqref{eq:right} as \cite[Remark 1.2, (9)]{stapledon}. The sum on its
+right starts at \(h_1\). Including \(h_0\) there would lose a unit that
+we need later. The second inequality is Stanley's
+\cite[Proposition 4.1]{stanley91}, with a combinatorial proof in
+\cite[Theorem 2.19]{stapledon}. It is often stated for
+\(i\leq s/2\). For \(s/2<i\leq s\) cancel the common terms
+\(h_{s-i},\ldots,h_i\) from both sides; what remains is the case
+\(s-i-1<s/2\).
+
+For \(0\leq a\leq d\) and \(m=\lfloor(a+d)/2\rfloor\), let
+\[
+ \mathcal G(a,d)=
+ \{e_j:a\leq j\leq m\}
+ \ \cup\
+ \{e_j+e_k:m<k\leq d,\ a\leq j\leq a+d-k\},
+\]
+where \(e_0,\ldots,e_d\) are the coordinate vectors of the coefficient
+space.
+
+\begin{lemma}\label{lem:pair}
+The vector \(h-e_0\) is a nonnegative integer combination of
+\(\mathcal G(1,d)\). The reversed vector \(g_j=h_{d-j}\) is a
+nonnegative integer combination of \(\mathcal G(d-s,d)\).
+\end{lemma}
+\begin{proof}
+For \(h-e_0\) set \(a=1\), and for \(g\) set \(a=d-s\). In either case
+there are no entries below \(a\). Write \(v\) for the vector in
+question. For \(k=d,d-1,\ldots,m+1\), pair every unit in \(v_k\)
+with one unused unit among \(v_a,\ldots,v_{a+d-k}\). The pairs
+already made have used exactly \(\sum_{j=k+1}^d v_j\) units from this
+range. The required inequality
+\(\sum_{j=k}^d v_j\leq\sum_{j=a}^{a+d-k}v_j\)
+is \eqref{eq:right} or \eqref{eq:left}, respectively. Leftover units
+give the singletons in \(\mathcal G(a,d)\).
+\end{proof}
+
+\section{Excluding crossings by signs on one line}
+
+Put \(T=z-(d-1)\) and write
+\[
+ B_k(T)=\prod_{j=1}^d(T+d-1+j-k),\qquad
+ F_v(T)=\sum_{k=0}^d v_k B_k(T).
+\]
+Taking coefficients in the Ehrhart series and reflecting the argument
+give
+\begin{equation}\label{eq:reflection}
+ F_h(T)=d!\,L_P(d-1+T),\qquad
+ F_g(T)=(-1)^d d!\,L_P(-d-T).
+\end{equation}
+Thus the same right half-plane controls both ends of the strip.
+We call a polynomial stable if all its roots have strictly negative
+real parts. Each \(B_k\) with \(k<d\) is stable.
+
+\begin{lemma}\label{lem:line}
+Let \(F\) be a real polynomial of degree \(d\) with positive leading
+and constant coefficients. Fix \(b<d\), \(b\geq0\). Suppose that at
+each \(y>0\) there is a complex number \(\rho\) and an index
+\(0\leq c<d\) for which
+\begin{align*}
+ \operatorname{Im}\bigl(\rho F(iy)\overline{B_c(iy)}\bigr)&>0,\\
+ \operatorname{Im}\bigl(\rho B_b(iy)\overline{B_c(iy)}\bigr)&\geq0.
+\end{align*}
+Then \(F\) is stable.
+\end{lemma}
+\begin{proof}
+Interpolate linearly from \(B_b\) to \(F\). The strict inequality for
+every positive interpolation parameter excludes zeros at \(iy\).
+Conjugation gives the same conclusion at \(-iy\), and the positive
+constant term excludes zero. At the starting parameter \(B_b\) is
+stable. The leading coefficient stays positive, so no root can escape
+through infinity. By continuity the number of roots in the right
+half-plane stays zero.
+\end{proof}
+
+We use \(\rho=A+i\epsilon y\) with integers \(A,\epsilon\), allowed to
+change between intervals. Define
+\begin{equation}\label{eq:q}
+ Q_{v,c,A,\epsilon}(Y)=\sum_{r=0}^d(-1)^rY^r
+ [T^{2r+1}]\bigl((A+\epsilon T)F_v(T)B_c(-T)\bigr).
+\end{equation}
+The first imaginary part in Lemma~\ref{lem:line} for \(F_v\) equals
+\(yQ_{v,c,A,\epsilon}(y^2)\). This expression is linear in \(v\).
+
+\paragraph{The integer test.}
+Use the five successive intervals with endpoints
+\begin{equation}\label{eq:grid}
+             0,\quad144,\quad340,\quad361,\quad900,\quad+\infty .
+\end{equation}
+For a finite interval \([L,H]\), expand the polynomial
+\[
+ (1+X)^d Q\left(\frac{L+HX}{1+X}\right)
+       =\sum_{r=0}^d [Y^r]Q(Y)\,(L+HX)^r(1+X)^{d-r}.
+\]
+We require nonnegative coefficients, a positive constant term and a
+positive coefficient of \(X^d\). These signs prove positivity on the
+entire interval, including \(H\) by the leading coefficient. For the
+last interval expand \(Q(900+X)\) and require nonnegative coefficients
+and a positive constant term. This proof uses no sampling of points
+between the endpoints.
+
+\begin{proposition}\label{prop:low}
+The first part of Theorem~\ref{thm:strip} holds. In fact, the left
+endpoint \(-d\) is a root in these dimensions precisely when \(s=0\).
+\end{proposition}
+\begin{proof}
+The integer test succeeds on every interval for the following two
+lists. The last column counts vectors across all indicated parameters.
+\begin{center}
+\small
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Range & Vectors & \(c\) & \((A,\epsilon)\) & Count\\
+\midrule
+\(1\leq d\leq13\) & \(\mathcal G(1,d)\) & \(0\) & \((1,0)\) & 161\\
+\(1\leq d\leq14\) & \(\mathcal G(c,d)\) & \(0\leq c<d\) & \((120,1)\) & 1113\\
+\bottomrule
+\end{tabular}
+\end{center}
+The integer operations in \eqref{eq:q}--\eqref{eq:grid} specify each
+check. The function \texttt{verify\_signs} in the program
+\texttt{check\_ehrhart.py} carries them out.
+
+For the right endpoint use \(b=c=0\). The \(e_0\) summand has zero
+imaginary part after multiplication by \(\overline{B_0}\). If
+\(h\ne e_0\), Lemma~\ref{lem:pair} gives strict positivity for the sum
+and Lemma~\ref{lem:line} applies. Otherwise \(F_h=B_0\).
+
+For the left endpoint with \(s>0\), take \(b=c=d-s\). The coefficient
+of \(B_c\) in \(F_g\) is positive and \(B_c(0)>0\). All the other
+\(B_j(0)\) are nonnegative. The second list and Lemma~\ref{lem:pair}
+give strict positivity for \(F_g\). The reference polynomial \(B_c\)
+also passes the test. This proves stability, using
+\eqref{eq:reflection}. If \(s=0\), then
+\(L_P(z)=\binom{z+d}{d}\), whose roots are \(-1,\ldots,-d\).
+\end{proof}
+
+\section{Reducing dimension fourteen to 800 vectors}
+
+From now on \(d=14\). Set \(E=e_0\), \(w=e_7+e_8\),
+\(\mathcal G=\mathcal G(1,14)\) and \(\mathcal V=\mathcal G\setminus\{w\}\).
+At \(Y=225\) one has \(Q_{w,0,1,0}(Y)<0\).
+Thus the low-dimensional certificate really does break down.
+By Lemma~\ref{lem:pair} we can write
+\begin{equation}\label{eq:decomp}
+ h=E+t w+\sum_{v\in\mathcal V}n_v v,
+ \qquad t,n_v\ \text{nonnegative integers}.
+\end{equation}
+For \(v\in\mathcal V\) let \(j\) be its first nonzero index. Assign
+\(\lambda_v=1\) if \(j\leq5\), \(\lambda_v=1/3\) if \(j=6\), and
+\(\lambda_v=1/10\) if \(j=7\). The last case is just \(v=e_7\).
+
+\begin{lemma}\label{lem:small}
+If \(L_P\) violates the strip, then in every decomposition
+\eqref{eq:decomp}
+\[
+           8\leq t\leq27,\qquad
+           \sum_{v\in\mathcal V}n_v\lambda_v<1.
+\]
+\end{lemma}
+\begin{proof}
+Table~\ref{tab:signs} records the remaining integer sign checks.
+In every row \(c=0\). Intervals are indexed \(1,\ldots,5\) in the
+order of \eqref{eq:grid}. The last column counts vector--interval
+pairs. For \(v+\lambda_v E\) we clear the positive denominator before
+applying the test.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}clcr@{}}
+\toprule
+Intervals & Vectors & \((A,\epsilon)\) & Checks\\
+\midrule
+\(1\)--\(5\) & \(\mathcal V,\ E,\ E+7w\) & \((115,1)\) & 180\\
+\(1,4\) & \(\mathcal G\) & \((1,0)\) & 70\\
+\(5\) & \(\mathcal G\) & \((100,1)\) & 35\\
+\(2,3\) & \(\mathcal G,\ E+28w\) & \((70,-1)\) & 72\\
+\(2,3\) & \(\mathcal G,\ v+\lambda_v E\ (v\in\mathcal V)\) & \((200,-1)\) & 138\\
+\bottomrule
+\end{tabular}
+\caption{Positive coefficient certificates in dimension fourteen.
+Each entry uses the substitution following \eqref{eq:grid}.}
+\label{tab:signs}
+\end{table}
+
+If \(t\leq7\), then \(E+tw\) is between \(E\) and \(E+7w\).
+The first row gives stability by Lemma~\ref{lem:line} with \(b=0\).
+
+For the remaining tests use \(b=1\). This choice matters on intervals
+\(2,3\), where \(\epsilon<0\). The vector \(e_1\) belongs to
+\(\mathcal G\) and therefore passes all the required signs. On
+intervals \(1,4,5\) the contribution of \(E\) is nonnegative and
+all other summands pass strictly. On intervals \(2,3\) use one of
+two arguments. If \(t\geq28\), separate \(E+28w\) and apply the
+fourth row to it and the remaining generators. If
+\(R=\sum n_v\lambda_v\geq1\), write
+\[
+ E+\sum_{v\in\mathcal V} n_v v
+   =\sum_{v\in\mathcal V} n_v\left(
+       (1-R^{-1})v+R^{-1}(v+\lambda_v E)\right).
+\]
+The last row covers this expression and \(tw\). In both cases the
+constant and leading coefficients of \(F_h\) are positive and
+Lemma~\ref{lem:line} gives stability. The left endpoint has already
+been treated by Proposition~\ref{prop:low}.
+\end{proof}
+
+In a failure, the only terms besides \(E\) and \(w\) that can occur are
+\(e_6,e_7,e_6+e_8,e_6+e_9\). If \(e_7\) and \(e_6+e_8\) both occur,
+replace them by \(w\) and \(e_6\) until one runs out. Lemma~\ref{lem:small} applies
+to the resulting decomposition. Thus every failure has the form
+\begin{align}
+ h&=E+tw+u e_6+v e_7+r(e_6+e_8)+f(e_6+e_9),\label{eq:800}\\
+ &\quad 8\leq t\leq27,\quad
+ 10(u+r+f)+3v<30,\quad rv=0,\nonumber
+\end{align}
+with nonnegative integer parameters. For \(u+r+f=0,1,2\) there are
+respectively \(10,15,15\) choices of \((u,v,r,f)\).
+Since \(t=\min(h_7,h_8)\), the parameters are recovered uniquely
+from \(h\). This gives \(20\cdot40=800\) distinct vectors.
+
+\section{Counting the zeros exactly}
+
+We recall the regular case of the Routh test
+\cite[Chapter XV]{gantmacher}, giving its proof to fix the sign
+convention. Write a real degree-\(n\) polynomial as \(p=P_0+P_1\),
+where \(P_0\) consists of the terms of the same parity as \(n\). Let
+\(\ell_j\) be the coefficient of \(T^{n-j}\) in \(P_j\) and form
+\begin{equation}\label{eq:routh}
+      P_{j+1}=P_{j-1}-(\ell_{j-1}/\ell_j)\,T P_j
+      \qquad (1\leq j<n).
+\end{equation}
+One may multiply each new row by a positive factor to keep integer
+coefficients.
+
+\begin{lemma}\label{lem:routh}
+If all \(\ell_0,\ldots,\ell_n\) are nonzero, then \(p\) has no zero
+on the imaginary axis. The number of its zeros in the open right
+half-plane, counted with multiplicities, equals the number of sign
+changes in \(\ell_0,\ldots,\ell_n\).
+\end{lemma}
+\begin{proof}
+\emph{The chain.} Use the unscaled recurrence. By induction on \(j\),
+\(P_j\) contains only powers \(T^{n-j-2r}\) (\(r\geq0\)), and
+\(\ell_j\) is its coefficient of \(T^{n-j}\): the two terms on the
+right of \eqref{eq:routh} have the parity of \(n-j+1\), and their
+coefficients of \(T^{n-j+1}\) cancel. Set
+\(q_j(y)=i^{j-n}P_j(iy)\). A term \(cT^{n-j-2r}\) of \(P_j\) gives
+\((-1)^rcy^{n-j-2r}\), so \(q_j\) is a real polynomial of degree exactly
+\(n-j\) with leading coefficient \(\ell_j\). Substituting \(T=iy\) in
+\eqref{eq:routh} and in \(p=P_0+P_1\) gives
+\[
+ q_{j+1}=(\ell_{j-1}/\ell_j)\,y\,q_j-q_{j-1}\quad(1\leq j<n),
+ \qquad p(iy)=i^n\bigl(q_0(y)-iq_1(y)\bigr).
+\]
+
+\emph{No zeros on the axis.} If \(q_j\) and \(q_{j+1}\) had a common
+real zero \(y_0\), the recurrence would force \(q_{j-1}(y_0)=0\) and
+\(q_{j+2}(y_0)=0\), and inductively \(q_n(y_0)=0\). But \(q_n=\ell_n\)
+is a nonzero constant. So consecutive \(q_j\) have no common real zero.
+For \(j=0\) this says \(p(iy)\neq0\) for real \(y\).
+
+\emph{The sign-change count.} For real \(y\) let \(V(y)\) be the number
+of sign changes in \(q_0(y),\ldots,q_n(y)\), zeros omitted. Fix
+\(y_0\). If \(0<j<n\) and \(q_j(y_0)=0\), then
+\(q_{j-1}(y_0)=-q_{j+1}(y_0)\neq0\), so near \(y_0\) the triple
+\(q_{j-1},q_j,q_{j+1}\) contributes exactly one sign change, whatever
+the sign of \(q_j\). Since \(q_j\) and \(q_{j\pm1}\) do not vanish
+together, this applies to every interior zero at \(y_0\) at once. Hence
+\(V\) is locally constant except at zeros of \(q_0\). At a zero \(y_0\)
+of \(q_0\) we have \(q_1(y_0)\neq0\), and only the pair \(q_0,q_1\)
+matters: \(V\) drops by one if \(q_0q_1\) changes from negative to
+positive at \(y_0\), rises by one if it changes from positive to
+negative, and is unchanged if \(q_0\) does not change sign.
+At \(+\infty\) the signs are those of \(\ell_0,\ldots,\ell_n\). At
+\(-\infty\) the sign of \(q_j\) is \((-1)^{n-j}\operatorname{sgn}\ell_j\),
+so the pair \(j,j+1\) shows a change at \(-\infty\) exactly when it does
+not show one at \(+\infty\). Therefore
+\(V(-\infty)=n-V(+\infty)\).
+
+\emph{The argument.} Let \(\theta(y)\) be a continuous argument of
+\(q_0(y)-iq_1(y)\), which never vanishes. Where \(q_0\neq0\) put
+\(\varphi(y)=\arctan(-q_1(y)/q_0(y))\in(-\pi/2,\pi/2)\). Then
+\(\theta-\varphi\) is an integer multiple of \(\pi\), constant on each
+interval free of zeros of \(q_0\). Since \(\deg q_1<\deg q_0\),
+\(\varphi(\pm\infty)=0\). Hence the total change
+\(\theta(+\infty)-\theta(-\infty)\) is the sum of the jumps of
+\(\theta-\varphi\) at the zeros of \(q_0\). At a zero \(y_0\) where
+\(q_0q_1\) changes from negative to positive, \(-q_1/q_0\) goes from
+\(+\infty\) to \(-\infty\), so \(\varphi\) jumps from \(\pi/2\) to
+\(-\pi/2\) while \(\theta\) is continuous: \(\theta-\varphi\) gains
+\(\pi\). In the reverse case it loses \(\pi\), and at a zero without a
+sign change of \(q_0\) it does not jump. Comparing with the previous
+paragraph,
+\[
+ \theta(+\infty)-\theta(-\infty)=\pi\bigl(V(-\infty)-V(+\infty)\bigr)
+   =\pi\bigl(n-2V(+\infty)\bigr).
+\]
+
+\emph{The roots.} Write \(p=\ell_0\prod_{k=1}^n(T-\alpha_k)\). The
+argument of \(iy-\alpha_k\) increases by \(\pi\) as \(y\) runs from
+\(-\infty\) to \(+\infty\) if \(\operatorname{Re}\alpha_k<0\), and
+decreases by \(\pi\) if \(\operatorname{Re}\alpha_k>0\); no root lies on
+the axis. Since \(p(iy)=i^n(q_0-iq_1)\), the total change of
+\(\theta\) is \(\pi(n-2n_+)\), where \(n_+\) counts roots with positive
+real part. Hence \(n_+=V(+\infty)\), the number of sign changes in
+\(\ell_0,\ldots,\ell_n\).
+
+\emph{Rescaling.} If \(P_{j-1}\) and \(P_j\) are replaced by
+\(aP_{j-1}\) and \(bP_j\) with \(a,b>0\), the right side of
+\eqref{eq:routh} becomes \(aP_{j+1}\). So any positive rescaling of
+the rows produces positive multiples of the unscaled \(P_j\), with the
+same signs of the \(\ell_j\).
+\end{proof}
+
+For each vector in \eqref{eq:800}, apply Lemma~\ref{lem:routh} to \(F_h\).
+The integer version replaces the new row by
+\(\operatorname{sgn}(\ell_j)(\ell_j P_{j-1}-\ell_{j-1} T P_j)\)
+and divides by the positive greatest common divisor of its coefficients.
+No pivot vanishes in these \(800\) tests. Exactly \(604\) lists have
+no change of sign, and \(196\) have two. Since \(F_h(x)>0\) for
+\(x\geq0\), the latter zeros form a simple nonreal conjugate pair.
+
+\section{Which polynomials come from a lattice?}
+
+A vector passing the root test need not come from a polytope.
+Here \(h_1=0\) forces \(P\) to have exactly fifteen lattice points.
+It must therefore be an empty simplex. We can recover much more from
+its group of fractional barycentric coordinates.
+
+Let \(v_0,\ldots,v_{14}\) be the vertices. The simplex group consists
+of the elements \(x\) of \((\mathbf R/\mathbf Z)^{15}\) for which
+\(\sum_i x_i(v_i,1)\in M\oplus\mathbf Z\), using representatives
+\(0\leq x_i<1\). The height is \(\operatorname{ht}(x)=\sum_i x_i\).
+By the fundamental parallelepiped description
+\cite[Remark 2.2 and Proposition 2.6]{batyrev},
+\(h_j\) counts elements of height \(j\). Indeed, splitting each
+coefficient of a point of the homogenized cone into its integral and
+fractional parts gives the same generating function argument as in
+Section~2. The group has order \(N\).
+For each \(x\),
+\[
+ |\operatorname{supp}(x)|=\operatorname{ht}(x)+\operatorname{ht}(-x)
+\]
+by adding the two representatives coordinate by coordinate. This
+identity has also been used for volume bounds for trinomial
+\(h^*\)-polynomials \cite[(1)]{tsuchiya}.
+
+Write the four potentially nonzero coefficients after \(h_0\) as
+\((a,b,c,f)=(h_6,h_7,h_8,h_9)\). Let \(m_i\) be the order of the kernel
+of the \(i\)-th coordinate map. Count the zero coordinates over all
+nonidentity elements, first by coordinate and then by element. One
+obtains the \emph{deficit}
+\begin{equation}\label{eq:deficit}
+ \begin{aligned}
+ D&=\sum_{i=0}^{14}(m_i-1)\\
+  &=15(N-1)-2(6a+7b+8c+9f)=3(a-f)+b-c .
+ \end{aligned}
+\end{equation}
+For all \(196\) root-test survivors the computed range is
+\(0\leq D\leq7\). At least eight coordinates have trivial kernel.
+One such coordinate already embeds the group in
+\(\mathbf R/\mathbf Z\), so it is cyclic.
+
+Every nonidentity element has at least twelve nonzero coordinates.
+If \(a=f\), the bound improves to fourteen. In fact every element
+of height nine has inverse of height six, since the support size is
+at most fifteen. Equality of the two counts then exhausts all
+height-six elements. The remaining heights are seven and eight.
+
+For each prime \(p\mid N\), a cyclic group has a unique subgroup of
+order \(p\). An element of this order has zero \(i\)-th coordinate
+exactly when \(p\mid m_i\). This gives a short necessary test.
+List the nondecreasing sequences of divisors \(m_i>1\) of \(N\)
+satisfying \eqref{eq:deficit}, omitting the ones. For each prime at most
+three entries may be multiples of that prime, or at most one if \(a=f\).
+As \(m_i\leq D+1\leq8\), the only primes to test are \(2,3,5,7\).
+If no sequence passes, the vector is impossible.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\((a,f)\) & Two right zeros & Excluded by kernels & Realized\\
+\midrule
+\((0,0)\) & 109 & 44 & 65\\
+\((1,0)\) & 38 & 14 & 24\\
+\((1,1)\) & 44 & 9 & 35\\
+\((2,2)\) & 5 & 0 & 5\\
+\midrule
+Total & 196 & 67 & 129\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For sufficiency we give explicit witnesses. Each row of
+\texttt{witnesses.csv} lists \(N,a,b,c,f\) and fifteen integers
+\(w_0,\ldots,w_{14}\). Check that \(\sum w_i=0\bmod N\) and
+\(\gcd(N,w_0,\ldots,w_{14})=1\). As in Section~2, use the coordinate
+simplex in \(\mathbf Z^{15}+\mathbf Z\,w/N\) at height one.
+For \(0\leq j<N\) compute the integers
+\begin{equation}\label{eq:witness}
+         H_j=N^{-1}\sum_{i=0}^{14} (j w_i\bmod N),
+\end{equation}
+where each residue is the least nonnegative one. Their histogram
+is the desired \(h^*\)-vector. The program \texttt{check\_ehrhart.py}
+verifies all \(129\) histograms and equality of the set of table rows with the set passing
+the kernel test. Thus a necessary arithmetic test happens to be exact
+on this finite list. No general sufficiency property of the kernels
+is assumed.
+
+\section{The complete list and the largest real part}
+
+Table~\ref{tab:all} encodes all the resulting polynomials.
+Given a row and one of its \(N\)'s, recover \(b,c\) from
+\[
+        b+c=N-1-a-f,\qquad b-c=D-3(a-f).
+\]
+For example, at \(N=30\) the row \((a,f,D)=(0,0,7)\) gives
+\(h^*=1+18t^7+11t^8\). Reading the first two rows already gives
+every attained volume. At \(N=17\) and \(55\) the polynomial is
+unique. In particular the odd-volume family \eqref{eq:family}
+violates the strip exactly when \(17\leq N\leq55\).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}rrrlr@{}}
+\toprule
+\(a\)& \(f\)& \(D\)& Normalized volumes \(N\) & Count\\
+\midrule
+0&0&0& \(17,19,\ldots,55\) &20\\
+0&0&1& \(18,20,\ldots,52\) &18\\
+0&0&2& \(21,27,33,39,45,51\) &6\\
+0&0&3& \(20,24,28,30,32,36,40,42,44,48\) &10\\
+0&0&4& \(25,35,45\) &3\\
+0&0&5& \(24,30,36,40,42\) &5\\
+0&0&6& \(35\) &1\\
+0&0&7& \(30,32\) &2\\
+\addlinespace
+1&0&2& \(21,27,33,39,45\) &5\\
+1&0&3& \(24,26,\ldots,44\) &11\\
+1&0&4& \(25,27,33,35,39\) &5\\
+1&0&5& \(30,32,36\) &3\\
+\addlinespace
+1&1&0& \(21,23,\ldots,47\) &14\\
+1&1&1& \(22,24,\ldots,46\) &13\\
+1&1&2& \(27,33,39\) &3\\
+1&1&3& \(28,30,32,36,40\) &5\\
+\addlinespace
+2&2&0& \(29,31,33,35,37\) &5\\
+\midrule
+\multicolumn{4}{@{}l}{Distinct Ehrhart polynomials} &129\\
+\bottomrule
+\end{tabular}
+\caption{Every strip failure in dimension fourteen, encoded by
+\(h^*=1+at^6+bt^7+ct^8+ft^9\) and \eqref{eq:deficit}.
+Each ellipsis continues in steps of two.}
+\label{tab:all}
+\end{table}
+
+To separate the rightmost pair, count the zeros of
+\(F_h(T+322/1000)\) in the open right half-plane for each of the
+\(129\) vectors. Only \((a,b,c,f)=(0,13,13,0)\) gives a positive
+count. For that vector, shifting instead by \(325619586/10^9\)
+gives two zeros, and shifting by \(325619587/10^9\) gives none.
+All pivots are nonzero. In each case shifting by \(A/B\) uses the
+integer polynomial \(B^{14} F_h(T+A/B)\) with \(B>0\).
+This proves the last assertion and completes the proof of
+Theorem~\ref{thm:strip}.
+
+There is a geometric consequence. None of the failures can be a lattice
+pyramid. Indeed, a pyramid has a coordinate identically zero on its
+simplex group \cite[Proposition 2.5]{batyrev}, giving \(m_i=N\).
+But here \(m_i\leq8\) and \(N\geq17\).
+
+\subsection{Computations in the neighbouring dimensions}
+\label{ehr:nearby}
+
+The statements in this subsection are computations. Nothing else in the
+paper uses them. The simplices are cyclic, built as in Section~2 from
+the weights \(w\), where an exponent repeats a block.
+
+\paragraph{Just below the first failure.}
+A computer search over all vectors allowed by Lemma~\ref{lem:pair}
+reports that the largest real part of a zero is attained by exactly one
+\(h^*\)-polynomial in each of the dimensions eleven, twelve and
+thirteen.
+\begin{center}
+\small
+\begin{tabular}{@{}rlrll@{}}
+\toprule
+\(d\) & \(h^*\) & \(N\) & \(w\) & Largest real part lies in\\
+\midrule
+11 & \(1+28t^6\) & 29 & \((1,28)^6\) & \((8.134027726,\,8.134027727)\)\\
+12 & \(1+13t^6+13t^7\) & 27 & \((25,1,1,(1,26)^5)\) & \((9.522051969,\,9.522051970)\)\\
+13 & \(1+27t^7\) & 28 & \((1,27)^7\) & \((11.615456907,\,11.615456908)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first and third polynomials have the form \(1+mt^k\) studied by
+Higashitani \cite{higashitani}. The three simplices and the three
+intervals were checked again with \eqref{eq:witness} and
+Lemma~\ref{lem:routh}. That no other polynomial does better rests on one
+program, and we do not give the reduction from all allowed vectors to
+its finite list. The program is not published. Theorem~\ref{thm:strip} needs only the weaker bound
+\(\operatorname{Re}z<d-1\), which is proved above.
+
+\paragraph{Least volumes above dimension fourteen.}
+For \(15\le d\le18\) let \(N\) be the least normalized volume of a
+lattice polytope of dimension \(d\) with an Ehrhart zero to the right of
+\(d-1\).
+\begin{center}
+\small
+\begin{tabular}{@{}rrllrr@{}}
+\toprule
+\(d\) & \(N\) & \(h^*\) & \(w\) & Vectors tested & With zeros beyond \(d-1\)\\
+\midrule
+15 & 10 & \(1+9t^8\) & \((1,9)^8\) & \(430\,237\) & 2\\
+16 & 8 & \(1+4t^8+3t^9\) & \((6,1,1,(1,7)^7)\) & \(81\,675\) & 1\\
+17 & 7 & \(1+6t^9\) & \((1,6)^9\) & \(37\,171\) & 4\\
+18 & 6 & \(1+3t^9+2t^{10}\) & \((4,1,1,(1,5)^8)\) & \(12\,100\) & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the reduction is immediate. Every lattice polytope satisfies
+\eqref{eq:right}, so it suffices to list all nonnegative integer vectors
+with \(h_0=1\), coordinate sum at most \(N\) and \eqref{eq:right}, and
+to apply Lemma~\ref{lem:routh} to \(F_h\). No pivot vanishes. The
+exceptional vectors all have sum exactly \(N\), and the ones displayed
+come from the simplices with weights \(w\). The example in dimension
+fifteen is Higashitani's \cite{higashitani}. The remaining exceptions
+are \(1+t^7+7t^8+t^9\) in dimension fifteen and
+\(1+t^8+5t^9\), \(1+t^8+4t^9+t^{10}\) and
+\(1+2t^8+2t^9+2t^{10}\) in dimension seventeen. We have not determined
+which of these four come from a lattice polytope. The program
+\texttt{leastvolume.py} carries out this enumeration.
+
+\section{The left boundary through dimension sixteen}
+\label{ehr:left16}
+
+The right endpoint can fail at least three dimensions
+before the left endpoint.
+
+\begin{theorem}\label{ehr:left16thm}
+For every lattice polytope of dimension \(1\le d\le16\),
+the only possible Ehrhart zero on or to the left of
+\(\operatorname{Re} z=-d\) is \(-d\) itself, occurring
+precisely for the unimodular simplex.
+\end{theorem}
+
+The proof through fourteen was given earlier.  We give the
+extra coefficient argument needed in dimension sixteen before
+describing the two finite sign tests.  We retain \(s=\deg h^*\)
+and write \(\ell=d+1-s\) for the codegree.
+
+\subsection{Four coefficients near the top}
+
+\begin{lemma}\label{ehr:tail}
+For \(d=16\) one has
+\[
+ h_{s-1}+h_{s-2}+h_{s-3}+h_{s-4}\ \ge\
+ \begin{cases}
+     4h_s/3 & \ell=2,\\
+     h_s & \ell=3.
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+We combine the simplex-group sumset method of Stapledon
+\cite[Section~3]{additive} with a face count for small supports.
+
+Choose a regular triangulation \(\mathcal T\) using the vertices
+of \(P\).  Cone over it at height one, and choose a generic
+vector \(\xi\) in the interior of the cone over \(P\).
+Assign \(x\) to the maximal cone whose interior contains
+\(x+\varepsilon\xi\) for all sufficiently small positive
+\(\varepsilon\).  In the basis of the seventeen homogenized
+vertices of a maximal simplex \(\Delta\), this means requiring
+strictly positive coefficients at the positions where \(\xi\)
+has negative coordinate, and nonnegative ones elsewhere.
+Call the former positions open.
+
+Use the simplex group of \(\Delta\), with representatives
+\(x_i\in(0,1]\) at open positions and \(x_i\in[0,1)\)
+elsewhere.  Set \(H(x)=\sum_i x_i\) and let \(r(x)\) count
+the nonintegral coordinates.  The same geometric series as
+in the closed case, now summed over the disjoint cones, gives
+\[
+             h^*(t)=\sum_{\Delta}\sum_x t^{H(x)} .
+\]
+In particular no assigned height exceeds \(s\).
+The group identity need not have height zero.
+Write \(h_s=L+S\), counting as large the terms with \(r>6\)
+and as small all the others.
+
+\paragraph{Large supports.}
+Let \(k=3\) for \(\ell=2\) and \(k=2\) for \(\ell=3\),
+so that \(k\ell=6\).  Within one simplex let \(A\) be the set
+of height-\(s\) elements together with the group identity,
+and \(B\) the large height-\(s\) elements together with the
+identity.  In any sum of at most \(k\) height-\(s\) elements
+containing a large one, the result cannot be zero.  Indeed,
+if the sum represents zero, the sum of the nonnegative numbers
+\(1-x_i\) over its summands at each coordinate is an integer.
+It is positive at all nonintegral positions of the large
+summand.  This requires a total greater than six, whereas
+each summand contributes exactly \(17-s=\ell\).
+
+For \(0\le j\le k-2\), it follows that
+\((A+jB)\cap(-B)=\{0\}\), where \(jB\) denotes a repeated
+sumset and \(0B=\{0\}\).  In this argument any identity
+summands may simply be omitted.  By the Scherk--Kemperman
+inequality \cite[Theorem~3.1]{additive},
+\[
+       |A+(k-1)B|\ \ge\ |A|+(k-1)(|B|-1).
+\]
+Every new element outside \(A\) has height at least \(17-k\ell\).
+Indeed in reducing sums to representatives one has
+\(H(x+y)\ge H(x)+H(y)-17\), since each coordinate loses at
+most one.  Thus after summation over the maximal simplices,
+\[
+             \sum_{i=1}^{(k-1)\ell} h_{s-i}\ge(k-1)L .
+\]
+
+\paragraph{Small supports.}
+We show that \(h_{s-i}\ge S\) separately for \(i=1,2,3,4\).
+Fix a face \(F\) with \(r\le6\) vertices and one fractional
+vector with exactly this support, of height \(u\) before the
+open zero coordinates are replaced by ones.  Include the
+empty face with \(u=0\).  More explicitly this is a lattice
+point \(\sum_{v\in F}x_v(v,1)\) with \(0<x_v<1\).
+It occurs once in every maximal simplex containing \(F\).
+Its total contribution to \(h^*\) is
+\[
+                  t^u h(\operatorname{link}_{\mathcal T}F,t).
+\]
+Indeed the exponent added to \(u\) counts the open vertices
+outside \(F\).  In the link, a face is assigned to this
+maximal simplex exactly when it is contained in the
+complementary facet \(\Delta\setminus F\) and contains all
+of those open vertices.  Summing
+\(t^{|J|}(1-t)^{q-|J|}\), \(q=17-r\), over each such
+interval of faces \(J\) gives exactly the indicated monomial.
+
+Write \(H_b\) for the link \(h\)-coefficients.  The inequality
+we need is
+\[
+                 H_a\ge H_b\qquad(q-b\le a\le b).
+\]
+Here are details ensuring it applies even to boundary links.
+The triangulation embeds as a full-dimensional subcomplex
+of a rational simplicial polytopal sphere of dimension sixteen.
+Use the lower facets of its generic rational lifting and then
+perturb the lifted points rationally into affine general position
+in dimension seventeen.  Every original lower simplex remains
+a facet by strict separation of the other points.  If \(P\)
+is a simplex, place it in the boundary of a simplex one
+dimension higher.  Passing to links gives the same embedding
+in a polytopal sphere of dimension \(q-1\).
+
+The link is a triangulated ball or sphere and hence
+Cohen--Macaulay over the reals.  Its face ring is a quotient
+of that of the enclosing sphere.  Choose generic linear parameters and a Lefschetz
+element on the sphere and take their images on the link.
+The parameters on the sphere descend to parameters because
+the quotient has the same dimension.  By Stanley's hard
+Lefschetz theorem for rational simplicial polytopes
+\cite[arXiv version, p.~2]{babsonnevo}, multiplication by the
+\((2b-q)\)-th power of the Lefschetz element is an isomorphism
+from degree \(q-b\) to degree \(b\) on the reduced sphere
+ring.  It therefore gives a surjection on the reduced link
+ring, factoring through degree \(a\).  The graded dimensions
+are the link \(h\)-coefficients, as claimed.
+
+For the contribution at \(s\) take \(b=s-u\), ignoring a zero
+coefficient if \(b>q\).  For \(r>0\) we have \(u\le r-1\)
+and hence \(2b-q\ge13-r\ge7\).  For \(r=0\) the difference
+is at least eleven.  Thus all four preceding coefficients
+are at least \(H_b\).  Summing over the small supports proves
+the assertion.
+
+For \(\ell=2\) the desired sum is at least
+\(\max(2L,4S)\ge4(L+S)/3\).  For \(\ell=3\) the first
+three terms give at least \(L\) and the fourth at least \(S\).
+This proves the lemma.
+\end{proof}
+
+\subsection{The angular tests}
+
+\begin{proof}[Proof of Theorem~\ref{ehr:left16thm}]
+For \(d=15,16\) and \(s>0\), put \(c=d-s\),
+\(m=\lfloor(d+c)/2\rfloor\).  Use
+\[
+     W=\begin{cases}
+          e_m&2m=d+c,\\
+          e_m+e_{m+1}&2m<d+c .
+        \end{cases}
+\]
+Then \(F_W\) is stable.  In the two-term case the common
+\(d-1\) factors have strictly negative roots, and the two
+remaining factors add to \(2T+3d-2-2m\).  In either case
+we shall compare \(F_W\) with the paired decomposition of
+\(g\) in Lemma~\ref{lem:pair}.
+
+For \(v\in\mathcal G(c,d)\) define
+\[
+ Q_v(Y)=\sum_{r=0}^{d-1}(-1)^rY^r
+          [T^{2r+1}]\bigl(F_W(T)F_v(-T)\bigr).
+\]
+Apply the integer interval test of the main proof, now with
+denominator cleared to degree \(d-1\).  In particular \(Q_W=0\).
+A positive certificate for every other term or group of terms
+proves \(\operatorname{Im}(F_W(iy)\overline{F_g(iy)})>0\)
+for every \(y>0\), unless \(g\) is a multiple of \(W\).
+Interpolating from \(F_W\) to \(F_g\) then proves stability,
+exactly as in Lemma~\ref{lem:line}.  The constant terms are
+positive because \(g_c>0\) and \(c<d\).
+
+For \(d=15\) use the grid~\eqref{eq:grid}.  All generators
+other than \(W\) pass, with the following modification when
+\(c=0\).  The inequalities of Hibi and Stapledon
+\cite[(4), (5)]{stapledon} give \(h_{14}\ge h_1\ge h_{15}\),
+or \(g_1\ge g_0\).  Group each generator starting at zero with
+a different generator starting at one.  Test each possible
+sum and retain the separate tests for the remaining generators
+starting at one or later.  There are 323 comparisons and
+\(1\,615\) interval checks in \texttt{left15.py}.
+
+For \(d=16\) use the successive endpoints
+\[
+ 0,100,144,169,196,225,256,289,324,361,400,484,576,900,1600,\infty.
+\]
+For \(c\ge3\) test all generators except \(W\).  For \(c=0,1,2\)
+test all generators beginning after \(c\) except \(W\), and
+use the following additional checks.  In one transformed
+coefficient position on one interval, let \(M_j\) be the
+least coefficient among the generators starting at \(j\).
+Test the same signs as before, coefficient by coefficient, on
+\[
+ \begin{array}{c|l}
+ c&\text{quantity}\\\hline
+ 0&M_0+M_1+M_2+M_3+M_4\\
+ 1&3M_1+4\min(M_2,M_3,M_4,M_5)\\
+ 2&M_2+\min(M_3,M_4,M_5,M_6).
+ \end{array}
+\]
+Every displayed index lies strictly below \(m\), so \(g_j\)
+is exactly the number of generators starting at \(j\).
+For \(c=0\), Hibi's inequality gives \(g_j\ge g_0\)
+for \(1\le j\le4\).  For \(c=1,2\) the necessary lower
+bounds on \(\sum_{i=1}^4g_{c+i}\) are Lemma~\ref{ehr:tail}.
+As the coefficients from these later starting positions are
+nonnegative, the three checks suffice by linearity, with
+strictness at the required endpoints.  These are precisely
+the integer tests in \texttt{left16.py}.
+
+Equation~\eqref{eq:reflection} now gives the result.
+The omitted case \(s=0\) has normalized volume one and
+polynomial \(\binom{z+d}{d}\).
+\end{proof}
+
+\section{The sharp threshold for reflexive polytopes}
+\label{ehr:reflexive}
+
+\begin{theorem}\label{ehr:refthreshold}
+The first dimension of failure of the full strip
+\eqref{eq:strip} for reflexive polytopes is eighteen.
+In that dimension one simplex has exactly one simple
+conjugate pair outside each side of the strip.
+\end{theorem}
+
+Ohsugi and Shibata \cite{ohsugi} gave smooth Fano examples
+violating the original strip in dimensions 124 and 126.
+The example in dimension ten in \cite[Section~7.3]{heg}
+violates a narrower half-strip.  The simplex and its numerator
+used here are due to Braun and Meyer
+\cite[arXiv version, Theorem~5.10]{bmcycle}, who determined
+them for every odd prime cycle.  We use their case of the
+cycle \(C_{19}\).  We give a separate argument
+for the lower bound which uses only symmetry, Hibi's
+inequality and the sign test.
+
+\begin{proof}
+The numerator of a reflexive polytope satisfies \(h_j=h_{d-j}\)
+and \(h_d=1\) \cite[Corollary~2.18]{stapledon}.
+The cases \(d\le13\) have already been proved.  For
+\(14\le d\le17\) put \(m=\lfloor d/2\rfloor\) and write
+\(U_{a,b}=\sum_{j=a}^b e_j\).  By Hibi's inequality
+\(h_j\ge h_1\ge1\) for \(1\le j\le d-1\).
+Consequently the numerator is a nonnegative integer
+combination of
+\[
+ U_{0,d},\quad U_{1,d-1},\quad
+ e_j+e_{d-j}\ (2\le j<m),\quad W ,
+\]
+where \(W=e_m\) in even dimension and \(W=e_m+e_{m+1}\)
+in odd dimension.  Indeed use \(U_{0,d}\) once and
+\(U_{1,d-1}\) exactly \(h_1-1\) times.  The angular test
+with \(F_W\) from the preceding section, on the same fifteen
+intervals as in dimension sixteen, succeeds for every displayed
+vector other than \(W\).  This gives \(7,7,8,8\) comparisons
+at dimensions \(14,15,16,17\), respectively.  Thus \(F_h\)
+is stable.  Since \(g=h\), both bounds follow.
+
+To recall the construction in barycentric coordinates, index the nineteen coordinates by
+\(j=0,\ldots,18\) and write
+\[
+        {\bf u}=(1,\ldots,1),\qquad v=(0,1,\ldots,18),
+        \qquad
+        \Lambda=\mathbf Z^{19}
+          +\mathbf Z\,{\bf u}/19+\mathbf Z\,v/19 .
+\]
+The coordinate sum is integral on \(\Lambda\).  Take the
+simplex of the coordinate vertices at height one.
+It is reflexive after translation by \({\bf u}/19\).
+In fact every facet then has equation \(19x_j=-1\),
+whose normal is integral on the height-zero lattice, with
+the translated origin strictly inside.
+
+The group representatives are the fractional parts of
+\((a{\bf u}+bv)/19\) for \(0\le a,b<19\).
+They are distinct by their first two coordinates.
+For \(b=0\) the height is \(a\).
+For \(b\ne0\) the residues run over all nineteen classes
+because nineteen is prime, so the height is nine.
+The normalized volume is \(361\), and
+\[
+                   h^*(t)=1+t+\cdots+t^{18}+342t^9 .
+\]
+The Routh test of Lemma~\ref{lem:routh} for \(F_h\) gives
+fifteen positive signs, one negative and three positive,
+with no vanishing pivots.
+The right half-plane zeros are a simple nonreal pair since
+\(F_h\) is positive on the nonnegative real line.  Reflection
+gives the other pair and proves the assertion.
+The file \texttt{reflexive18.py} checks the heights,
+the four lists of angular tests and this Routh calculation.
+\end{proof}
+
+\subsection{A one-sided strengthening in dimension seventeen}
+
+\begin{proposition}
+No lattice polytope of dimension seventeen containing an interior
+lattice point has an Ehrhart zero on or to the left of
+\(\operatorname{Re}z=-17\).
+Thus eighteen is also the first dimension of a leftward failure
+among polytopes containing an interior lattice point.
+\end{proposition}
+
+\begin{proof}
+Write \(a=h_{17}\), \(b=h_1\), so that \(1\le a\le b\).
+Use the reversed numerator and set
+\[
+          r=g-U_{0,17}-(a-1)U_{0,16}-(b-a)U_{1,16}.
+\]
+Then \(r_0=r_{17}=0\), and \(r_j=g_j-b\ge0\) for the
+remaining positions by Hibi's inequality.
+Theorem~1.12 of \cite{additive} gives
+\[
+    \sum_{j=1}^i h_j\le\sum_{j=1}^i h_{17-j}
+                              \le\sum_{j=1}^i h_{j+1}
+                              \qquad (1\le i\le8).
+\]
+Subtracting \(ib\) from the first two sums permits the pairing
+of \(r\) into the generators \(\mathcal G(1,16)\), padded
+by a final zero.  Further,
+\[
+     g_2+g_3=h_{15}+h_{14}\ge h_1+h_2\ge b+g_1
+\]
+by \cite[Example~1.19]{additive} and the preceding upper bound
+for \(i=1\).  Thus \(r_2+r_3\ge r_1\).  Group each generator
+starting at one with a different one starting at two or three.
+The angular test with \(W=e_8+e_9\) on the fifteen intervals
+passes for the three \(U\)-vectors, for each of these possible
+sums and for each remaining generator other than \(W\).
+Indeed \texttt{interior17.py} checks exactly these signs, on \(172\)
+vectors and \(2\,580\) intervals.
+Consequently \(F_g\) is stable.  The example in
+Theorem~\ref{ehr:refthreshold} proves sharpness.
+\end{proof}
+
+\section{The first failure on the left}
+\label{ehr:left17}
+
+\begin{theorem}\label{ehr:leftthreshold}
+The smallest dimension in which a lattice polytope has an
+Ehrhart zero with real part strictly below \(-d\) is seventeen.
+An empty simplex of normalized volume \(27\) has exactly one
+simple conjugate pair to the left.  Each of the disks of radius
+\(1/100\) centered at
+\[
+                (-1707\pm1501i)/100
+\]
+contains one member of that pair.
+\end{theorem}
+
+\begin{proof}
+The lower bound is Theorem~\ref{ehr:left16thm}.
+The simplex for the upper bound belongs to the classification of
+Higashitani, Nill and Tsuchiya
+\cite[Theorem~3.1(c)]{hnt}, with their parameters
+\(\ell=3\) and \(a=2\).  We recall the construction to make
+both the lattice and the zero certificate explicit.
+
+Index eighteen coordinates by
+\((x,y,j)\in\mathbf F_3^2\times\{1,2\}\).
+For \(a,b,c\in\mathbf F_3\) take the vector whose coordinate
+there is
+\[
+              \frac{[a+bx+cy]_3}{3},
+\]
+where the brackets select a residue in \(\{0,1,2\}\).
+These vectors form a group of order \(27\) modulo
+\(\mathbf Z^{18}\), since the three values at
+\((x,y)=(0,0),(1,0),(0,1)\) determine the affine function.
+Their inverse image in \(\mathbf R^{18}\) is our lattice.
+For a constant function the vector height is \(0,6\) or \(12\).
+Each nonconstant function takes each value three times on the
+affine plane and hence six times in our coordinates.  Its height
+is six.  Thus the coordinate sum takes integer values, and the
+simplex of coordinate vertices in its height-one slice has
+\[
+                   h^*(t)=1+25t^6+t^{12}.
+\]
+In particular \(h_1=0\).  In the notation of
+\cite[Theorem~3.1(c)]{hnt}, the two copies of the affine
+plane correspond to the two blocks formed from all four
+projective representatives, their negatives and the zero column.
+
+Put \(T=-17-z\) and \(X=T+14\).  The three rising factorials
+of length seventeen in \(-(17!)\,L_P(-17-T)\) start at
+\(T,T+6,T+12\), with weights \(1,25,1\), respectively.
+Their common factor is \(\prod_{j=-2}^2(X+j)\).
+On removing it we obtain the even polynomial
+\[
+ P(X)=\prod_{j=3}^{14}(X+j)
+     +\prod_{j=3}^{14}(X-j)
+     +25\prod_{j=3}^8(X^2-j^2).
+\]
+Here is a short certificate involving only the three displayed
+products.  Define Gaussian integers \(a_j\) by
+\[
+ 100^{12} P\bigl((1407+1501i+u)/100\bigr)=
+                        \sum_{j=0}^{12} a_j u^j .
+\]
+Direct multiplication gives
+\begin{align*}
+ \max(|\operatorname{Re}a_1|,|\operatorname{Im}a_1|)
+   &=219320823590532132552167625693422428032,\\
+ \sum_{j\ne1}(|\operatorname{Re}a_j|+|\operatorname{Im}a_j|)
+   &=84024137598579070162354763041859936019 .
+\end{align*}
+For a replay, each factor \(X+j\) gives the update
+\(b_k\gets(1407+100j+1501i)b_k+b_{k-1}\)
+on the old coefficient list, starting at \(b_0=1\) and
+using zero outside the list.  The file \texttt{affine17.py}
+performs these operations and counts the heights.
+
+On \(|u|=1\) the linear term strictly dominates the sum
+of all the others in modulus.  By Rouch\'e's theorem
+there is exactly one zero in the unit disk, counted with
+multiplicity.  Returning to \(z=-3-X\) and using complex
+conjugation gives the two disks in the statement.  Both
+are strictly to the left of \(-17\).
+Finally, the Routh test of Lemma~\ref{lem:routh} on
+\(-(17!)\,L_P(-17-T)\) gives fourteen positive signs, one
+negative and three positive, so there are no further zeros
+on that side.
+\end{proof}
+
+\subsection{A finite search at small normalized volume}
+\label{ehr:smallvolume17}
+
+We describe the coefficient filter in \texttt{minvol.py}.
+Here \(d=17\) and normalized volume is at most \(N=27\).
+The interior case has been treated separately.  In the hollow
+case put \(s=\deg h^*>0\), \(c=17-s\), \(\ell=c+1\),
+\(R=\lceil s/2\rceil\) and \(m=\lfloor s/2\rfloor\).
+Work with the reflected vector \(g\).
+
+Write one low index \(i\) for every unit of \(h_i\) with
+\(0\le i<R\), and one high index \(j\) for every unit of
+\(h_{s-j}\) with \(0\le j\le m\).  Sort each list in
+nondecreasing order, retaining multiplicities.  The low
+list is no longer than the high list and the high index paired with
+each low index \(i\) at the same position obeys \(j\le i\),
+by~\eqref{eq:left}.  These pairs represent \(e_{c+j}+e_{17-i}\)
+in \(g\).  Extra high indices represent singletons \(e_{c+j}\).
+The first pair is necessarily \((0,0)\), and no later low index
+can be zero.
+
+There is one more useful rule.  Immediately after a high index
+\(j\) with \(j+\ell<R\) there must be another pair with
+low index at most \(j+\ell\).  Indeed~\eqref{eq:right}
+at \(i=c+j\) gives
+\[
+          \sum_{k=0}^j h_{s-k}\le
+          \sum_{k=1}^{j+\ell} h_k .
+\]
+This index is in range since \(c+j\le R-2\le6\).
+The right-hand count omits the first low index, proving the
+assertion.  When \(j+\ell\ge R\), the bound on the next
+low index is automatic if it exists.  These rules suffice
+for an exhaustive prefix search.  At any permissible stopping
+point test the whole of~\eqref{eq:right} before using Routh's
+criterion.
+
+Here is an exact way to discard whole subtrees of the search.
+If \(U\) is the current partial reflected vector, put
+\(r=N-\sum U_j\).  Let \(\mathcal A\) contain all singletons
+and pairs of cost at most \(r\) consistent with the two sorted
+lists and containing no further low zero.  Once a singleton
+has appeared, permit only singletons.  For this bound we drop
+the extra rule on the next low index.  An atom \(v\) has cost
+\(a_v=\sum v_j\).  Every possible completion belongs to the
+convex hull of
+\[
+                   U,\qquad U+(r/a_v)v\quad(v\in\mathcal A).
+\]
+In fact a multiplicity \(b_v\) gives convex weight
+\(a_v b_v/r\), with any unused weight assigned to \(U\).
+The case \(r=0\) requires no pruning.
+
+For a vector \(f\) define polynomials in \(Y=y^2\) by
+\[
+ A_f(Y)+iy B_f(Y)=F_f(iy)\overline{F_{e_c}(iy)}.
+\]
+Use endpoints
+\[
+ \begin{gathered}
+ 0,100,144,169,196,225,256,289,324,361,400,441,\\
+ 484,529,576,625,676,729,784,900,1156,1600,2500,\infty.
+ \end{gathered}
+\]
+On each interval transform \(A_f,B_f\) to degree seventeen
+as in the main sign test.  For every coefficient pair
+\((u,v)\) of the transformed polynomials, for every displayed
+convex hull vertex, impose \(u+\lambda v>0\) on the same
+scalar \(\lambda\).  These strict linear inequalities are
+solved by comparing the largest lower bound with the smallest
+upper bound by integer cross multiplication.  A scalar can
+be chosen separately on each interval.
+
+If all intervals pass, positivity holds by linearity at
+every completion, and also at \(e_c\) since there
+\(A=|F_{e_c}(iy)|^2>0\), \(B=0\).  For \(y\ne0\), a zero would
+force both \(A\) and \(B\) to vanish.  At \(y=0\) we argue
+separately, because \(B\) is an imaginary part divided by \(y\).
+The initial pair puts \(e_c\) in every completion.  Since
+\(c<17\), its constant term is positive, and all other basis
+constant terms are nonnegative.  The interpolation from
+\(F_{e_c}\) to any completed polynomial therefore avoids zero
+along the entire imaginary axis.  Its degree is constant and \(F_{e_c}\)
+is stable, so this subtree is safe.  Otherwise we extend the
+lists in the indicated order and test every permissible
+termination individually.  All searches are bounded by
+the given volume.
+
+\subsection{The minimum volume and its unique simplex}
+\label{ehr:vol17}
+
+\begin{theorem}\label{ehr:min17}
+Among dimension-seventeen lattice polytopes with a zero strictly to
+the left of the strip, the smallest normalized volume is \(27\).
+Up to affine lattice isomorphism the only minimizer is the
+two-copy affine-plane simplex in Theorem~\ref{ehr:leftthreshold}.
+\end{theorem}
+\begin{proof}
+A unimodular simplex has only real zeros in the strip. The interior
+case was excluded above. For the remaining case, the prefix search
+has \(324\) nodes, including the sixteen starting nodes.
+The polynomial test discards \(182\) subtrees. At the permissible
+terminations it performs \(124\) Routh tests. The sixteen failing
+numerators are exactly the following, where \(N\) varies in the
+specified interval.
+\[
+\begin{array}{cl}
+ 23\le N\le27 & 1+(N-2)t^6+t^{12}\\[2pt]
+ N_0\le N\le27 &
+ 1+t^4+a t^6+(N-4-a-b)t^7+b t^8+t^{10}+t^{14}
+\end{array}
+\]
+In the second row \((a,b,N_0)\) ranges over
+\((0,0,23),(1,1,25),(2,2,27),(0,1,26)\).
+The uniqueness for the trinomial is also covered by \cite[Theorem~3.1(c)]{hnt}. The program \texttt{volcheck.py} regenerates the search, tests
+equality with these two families and repeats the Routh calculation
+for every survivor with rational arithmetic. Each has two zeros on
+the indicated side. A further restriction comes from the lattice.
+
+In both families \(h_1=0\), so the polytope is an empty simplex.
+Let \(G\) be its group, \(s\) the top degree and \(y\) the inverse
+of the unique element at height \(s\). The least positive height
+is \(18-s\). As the two heights of an inverse pair sum to its
+support size, \(y\) has height \(18-s\) and full support.
+In particular no coordinate vanishes on the whole group. The
+simplex cannot be a lattice pyramid, as required for the trinomial
+classification in \cite[Theorem~3.1(c)]{hnt}.
+Let \(q_i\) be the order of the image of the \(i\)-th coordinate,
+\(d_i=N/q_i\) and \(v_i=Ny_i\) in the usual representatives.
+Each \(d_i\) is a proper positive divisor of \(N\) and \(v_i\) is
+a positive multiple of \(d_i\) less than \(N\). Each of the
+\(q_i\) coordinate values occurs \(d_i\) times on \(G\).
+It follows that
+\[
+ \sum_j jh_j=\frac12\sum_i(N-d_i),\qquad
+ \sum_i(v_i-d_i)=2\sum_j jh_j-sN=:\delta\in\{0,2\}.
+\]
+
+This gives a short second enumeration. List the eighteen \(d_i\)
+in increasing order with repetitions and sum \((18-s)N-\delta\).
+Add \(\delta\) units in all ways and keep the stated divisibility
+and range conditions on \(v_i\). Stop the orbit \(jv\bmod N\)
+just before it returns to zero, including its initial zero.
+For each height the orbit count cannot exceed \(h_j\) at that
+height. Finally \(\operatorname{lcm}_i q_i\) is the exponent
+of \(G\) and hence divisible by every prime dividing \(N\).
+These loops, given in \texttt{volcheck.py}, leave just the rows
+below. Exponents on the entries of the third column indicate
+multiplicities.
+\[
+\begin{array}{rrll}
+N&s&\{q_i\}&\text{orbit heights}\\\hline
+24&12&2^6,3^6,6^6&0,6,6,6,6,12\\
+24&14&2^1,3^4,6^{13}&0,4,7,7,10,14\\
+27&12&3^{18}&0,6,12
+\end{array}
+\]
+
+For either row of volume \(24\), the exponent is six. The subgroup
+killed by two has order eight. Every nonzero member has height
+\(s/2\), since the displayed orbit has used all other nonzero
+heights and its only involution also has height \(s/2\).
+The sum of the seven support sizes is therefore \(7s\).
+On the other hand a coordinate of even order is nonzero on
+exactly four members of this subgroup and an odd-order coordinate
+vanishes on it. This gives \(48\) and \(56\) respectively, a
+contradiction in each case.
+
+For the last row, \(G\cong\mathbf F_3^3\) and \(y\) is the
+constant vector with coordinates \(1/3\). Extend it to a basis
+and record the last two residues at each coordinate as a point
+of \(\mathbf F_3^2\), allowing repetitions. Every nonconstant
+affine function on this list has height six after division by three.
+Adding one to all its residues preserves the height. Therefore
+exactly six residues wrap from two to zero, and the same reasoning
+after translation gives six of each residue. Every affine line
+contains six points with multiplicity. For a point of multiplicity
+\(b\), counting on the four lines through it gives \(24=18+3b\).
+Thus every point occurs twice. Permuting the coordinates gives
+precisely the group used in Theorem~\ref{ehr:leftthreshold}.
+The group specifies the lattice as its inverse image in barycentric
+coordinates, proving the asserted uniqueness.
+\end{proof}
+
+\subsection{Eliminating the smaller volumes by hand}
+There is also a direct verification of the group elimination.
+It uses only the sixteen survivors of the prefix search and so
+bypasses the divisor enumeration. Set \(\ell=18-s\),
+\(H(x)=\operatorname{ht}(x)\) and let \(L\) be the exponent of \(G\).
+From the sum above,
+\(\sum_i1/q_i=\ell-\delta/N\).
+If \(\delta=0\) then every \(y_i=1/q_i\), so \(y\) has order \(L\).
+\paragraph{Volumes \(23,25,26\).}
+For \(N=23,25\) every denominator is at least five, so
+the sum is at most \(18/5\), too small.  For \(N=26\)
+there are at most \(\ell\) denominators equal to two.
+In fact \(2y\ne0\) since \(2\ell<18\), and
+\[
+ \ell\le H(2y)
+       =2\ell-\sum_i\lfloor2y_i\rfloor
+       \le2\ell-\#\{i:q_i=2\}.
+\]
+All other denominators are at least thirteen.  Thus the sum
+is at most \(\ell/2+(18-\ell)/13<\ell-2/26\) for both
+values of \(\ell\).
+
+\paragraph{Volume \(24\).}
+Here \(\delta=0\).  We claim \(4\mid L\).  Otherwise the
+subgroup killed by two has order eight, since the entire
+Sylow two-subgroup then has exponent two.  Each of its seven
+nonzero elements has height at least six.  The only smaller
+possibility on the lists is the unique element of height four,
+which is \(y\) when \(s=14\), and \(2y\ne0\).
+Each nonzero coordinate in this subgroup equals \(1/2\).
+Thus at least \(7\cdot12\) entries of the subgroup array
+are nonzero, yet each of eighteen coordinates can be nonzero
+only four times or not at all.  This contradicts
+\(7\cdot12>18\cdot4\).
+
+By Cauchy's theorem \(3\mid L\) as well, so \(12\mid L\).
+Since \(y_i=1/q_i\) and no denominator divides five, we have
+\[
+                           H(5y)=H(4y)+\ell .
+\]
+For \(s=12\) the height \(H(4y)\) must be six, and for
+\(s=14\) it must be seven or ten.  Indeed \(4y\) is neither
+zero nor \(\pm y\).  Seven would give the absent height
+eleven.  Both remaining cases give \(H(5y)=s\), so
+\(5y=-y\), contradicting \(12\mid L\).
+
+\paragraph{Volume \(27\).}
+For \(s=14\) the element \(3y\) is nonzero since \(3\ell<18\).
+As in the doubling argument,
+\[
+           4\le H(3y)\le12-\#\{i:q_i=3\}.
+\]
+The remaining denominators are at least nine, giving
+\(\sum_i 1/q_i\le8/3+10/9<4-2/27\).
+For \(s=12\), the sum is six and every denominator is at
+least three.  Hence all are three.
+The line count in the proof of Theorem~\ref{ehr:min17} now applies.
+The file \texttt{minimum17.py} checks the same conclusion with the
+doubling and tripling inequalities. Its prefix search is shared
+with \texttt{minvol.py}, so agreement on the first sixteen profiles
+does not constitute an independent derivation of the search bounds.
+
+\section{A limitation of coefficient tests}
+
+The next calculation illustrates a limitation of coefficient
+inequalities for hollow polytopes. In dimension seventeen the previous section
+used a lattice test after the coefficient search. Here is an
+infinite family on which that distinction can be checked directly.
+
+\begin{proposition}\label{ehr:ladder}
+Let \(n\ge9\) be odd and \(M\ge0\) integral.  In dimension
+\(2n-1\) the polynomial
+\[
+               \sum_{j=0}^{n-1}t^{2j}+Mt^{n-1}
+\]
+is a lattice \(h^*\)-polynomial exactly for \(M=0,1\),
+and also for \(M=n(n-1)\) if \(n\) is prime.
+\end{proposition}
+\begin{proof}
+Since \(h_1=0\) any realization is an empty simplex.
+Use its group \(G\), and let \(q_i\) be the order of the
+image of coordinate \(i\).  The unique element of height
+\(2n-2\) has inverse \(y\) of height two by the support
+identity and absence of height one.  Both have full support.
+By symmetry the mean height is \(n-1\).  Averaging each
+coordinate separately gives
+\(\sum_{i=1}^{2n}1/q_i=2\).  Since \(y_i\ge1/q_i\),
+we have equality in every coordinate.
+
+Write \(L=\operatorname{ord}(y)\), so all \(q_i\) divide
+\(L\), \(L\ge n\), and \(L\) annihilates \(G\).  Put
+\(H(j)=\operatorname{ht}(jy)\) and \(a=(n+1)/2\).
+We have
+\[
+ H(j)-H(j-1)=2-\#\{i:q_i\mid j\},\qquad
+ H(L-1-j)=2n-2-H(j).
+\]
+For the latter identity, subtraction from \(-y\) uses
+coordinates \(1-1/q_i\), the largest allowed representatives.
+For \(0\le j\le a-1\) we have \(H(j)=2j\).
+Indeed a smaller value would repeat one of the earlier
+even heights below the centre.  Reflection accounts for
+all heights above the centre.  Thus \(H(j)=n-1\) at all
+remaining positions in this orbit and on every other coset.
+In particular exactly two coordinates vanish at each element
+outside \(\langle y\rangle\) by the support identity.
+
+Every \(q_i\) is at least \(a\).  Each integer in
+\([a,L-a]\) is divisible by exactly two \(q_i\), counting
+repetitions.  If \(L\ge n+2\), the integers \(a,a+1\)
+each occur twice as denominators, forcing \(L\ge a(a+1)\).
+Now \(a+2,a+3\) also occur twice, since they lie in the
+interval and are below \(2a\).  The two even numbers among
+these four consecutive integers have a common multiple,
+half their product, at most \((a+1)(a+3)/2\le a^2\le L-a\).
+It lies in the same interval and has at least four divisors
+from the list, a contradiction.
+
+If \(L=n\) all denominators equal \(n\).  If \(L=n+1=2a\)
+exactly two are \(a\) and all others \(2a\).  Both cases
+occur by taking the cyclic group generated by the indicated
+\(y\), giving \(M=0,1\) respectively by direct evaluation.
+
+If the quotient by \(\langle y\rangle\) is nontrivial, take
+a class of prime order \(p\) and a representative \(z\).
+Then \(p\mid L\) and \(pz=ry\).  Multiplication by \(L/p\)
+shows \(p\mid r\), so changing the representative makes
+\(pz=0\).  The element \(y+z\) must have two zero coordinates,
+so \(p\) must equal one of the denominators.
+For \(L=2a\) this forces \(p=a\), and both zeros must be at
+the two positions of denominator \(a\).  The same holds for
+\(3y+z\), as \(3\) is coprime to \(2a\) when \(a\ge5\)
+is prime.  This would force \(a\mid2\).
+
+The remaining case has \(L=n=p\) prime.  If two classes were
+linearly independent modulo \(\langle y\rangle\), their
+coordinate residues would define a list of \(2n\) points
+in \(\mathbf F_n^2\), with every affine line containing
+exactly two by the zero-coordinate rule.  Counting through
+a point of multiplicity \(b\) gives
+\(2(n+1)=2n+nb\), impossible.  The group therefore has order
+\(n^2\).  This is attained by adjoining to \(y\) the two
+concatenated copies of \((0,1,\ldots,n-1)/n\) as a single
+generator.  Every nonconstant residue list runs twice through
+the field and hence has height \(n-1\).  This duplicates the prime-cycle
+coordinate array of Braun and Meyer \cite[Theorem~5.10]{bmcycle}.
+In each construction take the inverse image of \(G\)
+in \(\mathbf R^{2n}\) as the lattice and the coordinate vertices
+as the simplex.  The coordinate sum is integral on this lattice,
+so its height-one slice has the claimed dimension and numerator.
+\end{proof}
+
+
+For \(n=9\), the value \(M=72\) is therefore impossible.
+The diagnostic \texttt{hollow17.py} counts two right half-plane
+zeros after reflection while the numerator passes
+the paired, adjacent and four-term tail inequalities.  This is a formal polynomial whose zeros cannot serve as a lattice example.
+
+\section{Reproducing the finite checks}
+
+The programs named in this paper are in the folder \texttt{files}. The
+output of \texttt{left15.py} is saved there as \texttt{left15.out}, and
+so on. Work in that folder, with Python 3.9 or later. For the
+classification in dimension fourteen run
+\begin{verbatim}
+python3 -I -B check_ehrhart.py --derive
+\end{verbatim}
+The program uses the standard library. Its default mode checks each
+given witness directly. The option \texttt{--derive} also reconstructs
+the table by a deterministic search over short lists of weights,
+completed by pairs \((1,N-1)\). The verification of \eqref{eq:witness}
+is independent of how those weights were found. Adding
+\texttt{--catalog} prints all \(800\) candidate vectors, compressed
+to \((h_6,h_7,h_8,h_9)\), with their root counts and dispositions.
+
+For the dimension-fourteen classification and the bounds preceding it there are \(6\,865\) interval tests. The first two lists in
+Proposition~\ref{prop:low} contribute \(805\) and \(5\,565\).
+Table~\ref{tab:signs} contributes \(495\).
+The program rejects a zero pivot, checks the sign failure at \(Y=225\)
+for the unmodified right test, and exercises its rejection of an
+incorrect witness and a polynomial with imaginary-axis zeros.
+
+For the subsequent bounds, run each of the following in the same
+folder, with Python assertions enabled.
+\begin{verbatim}
+python3 -I -B left15.py
+python3 -I -B left16.py
+python3 -I -B reflexive18.py
+python3 -I -B interior17.py
+python3 -I -B affine17.py
+python3 -I -B volcheck.py
+python3 -I -B minimum17.py
+python3 -I -B hollow17.py
+python3 -I -B leastvolume.py
+\end{verbatim}
+The sixth command executes the prefix search in \texttt{minvol.py}.
+Both \texttt{minvol.py} and \texttt{minimum17.py} check the complete
+coefficient matrix for the last interval, including every nonconstant
+Taylor term after the shift \(Y=L+X\). An earlier version of these
+programs had kept only the constant row there, because of a programming
+error.
+The seventh command also rejects a spurious volume-\(24\)
+profile. Its coordinate orders would give exponent four, which
+omits the prime three dividing the group order.
+The eighth command deliberately tests an unrealizable polynomial.
+The last command repeats the enumeration of Section~\ref{ehr:nearby}
+and takes about a minute.
+The comparison totals for reflexive and interior polytopes are
+\(450\) and \(2\,580\) intervals, respectively.
+
+The finite certificate covers the displayed coefficient signs, the
+integer enumeration, root counts, divisibility tests and residue
+histograms. The reductions from arbitrary polytopes, the homotopy,
+and the support argument are mathematical proofs in the text.
+
+The folder \texttt{files/lean} holds a Lean development that covers the
+examples.
+It treats a lattice point as a list of barycentric numerators over a
+fixed denominator. The theorem \texttt{Strip.lower129} gives \(129\)
+distinct polynomials. Each counts, at every natural dilation, the points
+of a specified system of this kind in dimension fourteen, and each has a
+zero with real part greater than \(13\). The theorems
+\texttt{Strip.min14}, \texttt{Strip.right14}, \texttt{Strip.min17} and
+\texttt{Strip.two\_sides} give the same count for the two simplices of
+volumes \(17\) and \(27\) in dimension fourteen, the simplex of volume
+\(27\) in dimension seventeen and the reflexive simplex in dimension
+eighteen. The first two also give a zero to the right of \(13\), the
+third a zero to the left of \(-17\), and the last a zero on each side of
+the strip.
+The files were compiled on 21 December 2026 with Lean 4.33.0-rc2 and
+Mathlib, in the order given in \texttt{record.json}, and replayed with
+the checker that belongs to Lean. The record also lists the
+revision of every library, the digests of the compiled files and the
+axioms used by each of the \(60\) theorems, which are among the three
+standard axioms. The printed statements are in \texttt{statements.txt}.
+Six deliberately false statements in \texttt{Control.lean} were rejected.
+This is a
+formal lower bound. The upper bound of \(129\), the exclusion of smaller
+dimensions, the least volumes, the uniqueness statements and the passage
+from numerator lists to affine lattice simplices are not formalized.
+They rest on the arguments and integer certificates of this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{batyrev}
+V.~Batyrev and J.~Hofscheier,
+\emph{Lattice polytopes, finite abelian subgroups in
+\(\mathrm{SL}(n,\mathbf C)\) and coding theory},
+\href{https://arxiv.org/abs/1309.5312}{arXiv:1309.5312} (2013).
+
+\bibitem{beck}
+M.~Beck, J.~A.~De Loera, M.~Develin, J.~Pfeifle and R.~P.~Stanley,
+\emph{Coefficients and roots of Ehrhart polynomials},
+Contemp. Math. \textbf{374} (2005), 15--36.
+\href{https://arxiv.org/abs/math/0402148}{arXiv:math/0402148}.
+
+\bibitem{braun}
+B.~Braun and M.~Develin,
+\emph{Ehrhart polynomial roots and Stanley's non-negativity theorem},
+Contemp. Math. \textbf{452} (2008), 67--78.
+\href{https://arxiv.org/abs/math/0610399}{arXiv:math/0610399}.
+
+\bibitem{fh}
+L.~Ferroni and A.~Higashitani,
+\emph{Examples and counterexamples in Ehrhart theory},
+\href{https://arxiv.org/abs/2307.10852}{arXiv:2307.10852}, version 4 (2024).
+
+\bibitem{gantmacher}
+F.~R.~Gantmacher,
+\emph{The Theory of Matrices}, Vol.~2,
+Chelsea, New York, 1959, Chapter XV.
+
+\bibitem{heg}
+G.~Heged\"us, A.~Higashitani and A.~M.~Kasprzyk,
+\emph{Ehrhart polynomial roots of reflexive polytopes},
+Electron. J. Combin. \textbf{26} (2019), P1.38.
+\href{https://doi.org/10.37236/7780}{doi:10.37236/7780}.
+
+\bibitem{hibi90}
+T.~Hibi,
+\emph{Some results on Ehrhart polynomials of convex polytopes},
+Discrete Math. \textbf{83} (1990), 119--121.
+\href{https://doi.org/10.1016/0012-365X(90)90226-8}{doi:10.1016/0012-365X(90)90226-8}.
+
+\bibitem{hibi94}
+T.~Hibi,
+\emph{A lower bound theorem for Ehrhart polynomials of convex polytopes},
+Adv. Math. \textbf{105} (1994), 162--165.
+\href{https://doi.org/10.1006/aima.1994.1042}{doi:10.1006/aima.1994.1042}.
+
+\bibitem{higashitani}
+A.~Higashitani,
+\emph{Counterexamples of the conjecture on roots of Ehrhart polynomials},
+Discrete Comput. Geom. \textbf{47} (2012), 618--623.
+\href{https://doi.org/10.1007/s00454-011-9390-4}{doi:10.1007/s00454-011-9390-4},
+\href{https://arxiv.org/abs/1106.4633}{arXiv:1106.4633}.
+
+\bibitem{ohsugi}
+H.~Ohsugi and K.~Shibata,
+\emph{Smooth Fano polytopes whose Ehrhart polynomial has a root with large
+real part},
+Discrete Comput. Geom. \textbf{47} (2012), 624--628.
+\href{https://doi.org/10.1007/s00454-012-9395-7}{doi:10.1007/s00454-012-9395-7},
+\href{https://arxiv.org/abs/1109.0791}{arXiv:1109.0791}.
+
+\bibitem{stanley80}
+R.~P.~Stanley,
+\href{https://math.mit.edu/~rstan/pubs/pubfiles/40.pdf}{\emph{Decompositions of rational convex polytopes}},
+Ann. Discrete Math. \textbf{6} (1980), 333--342.
+
+\bibitem{stanley91}
+R.~P.~Stanley,
+\href{https://doi.org/10.1016/0022-4049(91)90034-Y}{\emph{On the Hilbert function of a graded Cohen--Macaulay domain}},
+J. Pure Appl. Algebra \textbf{73} (1991), 307--314.
+
+\bibitem{stapledon}
+A.~Stapledon, \emph{Inequalities and Ehrhart \(\delta\)-vectors},
+Trans. Amer. Math. Soc. \textbf{361} (2009), 5615--5626.
+\href{https://arxiv.org/abs/0801.0873}{arXiv:0801.0873}.
+
+\bibitem{tsuchiya}
+A.~Tsuchiya, \emph{Scott-type inequalities for trinomial \(h^*\)-polynomials},
+\href{https://arxiv.org/abs/2610.35287}{arXiv:2610.35287} (2026).
+
+\bibitem{additive}
+A.~Stapledon,
+\emph{Additive number theory and inequalities in Ehrhart theory},
+Int. Math. Res. Not. \textbf{2016} (2016), 1497--1540.
+\href{https://arxiv.org/abs/0904.3035}{arXiv:0904.3035}.
+
+\bibitem{babsonnevo}
+E.~Babson and E.~Nevo, \emph{Lefschetz properties and basic
+constructions on simplicial spheres}, J. Algebraic Combin.
+\textbf{31} (2010), 111--129.
+\href{https://arxiv.org/abs/0802.1058}{arXiv:0802.1058}.
+
+\bibitem{bmcycle}
+B.~Braun and M.~Meyer,
+\emph{Laplacian simplices},
+\href{https://arxiv.org/abs/1706.07085}{arXiv:1706.07085},
+Section~5.
+
+
+\bibitem{hnt}
+A.~Higashitani, B.~Nill and A.~Tsuchiya,
+\emph{Gorenstein polytopes with trinomial \(h^*\)-polynomials},
+\href{https://arxiv.org/abs/1503.05685}{arXiv:1503.05685},
+Theorem~3.1(c).
+
+\end{thebibliography}
+
+\end{document}

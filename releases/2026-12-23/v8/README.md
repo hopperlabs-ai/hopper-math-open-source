@@ -1,0 +1,13 @@
+# Second editions of 5 working papers
+
+23 December 2026 · Corrected with AI systems and read by AI readers · Human reading: open
+
+[What changed](notes-01.md) · [Metadata](results.json) · [Corrections](../../../CORRECTIONS.md) · [First editions](../../2026-12-21/v2/README.md)
+
+| Code | Paper | What changed | Source |
+| --- | --- | --- | --- |
+| [J02](j02/paper.pdf) | [A common calculus for loans, holes and gaps](notes-01.md#j02) | Section 5 and the counts at a Jacobian point were stated for every curve. They need a curve that is not hyperelliptic (genus two excepted): in genus three the hyperelliptic case is a counterexample. The corrected edition adds the hypothesis, limits the statement in genus four to what its argument proves, marks the six borrowed rows on the doubling chain as an upper bound and gives the exact values 2, 4, 3, 3, ... from M014-B. It credits the deformation and the semiregularity of Schoen's surface to earlier work. The wording of one proof is completed. | [text](j02/paper.md) · [programs](j02/programs.zip) |
+| [M021](m021/paper.pdf) | [The first failures of the Ehrhart strip conjecture](notes-01.md#m021) | The proof for volume 27 in dimension seventeen now treats the missing point y = 0. The paper now says exactly what its Lean files prove, where the first edition said that there was no formalization. A new section lists computed extremes in dimensions 11 to 13 and smallest violating volumes in dimensions 15 to 18. | [text](m021/paper.tex) · [programs](m021/programs.zip) |
+| [M024](m024/paper.pdf) | [Exponential degrees for group-based phylogenetic models on cyclic groups](notes-01.md#m024) | Michałek's conjecture and an earlier example of Pochuev are now credited exactly, and the main product lemma has a full proof. The cyclic theorem holds from order 20r+10 on, where the first edition had 40r+16. | [text](m024/paper.tex) · [programs](m024/programs.zip) |
+| [M027](m027/paper.pdf) | [Missing cell counts in binary four-way tables](notes-01.md#m027) | The proof of the remainder lemma and the analysis of which additions repair the hole are written out in full. Takemura and Yoshida are credited more fully. No theorem or number changed. | [text](m027/paper.tex) · [programs](m027/programs.zip) |
+| [M028](m028/paper.pdf) | [Quadratic Markov width of three-row grids](notes-01.md#m028) | One case in the proof of the local directions lemma (Lemma 4.1) ended without its contradiction. It is now complete. The paper also reports an exact check of the lemma on all 49,595,976 faces of the cone. The theorem and its bounds are unchanged. | [text](m028/paper.tex) · [programs](m028/programs.zip) |

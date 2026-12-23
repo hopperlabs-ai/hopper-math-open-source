@@ -1,0 +1,1087 @@
+% HopperLabs Mathematics. M027.
+\newcommand{\ArticleTitle}{Missing cell counts in binary four-way tables}
+\newcommand{\RunningTitle}{Four overlapping sets}
+\newcommand{\SeriesLabel}{DISCRETE GEOMETRY  /  INCOMPLETE REPORTS}
+\newcommand{\ArticleAbstract}{Fix the sizes and pairwise intersections of four subsets of a population of size \(N\). The possible union sizes form an integer interval with at most one deletion. We give an exact criterion for the deletion and count the reports in which it occurs. More generally, we classify the integral obstructions to prescribing any subset of the sixteen cells of the binary table. The classification separates holes in the generated group from congruence obstructions of indices two and three. It gives the growth exponent for the largest number of missing joint prescriptions at one feasible report for every choice of cells. The maximum over all choices is \(N^5/92160+O(N^4)\). The extremal choices consist of five cells, and asymptotically optimal reports converge after normalization to the first and second moments of four independent fair bits. The proof uses cuts on five vertices, elementary integral linear algebra and the Brunn--Minkowski inequality.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M027 \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip
+ \noindent{\small This paper was written with the help of AI systems. No person has checked the mathematics.}\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{An interval with one possible deletion}
+
+A population of six individuals can contain four groups of size three
+such that every two groups have two members in common.  One realization
+puts two people in all four groups and one person in each group alone.
+Another gives four people three memberships apiece, each missing a
+different group.  The remaining two people belong to none.
+The two unions have sizes six and four.  A union of size five is
+impossible.
+
+Write \(s_i\) for the four group sizes, \(p_{ij}\) for the six pairwise
+intersections and \(N\) for the population size.  A \emph{report} is the
+ordered list of these eleven integers, starting with \(N\).  Groups are
+labelled, and a person may belong to any number of groups from zero to
+four.  An \emph{interior omission} is an integer strictly between two
+attainable union sizes that is itself unattainable.
+
+\begin{theorem}\label{th:union}
+An integer \(z\) is an interior omission if and only if all six
+intersections equal some \(t\geq 1\) and
+\[
+ s_i>t\quad(1\leq i\leq4),\qquad
+ 6\leq H:=\sum_i s_i-3t\leq N,\qquad z=H-1 .
+\]
+In this case \(H\) is the largest union size and \(H-2\) is attainable.
+For \(N\geq5\) there are \(\binom N5-1\) reports with an interior
+omission.  For each \(5\leq z<N\), exactly \(\binom z4\) reports omit
+\(z\) in their interior.
+\end{theorem}
+
+The phenomenon is easiest to understand by allowing arbitrary sets of
+specified cell counts.  A person contributes the column
+\[
+ a(w)=(1,w_1,\dots,w_4,(w_iw_j)_{i<j}),\qquad w\in\{0,1\}^4 .
+\]
+Let \(A\) be the resulting matrix.  An integer table is a vector of
+nonnegative integer multiplicities \(u_w\), with report \(b=Au\).
+Throughout, a real table allows arbitrary nonnegative real
+multiplicities.  For a set \(M\) of words, a \emph{missing prescription}
+at \(b\) is a nonnegative integer vector on \(M\) which extends to a real
+table at \(b\) but to no integer table there.  We count distinct
+prescriptions, irrespective of the number of extensions.  For the
+single word \(0000\) the prescribed count is \(N\) minus the union size.
+A missing prescription can also occur at an endpoint of the range.
+
+Let \(D_M(N)\) be the largest number of missing prescriptions at any
+\emph{integer-feasible} report of population \(N\).  The large difference
+between one and several specified cells is quantified by our second
+result.
+\begin{theorem}\label{th:max}
+For a fixed nonempty set \(M\), either \(D_M(N)\) vanishes identically
+or \(D_M(N)=\Theta(N^\delta)\) for an integer \(0\leq\delta\leq5\).
+Table~\ref{tab:all} determines the exponent in all cases.  Moreover,
+\[
+                  \max_M D_M(N)=\frac{N^5}{92160}+O(N^4).
+\]
+For all sufficiently large \(N\) the maximizing choices are exactly
+the sixteen sets consisting of the four Hamming neighbors of one word
+and its bitwise complement.  Along any sequence attaining the optimal
+leading term, \(s_i/N\to1/2\) and \(p_{ij}/N\to1/4\).
+\end{theorem}
+
+The first result is therefore a particularly simple instance of a
+classification of structural zeros.  We give that classification in
+Section~\ref{sec:class}, count all choices and prescriptions in
+Section~\ref{sec:count}, and then prove the two extremal assertions.
+For two specified cells we give an exact finite formula as well.
+
+\subsection*{Earlier results and scope}
+
+The full configuration is the binary graphical model of \(K_4\).
+Sullivant's proof of Lemma~2.6 in \cite{Sullivant} gives its single
+hole.  This also follows from the earlier description of the
+unhomogenized \(K_6\) cut monoid in \cite[Theorem 2]{LDL}.  Impose
+\(d_{1j}+d_{j6}=d_{16}\) for \(2\leq j\leq5\).  The surviving nonzero
+cuts separate 1 and 6, and \(d_{16}\) records the population.
+Of the listed exceptions only the vector with value four on \(16\)
+and two elsewhere lies on this face.  The constant-two distance and
+its minimum cut lengths were studied by Laurent
+\cite[Example 4.2]{Laurent}.  The largest upper linear-programming
+gap for a single cell is \(5/3\) \cite[Proposition 4.2]{HS}.
+Takemura and Yoshida~\cite{TY} study the set of holes of a general
+affine semigroup and give necessary and sufficient conditions for it to
+be finite. In Section~5 they treat the
+present model, compute the extra Hilbert
+basis element, exhibit its sixteen one-column repairs and find that the
+set of holes is finite. In their
+coordinates it has every two-way margin cell equal to one, precisely
+our report \(h\). The disclosure question of a gap in a cell bound
+and the question of a missing integer strictly between attainable
+values are different. Our union statistic detects the latter.
+The six-person example above is a sextic move of Develin and
+Sullivant \cite[Section 2.1]{DS}.
+
+Prescribing cells by subtracting columns is standard in sequential
+table sampling \cite{Yoshida}.  Descriptions by fundamental holes and
+their repairs are developed in \cite{Kohl}.  Some deletions also follow
+from the augmented binary model of Rauh and Sullivant
+\cite[Lemma 2]{RS}.  For instance, deleting \(0000,0001\) forces the
+\(000\) entry of the first three-way margin to vanish.  The pair margins
+then recover the other seven entries by successive subtractions along
+edges of the three-cube.  Balanced supports that appear below occur as
+vertices of an optimal-design polytope \cite[Section 3.3]{HFR}.
+The distinction between normality and seminormality here concerns
+arbitrary subsets of the cuts.  For the entire cut polytope of a graph
+the two conditions coincide \cite{LM}.
+
+We treat every subset of columns of this fixed matrix, keeping the
+population and all ten counts.  The results concern the actual missing
+vectors, their multiplicities at a report and the asymptotic maximum.
+Deleting an edge of a graph would instead forget a coordinate of the
+report.  No assertion about general graph minors is needed.
+
+\section{The sixteen cuts and their exceptions}\label{sec:class}
+
+Add a fifth vertex, the root.  Give the first four vertices bits
+\(w_i\) and the root bit zero.  Identify a cut with its two
+complementary shores.  Since there are five vertices, exactly one
+shore has even cardinality.  Its negative signs give a unique label
+\[
+ X=\{x\in\{-1,1\}^5:\ \prod_i x_i=1\}.
+\]
+Two labels at distance four correspond to words at distance one or
+four.  We identify labels with their columns in sums, writing \(x\)
+for \(a(w)\) when the intended meaning is clear.  Write
+\[
+ h=(4,2,2,2,2,1,1,1,1,1,1),\qquad
+ Q(x)=\{y\in X:\ d_H(x,y)=4\}.
+\]
+There are ten eight-element sets \(F=\{x:x_i=\sigma\}\), obtained by
+fixing one sign.  Direct counting gives
+\begin{equation}\label{eq:ident}
+ \sum X=4h,\qquad \sum F=2h,\qquad \sum Q(x)=h+x .
+\end{equation}
+For example, the word \(1000\) has even-shore sign label
+\((+,-,-,-,-)\). In a sum it denotes the column with population
+one, first set size one and all other statistics zero. Thus
+\(Q(q)\) for the all-positive label \(q\) consists of the four
+one-bit words and \(1111\). As columns they contribute five
+individuals, two members of each set and one member of each pairwise
+intersection, exactly \(h+q\).
+For the last identity one can take \(x\) to be the empty cut and then
+switch the signs of any even set of coordinates.
+
+Let \(E=X\setminus M\) be the retained labels.  Put
+\[
+ S=\sum_{x\in E}\mathbb Z_{\geq0}x,\quad
+ G=\sum_{x\in E}\mathbb Zx,\quad
+ L=\mathbb Z^{11}\cap\operatorname{span}_{\mathbb R}E,\quad
+ C=\operatorname{cone}(E).
+\]
+A \emph{hole} is a point of \((C\cap G)\setminus S\).
+Normality means absence of holes.  Seminormality means that \(2b,3b\in
+S\) implies \(b\in S\) for \(b\in G\).
+The distinction between \(G\) and \(L\) is essential for the
+prescription problem, which tests all of \((C\cap L)\setminus S\).
+Call \(x\in E\) a \emph{repair} if \(Q(x)\subset E\).  Write \(P\) for
+all repairs and \(W=E\setminus P\).
+
+\begin{theorem}\label{th:class}
+For the full set \(E=X\) the index \([L:G]\) is one and the sole hole is
+\(h\).  For a proper subset \(E\) the following list is exhaustive.
+\begin{enumerate}
+\item If \(M=Q(z)\), the index is three, \(E\) is independent, and
+\((C\cap L)\setminus S\) is the disjoint union
+\((h+S)\cup(2h-z+S)\).  Neither translate meets \(G\).
+\item If \(E\) contains a set \(F\) and \(P\) is empty, the index is
+two.  The missing ambient points are \(h+S\), all outside \(G\).
+\item In every other case the index is one.  Holes occur precisely if
+\(E\) contains a set \(F\) and \(P\ne\varnothing\).  In that case
+\(W\) is independent and the holes are
+\[
+             h+\sum_{w\in W}n_w w,\qquad n_w\in\mathbb Z_{\geq0},
+\]
+with just one exclusion rule.  If \(M=Q(z)\setminus\{x\}\), omit those
+lists using every label in \(Q(x)\setminus\{z\}\) at least once.
+\end{enumerate}
+For all \(E\), seminormality fails exactly when \(M\) is a strict subset
+of some \(Q(z)\).  In this case every multiple of a hole of order at
+least two belongs to \(S\).  In the other nonnormal cases every positive
+even multiple belongs to \(S\) and every positive odd multiple is a hole.
+\end{theorem}
+
+\subsection{Integral coordinates and the only possible remainders}
+
+The cut disagreements are \(d_{i5}=s_i\) and
+\(d_{ij}=s_i+s_j-2p_{ij}\).  Integral reports correspond precisely to
+integer \(N,d\) with \(d_{ij}\equiv\alpha_i+\alpha_j\bmod 2\) for some
+bits \(\alpha_i\).  A switch replaces disagreements across a cut by
+\(N-d_{ij}\), preserving this parity condition and fixing \(h\).
+Permuting the five vertices preserves it too.  We can therefore switch
+any one omission to the empty cut \(q\).  Write \(a_i\) and \(b_{ij}\)
+for singleton and two-vertex cuts in this coordinate system.
+
+Set \(R_i=\sum_{j\ne i}d_{ij}\), \(T=\sum_{i<j}d_{ij}\) and put
+\[
+ U=3N-T/2,\qquad V=T/2-N,\qquad
+ K_{ij}=(R_i+R_j-d_{ij}-2V)/2.
+\]
+The parity rule makes \(T\) even and
+\(R_i\equiv\alpha_i+\sum\alpha_j\bmod 2\).  Hence \(U,K\) are integral.
+Writing \(\mathbf1\) for the constant edge vector and \(e_{ij}\) for
+an edge unit vector, substitution gives
+\[
+ q=(3,\mathbf1),\quad
+ a_i=(1,\textstyle\sum_{j\ne i} e_{ij}),\quad
+ b_{ij}=(0,e_{ij}),\quad h=(2,\mathbf1).
+\]
+The ten \(b_{ij}\) and any one \(a_i\) map to an integral basis, so
+this is a unimodular change of report coordinates.  In particular the
+full matrix generates the report lattice.
+
+Assume \(q\) is omitted.  A real representation has singleton
+coefficients \(u_i\) and pair coefficients
+\begin{equation}\label{eq:fiber}
+        \sum_i u_i=U,\qquad v_{ij}=K_{ij}-u_i-u_j .
+\end{equation}
+Each coefficient must be nonnegative and all omitted coefficients
+must vanish.  For an index \(o\) put
+\[
+ A_o=\{a_i,b_{io}:i\ne o\},\qquad
+ B_o=\{a_1,\dots,a_5\}\cup\{b_{ij}:i,j\ne o\}.
+\]
+The \(A_o\) are exactly the sets \(F\) avoiding \(q\).  The complement
+of \(B_o\) is \(Q(a_o)\).
+
+\begin{lemma}\label{le:res}
+Every integral report in \(C\) has a real representation whose
+coefficient floors leave remainder zero, \(h\), or \(2h-a_o\).
+A nonzero remainder requires a retained \(A_o\) or \(B_o\).
+The last remainder requires \(B_o\).
+\end{lemma}
+\begin{proof}
+Let \(b\) be an integral report in \(C\).  Its real representations
+are the points \(u\in\mathbb R^5\) satisfying
+\[
+ \textstyle\sum_iu_i=U,\qquad u_i\geq0,\qquad v_{ij}=K_{ij}-u_i-u_j\geq0,
+\]
+together with \(u_i=0\) when \(a_i\) is omitted and \(v_{ij}=0\) when
+\(b_{ij}\) is omitted.  This set is a nonempty compact polytope.  Fix
+a vertex \(u\).  Rounding every coefficient down gives an integral
+representation of \(b-r\), where \(r\) is the sum of the fractional
+parts of the coefficients times their columns.  Since \(b\) and
+\(b-r\) are integral, so is \(r\).  The fractional parts of the pair
+coefficients are determined by those of the \(u_i\), because
+\(K_{ij}\) is an integer.  We find the possible patterns.
+
+\emph{The tight graph.}  Let \(I\) be the set of indices with
+\(u_i\notin\mathbb Z\), and join \(i,j\in I\) when \(v_{ij}=0\).  If
+\(i\in I\) and \(j\notin I\) then \(v_{ij}\notin\mathbb Z\), so
+\(v_{ij}>0\).  If \(ij\) is an edge then \(u_i+u_j=K_{ij}\), so the
+fractional parts of \(u_i\) and \(u_j\) add up to one.
+
+\emph{Odd components.}  Along a path the fractional parts alternate
+between some \(\theta\) and \(1-\theta\).  A component with an odd
+cycle therefore has \(\theta=1-\theta\): all its fractional parts are
+\(1/2\).  Such a component has at least three vertices.
+
+\emph{Bipartite components.}  Let a component be bipartite with colour
+classes \(Y\) and \(Z\).  Move \(u\) by \(+\varepsilon\) on \(Y\) and
+\(-\varepsilon\) on \(Z\).  Every edge of the component stays tight.
+Every other constraint involving these indices is strict: \(u_i>0\)
+on \(I\), \(v_{ij}>0\) when \(j\notin I\), and \(v_{ij}>0\) for
+nonadjacent pairs in \(I\).  An omitted coefficient at these indices
+is either an edge, which stays tight, or would be a non-integer, which
+cannot vanish.  The only remaining condition is the total, which
+changes by \(\varepsilon(|Y|-|Z|)\).  If \(|Y|=|Z|\), both directions
+are feasible and \(u\) is not a vertex.  If there are two bipartite
+components with imbalances \(m_1,m_2\ne0\), moving the first by
+\(m_2\varepsilon\) and the second by \(-m_1\varepsilon\) keeps the
+total, again contradicting extremality.  An isolated vertex is a
+bipartite component with imbalance one.  Hence there is at most one
+bipartite component, and it is unbalanced.
+
+\emph{The cases.}  There are at most five indices.
+\begin{enumerate}
+\item \(I=\varnothing\).  Every coefficient is integral and \(r=0\).
+\item Odd components only.  Two odd components would need six
+indices, so there is one, with all fractional parts \(1/2\).  The total
+\(\sum_iu_i=U\) is an integer, so \(|I|\) is even.  Hence \(|I|=4\).
+\item An odd component and the bipartite component.  The bipartite
+component has at most two vertices.  An edge would be balanced, and two
+isolated vertices would be two components.  So it is one isolated
+vertex with fractional part \(\theta\), and the odd component has three
+or four vertices.  Integrality of the total gives
+\(\theta\in\tfrac12\mathbb Z\), so \(\theta=1/2\) and the odd component
+is a triangle.  Again \(|I|=4\) with all fractional parts \(1/2\).
+\item The bipartite component only, with classes of sizes \(m\ne n\)
+and fractional parts \(\theta\) on the first and \(1-\theta\) on the
+second.  The total gives \((m-n)\theta\in\mathbb Z\).  If \(|m-n|=1\)
+this contradicts \(0<\theta<1\).  So \(|m-n|\geq2\) with \(m+n\leq5\).
+A single vertex has \(|m-n|=1\), so the component is connected with
+both classes nonempty.  This leaves \(\{m,n\}=\{3,1\}\) or \(\{4,1\}\):
+a star with three or four leaves.  With three leaves \(2\theta\in
+\mathbb Z\), so again four indices carry \(1/2\).  With four leaves
+\(3\theta\in\mathbb Z\), so the leaves carry \(1/3\) or \(2/3\) and the
+centre carries the complement.
+\end{enumerate}
+
+\emph{The remainders.}  When four indices carry \(1/2\), let \(o\) be
+the fifth.  For \(i,j\ne o\) the two halves add to one, so \(v_{ij}\) is
+integral.  For \(i\ne o\) the pair coefficient \(v_{io}\) has
+fractional part \(1/2\).  So the fractional parts are \(1/2\) exactly
+on \(A_o\), and \(r=\tfrac12\sum A_o=h\) by \eqref{eq:ident}.
+
+In the star with four leaves let \(o\) be the centre.  The leaf-to-centre
+pairs are tight.  For leaves \(i,j\) the fractional part of
+\(v_{ij}\) is that of \(-2\theta\).  The complement of \(B_o\) is
+\(Q(a_o)\), so \(\sum B_o=3h-a_o\) by \eqref{eq:ident}.  If the leaves
+carry \(1/3\), the fractional parts are \(2/3\) at \(a_o\) and \(1/3\)
+elsewhere on \(B_o\), and \(r=\tfrac13(3h-a_o)+\tfrac13a_o=h\).  If
+the leaves carry \(2/3\), they are \(1/3\) at \(a_o\) and \(2/3\)
+elsewhere on \(B_o\), and \(r=\tfrac23(3h-a_o)-\tfrac13a_o=2h-a_o\).
+
+Every coefficient with a nonzero fractional part is positive, so its
+column is retained.  Hence a remainder \(h\) needs a retained \(A_o\)
+or \(B_o\), and \(2h-a_o\) needs \(B_o\).
+\end{proof}
+
+The eleven members of \(B_o\) are independent.  Indeed a relation with
+singleton coefficients \(c_i\) has \(c_i=-c_o\) for \(i\ne o\) and
+\(\sum c_i=0\), hence \(c_o=0\).  If exactly \(B_o\) survives, the
+two nonzero remainders have distinct fractional coefficients in this
+basis.  Also \(3h\in S\).  If \(B_o\) and any further \(b_{io}\) survive,
+\(A_i\) survives too, and there is an integral repair
+\[
+     2h-a_o=b_{io}+\sum_{j\ne i,o}(a_j+b_{ij}).
+\]
+Thus outside the \(B_o\) case each nonzero obstruction requires
+some \(A_o\), and has the form \(h+y\), \(y\in S\).  Since \(2h=\sum
+A_o\), the index in that case is at most two.  To see why the cone
+calculation controls the whole index, add sufficiently many copies of
+\(\sum E\) to any point of \(L\) to bring it into \(C\).
+This also proves index three in the \(B_o\) case and index one in the
+absence of both supports.  The empty set causes no exception.
+
+For the full configuration a vertex of any real fiber has at most
+eleven positive entries, so we may apply the same reduction by omitting
+one unused cut.  The only possible missing point is \(h\), since every
+column repairs it by \eqref{eq:ident}.  An integer realization of \(h\)
+would yield five mutually orthogonal sign vectors of length four by
+reading the five signs across the four individuals.  This is impossible.
+
+\subsection{Which additions repair the hole?}
+
+Suppose \(A_o\subset E\) and \(q\) is omitted.  The members of \(A_o\)
+are \(a_i\) and \(b_{io}\) for \(i\ne o\).  Apart from \(q\), the
+omissions can therefore only be \(a_o\) and pair cuts \(b_{ij}\) with
+\(i,j\ne o\).  Write \(D\) for the graph of these omitted pairs on
+the four vertices other than \(o\).  By direct inspection
+\[
+     Q(a_i)=\{q\}\cup\{b_{ij}:j\ne i\},\qquad
+     Q(b_{ij})=\{a_i,a_j\}\cup
+       \{b_{kl}:k,l\notin\{i,j\}\}.
+\]
+No singleton is a repair because \(q\in Q(a_i)\).  A retained pair
+\(b_{ij}\) is a repair exactly when \(a_i,a_j\in E\) and no edge of
+\(D\) lies inside the three vertices outside \(\{i,j\}\).  Since
+\(ij\notin D\), this says that \(\{i,j\}\) meets every edge of \(D\) in
+exactly one endpoint.
+
+\emph{Signed representations.}  Consider any list \(y\) of nonnegative
+integral extras on \(E\).  The point \(h+\sum y_ww\) lies in \(S\) if
+and only if \(h\) has an integral representation by the columns of
+\(E\), with coefficients of either sign, which becomes nonnegative
+when \(y\) is added.  Indeed, subtract \(y\) from a nonnegative
+representation, or add it to a signed one.  In the present
+coordinates \(h=(2,\mathbf1)\), so by \eqref{eq:fiber} such a signed
+representation has singleton entries \(z_i\) and pair entries
+\(1-z_i-z_j\), with
+\begin{equation}\label{eq:signed}
+ \sum_i z_i=2,\qquad z_i+z_j=1\ (ij\in D),\qquad
+ z_o=0\ \text{if }a_o\notin E.
+\end{equation}
+A singleton entry is negative when \(z_i<0\).  A pair entry is negative
+when \(z_i+z_j\geq2\), in particular when \(z_i,z_j\geq1\).  Call \(i\)
+positive when \(z_i\geq1\).  If \(z_i\ne0\) then \(a_i\in E\).
+
+\emph{Every signed representation needs an extra.}  Fix an integral
+solution \(z\) of \eqref{eq:signed}.  We show that \(z+y\geq0\) forces
+\(y>0\) on a repair, or on all four labels of one exceptional set
+described below.
+\begin{enumerate}
+\item \(D\) is empty.  Every pair \(b_{ij}\) with \(a_i,a_j\in E\) is a
+repair.  Since \(\sum z_i=2\) there is a positive index.  If there are
+two, say \(i\) and \(j\), the entry of the repair \(b_{ij}\) is at most
+\(-1\).  If \(i\) is the only one, choose \(j\ne i\) with \(a_j\in E\);
+at least three such \(j\) exist.  The other three entries are at most
+zero, so \(z_i+z_j\geq\sum_kz_k=2\), and again the repair \(b_{ij}\)
+has a negative entry.
+\item \(D\) has an edge \(ij\).  Then \(z_i+z_j=1\), so exactly one end
+is positive.  The other three indices have entries summing to one, so
+one or two of them are positive.  Hence two or three indices are
+positive in all.  Two positive indices are never joined in \(D\), and
+every edge of \(D\) has exactly one positive end.
+\begin{enumerate}
+\item Two positive indices \(i,j\).  They meet every edge of \(D\) in
+exactly one endpoint, and \(a_i,a_j\in E\).  So \(b_{ij}\) is a repair,
+and its entry \(1-z_i-z_j\) is at most \(-1\).
+\item Three positive indices, one of which, say \(k\), lies on no edge
+of \(D\).  This includes \(k=o\).  The other two meet every edge of
+\(D\), so they form a repair with a negative entry as before.
+\item Three positive indices, all on edges of \(D\).  None is \(o\), so
+they are three of the four vertices of \(D\), and every edge joins one
+of them to the fourth vertex \(c\).  Since each lies on an edge,
+\(D\) is the star with centre \(c\) and these three leaves.  Put
+\(t=z_c\leq0\).  Each leaf has \(z=1-t\), and the total gives
+\(z_o=2t-1\leq-1\).  So \(a_o\in E\), and the entries at \(a_o\) and at
+the three leaf pairs \(b_{\ell\ell'}\) are negative.  Any working list
+uses all four of these labels.
+\end{enumerate}
+\end{enumerate}
+
+\emph{Sufficiency.}  If \(y\) uses a repair \(x\), then
+\(h+x=\sum Q(x)\) by \eqref{eq:ident}, and \(Q(x)\subset E\), so
+\(h+\sum y_ww\in S\).  In case (c) take \(t=0\): the singleton entries
+are \(1\) at the leaves, \(0\) at \(c\) and \(-1\) at \(o\), the leaf
+pairs have \(-1\), the pairs \(b_{c\ell}\) have \(0\) as they must, the
+pairs \(b_{\ell o}\) have \(1\) and \(b_{co}\) has \(2\).  So one extra
+at \(a_o\) and at each leaf pair suffices.
+
+\emph{The exceptional configuration.}  In case (c) the pair \(b_{co}\)
+meets every edge of the star at \(c\), and no other pair does: a pair
+containing \(c\) and a leaf is omitted, and a pair avoiding \(c\)
+misses an edge.  So \(P=\{x\}\) with \(x=b_{co}\).  The omissions are
+\(q\) and the three pairs \(b_{c\ell}\), so \(M=Q(a_c)\setminus\{x\}\).
+The four extras are \(Q(x)\setminus\{a_c\}=\{a_o\}\cup
+\{b_{\ell\ell'}\}\).  Conversely, let \(M=Q(z)\setminus\{x\}\) with
+\(x\in Q(z)\).  Switch a member of \(M\) to \(q\).  Then \(q\in Q(z)\),
+so \(z=a_c\) for some \(c\), and \(x=b_{co}\) for some \(o\ne c\).  The
+omissions are \(q\) and \(b_{c\ell}\) for the three \(\ell\ne c,o\).
+This is case (c) with \(A_o\subset E\).
+
+We have proved that a list works if and only if it uses a repair or
+satisfies the exceptional four-entry rule.  The test applies to any
+list for the point, so different lists for the same point give the
+same answer.  Together with Lemma~\ref{le:res} and the repair identity
+above, every point of \((C\cap L)\setminus S\) in this case has the form
+\(h+\sum y_ww\), and it is missing exactly when its list avoids \(P\)
+and the exceptional rule.
+
+\emph{The index.}  We have \(h\in G\) exactly when \(P\ne\varnothing\).
+If \(h\in G\), it has a signed representation \(z\).  Adding a large
+enough list \(y\) makes \(z+y\geq0\), so that list works, and by the
+case analysis it uses a repair or the four extras of case (c), where
+\(P=\{x\}\).  Conversely, a repair \(x\) gives \(h=\sum Q(x)-x\in G\).
+Since \(2h=\sum A_o\in G\) and every point of \(L\) is congruent to
+\(0\) or \(h\) modulo \(G\), the index is one when \(P\ne\varnothing\) and two when
+\(P=\varnothing\).  This proves all the index assertions.
+
+Continue with a retained \(A_o\) and assume \(P\ne\varnothing\).
+To prove independence of \(W\), write \(c_i\) for the singleton
+coefficients of a relation supported on \(W\).  They sum to zero, and
+\(c_i+c_j=0\) on omitted pairs and on repair pairs.  If \(a_o\) is
+missing then \(c_o=0\).  On the four other indices, each pair is
+omitted, has omitted complement, or is a repair.  Hence every pair
+sum on those four is zero.  If all singletons are present, \(D\) is
+bipartite by \eqref{eq:signed}.  When \(D\) is contained in a star,
+every pair through the center is omitted or a repair.  Their equations
+and the total force every \(c_i=0\).  Otherwise \(D\) is a matching of
+two edges, a path of length three or a four-cycle.  Adding the repair
+pairs gives a connected graph with a triangle on the four indices
+off \(o\).  Indeed in the matching case one can choose either endpoint
+of each edge, and in the other two cases both bipartition classes are
+repair pairs.  All four coefficients, then the fifth, vanish.  The
+pair coefficients are now zero by \eqref{eq:fiber}.
+
+Finally \(M\subsetneq Q(z)\) in a proper configuration exactly when
+all singletons survive and \(D\) is contained in a star on at most
+three edges.  Such a configuration has a retained \(A_o\) and a repair
+from the center to an isolate.  The identity
+\(3h=\sum(X\setminus Q(z))+z\) supplies the triple, while \(\sum A_o\)
+supplies the double.  In every other proper nonnormal case no repair
+can use \(o\), either because \(a_o\) is absent or because \(D\)
+contains two disjoint edges.  Thus \(A_o\subset W\), and for odd
+\(j\geq1\) a hole \(h+y\) has
+\[
+              j(h+y)=h+jy+\tfrac{j-1}{2}\sum A_o
+\]
+still on the list of holes.  All even multiples are present.
+The identities also supply the double and triple in the full case.
+This finishes the proof of Theorem~\ref{th:class}.
+
+\paragraph{A family in case 3.}
+Omit only the empty word \(q\). All ten pair cuts repair \(h\),
+whereas each singleton has \(q\) as a neighbour. Thus \(W\) comprises
+the five singletons and the missing reports are
+\(h+\sum_{i=1}^5 n_i a_i\). In particular \(h+2a_1\) is still
+missing at population six. Replacing either copy of \(a_1\) by
+\(b_{12}\) gives a feasible report, because
+\(h+b_{12}=\sum Q(b_{12})\) uses no empty word. The distinction
+depends on the added columns even at fixed population.
+
+\section{Counting and maximizing prescriptions}\label{sec:count}
+
+Fix \(M\ne\varnothing\), write \(d=|M|\), and take an integral report
+\(b\).  A proposed vector \(j\) of nonnegative integer counts is
+missing precisely when
+\[
+               b-\sum_{x\in M}j_x x\in(C\cap L)\setminus S .
+\]
+Theorem~\ref{th:class} therefore describes all missing prescriptions.
+We give the size of the list over all reports and the growth of its
+largest fiber over a single report.
+
+If \(E\) contains no set \(F\) and \(M\ne Q(z)\) for every \(z\),
+the list is empty. This includes \(E=\varnothing\), since a complete
+prescription leaves only the zero residual. For the remaining masks
+the list consists of
+\begin{equation}\label{eq:lists}
+ b=h+\sum_{x\in T}y_x x,\qquad j=y|_M,\qquad
+ T=X\setminus P,\quad y\in\mathbb Z_{\geq0}^{T}.
+\end{equation}
+There are three qualifications.
+\begin{enumerate}
+\item The exceptional star of Theorem~\ref{th:class} excludes simultaneous
+positive multiplicities at its four indicated coordinates in \(W\).
+\item At index two, \(P=\varnothing\), and the retained columns are
+independent except when \(d=4\).  In that case one needs a unique
+representative.  Indeed \eqref{eq:signed} fails exactly when \(D\)
+contains a triangle or \(a_o\) is absent and \(D\) is a three-edge
+star.  To see this, color a bipartite \(D\) by zero and one, adjusting
+\(z_o\) if it is available.  With \(a_o\) absent a balanced coloring
+works, and the only bipartite graph on four vertices without one is
+the three-edge star, which forces a half-integral center.
+A relation has singleton coefficients summing to zero, opposite on
+every edge of \(D\), and zero on an omitted singleton.  A triangle
+forces its component to vanish.  A three-edge star with \(a_o\) absent
+also forces every coefficient to vanish.  The only dependent case is
+a triangle with two isolates and all singletons retained.  Label the
+triangle \(1,2,3\).  The unique primitive relation up to sign is
+\[
+      a_4+b_{15}+b_{25}+b_{35}=a_5+b_{14}+b_{24}+b_{34}.
+\]
+Replace left by right until the left list no longer occurs.  This
+terminates and is unique because any difference of two representations
+is an integer multiple of the displayed relation.  Thus again exclude
+the simultaneous presence of four specified entries.
+\item At index three, \(P=\varnothing\).  Use two disjoint lists, one
+as in \eqref{eq:lists} and one with \(h\) replaced by \(2h-z\).
+\end{enumerate}
+In both higher-index cases the assertion \(P=\varnothing\) follows
+from \(h\notin G\).  The listed vectors correspond bijectively to
+pairs \((b,j)\), by independence or the unique representative rule.
+
+For \(N\geq5\), every \(b\) arising here was feasible before prescribing
+the cells, by the full case of Theorem~\ref{th:class}.  At \(N=4\) the
+only possible report \(h\) must be discarded.  Write
+\[
+ B_s(N)=
+ \begin{cases}
+ \binom{N-4+s-1}{s-1}& N\geq4,\\
+ 0&N<4 .
+ \end{cases}
+\]
+In particular \(B_s(4)=1\), even though the preliminary report
+\(h\) itself is discarded when the original population is four.
+For a fixed mask in Table~\ref{tab:all} and \(N\geq5\), the total number of missing
+pairs \((b,j)\) is \(B_{|T|}(N)\), subtracting \(B_{|T|}(N-4)\) if
+there is an exclusion, or adding \(B_{16}(N-3)\) at index three.
+This follows by weak compositions, since the two origins have
+populations four and seven.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+Mask & Index & \(d\) & Fails SN & \(|P|\) & Exclusion & \(\delta\) & Choices\\
+\midrule
+\texttt{0001} & 1 & 1 & yes & 10 & no & 0 & 16\\
+\texttt{0006} & 1 & 2 & yes & 6 & no & 1 & 80\\
+\texttt{0003} & 1 & 2 & no & 6 & no & 1 & 40\\
+\texttt{0016} & 1 & 3 & yes & 3 & no & 2 & 160\\
+\texttt{0019} & 1 & 3 & no & 4 & no & 2 & 240\\
+\texttt{0116} & 1 & 4 & yes & 1 & yes & 3 & 80\\
+\texttt{011a} & 1 & 4 & no & 2 & no & 3 & 480\\
+\texttt{003c} & 1 & 4 & no & 4 & no & 2 & 60\\
+\texttt{013c} & 1 & 5 & no & 2 & no & 3 & 240\\
+\texttt{033c} & 1 & 6 & no & 2 & no & 3 & 40\\
+\midrule
+\texttt{0069} & 2 & 4 & no & 0 & yes & 4 & 40\\
+\texttt{0169} & 2 & 5 & no & 0 & no & 5 & 320\\
+\texttt{0669} & 2 & 6 & no & 0 & no & 5 & 240\\
+\texttt{1669} & 2 & 7 & no & 0 & no & 5 & 80\\
+\texttt{3cc3} & 2 & 8 & no & 0 & no & 5 & 10\\
+\texttt{1681} & 3 & 5 & no & 0 & no & 5 & 16\\
+\bottomrule
+\end{tabular}
+\caption{All nonempty prescribed sets admitting a missing vector.
+SN denotes seminormality of the retained monoid.  The last column
+counts labelled choices of \(M\). Each row is one orbit.
+The hexadecimal representative has bit \(i=\sum_{j=1}^4
+2^{j-1}w_j\) set for each omitted word \(w\).  All unlisted cases have no missing
+prescription.}\label{tab:all}
+\end{table}
+
+\subsection{How to verify the finite table}
+
+Here is a finite specification requiring only subsets of sixteen labels.
+For each nonempty mask \(M\), form its complement \(E\).  Discard
+the mask unless \(E\) contains one of the ten sets \(F\) or \(M=Q(z)\).
+Compute \(P\) by testing the five neighbors of each retained word.
+Theorem~\ref{th:class} gives the index and the seminormality test.  For
+example, there are sixteen distinct \(Q(z)\), since a nonidentity sign
+translation has orbits of size two and cannot preserve a five-element
+set.  Count one for the resulting row, using the exponent below.
+
+There is a second check of every index using just the original columns.
+For any independent set \(I\) take the gcd of the absolute determinants
+of the eleven-column sets extending \(I\).  This equals its index in
+its real span, by multilinearity and the fact that all columns together
+generate \(\mathbb Z^{11}\).  Indeed replacing the extra columns by
+arbitrary integral vectors leaves the gcd unchanged, giving the gcd
+of the maximal minors of \(I\).  For a dependent set take the gcd of
+the indices of its maximal independent subsets, all taken in the same
+span.  Among the \(\binom{16}{11}=4368\) absolute determinants, values
+\(0,1,2,3\) occur \(1360,2672,320,16\) times respectively.
+The subset recursion in the program \texttt{check.py} gives 690 sets of index
+two and sixteen of index three.  Exactly \(1437\) retained sets,
+including the full one, are nonnormal.  Of these \(337\) fail
+seminormality.
+
+\subsection{The exponent at one report}
+
+For a list on \(T\) put
+\[
+       \nu(T)=|T|-\operatorname{rank}A_T .
+\]
+Its fiber at a fixed report has \(O(N^{\nu(T)})\) points by choosing
+the nonbasis entries freely.  This bound has the correct order.
+Distribute \(N-4\) among the allowed entries within one of equal
+shares, and perturb by integral multiples of \(\nu(T)\) independent
+integer kernel vectors.  Multipliers of magnitude at most a sufficiently
+small fixed multiple of \(N\) preserve nonnegativity.  More explicitly, for integer basis vectors \(v_1,\ldots,v_\nu\)
+of a full-rank sublattice of this kernel take
+\(C=1+\sum_i\|v_i\|_\infty\). Multipliers bounded by
+\(N/(3|T|C)\) consume at most \(N/(3|T|)\) in any entry, less
+than the initial share for large \(N\). Two lists giving the same
+prescription would differ by a kernel vector supported on
+\(T\setminus M\). These columns are independent by the proof for
+\(W\), by the higher-index basis description, or after the specified
+deletion in the dependent index-two case. Hence all of these lists
+give distinct prescriptions at a common report.  The second
+index-three list obeys the same bound.
+
+In an exclusion case the allowed lists are the union of four lists
+each with one more entry fixed at zero.  The exponent is the largest
+nullity after such a deletion.  In both cases it is \(\nu(T)-1\).
+To see this, the kernel of the full matrix is exactly
+\begin{equation}\label{eq:kernel}
+       \{(x\cdot v)_{x\in X}:v\in\mathbb R^5\}.
+\end{equation}
+Indeed, in sign coordinates the report rows span the constant and the
+ten products \(x_ix_j\).  These and the five linear characters are
+mutually orthogonal by sign summation.  Thus
+\[
+       \nu(T)=5-\dim\operatorname{span}_{\mathbb R}\{x:x\in P\},
+\]
+where the span on the right uses five-sign vectors.  In the two
+exclusion cases \(P\) is empty or a singleton.  No two different
+members of \(X\) are parallel, so deleting any one further coordinate
+drops the nullity by one.  This proves the exponent rule used in
+Table~\ref{tab:all} and gives a second way to compute it.
+
+\section{One and two prescribed cells}
+
+\begin{proof}[Proof of Theorem~\ref{th:union}]
+For \(M=\{q\}\) the retained nonrepair labels are the five singleton
+cuts.  In the original four bits these are the four singleton words
+and the full word \(a_5\).  A missing blank count \(j\) therefore has
+exactly the form
+\[
+               b=h+jq+\sum_{i=1}^5 y_i a_i,\qquad y_i\geq0 .
+\]
+Here \(p_{ij}=t=1+y_5\), \(s_i=t+1+y_i\) for \(1\leq i\leq4\), and
+\[
+        H=5+\sum_{i=1}^5y_i,\qquad N=j+H-1,\qquad N-j=H-1 .
+\]
+Conversely these equations recover every coefficient.  If an integer
+union size lies between two attainable sizes then a convex combination
+of their tables realizes it over the reals.  Thus the list covers
+every interior omission.
+
+If \(j\geq1\), replace \(h+q\) by the five singleton cuts to obtain
+union \(H\).  If some \(y_i\geq1\), replace \(h+a_i\) by \(Q(a_i)\),
+which contains exactly one blank, to obtain union \(H-2\).
+If \(j=0\) no larger union fits.  If all \(y_i=0\), a union of size at
+most four would realize \(h\) after padding with blanks to four.  These
+are exactly the two endpoint exclusions.  Finally a person with
+\(r\geq1\) memberships contributes \(r-1\geq\binom r2/2\) to the
+difference between the sum of sizes and the union.  Summing gives
+the upper bound \(H\).  For a fixed missing \(z\) the five \(y_i\)
+sum to \(z-4\), giving \(\binom z4\) choices.  Summing over \(5\leq z<N\)
+proves the count.
+\end{proof}
+
+\begin{proposition}\label{prop:two}
+For two fixed words let \(l=6\) if their four-bit distance is one or
+four, and \(l=4\) otherwise.  The missing pairs at a fixed feasible
+report, when nonempty, form an arithmetic progression with difference
+\((2,-2)\) for \(l=6\) and \((1,-1)\) for \(l=4\).  For \(N\geq5\),
+\[
+ D_M(N)=1+\left\lfloor\frac{N-4}{l}\right\rfloor .
+\]
+For \(N\geq5\) and \(t\geq1\) the number of feasible reports with at least \(t\)
+missing pairs is \(B_{10}(N-l(t-1))-B_{10}(N-lt)\).
+\end{proposition}
+\begin{proof}
+Switch and permute to make the prescribed labels \(q,a_o\) or
+\(q,b_{12}\) respectively.  The ten labels in \(T\) have nullity one.
+Their primitive relations are, in the two cases,
+\[
+ 2q+\sum_{i\ne o}b_{io}=2a_o+\sum_{i\ne o}a_i,\qquad
+ q+b_{34}+b_{35}+b_{45}=b_{12}+a_3+a_4+a_5 .
+\]
+Both follow by substitution in \(U,K\).  The first is the sextic
+of \cite[Section 2.1]{DS}.  Calling the two sides \(L,R\), every
+representation is obtained from the unique one containing no copy
+of \(R\) by successive replacements \(L\to R\).  The parameter ranges
+over consecutive integers, since nonnegativity cuts out an interval.
+This proves the progression and the maximum, attained by taking as
+many copies of \(L\) as possible and filling the remainder with \(q\).
+For at least \(t\) choices the initial list must contain \((t-1)L\).
+Subtract the lists also containing \(R\), using disjointness of the
+two supports.  This gives the stated difference, with \(B_{10}(4)=1\)
+retained in shifted terms. At \(N=4\), substituting \(t=1\) would
+count \(h\) itself. It is absent among the \(3\,876\) four-row
+tables, as checked directly in \texttt{boundary.py}.
+\end{proof}
+
+\section{The largest joint failure}
+
+The case of exponent five reduces to the size of an unrestricted
+integer fiber of \(A\).  Write \(\mathbf1\) for the vector of sixteen
+ones.  If \(y\) is one integral table, its entire real fiber is
+parametrized by
+\[
+       K_y=\{v\in\mathbb R^5:\ y_x+x\cdot v\geq0\quad(x\in X)\}
+\]
+by \eqref{eq:kernel}.  The lattice of allowable displacements is
+\[
+ \Lambda=\{v:x\cdot v\in\mathbb Z\ \forall x\in X\}
+         =\{u/2:u\in\mathbb Z^5,\ \sum u_i\ \text{even}\}.
+\]
+Indeed comparison of the all-positive sign and every two-minus sign
+makes each \(2v_i+2v_j\) integral.  The five \(2v_i\) therefore have
+the same fractional part, either zero or \(1/2\).  Their even integral
+sum rules out \(1/2\).  The converse is immediate.  The covolume is
+\(1/16\).
+
+\begin{lemma}\label{le:vol}
+For \(y\geq0\) of total \(n>0\),
+\[
+ \operatorname{vol}_5 K_y\leq (n/16)^5\,\frac{16}{45},
+\]
+with equality precisely when \(Ay=nh/4\).  For integral \(y\) one has
+uniformly
+\[
+        |K_y\cap\Lambda|=16\operatorname{vol}_5 K_y+O((n+1)^4).
+\]
+\end{lemma}
+\begin{proof}
+Even sign changes act transitively on the sixteen labels.  Average
+the bodies obtained by these sign changes.  Their Minkowski average
+is contained in \(K_{(n/16)\mathbf1}\) by adding the inequalities.
+The Brunn--Minkowski inequality \cite{Klain} bounds the original
+volume by that of this last body.  If equality holds, all the bodies
+have positive volume and are translates by the equality condition,
+since they are congruent.  Their average then equals the containing
+body by equality of volume.  Thus \(K_y\) is a translate of
+\(K_{(n/16)\mathbf1}\).  Every defining inequality of \(K_{\mathbf1}\)
+is active, since \(-x/5\) meets just the inequality indexed by \(x\).
+Consequently for a translate by \(v_0\) we have
+\(y_x\geq n/16-x\cdot v_0\) for every \(x\).  Summing forces equality
+throughout.  This is equivalent to \(Ay=nh/4\) by \eqref{eq:kernel}
+and \eqref{eq:ident}, and it also proves sufficiency.
+
+For the volume of \(K_{\mathbf1}\), in an orthant where the signs of
+\(v\) have product \(-1\), the strongest constraint is
+\(\sum_i|v_i|\leq1\).  In the other sixteen orthants it is
+\(\sum_i|v_i|-2\min_i|v_i|\leq1\).  In the latter case fix which
+coordinate attains the minimum \(a\), and subtract \(a\) from the
+other four absolute coordinates.  The constraint becomes
+\(3a+\sum_{i=1}^4 b_i\leq1\) in nonnegative variables, with Jacobian
+one.  Ignoring measure-zero ties gives
+\[
+        \operatorname{vol}_5 K_{\mathbf1}
+        =\frac{16}{5!}\left(1+\frac53\right)=\frac{16}{45}.
+\]
+
+Finally \(K_y\) lies in a box of side \(O(n)\), by averaging the
+constraints over either sign at a fixed coordinate.  A fundamental
+cell of \(\Lambda\) has bounded diameter.  The difference between
+the body and the union of cells based at its lattice points is
+contained in bounded-width strips along sixteen bounding hyperplanes
+inside a box of side \(O(n+1)\).  Their volume is \(O((n+1)^4)\),
+also when the body is lower dimensional.  This proves uniformity.
+\end{proof}
+
+For comparison the balanced integer fiber \(y=t\mathbf1\) has exactly
+\begin{align*}
+ 1&+\sum_{j=1}^t\sum_{a=1}^5
+       2^a\binom5a\binom{2j-1}{a-1}
+   +16\sum_{j=t+1}^{\lfloor5t/3\rfloor}\binom{5t-3j+4}{4}
+\end{align*}
+tables.  For \(v=u/2\in\Lambda\) write \(\sum|u_i|=2j\).
+Through \(j=t\) choose the nonzero coordinates, signs and positive
+parts.  Above \(t\) there are sixteen permitted orthants.  Each
+absolute coordinate must be at least \(j-t\), leaving a weak
+composition of \(5t-3j\).  This gives a second computation of the
+leading term \((256/45)t^5\).
+
+\begin{proof}[Proof of Theorem~\ref{th:max}]
+The exponent argument leaves only index two with \(d\geq5\) and
+index three.  Each unrestricted list at one report has at most
+\[
+       16\cdot \frac{16}{45}\left(\frac{N}{16}\right)^5
+               +O(N^4)=\frac{N^5}{184320}+O(N^4)
+\]
+members by Lemma~\ref{le:vol}.  At index two this bound is attained
+to leading order by distributing \(N-4\) as evenly as possible over
+the sixteen labels and using \eqref{eq:lists}.  The body is between
+the constant-coordinate bodies at the smallest and largest entries,
+so the volume error is \(O(N^4)\).
+
+At index three the second list contributes at most the same leading
+term.  Both bounds are simultaneously attained to that order.  In
+fact, given the near-uniform first list \(y\), use
+\(y'=y+2e_z-\sum_{x\in Q(z)}e_x\) for the second, where \(e_x\) now
+denotes a table unit.  This is nonnegative for large \(N\) and
+\(Ay'=Ay+z-h\), as required.  The two sets of prescriptions are
+disjoint by their residual lattice classes.  All sixteen index-three
+patterns are equivalent under switches.  Every other choice has a
+strictly smaller leading term, and there are only finitely many
+choices.
+
+For stability, along a sequence attaining the asserted leading term,
+each of the two lists must attain its own leading term.  Normalize
+one representative \(y\) of the first by \(N-4\) and pass to a
+convergent subsequence.  The volume is continuous in these normalized
+entries, by the uniform box bound and convergence of indicators away
+from finitely many hyperplanes.  The limit attains equality in
+Lemma~\ref{le:vol}.  Hence every subsequential limit of \(b/N\) is
+\(h/4\), proving the claim.
+\end{proof}
+
+\section{Verification and limits}
+
+The hand proof describes arbitrarily large populations.  The small
+classification table also has a reproducible finite check.  The programs
+are in the folder \texttt{files}, with their saved output.  Run
+\texttt{python3 -I -B check.py} there with Python 3.9 or later and assertions
+enabled.  It uses only the standard library.  It works in the original
+report coordinates, computes all full determinants, derives the rank
+and index of every sublist and checks the counts and nullities in
+Table~\ref{tab:all}.  It separately enumerates every binary table up to
+population six.  At six the \(54264\) tables give \(51584\) reports,
+five of which have an interior omission.  It also counts lattice
+displacements directly for \(t=0,1,2\) and recovers the leading
+coefficient of the balanced formula by exact differences on each
+residue modulo three.  These are controls on the proof.  They do
+not exhaust the unbounded sets of reports or prove the volume
+maximization.
+
+
+\paragraph{Independent enumeration through population eight.}
+The program \texttt{check.py} uses the repair rule of
+Theorem~\ref{th:class} to classify lists.
+A second program, \texttt{audit\_orbits.py}, finds all missing ambient reports first, without that rule.
+Every point in the cone has a representation on independent columns.
+Extend these to an eleven-column basis from \(X\), assigning zero to
+the new entries. Cramer's rule bounds the denominators by the absolute
+determinant \(p\). A unit determinant leaves no remainder. For \(p=2,3\),
+enumerate the nonzero vectors in the kernel of this basis matrix
+modulo \(p\), using residues \(0,\ldots,p-1\), and divide their
+images by \(p\). The resulting 42 distinct pairs of positive support
+and integral remainder suffice for every subconfiguration, including
+those of lower rank. Retain only pairs supported on \(E\).
+Adding all integer tables on \(E\) of the remaining population and
+removing the reports of integer tables of the full population now
+computes \((C\cap L)\setminus S\) exactly at that size. Both
+inclusions follow by taking coefficient floors and, conversely, adding
+the corresponding fractional representation.
+
+The \(16\cdot5!\) switches and permutations give 151 orbits of
+retained sets. The computation tests all representatives at every
+population from zero through eight, comparing the sets themselves
+with Theorem~\ref{th:class}. For the 16 affected proper orbits it
+also checks the prescription counts for \(5\leq N\leq8\) by
+convolution with the weak compositions on \(M\). The totals across
+all labelled retained sets, including the full one, are
+\(2143,20816,112696,447712,1454492\) at populations four through
+eight. They count missing ambient reports with the retained set
+specified. They do not count prescriptions at a fixed feasible report.
+All 151 rows appear in \texttt{audit\_orbits.out}. Agreement in this
+range leaves the unbounded assertion dependent on the proof above.
+
+\paragraph{A search from the remainders.}
+A third program, \texttt{holes.py}, tests
+Lemma~\ref{le:res} on every basis and then searches for holes. For each of the
+\(3008\) bases among the sixteen columns it lists the nonzero lattice
+points of the fundamental parallelepiped. There are \(352\) such pairs
+of a basis and a point, \(336\) with the point \(h\) and \(16\) with a
+point \(2h-z\), all with the supports required by the lemma. For one
+retained set in each of the 151 orbits it then adds to every remainder
+at most two further columns, repetition allowed, from the retained part
+of its basis, decides membership in \(S\) by exact search
+and compares the answer with Theorem~\ref{th:class}, the exclusion rule
+included. Of the \(3359\) points tested \(1013\) are missing, all as
+predicted. The saved output is \texttt{holes.out}. A separate
+program, \texttt{holes\_uk.py}, which needs NumPy, lists the remainders again and decides
+membership by enumerating the solutions of~\eqref{eq:fiber}. It obtains the
+same numbers, and with at most three further columns it finds \(4311\)
+missing points among \(16068\), again all as predicted. Its outputs are
+\texttt{holes\_uk.out} and \texttt{holes\_uk\_3.out}. The search is
+bounded in the number of added columns, so it is a control on the
+classification and does not replace its proof.
+
+\paragraph{Formal scope.}
+The file \texttt{SurveyWidth.lean}, written in Lean 4.35.0 without
+Mathlib, proves the criterion of Theorem~\ref{th:union}, the uniqueness
+of the omission and both counts for the single union statistic. The
+named results are \texttt{SurveyWidth.labelledCriterion},
+\texttt{SurveyWidth.oneHole}, \texttt{SurveyWidth.Count.labelledCount}
+and \texttt{SurveyWidth.Count.fixedGapCount}. The file was compiled on
+21 December 2026. The record \texttt{SurveyWidth.json} gives its digest
+and the axioms used, which are among the three standard axioms of Lean.
+A separate type checker accepted the exported proofs.
+The arbitrary-deletion classification, the joint prescription results,
+and the asymptotic theorem in this paper are mathematical arguments
+outside that development.
+
+\begin{thebibliography}{99}
+
+\bibitem{DS} M. Develin and S. Sullivant.
+\href{https://arxiv.org/abs/math/0308280}{Markov bases of binary graph models}.
+\emph{Annals of Combinatorics} 7 (2003), 441--466.
+
+\bibitem{HFR} R. Harman, L. Filov\'a and S. Rosa.
+\href{https://doi.org/10.1007/s11222-024-10527-0}{The polytope of optimal
+approximate designs: extending the selection of informative experiments}.
+\emph{Statistics and Computing} 34 (2024), 211.
+
+\bibitem{HS} S. Ho\c{s}ten and B. Sturmfels.
+\href{https://arxiv.org/abs/math/0301266}{Computing the integer programming gap}.
+\emph{Combinatorica} 27 (2007), 367--382.
+\href{https://doi.org/10.1007/s00493-007-2057-3}{Published version}.
+
+\bibitem{Klain} D. A. Klain.
+\href{https://arxiv.org/abs/1005.1409}{On the equality conditions of the
+Brunn--Minkowski theorem}.  \emph{Proc. Amer. Math. Soc.} 139 (2011), 3719--3726.
+
+\bibitem{Kohl} F. Kohl, Y. Li, J. Rauh and R. Yoshida.
+\href{https://arxiv.org/abs/1608.03297}{Semigroups --- a computational approach}.
+\emph{Advanced Studies in Pure Mathematics} 77 (2018), 155--170.
+\href{https://doi.org/10.2969/aspm/07710155}{Published version}.
+
+\bibitem{LDL} F. Laburthe, M. Deza and M. Laurent.
+\href{https://www.di.ens.fr/reports/1995/liens-95-7.A4.pdf}{The Hilbert basis
+of the cut cone over the complete graph on six vertices}.
+LIENS technical report 95-7, 1995.
+
+\bibitem{LM} M. Laso\'n and M. Micha\l ek.
+\href{https://arxiv.org/abs/2012.07907}{A note on seminormality of cut polytopes}.
+\emph{SIAM J. Discrete Math.} 36 (2022), 114--117.
+\href{https://doi.org/10.1137/20M138586X}{Published version}.
+
+\bibitem{Laurent} M. Laurent.
+\href{https://pure.uvt.nl/ws/files/1215608/Hilbert.pdf}{Hilbert bases of cuts}.
+\emph{Discrete Mathematics} 150 (1996), 257--279.
+
+\bibitem{RS} J. Rauh and S. Sullivant.
+\href{https://arxiv.org/abs/1406.5936}{The Markov basis of \(K_{3,N}\)}.
+Preprint, arXiv:1406.5936.
+
+\bibitem{Sullivant} S. Sullivant.
+\href{https://arxiv.org/abs/0906.1784}{Normal binary graph models}.
+\emph{Ann. Inst. Statist. Math.} 62 (2010), 717--726.
+\href{https://doi.org/10.1007/s10463-010-0296-3}{Published version}.
+
+\bibitem{TY} A. Takemura and R. Yoshida.
+\href{https://doi.org/10.1016/j.disopt.2007.10.004}{A generalization of
+the integer linear infeasibility problem}.
+\emph{Discrete Optimization} 5 (2008), 36--52.
+\href{https://arxiv.org/abs/math/0603108}{Preprint}, Section~5, pp.~13--15.
+
+\bibitem{Yoshida} R. Yoshida, J. Xi, S. Wei, F. Zhou and D. Haws.
+\href{https://arxiv.org/abs/1111.6518}{Semigroups and sequential importance
+sampling for multiway tables}.  Preprint, arXiv:1111.6518.
+
+\end{thebibliography}
+
+\end{document}

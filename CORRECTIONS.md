@@ -22,6 +22,14 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-23 · Second editions, J02, M021, M024, M027, M028.** The first editions stay available.
+
+- [J02](releases/2026-12-23/v8/j02/) (statement and credit): Section 5 and the counts at a Jacobian point were stated for every curve. They need a curve that is not hyperelliptic (genus two excepted): in genus three the hyperelliptic case is a counterexample. The corrected edition adds the hypothesis, limits the statement in genus four to what its argument proves, marks the six borrowed rows on the doubling chain as an upper bound and gives the exact values 2, 4, 3, 3, ... from M014-B. It credits the deformation and the semiregularity of Schoen's surface to earlier work. The wording of one proof is completed.
+- [M021](releases/2026-12-23/v8/m021/) (proof): The proof for volume 27 in dimension seventeen now treats the missing point y = 0. The paper now says exactly what its Lean files prove, where the first edition said that there was no formalization. A new section lists computed extremes in dimensions 11 to 13 and smallest violating volumes in dimensions 15 to 18.
+- [M024](releases/2026-12-23/v8/m024/) (credit): Michałek's conjecture and an earlier example of Pochuev are now credited exactly, and the main product lemma has a full proof. The cyclic theorem holds from order 20r+10 on, where the first edition had 40r+16.
+- [M027](releases/2026-12-23/v8/m027/) (proof): The proof of the remainder lemma and the analysis of which additions repair the hole are written out in full. Takemura and Yoshida are credited more fully. No theorem or number changed.
+- [M028](releases/2026-12-23/v8/m028/) (proof): One case in the proof of the local directions lemma (Lemma 4.1) ended without its contradiction. It is now complete. The paper also reports an exact check of the lemma on all 49,595,976 faces of the cone. The theorem and its bounds are unchanged.
+
 **2026-12-23 · Second editions, G51, J01, J04, M003, M014, M030, M053-G, M053-L, X06, X16.** The first editions stay available.
 
 - [G51](releases/2026-12-23/v7/g51/) (wording): One observation from sixteen computed cases is added at the end of Part III, Section 5. No theorem, proof or table changed.

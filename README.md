@@ -29,7 +29,7 @@
 
 What each one shows, what was known before, and what is open: [X40 to X54](releases/2026-12-23/v1/) and [the other fourteen](releases/2026-12-23/v3/). Written with AI systems and read in full by AI readers. Human readers are welcome.
 
-30 older working papers have a second edition: [11 papers](releases/2026-12-23/v2/), [M026](releases/2026-12-23/v4/), [8 papers](releases/2026-12-23/v5/), [10 papers](releases/2026-12-23/v7/). [The problems we know of in others](CORRECTIONS.md#release-history) are listed.
+35 older working papers have a second edition: [11 papers](releases/2026-12-23/v2/), [M026](releases/2026-12-23/v4/), [8 papers](releases/2026-12-23/v5/), [10 papers](releases/2026-12-23/v7/), [5 papers](releases/2026-12-23/v8/). [The problems we know of in others](CORRECTIONS.md#release-history) are listed.
 
 ## New paper · 22 December 2026
 
