@@ -15,6 +15,8 @@
 
 [What each one shows, what was known before, and what is open](releases/2026-12-23/v1/). Written with AI systems and read in full by AI readers. Human reading: open. More papers of this series follow as they are built.
 
+[Eleven working papers have a second edition](releases/2026-12-23/v2/), and [the problems we know of in others](CORRECTIONS.md#release-history) are listed.
+
 ## New paper · 22 December 2026
 
 **[A question of Gowers on union-closed families](releases/2026-12-22/v1/gowers-cutoff/)** by Eric Garthoffner. In 2016 Gowers asked whether every union-closed family has, at each size cutoff, a point that passes a counting test. A family of 2,137 sets on 112 points, built from the Fano plane, has a cutoff where every point fails. [Paper](releases/2026-12-22/v1/gowers-cutoff/paper.pdf) · [Checker](releases/2026-12-22/v1/gowers-cutoff/check.py) · [Lean proof](proofs/2026-12-22/v1/gowers-cutoff/) · [Earlier work](releases/2026-12-22/v1/gowers-cutoff/#earlier-work)

@@ -22,6 +22,60 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-23 · Second editions of eleven working papers.** [What changed in each](releases/2026-12-23/v2/). The first editions stay as they are.
+
+- [G22](releases/2026-12-23/v2/g22/) (credit): Credits Severn (hexagon 2610.00387) for the same group, twenty branch points, a doubled tuple of ten reflections and dominance, and no longer presents the period rank as new. Credits Schoen and Voisin for Proposition 6. Two computed passages are added; no proof uses them.
+- [G30](releases/2026-12-23/v2/g30/) (statement): Theorem 1 is now stated as conditional on the formality theorem of Engel, de Gaay Fortman and Schreieder (arXiv:2507.15704, version 4, Theorem 1.11). Our own statements and proofs are unchanged.
+- [G32](releases/2026-12-23/v2/g32/) (credit): The order-three pushforward formula that the paper uses in a corrected form is now located exactly in its source; the results do not depend on it. Morrison is credited for the order-two criterion.
+- [G42](releases/2026-12-23/v2/g42/) (statement): The values 2, 2 and 6 for very general varieties of dimension 4, 5 and 6 are now conditional on named preprints, and the value 6 needs one more input. Theorems 1, 2, 4 and 8 are unchanged.
+- [M001](releases/2026-12-23/v2/m001/) (statement or argument): Four proof steps that were only asserted are written out, and the lower bound is identified as the second display of Boren's Conjecture 6.1. The record of the machine check is corrected: it rejected a damaged proof reference, not an altered statement.
+- [M002](releases/2026-12-23/v2/m002/) (proof): Two shortened arguments about the radial levels are written out, and the Lean statements that prove Theorem 1 are named. The separate export check covered only the infimum identity of Theorem 2, and the text says so.
+- [M004](releases/2026-12-23/v2/m004/) (proof): Two one-line steps of the lower bound are written out, and the Lean statements are matched to the two theorems. The separate export check concerned a later stability result, and the text says so.
+- [M005-006](releases/2026-12-23/v2/m005-006/) (wording): No theorem, number or proof changed. The evidence section records a second full compile of the K(3,q) Lean archive and a second finite test program. The references have journal data and DOIs.
+- [M007](releases/2026-12-23/v2/m007/) (credit): Earlier lower bounds are quoted exactly, with statement numbers and DOIs. The paper also derives the bound that follows from De Loera and Onn's theorem on three-way tables; it is far below the bound proved here.
+- [X08](releases/2026-12-23/v2/x08/) (statement or argument): Three Monte Carlo numbers had been presented as if they showed decay in the buffer. They are three volumes at one buffer, and the text says so. A proved inequality for composing buffered correlations and exact counterexamples are added.
+- [X31](releases/2026-12-23/v2/x31/) (proof): The first edition left open whether the minimum number of borrowed rows really falls. It does: the values are 2, 4, 3 and then 3 at every later size, by the proof in M014-B and by computation at the first three sizes.
+
+**2026-12-23 · Problems we know of in other working papers of 21 December.** New editions follow. Until then, read these papers with the notes below. All codes link to the first editions.
+
+*Wrong or outdated statements*
+
+- [X29](releases/2026-12-21/v2/x29/): two printed numbers are eight times the sums they are called (S₅ = 1146 and S₁₀ = 169,978). The pigeonhole base proposed for the fourth rung does not work: it has a certificate of polynomial rank. The mod-3 graph system with two bits per edge has degree at most a quarter of the variables plus lower terms, so it cannot serve as the candidate for Conjecture T₂. Theorems K and KU hold for programs that read one shared word, and D3a, D3b and D4 each need a repair before they can be called proved. The comparison with earlier work must add Behera, Hansen, Limaye and Srinivasan on constant-depth and multilinear ideal proof systems (2026).
+- [X27](releases/2026-12-21/v2/x27/): over fields of characteristic 2 the inner-product gadget *is* 1-free; what fails is its rank. The first definition of the spread formula and its clause count are superseded by the repaired version later in the paper, and so are the first proofs of L2, L3, L5, L6 and P3.
+- [X28](releases/2026-12-21/v2/x28/): Question Q4 is settled, not open. For some constants the statement is a theorem of Alon and Maass (J. Comput. Syst. Sci. 37, 1988), and in the form the paper needs it is false. The simplified bound in K2 lacks a constant factor, which is about 0.5 to 0.9 for small k.
+- [D15](releases/2026-12-21/v2/d15/): the leading constant e is no longer open. [D22](releases/2026-12-21/v2/d22/) proves the lower bound (e − o(1)) log N without extra hypotheses. The theorems of D15 stand.
+
+*Claims that go too far*
+
+- [X25](releases/2026-12-21/v2/x25/): the paper calls the algebraicity of its Weil classes, and the Hodge conjecture for all powers, "unconditional". It is not: both rest on two public drafts (rStation 66, Lemma 2.1, and rStation 58, Theorem 2.1). "Full period dimension" means only that the period map is an immersion of the s-dimensional base.
+- [X17](releases/2026-12-21/v2/x17/): the full range of the theorem rests on Theorem 5.2 of Prajapati (arXiv:2612.28495). Without it, the range log q ≤ ½ n log n − O(n) is proved.
+- [X35](releases/2026-12-21/v2/x35/): the claim is conditional on a transfer theorem whose proof is not included.
+- [X16](releases/2026-12-21/v2/x16/): the estimate in the abstract holds from degree five on, as the theorem says. It fails for qubits in degree four.
+- [X10](releases/2026-12-21/v2/x10/): the vorticity factor 2.38 is the best of 52 runs on a grid of side 64 at viscosity 1/200, without convergence in resolution. The shell thresholds are fitted in truncated models and were not compared with the proved ranges.
+
+*Proofs that a reader cannot follow yet*
+
+- [X12](releases/2026-12-21/v2/x12/) quotes 39 estimates from notes that are not public. Read its proofs as proposals.
+- [X13](releases/2026-12-21/v2/x13/) uses definitions and estimates of two chapters that are not printed.
+- [X23](releases/2026-12-21/v2/x23/) uses results of notes that are not printed, and one estimate outside its stated hypothesis (it holds there too).
+- [X26](releases/2026-12-21/v2/x26/): below k = 4,800,000,000 the proof is a certificate checked by programs that are not published yet.
+- [X24](releases/2026-12-21/v2/x24/): the step on contracting parallel edges is wrong as printed for two edges, although its conclusion holds, and the quantity D(k) is not defined in the text.
+
+*Missing credit*
+
+- [X09](releases/2026-12-21/v2/x09/): that these Jensen polynomials have only real zeros was known for far more cases (Csordas, Norfolk and Varga; Dimitrov and Lucas; Griffin, Ono, Rolen and Zagier 2019; Chasse; Griffin, Ono, Rolen, Thorner, Tripp and Wagner 2022). The paper recomputes 336 of them with explicit certificates.
+- [G25](releases/2026-12-21/v2/g25/): Markman (arXiv:2502.03415) for m = 3, and Severn's claim for split eightfolds over the Eisenstein field (hexagon 2610.00387).
+- [G33](releases/2026-12-21/v2/g33/): the rational statement for all six words would also follow from OpenAI, *Abelian covers, Gale correspondences, and the Hodge conjecture for powers* (6 October 2026), Theorem 1.2.
+- [G44](releases/2026-12-21/v2/g44/): Faber, *Prym varieties of triple cyclic covers* (Math. Z. 199, 1988), for m = 3.
+- [X11](releases/2026-12-21/v2/x11/): Tunnell for the two counts, Coates and Wiles, and Monsky for the Selmer matrix.
+- [X18](releases/2026-12-21/v2/x18/): Johansson, Ericsson, Sjöqvist and Osterloh (arXiv:1307.6993) for the divisibility step, and Đoković and Osterloh (2008) for the sign change.
+- [X19](releases/2026-12-21/v2/x19/): Shah (arXiv:2006.04701) and Shitov for intervals of determinants of binary matrices.
+- [X20](releases/2026-12-21/v2/x20/): De Loera and Onn for universality of three-way tables.
+- [X21](releases/2026-12-21/v2/x21/): Markman (arXiv:2509.23403), Question 11.4, for the first-order test, and Severn's claim for split eightfolds.
+- [X30](releases/2026-12-21/v2/x30/): Lin and Zeng (arXiv:2610.19014) for internal partitions of 5-regular graphs, and Csóka, Fekete, Nagy and Szemerédi for the recolouring method.
+- [M023-B](releases/2026-12-21/v2/m023-b/): Sullivant (2009) when all vertices are binary.
+- [M026-B](releases/2026-12-21/v2/m026-b/): satoof2, *minus-one-connectivity* (9 December 2026), as for M026.
+
 **2026-12-23 · Six new papers, first editions.** [X40, X42, X45, X49, X52 and X54](releases/2026-12-23/v1/), with their programs. Each has a note on earlier work and on what it does not show. From this release on, a working paper may come with a `programs.zip`; `tools/verify.py` accepts it.
 
 **2026-12-22 · J01, a conjecture that is false.** [J01](releases/2026-12-21/v2/j01/paper.pdf) conjectures that the support cost of the doubling chain of length L is at least L/2 (Conjecture C1 in Part II, section 6.3, and item 2 of section 10). The cost is exactly 2 for every length from 2 on, so the conjecture fails from length 5. Part 1 of Theorem K in [J02](releases/2026-12-21/v2/j02/paper.pdf) gives the upper bound, and Theorem S in [J03](releases/2026-12-21/v2/j03/paper.pdf) gives the exact value. J01 did not mention either. Its other statements and computations do not change. A corrected edition follows.
