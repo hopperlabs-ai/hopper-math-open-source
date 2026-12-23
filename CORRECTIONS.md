@@ -22,6 +22,12 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-23 · Second editions, G44, X10, X17.** The first editions stay available.
+
+- [G44](releases/2026-12-23/v10/g44/) (credit): The corrected edition credits Faber (Math. Z. 199, 1988) for the fact that the Prym map of unramified cyclic triple covers of curves of genus four is generically finite. No statement or proof changed.
+- [X10](releases/2026-12-23/v10/x10/) (statement): The figure for the peak vorticity in Section 3 now comes with its conditions: one field found by a search on a grid of side 64, with runs that had not converged in resolution. The shell thresholds are described as fitted numbers. Eight references are added. No theorem or proof changed.
+- [X17](releases/2026-12-23/v10/x17/) (statement): The theorem was stated for too large a range without a condition. It now holds without a condition for q up to exp((1/2) n log n − C n). The larger range is a second sentence that depends on Theorem 5.2 of a preprint by Prajapati (arXiv:2612.28495).
+
 **2026-12-23 · Second editions, X09, X11.** The first editions stay available.
 
 - [X09](releases/2026-12-23/v9/x09/) (credit): The first edition gave its finite result on Jensen polynomials of the Riemann xi function without a reference, so it read as new. It was known: Griffin, Ono, Rolen, Thorner, Tripp and Wagner (2022, Corollary 1.3) cover these 336 cases and far more, after Csordas, Norfolk and Varga, Dimitrov and Lucas, and Chasse. The corrected edition credits them and calls its computation an independent recomputation. Statement and proof are unchanged.
@@ -96,10 +102,10 @@ We record substantive changes here, with links to the affected versions. A corre
 *Claims that go too far*
 
 - [X25](releases/2026-12-21/v2/x25/): the paper calls the algebraicity of its Weil classes, and the Hodge conjecture for all powers, "unconditional". It is not: both rest on two public drafts (rStation 66, Lemma 2.1, and rStation 58, Theorem 2.1). "Full period dimension" means only that the period map is an immersion of the s-dimensional base.
-- [X17](releases/2026-12-21/v2/x17/): the full range of the theorem rests on Theorem 5.2 of Prajapati (arXiv:2612.28495). Without it, the range log q ≤ ½ n log n − O(n) is proved.
+- [X17](releases/2026-12-21/v2/x17/): the full range of the theorem rests on Theorem 5.2 of Prajapati (arXiv:2612.28495). Without it, the range log q ≤ ½ n log n − O(n) is proved. Corrected in the [second edition](releases/2026-12-23/v10/x17/).
 - [X35](releases/2026-12-21/v2/x35/): the claim is conditional on a transfer theorem whose proof is not included.
 - [X16](releases/2026-12-21/v2/x16/): the estimate in the abstract holds from degree five on, as the theorem says. It fails for qubits in degree four.
-- [X10](releases/2026-12-21/v2/x10/): the vorticity factor 2.38 is the best of 52 runs on a grid of side 64 at viscosity 1/200, without convergence in resolution. The shell thresholds are fitted in truncated models and were not compared with the proved ranges.
+- [X10](releases/2026-12-21/v2/x10/): the vorticity factor 2.38 is the best of 52 runs on a grid of side 64 at viscosity 1/200, without convergence in resolution. The shell thresholds are fitted in truncated models and were not compared with the proved ranges. Corrected in the [second edition](releases/2026-12-23/v10/x10/).
 
 *Proofs that a reader cannot follow yet*
 
@@ -114,7 +120,7 @@ We record substantive changes here, with links to the affected versions. A corre
 - [X09](releases/2026-12-21/v2/x09/): that these Jensen polynomials have only real zeros was known for far more cases (Csordas, Norfolk and Varga; Dimitrov and Lucas; Griffin, Ono, Rolen and Zagier 2019; Chasse; Griffin, Ono, Rolen, Thorner, Tripp and Wagner 2022). The paper recomputes 336 of them with explicit certificates. Corrected in the [second edition](releases/2026-12-23/v9/x09/).
 - [G25](releases/2026-12-21/v2/g25/): Markman (arXiv:2502.03415) for m = 3, and Severn's claim for split eightfolds over the Eisenstein field (hexagon 2610.00387).
 - [G33](releases/2026-12-21/v2/g33/): the rational statement for all six words would also follow from OpenAI, *Abelian covers, Gale correspondences, and the Hodge conjecture for powers* (6 October 2026), Theorem 1.2.
-- [G44](releases/2026-12-21/v2/g44/): Faber, *Prym varieties of triple cyclic covers* (Math. Z. 199, 1988), for m = 3.
+- [G44](releases/2026-12-21/v2/g44/): Faber, *Prym varieties of triple cyclic covers* (Math. Z. 199, 1988), for m = 3. Corrected in the [second edition](releases/2026-12-23/v10/g44/).
 - [X11](releases/2026-12-21/v2/x11/): Tunnell for the two counts, Coates and Wiles, and Monsky for the Selmer matrix. Corrected in the [second edition](releases/2026-12-23/v9/x11/).
 - [X18](releases/2026-12-21/v2/x18/): Johansson, Ericsson, Sjöqvist and Osterloh (arXiv:1307.6993) for the divisibility step, and Đoković and Osterloh (2008) for the sign change.
 - [X19](releases/2026-12-21/v2/x19/): Shah (arXiv:2006.04701) and Shitov for intervals of determinants of binary matrices.
