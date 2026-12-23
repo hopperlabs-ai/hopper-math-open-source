@@ -22,6 +22,11 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-23 · Second editions, X09, X11.** The first editions stay available.
+
+- [X09](releases/2026-12-23/v9/x09/) (credit): The first edition gave its finite result on Jensen polynomials of the Riemann xi function without a reference, so it read as new. It was known: Griffin, Ono, Rolen, Thorner, Tripp and Wagner (2022, Corollary 1.3) cover these 336 cases and far more, after Csordas, Norfolk and Varga, Dimitrov and Lucas, and Chasse. The corrected edition credits them and calls its computation an independent recomputation. Statement and proof are unchanged.
+- [X11](releases/2026-12-23/v9/x11/) (credit): Section 3 quoted two counts without saying what they count and used three published results without naming them. The corrected edition states Tunnell's criterion, derives rank zero from a theorem of Coates and Wiles, and credits Monsky's matrix. No statement or number changed.
+
 **2026-12-23 · Second editions, J02, M021, M024, M027, M028.** The first editions stay available.
 
 - [J02](releases/2026-12-23/v8/j02/) (statement and credit): Section 5 and the counts at a Jacobian point were stated for every curve. They need a curve that is not hyperelliptic (genus two excepted): in genus three the hyperelliptic case is a counterexample. The corrected edition adds the hypothesis, limits the statement in genus four to what its argument proves, marks the six borrowed rows on the doubling chain as an upper bound and gives the exact values 2, 4, 3, 3, ... from M014-B. It credits the deformation and the semiregularity of Schoen's surface to earlier work. The wording of one proof is completed.
@@ -106,11 +111,11 @@ We record substantive changes here, with links to the affected versions. A corre
 
 *Missing credit*
 
-- [X09](releases/2026-12-21/v2/x09/): that these Jensen polynomials have only real zeros was known for far more cases (Csordas, Norfolk and Varga; Dimitrov and Lucas; Griffin, Ono, Rolen and Zagier 2019; Chasse; Griffin, Ono, Rolen, Thorner, Tripp and Wagner 2022). The paper recomputes 336 of them with explicit certificates.
+- [X09](releases/2026-12-21/v2/x09/): that these Jensen polynomials have only real zeros was known for far more cases (Csordas, Norfolk and Varga; Dimitrov and Lucas; Griffin, Ono, Rolen and Zagier 2019; Chasse; Griffin, Ono, Rolen, Thorner, Tripp and Wagner 2022). The paper recomputes 336 of them with explicit certificates. Corrected in the [second edition](releases/2026-12-23/v9/x09/).
 - [G25](releases/2026-12-21/v2/g25/): Markman (arXiv:2502.03415) for m = 3, and Severn's claim for split eightfolds over the Eisenstein field (hexagon 2610.00387).
 - [G33](releases/2026-12-21/v2/g33/): the rational statement for all six words would also follow from OpenAI, *Abelian covers, Gale correspondences, and the Hodge conjecture for powers* (6 October 2026), Theorem 1.2.
 - [G44](releases/2026-12-21/v2/g44/): Faber, *Prym varieties of triple cyclic covers* (Math. Z. 199, 1988), for m = 3.
-- [X11](releases/2026-12-21/v2/x11/): Tunnell for the two counts, Coates and Wiles, and Monsky for the Selmer matrix.
+- [X11](releases/2026-12-21/v2/x11/): Tunnell for the two counts, Coates and Wiles, and Monsky for the Selmer matrix. Corrected in the [second edition](releases/2026-12-23/v9/x11/).
 - [X18](releases/2026-12-21/v2/x18/): Johansson, Ericsson, Sjöqvist and Osterloh (arXiv:1307.6993) for the divisibility step, and Đoković and Osterloh (2008) for the sign change.
 - [X19](releases/2026-12-21/v2/x19/): Shah (arXiv:2006.04701) and Shitov for intervals of determinants of binary matrices.
 - [X20](releases/2026-12-21/v2/x20/): De Loera and Onn for universality of three-way tables.
