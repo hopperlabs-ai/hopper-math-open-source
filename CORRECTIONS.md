@@ -22,6 +22,8 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-23 · Fourteen more new papers, first editions.** [X36, X37, X38, X39, X41, X43, X44, X46, X47, X48, X50, X51, X53 and X55](releases/2026-12-23/v3/), with their programs. Each names our earlier working papers on the same ground. X50 is conditional and says on what. The first draft of X41 called one case new that follows from a theorem of Koike (2004); the paper credits it.
+
 **2026-12-23 · Second editions of eleven working papers.** [What changed in each](releases/2026-12-23/v2/). The first editions stay as they are.
 
 - [G22](releases/2026-12-23/v2/g22/) (credit): Credits Severn (hexagon 2610.00387) for the same group, twenty branch points, a doubled tuple of ten reflections and dominance, and no longer presents the period rank as new. Credits Schoen and Voisin for Proposition 6. Two computed passages are added; no proof uses them.

@@ -1,0 +1,557 @@
+% Shared preamble for the HopperLabs research papers of 22 December 2026.
+% Same layout as "A question of Gowers on union-closed families" (version 1).
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in,top=.9in,bottom=.85in]{geometry}
+\usepackage{amssymb,booktabs,microtype,array,graphicx,float,alltt}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\emergencystretch=2em
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\SU}{SU}
+\newcommand{\draftline}{Preprint, first edition, 22 December 2026. Read in full by AI readers (Claude). Human readers are welcome.}
+\newcommand{\hopperauthor}{\author{Eric Garthoffner}\address{HopperLabs}\urladdr{https://hopperlabs.ai}\date{\draftline}}
+
+\usepackage{tikz}
+\hypersetup{pdftitle={Middle syzygies of torsion twists on curves of genus four, six and eight},pdfauthor={Eric Garthoffner}}
+\newcommand{\tx}[1]{\mbox{\normalfont #1}}
+\newcommand{\bw}{\textstyle\bigwedge\nolimits}
+\newcommand{\om}{\omega}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Mb}{\overline M}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\tr}{tr}
+
+\title{Middle syzygies of torsion twists on curves of genus four, six and eight}
+\hopperauthor
+
+\begin{document}
+\begin{abstract}
+Let $C$ be a smooth complex curve with canonical bundle $\omega$, and let $L$ be a line bundle of exact order $n\ge3$ on $C$. Chiodo, Eisenbud, Farkas and Schreyer conjectured that, for a general such pair of even genus and $1\le k\le n-2$, the module of sections of $L^k$ twisted by all powers of $\omega\otimes L$ has a natural minimal free resolution over the polynomial ring on the sections of $\omega\otimes L$, up to one extra syzygy forced by a symmetry in certain cases. We prove this in genus four, six and eight for every $n$: it holds for all $L$ of order $n$ on the curves of a nonempty Zariski open set, which depends on $n$. We give the Betti tables. The extra syzygy occurs only in genus six, for $n=2k+1$. The proof uses three explicit nodal curves and two exact determinant computations, done by programs supplied with the paper.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection*{The question}
+Throughout, a curve is a connected projective curve over $\C$, and we write $AB$ and $A^d$ for tensor products and powers of line bundles. For line bundles $A$ and $B$ on a curve $C$ put $W=H^0(C,A)$, $S=\Sym W$, and consider the graded $S$-module
+\[
+   \Gamma_C(B,A)=\bigoplus_{d\in\Z}H^0(C,BA^{d}),\qquad b_{i,j}=\dim_\C\Tor_i^S\bigl(\Gamma_C(B,A),\C\bigr)_{i+j}.
+\]
+If the module is finitely generated, the $i$-th term of its minimal free resolution is the direct sum over $j$ of $b_{i,j}$ copies of $S(-i-j)$. Following \cite{CEFS}, the resolution is \emph{natural} if for each $d$ at most one of the numbers $b_{i,d-i}$ is nonzero; it is \emph{pure} if for each $i$ at most one of the numbers $b_{i,j}$ is nonzero. In the notation of Green \cite{G}, $b_{i,j}=\dim K_{i,j}(C;B,A)$; the definition is recalled in Section~\ref{sec:conv}.
+
+For $A=\om_C$ and $B=\cO_C$ this is the setting of Green's conjecture on canonical curves. Chiodo, Eisenbud, Farkas and Schreyer \cite{CEFS} studied the analogous questions for a curve together with a torsion point of its Jacobian. Let $C$ be smooth of genus $g$ and let $L$ be a line bundle of \emph{exact order} $n$ on $C$, that is, $L^n\cong\cO_C$ and $L^j\not\cong\cO_C$ for $0<j<n$. Such pairs $(C,L)$ are parametrized by an irreducible variety $R_{g,n}$, finite over the moduli space $M_g$ of curves. Put
+\[
+     A=\om_CL,\qquad B=L^k,\qquad 1\le k\le n-2 .
+\]
+The Torsion Bundle Conjecture \cite[Conjecture~B]{CEFS} states: for a general pair $(C,L)$ in $R_{g,n}$ of even genus $g\ge4$ and each $1\le k\le n-2$, the module $\Gamma_C(L^k,\om_CL)$ has a natural resolution, unless
+\[
+   L^{2k+1}\cong\cO_C,\qquad g\equiv2\bmod4\qquad\tx{and}\qquad \tbinom{g-3}{g/2-1}\ \tx{is odd}.
+\]
+Equivalently, $K_{g/2-1,1}(C;L^k,\om_CL)=0$; and in the exceptional cases there is precisely one extra syzygy. Among $g=4,6,8$ the numerical condition holds only for $g=6$. The conjecture matters for the geometry of $R_{g,n}$: the pairs with $K_{g/2-1,1}(C;L^{n-2},\om_CL)\ne0$ form the degeneracy locus $\cD_{g,n}$ of a map between vector bundles of the same rank, whose virtual class is computed in \cite[Theorem~0.7]{CEFS} when $g/2-1$ is odd or $\binom{g-3}{g/2-1}$ is even, so not for $g=6$, and the conjecture implies that $\cD_{g,n}$ is a divisor or empty when $k=n-2$ is not exceptional.
+
+\subsection*{Results}
+\begin{theorem}\label{main}
+Let $g=2r+2\in\{4,6,8\}$ and let $n\ge3$ be an integer. There is a nonempty Zariski open subset $U_{g,n}$ of $M_g$ with the following property. Let $C$ be a smooth complex curve of genus $g$ whose class lies in $U_{g,n}$, let $L$ be any line bundle of exact order $n$ on $C$, let $1\le k\le n-2$, and put $A=\om_CL$, $B=L^k$, $N=g-3$. Then:
+\begin{enumerate}
+\item[(a)] $A$ is globally generated and $\Gamma_C(B,A)$ is a finitely generated module over $S=\Sym H^0(C,A)$;
+\item[(b)] the middle Betti numbers are
+\[
+   b_{r,1}=b_{r-1,2}=\begin{cases}1&\tx{if } g=6\tx{ and }n=2k+1,\\ 0&\tx{otherwise;}\end{cases}
+\]
+\item[(c)] the other Betti numbers are $b_{i,1}=(g-1)\bigl[\binom Ni-\binom N{i-1}\bigr]$ for $0\le i<r$, $b_{i,2}=(g-1)\bigl[\binom Ni-\binom N{i+1}\bigr]$ for $r\le i\le N$, and $b_{i,j}=0$ in all remaining cases.
+\end{enumerate}
+Thus the minimal free resolution of $\Gamma_C(L^k,\om_CL)$ is natural and pure, except when $g=6$ and $n=2k+1$. In that case there is exactly one extra syzygy: compared with the natural resolution, one more copy of $S(-3)$ occurs in each of the homological degrees $1$ and $2$.
+\end{theorem}
+
+\noindent For convenience we list the numbers $b_{i,1}$ and $b_{i,2}$ for $i=0,\dots,N$:
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+ genus and case & $b_{0,1},\dots,b_{N,1}$ & $b_{0,2},\dots,b_{N,2}$\\\midrule
+ $4$ & $3,\ 0$ & $0,\ 3$\\
+ $6$, $n\ne2k+1$ & $5,\ 10,\ 0,\ 0$ & $0,\ 0,\ 10,\ 5$\\
+ $6$, $n=2k+1$ & $5,\ 10,\ 1,\ 0$ & $0,\ 1,\ 10,\ 5$\\
+ $8$ & $7,\ 28,\ 35,\ 0,\ 0,\ 0$ & $0,\ 0,\ 0,\ 35,\ 28,\ 7$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The pairs $(C,L)$ with $[C]\in U_{g,n}$ form a nonempty open subset of $R_{g,n}$, so Theorem~\ref{main} contains Conjecture~B of \cite{CEFS} for $g=4,6,8$ and every level $n\ge3$. In particular $\cD_{g,n}$ is a proper closed subset of $R_{g,n}$ for $g=4,8$ and all $n\ge3$, and for $g=6$ and all $n\ge4$. For prime $n$, Bruns \cite[Proposition~6.2]{Br} subtracts boundary terms from the virtual class of $\cD_{g,n}$ and obtains an effective class. This needs $\cD_{g,n}\ne R_{g,n}$, which Theorem~\ref{main} provides for $g=4,8$ and all $n\ge3$. He uses the case $g=8$, $n=3$, which was known from \cite[Proposition~4.5]{CEFS}, in his proof that $R_{8,3}$ is of general type.
+
+The open set $U_{g,n}$ depends on $n$, and we do not know whether one open set serves for all $n$. The intersection of the sets $U_{g,n}$ over all $n\ge3$ is the complement of countably many proper closed subsets, so on a very general curve of genus $4$, $6$ or $8$ the conclusions hold for every $n$ at once.
+
+The lower bound in the exceptional case needs no generality at all.
+
+\begin{proposition}\label{parity}
+Let $C$ be any smooth curve of genus $6$, let $L$ be a line bundle of degree $0$ on $C$ and let $k$ be an integer such that $L^k\not\cong\cO_C$ and $L^{2k+1}\cong\cO_C$. Then
+\[
+       \dim K_{2,1}(C;L^k,\om_CL)\ \ge\ 1 .
+\]
+If the base divisor of $\abs{\om_CL}$ has degree $f\ge1$, then the dimension is at least $3f$.
+\end{proposition}
+
+\subsection*{What was known}
+Conjecture~B is due to Chiodo, Eisenbud, Farkas and Schreyer \cite{CEFS} (Invent.\ Math.\ 194, 2013). The reason for the exception is theirs as well: when $L^{2k+1}\cong\cO_C$ the middle Koszul map of an artinian reduction is skew-symmetric of odd size \cite[Lemma~4.6 and the proof of Proposition~4.5]{CEFS}. Proposition~\ref{parity} adds only that no generality, embedding or base point hypothesis is needed in genus six.
+
+Their Theorem~0.1 proves the natural resolution of $\Gamma_C(\xi,\om_C\eta)$ for a general curve, a torsion bundle $\eta$ and a \emph{general} $\xi$ of degree $0$; they call it a weak form of Conjecture~B. For torsion twists $\xi=\eta^k$ they verify the conjecture by computer for small levels, on $g$-nodal rational curves over a finite field. The range in their Proposition~4.5 differs between versions of the text, where the level is called $\ell$: arXiv version~2 states $6\le g\le18$ and $3\le\ell\le6$, while versions~1, 3 and~4 state $6\le g\le16$ and $\ell=3$. We read all four versions on 22 December 2026, but not the journal text of this proposition. So in genus six and eight Theorem~\ref{main} was known for $n=3$ and, by version~2, for $n\le6$.
+
+In genus four, Faber \cite[Main Theorem]{F} proved that the Prym map for unramified cyclic triple covers of curves of genus four is generically finite. By the description of its codifferential \cite[Proposition~4.1]{LO}, this says that $H^0(\om_CL)\otimes H^0(\om_CL^{-1})\to H^0(\om_C^2)$ is bijective for a general curve of genus four and $L$ of order three, which is the case $n=3$ of Theorem~\ref{main}. Garbagnati and Verra state this in \cite[Proposition~6.1]{GV} and note that it also follows from a theorem of Bauer and Verra \cite[Theorem~1.7]{BV}.
+
+Two companion papers overlap with this one in genus four. \emph{Multiplying sections of two torsion twists of the canonical bundle} \cite[Theorem~1.1]{Ga} contains the genus-four case of Theorem~\ref{main} for all $n$ and $k$, as a statement on products, with the same computation on the same nodal curve. It is the main reference for this case and for what is new in it. \emph{When is an abelian cover of a curve finitely determined by its Prym variety?}\ \cite[Corollary~5.3]{Gb} contains the case $k=n-2$, that is, the product above for $L$ of any order $n\ge3$. The consequence of that case for Prym maps is not new (Remark~\ref{prym}). For $g=4$, $k=n-2$ and $n=3,4$ the statement was also verified, on a rational curve with four nodes, in two earlier working papers of ours, \href{https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/releases/2026-12-21/v2/g11}{G11} (Part III, Section~2) and \href{https://github.com/hopperlabs-ai/hopper-math-open-source/tree/main/releases/2026-12-21/v2/g26}{G26} (Section~3). For $n=4$ it follows from Koike, \emph{Algebraicity of some Weil Hodge classes}, Canad.\ Math.\ Bull.\ 47 (2004), \href{https://arxiv.org/abs/math/0211304}{arXiv:math/0211304}, Theorem~2.1.
+
+Our degenerations are nodal curves whose components are projective lines, each meeting the others in three points. Such graph curves were introduced by Bayer and Eisenbud \cite{BE} for the study of canonical syzygies. Nodal curves with rational components have been used since for syzygy questions: the $g$-nodal rational curves of \cite{CEFS}, the binary curves of \cite{CoF} for Prym-canonical curves, graph curves again in \cite{BRSV}, and nodal rational curves with a cyclic symmetry in \cite{PW} for the Prym--Green conjecture. The method of Truong \cite{Tr} for that conjecture at level two in genus sixteen is related to ours: he uses the symmetry $\eta\mapsto\eta^{-1}$ of the twist and a computation on a rational curve with sixteen nodes to show that a general curve has exactly one extra syzygy.
+
+In December 2026 we searched the arXiv, the papers citing \cite{CEFS} and the literature on the Prym--Green conjecture, and did not find Theorem~\ref{main} for $n\ge7$ in genus six or eight. We would be glad to hear of an earlier proof.
+
+\subsection*{The idea}
+A computer verification on a nodal curve handles one pair $(n,k)$ at a time. We instead choose, in each of the genera six and eight, one graph curve on which $L$ and $L^{k+1}$ are described by two parameters, a primitive $n$-th root of unity $u$ and $v=u^{k+1}$, and we treat $u$ and $v$ as indeterminates. The middle Koszul map then has entries in $\Z[u,v]$. It is not square, but a projection of it is (Lemma~\ref{proj}), and the determinant of the projection is $-1$ or $4$ times a product of powers of $u$, $v$, $v-1$, $u-v$ and, in genus six only, one factor $u-v^2$ (Proposition~\ref{dets}). At $v=u^{k+1}$ the factors $u$, $v$, $v-1$ and $u-v$ never vanish, and $u-v^2$ vanishes exactly when $n=2k+1$, where it is a simple zero. This bounds the middle Betti number on the nodal curve for all $n$ and $k$ at once. A smoothing argument and the irreducibility of $R_{g,n}$ carry the bound to general curves (Proposition~\ref{smoothing} and Lemma~\ref{open}). In genus four the middle map is a multiplication map, which we compute on a third graph curve (Section~\ref{sec:four}). Proposition~\ref{parity} gives the matching lower bound, and an argument with Koszul complexes (Section~\ref{sec:betti}) derives the Betti table from the middle number.
+
+\subsection*{What is not shown}
+We prove nothing in odd genus, or about the Prym--Green conjecture (the case $B=\cO_C$, Conjecture~A of \cite{CEFS}), or in genus ten or higher. The square projection exists in every even genus, of size $945$ for $g=10$, the next genus with an exception, but we have not carried out the computation there. We work over $\C$ and claim nothing in positive characteristic; our genus-eight curve fails in characteristic two (Remark~\ref{chartwo}). We do not treat twists by torsion bundles that are not powers of $L$, and we do not determine, for a given curve, the levels $n$ at which the conclusions hold. The two determinants are computer calculations; Section~\ref{sec:verif} says what the programs check.
+
+\section{Conventions and the passage to general curves}\label{sec:conv}
+
+\subsection{Koszul cohomology}
+Let $X$ be a curve, possibly singular, with line bundles $A$ and $B$, and put $W=H^0(X,A)$ and $M_d=H^0(X,BA^d)$. The Koszul differentials are
+\[
+ \bw^{i}W\otimes M_{j}\to\bw^{i-1}W\otimes M_{j+1},\qquad
+ w_1\wedge\dots\wedge w_i\otimes m\mapsto\sum_{\ell=1}^{i}(-1)^{\ell-1}\,w_1\wedge\dots\widehat{w_\ell}\dots\wedge w_i\otimes w_\ell m ,
+\]
+and $K_{i,j}(X;B,A)$ is the homology of $\bw^{i+1}W\otimes M_{j-1}\to\bw^{i}W\otimes M_{j}\to\bw^{i-1}W\otimes M_{j+1}$. Since the Koszul complex resolves $\C$ over $S=\Sym W$, this is $\Tor_i^S(\Gamma_X(B,A),\C)_{i+j}$. If $H^0(X,B)=0$, then
+\begin{equation}\label{middle}
+   K_{r,1}(X;B,A)=\ker\Bigl(\delta_r\colon\bw^{r}W\otimes M_1\longrightarrow\bw^{r-1}W\otimes M_2\Bigr).
+\end{equation}
+We call $\delta_r$ the \emph{middle Koszul map} when the genus is $2r+2$, and write $\nul$ for the dimension of a kernel.
+
+\begin{lemma}\label{numerics}
+Let $C$ be a smooth curve of genus $g\ge2$ and let $L$, $B$ be line bundles of degree $0$ such that $L$, $B$ and $BL$ are not trivial. Put $A=\om_CL$. Then $H^0(B)=0$, $h^1(B)=g-1$, $h^0(A)=h^0(BA)=g-1$, $H^1(A)=H^1(BA)=0$, and for $d\ge2$ one has $h^0(BA^d)=(2d-1)(g-1)$ and $H^1(BA^d)=0$. Moreover $H^0(BA^d)=0$ for $d<0$. If $L$ has exact order $n\ge3$ and $B=L^k$ with $1\le k\le n-2$, the hypotheses hold, and $L^{2k+1}\cong\cO_C$ if and only if $n=2k+1$.
+\end{lemma}
+\begin{proof}
+A nontrivial line bundle of degree $0$ has no sections. By Serre duality $H^1(A)$ and $H^1(BA)$ are dual to $H^0(L^{-1})$ and $H^0((BL)^{-1})$, and $H^1(BA^d)=0$ for $d\ge2$ because $\deg BA^d>2g-2$. The dimensions follow from the Riemann--Roch theorem. For the last statement, $L^k$ and $L^{k+1}$ are nontrivial because $1\le k<k+1\le n-1$, and $3\le2k+1\le2n-3<2n$, so $n$ divides $2k+1$ only if $n=2k+1$.
+\end{proof}
+For $g=2r+2$ and $B=L^k$ the map $\delta_r$ goes from a space of dimension $\binom{2r+1}{r}(2r+1)$ to one of dimension $3\binom{2r+1}{r-1}(2r+1)$: from $9$ to $9$ for $g=4$, from $50$ to $75$ for $g=6$, and from $245$ to $441$ for $g=8$.
+
+\subsection{Base change}\label{sec:bc}
+Let $f\colon\cX\to T$ be a projective flat morphism of noetherian schemes whose fibres are curves, and let $\cF$ be a line bundle on $\cX$. If $T$ is affine, there is a bounded complex $K^\bullet$ of vector bundles on $T$ which computes the cohomology of $\cF$ after every base change $T'\to T$ \cite[Tag~07VL]{St}; in particular $H^i(\cX_t,\cF_t)=H^i(K^\bullet_t)$ for the fibres at $t\in T$. We use two consequences.
+\begin{enumerate}
+\item[(B1)] The set of $t\in T$ with $H^i(\cX_t,\cF_t)=0$ is open.
+\item[(B2)] If $H^1(\cX_t,\cF_t)=0$ for all $t\in T$, then every fibre $K^\bullet_t$ has cohomology only in degree $0$. Hence $K^\bullet$ is locally the direct sum of a split exact complex and a vector bundle in degree~$0$. So $f_*\cF$ is a vector bundle, its formation commutes with base change, and its fibre at $t$ is $H^0(\cX_t,\cF_t)$.
+\end{enumerate}
+If the fibres of $f$ are smooth or stable curves, the relative dualizing sheaf $\om_f$ is a line bundle whose formation commutes with base change \cite[Section~1]{DM}.
+
+\subsection{From one pair to a general curve}
+A \emph{pair of level $n$} is a pair $(C,L)$ with $C$ a smooth curve of genus $g$ and $L$ a line bundle of exact order $n$ on $C$. For integers $a,b$ write $\mu_{a,b}$ for the multiplication map $H^0(\om_CL^a)\otimes H^0(\om_CL^b)\to H^0(\om_C^2L^{a+b})$, and for an integer $k$ write $\delta_r^{(k)}$ for the map $\delta_r$ of \eqref{middle} with $A=\om_CL$ and $B=L^k$.
+
+\begin{lemma}\label{open}
+Fix $g\ge2$, $n\ge2$ and an integer $m$. Let $\Phi$ be either $\mu_{a,b}$ for fixed $a,b$ not divisible by $n$, or $\delta_r^{(k)}$ for fixed $r\ge1$ and fixed $k$ with $k+1$ not divisible by $n$. If $\rank\Phi\ge m$ for one pair of level $n$, then there is a nonempty Zariski open subset $U$ of $M_g$ such that $\rank\Phi\ge m$ for every pair $(C,L)$ of level $n$ with $[C]\in U$.
+\end{lemma}
+\begin{proof}
+Let $\cR_{g,n}$ be the moduli stack of triples $(C,L,\phi)$, where $(C,L)$ is a pair of level $n$ and $\phi\colon L^n\to\cO_C$ is an isomorphism, and let $R_{g,n}$ be its coarse space \cite[Definition~1.1]{CF}. By \cite[Section~1.2.1]{CF} the forgetful map from $\cR_{g,n}$ to the stack of smooth curves is \'etale, finite and connected, and $\pi\colon R_{g,n}\to M_g$ is finite. Hence $\cR_{g,n}$ is smooth and connected, so $R_{g,n}$ is irreducible of dimension $3g-3$. (The connectedness goes back to Deligne and Mumford: by \cite[Theorem~5.15 and its proof]{DM} the curves $C$ with a symplectic isomorphism $H^1(C,\Z/n)\cong(\Z/n)^{2g}$ have a connected moduli stack, and it maps onto the pairs of level $n$ because $\mathrm{Sp}_{2g}(\Z/n)$ acts transitively on the elements of order $n$ in $(\Z/n)^{2g}$. See also \cite{BF}.)
+
+Let $f\colon\cX\to T$ be a smooth projective family of curves of genus $g$ over a scheme of finite type over $\C$, with a line bundle $\cL$ on $\cX$ whose restriction to every fibre has exact order $n$. Each of the sheaves $\cF=\om_f\cL^j$ with $n\nmid j$, and $\cF=\om_f^2\cL^j$ with $j$ arbitrary, satisfies $H^1(\cX_t,\cF_t)=0$ for all $t\in T$, by Serre duality. By (B2) the spaces of sections that enter $\Phi$ are the fibres of vector bundles on $T$, and $\Phi$ is the fibre of a homomorphism between vector bundles. So the set of $t$ with $\rank\Phi<m$ is closed in $T$. Applying this to an \'etale atlas of $\cR_{g,n}$ shows that the pairs with $\rank\Phi<m$ form a closed subset $Z$ of $R_{g,n}$. By hypothesis $Z\ne R_{g,n}$, so $\dim Z<3g-3$. As $\pi$ is finite, $\pi(Z)$ is closed of dimension less than $3g-3$, and $U=M_g\setminus\pi(Z)$ has the required property.
+\end{proof}
+
+\section{Graph curves, twists and smoothing}\label{sec:nodal}
+
+\subsection{Graph curves}
+In this paper a \emph{graph curve} is a connected nodal curve $X$ whose irreducible components are smooth rational curves, each containing exactly three nodes of $X$. These are the graph curves of Bayer and Eisenbud \cite{BE}, except that we allow two components to meet in two points. If $X$ has $\delta$ nodes and $\gamma$ components, then $3\gamma=2\delta$, the arithmetic genus is $g=\delta-\gamma+1$, so $\delta=3g-3$ and $\gamma=2g-2$, and the dualizing sheaf $\om_X$ has degree $1$ on every component. Let $\nu\colon X^\nu\to X$ be the normalization. For each node $q$ we fix an order of the two points of $X^\nu$ above it and call them $q^-$ and $q^+$.
+
+Fix a set $\Theta$ of nodes, called the \emph{twisted nodes}, such that the remaining nodes connect all components of $X$. For $z\in\C^\times$ let $L_z\subset\nu_*\cO_{X^\nu}$ be the sheaf of functions $h$ with $h(q^+)=z\,h(q^-)$ for $q\in\Theta$ and $h(q^+)=h(q^-)$ for $q\notin\Theta$. It is a line bundle of degree $0$ on every component, $L_1=\cO_X$ and $L_zL_{z'}=L_{zz'}$.
+
+\begin{lemma}\label{nodalcoh}
+Let $X$ be a graph curve of genus $g$ with a set $\Theta\ne\emptyset$ of twisted nodes as above.
+\begin{enumerate}
+\item[(a)] If $z\ne1$ then $H^0(X,L_z)=0$. If $\zeta$ is a primitive $n$-th root of unity, then $L_\zeta$ has exact order $n$.
+\item[(b)] Sections of $\om_XL_z$ correspond to families of residues: a number $\rho(p)$ for each point $p$ of $X^\nu$ above a node, with sum zero on each component, such that $\rho(q^+)=-z\rho(q^-)$ for $q\in\Theta$ and $\rho(q^+)=-\rho(q^-)$ for $q\notin\Theta$.
+\item[(c)] Sections of $\om_X^2L_z$ correspond to arbitrary families of numbers $(\kappa_q)$, one for each node, called the \emph{node values}. This holds for every $z\in\C^\times$.
+\item[(d)] If $s$ and $s'$ are sections of $\om_XL_z$ and $\om_XL_{z'}$ with residues $\rho$ and $\rho'$, the node values of $ss'\in H^0(\om_X^2L_{zz'})$ are $\kappa_q=\rho(q^-)\rho'(q^-)$.
+\item[(e)] $H^1(X,\om_XL_z)=0$ for $z\ne1$ and $H^1(X,\om_X^2L_z)=0$ for all $z$. Hence $h^0(\om_XL_z)=g-1$ for $z\ne1$ and $h^0(\om_X^2L_z)=3g-3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) A section of $L_z$ is a function on $X^\nu$, constant on each component. Across an untwisted node the two constants agree, and these nodes connect all components, so there is a single constant $h$. At a twisted node $h=zh$, so $h=0$. As $L_\zeta^j=L_{\zeta^j}$, the bundle $L_\zeta^j$ has no sections for $0<j<n$, while $L_\zeta^n=\cO_X$.
+
+(b), (c), (d) Near a node, $X$ is given by $xy=0$ with $q^-$ on the branch $y=0$. The sheaf $\om_X$ is generated there by the form $\tau$ equal to $dx/x$ on the branch $y=0$ and to $-dy/y$ on the branch $x=0$, and $L_z$ is generated by the function $\epsilon$ equal to $1$ on the first branch and to $z$ (or $1$, if $q\notin\Theta$) on the second. A local section of $\om_XL_z$ is $h\tau\epsilon$ with $h$ a function on $X$; on the two branches it is $h\,dx/x$ and $-zh\,dy/y$, with residues $h(q)$ and $-zh(q)$. Conversely, differentials on the two branches with at most simple poles and residues related in this way form a local section. On a component, a rational differential with at most simple poles at three points is determined by its residues, which can be prescribed with sum zero. This gives (b). A local section of $\om_X^2L_z$ is $h\tau^2\epsilon$, equal to $h\,(dx/x)^2$ and $zh\,(dy/y)^2$ on the branches. The coefficient of $(dx/x)^2$ at the point does not depend on the coordinate $x$. So a section is a family of quadratic differentials on the components with at most double poles at the three points, whose leading coefficients at $q^+$ and $q^-$ have ratio $z$ (or $1$). On a component $Y\cong\PP^1$ with special points $p_1,p_2,p_3$ these differentials are the sections of $\om_Y^2(2p_1+2p_2+2p_3)\cong\cO(2)$, and the three leading coefficients give an isomorphism to $\C^3$, because a quadratic differential with at most simple poles at three points is a section of $\cO(-1)$. Taking $\kappa_q$ to be the leading coefficient at $q^-$ gives (c), and (d) follows by multiplying $h\tau\epsilon$ and $h'\tau\epsilon'$.
+
+(e) For a line bundle $\cF$ on the nodal curve $X$ the space $H^1(X,\cF)$ is dual to $H^0(X,\cF^{-1}\om_X)$ \cite[Section~1]{DM}. For $\cF=\om_XL_z$ the dual is $H^0(L_{1/z})$, which vanishes by (a). For $\cF=\om_X^2L_z$ the bundle $\cF^{-1}\om_X$ has degree $-1$ on every component, so a section of it vanishes on every component. The dimensions follow from the Riemann--Roch theorem, and agree with (c).
+\end{proof}
+
+\subsection{Smoothing}
+For a graph curve $X$ with twisted nodes $\Theta$ and a primitive $n$-th root of unity $\zeta$, we use the notation $\mu_{a,b}$ and $\delta_r^{(k)}$ of Section~\ref{sec:conv} also for the pair $(X,L_\zeta)$, with $\om_X$ in place of $\om_C$.
+
+\begin{proposition}\label{smoothing}
+Let $X$ be a graph curve of genus $g$ with twisted nodes $\Theta\ne\emptyset$, let $n\ge2$ and let $\zeta$ be a primitive $n$-th root of unity. Let $\Phi$ be one of the maps of Lemma~\ref{open}. If $\rank\Phi\ge m$ for the pair $(X,L_\zeta)$, then $\rank\Phi\ge m$ for some pair $(C,L)$ of level $n$ with $C$ smooth of genus $g$.
+\end{proposition}
+\begin{proof}
+\emph{The curves.} Each component of $X$ is a smooth rational curve that meets the other components in three points, so $X$ is a stable curve. By \cite[Corollaries~1.7 and~1.9]{DM}, the tricanonically embedded stable curves of genus $g$ over $\C$ are the fibres of a projective flat family over a finite union of nonsingular varieties, and the points with singular fibres form a divisor. Every stable curve occurs in this family. So there are a nonsingular irreducible variety $T$, a point $0\in T$ and a projective flat family $f\colon\cX\to T$ of stable curves such that $\cX_0\cong X$ and the fibres over a nonempty open subset $T^\circ$ of $T$ are smooth.
+
+\emph{The line bundle.} We extend $L_\zeta$, together with the isomorphism $L_\zeta^n\cong\cO_X$, to a neighbourhood of $X$. Let $T^h$ be the spectrum of the henselization of the local ring of $T$ at $0$, and let $\cX^h$ be the pullback of $\cX$ to $T^h$; its closed fibre is $X$. The isomorphism $L_\zeta^n\cong\cO_X$ makes $\bigoplus_{j=0}^{n-1}L_\zeta^j$ a sheaf of $\cO_X$-algebras. Its spectrum is a finite \'etale covering $Y\to X$ with an automorphism $\theta$ of order $n$, which acts on $L_\zeta^j$ as $\zeta^j$. Restriction to the closed fibre is an equivalence from the category of finite \'etale coverings of $\cX^h$ to that of $X$ \cite[Tag~0A48]{St}. So $Y$ and $\theta$ extend to a finite \'etale covering $Y^h\to\cX^h$ with an automorphism of order $n$. The direct image of the structure sheaf of $Y^h$ is a vector bundle on $\cX^h$. It is the direct sum of the subbundles $\cL_j$, $j\in\Z/n$, on which the automorphism acts as $\zeta^j$, and $\cL_j$ restricts to $L_\zeta^j$ on $X$. Every nonempty closed subset of $\cX^h$ meets $X$, because $\cX^h$ is proper over the local scheme $T^h$. Therefore the $\cL_j$ are line bundles, and the maps $\cO\to\cL_0$ and $\cL_1^n\to\cL_0$ given by the algebra structure are isomorphisms, since they are isomorphisms on $X$. Thus $\cL_1$ extends $L_\zeta$, and $\cL_1^n$ is trivial. As $T^h$ is the limit of the affine \'etale neighbourhoods of $0$ in $T$, the bundle $\cL_1$ and the trivialization of $\cL_1^n$ are defined over one of them. We replace $T$ by this neighbourhood, which we may take connected. Then $T$ is again a nonsingular irreducible variety, the fibres over a nonempty open subset $T^\circ$ are smooth because \'etale maps are open, and there is a line bundle $\cL$ on $\cX$ with $\cL^n\cong\cO_\cX$ and $\cL|_X\cong L_\zeta$.
+
+\emph{The rank.} For $0<j<n$ we have $H^0(X,L_\zeta^j)=0$ by Lemma~\ref{nodalcoh}(a). By (B1) the bundles $\cL^j$ with $0<j<n$ have no sections on the fibres $\cX_t$ for $t$ in a neighbourhood of $0$. For these $t$ the restriction $\cL_t$ has exact order $n$. The sheaves whose sections enter $\Phi$ are $\om_f\cL^j$ with $n\nmid j$ and $\om_f^2\cL^j$; their $H^1$ vanishes on $X$ by Lemma~\ref{nodalcoh}(e), hence on $\cX_t$ for $t$ near $0$ by (B1). So by (B2) the map $\Phi$ of the pair $(\cX_t,\cL_t)$ is the fibre at $t$ of a homomorphism of vector bundles near $0$, and its rank at $t$ is at least its rank at $0$ for $t$ near $0$. The set $T^\circ$ meets every neighbourhood of $0$ because $T$ is irreducible. A point $t\in T^\circ$ close to $0$ gives the pair $(C,L)=(\cX_t,\cL_t)$.
+\end{proof}
+
+The second step is the statement that triples $(X,L,L^n\cong\cO_X)$ with $X$ stable are \'etale over the stack of stable curves \cite[Section~1.2.1]{CF}. All families above are algebraic, so no comparison with an analytic smoothing is needed.
+
+\section{Genus four}\label{sec:four}
+
+For $g=4$ and $r=1$ the map \eqref{middle} is the multiplication map $\mu_{1,k+1}$, between spaces of dimension~$9$.
+
+\begin{proposition}\label{four}
+For every $n\ge3$ there is a nonempty Zariski open subset $U_{4,n}$ of $M_4$ such that for every pair $(C,L)$ of level $n$ with $[C]\in U_{4,n}$ and every $2\le b\le n-1$ the map
+\[
+ \mu_{1,b}\colon H^0(\om_CL)\otimes H^0(\om_CL^b)\longrightarrow H^0(\om_C^2L^{b+1})
+\]
+is bijective. Consequently $K_{1,1}(C;L^k,\om_CL)=0$ for $1\le k\le n-2$.
+\end{proposition}
+\begin{proof}
+Let $X$ be the graph curve with components $P_i,Q_i$ for $i\in\Z/3$, where $P_i$ and $Q_i$ meet in two nodes $\alpha_i,\beta_i$, and $Q_i$ meets $P_{i+1}$ in one node $\gamma_i$. It has six components and nine nodes, so its genus is~$4$. Let the twisted nodes be the $\beta_i$; the nodes $\alpha_i$ and $\gamma_i$ connect all components. Take the point $q^-$ on $P_i$ for $\alpha_i$ and $\beta_i$, and on $Q_i$ for $\gamma_i$.
+
+Let $z\ne1$. By Lemma~\ref{nodalcoh}(b), a section of $\om_XL_z$ is given by residues $\sigma_i,\tau_i$ at the points of $P_i$ on $\alpha_i,\beta_i$ and $x_i$ at the point of $Q_i$ on $\gamma_i$. The residues at the opposite points are $-\sigma_i$, $-z\tau_i$ and $-x_i$. The sums over $P_i$ and $Q_i$ vanish if and only if
+\[
+   \sigma_i+\tau_i=x_{i-1},\quad \sigma_i+z\tau_i=x_i,\qquad\tx{that is,}\qquad \sigma_i=\frac{zx_{i-1}-x_i}{z-1},\quad \tau_i=\frac{x_i-x_{i-1}}{z-1}.
+\]
+So $(x_0,x_1,x_2)$ are coordinates on $H^0(\om_XL_z)$. Let $u,v\in\C^\times\setminus\{1\}$ with $u\ne v$, and let $(x_i)$ and $(y_i)$ be the coordinates on $H^0(\om_XL_u)$ and $H^0(\om_XL_v)$. By Lemma~\ref{nodalcoh}(c),(d) the multiplication map to $H^0(\om_X^2L_{uv})\cong\C^9$ has the nine components
+\begin{align*}
+ \gamma_i&\colon\ x_iy_i,\\
+ \alpha_i&\colon\ \bigl(uv\,x_{i-1}y_{i-1}-u\,x_{i-1}y_i-v\,x_iy_{i-1}+x_iy_i\bigr)/\bigl((u-1)(v-1)\bigr),\\
+ \beta_i&\colon\ \bigl(x_{i-1}y_{i-1}-x_{i-1}y_i-x_iy_{i-1}+x_iy_i\bigr)/\bigl((u-1)(v-1)\bigr).
+\end{align*}
+These are nine linear forms in the nine monomials $x_iy_j$; the forms $\alpha_i$ and $\beta_i$ are the products of the residues $\sigma_i$ and $\tau_i$ of the two sections. The forms $\gamma_i$ are the three monomials $x_iy_i$. Modulo these, $(u-1)(v-1)\alpha_i$ and $(u-1)(v-1)\beta_i$ are $-u\,x_{i-1}y_i-v\,x_iy_{i-1}$ and $-x_{i-1}y_i-x_iy_{i-1}$, with determinant $u-v\ne0$ in the two monomials $x_{i-1}y_i$, $x_iy_{i-1}$. For $i\in\Z/3$ these six monomials are distinct. So the nine forms are linearly independent, and the multiplication map is bijective.
+
+Now let $\zeta$ be a primitive $n$-th root of unity and $2\le b\le n-1$. With $u=\zeta$ and $v=\zeta^b$ we get that $\mu_{1,b}$ has rank $9$ for the pair $(X,L_\zeta)$. By Proposition~\ref{smoothing} and Lemma~\ref{open} there is a nonempty open set $U_b\subset M_4$ on which $\mu_{1,b}$ has rank $9$ for all pairs of level $n$. Let $U_{4,n}$ be the intersection of the $U_b$. The last statement follows from \eqref{middle} and Lemma~\ref{numerics} with $b=k+1$.
+\end{proof}
+
+\begin{remark}[The Prym map]\label{prym}
+Let $\eta$ have order $n\ge3$ on a smooth curve $C$ of genus four, and for $0<i<n$ let $\mu_i$ be the map $H^0(\om_C\eta^i)\otimes H^0(\om_C\eta^{-i})\to H^0(\om_C^2)$. By \cite[Proposition~4.1]{LO} the differential of the Prym map of \'etale cyclic covers of degree $n$ is injective at the cover defined by $(C,\eta)$ if and only if the images of the $\mu_i$ together span $H^0(\om_C^2)$. So Proposition~\ref{four} with $b=n-1$ shows again that this Prym map is generically finite in genus four for every $n\ge3$.
+
+This consequence is not new. For $n=3$ it is Faber's theorem, and in general it is the cyclic case of \cite[Theorem~1.1]{Gb}. (Faber's introduction calls his map and the double-cover map in genus six, up to two further cases, the only generically finite Prym maps for unramified cyclic covers; by \cite[p.~63]{F} this refers to maps between spaces of equal dimension.) The introduction of \cite{BNOS} says that for genus $3$, $4$, $5$, $6$ there were no results on generic finiteness except in genus four and degree three (Faber) and in genus six and degree two (Donagi and Smith); Theorem~5.4 there settles genus three. For $n\ge4$ genus four also follows from results in print \cite[Remark~6.2]{Gb}. On covers of hyperelliptic curves of genus four the Prym map is generically finite for primes $n\ge5$ \cite[Theorem~3.7]{NOPS}, generically injective for composite $n\ge6$ \cite[Theorems~3.5 and~4.6]{BNOS}, and injective on one component of the space of these covers for $n=4$ \cite[Theorem~5.2]{Sh}. All covers, of any curve of genus four, with the same Prym variety as such a cover are again covers of hyperelliptic curves \cite[Proposition~5.3]{BNOS}. So some point of the space of all covers is isolated in its fibre. Then a general point is, because the dimension of the fibre at a point is upper semicontinuous on the source \cite[Tag~02FZ]{St}, and the source is irreducible.
+
+For $n\ge4$ this gives only that the images of all $\mu_i$ together span $H^0(\om_C^2)$ on a general curve, not that one $\mu_i$ is bijective. For this stronger statement see \cite[Theorem~1.1]{Ga}. On a hyperelliptic curve of genus four no $\mu_i$ is surjective \cite[Remark~3.5 and proof of Proposition~3.6]{NOPS}. The involution exchanges the two factors, so the invariant part of the image is the image of the symmetric tensors, of dimension at most $6$, but the invariant sections of $\om_C^2$ have dimension $7$.
+\end{remark}
+
+\begin{remark}\label{mult}
+The surjectivity of $\mu_{a,b}$ for two different powers of $L$ can be asked in every genus $g\ge4$. For $g\ge7$ it follows from published results. By the dimension count in the proof of \cite[Lemma~5.4]{LO}, on a general curve of genus $g\ge5$ the bundles $\om_C\eta$ are very ample for all nontrivial torsion bundles $\eta$ of order dividing $n$. Pareschi's criterion \cite[Appendix, Theorem~3]{P} then gives the surjectivity of $H^0(\om_C\eta)\otimes H^0(\om_C\eta')\to H^0(\om_C^2\eta\eta')$ under a numerical condition~(d). Here both degrees are $2g-2$ and both $h^1$ vanish, so (d) asks that $4g-4$ be at least $3g-3$, which is clear, and at least $4g+1-\min\{2c,\,c+\lfloor(g-1)/2\rfloor\}$, where $c$ is the Clifford index of $C$. In other words, $\min\{2c,\,c+\lfloor(g-1)/2\rfloor\}\ge5$. This holds when $g\ge7$ and $c\ge3$, as on a general curve of genus $g\ge7$; it fails in genus four, where $c\le1$. For $\eta'=\eta^{-1}$ and $g\ge7$ see also the proof of \cite[Proposition~5.5]{LO}, which uses a theorem of Butler \cite{Bu} that we have not read. We prove here only what Theorem~\ref{main} needs; \cite{Ga} treats pairs of different torsion bundles in every genus $g\ge4$.
+\end{remark}
+
+\section{Genus six and eight: two chain curves}\label{sec:chain}
+
+\subsection{The curves}
+Let $g\in\{6,8\}$ and let $w=(w_1,\dots,w_{2g})$ be a list of the numbers $0,\dots,2g-1$ in some order. Take a chain of projective lines $Y_1,\dots,Y_{2g-2}$, where $Y_m$ meets $Y_{m+1}$ in one point $c_m$ and there are no other intersections. Choose $2g$ further points, called \emph{marks} and labelled $0,\dots,2g-1$: the marks $w_1,w_2$ on $Y_1$, the mark $w_{m+1}$ on $Y_m$ for $2\le m\le 2g-3$, and the marks $w_{2g-1},w_{2g}$ on $Y_{2g-2}$. Finally glue the mark $i$ to the mark $i+g$ in a node, for $0\le i<g$. If no end component carries two marks $i$ and $i+g$, the result is a graph curve $X_w$ with $2g-2$ components and $(2g-3)+g=3g-3$ nodes, of genus $g$. Its isomorphism class depends only on $w$. We use
+\begin{align*}
+ w^{(6)}&=(6,1,4,10,3,5,11,2,0,9,7,8),\\
+ w^{(8)}&=(4,7,5,15,14,10,11,3,12,0,6,1,9,13,2,8),
+\end{align*}
+and write $X_6$, $X_8$ for the two curves; see Figure~\ref{fig}. Both words satisfy the condition on the end components, and on each of the two curves there are exactly two pairs of components that meet in two points. These words, and the vectors $p_0,p_1$ below, were found by a computer search. Nothing in the proofs depends on how they were found.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.6cm,y=.6cm,v/.style={circle,draw,fill=white,inner sep=1.3pt},lab/.style={font=\footnotesize}]
+ \foreach \m/\l in {1/{6,1},2/4,3/10,4/3,5/5,6/11,7/2,8/0,9/9,10/{7,8}}
+   {\node[v] (a\m) at (\m,0) {}; \node[lab] at (\m,-.55) {$\l$};}
+ \draw (a1)--(a2)--(a3)--(a4)--(a5)--(a6)--(a7)--(a8)--(a9)--(a10);
+ \foreach \s/\t in {1/8,1/10,7/10,4/9} \draw[black!55] (a\s) to[bend left=30] (a\t);
+ \foreach \s/\t in {2/3,5/6} \draw[black!55] (a\s) to[bend left=65] (a\t);
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[x=.56cm,y=.6cm,v/.style={circle,draw,fill=white,inner sep=1.3pt},lab/.style={font=\footnotesize}]
+ \foreach \m/\l in {1/{4,7},2/5,3/15,4/14,5/10,6/11,7/3,8/12,9/0,10/6,11/1,12/9,13/13,14/{2,8}}
+   {\node[v] (b\m) at (\m,0) {}; \node[lab] at (\m,-.55) {$\l$};}
+ \draw (b1)--(b2)--(b3)--(b4)--(b5)--(b6)--(b7)--(b8)--(b9)--(b10)--(b11)--(b12)--(b13)--(b14);
+ \foreach \s/\t in {9/14,5/14,1/8,2/13,4/10,1/3} \draw[black!55] (b\s) to[bend left=30] (b\t);
+ \foreach \s/\t in {11/12,6/7} \draw[black!55] (b\s) to[bend left=65] (b\t);
+\end{tikzpicture}
+\caption{The dual graphs of the chain curves of genus six (left) and eight (right). The vertices are the lines of the chain, in order, with their marks written below. The horizontal edges are the chain nodes, and the curved edges are the nodes joining the marks $i$ and $i+g$.}\label{fig}
+\end{figure}
+
+The twisted nodes are the $g$ nodes joining marks; for the node joining $i$ and $i+g$ the point $q^-$ is the mark $i$. The chain nodes $c_m$ connect all components; for $c_m$ we take $q^-$ on $Y_{m+1}$. We index the $3g-3$ nodes by sets $E$ of marks and list them in this order:
+\begin{equation}\label{nodes}
+ \{0\},\{1\},\dots,\{g-1\},\qquad \{w_1,w_2\},\ \{w_1,w_2,w_3\},\ \dots,\ \{w_1,\dots,w_{2g-2}\}.
+\end{equation}
+Here $\{i\}$ is the node joining $i$ and $i+g$, and $\{w_1,\dots,w_{m+1}\}$ is the chain node $c_m$.
+
+\begin{lemma}\label{residues}
+Let $z\ne1$. A section of $\om_XL_z$ on $X=X_w$ is determined by its residues $x_0,\dots,x_{g-2}$ at the marks $0,\dots,g-2$, which are arbitrary. Its residue at the point $q^-$ of the node $E$ is $\sum_{j=0}^{g-2}R_z(E)_j\,x_j$, where, with $[\,\cdot\,]$ equal to $1$ if the statement inside holds and to $0$ otherwise,
+\begin{equation}\label{R}
+ R_z(E)_j=[j\in E]-z\,[j+g\in E]-[g-1\in E]+z\,[2g-1\in E].
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{nodalcoh}(b), if $x_i$ is the residue at the mark $i<g$, the residue at the mark $i+g$ is $-zx_i$. Let $\lambda_m$ be the residue at the point of $Y_{m+1}$ on $c_m$; the residue at the point of $Y_m$ is $-\lambda_m$. Write $\rho(i)$ for the residue at the mark $i$. The equations for $Y_1$, for $Y_m$ with $2\le m\le2g-3$, and for $Y_{2g-2}$ are
+\[
+ \rho(w_1)+\rho(w_2)=\lambda_1,\qquad \lambda_{m-1}+\rho(w_{m+1})=\lambda_m,\qquad \lambda_{2g-3}+\rho(w_{2g-1})+\rho(w_{2g})=0 .
+\]
+So $\lambda_m$ is the sum of the residues at the marks $w_1,\dots,w_{m+1}$, and the last equation says that the sum over all marks, which is $(1-z)\sum_{i<g}x_i$, is zero. Hence $x_{g-1}=-\sum_{j\le g-2}x_j$, the remaining $x_j$ are free, and substituting gives \eqref{R} for both kinds of nodes.
+\end{proof}
+
+Fix $u,v\in\C^\times\setminus\{1\}$ and put $W=H^0(\om_XL_u)$, $M_1=H^0(\om_XL_v)$ and $M_2=H^0(\om_X^2L_{uv})$. Let $e_0,\dots,e_{g-2}$ be the basis of $W$ dual to the coordinates $x_j$ of Lemma~\ref{residues}, and $t_0,\dots,t_{g-2}$ the corresponding basis of $M_1$. By Lemma~\ref{nodalcoh}(c),(d), $M_2$ has one coordinate for each node $E$, and
+\begin{equation}\label{prod}
+   \tx{the coordinate of } e_it_j \tx{ at the node } E \tx{ is } R_u(E)_i\,R_v(E)_j .
+\end{equation}
+If $\zeta$ is a primitive $n$-th root of unity and $u=\zeta$, $v=\zeta^{k+1}$, then $\om_XL_u=A$, $\om_XL_v=BA$ and $\om_X^2L_{uv}=BA^2$ for $A=\om_XL_\zeta$ and $B=L_\zeta^k$, so the map $\delta_r$ of \eqref{middle}, formed with $W$, $M_1$, $M_2$, is $\delta_r^{(k)}$ for the pair $(X,L_\zeta)$.
+
+\subsection{A square projection}
+The next lemma is linear algebra. It is the reduction modulo the pencil $p_0,p_1$ of Section~\ref{sec:pencil}, written so that no assumption on common zeros of $p_0$ and $p_1$ is needed. Let $W$, $M_1$, $M_2$ be finite-dimensional vector spaces with a bilinear map $W\times M_1\to M_2$, written as a product, let $r\ge2$, and define $\delta_r\colon\bw^rW\otimes M_1\to\bw^{r-1}W\otimes M_2$ by the formula of Section~\ref{sec:conv}.
+
+\begin{lemma}\label{proj}
+Let $W=P\oplus V$ with $P$ of dimension $2$, spanned by $p_0,p_1$. Let $\varpi$ be the projection of $\bw^{r-1}W\otimes M_2$ onto its summand $\bw^{r-1}V\otimes M_2$ along the summands containing a factor from $P$, and let
+\[
+   D\colon\ \bigl(P\otimes\bw^{r-1}V\ \oplus\ \bw^{r}V\bigr)\otimes M_1\longrightarrow\bw^{r-1}V\otimes M_2
+\]
+be the restriction of $\varpi\circ\delta_r$, where $P\otimes\bw^{r-1}V$ stands for the subspace $P\wedge\bw^{r-1}V$ of $\bw^rW$. If $\nul D<\binom{\dim V}{r-1}$, then $\nul\delta_r\le\nul D$.
+\end{lemma}
+\begin{proof}
+Choose a basis $(e_i)$ of $V$, and for a set $J$ of indices let $e_J$ be the exterior product of the $e_j$ with $j\in J$, in increasing order of $j$. Then
+\[
+ \bw^rW=\Sigma_0\oplus\Sigma_1,\qquad \Sigma_0=p_0\wedge p_1\wedge\bw^{r-2}V,\qquad \Sigma_1=P\wedge\bw^{r-1}V\oplus\bw^rV .
+\]
+For $\abs I=r-2$ and $m\in M_1$,
+\begin{equation}\label{sigma0}
+ \delta_r(p_0\wedge p_1\wedge e_I\otimes m)=p_1\wedge e_I\otimes p_0m-p_0\wedge e_I\otimes p_1m+\sum_{i\in I}\pm\,p_0\wedge p_1\wedge e_{I\setminus\{i\}}\otimes e_im ,
+\end{equation}
+and every term contains a factor from $P$. So $\varpi\circ\delta_r$ vanishes on $\Sigma_0\otimes M_1$. Let $\xi\in\ker\delta_r$ and write $\xi=\xi_0+\xi_1$ with $\xi_i\in\Sigma_i\otimes M_1$. Then $0=\varpi\delta_r\xi=D\xi_1$. Thus $\xi\mapsto\xi_1$ maps $\ker\delta_r$ to $\ker D$, and its kernel is $\ker\delta_r\cap(\Sigma_0\otimes M_1)$.
+
+Next, for $\abs J=r-1$, $a\in\{0,1\}$ and $m\in M_1$ we have $D(p_a\wedge e_J\otimes m)=e_J\otimes p_am$, because the other terms of $\delta_r(p_a\wedge e_J\otimes m)$ contain the factor $p_a$. So the restriction of $D$ to $P\wedge\bw^{r-1}V\otimes M_1$ is the direct sum, over the $\binom{\dim V}{r-1}$ sets $J$, of copies of the map $\mu_P\colon P\otimes M_1\to M_2$, $p\otimes m\mapsto pm$. Hence $\nul D\ge\binom{\dim V}{r-1}\nul\mu_P$, and under our hypothesis $\mu_P$ is injective. In particular $m\mapsto p_0m$ is injective.
+
+Finally let $\xi_0=\sum_Ip_0\wedge p_1\wedge e_I\otimes m_I$ be in $\ker\delta_r$. The elements $p_1\wedge e_I$, $p_0\wedge e_I$ and $p_0\wedge p_1\wedge e_{I'}$ of $\bw^{r-1}W$ are linearly independent, so by \eqref{sigma0} the coefficient $p_0m_I$ of $p_1\wedge e_I$ in $\delta_r\xi_0$ is zero for each $I$. Hence all $m_I=0$. So $\xi\mapsto\xi_1$ is injective on $\ker\delta_r$, and $\nul\delta_r\le\nul D$.
+\end{proof}
+
+\subsection{The two determinants}
+Return to $X=X_g$ and to $W$, $M_1$, $M_2$ with the bases above, so $g=2r+2$ and $\dim W=2r+1$. Let $V$ be the span of $e_2,\dots,e_{g-2}$, of dimension $2r-1$, and let $P$ be spanned by the vectors $p_0,p_1$ with coordinates
+\begin{align*}
+ g=6:&\qquad p_0=(0,1,-1,-1,0),&p_1&=(1,0,-1,0,-1),\\
+ g=8:&\qquad p_0=(-1,0,0,0,1,0,0),&p_1&=(0,1,-1,-1,0,-1,1).
+\end{align*}
+In both cases the first two coordinates of $p_0,p_1$ form a matrix of determinant $-1$, so $W=P\oplus V$. The map $D$ of Lemma~\ref{proj} is then square, of size $3\binom{2r-1}{r-1}(2r+1)$, that is $45$ for $g=6$ and $210$ for $g=8$. We write $D_g$ for its matrix in the following bases. Subsets of $\{2,\dots,g-2\}$ of a given size are ordered lexicographically, as increasing sequences.
+\begin{itemize}
+\item Rows: pairs $(J,E)$ with $\abs J=r-1$ and $E$ a node, standing for the coordinate at $E$ of the coefficient of $e_J$. They are ordered by $J$ first and then by $E$ in the order \eqref{nodes}.
+\item Columns: first the triples $(J',a,j)$ with $\abs{J'}=r-1$, $a\in\{0,1\}$, $0\le j\le g-2$, standing for $p_a\wedge e_{J'}\otimes t_j$, in lexicographic order; then the pairs $(I,j)$ with $\abs I=r$, standing for $e_I\otimes t_j$, in lexicographic order. In both groups $j$ varies fastest.
+\end{itemize}
+By \eqref{prod} and the definition of $\delta_r$, the entries in the row $(J,E)$ are
+\begin{equation}\label{entries}
+ \begin{aligned}
+ (J',a,j)&\colon\quad [J=J']\,\Bigl(\sum_iR_u(E)_i\,(p_a)_i\Bigr)\,R_v(E)_j,\\
+ (I,j)&\colon\quad \sum_{\ell=1}^{r}(-1)^{\ell-1}\,[J=I\setminus\{i_\ell\}]\;R_u(E)_{i_\ell}\,R_v(E)_j,\qquad I=\{i_1<\dots<i_r\}.
+ \end{aligned}
+\end{equation}
+These are polynomials in $u$ and $v$ with integer coefficients, of degree at most $1$ in each variable.
+
+\begin{proposition}\label{dets}
+In $\Z[u,v]$,
+\begin{align}
+ \det D_6&=-u^6v^7(v-1)(u-v)^{10}(u-v^2),\label{det6}\\
+ \det D_8&=4u^{39}v^{44}(v-1)^6(u-v)^{36}.\label{det8}
+\end{align}
+\end{proposition}
+\begin{proof}
+This is an exact computer calculation, done twice for each determinant. The program \texttt{verify.py} builds the two matrices from \eqref{R} and \eqref{entries} in the stated order and computes their determinants by elimination over $\Z[u^{\pm1},v^{\pm1}]$, checking that every division is exact. By different methods and with separate code, \texttt{grid6.py} proves \eqref{det6} by interpolation, and \texttt{modular8.py} proves \eqref{det8} by computing modulo six primes with an explicit bound for the coefficients. Section~\ref{sec:verif} describes the programs and says what the reader has to trust.
+\end{proof}
+
+The factor $u-v^2$ has a meaning. In the notation after \eqref{prod}, $BL=L_v$ and $B=L_{v/u}$, so $u=v^2$ holds exactly when $B\cong(BL)^{-1}$. On smooth curves this is the case in which Section~\ref{sec:parity} finds a skew-symmetric middle map.
+
+\begin{proposition}\label{upper}
+Let $g=2r+2\in\{6,8\}$ and let $u,v\in\C^\times\setminus\{1\}$ with $u\ne v$. On $X_g$ the map $\delta_r\colon\bw^rW\otimes M_1\to\bw^{r-1}W\otimes M_2$ is injective, except when $g=6$ and $u=v^2$, where its kernel has dimension at most $1$.
+\end{proposition}
+\begin{proof}
+If $g=8$, or $g=6$ and $u\ne v^2$, then $\det D_g\ne0$ by Proposition~\ref{dets}, so $\nul D_g=0$ and $\delta_r$ is injective by Lemma~\ref{proj}. Let $g=6$ and $u=v^2$. Write $\det D_6=h\cdot(u-v^2)$ with $h\in\Z[u,v]$. The derivative of $\det D_6$ with respect to $u$, taken at the point $(v^2,v)$, is
+\[
+   h(v^2,v)=-v^{29}(v-1)^{11}\ne0 .
+\]
+The derivative of a determinant is the sum, over all entries, of the derivative of the entry times its cofactor. So some cofactor of $D_6$ is nonzero at $(v^2,v)$, the rank of $D_6$ there is at least $44$, and $\nul D_6=1<3=\binom31$. Lemma~\ref{proj} gives $\nul\delta_2\le1$.
+\end{proof}
+
+\begin{corollary}\label{general}
+Let $g=2r+2\in\{6,8\}$ and $n\ge3$. There is a nonempty Zariski open subset $U'_{g,n}$ of $M_g$ such that for every pair $(C,L)$ of level $n$ with $[C]\in U'_{g,n}$ and every $1\le k\le n-2$,
+\[
+   \dim K_{r,1}(C;L^k,\om_CL)\le\begin{cases}1&\tx{if }g=6\tx{ and }n=2k+1,\\0&\tx{otherwise.}\end{cases}
+\]
+\end{corollary}
+\begin{proof}
+Let $\zeta$ be a primitive $n$-th root of unity, $1\le k\le n-2$, and $u=\zeta$, $v=\zeta^{k+1}$. Then $u\ne1$, $v\ne1$ and $u\ne v$, and $u=v^2$ if and only if $\zeta^{2k+1}=1$, that is, $n=2k+1$ (Lemma~\ref{numerics}). Let $\epsilon_k$ be the right-hand side of the claim. By Proposition~\ref{upper}, the map $\delta_r^{(k)}$ of the pair $(X_g,L_\zeta)$ has rank at least $\binom{2r+1}{r}(2r+1)-\epsilon_k$. By Proposition~\ref{smoothing} the same holds for some pair of level $n$ on a smooth curve, and by Lemma~\ref{open} for all pairs of level $n$ over a nonempty open set $U_k\subset M_g$. Let $U'_{g,n}$ be the intersection of the $U_k$ and use \eqref{middle}.
+\end{proof}
+
+\begin{remark}\label{chartwo}
+The identities of Proposition~\ref{dets} hold over $\Z$, but Sections~\ref{sec:conv} and~\ref{sec:nodal} are written over $\C$, and we claim nothing for curves in characteristic $p$. In characteristic two the constant $4$ in \eqref{det8} vanishes, and the certificate fails: over the fields with $4$, $8$ and $16$ elements the map $\delta_3$ on $X_8$ has rank $243$ and not $245$ at every pair $u\ne v$ of elements different from $0$ and $1$ (program \texttt{checks.py}). This includes $v=u^{k+1}$ with $u$ of order $n\in\{3,5,7,15\}$ and every $1\le k\le n-2$. None of this concerns smooth curves in characteristic two. Compare \cite[Remark~4.7]{CEFS}, on characteristic two and trivial $L^{2k+1}$.
+\end{remark}
+
+\section{Reduction modulo a pencil}\label{sec:pencil}
+
+In this section $C$ is a smooth curve of genus $g\ge3$, and $L$, $B$ are line bundles of degree $0$ such that $L$, $B$ and $BL$ are not trivial. Put $A=\om_CL$, $W=H^0(C,A)$, $S=\Sym W$ and $M=\Gamma_C(B,A)$, with graded pieces $M_d=H^0(BA^d)$. Lemma~\ref{numerics} applies.
+
+\begin{lemma}\label{base}
+Let $g=2r+2\ge4$ and let $F$ be the base divisor of $\abs A$, of degree $f\ge0$. Then
+\[
+   \dim K_{r,1}(C;B,A)\ \ge\ \tbinom{2r-1}{r-1}\,f .
+\]
+\end{lemma}
+\begin{proof}
+The line bundle $A'=A(-F)$ is generated by $W=H^0(A')$. Let $G$ be the kernel of the evaluation map $W\otimes\cO_C\to A'$, a vector bundle of rank $2r$ and degree $f-(4r+2)$. The contraction $\bw^rW\otimes\cO_C\to\bw^{r-1}W\otimes A'$, defined by the formula of Section~\ref{sec:conv}, has kernel $\bw^rG$; this is seen locally, where $W\otimes\cO_C$ is the direct sum of $G$ and a trivial line bundle. Composing with the inclusion $A'\subset A$ and tensoring with $BA$ gives an exact sequence
+\[
+ 0\to\bw^rG\otimes BA\to\bw^rW\otimes BA\to\bw^{r-1}W\otimes BA^2,
+\]
+whose second map induces $\delta_r$ on global sections. As $H^0(B)=0$, \eqref{middle} gives $K_{r,1}(C;B,A)=H^0(\bw^rG\otimes BA)$; for $f=0$ this is the identification \cite[(20)]{CEFS}. The bundle $\bw^rG\otimes BA$ has rank $\binom{2r}r=2\binom{2r-1}{r-1}$ and degree $\binom{2r-1}{r-1}(f-4r-2)+\binom{2r}{r}(4r+2)$, so by the Riemann--Roch theorem
+\[
+ h^0(\bw^rG\otimes BA)\ \ge\ \chi(\bw^rG\otimes BA)=\tbinom{2r-1}{r-1}(f+4r+2)-2\tbinom{2r-1}{r-1}(2r+1)=\tbinom{2r-1}{r-1}f .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{pencil}
+Assume that $A$ is globally generated. Then there are $s_0,s_1\in W$ without common zeros, and for every such choice:
+\begin{enumerate}
+\item[(a)] $M$ is generated by $M_1\oplus M_2$ over $\C[s_0,s_1]$, hence finitely generated over $S$, and $s_0,s_1$ is a regular sequence on $M$.
+\item[(b)] The quotient $\Mb=M/(s_0,s_1)M$ is zero outside degrees $1$ and $2$; $\Mb_1=M_1$, and the connecting map of the sequence \eqref{pencilseq} below, for $d=2$, induces an isomorphism $\Mb_2\cong H^1(C,B)$. Both have dimension $g-1$.
+\item[(c)] Let $\overline W=W/\langle s_0,s_1\rangle$, of dimension $N=g-3$. Then $K_{i,j}(C;B,A)$ is isomorphic to the homology of the Koszul complex $\bw^\bullet\overline W\otimes\Mb$ of the $\Sym\overline W$-module $\Mb$ at $\bw^i\overline W\otimes\Mb_j$. Thus $b_{i,j}=0$ unless $0\le i\le N$ and $j\in\{1,2\}$; $b_{0,1}=b_{N,2}=g-1$; and for the maps
+\[
+   d_p\colon\bw^p\overline W\otimes\Mb_1\longrightarrow\bw^{p-1}\overline W\otimes\Mb_2\qquad(1\le p\le N)
+\]
+one has $b_{p,1}=\nul d_p$ and $b_{p-1,2}=\dim\operatorname{coker}d_p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take $s_0\ne0$ in $W$. For each of the finitely many zeros $x$ of $s_0$ the sections vanishing at $x$ form a proper subspace of $W$, and $W$ is not a finite union of proper subspaces; choose $s_1$ outside them. For every $d$ the sequence
+\begin{equation}\label{pencilseq}
+ 0\to BA^{d-2}\longrightarrow BA^{d-1}\oplus BA^{d-1}\longrightarrow BA^{d}\to0,\qquad h\mapsto(-s_1h,\,s_0h),\quad (a,b)\mapsto s_0a+s_1b,
+\end{equation}
+is exact, and gives the exact sequence
+\[
+ 0\to M_{d-2}\to M_{d-1}^{\oplus2}\to M_d\to H^1(BA^{d-2})\to H^1(BA^{d-1})^{\oplus2}.
+\]
+By Lemma~\ref{numerics}, $M_d=0$ for $d\le0$ and $H^1(BA^{d})=0$ for $d\ge1$. So $M_d=s_0M_{d-1}+s_1M_{d-1}$ for $d\ge3$, which gives the first part of (a) and $\Mb_d=0$ for $d\ge3$. For $d=2$ we get $0\to M_1^{\oplus2}\to M_2\to H^1(B)\to0$, which gives (b). The section $s_0$ is not a zero divisor on $M$ since $C$ is irreducible. If $s_1m=s_0m'$ with $m,m'\in M_{d-1}$, then $(-m',m)$ lies in the kernel of $M_{d-1}^{\oplus2}\to M_d$, so $m=s_0h$ with $h\in M_{d-2}$. So $s_1$ is not a zero divisor on $M/s_0M$.
+
+(c) The Koszul complex of $s_0,s_1$ on $S$ resolves $\overline S=S/(s_0,s_1)=\Sym\overline W$, and tensored with $M$ it is exact in positive degrees by (a). So $\Tor^S_q(M,\overline S)=0$ for $q>0$, and tensoring a minimal free resolution of $M$ over $S$ with $\overline S$ gives a minimal free resolution of $\Mb$ over $\overline S$. Hence $\Tor^S_i(M,\C)\cong\Tor^{\overline S}_i(\Mb,\C)$ as graded spaces, and the latter is computed by the Koszul complex of $\overline W$ on $\Mb$. The rest is a restatement, using $\Mb_j=0$ for $j\ne1,2$, $\bw^{N+1}\overline W=0$ and (b).
+\end{proof}
+
+\section{The parity obstruction on every curve of genus six}\label{sec:parity}
+
+\begin{proof}[Proof of Proposition~\ref{parity}]
+Put $B=L^k$ and $A=\om_CL$. Then $L$ is not trivial, and $BL=L^{k+1}\cong B^{-1}$ is not trivial, so Section~\ref{sec:pencil} applies with $r=2$. If the base divisor of $\abs A$ has degree $f\ge1$, Lemma~\ref{base} gives $\dim K_{2,1}(C;B,A)\ge3f$. Assume from now on that $A$ is globally generated, and use the notation of Lemma~\ref{pencil}; here $\dim\overline W=3$ and $\dim\Mb_1=\dim\Mb_2=5$.
+
+\emph{A symmetric pairing.} Fix an isomorphism $\phi\colon B^2A\to\om_C$; it exists because $B^2A=\om_CL^{2k+1}$. Let $\partial\colon M_2\to H^1(B)$ and $\partial'\colon H^0(B^2A^3)\to H^1(B^2A)$ be the connecting maps of the sequence \eqref{pencilseq} for $d=2$ and of the same sequence tensored with $BA$. For $y\in M_1=H^0(BA)$, multiplication by $y$ maps the first sequence to the second, so
+\begin{equation}\label{natural}
+   y\cdot\partial(\sigma)=\partial'(\sigma y)\quad\tx{in }H^1(B^2A)\qquad(\sigma\in M_2).
+\end{equation}
+Define $\psi\colon M_2\times M_1\to\C$ by $\psi(\sigma,y)=\tr\phi\bigl(y\cdot\partial(\sigma)\bigr)$, where $\tr\colon H^1(\om_C)\to\C$ is the trace. By Lemma~\ref{pencil}(b) the map $\partial$ induces an isomorphism $\Mb_2\cong H^1(B)$; the map $y\mapsto\phi\circ(y\,\cdot)$ is an isomorphism from $M_1$ to $\Hom(B,\om_C)=H^0(\om_CB^{-1})$; and Serre duality is a perfect pairing between $H^1(B)$ and $H^0(\om_CB^{-1})$. So $\psi$ induces a perfect pairing between $\Mb_2$ and $\Mb_1$. For $w\in W$ and $x,y\in M_1$, by \eqref{natural},
+\[
+   \psi(wx,y)=\tr\phi\bigl(\partial'(wxy)\bigr),
+\]
+which is symmetric in $x$ and $y$.
+
+\emph{A skew-symmetric matrix.} Choose a basis of $\Mb_1$ and the dual basis of $\Mb_2$ with respect to $\psi$. For $w\in\overline W$ let $T_w$ be the matrix of multiplication by $w$ from $\Mb_1$ to $\Mb_2$; it is the matrix of the form $(x,y)\mapsto\psi(wx,y)$, hence symmetric. Let $e_1,e_2,e_3$ be a basis of $\overline W$ and $T_i=T_{e_i}$. In the bases $e_2\wedge e_3$, $e_3\wedge e_1$, $e_1\wedge e_2$ of $\bw^2\overline W$ and $e_1,e_2,e_3$ of $\overline W$, the map $d_2(w\wedge w'\otimes x)=w'\otimes wx-w\otimes w'x$ has the block matrix
+\[
+  \begin{pmatrix}0&T_3&-T_2\\-T_3&0&T_1\\T_2&-T_1&0\end{pmatrix}.
+\]
+It is skew-symmetric of size $15$, so its determinant is zero. By Lemma~\ref{pencil}(c), $\dim K_{2,1}(C;B,A)=\nul d_2\ge1$.
+\end{proof}
+
+\begin{remark}\label{basepoints}
+Base points do occur. The bundle $\om_CL$ fails to be globally generated if and only if $L\cong\cO_C(a-a')$ for two distinct points $a,a'$ \cite[Lemma~2.1]{LO}. For example, on the smooth projective curve $C$ with equation $y^3=x\prod_{i=1}^6(x-\lambda_i)$, with distinct nonzero $\lambda_i$, the map $x\colon C\to\PP^1$ is totally ramified over $0$, $\infty$ and the $\lambda_i$. So $C$ has genus $6$, the function $x$ has divisor $3(a_0-a_\infty)$, and $L=\cO_C(a_0-a_\infty)$ has order $3$. Proposition~\ref{parity} with $k=1$ gives $\dim K_{2,1}(C;L,\om_CL)\ge3$. Here $\Gamma_C(B,A)$ is not finitely generated over $S$: products of sections of $A$ with $M_{d-1}$ vanish at the base point, and for $d\ge2$ some sections in $M_d$ do not.
+\end{remark}
+
+\section{The Betti tables}\label{sec:betti}
+
+\begin{lemma}\label{prop}
+Let $U$ be a vector space of dimension $N$ and $\Mb=\Mb_1\oplus\Mb_2$ a graded module over $\Sym U$, of finite dimension, concentrated in degrees $1$ and $2$. Let $d_p\colon\bw^pU\otimes\Mb_1\to\bw^{p-1}U\otimes\Mb_2$ be the Koszul maps, $1\le p\le N$.
+\begin{enumerate}
+\item[(a)] If $\nul d_p\le p$ for some $p<N$, then $d_q$ is injective for all $q>p$.
+\item[(b)] If $\dim\operatorname{coker}d_p\le N-p+1$ for some $p>1$, then $d_q$ is surjective for all $q<p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $(e_a)$ be a basis of $U$ with dual basis $(e_a^*)$, and for $\lambda\in U^*$ let $\iota_\lambda\colon\bw^qU\to\bw^{q-1}U$ be the contraction. Then $d_q=\sum_a\iota_{e_a^*}\otimes(e_a\,\cdot)$, and since contractions anticommute, $d_p\circ(\iota_\lambda\otimes1)=-(\iota_\lambda\otimes1)\circ d_{p+1}$. Suppose $0\ne\xi\in\ker d_{p+1}$. Then $\lambda\mapsto(\iota_\lambda\otimes1)\xi$ is a linear map $\Psi\colon U^*\to\ker d_p$. Let $U'\subset U$ be the subspace annihilated by $\ker\Psi$, so $\dim U'=\rank\Psi$. Choose the basis so that $e_1,\dots,e_s$ span $U'$; then $e_{s+1}^*,\dots,e_N^*$ span $\ker\Psi$. Write $\xi=\sum_Ie_I\otimes x_I$. For $a>s$ and $a\in I$, the coefficient of $e_{I\setminus\{a\}}$ in $(\iota_{e_a^*}\otimes1)\xi=0$ is $\pm x_I$. So $x_I=0$ unless $I\subset\{1,\dots,s\}$, that is, $\xi\in\bw^{p+1}U'\otimes\Mb_1$. As $\xi\ne0$, this forces $\dim U'\ge p+1$, hence $\nul d_p\ge\rank\Psi\ge p+1$. This proves the case $q=p+1$, and then $\nul d_{p+1}=0\le p+1$ gives the rest by induction.
+
+(b) Let $\Mb^\vee$ be the module with $\Mb^\vee_1=\Mb_2^*$, $\Mb^\vee_2=\Mb_1^*$ and the transposed multiplication, and fix a nonzero $\upsilon\in(\bw^NU)^*$. The pairing $(\gamma,\alpha)\mapsto\upsilon(\gamma\wedge\alpha)$ identifies $\bw^{N-q}U$ with $(\bw^{q}U)^*$. For $\gamma\in\bw^{N-p+1}U$ and $\alpha\in\bw^pU$ we have $\gamma\wedge\alpha=0$, and applying the antiderivation $\iota_\lambda$ gives $\upsilon(\gamma\wedge\iota_\lambda\alpha)=(-1)^{N-p}\upsilon(\iota_\lambda\gamma\wedge\alpha)$. With $d_p=\sum_a\iota_{e_a^*}\otimes(e_a\,\cdot)$ it follows that the transpose of $d_p$ is, up to the sign $(-1)^{N-p}$, the Koszul map $d^\vee_{N-p+1}$ of $\Mb^\vee$. So $\dim\operatorname{coker}d_p=\nul d^\vee_{N-p+1}$, and (b) is (a) for $\Mb^\vee$.
+\end{proof}
+
+\begin{proposition}\label{table}
+Let $C$ be a smooth curve of genus $g=2r+2\ge4$ and let $L$, $B$ be line bundles of degree $0$ such that $L$, $B$ and $BL$ are not trivial. Put $A=\om_CL$ and $b=\dim K_{r,1}(C;B,A)$. Assume that $b=0$, or that $g\ge6$ and $b\le r$. Then $A$ is globally generated, $\Gamma_C(B,A)$ is finitely generated over $\Sym H^0(A)$, $b_{r,1}=b_{r-1,2}=b$, and the other Betti numbers are as in Theorem~\ref{main}(c).
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{base}, if $A$ had a base point then $b\ge\binom{2r-1}{r-1}$. This number is $1$ for $r=1$ and larger than $r$ for $r\ge2$, so $A$ is globally generated and Lemma~\ref{pencil} applies, with $N=2r-1$. The middle map $d_r$ is square, because $\binom{2r-1}{r}=\binom{2r-1}{r-1}$ and $\dim\Mb_1=\dim\Mb_2$. So $\nul d_r=\dim\operatorname{coker}d_r=b$, that is, $b_{r,1}=b_{r-1,2}=b$. Since $b\le r=N-r+1$, Lemma~\ref{prop} shows that $d_q$ is injective for $q>r$ and surjective for $q<r$ (for $r=1$ there is no such $q$). Hence $b_{i,1}=0$ for $i>r$ and $b_{i,2}=0$ for $i<r-1$, while for $1\le i<r$
+\[
+  b_{i,1}=\nul d_i=(g-1)\bigl[\tbinom Ni-\tbinom N{i-1}\bigr],
+\]
+and for $r\le i<N$ we get $b_{i,2}=\dim\operatorname{coker}d_{i+1}=(g-1)\bigl[\binom Ni-\binom N{i+1}\bigr]$. The values $b_{0,1}=b_{N,2}=g-1$ fit the same formulas.
+\end{proof}
+
+When $b=0$, the equivalence of the natural resolution with the middle vanishing is \cite[Lemma~2.2]{CEFS}, for $B$ and for $(BL)^{-1}$ together. The argument above also covers $b=1$ and does not assume that $A$ is globally generated.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $g=4$ let $U_{4,n}$ be as in Proposition~\ref{four}, and for $g=6,8$ let $U_{g,n}=U'_{g,n}$ be as in Corollary~\ref{general}. Let $[C]\in U_{g,n}$, let $L$ have exact order $n$ on $C$ and let $1\le k\le n-2$. By Lemma~\ref{numerics} the bundles $L$, $B=L^k$ and $BL$ are not trivial. Put $b=\dim K_{r,1}(C;B,A)$. If $g=4$ or $g=8$, or $g=6$ and $n\ne2k+1$, then $b=0$. If $g=6$ and $n=2k+1$, then $b\le1$ by Corollary~\ref{general} and $b\ge1$ by Proposition~\ref{parity}, so $b=1\le r$. In all cases Proposition~\ref{table} gives (a), (b) and (c). The $i$-th term of the resolution consists of $b_{i,1}$ copies of $S(-i-1)$ and $b_{i,2}$ copies of $S(-i-2)$; for $b=0$ only one kind occurs for each $i$, and for $b=1$ the extra summands are one copy of $S(-3)$ in each of the homological degrees $1$ and $2$.
+\end{proof}
+
+\section{Verification}\label{sec:verif}
+
+Proposition~\ref{dets} is a computer calculation. All other proofs are written out above; no program checks them, and no proof assistant was used. Five programs accompany the paper, with their output from runs on 22~December 2026.
+
+\subsection*{Elimination: both determinants}
+\texttt{verify.py} uses only the Python standard library. It builds $D_6$ and $D_8$ from \eqref{R} and \eqref{entries} in the order of Section~\ref{sec:chain}, with polynomials stored as maps from exponent pairs to integers. For $D_6$ it performs fraction-free elimination: after choosing a pivot $\pi$ in row $s$ and column $t$, every other entry $a_{ij}$ is replaced by $(\pi a_{ij}-a_{it}a_{sj})/\pi'$, where $\pi'$ is the previous pivot, and the program checks that each division is exact. The result, with the sign of the permutations, is compared with the $34$ coefficients of \eqref{det6}. For $D_8$ it first eliminates $191$ rows and columns with pivots $\pm u^iv^j$ and removes factors $v-1$ and $u-v$ common to a row or a column, then treats the remaining $19\times19$ matrix in the same way, and compares the product with the $259$ coefficients of \eqref{det8}.
+
+\subsection*{Second proofs}
+Both sides of \eqref{det6} have degree at most $45$ in each variable, by \eqref{entries}. \texttt{grid6.py} finds them equal at the $46^2$ integer points with $-22\le u,v\le23$, using integer determinants from the library FLINT. This proves \eqref{det6} again.
+
+For \eqref{det8}, \texttt{modular8.py} builds $D_8$ from \eqref{R} and \eqref{entries} with new code. The degree of $\det D_8$ in $v$ is at most $110$, since $v$ does not occur in the other $100$ rows. For a prime $p$ and each of $111$ residues $b$, the program computes $\det D_8(u,b)$ modulo $p$ as a polynomial in $u$, by means of a characteristic polynomial, and finds it equal to the right-hand side of \eqref{det8}. So \eqref{det8} holds modulo $p$. A coefficient of a polynomial is at most its maximum on the torus $\abs u=\abs v=1$, and there Hadamard's inequality bounds $\det D_8$ by the product of the lengths of its rows. So the coefficients of the difference of the two sides of \eqref{det8} are less than $2^{377}$. The product of the six primes used exceeds this bound, so \eqref{det8} holds over $\Z$.
+
+To accept Proposition~\ref{dets} a reader has to trust either \texttt{verify.py}, about $230$ lines, and the integer arithmetic of Python, or \texttt{grid6.py} and \texttt{modular8.py}, about $200$ lines together, and the linear algebra of FLINT.
+
+\subsection*{Cross-checks, not part of the proof}
+\texttt{torsion\_independent.py} was written separately, from the formulas of this paper and not from \texttt{verify.py}. It confirms \eqref{det6} at $40$ and \eqref{det8} at $12$ random points modulo $2^{61}-1$, and computes the nullity of the full map $\delta_r$ over a prime field containing a primitive $n$-th root of unity $u$, with $v=u^{k+1}$: it is $1$ when $g=6$ and $n=2k+1$, and $0$ otherwise, for all $741$ pairs $(n,k)$ with $n\le40$ in genus six and for the $92$ pairs with $n\le12$, $n=17$ or $n=24$ in genus eight. \texttt{checks.py} recomputes the sections of $\om_XL_z$ on the three graph curves from the residue equations of Lemma~\ref{nodalcoh}(b), and confirms the graph data, formula \eqref{R}, the rank $9$ in Proposition~\ref{four} and the nullity of $\delta_r$ at sample points, and the ranks quoted in Remark~\ref{chartwo}.
+
+\section*{Use of AI}
+The examples, proofs, programs and text were produced with substantial assistance from AI systems. All checks so far were made by AI systems. No person has checked the mathematics.
+
+\begin{thebibliography}{99}\small
+\bibitem{BV} I.~Bauer and A.~Verra, \emph{The rationality of the moduli space of genus-4 curves endowed with an order-3 subgroup of their Jacobian}, Michigan Math.\ J.\ 59 (2010), 483--504; \href{https://arxiv.org/abs/0808.1318}{arXiv:0808.1318}.
+\bibitem{BE} D.~Bayer and D.~Eisenbud, \emph{Graph curves}, with an appendix by S.~W.~Park, Adv.\ Math.\ 86 (1991), 1--40.
+\bibitem{BF} R.~Biggers and M.~Fried, \emph{Irreducibility of moduli spaces of cyclic unramified covers of genus $g$ curves}, Trans.\ Amer.\ Math.\ Soc.\ 295 (1986), 59--70.
+\bibitem{BNOS} P.~Bor\'owka, J.~C.~Naranjo, A.~Ortega and A.~Shatsila, \emph{Finiteness and injectivity of Prym maps for cyclic coverings}, \href{https://arxiv.org/abs/2510.01330}{arXiv:2510.01330v3}, 2026.
+\bibitem{Br} G.~Bruns, \emph{Twists of Mukai bundles and the geometry of the level $3$ modular variety over $\overline{\mathcal M}_8$}, Trans.\ Amer.\ Math.\ Soc.\ 370 (2018), 8359--8376; \href{https://arxiv.org/abs/1606.07038}{arXiv:1606.07038v2} (numbering used here).
+\bibitem{BRSV} G.~Burnham, Z.~Rosen, J.~Sidman and P.~Vermeire, \emph{Line arrangements modeling curves of high degree: equations, syzygies and secants}, in: Recent advances in algebraic geometry, Cambridge Univ.\ Press, 2015, 52--70; \href{https://arxiv.org/abs/1201.5010}{arXiv:1201.5010}.
+\bibitem{Bu} D.~C.~Butler, \emph{Global sections and tensor products of line bundles over a curve}, Math.\ Z.\ 231 (1999), 397--407.
+\bibitem{CEFS} A.~Chiodo, D.~Eisenbud, G.~Farkas and F.-O.~Schreyer, \emph{Syzygies of torsion bundles and the geometry of the level $\ell$ modular variety over $\overline{\mathcal M}_{\mbox{\normalsize$\scriptstyle g$}}$}, Invent.\ Math.\ 194 (2013), 73--118; \href{https://arxiv.org/abs/1205.0661}{arXiv:1205.0661}. Numbers of statements refer to arXiv version~4.
+\bibitem{CF} A.~Chiodo and G.~Farkas, \emph{Singularities of the moduli space of level curves}, J.\ Eur.\ Math.\ Soc.\ 19 (2017), 603--658.
+\bibitem{CoF} E.~Colombo and P.~Frediani, \emph{On the Koszul cohomology of canonical and Prym-canonical binary curves}, Bull.\ London Math.\ Soc.\ 45 (2013), 1031--1040; \href{https://arxiv.org/abs/1207.3230}{arXiv:1207.3230}.
+\bibitem{DM} P.~Deligne and D.~Mumford, \emph{The irreducibility of the space of curves of given genus}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ 36 (1969), 75--109.
+\bibitem{F} C.~Faber, \emph{Prym varieties of triple cyclic covers}, Math.\ Z.\ 199 (1988), 61--79.
+\bibitem{GV} A.~Garbagnati and A.~Verra, \emph{Views on level $\ell$ curves, K3 surfaces and Fano threefolds}, Boll.\ Unione Mat.\ Ital.\ 15 (2022), 191--214; \href{https://arxiv.org/abs/2108.12215}{arXiv:2108.12215}.
+\bibitem{Ga} E.~Garthoffner, \emph{Multiplying sections of two torsion twists of the canonical bundle}, companion paper (preprint), HopperLabs, December 2026.
+\bibitem{Gb} E.~Garthoffner, \emph{When is an abelian cover of a curve finitely determined by its Prym variety?}, companion paper (preprint), HopperLabs, December 2026.
+\bibitem{G} M.~Green, \emph{Koszul cohomology and the geometry of projective varieties}, J.\ Differential Geom.\ 19 (1984), 125--171.
+\bibitem{LO} H.~Lange and A.~Ortega, \emph{Prym varieties of cyclic coverings}, Geom.\ Dedicata 150 (2011), 391--403; \href{https://arxiv.org/abs/0805.1020}{arXiv:0805.1020}. Numbers of statements refer to the arXiv version.
+\bibitem{NOPS} J.~C.~Naranjo, A.~Ortega, G.~P.~Pirola and I.~Spelta, \emph{Families of simple Jacobians with many automorphisms}, Algebr.\ Geom.\ 12 (2025), 869--887; \href{https://arxiv.org/abs/2411.10134}{arXiv:2411.10134v1}. Numbers of statements refer to the arXiv version, whose title is \emph{Simplicity of some Jacobians with many automorphisms}.
+\bibitem{P} G.~Pareschi, \emph{Gaussian maps and multiplication maps on certain projective varieties}, Compositio Math.\ 98 (1995), 219--268.
+\bibitem{PW} S.~Payne and T.~Willwacher, \emph{The Prym--Green conjecture in even genera up to 30}, \href{https://arxiv.org/abs/2610.05646}{arXiv:2610.05646}, 2026.
+\bibitem{Sh} A.~Shatsila, \emph{On the Prym map of degree $4$ cyclic covers of hyperelliptic curves}, \href{https://arxiv.org/abs/2508.20838}{arXiv:2508.20838v2}, 2026.
+\enlargethispage{3\baselineskip}
+\bibitem{St} The Stacks project authors, \emph{The Stacks project}, \href{https://stacks.math.columbia.edu}{stacks.math.columbia.edu}, 2026. Statements are cited by their permanent tags.
+\bibitem{Tr} H.~L.~Truong, \emph{On the Prym--Green conjecture in genus 16}, \href{https://arxiv.org/abs/2612.22283}{arXiv:2612.22283}, 2026.
+\end{thebibliography}
+\end{document}
