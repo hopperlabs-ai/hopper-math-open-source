@@ -22,6 +22,8 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-23 · Explanations in plain words, with a figure: X40.** [New editions](releases/2026-12-23/v16/). No statement or proof changed.
+
 **2026-12-23 · New paper, first edition: X57.** [Lagrangian surfaces in the theta divisor of an abelian fourfold with an automorphism of order four](releases/2026-12-23/v15/x57/).
 
 **2026-12-23 · New paper, first edition: X56.** [The degrees of local invariants that detect an irreducibly balanced qubit state](releases/2026-12-23/v14/x56/).

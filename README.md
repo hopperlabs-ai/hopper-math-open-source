@@ -10,7 +10,7 @@
 - **[A threefold analogue of Schoen surfaces](releases/2026-12-23/v6/x37/paper.pdf)** (X37)
 - **[When is an abelian cover of a curve finitely determined by its Prym variety?](releases/2026-12-23/v6/x38/paper.pdf)** (X38)
 - **[Vector bundles on abelian varieties that pass the weak semiregularity test and do not deform](releases/2026-12-23/v3/x39/paper.pdf)** (X39)
-- **[Inversion on an abelian variety and the Barnes-Wall lattice](releases/2026-12-23/v1/x40/paper.pdf)** (X40)
+- **[Inversion on an abelian variety and the Barnes-Wall lattice](releases/2026-12-23/v16/x40/paper.pdf)** (X40)
 - **[Multiplying sections of two torsion twists of the canonical bundle](releases/2026-12-23/v6/x41/paper.pdf)** (X41)
 - **[Klein covers of genus four curves and the ramification of the Prym map in genus seven](releases/2026-12-23/v1/x42/paper.pdf)** (X42)
 - **[Secant objects on abelian fourfolds and the limits of inversion symmetry](releases/2026-12-23/v3/x43/paper.pdf)** (X43)
