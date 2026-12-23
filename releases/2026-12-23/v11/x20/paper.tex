@@ -1,0 +1,1174 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-19.md for review status.
+\newcommand{\ArticleTitle}{Grid constructions for prescribed counting periods}
+\newcommand{\RunningTitle}{Binary grids}
+\newcommand{\SeriesLabel}{HOPPER  /  X20}
+\newcommand{\ArticleAbstract}{An ordered list of subset sums on bounded nonnegative variables can be encoded by a binary rectangular grid. We give an integral affine correspondence at every dilation, track the number of live variables needed by the layout, and examine which periods follow from the construction. The denominator, first feasible dilation and least counting period require separate arguments.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad Research draft of 21 December 2026}\par
+ \vspace{2pt}
+ \noindent{\sffamily\small\color{Dim}This paper was written with the help of AI systems.}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{A grid with one moving count per category}
+\label{sec:categories}
+
+A binary record assigns a bit to each site of a rectangular grid.
+A table gives a nonnegative mass to each record. The report gives
+the four joint masses for each horizontal or vertical pair of neighbours.
+We call the set of real tables with report \(b\) its fibre \(\mathcal F(b)\).
+We count tables with integer masses, so permuting the individual records
+has no effect on the count.
+
+Consider the bounded system
+\begin{equation}\label{eq:subset}
+ P=\left\{x\in\mathbb R^m:
+  0\le x_i\le c_i,\quad
+  \sum_{i\in I_j}x_i=b_j\quad(1\le j\le r)\right\}.
+\end{equation}
+Here \(m\ge1\), \(c_i,b_j\) are nonnegative integers and each \(I_j\)
+is a subset of \(\{1,\ldots,m\}\). Assume \(b_j\le\sum_{i\in I_j}c_i\).
+With this order of the equations, declare a variable live from its
+first occurrence through its last, including both ends. Write \(w\)
+for the maximum number live at any equation, increased to one if
+necessary. Variables with no occurrences will get a separate introduction
+each, reusing the same space.
+
+\begin{theorem}\label{th:grid}
+There is a primitive integral report \(v\) on the full
+\((2w+3)\)-by-\(2(m+r)\) grid with total \(2\sum_i c_i+1\).
+For every positive integer \(k\), there are mutually inverse integral
+affine maps
+\[
+                         kP\ \longleftrightarrow\ \mathcal F(kv).
+\]
+The maps, including the scale \(k\) as a coordinate, are integral
+linear. Thus they also give a graded additive bijection on the integer
+points, taking the homogenized point \((0,0)\) to the zero table at
+scale zero, including for an empty polytope.
+Only \(2m+2\) records need ever occur. The grid layout depends only
+on the ordered subsets. It can be constructed even if \(P\) is empty.
+\end{theorem}
+
+Primitive means that the entries have no common factor greater than
+one. The group generated by record reports contains \(v\), as we
+verify below. When \(P\) is nonempty, \(v\) lies in the report cone.
+This combination allows the first attainable scale to be large even
+when there is no divisibility obstruction in the ambient group.
+
+For line sums of three-way tables, universality of this kind is due
+to De Loera and Onn. By \cite[Theorem~1.1]{DLOslim}, every rational
+polytope \(\{y\ge0:Ay=b\}\) is the image of a polytope of
+\(r\times c\times3\) tables with prescribed line sums under a
+projection forgetting coordinates, which is a bijection of the two
+polytopes and of their integer points. See \cite{DLOcomplexity} for
+the complexity of such tables and \cite{DLOmarkov} for the
+consequences for entry ranges and Markov bases. Here the margins are
+those of neighbouring pairs on a binary grid, and we follow the height
+and width of the grid. We claim no priority for the principle.
+
+\subsection{A partition and one unobserved bit per category}
+
+Write \(C=\sum_i c_i\). First picture a partition of a population of
+mass \(2C+1\) into categories \(X_1,\ldots,X_m\) of masses
+\(c_1,\ldots,c_m\), and a remainder of mass \(C+1\). We use the same
+letters for the indicator bits of the categories. There is a further
+bit \(T\) with mass \(C\). The free quantities are the masses \(x_i\)
+at \(TX_i=1\). In the remainder there must be mass \(C-\sum_i x_i\)
+at \(T=1\) and \(1+\sum_i x_i\) at \(T=0\). Both are automatically
+nonnegative.
+
+The grid will compute the indicator \(Y_j=\sum_{i\in I_j}X_i\)
+for each equation, observing its joint mass with \(T\).
+Every site except the top line will depend only on the category.
+This is important because the report includes \emph{all} grid edges.
+Any two functions of the category have a known joint distribution,
+including two wires that pass by one another unintentionally.
+
+The following elementary rule will be used repeatedly. A connected
+patch of copies can be made equal by zero counts for unequal bits on a
+spanning tree. Likewise zero singletons force zero sites. If three
+patches \(A,B,D\) have pairwise contacts then the sum over the table of
+\((A+B-D)^2\) is fixed by the report. A zero sum forces \(D=A+B\)
+on every positive-mass record, hence also disjointness of \(A,B\).
+These rules apply without change to fractional tables and at every
+positive dilation.
+
+\subsection{An explicit layout with shared rows}
+
+Reserve the top row for \(T\) and the bottom row for a running
+partition. Between them use \(w\) horizontal lanes, each a single
+row, alternating with \(w+1\) rows carrying vertical signals. Each
+event occupies two columns across the full height. Take one event per
+variable introduction and one per equation. Introduce unused variables
+first, releasing each lane immediately after its introduction. Then
+introduce each other variable just before its first equation. Put a new
+variable in a free lane, retaining that lane through its last equation.
+End the lane there, with no extra event. This is possible by the
+definition of \(w\).
+
+At the bottom use these two patterns, with the first displayed row
+the lowest of the vertical signal rows.
+\[
+ \begin{array}{c@{\qquad\qquad}c}
+ \text{Introduce }X_i & \text{Read an equation}\\[2pt]
+ \begin{matrix} X_i&X_i\\P&P'\end{matrix}
+ &
+ \begin{matrix}0&0\\P&P\end{matrix}
+ \end{array}
+\]
+The old prefix \(P\) is copied from the right end of the preceding
+bottom pair, with \(P=0\) initially. At an introduction the three
+patches have pairwise contacts. Force \(P'=P+X_i\).
+Consequently each record belongs to at most one introduced category.
+At an equation the northward input starts at zero.
+
+In the two columns of an event both copies of a vertical signal
+are equal. The outgoing signal row of one lane is also the incoming
+signal row of the lane immediately above it. Write \(B\) for the
+incoming bit from below and \(S\) for the outgoing bit above.
+The right site of the lane itself carries its category east.
+Use the following four patterns.
+\begin{equation}\label{eq:tile}
+ \begin{array}{cccc}
+ \text{Empty}&\text{Introduce}&\text{Pass}&\text{Include}\\[2pt]
+ \begin{matrix}B&B\\ B&0\\ B&B\end{matrix}&
+ \begin{matrix}0&0\\ 0&B\\ B&B\end{matrix}&
+ \begin{matrix}B&B\\ D&E\\ B&B\end{matrix}&
+ \begin{matrix}D&D\\ D&E\\ B&B\end{matrix}
+ \end{array}
+\end{equation}
+Equality between disconnected occurrences of a letter in this diagram
+must be proved. In the first two patterns every displayed copy of \(B\)
+is connected. In the last two, let \(A\) be the preceding event's right
+site in the same lane. The intended values are \(D=A+B,\ E=A\).
+In the pass pattern \(S=B\), and in the include pattern \(S=D\).
+There is no incoming horizontal signal to preserve in either of
+the first two patterns.
+
+At an introduction, use the second pattern in the assigned lane and
+pass in every other occupied lane. At an equation include precisely
+the lanes of \(I_j\) and pass in the other occupied lanes. In both
+situations use the first pattern in all remaining lanes.
+
+\begin{lemma}\label{le:induction}
+Every table with the prescribed margins has on each supported record
+the signals in~\eqref{eq:tile}, with the indicated meanings.
+\end{lemma}
+\begin{proof}
+First recover the partition along the bottom row. Process events
+from left to right, and lanes within an event from bottom to top.
+In the last two patterns \(A\) and \(B\) are already known to be
+disjoint. Indeed \(A\) is the category assigned to this lane.
+The south input is a new category, zero, or the union of the
+categories already selected strictly below. None is this category.
+
+The left site \(D\) contacts both \(A\) and \(B\). Their inclusion
+in \(D\) is forced by zero counts for the two violations. The
+prescribed mass of \(D\) is the sum of their masses. Since they
+are disjoint, there can be no positive mass on an extra record
+of \(D\), so \(D=A+B\). This step saves a column. It does not
+require \(A\) to touch \(B\).
+
+The three patches \(D,E,B\) have all pair contacts, so the square
+rule forces \(D=E+B\), and hence \(E=A\). In the pass pattern
+the triangle \(D,E,S\) gives \(D=E+S\), forcing \(S=B\).
+In the include pattern a direct contact gives \(S=D\).
+The first two patterns are immediate from connected copies and
+zero sites. The induction gives a top output of zero at an
+introduction and \(Y_j\) at an equation. Thus the only nonconstant
+bits touching \(T\) from below are the copies of these outputs.
+\end{proof}
+
+\subsection{The correspondence}
+
+Construct \(v\) by taking every lower adjacency from the known
+category masses, and imposing equality along the top with singleton
+\(C\). At each contact with \(Y_j\), set the joint one count to \(b_j\).
+The input bounds make all four entries nonnegative, since the mass
+of \(Y_j\) is at most \(C\). At other downward contacts \(T\) sees a
+zero. These prescriptions are consistent on singletons and totals
+even before a solution of the system has been found.
+
+In any table at scale \(k\) Lemma~\ref{le:induction} shows that every lower
+bit is the indicated function of the category. Every record is thus
+specified by its category and \(T\). Their combinations are distinct
+because each \(X_i\) has a site at its introduction and so does \(T\).
+Reading the masses at \(TX_i=1\) gives a point of \(kP\). Conversely
+the following masses on those records give exactly \(kv\).
+\[
+ \begin{array}{c|cc}
+ & T=1 & T=0\\ \hline
+  X_i & x_i & kc_i-x_i\\
+  \text{remainder}& kC-\sum_i x_i & k+\sum_i x_i
+ \end{array}
+\]
+This verifies both inverse maps and their integrality. It also explains
+why no extra multiplicity occurs in the correspondence.
+
+A common divisor of the report entries divides \(2C+1\) and \(C\).
+To check group membership, use the total, singleton counts and joint
+one counts as coordinates. An integral vector in these coordinates
+with common incident singletons gives integral edge tables by
+subtraction. The all-zero record gives the total basis vector.
+Activating a single site and subtracting the zero record gives its
+singleton basis vector. Activating both ends of one edge and applying
+inclusion and exclusion gives the corresponding edge basis vector.
+This proves Theorem~\ref{th:grid}.
+
+\section{From linear inequalities to sums of at most three entries}
+\label{sec:encoding}
+
+\begin{proposition}\label{pr:encoding}
+From a bounded nonempty rational polytope \(Q\) in \(\mathbb R^d\),
+given by inequalities, one can construct a system~\eqref{eq:subset}
+of polynomial encoding length. Each equation has at most three
+distinct variables, and \(w\le d+3\). The projection back to \(Q\)
+and its inverse are integral affine at scale one and integral linear
+with the scale included.
+\end{proposition}
+\begin{proof}
+Clear denominators in each input inequality. If all absolute
+coefficients and right sides are bounded by \(H\ge1\), the polytope
+is contained in the box of radius \(d!H^d\) about zero. At each
+vertex solve \(d\) independent tight rows and use the determinant
+formula, whose nonzero integral denominator has modulus at least
+one. This also works in lower affine dimension. Translate by the
+integral radius in each coordinate. The new coordinates are
+nonnegative with a common integral upper bound \(c\).
+
+For a negative term in an inequality use \(c-x_i\) in place of
+\(x_i\) and move the constant to the other side. It suffices to
+compute a sum with nonnegative integral coefficients and compare
+it to a nonnegative integer \(R\). Each needed complement is
+made afresh by one equation \(x_i+\bar x_i=c\). Each partial
+sum below is given its natural upper bound, computed by the
+same additions on the bounds.
+
+For clarity the following are the entire arithmetic instructions.
+If a partial sum \(p\) bounded by \(U\) is to be increased by a
+distinct variable \(a\) bounded by \(V\), use
+\[
+               p+a+z=U+V,\qquad z+p'=U+V .
+\]
+Here \(z,p'\) have bounds \(U+V\), so \(p'=p+a\) uniquely.
+To double \(p\), first form a fresh copy \(p^\circ\) by
+\[
+                  p+y=U,\qquad p^\circ+y=U ,
+\]
+giving \(y,p^\circ\) bound \(U\). Then add this copy.
+An inequality \(p\le R\) is imposed by \(p+s=R\) with
+\(0\le s\le R\). All these equations involve distinct entries.
+
+Start each inequality with a separate zero-capacity register.
+Read the binary coefficients together, from most to least significant
+bit, doubling the register at the start of a bit position and adding
+each term whose bit there is one. The result is the desired linear
+form. Process one inequality at a time. The original \(d\) variables
+may be retained throughout. At most three further variables are live
+at any equation. During copying these are the old register, the
+copy and the auxiliary complement. During addition the old register,
+addend and new complement suffice. After that only the complement
+and new register are needed. An input complement is made immediately
+before its addition and then discarded.
+
+All constants have polynomial bit length and the number of operations
+is polynomial in the input length. Every auxiliary coordinate is
+uniquely specified by the inputs and is an integral affine expression.
+Homogenizing the constants by the scale \(k\), including in the
+translation, proves the stated correspondence.
+\end{proof}
+
+\section{A binary address for each live category}
+\label{sec:compressed}
+
+The straight layout of Theorem~\ref{th:grid} is useful for short
+examples. We next reduce the number of rows. An individual record can
+belong to only one category, so the grid need carry only its address.
+The difficulty is to read a sum of several categories without revealing
+their separate counts against \(T\).
+
+\begin{theorem}\label{th:compressed}
+Suppose all equations in~\eqref{eq:subset} involve at most three
+variables. Put
+\[
+              q=\max\{3,\lceil\log_2(w+3)\rceil\}.
+\]
+All the conclusions of Theorem~\ref{th:grid} hold on a full grid with
+\(q+3\) rows and at most
+\[
+                   1+(2+10q)m+(9+46q)r
+\]
+columns. The layout and all margins can be constructed in polynomial
+time.
+\end{theorem}
+
+From top to bottom the rows are \(T\), a row used only to expose the
+answers to \(T\), then \(q\) address bits, then one working bit.
+Except during a read, the second row is zero. Initially all rows
+below \(T\) are zero. The address is read with the most significant
+bit first. Address zero means that the record has not yet been
+assigned a category. Address one is reserved for all retired categories.
+Each live category has its own address in \(2,\ldots,2^q-1\).
+There is always a spare address in this range.
+
+\subsection{Moving a bit by one row}
+
+The patterns below use two adjacent rows. Their first column is the
+current column of the grid, so only the remaining columns are appended.
+Other rows keep their values by horizontal equality unless explicitly
+reset. A reflection in the horizontal axis interchanges upward and
+downward operations. The square rule used in Section~\ref{sec:categories}
+applies to every triangle of contacts below.
+
+For a stationary bit \(A\) above a moving bit \(B\), use
+\[
+\begin{array}{c@{\qquad\qquad}c}
+ \text{Exchange}&\text{Add and exchange}\\[2pt]
+ \begin{matrix}A&D&D&S\\B&B&E&E\end{matrix}
+ &
+ \begin{matrix}A&A&S\\B&D&D\end{matrix}
+\end{array}
+\]
+for disjoint inputs. In the first pattern the triangles force
+\(A+B=D=E+B=E+S\), so \(S=B,E=A\). In the second they force
+\(D=A+B=A+S\), giving outputs \(B,A+B\).
+Both patterns also \emph{enforce} disjointness, even if it was
+unknown before the operation.
+
+All these rules work equally for literals. Contacts determine pair
+counts with either bit complemented. If \(B\le A\), take the
+stationary input literal to be \(1-A\), and interpret the stationary
+output by the same complement. Exchange then preserves the physical
+address bit, and add and exchange writes \(1-((1-A)+B)=A-B\).
+In this way a moving bit \(B\) can set the stationary bit to any
+desired value on its support, provided the old value there is known.
+The price is at most three new columns per address bit.
+
+To test a literal \(L=A\) or \(L=1-A\) while moving upwards, use
+\[
+                    \begin{matrix} A&A&D&D\\ B&Z&Z&E\end{matrix}.
+\]
+Let \(L'\) denote the same literal applied to \(E\). On the first
+triangle enforce \(Z=L(1-B)\). Indeed the sum of
+\[
+         L(1-B)-2LZ-2(1-B)Z+3Z
+\]
+is observable, and this expression on bits is nonnegative with the
+specified zero set. The next two triangles force \(L=D+Z=L'\).
+Consequently \(D=LB\) and \(E=A\), so this both tests and exchanges
+in three new columns.
+
+\subsection{Introducing, reading and retiring a category}
+
+A sweep from the bottom moves a bit up \(q\) positions. When it
+ends, the address bits, in their original order, have each moved one
+row down. To restore their positions while discarding the moving bit,
+use \(q\) columns. From the top down, copy the bit directly below
+into the row being restored by a vertical equality, keeping the source
+unchanged for that column. This needs no diagonal contact.
+
+\paragraph{Introduction.}
+Choose a fresh bit \(X_i\) in the bottom row of prescribed singleton
+mass \(c_i\), with no required equality to the previous working bit.
+Sweep it upwards. At each address bit use add and exchange if its new
+address should have a one there, and plain exchange otherwise.
+Both enforce that every selected record previously had zero in
+that bit. Thus the selected records all had address zero, and the
+sweep writes their prescribed address. Restore the address rows.
+This takes at most \(1+4q\) columns. A retired record can never be
+selected again because its address is nonzero.
+
+\paragraph{Detection and reassignment.}
+Start the working bit at one and sweep up, testing a specified address
+one literal at a time. When it reaches the top it is the exact indicator
+of the address. For a prefix test, cross the ignored low bits first,
+keeping the moving one constant. Interpret the moving bit on both
+ends by its complement, so that the exchanged literal is zero.
+This costs no more than a literal test. A detection uses at most
+\(1+3q\) columns.
+
+After a full detection, one may change the selected address to any
+free address, or retire it to address one. Sweep the indicator back
+down, preserving or changing each bit on its support as prescribed.
+The old bit there is known from the detected word. The address rows
+return to their original positions and the working bit can be
+discarded. The two sweeps together cost at most \(1+6q\) columns.
+Retire every category after its last occurrence, including unused
+categories immediately after their introduction.
+
+\paragraph{Reading an equation.}
+For \(s=|I_j|\in\{1,2,3\}\), reserve the last \(1,2,4\) addresses,
+respectively. These are precisely the addresses beginning with
+\(q,q-1,q-2\) ones. They exclude zero and one. Move the selected
+categories inside the reserved interval and every other live category
+outside. There is room since
+\[
+      w-s\le 2^q-2-2^{\lceil\log_2 s\rceil}.
+\]
+If there is a misplaced category in each direction, at least one
+can move into a vacant slot on its desired side, since a spare slot
+exists. When only one direction remains, the capacity of that side
+suffices. Thus each misplaced category moves only once, at most
+\(s+2^{\lceil\log_2 s\rceil}\le7\) moves in all.
+
+Now detect the reserved prefix. In one column hold the resulting bit
+and copy it to the second row. This is the only moment when \(T\)
+touches this answer. Prescribe the joint one count \(b_j\), then
+restore the address rows with the second row again zero. An empty
+equation needs only a zero output. Each equation costs at most
+\(7(1+6q)+(1+3q)+1+q=9+46q\) columns. For \(w\le5\) this improves
+to 90 columns. Indeed \(q=3\), and for \(s=3\) at most two selected
+categories can be outside and at most two unselected ones inside.
+Thus at most four moves suffice for every \(s\) in this case.
+
+\subsection{Why all the other contacts are harmless}
+
+Choose the schedule independently of the values of the hidden counts.
+On the \(m+1\) category types, including the remainder, write all
+signals specified by the schedule. Every site below \(T\) is a
+function of this type. Use their fixed masses for every lower edge,
+including edges between consecutive operations. Constant ones and
+complements are enforced by the corresponding counts. Use equality
+along the top row, give \(T\) singleton mass \(C\), and set the
+vertical contacts to the required answers or to zero joint one count
+as appropriate.
+
+Conversely the operations force exactly these signals at every
+positive-mass record once its introduction is known. In particular
+the introduction bits are disjoint, a property enforced by the grid
+even though the prefix row of Section~\ref{sec:categories} is gone.
+A record never selected has type remainder. Every introduced category
+remains distinguishable in the full record by its own introduction
+site. The two masses for each type are consequently given by exactly
+the array in Theorem~\ref{th:grid}, with all its integrality and
+primitivity conclusions. The initial column and the costs above give
+the asserted width. Each lower margin is computed by adding at most
+\(m+1\) known masses. This proves Theorem~\ref{th:compressed}.
+
+\section{Six labels in three rows}\label{sec:slots}
+
+For systems of small width we can use the geometry of the addresses
+more efficiently than in Section~\ref{sec:compressed}.
+
+\begin{theorem}\label{th:slots}
+If \(w\le4\), all the conclusions of Theorem~\ref{th:grid}
+hold on a full five-row grid with \(O(m+r)\) columns. Each variable
+introduction can be recognized on a single horizontal edge.
+\end{theorem}
+
+The top two rows are again \(T\) and an exposure row. Write \(A,B,C\)
+for the last three rows, in that order. Think of the pair \((A,C)\)
+as a corner of a square, with two slots there, numbered by \(B=0,1\).
+There are six labels. Two are the future population and the retired
+population. The other four are live variables or empty placeholders.
+Each record carries exactly one label. We permit labels of mass zero.
+Initially all records are in the future population. Retirements
+merge records of earlier categories, whose full histories in the grid
+still distinguish them.
+
+In a normal placement two adjacent corners have two labels each
+and the other corners have one each. The labels occupy separate
+slots. An empty placeholder occupies a slot just like any other label.
+All subsequent instructions describe the desired bit values
+record by record, hence give all lower margins as in
+Section~\ref{sec:categories}. We prove that these margins also force
+the instructions.
+
+\subsection{What a single change reveals}
+
+One step appends a column. Unless mentioned, the lower rows are
+copied and the exposure row is zero. If only one bit changes, its
+horizontal edge fixes the total mass changing in each direction.
+Use only one direction at a time. For every vertically adjacent bit
+held fixed, the change in its joint one count with the moving bit
+determines the amount moving at value one of that neighbour.
+In particular a move of \(B\) prescribed at one corner is confined
+to precisely that corner. Both neighbours are then specified.
+A singleton at a corner may therefore switch slots at will. A change
+of \(A\) or \(C\) may be confined to a specified value of \(B\).
+These conclusions use only edge counts.
+
+\subsection{Three rearrangements}
+
+List the corners \(P_0,P_1,P_2,P_3\) in a fixed cyclic direction,
+starting at the first of the two consecutive double corners. Write
+the labels there as
+\[
+                   (a,b),\quad(c,d),\quad e,\quad f ,
+\]
+with each pair in order of slot. The following operations are
+available. With shift \(s\), the new list of corners starts at
+\(P_{-s\bmod 4}\).
+\[
+\begin{array}{ccl}
+\text{operation}&\text{shift}&\text{new ordered labels}\\\hline
+ X&1&(a,f)\quad(b,d)\quad c\quad e\\
+ Y&1&(f,b)\quad(c,a)\quad d\quad e\\
+ Z&2&(c,e)\quad(a,f)\quad b\quad d
+\end{array}
+\]
+For \(Z\), put both singletons into slot one. Across the parallel
+edges \(P_0P_3,P_1P_2\) move the whole population of slot zero
+on the double side to the opposite side by changing the corresponding
+outer bit. Its direction, slot and total force exactly these moves.
+
+For \(X\) first put both singletons in slot one. Use the following
+sequence, with one change per column.
+\begin{enumerate}
+\item In slot zero move \(a\) from \(P_0\) to \(P_3\) by an outer
+bit change. For now the data permit a mass \(\delta\) of \(c\)
+to go to \(P_2\) instead, leaving mass \(\delta\) of \(a\) behind.
+\item At \(P_0\) switch \(b\) from slot one to zero. At \(P_2\)
+switch \(e\) from slot one to zero. Both transfers are forced
+independently of \(\delta\).
+\item In slot one move \(d\) from \(P_1\) to \(P_0\) by the other
+outer bit change. The only competing source, \(P_2\) in slot one,
+is vacant.
+\item At \(P_1\) switch \(c\) from slot zero to slot one. The
+prescribed amount is its entire original mass. But the available mass
+there is that amount minus \(\delta\). Hence \(\delta=0\).
+\end{enumerate}
+Every intermediate label trajectory is now forced. Reading from
+\(P_3\) gives the displayed result. Interchanging zero and one in
+the slot numbers throughout this operation gives \(Y\). No size
+comparison between labels was used.
+
+These three operations allow any three distinct labels to be placed
+in any specified three positions with prescribed starting corner.
+Concatenate letters in chronological order. The following
+words preserve the starting corner. The right column lists the old
+positions in their new order, numbered from zero.
+\[
+  \begin{array}{c|c}
+    XYZ & 134250\\
+    YYXY & 031452\\
+    XXYXZYX & 015423
+  \end{array}
+\]
+They are respectively a six-cycle, a five-cycle fixing the first
+position, and a four-cycle fixing the first two positions. Repeated
+application places the chosen labels one at a time in the first
+three positions. Inverses are available by taking powers, giving
+arbitrary target positions. For a different starting corner first use
+\(X\) up to three times. All these costs are bounded by constants.
+
+
+\subsection{Reading and changing the labels}
+
+Arrange the double corners on the \(A=0\) side, across the
+\(A=0,1\) boundary, or on the \(A=1\) side. Then respectively
+two, three or four labels have \(A=1\). Any specified subset of
+the required size can be placed there. For size four place its
+complement on the opposite side. To expose the result copy \(A\)
+to the exposure row for one column, with the prescribed joint
+one count against \(T\), then return the exposure row to zero.
+
+For an introduction, put the future label and one empty placeholder
+at the same corner. Switch \(B\) there from the future slot to the
+other slot on exactly the mass \(c_i\) of the new variable, scaled by
+\(k\) at level \(k\). This move selects precisely its records.
+To retire a variable place it beside the retired label and merge it by
+moving its entire mass with a change of \(B\). Its slot becomes an
+empty placeholder. The total mass on each label is known from the
+schedule. In particular it does not depend on the \(x_i\).
+
+It remains to handle small equations. An empty equation has
+right side zero and can be omitted. A singleton can be read as a
+pair by adjoining an empty placeholder when at most three variables
+are live. To ensure this condition, repeatedly remove any variable
+fixed by a singleton, substituting its value into the remaining
+equations. Keep one singleton for each removed variable in a
+separate initial list. Process these variables one by one, retiring
+each immediately. The remaining equations have size at least two
+and the width has not increased. If substitution creates an impossible
+right side, the original system is empty. In that case there is a
+positive capacity, since otherwise all original right sides were
+zero. Use two contradictory singleton equations at that variable,
+and treat all others as unused.
+
+At the first column the address of the future population is forced
+by constant bits. The operations now determine every lower signal on
+each record from its introduction time, or from the fact that it is
+never introduced. This gives exactly the correspondence in
+Theorem~\ref{th:grid}, including the same population and primitivity.
+In fact each introduction can be read from the ordered change of
+\(B\) on its designated horizontal edge. This proves
+Theorem~\ref{th:slots}.
+
+\section{The optimal height for factorization counts}
+\label{sec:monoids}
+
+Let \(a_1,\ldots,a_s\) be positive integers, with repetitions allowed.
+A factorization of \(k\) is an ordered nonnegative integral vector
+\(z\) such that \(\sum_i a_i z_i=k\). Put
+\[
+               L=\sum_i(1+\lfloor\log_2 a_i\rfloor).
+\]
+\begin{theorem}\label{th:monoid}
+On a full four-row grid with \(O(L)\) columns there is a primitive
+integral edge report \(v\) of total at most \(5L\) for which, writing
+\(\mathcal W\) for the record set,
+\[
+       \sum_{k\ge0}|\mathcal F(kv)\cap\mathbb Z^{\mathcal W}|\,t^k
+                    =\prod_{i=1}^s(1-t^{a_i})^{-1}.
+\]
+More precisely, there is a graded integral linear correspondence
+between the tables and the factorizations. Over the reals it identifies
+the entire fibre with the simplex \(\{z\ge0:\sum_i a_i z_i=k\}\).
+\end{theorem}
+
+\subsection{Using the total as an equation}
+
+The bit \(T\) in Section~\ref{sec:categories} had extra room in
+the remainder category. This time we have no remainder. The observed
+mass of \(T\) will impose the entire weighted equation. Every category
+has mass \(k\) at scale \(k\). Call its mass at \(T=1\) its value.
+Values are in \([0,k]\). A collection of categories handled together
+is called a bundle. Its value is the sum of its category values.
+
+Write each weight using binary place values and digits one and two,
+\[
+                    a_i=\sum_{j=0}^{h_i-1} b_{ij}2^j .
+\]
+Indeed write \(a_i+1=2^{h_i}+r_i\), \(0\le r_i<2^{h_i}\), and add
+one to each of the \(h_i\) low digits of \(r_i\). In particular
+\(\sum_i h_i\le L\). For each weight start with a fresh category
+\(X\) of value \(z_i\) and work upwards through these digits. In
+the following instructions the same symbol denotes a category or
+bundle and, in an equation, its value. Every displayed equation
+is imposed by a contact with \(T\).
+
+At a nonfinal digit, with \(X\) of value \(x\), introduce fresh
+categories in the equations
+\[
+            X+U=k,\qquad U+V=k,\qquad X+V+Y=k,\qquad Y+X'=k .
+\]
+The four new values are \(k-x,x,k-2x,2x\). Continue with \(X'\)
+as the new \(X\). The categories charged to this digit are the old
+\(X\) and \(U,V,Y\). Their values sum to \(2k-x\).
+At a final digit make just two new categories of value \(k-x\)
+by pairing each with \(X\). Together with \(X\) they again give
+\(2k-x\). At either sort of digit, if \(b_{ij}=2\), first insert
+one more such complement of \(X\), used only once. Thus a digit of
+value \(b\) contributes \((1+b)k-bx\).
+
+The category list is a disjoint accounting of all introductions.
+Writing \(K=\sum_{i,j}(1+b_{ij})\), the total value is
+\[
+                   Kk-\sum_i a_i z_i .
+\]
+Prescribe the value \((K-1)k\) of \(T\). This is equivalent to the
+factorization equation. Conversely every solution of that equation
+gives valid category values, since \(x=2^jz_i\) and the next doubling
+is needed only if \(2^{j+1}\le a_i\). There are at most five categories
+per digit. In particular no large population is implicit in a single
+edge count at scale one.
+
+
+\subsection{The four rows}
+
+Use rows \(T,G,A,B\), in order from the top. Copy \(T\) throughout.
+At rest \(G=0\). The slots \(00,01,10,11\) refer to \(AB\).
+Use labels \(F,D\) for the future and retired populations. Initially
+\(F\) is the whole population and all three lower bits are constant.
+The rule selecting a fresh category is always to split mass \(k\)
+from \(F\). Retired categories move together forever. Other than
+these two labels we normally hold one current label \(P\), which
+may be a single category or a bundle.
+
+A one-directional change of \(A\) can be confined to specified
+\(G,B\), by the differences in joint counts on \(GA,AB\), as in
+Section~\ref{sec:slots}. A change of \(B\) can be confined to a
+specified \(A\). Thus when \(G=0\) throughout, any one slot can
+send a prescribed mass to a neighbouring slot, including its entire
+mass. Unmentioned bits are always copied by horizontal equality.
+
+At rest, with three labels, we may put them in any prescribed
+slots up to complementation of either bit in the notation. Indeed
+moving a label into the vacancy lets the vacancy travel around the
+square. One circuit cycles the other three labels. So every placement
+with the same cyclic order is possible, and a reflection reverses that
+order. With two labels there is still more freedom, as one can carry
+a third label of mass zero. This suffices to start a new weight by
+splitting \(X\) off \(F\) into a vacancy and to finish it by merging
+\(X\) into \(D\).
+
+\paragraph{The pair operation.}
+Suppose \(P\) occupies \(00\) and \(F\) occupies \(11\).
+The other two slots may contain other labels. We want \(P+J=k\)
+for a new category \(J\). Raise \(G\) precisely on \(P\) and
+\(J\), keeping \(A,B\) fixed. Prescribe the total there to be
+the full mass of \(P\) plus \(k\), and its joint one count with
+\(T\) to be \(k\). While keeping \(G\) fixed, use two further
+columns, making the following \(A\)-changes on the side \(G=1\):
+\[
+         00\longrightarrow10\quad\text{by the entire mass of }P,
+         \qquad 11\longrightarrow01\quad\text{by }k .
+\]
+Each change is confined to its indicated source by \(G,B\) and
+its direction. Their \(B\)-values differ. The sources could supply
+these masses only if the initial selection included all of \(P\)
+and exactly \(k\) from \(F\), using up the whole prescribed total.
+Thus the operation forces the intended split, including for real
+tables.
+
+Lowering \(G\) everywhere now puts \(P\) at \(10\) and \(J\)
+at \(01\). If \(D\) started at \(10\), this retires \(P\) and
+keeps \(J\). If \(D\) started at \(01\), it retires \(J\) and
+keeps \(P\). The unused slot in each of these two cases was vacant.
+This implements all single complements, including for a bundle \(P\).
+
+
+\paragraph{Making a second copy.}
+For \(X+U=k\) start with \(X00,F11,D10\), where a suffix gives
+the slot, and perform the pair operation up to the two \(A\)-changes
+inclusive. Keep \(G\) fixed a little longer. The two sides now hold
+\[
+                     G=0:\ D10,F11,\qquad G=1:\ X10,U01 .
+\]
+In five columns do the following, one whole label at a time.
+\[
+\begin{array}{ccll}
+ &G&\text{label and transfer}&\text{bit}\\\hline
+1&1& U:\ 01\to00 &B\\
+2&0& D:\ 10\to00 &A\\
+3&1& X:\ 10\to11 &B\\
+4&1& X:\ 11\to01 &A\\
+5&0& D:\ 00\to10 &A
+\end{array}
+\]
+For the two \(B\)-changes the competing source at the same slot on
+the other side is vacant. The other three changes are confined to the
+indicated side and slot as before. Now lower \(G\). The four slots
+in order are \(U,X,D,F\). Apply the pair operation \(U+V=k\)
+and lower \(G\) immediately after the two probes. This merges \(U\)
+into \(D\), and puts \(V\) in the same slot as \(X\). That is
+exactly the desired bundle \(P=X+V\). It has mass \(2k\), and its
+value is \(2x\). The remaining equations \(P+Y=k\), \(Y+X'=k\)
+are ordinary pair operations retiring the old label each time.
+
+\subsection{All margins and the inverse}
+
+At scale one use the list of categories with one unit of mass each.
+The instructions give each category a fixed lower trajectory. Just
+assign it to \(F\) until its designated split, and then follow the
+specified labels. Each lower edge table is obtained by counting
+trajectories. The horizontal \(T\) edges have singleton \(K-1\)
+and force equality. Every contact with \(G\) has joint one count one
+during an equation, including any rearrangement on that exposure,
+and zero at rest. The specified tables are nonnegative since a real
+factorization at scale one exists and the category values give
+precisely these counts. In particular the report is integral and
+primitive, with a joint one entry equal to one.
+
+Conversely the moves force the lower trajectories from the moment
+each record is first selected. The splits consume the entire future
+population. Two different categories are distinguished by the first
+split that separates them, even if their later labels are merged.
+Each category therefore has just two possible records according to
+\(T\), with masses given by its value and \(k\) minus that value.
+All these masses are integral linear expressions in \(k,z\).
+Reading the mass at \(T=1\) in each starting category recovers \(z\).
+This proves the claimed correspondence, including at scale zero.
+Every digit takes a bounded number of columns. Counting integer
+factorizations by independent geometric series now proves
+Theorem~\ref{th:monoid}.
+
+Every nonzero additive submonoid of the nonnegative integers occurs
+as the attainable scales on such a grid. In fact, take its least
+positive member and the least member in each other occupied residue
+class modulo that member. Subtracting the representative leaves a
+nonnegative multiple of the first generator. For \(4,6,7\), for
+example, the positive scales below ten are \(4,6,7,8\). The four
+successive integers from ten to thirteen all occur, so every larger
+scale occurs as well. Scale twelve has two tables, from three fours
+and from two sixes.
+
+\subsection{The order of the length}
+
+The following bound also holds for reports without a unique table
+per factorization. Fix a height and take \(b\) columns. Suppose
+the report is a nonzero integral point of the real report cone.
+Then every minimal generator of its attainable scales is at most
+\(\exp(O(b))\), with a constant depending only on the height.
+
+Use the nonnegative masses on patterns in each pair of consecutive
+columns, agreeing on their shared column, with each edge read in
+one pair. For a single column use its patterns alone. These data
+give a table by joining successive pieces within each overlap class.
+With integer data one simply matches records bijectively. Thus this
+smaller system preserves exactly the attainable scales, even though
+it need not preserve the number of tables. We assume at least one
+edge so that the total mass is given.
+
+The scale-one polytope has \(O(b)\) variables, integral right sides
+and rows of bounded norm. It is bounded by the given total.
+The determinant bound on an independent system at any vertex
+gives a common denominator at most \(\Delta=\exp(O(b))\) for
+that vertex. Homogenize by the scale. The primitive integral
+vectors on the extreme rays then have scales at most \(\Delta\).
+There is no nonzero point of scale zero. By conic Carath\'eodory,
+each integral point is a nonnegative combination of \(O(b)\) such
+vectors. Subtract the integer parts of the coefficients times
+their vectors. What remains is an integral point in the cone of
+scale \(O(b\Delta)\). This proves the generator bound. For a fixed
+number of minimal generators with largest member \(G\), the order
+\(1+\log G\) of the worst required length is therefore sharp.
+
+The overlapping column argument proves the size obstruction for
+existence. The category construction preserves the number of
+factorizations because the introduction history remains visible
+in each entire record.
+
+\section{Three rows force a common scale}\label{sec:three}
+
+The determinant estimate above depends on the length. At height three
+that dependence can be eliminated. Set
+\(L_j=\operatorname{lcm}(1,\ldots,j)\). The following common multiple
+is convenient. We do not claim minimality.
+
+\begin{theorem}\label{th:three}
+Let a full binary grid have at most three rows and at least one
+edge. If an integral report admits a real table, it admits an
+integer table after multiplication by \(D=2L_{100}L_{184}\), regardless
+of the number of columns.
+\end{theorem}
+
+Consequently any single prime weight greater than \(184\) is impossible
+at these heights, even for equality of the sets of attainable scales.
+Indeed its set contains a positive scale, giving a real table at scale
+one by division. It must then contain \(D\). The least universal
+height for the factorization problem is therefore four or five.
+
+\begin{proof}
+For one column match adjacent edge tables along its path. At smaller
+heights with at least two columns, pad with zero rows. The new
+integral margins are fixed by the original singletons and the total.
+We may now assume three rows and at least two columns.
+
+Write the bits on a pair of columns as \(A,B,C\) and \(D',E,F\).
+In each column the known margins leave just two counts needed for
+its eight states. Take these to be the masses at \(AC=1\) for the
+two values of \(B\), and likewise at \(D'F=1\) for the two values
+of \(E\). In a fixed slice the two singles and total determine the
+other three cells once this cell is given. Thus the complete adjacent
+column constraints have a matrix \(M\) with 64 columns and 18 rows.
+The first fourteen coordinates are the constant one, the six bits
+and the products on the seven grid edges. The last four are
+\[
+                   AC(1-B),\quad ACB,\quad D'F(1-E),\quad D'FE .
+\]
+Call the first coordinates observed and the last ones hidden.
+
+For each pair of columns retain its observed report and require
+that the resulting 18-vector lie in the nonnegative column cone of
+\(M\). Use the same two hidden coordinates on a column in both
+pairs containing it. These conditions give a bounded nonempty
+polytope in the hidden coordinates. At a vertex take the minimal
+cone face containing each pair vector. The homogeneous system for
+the hidden changes in the spans of these faces has zero kernel.
+Any nonzero vector in the kernel would allow small displacements
+in both directions, by relative interior in each face.
+
+We use the local directions lemma of the working paper M028
+\cite[Lemma~4.1]{strips}. For a fixed face the
+permissible pair of hidden changes \(u,w\) is described by setting
+some coordinates to zero and, up to interchanging the two coordinates
+of \(w\) and changing their common sign, imposing either no further
+relation, \(w=u\), or
+\[
+            \ell(w)=\ell(u),\qquad
+            \ell(z)\in\{z_0,z_1,z_0+z_1,z_0-z_1\}.
+\]
+That lemma is proved in Section~4 of M028, which also reports a
+complete check of it by exact computation. We need the precise forms of the equations, since
+bounds on real perturbations alone say little about denominators.
+
+First, on any such face the corresponding inhomogeneous equations
+can be taken with right sides in \(L_{100}^{-1}\mathbb Z\).
+Choose a basis for the observed span from columns on the face,
+then extend that basis to fourteen independent observed columns
+using any of the 64 columns. Solving for the observed report
+uses just the basis from the face, possibly with signed coefficients.
+Those coefficients give one choice of the hidden coordinates in
+the face span. Evaluating the normalized equations there gives
+the required right sides.
+
+
+Here are the determinant bounds for this step and the final lifting
+step. In the full matrix replace the first of each pair of hidden
+rows by the sum of the pair. Both the observed and enlarged matrices
+are now evaluations of monomials on the binary cube in six variables,
+with every divisor of an included monomial also included. They have
+full row rank, for instance by triangularity on the indicator vectors
+of the same subsets. Replace each monomial on an index set \(S\)
+by \(\prod_{i\in S}(1-2x_i)\). The transformation is triangular,
+multiplying absolute maximal minors by \(2^{\sum_S|S|}\).
+Hadamard's bound on the resulting sign matrices shows that the
+original maximal minors have absolute values at most
+\[
+             14^7/2^{20}<101,\qquad 18^9/2^{30}<185 ,
+\]
+respectively. This proves the assertion about the right sides.
+
+It remains to solve the normalized equations along the path. Collapse
+each run of identifications, expressing every vector as a permutation
+and a common sign applied to one vector, plus a translation in
+\(L_{100}^{-1}\mathbb Z^2\). Substitute all individually specified
+coordinates. Each remaining link equates two allowed forms up to a
+constant in \(L_{100}^{-1}\mathbb Z\), with some coordinates possibly
+absent. Break a link if either form vanishes on the free coordinates,
+retaining any unary constraint at the corresponding end.
+
+A component with \(q\) remaining nodes now has \(q-1\) links and
+at most two unary end conditions. Full rank allows at most one
+node with two free coordinates. If there is none, a unary condition
+fixes one scalar, and the links determine all others with coefficients
+\(1\) or \(-1\). If there is such a node, both end conditions are
+needed. Propagate from both ends to obtain two independent allowed
+forms there, of absolute determinant one or two. Thus the entire
+solution, after undoing the identifications, has denominators
+dividing \(2L_{100}\).
+
+Finally choose a basic nonnegative representation of each pair
+vector on the columns of \(M\). Extend the independent support
+to an 18-column basis. The second determinant estimate now shows
+that multiplication by \(D\) makes all these representations integral.
+They agree on the full counts of every shared column, so matching
+states gives an integer table as claimed.
+\end{proof}
+
+\section{Why extra length cannot replace height}
+\label{sec:separator}
+
+The next argument allows an arbitrary report, an arbitrary number of
+columns and even a real affine isomorphism. It uses two features of a
+fibre. Small changes of a few records give tangent directions, and the
+distribution on one column separates the edges to its left from those
+to its right.
+
+\begin{theorem}\label{th:obstruction}
+For every \(d\ge2\) there is a full-dimensional rational polytope
+\(Q_d\) in \(\mathbb R^d\) such that any binary rectangular grid fibre
+affinely isomorphic to \(Q_d\), with \(h\) rows, satisfies
+\[
+                              2^h-2h\ \ge\ d .
+\]
+The same bound holds if one asks for just a degree-preserving additive
+isomorphism of the integral homogenized semigroups.
+\end{theorem}
+
+\subsection{Many facets in independent directions}
+
+Take \(M=9d\) and the moment-curve points \(p_i=(i,i^2,\ldots,i^d)\)
+for \(1\le i\le M\). Each is a vertex since \(2iX_1-X_2\) has its
+strict maximum there. Each \(d+1\) are affinely independent by the
+Vandermonde determinant. Take the explicit centre
+\[
+ o=\frac1M\sum_{i=1}^M p_i+\frac{e_d}{2M},
+ \qquad
+ e_d=\frac1{d!}\sum_{j=0}^d(-1)^{d-j}\binom dj p_{j+1}.
+\]
+Here \(e_d\) is the last unit vector by finite differences.
+The correction to each weight is at most \(1/(2M)\) in absolute
+value and the corrections sum to zero. Thus \(o\) is interior.
+For a set \(I\) of \(d\) indices use the coefficients of
+\(f(t)=\prod_{i\in I}(t-i)\) as an affine functional, with its
+constant term as the affine constant. It vanishes at the indicated
+points, but its value at \(o\) is
+\((2\sum_{i=1}^M f(i)+1)/(2M)\), which is nonzero. Put
+\[
+                 Q_d=\{x:(p_i-o)\cdot x\le1\text{ for all }i\}.
+\]
+This is a bounded polytope with \(M\) distinct facets. Indeed the
+translated hull contains zero in its interior, and an exposing
+functional at a vertex can be normalized to have maximum one, giving
+one tight inequality and all others strict. Every \(d\) facet normals
+are linearly independent by the choice of \(o\).
+
+Suppose this polytope is a grid fibre, up to affine isomorphism.
+The grid has positive dimensions and at least one edge. Without
+edges the real fibre is unbounded. Take
+a relative interior table, and let \(\Omega\) be its support. This
+is the union of all supports in the fibre. A nonnegative coordinate
+zero in the relative interior vanishes throughout. Inside
+\(\mathbb R^\Omega\) the space \(U\) of signed tables with zero edge
+report is exactly the direction space of the fibre. Both signs of a
+small multiple of any such table can be added at the chosen point.
+In particular \(\dim U=d\).
+
+Mark one record of \(\Omega\) for each facet, choosing a record whose
+coordinate cuts out that facet. This is possible since nonnegativity
+supplies all the inequalities in the affine space. Distinct facets
+require distinct records. The linear part of each marked coordinate
+on the fibre is proportional to the corresponding facet normal
+after the affine identification. A vector of \(U\) vanishing on
+any \(d\) marked records must therefore vanish identically. In
+particular no nonzero change of at most four records belongs to \(U\).
+
+\subsection{A cut with marks on both sides}
+
+Fix a column \(j\). Group the records of \(\Omega\) by their bit
+pattern on this column. In each group, either all records agree
+through column \(j\) from the left, or all agree through that column
+from the right. Indeed if both parts vary, some pair of records
+differs on both parts. To see this, start with two different left
+parts. If their right parts agree, compare a third record with a
+different right part to these two. Exchange the right parts of the
+resulting pair. This preserves every edge margin because the
+separating column agrees. The two new records belong to \(\Omega\)
+since the exchange is possible in a small positive amount at the
+relative interior table. The resulting nonzero direction changes only
+four records, a contradiction.
+
+Assign a group to the left if all its right parts agree and to the
+right if all its left parts agree. If both choices work take either.
+Let \(B\) be the records that change from right to left in passing
+from column \(j\) to \(j+1\). The report matrix restricted to \(B\)
+has rank at most
+\[
+                         R=2^{h+1}+h-1 .
+\]
+Indeed every edge on the left through column \(j\) is determined
+on \(B\) by the old column pattern, and every edge from column
+\(j+1\) onwards by the new column pattern. The two pattern histograms
+give at most \(2^{h+1}-1\) independent values, since their totals
+agree. The \(h\) edges between the columns need only their joint one
+counts beyond these histograms.
+
+Suppose \(2^h-2h<d\). Then \(h\le d\), since
+\(2^{d+1}-2(d+1)\ge d\) for \(d\ge2\) and the expression is
+nondecreasing in the height. Thus \(2^h<3d\), so a single column
+has too few distinct records to carry the \(M\) marks. We may assume
+at least two columns. Now \(M\ge2d+R-1\). If \(|B|>R\), a dependence
+among at most \(R+1\) of its columns in the report matrix gives a
+nonzero direction vanishing on at least \(M-R-1\ge d\) marks.
+Consequently \(|B|\le R\).
+
+At the first grid column assign everything to the right, and at the
+last column everything to the left. At the first column with at least
+\(d\) left marks there are at most \(d-1+R\) left marks, leaving
+at least \(d\) on the right. No monotonicity was required.
+
+\subsection{The dimension of the information at the cut}
+
+Map a direction \(u\in U\) to its signed distribution on this column.
+If the distribution vanishes, restrict \(u\) to the left-assigned
+groups, setting all other coefficients to zero. This restriction
+also has zero report. On edges on or to the right of the cut, every
+retained group agrees on all the relevant bits and has zero total.
+On edges to the left, the omitted groups have the corresponding
+property, so removing them preserves zero. The same argument applies
+to the right restriction. Each restriction vanishes on at least \(d\)
+marked records, so both vanish. Thus the distribution map is injective
+on \(U\).
+
+Its image has zero total, zero singleton counts on all \(h\) sites,
+and zero joint one counts on the \(h-1\) consecutive pairs on the
+column. These \(2h\) constraints are independent on the \(2^h\)
+patterns. Evaluate them successively on the empty set, singleton
+sets and consecutive pairs. This gives \(d\le2^h-2h\), the desired
+contradiction.
+
+Finally a degree-preserving additive isomorphism of the two
+homogenized semigroups extends to a linear isomorphism of their real
+spans carrying their cones to one another. Indeed it first extends
+to differences, then by scalar extension, and rational vertices of
+the degree-one sections supply integral points on every extreme ray
+after clearing denominators. Indeed \(0\in Q_d\), so its
+degree-one integral image already makes the report integral, and
+an edgeless grid is excluded since its set of degree-one integral
+tables would be infinite. Restricting to degree one gives
+the same affine isomorphism. This proves Theorem~\ref{th:obstruction}.
+
+\begin{thebibliography}{9}
+\bibitem{strips} HopperLabs Mathematics. Quadratic Markov width of three-row grids. Working paper M028 of this collection, Lemma~4.1 (Local directions).
+\bibitem{DLOcomplexity} J. A. De Loera and S. Onn. The complexity of three-way statistical tables. SIAM Journal on Computing 33 (2004), 819--836. \href{https://doi.org/10.1137/S0097539702403803}{doi:10.1137/S0097539702403803}.
+\bibitem{DLOslim} J. A. De Loera and S. Onn. All linear and integer programs are slim 3-way transportation programs. SIAM Journal on Optimization 17 (2006), 806--821. \href{https://doi.org/10.1137/040610623}{doi:10.1137/040610623}. The statement number refers to the authors' posted version.
+\bibitem{DLOmarkov} J. A. De Loera and S. Onn. Markov bases of three-way tables are arbitrarily complicated. Journal of Symbolic Computation 41 (2006), 173--181. \href{https://doi.org/10.1016/j.jsc.2005.04.010}{doi:10.1016/j.jsc.2005.04.010}.
+\end{thebibliography}
+
+\end{document}

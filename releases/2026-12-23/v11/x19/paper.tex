@@ -1,0 +1,1926 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-19.md for review status.
+\newcommand{\ArticleTitle}{The least period of balanced weights on the cube}
+\newcommand{\RunningTitle}{Balanced cube weights}
+\newcommand{\SeriesLabel}{HOPPER  /  X19}
+\newcommand{\ArticleAbstract}{How many multisets of \(2k\) vertices of the \(n\)-cube have their centroid at its center? The answer is a quasipolynomial in \(k\). We prove that its least period \(Q_n\) is divisible by every integer through \(\lfloor20(n+1)/39\rfloor\). For \(\log n\ge10^6\) we obtain an explicit interval whose endpoint has logarithm asymptotic to \((\log n)(\log\log n)^2/79\). In particular \(\log Q_n\) grows faster than every polynomial in \(n\). We construct vertices of prescribed denominator using simultaneous digit recurrences. To detect actual poles, we identify the largest balanced sets of singular factors in a torus integral and control the phases of their contributions. Near the linear threshold we compare binomial coefficients on a planar lattice. For larger prime powers we bound the size of a finite group from concentration of a sum of independent bits. The same periods occur in a binary path model with an integral realization at the first scale.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad Research draft of 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{Balanced weights and their periods}
+\label{bp:intro}
+
+Give the vertices of a cube nonnegative integer weights. Require the
+two facets perpendicular to each coordinate axis to carry equal weight.
+Any one of these conditions makes the total weight even. For a fixed
+total \(2k\), how does the answer depend on \(k\)?
+
+Use the sign cube \(E_n=\{-1,1\}^n\), where \(n\ge1\), and put
+\[
+ P_n=\left\{w\in\mathbb R_{\ge0}^{E_n}:
+     \sum_{\epsilon}w_\epsilon=2,\quad
+     \sum_{\epsilon}w_\epsilon\epsilon=0\right\},
+ \qquad C_n(k)=\#(kP_n\cap\mathbb Z^{E_n}).
+\]
+Here \(C_n(0)=1\). A quasiperiod is a positive integer \(Q\) for
+which \(C_n\) agrees with a polynomial on each residue class modulo
+\(Q\), including the initial values. Let \(Q_n\) be the least such
+integer.
+
+Garsia, Musiker, Wallach and Xin studied these counts as solutions to
+their system \(S_n\) \cite[Theorem~1.2 and (7)--(8)]{bp:gmwx}.
+Their \(m_d(n)\) is \(C_n(d)\). Thus their \(G_n(t)\) and the series
+in the dilation variable \(z\) are related by
+\begin{equation}\label{bp:series}
+ G_n(t)=F_n(t^2),\qquad F_n(z)=\sum_{k\ge0}C_n(k)z^k .
+\end{equation}
+We ask which orders of roots of unity must occur among the poles of
+\(F_n\). A vertex denominator supplies a possible order. To prove
+divisibility of the least period one must account for cancellation
+in the series of the whole polytope.
+
+Write \(I(m)=\operatorname{lcm}(1,\ldots,m)\), with \(I(0)=1\).
+All logarithms are natural unless a base is displayed. For each integer
+\(r\ge256\) let \(W\) be the largest multiple of eight satisfying
+\[
+  2W+100+4\lceil\log_2 r\rceil\le r .
+\]
+Let \(\mathcal H\) consist of the distinct powers of two in the
+binary expansion of \(W\), so \(W=\sum_{h\in\mathcal H}h\). Set
+\begin{equation}\label{bp:budget}
+  B(r)=\prod_{h\in\mathcal H}(h/4)^{h-1}.
+\end{equation}
+
+\begin{theorem}\label{bp:main}
+Each of the following integers divides \(Q_n\) in the stated range.
+\begin{enumerate}
+\item For every \(n\ge1\),
+\[
+   I\left(\left\lfloor\frac{20(n+1)}{39}\right\rfloor\right).
+\]
+\item For \(n\ge36\) and any integer \(256\le r\le n\) with
+\((r+1)2^{-r}>3/\sqrt n\),
+\[
+   I\bigl(32B(r)-1\bigr).
+\]
+\item For \(L=\log n\ge10^6\) and \(J=\log L\),
+\[
+   I\left(\left\lfloor\exp\left(
+                \frac{L(J-7)(J-4)}{79}\right)\right\rfloor\right).
+\]
+\end{enumerate}
+An upper bound valid for every \(n\ge1\) is
+\[
+  Q_n\ \mid\ I\left(\left\lfloor
+                   \frac{(n+1)^{(n+1)/2}}{2^n}
+                          \right\rfloor\right).
+\]
+\end{theorem}
+
+The first assertion already gives an exponential lower bound for
+\(Q_n\). The second allows one to use a small explicit construction
+without the threshold on \(L\) in the third. The third records the
+eventual growth more precisely. In particular, for \(L\ge10^6\),
+\begin{equation}\label{bp:growth}
+ \frac{L(J-7)(J-4)}{79}-O(1)
+ \le\log\log Q_n
+ \le \frac{n+1}{2}\log(n+1)-n\log2+O(1).
+\end{equation}
+For \(J\ge880\) the fraction on the left is at least \(LJ^2/80\),
+since \(J^2-880J+2240\ge0\). Thus \(\log Q_n\) eventually exceeds
+every polynomial in \(n\).
+
+To see the size estimates, for \(m\ge1\) we have
+\(2^{m-1}\le I(m)\le4^m\). For the lower bound,
+\(m\binom{m-1}{j}\) divides \(I(m)\) for \(0\le j<m\).
+Indeed a prime power \(u\) contributes
+\[
+ \lfloor m/u\rfloor-\lfloor j/u\rfloor
+       -\lfloor(m-1-j)/u\rfloor\in\{0,1\}
+\]
+to the factorial formula for the valuation, and contributes zero
+for \(u>m\). Average the displayed family of integers over \(j\).
+For the upper bound, \(I(m)\) divides
+\(I(\lceil m/2\rceil)\binom{m}{\lfloor m/2\rfloor}\), since each
+prime power in \((\lceil m/2\rceil,m]\) contributes one to the
+binomial valuation. The binomial is at most \(2^m\) for even \(m\)
+and \(2^{m-1}\) for odd \(m\), by symmetry. Induction from \(m=1\) gives the bound.
+
+\subsection{A path with the same count}
+
+Consider a binary path on \(2n-1\) sites. A histogram assigns a
+multiplicity to each complete binary record. Prescribe total mass
+two, counts of ones equal to one at odd sites and zero at even
+sites, and counts of joint ones equal to zero on every edge. These
+numbers determine every edge table. Two records complementary on
+the odd sites and zero on the even sites realize the report.
+
+At scale \(k\), every record of positive multiplicity still vanishes
+on all even sites. Its odd bits, with a one coded by \(+1\), give
+exactly the words of \(E_n\). The constraints on their multiplicities
+are those of \(kP_n\). This bijection preserves the count at every
+scale and also identifies the real polytopes with their coordinate
+lattices. In particular all the period bounds apply to the path.
+
+One can add rows forced to zero. For a two- or three-row strip with
+all sites nonconstant, use total mass three. Give all new sites and
+all even sites of the original row the same event \(Y\) of mass one.
+Equality along the edges of this connected set is prescribed by a
+joint-one count of one. Give the remaining sites mass one each and
+prescribe joint-one count zero on every edge incident to them. At
+scale \(k\) the record on which \(Y\) occurs has multiplicity \(k\)
+and is forced. Removing it leaves the preceding path problem. This
+also preserves the least period.
+
+\subsection{Outline}
+
+We first prove the upper bound and explain how to read periods from
+poles. For each prime power \(q\) we study \(G_n\) near
+\(\exp(\pi i/q)\). The factors singular at one torus point may be
+numerous, yet only a balanced subset can contribute at the highest
+order. Sections~\ref{bp:local} and~\ref{bp:projection} isolate the
+possible cancellation and give a restriction on the orders of the
+coordinates when there is no symmetry to prevent it.
+
+The proof then divides into two arguments. For the linear range
+we use moment inequalities and an estimate for matches between two
+arrays of binomial coefficients in Sections~\ref{bp:moments}
+and~\ref{bp:stability}. For the other two ranges we first build
+small supports with a prescribed primitive relation in
+Section~\ref{bp:construction}. A concentration inequality already
+gives the second assertion. For the third we count elements in
+a finite group by separating the coordinates on which the sum
+can concentrate. The group estimate in Sections~\ref{bp:group}
+and~\ref{bp:encoding} also gives a numerical criterion for individual
+prime powers in Section~\ref{bp:finish}.
+
+\section{What can be read from a denominator?}
+\label{bp:upper}
+
+\begin{proposition}\label{bp:periodcriterion}
+The function \(F_n\) is proper rational, with all poles at roots of
+unity. The least quasiperiod \(Q_n\) equals the least common multiple
+of their orders and divides the least common multiple of the vertex
+denominators of \(P_n\).
+\end{proposition}
+
+\begin{proof}
+Let \(T\) be the least common multiple of the vertex denominators.
+Triangulate using only vertices, with a common vertex in every
+maximal simplex. One construction orders the vertices and cones from
+the first vertex over triangulations of all facets missing it.
+Use the induced ordering recursively on faces. These triangulations
+agree on intersections by induction. In fact on a face missing the
+first vertex one obtains its own recursive triangulation, and on a
+face containing that vertex one obtains the cones over its opposite
+facets. Each such opposite facet is the intersection with a facet
+of the original polytope missing the first vertex. Rays from the
+first vertex meet one of the latter facets at their last point in
+the polytope, proving coverage. The case of a point starts the
+construction.
+
+For a simplex with \(b\) vertices the homogenized rays have linearly
+independent integral representatives of height \(T\). Splitting each
+ray coefficient into integer and fractional parts gives a generating
+series with denominator \((1-z^T)^b\) and numerator counting integral
+points in the half-open parallelepiped spanned by those representatives.
+Its heights range from zero to at most \(bT-1\). Inclusion-exclusion
+over the maximal simplices uses the same argument on their common
+faces. The intersections are nonempty even before dilation, so
+inclusion-exclusion works at scale zero as well. This proves properness
+and the restriction on poles.
+
+Partial fractions express the coefficients at every \(k\ge0\) as a
+sum of polynomials in \(k\) times inverse powers of the poles.
+Conversely a quasiperiod \(Q\) gives a rational series with poles
+only at \(Q\)th roots of unity by summing polynomials on residue
+classes. The two implications give the assertion.
+\end{proof}
+
+At a vertex, the columns \((1,\epsilon)\) on the positive support
+are independent, since a dependence allows a small perturbation
+in both directions. If the support size is \(v\), then \(2\le v\le n+1\).
+A nonsingular minor of order \(v\) must use the row of ones because
+the signed rows annihilate a positive vector. Replace each signed
+row of this minor by its average with the first row. The resulting
+matrix and right side are integral. By Cramer's rule the denominator
+divides the absolute determinant, which is at most
+\(v^{v/2}/2^{v-1}\) by applying Hadamard's inequality before the
+row operations. This bound increases for \(v\ge2\), as follows from
+\((1+1/v)^v\ge2\). Proposition~\ref{bp:periodcriterion} now proves
+the upper bound in Theorem~\ref{bp:main}.
+
+\begin{example}\label{bp:five}
+Equation~(10) of \cite{bp:gmwx} gives \(G_5(\sqrt z)=F_5(z)\)
+with denominator
+\[
+ (1-z)^9(1-z^2)^8(1-z^3)^6(1-z^4)^3(1-z^5).
+\]
+Grouping coefficients of the numerator \(N_5\) by exponent modulo
+three, four and five gives these cyclotomic remainders.
+\[
+ \begin{array}{c|ccc}
+     &\Phi_3&\Phi_4&\Phi_5\\ \hline
+ N_5 &-2400z&-960&-320(z+z^2+z^3).
+ \end{array}
+\]
+At a primitive fifth root the last remainder equals
+\(320(1+z^4)\ne0\). Thus primitive roots of all three orders are
+poles. Every possible order divides \(60\), so \(Q_5=60\).
+\end{example}
+
+\section{The leading contributions at a root of unity}
+\label{bp:local}
+
+Write \(\mathbb T\) for the unit circle, give its powers probability
+Haar measure and write \(x^\epsilon=\prod_i x_i^{\epsilon_i}\).
+The constant term in \cite[(8)]{bp:gmwx} takes the form
+\begin{equation}\label{bp:torus}
+ G_n(t)=\int_{\mathbb T^n}\prod_{\epsilon\in E_n}
+                      (1-tx^\epsilon)^{-1}\,dx,\qquad |t|<1 .
+\end{equation}
+Indeed the geometric expansions converge absolutely and integration
+selects exactly the zero signed sums. The total multiplicity of such
+a sum is even.
+
+Fix an integer \(q>1\) and \(\zeta=\exp(\pi i/q)\).
+By \eqref{bp:series} a pole of \(G_n\) at \(\zeta\) gives a
+pole of \(F_n\) at \(\zeta^2\), and hence \(q\mid Q_n\).
+
+\begin{definition}
+A word is \emph{active} at \(x\in\mathbb T^n\) if
+\(\zeta x^\epsilon=1\). Write \(A(x)\) for the active set.
+A nonempty set of words is \emph{balanced} if it supports a
+probability distribution positive on every word with all coordinate
+means zero. Let \(M\) be the largest size of a balanced subset of
+any \(A(x)\), or zero if no such subset exists. Write
+\(\rho=M/2^n\). When \(M>0\), a \emph{maximizer} is a point
+admitting such a subset of size \(M\).
+\end{definition}
+
+A balance certifies that all words in its support can occur together.
+In contrast, the density \(\rho\) uses the uniform counting measure
+on the cube. The distinction will matter when we construct balances
+on fibers of a product map.
+
+\begin{lemma}\label{bp:span}
+Suppose \(M>0\). At every maximizer the whole active set is balanced
+of size \(M\) and spans \(\mathbb R^n\). The maximum of
+\(|B|-\operatorname{rank} B\) over balanced active subsets is
+\(D=M-n>0\), attained only at these sets. There are finitely many
+maximizers, all torsion points.
+\end{lemma}
+
+\begin{proof}
+If \(B\) has rank \(r<n\), project onto \(r\) coordinates injective
+on its span. On that span the missing coordinates are linear
+combinations of the retained ones. Substitute in fixed real arguments
+of the character to obtain a character on the projected cube with
+the same target. Add \(n-r\) coordinates of character value one,
+using independent fair signs there. This gives a balanced active
+subset of rank \(n\) and size \(2^{n-r}|B|\). Both the size and the
+size minus rank increase, since
+\((2^{n-r}-1)|B|>n-r\) for \(|B|\ge2\).
+
+The nonnegative cone of a balanced set equals its span, as the
+positive zero relation puts the negative of each generator in the
+cone. For a spanning set, any additional active word could therefore
+be given positive weight, its contribution canceled and the old
+positive weights retained. These observations give both maximality
+claims. A spanning set with a positive zero relation has size at
+least \(n+1\). Finally the equations on \(n\) independent words have
+only finitely many solutions. Applying the adjugate of their integer
+matrix shows that a fixed nonzero power of each coordinate is a root
+of unity. There are only finitely many choices of words.
+\end{proof}
+
+Write \(\mu_q\) for the group of \(q\)th roots of unity. A
+\emph{flip} at \(x\) will mean a nonempty proper set of coordinates
+whose simultaneous sign reversal preserves \(x^\epsilon\) on
+\emph{every} word.
+
+\begin{proposition}[Phase criterion]\label{bp:phase}
+Suppose \(M>0\). If at each maximizer at least one of the following
+conditions holds, then \(G_n\) has a pole of order \(M-n\) at
+\(\zeta\), so \(q\mid Q_n\).
+\begin{enumerate}
+\item There is a flip at \(x\).
+\item All \(x_i^2\) belong to \(\mu_q\).
+\item Every antipodal pair contains an active word.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Put \(t=e^{-\tau}\zeta\) with \(\tau\downarrow0\). Near \(x_0\)
+write \(x=x_0u\) and \(A=A(x_0)\). Multiply the inactive factors
+by a smooth cutoff supported in this neighborhood, small enough
+that their denominators stay away from zero. The product
+\(\psi_\tau(u)\) converges smoothly to \(\psi_0(u)\). With
+\(\widehat\psi(j)=\int\psi(u)u^{-j}\,du\), the localized integral is
+\begin{equation}\label{bp:localized}
+ \sum_{y\in\mathbb Z^n}\widehat\psi_\tau(-y)P_{A,y}(\tau),
+ \qquad
+ P_{A,y}(\tau)=
+ \sum_{\substack{m\in\mathbb Z_{\ge0}^A\\
+                  \sum_{\epsilon\in A}m_\epsilon\epsilon=y}}
+          e^{-\tau\sum_\epsilon m_\epsilon}.
+\end{equation}
+Integration by parts gives uniform decay of the Fourier coefficients
+faster than any prescribed inverse power of \(1+|y|\).
+
+Let \(B\) be the union of the balanced subsets of \(A\). If nonempty
+it is balanced by adding witnesses. In the quotient by its span,
+the remaining words have convex hull avoiding zero. Otherwise a
+convex combination projecting to zero could be canceled by the
+cone of \(B\). Adding an old positive relation when necessary would
+put a new word in a balanced subset. Consequently, when
+\(A\setminus B\ne\varnothing\), strict separation gives a linear
+functional zero on \(B\) and positive on \(A\setminus B\).
+This also works for \(B=\varnothing\). It follows that
+\(\sum_{\epsilon\in A\setminus B}m_\epsilon=O(|y|)\).
+
+In \(B\) choose independent pivot columns spanning the others.
+Fixing all nonpivot multiplicities determines the pivot ones if
+a solution exists. Summing geometric series over the free entries
+in \(B\) gives
+\[
+ P_{A,y}(\tau)=O\left((1+|y|)^{|A\setminus B|}
+                   \tau^{-(|B|-\operatorname{rank}B)}\right),
+ \qquad 0<\tau\le1 ,
+\]
+with exponent zero for empty \(B\). By Lemma~\ref{bp:span},
+a neighborhood centered away from a maximizer contributes
+\(O(\tau^{-(D-1)})\). Choose disjoint neighborhoods of the finitely
+many maximizers with cutoffs equal to one near their centers. A
+finite smooth partition on the compact remainder gives the same
+lower-order bound there.
+
+At a maximizer \(A=B\) and \(P_{A,y}=O(\tau^{-D})\) uniformly
+in \(y\). Also \(P_{A,0}\asymp\tau^{-D}\). In fact the rational
+nullspace has dimension \(D\) and contains a relatively open
+positive cone. Choose \(D\) linearly independent positive rational
+vectors there and clear denominators. Their nonnegative integral
+combinations give distinct summands, yielding the lower bound by
+a product of geometric series.
+
+Put \(\Lambda=\sum_{\epsilon\in A}\mathbb Z\epsilon\). For each
+fixed \(y\in\Lambda\), both \(y\) and \(-y\) have nonnegative
+integral representations on \(A\), by adding a sufficiently large
+positive integral null vector to signed representations. Translating
+in the two directions bounds \(P_{A,y}/P_{A,0}\) between
+\(e^{-c_y\tau}\) and \(e^{c'_y\tau}\) for constants depending on
+\(y\). The ratio tends to one on the lattice, is zero off it, and
+is bounded uniformly in \(y\). Dividing \eqref{bp:localized} by
+\(P_{A,0}\) and passing to the limit now gives
+\begin{align}
+ \sum_{y\in\Lambda}\widehat\psi_0(-y)
+ &=\frac1{|\Lambda^\perp|}\sum_{u\in\Lambda^\perp}\psi_0(u)
+ \notag\\
+ &=\frac1{|\Lambda^\perp|}
+      \prod_{\epsilon\notin A}(1-\zeta x_0^\epsilon)^{-1}.
+ \label{bp:localead}
+\end{align}
+Here \(\Lambda^\perp\) is the finite group of \(u\) with
+\(u^y=1\) for every \(y\in\Lambda\). The first equality averages
+the absolutely convergent Fourier series over this group. The
+character sum is the indicator of the lattice, as is seen by putting
+a lattice basis in Smith normal form. For the second equality take
+the cutoff small enough to exclude the other points of
+\(x_0\Lambda^\perp\).
+
+It remains to compare phases. No active word has an active antipode
+since \(\zeta^2\ne1\). The antipode of each active word contributes
+denominator \(1-\zeta^2\). A pair with both words inactive contributes
+the product of denominators
+\[
+   2\zeta\bigl(\cos(\pi/q)-\operatorname{Re}x_0^\epsilon\bigr).
+\]
+The real factors are nonzero. Under the first condition a flip
+preserving the character pairs them equally, since the flip fixes
+no antipodal pair. Under the second, one active word puts all values
+in \(\zeta^{-1}\mu_q\). Their real parts are at most
+\(\cos(\pi/q)\), with equality only at \(\zeta^{\pm1}\), excluded
+in an inactive pair. The third condition leaves no such factors.
+Thus in all cases \eqref{bp:localead} is a positive real multiple of
+\[
+      (1-\zeta^2)^{-M}\zeta^{-(2^{n-1}-M)}.
+\]
+After rotation to this common direction, the real part of the sum
+of maximizing contributions is bounded below by a positive constant
+times \(\tau^{-D}\) for small \(\tau\). All other contributions
+have lower order. The matching upper bound and rationality give
+the asserted pole order.
+\end{proof}
+
+\section{Projection and the distribution of orders}
+\label{bp:projection}
+
+From now on \(q=p^a>1\) is a prime power. For any root of unity \(v\)
+put \(d(v)=\operatorname{ord}(v^2)\). The maximum \(\rho\) depends
+on the target only through \(d(\zeta)=q\). Indeed a target with this
+same squared order is \(\pm\zeta^u\) for a unit \(u\) modulo \(q\).
+Raise the coordinates to that power and absorb a minus sign in one
+coordinate if needed. All old equalities persist. Interchanging
+targets gives equality of maxima. Padding with coordinates equal to
+one shows also that the maximum density cannot decrease with dimension.
+
+At a maximizer project the finite cyclic group generated by \(x_i\)
+and \(\zeta\) onto its \(p\)-primary part. Denote the images by
+\(z_i\) and \(\xi\). We still have \(d(\xi)=q\). The active set
+is unchanged, since it stays active and any extra word could join
+its full-rank balance by Lemma~\ref{bp:span}.
+
+Put \(d_i=d(z_i)\). A coordinate with \(d_i=1\) gives invariance of
+the projected active set under flipping this sign. Comparing the
+original equations gives \(x_i^2=1\). Likewise two coordinates with
+\(d_i=d_j=2\) can be flipped together in the projected equations.
+Full rank ensures both equal and opposite signs occur at these two
+positions among active words. Comparing the original equations gives
+\(x_i^2=x_j^2\in\{1,-1\}\). Either symmetry therefore lifts to a
+flip of the original character for \(n>2\). We call these two cases
+\emph{projected flips}. In all applications requiring a flip we have
+\(n\ge3\).
+
+\begin{lemma}[Packing bound]\label{bp:packing}
+At a maximizer without a projected flip, for every power \(d\) of
+\(p\) with \(1<d<q\) fewer than \(3(d-1)\) of the \(d_i\) are at
+most \(d\).
+\end{lemma}
+
+\begin{proof}
+Choose the smallest offending power \(d\). It exceeds two. Sort
+\(3(d-1)\) qualifying positions by increasing order and distribute
+them cyclically to three blocks \(K,I,J\), starting with \(K\).
+In each block the \(j\)th order exceeds \(j\). Indeed for every
+smaller power \(e>1\) at most \(3(e-1)-1\) selected orders are
+at most \(e\), so at most \(e-1\) in each block. The order \(d\)
+itself exceeds the length of each block. Any selected order two
+lies in \(K\).
+
+The sign products on each block fill a coset of \(\mu_d\). Starting
+from all negative signs, changing one sign to positive multiplies by
+its square. After \(j\) positions we have at least \(j+1\) subset
+products. If there were just \(j\) before adjoining the \(j\)th
+multiplier, that set could not be invariant under an element of order
+greater than \(j\), proving the induction.
+
+On \(I,J\) together, the entire fiber of any attainable product has
+a positive balance. Choose the product on \(I\) uniformly over its
+coset and use the unique complementary product on \(J\). Given them,
+choose the two words independently and uniformly in their respective
+fibers. The product marginals are both uniform. Each coset is closed
+under inversion because its representative has square in \(\mu_d\).
+Sign negation bijects inverse fibers in either block. Thus each
+block marginal is invariant under negation and every feasible word
+pair has positive probability.
+
+Write \(R\) for the remaining positions and \(A\) for the projection
+of the active words onto \(R\). It is balanced. The set \(R\) is
+nonempty, since otherwise squaring an active equation would put
+\(\xi^2\) in \(\mu_d\). If the product cosets on \(K\) and on
+\(I,J\) together are respectively \(c_0\mu_d\) and \(u_0\mu_d\),
+completeness gives
+\[
+ \epsilon\in A\quad\Longleftrightarrow\quad
+ \gamma_\epsilon=(\xi c_0u_0 z_R^\epsilon)^{-1}\in\mu_d.
+\]
+Let \(P(v)\) be the probability of product \(u_0v\) on \(I,J\)
+under independent fair signs. Put \(\omega=\exp(2\pi i/d)\).
+Fix the product on \(K\) at \(c_0\omega^t\), remove that block
+and multiply coordinates in \(R\) by \(\omega^{b_i}\), for
+\(t\in\mathbb Z/d\mathbb Z\) and \(b\in(\mathbb Z/d\mathbb Z)^R\).
+The new density is
+\[
+   F(t,b)=2^{-|R|}\sum_{\epsilon\in A}
+                    P(\gamma_\epsilon\omega^{-t-b\cdot\epsilon}).
+\]
+The projection remains exactly \(A\), and using the conditional
+balances over a positive balance of \(A\) balances the whole new
+fiber. The new target \(\xi c_0\omega^t\) still has squared order
+\(q\), since its square differs from \(\xi^2\) by an element of
+\(\mu_d\) and \(d\mid q/p\). By padding, \(F(t,b)\le\rho\).
+
+At \(b=0\) averaging with the actual fair-sign law of the product
+on \(K\) gives \(\rho\). Every \(t\) occurs, so \(F(t,0)=\rho\)
+for each \(t\). Now \(\sum_t F(t,b)=2^{-|R|}|A|\) is independent
+of \(b\), whence \(F(t,b)=\rho\) everywhere. Taking the first
+Fourier coefficient in \(t\) yields
+\[
+ 0=2^{-|R|}
+ \left(\sum_{v\in\mu_d}P(v)v^{-1}\right)
+             \sum_{\epsilon\in A}\gamma_\epsilon
+                               \omega^{-b\cdot\epsilon}.
+\]
+The parenthesis equals \(u_0\prod_{i\in I\cup J}\operatorname{Re}z_i\),
+nonzero by the placement of order two. The final characters are
+distinct because \(d>2\), and the coefficients are nonzero.
+Orthogonality contradicts the identity for all \(b\).
+\end{proof}
+
+The next consequence will be used in the two larger ranges. We
+state it here so those arguments can be read independently of the
+moment analysis for the linear range.
+
+\begin{corollary}\label{bp:high}
+Suppose \(q>(n+1)/2\), \(n\ge36\) and a maximizer without a
+projected flip exists. In the finite group \(G\) generated by the
+projected squares \(a_i=z_i^2\), written additively, we have
+\(q\mid |G|\). A fiber of the map
+\[
+  \{0,1\}^n\longrightarrow G,\qquad y\longmapsto\sum_i y_i a_i
+\]
+has density \(\rho\) and full affine span. At least \(n-3\sqrt n\)
+letters have order at least \(\sqrt n\). On any \(k\ge1\) of these
+positions the maximum atom of the sum with independent fair bits
+is at most
+\begin{equation}\label{bp:atom}
+   n^{-1/2}+\sqrt{2/(\pi k)}.
+\end{equation}
+In particular \(\rho<3/\sqrt n\).
+\end{corollary}
+
+\begin{proof}
+In multiplicative notation \(y_i=(1+\epsilon_i)/2\) turns the
+active equation into
+\(\prod_i a_i^{y_i}=\xi^{-1}\prod_i z_i\).
+An active word gives \(\xi^{-2}=\prod_i a_i^{\epsilon_i}\), proving
+the divisibility. The affine span is full since the signed words
+span and their affine hull contains zero. Apply Lemma~\ref{bp:packing}
+to the largest nontrivial power of \(p\) strictly below
+\(\sqrt n<q\), if there is one. All orders are greater than one,
+so this proves the claimed count.
+
+For a letter of order \(d\), evaluation of a uniform character at
+it is uniform over \(\mu_d\). Fourier inversion and H\"older's
+inequality bound any atom by the largest of the moments
+\[
+ \frac1d\sum_{j=0}^{d-1}|\cos(\pi j/d)|^k
+ \le\frac1d+2\int_0^{1/2}\cos^k(\pi u)\,du
+ \le\frac1d+\sqrt{\frac2{\pi k}}.
+\]
+Use monotonicity on the half interval and
+\(\cos x\le e^{-x^2/2}\) for \(0\le x\le\pi/2\), by integrating
+\(\tan x\ge x\). Conditioning on all other bits with
+\(k\ge n-3\sqrt n\ge n/2\) finishes the proof.
+\end{proof}
+
+\section{A moment inequality and the two extreme layers}
+\label{bp:moments}
+
+We prove the linear bound by fixing \(q\) and writing \(N=n+1\).
+We shall first handle \(N\ge2q\) and then the interval
+\(39q/20\le N<2q\). In each range an explicit construction gives
+\(\rho>0\). It suffices to analyze an arbitrary maximizer without
+a projected flip.
+
+\subsection{Adjoining the target}
+
+Use the augmented list
+\[
+     (v_0,v_1,\ldots,v_n)=(\xi,z_1,\ldots,z_n).
+\]
+The probability that \(\prod_{i=0}^n v_i^{\epsilon_i}=1\) under
+independent fair signs is \(\rho\). Fixing the first sign positive
+recovers the active set, while the negative case is its negation.
+In particular the augmented solutions are exactly the same for
+\((\zeta,x_1,\ldots,x_n)\). Their real span is \(\mathbb R^N\).
+A positive balance of the old active set averages the vectors
+\((1,\epsilon)\) to \((1,0)\), and subtraction leaves a spanning
+set in the other coordinates.
+
+For a uniform integer \(j\) modulo a common multiple of all root
+orders set \(f_v(j)=|\operatorname{Re}(v^j)|\). Orthogonality gives
+\begin{equation}\label{bp:augment}
+  \rho=\mathbb E_j\prod_i\operatorname{Re}(v_i^j)
+           \le \mathbb E_j\prod_i f_{v_i}(j).
+\end{equation}
+Write
+\[
+  c_u=4^{-u}\binom{2u}{u},\qquad
+  P_u(s)=4^{-u}\binom{2u}{u+s},\qquad
+  \delta_q=c_q+2\cdot4^{-q},
+\]
+taking \(P_u(s)=0\) for \(|s|>u\).
+The ratio \(c_{u+1}/c_u=(2u+1)/(2u+2)\) shows by squaring
+that \(\sqrt u\,c_u\) increases strictly and
+\(\sqrt{u+1}\,c_u\) decreases strictly for \(u\ge1\). Thus
+\begin{equation}\label{bp:binomial}
+    \frac1{2\sqrt u}\le c_u\le\frac1{\sqrt{2(u+1)}}.
+\end{equation}
+
+Call a factor small if \(d(v)<q\) and large otherwise. In our case
+\(d(v)>1\) for all factors. The target is large. For \(h\le q\)
+and a large factor we have
+\begin{equation}\label{bp:large}
+  \mathbb E f_v^{2h}\le
+  \begin{cases}
+     c_h,&h<q,\\
+     \delta_q,&h=q .
+  \end{cases}
+\end{equation}
+Indeed \(f_v^{2h}=\sum_{s=-h}^h P_h(s)(v^2)^{js}\), and the
+surviving indices are multiples of \(d(v)\).
+
+\begin{lemma}[Mixed moments]\label{bp:mixed}
+Retain \(2h\le N\) factors for some \(h\le q\), including the target
+and all \(k\) small factors. Let \(S\) index the latter. Put
+\[
+  e=q/d,\quad s_d=2(e-1),\quad t_d=2h-s_d,\qquad
+  \beta=\sum_{i\in S}1/t_{d_i}.
+\]
+Suppose \(t_d\ge2(d-1)\) for each small order \(d\) and
+\(\beta<1\). If \(g\) is the geometric mean of the
+\(\ell=2h-k\) retained large factors, then
+\begin{equation}\label{bp:combine}
+ \rho\le(1-\beta)\mathbb E g^{2h}
+            +\sum_{i\in S}\frac{c_{d_i-1}c_{q/d_i-1}}{t_{d_i}}.
+\end{equation}
+For \(de=q\), \(d,e\ge2\), one has
+\[
+ c_{d-1}c_{e-1}<c_q,\qquad
+ c_{d-1}c_{e-1}<\tfrac34c_q\quad\text{if }q\ge23 .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a small factor \(f_v\) of order \(d=d(v)\) and a large
+factor \(f_w\). Conditional on \(j\bmod d\), the first factor is
+fixed. In \(f_w^{s_d}\) the Fourier indices have absolute value at
+most \(e-1\). Along this progression the base \((w^2)^d\) has
+order \(d(w)/d\ge e\), by nesting of the powers of \(p\).
+Only the constant term survives. Therefore
+\[
+ \mathbb E f_v^{t_d}f_w^{s_d}
+      \le c_{e-1}\mathbb E f_v^{2(d-1)}=c_{e-1}c_{d-1}.
+\]
+Discarding other factors in \eqref{bp:augment} can only increase
+the bound. For the retained product use
+\[
+ g^\ell\prod_{i\in S} f_{v_i}
+ =(g^{2h})^{1-\beta}
+   \prod_{i\in S}\left(f_{v_i}^{t_{d_i}}g^{s_{d_i}}\right)^{1/t_{d_i}} .
+\]
+The exponents on \(g\) sum to \(2h-k\). Apply weighted
+arithmetic--geometric mean and bound \(g^{s_{d_i}}\) by the
+mean of the corresponding powers of the \(\ell\) individual
+factors. Taking expectations gives \eqref{bp:combine}.
+
+By \eqref{bp:binomial} the product of the two coefficients is at
+most \(1/(2\sqrt q)<c_q\), including when \(d=e=2\). For
+\(q\ge23\), if one factor of \(q\) is two, the other is at least
+ten. Otherwise the smaller is at least three and the larger at
+least five. Monotonicity gives
+\[
+  \sqrt q\,c_{d-1}c_{e-1}
+    \le\max\{\sqrt5\,c_9,\sqrt{15}\,c_2c_4\}
+    <\tfrac94 c_9\le\tfrac34\sqrt q\,c_q,
+\]
+where the strict comparison follows directly from the binomial
+coefficients.
+\end{proof}
+
+\begin{proposition}\label{bp:endpoint}
+If \(N\ge2q\), then \(q\mid Q_n\).
+\end{proposition}
+
+\begin{proof}
+Take \(2q-1\) ordinary coordinates equal to \(\zeta\) and pad by
+ones. The active words have \(q-1\) or \(2q-1\) plus signs on
+those coordinates. Uniform laws on the two layers have opposite
+coordinate means in sign, so a positive mixture balances the set.
+Counting, or adjoining the target, gives \(\rho\ge\delta_q\).
+For \(q=2\) this is half the cube, so every maximizing active set
+meets every antipodal pair. Proposition~\ref{bp:phase} applies.
+
+Let \(q>2\) and consider a maximizer without a projected flip.
+Use \(h=q\) in Lemma~\ref{bp:mixed}. There are no small orders
+for a prime, and \(k<3(q/p-1)\) otherwise by
+Lemma~\ref{bp:packing}. Thus we can retain all small factors and
+the target. For each small order \(d\), \(t_d\ge q+2\ge2(d-1)\).
+For odd \(p\), \(k<q\) gives \(\beta<1\). For \(p=2\) at most
+one order is two and every other small order is at least four,
+whence
+\[
+    \beta\le\frac1{q+2}+\frac{3(q/2-1)}{3q/2+2}<1 .
+\]
+The arithmetic mean bound on \(g^{2q}\) and \eqref{bp:large}
+give \(\mathbb E g^{2q}\le\delta_q\). By \eqref{bp:combine}
+a single small order would contradict \(\rho\ge\delta_q\).
+
+If \(N>2q\), discarding any of the now large factors gives a strict
+loss in the product at \(j=1\), as every absolute real part is
+strictly between zero and one. Thus this case can only have
+maximizers with projected flips. For \(N=2q\), equality throughout
+forces \(|\operatorname{Re}z_i|=|\operatorname{Re}\xi|\) by the
+arithmetic mean bound at \(j=1\). Inverting individual coordinates
+as necessary, write \(z_i=\alpha_i\xi\), \(\alpha_i=\pm1\).
+Equality in \eqref{bp:augment} at \(j=1\) forces
+\(\prod_i\alpha_i=1\). Hence for \(j'\) ordinary plus signs the
+equation becomes \((\xi^2)^{j'-q+1}=1\), which gives precisely
+the two layers above.
+
+Invert the same original coordinates. Exchanging two positions in
+the \(q-1\) layer shows that all \(x_i^2\) equal some \(v\).
+Comparing with the all-plus word gives \(v^q=1\). This proves
+the second condition of Proposition~\ref{bp:phase}, unchanged on
+reversing inversions. All other maximizers satisfy its first
+condition.
+\end{proof}
+
+\section{Stability below the two-layer threshold}
+\label{bp:stability}
+
+It remains for the first assertion of Theorem~\ref{bp:main} to
+treat
+\begin{equation}\label{bp:near}
+    N=2q-r,\qquad 1\le r\le q/20 .
+\end{equation}
+Here \(q\ge23\), the smallest prime power at least twenty.
+We shall find many equal or inverse squares in the projected
+character. The full rank of the original augmented solutions will
+then determine their order.
+
+\subsection{A lower bound and the cost of small orders}
+
+Use \(N-r\) augmented entries equal to \(\zeta\), including the
+target, and \(r\) equal to \(\zeta^2\). The total of the exponents
+is \(2q\). With target sign positive, the all-plus word is active,
+as are the words with ordinary plus weight \(q-1\), counting the
+two kinds of entries with weights one and two. These exhaust the
+active set.
+
+For a positive balance first put a law on the layer of weight
+\(q-1\) with every inclusion probability equal to
+\(u_0=(q-1)/(2q-1)\). Each number \(j=0,\ldots,r\) of included
+weight-two entries is possible, since
+\(0\le q-1-2j\le 2(q-r)-1\). Give these integers a distribution
+positive everywhere with mean \(ru_0\), possible as \(0<ru_0<r\).
+Conditional on \(j\), choose uniformly in each weight class.
+The weight-two inclusion probabilities are \(u_0\), and the fixed
+total weight forces the same for weight-one positions. Assigning mass \(1/(2q)\) to the all-plus
+word and the remaining mass to this law raises all inclusion
+probabilities to \(1/2\).
+
+For integers \(0\le s\le u\),
+\begin{equation}\label{bp:product}
+ \frac{P_u(s)}{c_u}
+  =\prod_{i=1}^s\left(1-\frac{2i-1}{u+i}\right)
+  \ge 1-\frac{s^2}{u+1}.
+\end{equation}
+Subtract the sum of the individual losses from one. If \(S_r\)
+is a sum of \(r\) independent fair signs, the probability of a zero
+weighted sum on all augmented positions is
+\(\mathbb E P_{q-r}(S_r)\). Using symmetry and
+\(\mathbb E S_r^2=r\) gives
+\begin{equation}\label{bp:nearbase}
+ \rho\ge (1-\varepsilon)c_{q-r},\qquad
+ \varepsilon=\frac{r}{q-r+1}\le\frac1{19}.
+\end{equation}
+
+Take an arbitrary maximizer without a projected flip. Put
+\(h=\lfloor N/2\rfloor\), so \(q-r\le h<q\), \(h\ge0.95q\)
+and \(h\ge22\). For \(2\le d\le q/2\),
+\(d+q/d\le q/2+2\) by expanding \((d-2)(d-q/2)\le0\). Thus
+\(h\ge d+q/d-2\), which gives \(t_d\ge2(d-1)\).
+Lemma~\ref{bp:packing} gives \(k\le1.5q\), so the required
+\(2h\) factors in Lemma~\ref{bp:mixed} can be selected.
+
+For odd \(p\), \(k<q\) and \(d\ge3\) give \(t_d>q\) and
+\(\beta<1\). For \(p=2\), \(q\ge32\), at most one order is two
+and at most eight are at most four. Lower bounds for \(t_d\)
+when \(d=2\), \(d=4\), \(d\ge8\) are \(0.9q,1.4q,1.65q\),
+respectively. Giving priority to the smaller denominators gives
+\[
+  \beta\le\frac1{0.9q}+\frac7{1.4q}+\frac{1.5q-8}{1.65q}<0.95 ,
+\]
+since the right side decreases from a value below \(0.95\) at
+\(q=32\). Combining \eqref{bp:nearbase} and Lemma~\ref{bp:mixed},
+\begin{equation}\label{bp:loss}
+ (1-\varepsilon)c_h\le\rho
+ \le(1-\beta)\mathbb E g^{2h}+\tfrac34\beta c_h .
+\end{equation}
+
+\subsection{A planar lattice of coefficient matches}
+
+Call squares equivalent if they are equal or inverse. The following
+estimate makes a definite loss in \eqref{bp:loss} whenever two large
+squares are inequivalent.
+
+\begin{lemma}\label{bp:matches}
+For \(22\le h<q\), \(q\ge23\), and two factors \(f_i=f_{v_i}\)
+and \(f_j=f_{v_j}\) with inequivalent squares of orders at least
+\(q\), we have
+\[
+                 \mathbb E f_i^h f_j^h\le\tfrac34 c_h .
+\]
+\end{lemma}
+
+\begin{proof}
+First take an even exponent \(2u\) with \(u\ge11\) and \(2u\le q\),
+allowing the endpoint for later interpolation. Write \(a=v_i^2\),
+\(b=v_j^2\). Expanding as in \eqref{bp:large} and reversing one
+Fourier index by symmetry gives
+\[
+ \mathbb E f_i^{2u} f_j^{2u}
+   =\sum_{(s,t)\in\mathcal L}P_u(s)P_u(t),\qquad
+ \mathcal L=\{(s,t)\in\mathbb Z^2:a^s=b^t\}.
+\]
+This counts every match even if characters repeat at \(2u=q\).
+For every integer \(u\ge1\) we have, with \(U=\sqrt{u+1/2}\),
+\begin{equation}\label{bp:gauss}
+                 P_u(s)\le c_u e^{-s^2/U^2}.
+\end{equation}
+Indeed the \(i\)th factor in \eqref{bp:product} is
+\((1-x_i)/(1+x_i)\) for \(x_i=(i-1/2)/(u+1/2)\).
+Its logarithm is at most \(-2x_i\). Sum and use symmetry.
+
+The index \(\Delta\) of \(\mathcal L\) is the order of the image
+of \((s,t)\mapsto a^s b^{-t}\), hence
+\(\operatorname{lcm}(\operatorname{ord}a,\operatorname{ord}b)\ge q\).
+The shortest nonzero length \(\nu\) satisfies
+\[
+                \sqrt5\le\nu\le\sqrt{2\Delta}.
+\]
+A shorter vector than \(\sqrt5\) would give a root of order at most
+two or equivalence of the squares. For the upper bound, two integer
+points in \([0,\lfloor\sqrt\Delta\rfloor]^2\) share a lattice coset.
+
+For \(x>0\) put \(\Theta(x)=\sum_{j\in\mathbb Z}e^{-x^2j^2}\).
+The Gaussian sum on a line is greatest at zero shift. In fact
+\[
+ \sum_{j\in\mathbb Z}e^{-x^2(j+c)^2}
+   =\frac{\sqrt\pi}{x}\sum_{k\in\mathbb Z}
+                 e^{-\pi^2k^2/x^2}e^{2\pi i kc}
+   \le \frac{\sqrt\pi}{x}\Theta(\pi/x)=\Theta(x).
+\]
+To obtain the identity, integrate against \(e^{-2\pi i kc}\) on
+a period and join the intervals. The resulting integral over
+\(\mathbb R\) is the Fourier transform of \(e^{-x^2t^2}\).
+Its value at zero is \(\sqrt\pi/x\), and differentiation in real
+frequency followed by integration by parts gives the factor
+\(e^{-\pi^2 k^2/x^2}\). Both series converge absolutely and uniformly
+for \(0\le c\le1\), and periodicity extends the identity to all \(c\).
+
+Partition \(\mathcal L\) into lines parallel to a shortest vector.
+On each occupied line the points are a translate of its integer
+multiples, since any extra point would yield a shorter difference.
+The perpendicular coordinates lie in \((\Delta/\nu)\mathbb Z\)
+by the determinant with that vector. Bounding each shifted sum by
+the unshifted one therefore gives
+\[
+ Z=\sum_{(s,t)\in\mathcal L}e^{-(s^2+t^2)/U^2}
+ \le\Theta(x)\Theta(y),\qquad x=\nu/U,\quad y=\Delta/(\nu U).
+\]
+Here \(xy\ge2q/(q+1)>1.91\) and
+\(y\ge\sqrt{\Delta/2}/U\ge\sqrt{q/(q+1)}>0.97\).
+
+We give numerical details for \(Z<0.86\sqrt u\). The estimate
+\[
+       \Theta(z)\le 1+\frac{2e^{-z^2}}{1-e^{-3z^2}}
+\]
+follows from \(j^2\ge1+3(j-1)\) for \(j\ge1\).
+For instance, all numerical upper bounds on \(\Theta\) below follow
+by replacing each \(e^{-v}\) in this estimate with
+\(\bigl(\sum_{j=0}^{20}v^j/j!\bigr)^{-1}\), using \(3.14<\pi<22/7\).
+For \(x\le1\) use \(\Theta(\pi/x)\le\Theta(\pi)<1.0002\) and
+\(\Theta(y)\le\Theta(1.91)<1.053\). Then
+\[
+  \frac Z{\sqrt u}
+     \le\frac{\sqrt\pi\sqrt{1+1/22}}{\sqrt5}
+                 \cdot1.0002\cdot1.053<0.86 .
+\]
+For \(x\ge1\), the smaller of \(x,y\) exceeds \(0.97\) and
+the larger exceeds \(\sqrt{1.91}>1.38\). Thus
+\(Z\le\Theta(0.97)\Theta(1.38)<1.84\cdot1.31<0.86\sqrt{11}\).
+
+Finally \(c_u^2\le1/(3u+1)\) by induction from \(u=1\), using
+\((2u+1)^2(3u+4)\le(2u+2)^2(3u+1)\).
+Also \(\sqrt{2u}\,c_{2u}\ge3c_9>5/9\). Hence
+\[
+  \frac{c_u^2}{c_{2u}}\le\frac{3\sqrt2}{5\sqrt u}
+       <\frac{0.85}{\sqrt u},\qquad
+  \mathbb E f_i^{2u} f_j^{2u}\le c_u^2 Z<0.74c_{2u}.
+\]
+For odd \(h\), both \(h-1\) and \(h+1\) lie in the range just
+proved. Cauchy--Schwarz bounds the moment by
+\(0.74\sqrt{c_{h-1}c_{h+1}}\), and
+\[
+ \frac{\sqrt{c_{h-1}c_{h+1}}}{c_h}
+ =\sqrt{\frac{2h(2h+1)}{(2h-1)(2h+2)}}<1.001.
+\]
+This proves the claim.
+\end{proof}
+
+\subsection{One large class of squares}
+
+Among the \(\ell\) retained large factors let \(\theta\) be the
+fraction of ordered pairs with inequivalent squares, including the
+diagonal in the denominator. Arithmetic--geometric mean on their
+\(h\)th powers, followed by squaring, gives
+\[
+ \mathbb E g^{2h}\le
+   \mathbb E\left(\ell^{-1}\sum_i f_i^h\right)^2
+   \le (1-\theta/4)c_h .
+\]
+Here Cauchy--Schwarz and \eqref{bp:large} bound every pair by
+\(c_h\), and Lemma~\ref{bp:matches} improves this for the
+inequivalent pairs. Consequently \eqref{bp:loss} gives
+\[
+               \beta+(1-\beta)\theta\le4\varepsilon .
+\]
+The fraction \(1-\theta\) is the sum of squared class fractions,
+at most the largest fraction. Since \(k/(2h)\le\beta\), a largest
+class \(\mathcal J\) has size \(m\) satisfying
+\begin{equation}\label{bp:majority}
+ m\ge\ell(1-\theta)\ge2h(1-\beta)(1-\theta)
+ \ge2h(1-4\varepsilon)\ge30h/19\ge1.5q .
+\end{equation}
+Write \(K\) for all other augmented positions, including any
+discarded ones. Using \(N\le2h+1\), \(h\le q-1\) and
+\(\varepsilon\le q/(19q+20)\) gives
+\begin{equation}\label{bp:exceptioncount}
+ \frac{|K|}q\le\frac{1+8h\varepsilon}q
+       \le\frac1q+\frac{8(q-1)}{19q+20}\le0.43 .
+\end{equation}
+The last inequality reduces to \((q-20)(17q+100)\ge0\).
+
+Invert individual augmented entries so that the squares on
+\(\mathcal J\) coincide at \(\eta\) of order \(H\ge q\). Make
+the same inversions in the original augmented list. These operations
+permute signs even when applied to the target. The two solution
+sets still agree and have rank \(N\). Choose a primitive
+\(2H\)th root \(w\) with \(w^2=\eta\), by choosing an odd
+representative of the exponent defining \(\eta\). The product
+on \(\mathcal J\) is a fixed sign times \(w^{S_m}\), with
+\(S_m\) a sum of \(m\) independent fair signs.
+
+Put \(l=\lfloor m/2\rfloor\). If \(l\le q-r\), the increasing
+sequence \(\sqrt j\,c_j\) and \eqref{bp:majority} yield
+\[
+ \frac{c_{q-r}}{c_l}\ge\sqrt{\frac{l}{q-r}}
+  \ge\sqrt{\frac{15}{19}-\frac1{2h}}
+  \ge\sqrt{\frac{15}{19}-\frac1{44}} .
+\]
+Indeed \(l\ge15h/19-1/2\) and \(q-r\le h\).
+If \(l>q-r\), the ratio is at least one. Thus in either case
+\begin{equation}\label{bp:sharpdensity}
+ \rho\ge\frac{18}{19}\sqrt{\frac{15}{19}-\frac1{44}}\,c_l
+       >0.829c_l .
+\end{equation}
+
+\subsection{The exceptional signs}
+
+For every integer \(s\),
+\begin{equation}\label{bp:signsum}
+        \Pr(S_m=s)\le c_l\exp(-s^2/(4q)).
+\end{equation}
+For even \(m\) use \eqref{bp:gauss} with index \(s/2\) when the
+sum is attainable, since \(l+1/2\le q\). For odd \(m=2l+1\)
+write \(|s|=2a+1\). The probability at one is
+\((1-1/(2l+2))c_l\), and the ratio of the probability at \(2a+1\)
+to the probability at one is
+\[
+ \prod_{j=1}^a\frac{l+1-j}{l+1+j}
+       \le \exp(-a(a+1)/(l+1)).
+\]
+Combining these bounds gives \(c_l\exp(-(s^2+1)/(4(l+1)))\),
+which suffices since \(l+1\le q\).
+
+As \(m<2q\le2H\), there are at most two attainable sums per
+residue modulo \(2H\), and if two occur then one has magnitude
+at least \(H\ge q\). For a residue at distance \(D\) from zero
+modulo \(2H\), its probability is at most
+\begin{equation}\label{bp:residue}
+             c_l\bigl(e^{-D^2/(4q)}+e^{-q/4}\bigr).
+\end{equation}
+All projected squares on \(K\) must lie in \(\mu_H\). Indeed
+the product on \(\mathcal J\) stays in one coset of \(\mu_H\)
+by parity. If a square on \(K\) lies outside that group, the
+two sign choices there require different cosets. Pairing exception
+patterns by that flip allows at most half to contribute, giving
+\(\rho\le(1+e^{-q/4})c_l/2\) by \eqref{bp:residue}, contrary to
+\eqref{bp:sharpdensity}.
+
+Write the projected entries as \(\alpha_i w^{b_i}\),
+\(\alpha_i\in\{-1,1\}\), with \(b_i=1\) on \(\mathcal J\) and
+integral \(|b_i|\le H/2\) on \(K\). Put
+\[
+   Y=\sum_{i\in K}b_i\epsilon_i,\qquad V=\sum_{i\in K}b_i^2.
+\]
+The product of the \(\alpha_i\) is independent of all signs.
+For some \(\sigma\in\{0,H\}\) the augmented equation becomes
+\begin{equation}\label{bp:congruence}
+               S_m+Y\equiv\sigma\pmod{2H}.
+\end{equation}
+Put \(D=\operatorname{dist}(Y-\sigma,2H\mathbb Z)\).
+Conditioning on the exceptions in \eqref{bp:residue} gives
+\begin{equation}\label{bp:quality}
+    \mathbb E e^{-D^2/(4q)}\ge\rho/c_l-e^{-q/4}
+                     >0.829-e^{-23/4}>0.825 .
+\end{equation}
+
+\begin{lemma}\label{bp:smallvariance}
+In \eqref{bp:congruence} one has \(\sigma=0\), \(V<5.2q\) and
+\(\sum_{i\in K}|b_i|<m\).
+\end{lemma}
+
+\begin{proof}
+For \(0\le\omega\le1/\sqrt q\) and \(D\ge0\),
+\[
+             1-\cos(\omega D)\le 2.7(1-e^{-D^2/(4q)}).
+\]
+Indeed put \(x=D/(2\sqrt q)\). For \(x\ge1.2\) use
+\(2/(1-e^{-1.44})<2.7\). For \(0<x\le1.2\),
+\(1-\cos(\omega D)\le2\sin^2 x\le2x^2e^{-x^2/3}\).
+To prove the last inequality, the derivative of
+\((1-x^2/3)\sin x-x\cos x\) is
+\((x/3)(\sin x-x\cos x)\ge0\) on this interval. Thus
+\(\cot x\le1/x-x/3\), giving
+\(\sin x/x\le e^{-x^2/6}\) by integration. Since
+\(1-e^{-x^2}\ge x^2e^{-x^2/2}\) by \(\sinh u\ge u\) for
+\(u\ge0\), the ratio is at most \(2e^{1.44/6}<2.7\).
+The case \(x=0\) is immediate.
+
+Let \(W_0=H/(\pi\sqrt q)\), \(j_0=\lfloor W_0\rfloor\ge1\)
+and \(\omega_j=\pi j/H\) for \(1\le j\le j_0\).
+At these frequencies reduction modulo \(2H\) and absolute value
+preserve the cosine. By independence and \eqref{bp:quality},
+\[
+ \cos(\omega_j\sigma)\prod_{i\in K}\cos(\omega_j b_i)
+  =\mathbb E\cos(\omega_j D)
+  >1-2.7\cdot0.175>21/40>1/2 .
+\]
+At \(j=1\) all factors in the product are nonnegative, so
+\(\sigma=0\). Each individual cosine has absolute value greater
+than \(1/2\) for every \(j\). Thus \(\omega_j b_i\) lies within
+\(\pi/3\) of a multiple of \(\pi\). At \(j=1\) this multiple
+is zero since \(|b_i|\le H/2\). The step size is therefore
+less than \(\pi/3\). It cannot cross the gap of length \(\pi/3\)
+between successive allowed intervals. We conclude
+\(|\omega_{j_0}b_i|<\pi/3\) for every \(i\in K\).
+
+Using \(\cos x\le e^{-x^2/2}\) there and \(j_0/W_0>1/2\),
+\[
+ V<\frac{2\log(40/21)}{\omega_{j_0}^2}
+     <8\log(40/21)q<5.2q .
+\]
+Now Cauchy--Schwarz and \eqref{bp:exceptioncount} give
+\(\sum_{i\in K}|b_i|\le\sqrt{|K|V}
+ <\sqrt{0.43\cdot5.2}\,q<1.5q\le m\).
+\end{proof}
+
+\subsection{Recovering the original character}
+
+Every signed sum in \eqref{bp:congruence} has absolute value
+at most \(m+\sum_{i\in K}|b_i|<2m<4q\). The augmented solutions
+span \(\mathbb R^N\), so one has nonzero dot product with the
+nonzero vector \((b_i)\). This dot product is a multiple of
+\(2H\) by Lemma~\ref{bp:smallvariance}. As \(H\) and \(q\) are
+powers of the same prime, \(H>q\) would imply \(H\ge2q\).
+Thus \(H=q\) and some solution has sum \(2q\) or \(-2q\).
+
+Let \(X_i\) denote the original augmented entries after the same
+inversions. For every exception pattern, \(Y\) has the parity of
+\(m\), since \eqref{bp:congruence} has a solution and sign changes
+preserve parity. As \(|Y|<m\), the layer \(S_m=-Y\) exists and
+contains both signs in every word. Every such word solves both
+augmented equations. Exchanging arbitrary majority positions
+with opposite signs gives \(X_i^2=X_j^2=v\) for
+\(i,j\in\mathcal J\). For \(i\in K\) change its sign from negative
+to positive, fixing the other exceptions and choosing a central
+layer word each time. The majority plus count changes by \(-b_i\).
+The ratio of the two products is \(X_i^2v^{-b_i}=1\).
+
+Finally compare a solution of sum \(\pm2q\) with a central one
+having the same exceptions. The majority plus counts differ by
+\(\pm q\), so \(v^q=1\). Every original square lies in \(\mu_q\),
+also after undoing all inversions. Proposition~\ref{bp:phase}
+applies at every maximizer, with projected flips handled as in
+Section~\ref{bp:projection}. Together with
+Proposition~\ref{bp:endpoint} this proves \(q\mid Q_n\) when
+\(N\ge39q/20\). Taking all prime powers in this range proves the
+first assertion of Theorem~\ref{bp:main}. The first prime power
+for which \eqref{bp:near} improves the integral threshold is
+\(q=23\), giving \(23\mid Q_{44}\).
+
+\section{Vertices with prescribed denominator}
+\label{bp:construction}
+
+For the two larger ranges of Theorem~\ref{bp:main} we use another
+source of balanced active sets. A vertex supported on few words
+can yield high density after we add free coordinates. The next
+lemma explains why the least denominator matters.
+
+\begin{lemma}\label{bp:activate}
+Suppose \(P_r\) has a vertex of least denominator \(q>1\) and
+support size \(v\). In each dimension \(n\ge r\), for the target
+\(\zeta=\exp(\pi i/q)\), the maximum balanced active density satisfies
+\[
+       \rho\ge v2^{-(v-1)}\ge (r+1)2^{-r}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(A\) be the matrix of signed columns on the support. Its
+rank is \(v-1\) by the vertex criterion in Section~\ref{bp:upper}.
+Retain \(v-1\) independent rows. Multiplying the vertex by \(q\)
+on its support gives a positive integral kernel vector \(w\) of
+sum \(2q\). Its entries are coprime. A common divisor would divide
+the sum \(q\) on one side of any bit and hence reduce the least
+denominator. Choose an integral vector \(z\) with \(w\cdot z=1\).
+The equation
+\[
+             A^{\mathsf T}\theta=2\pi z-(\pi/q)\mathbf1
+\]
+for the retained matrix is solvable, as its right side has dot product
+\(2\pi-(\pi/q)2q=0\) with \(w\). The corresponding torus point activates
+all \(v\) words. They remain distinct because the kernel is spanned
+by \(w>0\). Use the normalized weights for a balance.
+Extend by coordinates of value one, taking all signs on them.
+The density is \(v2^{-(v-1)}\), decreasing for integers \(v\ge2\),
+and \(v\le r+1\).
+\end{proof}
+
+Intervals of consecutive values of determinants of binary matrices
+have been studied before. Shah \cite{bp:shah} proved that every
+nonnegative integer up to a constant multiple of \(2^n/n\) is the
+determinant of a binary matrix of order \(n\). Shitov \cite{bp:shitov}
+obtained an interval whose endpoint has logarithm
+\(\tfrac12n\log n-O(n\log\log n)\). Prajapati
+\cite[Theorem~5.2]{bp:prajapati} prescribes the absolute value \(m\)
+of the determinant of a binary matrix \(D\) together with a
+nonnegative solution of \(Dx=\mathbf1\) having an entry \(1/m\), at
+nearly the smallest order
+that Hadamard's inequality permits. The next proposition asks for a
+strictly positive primitive dependence among distinct sign columns
+with prescribed sum \(2q\), which a prescribed determinant alone
+does not supply. Its proof uses none of these results. The digit
+system below has explicit constants and uses shared totals to keep
+every auxiliary weight on a prescribed side.
+
+\begin{proposition}\label{bp:vertices}
+For every integer \(r\ge256\), every integer \(1\le q<32B(r)\)
+is the least denominator of a vertex of \(P_r\). Moreover, for
+\(r\ge10^5\),
+\begin{equation}\label{bp:entropy}
+            \log B(r)\ge f(r):=\tfrac12r\log r-1.75r .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We construct weights on two sides, called plus and minus. The
+equations compare a subset sum on one side with a subset sum on
+the other, always using each position at most once in an equation.
+We require a one-dimensional nullspace and a nonnegative integer
+solution with sum \(q\) on each side and at least one unit weight.
+
+First see how to obtain a vertex. Remove the zero positions and
+restrict the equations. The nullspace still has dimension one by
+extension with zeros. Let the first sign row be positive on the
+plus side and negative on the minus side. For each comparison,
+reverse this row on both of the compared subsets. The new row is
+the first row minus twice the comparison row oriented from plus
+to minus. All these sign rows annihilate the solution and their
+span has dimension \(v-1\) for \(v\) surviving positions. Select
+\(v-1\) independent sign rows. Two equal columns would put their
+coordinate difference in a kernel spanned by a positive vector.
+We can therefore use the columns as distinct sign words and the
+weights divided by \(q\) as their multiplicities. The histogram
+is unique on this support, hence a vertex, and the unit weight
+gives denominator \(q\). Additional coordinates duplicating any
+row preserve these properties.
+
+For \(q<32\), take \(q\) unit weights on each side, equating
+all of them through a fixed unit on the opposite side. For the
+remaining \(q\), write \(q=32T+e\), where \(1\le T<B(r)\)
+and \(0\le e<32\). Use the powers \(h\in\mathcal H\) from
+\eqref{bp:budget} in any fixed order. Each gives \(h-1\) consecutive
+digit steps of base \(h/4\). The product of the step bases is
+\(B(r)\). With \(m\) total steps, write \(T\) in these successive
+bases, allowing leading zeroes. We want plus weights
+\begin{equation}\label{bp:recursion}
+      x_{i+1}=b_i x_i+d_i,\qquad 0\le d_i<b_i,\quad
+      x_0=0,\quad x_m=T\qquad(0\le i<m).
+\end{equation}
+Here \(x_0\) is an empty sum. The task is to multiply the inputs
+in each block simultaneously by its base, with only linearly many
+positions.
+
+Begin with a single minus unit and two plus copies equal to it.
+For each successive power of two through the largest needed digit
+bit, equate a new minus weight to the sum of the previous two plus
+copies and make two new plus copies of this minus weight. The
+minus positions express all the \(d_i\) as subset sums. The largest
+power needed is at most \(T\), since every digit is at most \(T\).
+The plus and minus totals so far are at most \(4T\) and \(2T\),
+respectively. All values are fixed up to the initial unit.
+
+Fix a block of order \(h\) and base \(b=h/4\). Obtain the
+normalized Hadamard matrix of order \(h\) from \([1]\) by iterating
+\[
+    H\longmapsto\begin{pmatrix}H&H\\ H&-H\end{pmatrix}.
+\]
+Delete its first row and column, and let \(A\) be the zero-one
+matrix indicating the remaining negative entries. The first row
+and column of the original matrix are all positive. Orthogonality
+therefore gives row and column sums \(2b\) in \(A\) and
+\[
+               A^{\mathsf T}A=b(I+\mathbf1\mathbf1^{\mathsf T}).
+\]
+Indeed two distinct columns have \(b\) common negatives by their
+equal negative counts and their Hamming distance \(2b\).
+
+Let \(X\) list the \(h-1\) inputs \(x_i\) of this block. Introduce
+\(h-1\) minus weights \(y=AX\), two plus weights \(t,t'\) and one
+minus weight \(u\), with
+\[
+              t=u,\qquad t'=u,\qquad t+t'=\sum_j y_j .
+\]
+Then \(t=b\sum_j X_j\). For the step at local column \(j\)
+impose the comparison
+\[
+                  x_{i+1}+t=(A^{\mathsf T}y)_j+d_i .
+\]
+The \(y\) positions are disjoint from the digit positions. These
+are legitimate subset comparisons, and the matrix identity reduces
+them exactly to \eqref{bp:recursion}. Consequently all the simultaneous
+equations have a unique solution given the unit, with integral
+nonnegative entries when the unit is one. This argument also covers
+an entire block of zero inputs.
+
+As the bases are at least two,
+\(\sum_{i=1}^m x_i\le2T\) and
+\(U=\sum_{i=0}^{m-1} b_i x_i\le2T\). Across the blocks,
+the \(y\)'s total \(2U\), the \(u\)'s total \(U\), and the
+\(t,t'\)'s total \(2U\). Together with the digits and inputs
+the plus total is at most \(10T\) and the minus total at most
+\(8T\). Make sixteen new copies of \(T=x_m\) on each side, first
+on the minus side, then on the plus side. Introduce one slack
+weight per side by equating the old list on that side plus the
+slack to the sixteen new copies on the other side. Both slacks
+are positive, and both sides now total \(32T\). Add \(e\) copies
+of the unit on each side using the opposite unit. Each side totals
+\(q\) and the sole free scalar remains the initial unit.
+
+If \(a=|\mathcal H|\), there are \(m=W-a\) steps. We used
+\(2m+3a\) digit and block positions, at most
+\(3(1+\lceil\log_2 r\rceil)\) for the powers of two since
+\(b_i\le r\), and at most \(32+2+62=96\) further positions.
+As \(a\le1+\log_2r\), the total is bounded by
+\(2W+100+4\lceil\log_2r\rceil\le r\), which suffices.
+
+Finally the entropy \(-\sum_h(h/W)\log(h/W)\) is at most
+\(2\log 2\). The largest remaining power always carries at least
+half the remaining mass. Splitting it off contributes at most
+\(\log2\) plus at most half the entropy bound for the rest,
+proving the estimate by induction. Write \(\lambda=\log2\). Then
+\[
+     \log B(r)\ge W\log W-4\lambda W-(1+\log_2 r)\log r .
+\]
+We have \(r/2-W\le60+2\log_2r\). The derivative of
+\(x\log x-4\lambda x\) on this interval is at most \(\log r\).
+The loss from \(\tfrac12r\log r\) is consequently at most
+\[
+        \tfrac52\lambda r+(61+3\log_2r)\log r<1.75r
+          \qquad(r\ge10^5).
+\]
+After division by \(r\) the second term decreases, and the
+whole expression divided by \(r\) is below \(1.746\) at
+\(10^5\). This proves \eqref{bp:entropy}.
+\end{proof}
+
+In particular if \(D_r\) is the largest integer through which
+every positive integer is a vertex denominator in dimension \(r\),
+then \(\log D_r=\tfrac12r\log r+O(r)\) by the determinant bound
+of Section~\ref{bp:upper}.
+
+\begin{proof}[Proof of the second assertion of Theorem~\ref{bp:main}]
+It suffices to treat prime powers \(q<32B(r)\). Those at most
+\((n+1)/2\) are covered by Proposition~\ref{bp:endpoint}. For
+larger ones, Proposition~\ref{bp:vertices} and
+Lemma~\ref{bp:activate} give \(\rho\ge(r+1)2^{-r}>3/\sqrt n\).
+By Corollary~\ref{bp:high} every maximizer has a projected flip.
+Each lifts to a flip of the original character, so
+Proposition~\ref{bp:phase} gives \(q\mid Q_n\).
+\end{proof}
+
+\section{Concentration in a finite group}
+\label{bp:group}
+
+The second assertion uses concentration on a single large set of
+coordinates. For the third we will need an upper bound on the order
+of the group itself. The saving in that bound comes from measuring
+concentration twice, first on a block and then on a carefully
+selected half of it.
+
+Let \(a_1,\ldots,a_n\) generate a finite abelian group \(G\), written
+additively. Put \(\phi(v)=\sum_i v_i a_i\) for \(v\in\mathbb Z^n\).
+Suppose that a fiber of \(\phi\) on \(\{0,1\}^n\) has full affine
+span and density \(\rho>0\). Assume at least \(n/2\) of the letters
+\(a_i\) have order at least \(\sqrt n\). We use
+\[
+ L=\log n,\quad J=\log L,\quad \lambda=\log2,\quad
+ s=\log(1/\rho),\quad H=s+1,\quad D=s/\lambda.
+\]
+Throughout this and the following section \(L\ge10^6\) and
+\(s\le L^2\). For \(B\subseteq\{1,\ldots,n\}\) let
+\(\alpha_B\) be minus the logarithm of the largest atom of the sum
+\(\sum_{i\in B}X_i a_i\) for independent fair bits \(X_i\).
+Conditioning on the other bits gives \(\alpha_B\le s\).
+
+\begin{theorem}\label{bp:groupestimate}
+Under these hypotheses there is a set \(T\) with
+\(L/2-4J\le a=\alpha_T\le s\) such that
+\begin{equation}\label{bp:gorder}
+      \log|G|\le \frac{s-a}{2\lambda}\log H+17.8s+4.3a .
+\end{equation}
+\end{theorem}
+
+We prove the theorem in stages. All sets and coordinate orderings
+below will be chosen once for the entire group.
+
+\subsection{Selecting a block}
+
+Let \(\widehat G\) be the character group. Define
+\[
+ U_B=\left\{\chi\in\widehat G:
+   \sum_{i\in B}|1-\chi(a_i)|^2\le8(\alpha_B+\lambda)\right\}.
+\]
+By \(|(1+z)/2|^2=1-|1-z|^2/4\) on the unit circle, the absolute
+characteristic function of the fair sum on \(B\) is at most
+\(e^{-\alpha_B}/2\) outside \(U_B\). Fourier inversion at a largest
+atom gives
+\begin{equation}\label{bp:many}
+       |U_B|/|G|\ge e^{-\alpha_B}/2 .
+\end{equation}
+For the full list define \(U\) using the possibly larger \(s\)
+in place of \(\alpha_B\). The same proof gives \(|U|/|G|\ge\rho/2\).
+
+\begin{lemma}\label{bp:select}
+There are sets \(T\subset B\) of letters of order at least
+\(\sqrt n\), with \(a=\alpha_T\), satisfying
+\begin{align}
+ |T|&\ge n/L^7,\qquad L/2-4J\le a\le\alpha_B\le9a/8 ,
+ \label{bp:selection}\\
+ \mathbb E_{\chi\in U_B}|1-\chi(a_i)|^2
+   &\le 16(\alpha_B+\lambda)/|B|
+                           \qquad(i\in T).
+ \label{bp:deviations}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Start with all the indicated letters as \(B\). Choose the
+\(\lfloor|B|/2\rfloor\) positions in \(B\) of smallest mean
+squared deviation on \(U_B\), calling this half \(T\).
+Each selected deviation is at most twice the average over \(B\),
+which proves \eqref{bp:deviations}. If \(\alpha_B\le9\alpha_T/8\)
+stop. Otherwise replace \(B\) by \(T\) and repeat.
+
+Even after \(k=\lceil\log(3L)/\log(9/8)\rceil\) halvings the
+size would be at least
+\[
+    \left\lfloor \frac{n}{4(3L)^6}\right\rfloor\ge n/L^7 ,
+\]
+since the initial size is at least \(n/2\) and
+\(\log2/\log(9/8)<6\). On all these sets the cosine argument
+of \eqref{bp:atom}, valid for arbitrary finite abelian \(G\),
+bounds the maximum atom by
+\(n^{-1/2}(1+\sqrt{2/\pi}\,L^{7/2})\le n^{-1/2}L^4\).
+Thus the losses are at least \(L/2-4J>L/3\).
+But \(k\) failures would reduce a loss at most \(L^2\) to
+strictly below \(L/3\). Hence the procedure stops. The inequality
+\(\alpha_T\le\alpha_B\) follows by conditioning.
+\end{proof}
+
+\subsection{Rounding with unequal costs}
+
+The full affine span hypothesis enters in the following lemma. The
+weights and the ordering of the coordinates can be chosen before
+rounding.
+
+\begin{lemma}\label{bp:round}
+Given any positive weights \(w_i\) and any ordering of the positions,
+every element of \(G\) has an integer representative \(v\) with
+\[
+                     \sum_i w_i v_i^2\le\sum_i i w_i .
+\]
+\end{lemma}
+
+\begin{proof}
+Take \(n\) linearly independent differences from one word of the
+fiber to other words in it as the rows of a matrix \(R\). Each
+row belongs to \(\ker\phi\) and has entries of absolute value at
+most one. Start with an integer representative \(z\) and solve
+\(z=R^{\mathsf T}y\) over the reals. Let \(x\) be the coordinatewise
+fractional part of \(y\). For any \(b\in\{0,1\}^n\),
+\(R^{\mathsf T}(x-b)\) is integral and represents the same element,
+since only integer combinations of rows were subtracted from \(z\).
+
+Round \(x\) in the unit cube, fixing entries once they are integral.
+At a current point with \(h>0\) fractional entries let
+\(m=\lfloor h/2\rfloor\). Consider vectors supported on those
+entries for which the first \(m\) coordinates of \(R^{\mathsf T}u\)
+vanish. This subspace has dimension at least \(h-m\).
+For an orthonormal basis, the sum over basis vectors of
+\(\sum_i w_i |(R^{\mathsf T}u)_i|^2\) is at most
+\(h\sum_{i>m}w_i\), by projection of the restricted columns.
+Choose a unit vector in the subspace with
+\[
+             \sum_i w_i |(R^{\mathsf T}u)_i|^2
+                    \le2\sum_{i>m}w_i .
+\]
+Move to one of the two endpoints of the line segment in the cube
+along \(u\), with probabilities chosen to give conditional mean
+displacement zero. Each move makes at least one more entry integral.
+
+Write the displacement as \(\Delta u\). The successive images under
+\(R^{\mathsf T}\) have zero expected cross terms by conditioning on
+the past. Thus at the terminal vertex \(b\) the expected weighted
+squared norm of \(R^{\mathsf T}(x-b)\) is at most
+\[
+           2\sum_i w_i\,\mathbb E
+                 \sum_{\text{moves with }h<2i}\Delta^2 .
+\]
+For fixed \(i\) these moves form a terminal segment. At its start
+the potential \(\sum_j x'_j(1-x'_j)\) of the current point \(x'\)
+is at most \(h/4<i/2\). In a move the conditional expected decrease
+of this potential is the conditional expectation of \(\Delta^2\),
+since \(u\) has unit length. Telescoping proves that the expected
+norm squared is at most \(\sum_i i w_i\), so one outcome suffices.
+\end{proof}
+
+Order the indices by decreasing
+\(\sigma_i^2=\mathbb E_{\chi\in U}|1-\chi(a_i)|^2\), keeping track
+of the previously selected \(B,T\). Put
+\begin{equation}\label{bp:weights}
+ b_i=\min\{1,\max\{\sigma_i^2,H/(10n)\}\},\qquad w_i=b_i^2 .
+\end{equation}
+For each element select an integer representative minimizing
+\(\sum_i w_i|v_i|\), breaking ties lexicographically. The minimum
+exists since the weights are positive. We will call these
+representatives canonical. The choice of weights gives
+\[
+ \sum_i w_i\le\sum_i b_i\le8.1H,\qquad
+ 2\sum_i i b_i^2\le\left(\sum_i b_i\right)^2+\sum_i b_i^2.
+\]
+The first inequality chain uses the definition of \(U\). In the
+second, \(b_jb_i\ge b_i^2\) for \(j<i\). Apply Cauchy--Schwarz
+to the representative of Lemma~\ref{bp:round} and then minimize.
+Since \(H\ge10^4\) by \eqref{bp:selection}, this gives
+\begin{equation}\label{bp:cost}
+ \sum_i w_i |v_i|\le17H^{3/2},\qquad
+              \|v\|_1\le1700n^2/\sqrt H .
+\end{equation}
+Indeed the square of the first bound need only dominate
+\(8.1H((8.1H)^2+8.1H)/2\), and \(w_i\ge(H/(10n))^2\).
+
+\subsection{How many signed supports?}
+
+\begin{lemma}\label{bp:support}
+Every subvector obtained from a canonical \(v\) by reducing absolute
+values and keeping signs, allowing zeros, is canonical for its own
+element. Each canonical representative has support size at most
+\(D\). The number of distinct signed supports of all these subvectors
+is at most \(e^{4s}\).
+\end{lemma}
+
+\begin{proof}
+If \(u\) is such a subvector, the costs of \(u\) and \(v-u\)
+add to the cost of \(v\). Replacing \(u\) by a cheaper representative
+would lower the total cost by the triangle inequality. An earlier
+lexicographic tie would either lower the cost through cancellation
+or give an earlier tie for \(v\).
+
+In particular the subset sums on the signed letters
+\(\operatorname{sgn}(v_i)a_i\) of the support \(S\) are distinct.
+For fair bits, complementing those on negative positions changes
+the unsigned sum into a signed one up to translation. Conditional
+on the bits off \(S\), the fiber therefore has probability at most
+\(2^{-|S|}\), proving \(|S|\le D\).
+
+Every signed support is identified by the sum of its signed unit
+vector, by the uniqueness of canonical representatives. Take two
+independent fair sums \(Y,Y'\) on the whole list. For any particular
+signed sum of at most \(D\) distinct positions, prescribe the two
+ordered bits on these positions to realize the required differences.
+On the complement the maximum atom is at least \(\rho\), by
+conditioning, so the probability of a collision there is at least
+\(\rho^2\). The specified value of \(Y-Y'\) thus has probability
+at least \(4^{-D}\rho^2=e^{-4s}\). The distinct values give
+disjoint events, proving the count.
+\end{proof}
+
+\subsection{Bounding clipped magnitudes}
+
+For each nonzero position of \(v\) outside \(T\) put
+\[
+            m_i=\min\{1+|v_i|,b_i^{-1/2}\}.
+\]
+These are real numbers. We shall count magnitudes below and above
+the clipping level with a single sum.
+
+\begin{lemma}\label{bp:clip}
+For any canonical \(v\),
+\[
+           \sum_{i\notin T,\ v_i\ne0}\log m_i
+              \le A:=s+\lambda+D\log(11/5).
+\]
+\end{lemma}
+
+\begin{proof}
+Ignore \(m_i=1\). At each remaining index take an independent
+integer variable \(X_i\) on \(0,\ldots,|v_i|\) with probabilities
+proportional to \(r_i^j\) at \(j\), where \(r_i=e^{-1/m_i}\).
+The sum on the signed letters is injective on the entire product
+of these intervals, by Lemma~\ref{bp:support}. Its collision
+probability with an independent copy is therefore the product
+of the individual collision probabilities. Writing \(N_i=1+|v_i|\),
+each is
+\[
+  \frac{1-r_i}{1+r_i}\frac{1+r_i^{N_i}}{1-r_i^{N_i}}
+     \le\frac{\coth(1/2)}{2m_i}<\frac{11}{10m_i},
+\]
+by geometric summation, \(N_i\ge m_i\) and \(\tanh t\le t\)
+for \(t\ge0\).
+
+For \(|z|=1\) the squared transform \(|\mathbb E z^{X_i}|^2\)
+is at least \((1+m_i^2|1-z|^2)^{-1}\). Indeed
+\(|1-(r_i z)^{N_i}|\ge1-r_i^{N_i}\) and
+\(r_i/(1-r_i)^2=(2\sinh(1/(2m_i)))^{-2}\le m_i^2\).
+By orthogonality the collision probability of the sum is the
+mean squared transform over all characters. Restrict to \(U\),
+apply Jensen's inequality to the exponential of the sum of
+negative logarithms, and use concavity of the logarithm. This
+bounds the collision probability below by
+\[
+       \frac{\rho}{2}\prod_i(1+m_i^2\sigma_i^2)^{-1}
+                           \ge\frac{\rho}{2}2^{-D}.
+\]
+The signs do not affect the deviations, and \(m_i>1\) implies
+\(b_i<1\), hence \(m_i^2\sigma_i^2\le1\). Comparing the two
+bounds proves the lemma.
+\end{proof}
+
+\section{Counting the group elements}
+\label{bp:encoding}
+
+The contribution of a large magnitude to Lemma~\ref{bp:clip}
+stops growing at its clipping level. To control the number of such
+magnitudes we will move part of the representation onto \(T\).
+The move can destroy minimality. We keep track of the properties
+that survive it.
+
+\subsection{Separating the remaining coordinates}
+
+Start with a canonical \(v\) and write \(S\) for its support. Freeze
+the coordinates in \(S\setminus T\) satisfying
+\(1+|v_i|<b_i^{-1/2}\). The rest of \(S\setminus T\) are available.
+Write \(c_i=\operatorname{sgn}(v_i)a_i\) on these positions.
+Whenever two \emph{distinct} subsets of the currently surviving
+available positions have sums differing by
+\(\sum_{i\in T}\eta_i a_i\), \(\eta_i\in\{-1,0,1\}\), cancel
+their intersection. Orient the resulting relation as
+\[
+    \sum_{i\in P}c_i-\sum_{i\in Q}c_i
+                  =\sum_{i\in T}\eta_i a_i,\qquad
+    \sum_{i\in P}w_i\ge\sum_{i\in Q}w_i ,
+\]
+reversing the \(\eta_i\) if necessary. Either direction is allowed
+in a tie. The side \(P\) is nonempty by positivity.
+
+Take \(m\) equal to the smallest current magnitude on \(P\).
+Decrease the magnitudes on \(P\) by \(m\), increase those on
+\(Q\) by \(m\), and add \(m\eta_i\) to the signed coefficients
+on \(T\). This preserves the represented element and never
+increases the weighted cost outside \(T\). No new index or sign
+appears outside \(T\). At least one available position disappears.
+Remove every such zero position from further consideration and
+continue until no pair exists.
+
+Suppose \(d\) available positions remain. Their different signed
+subset sums translate the support of the fair sum on \(T\) to
+pairwise disjoint sets. An intersection would give precisely a
+relation of the kind just eliminated. Conditioning the original
+fair bits off these positions and \(T\), and complementing bits of
+negative signs, shows that at most one assignment on the \(d\)
+positions can succeed. Its conditional probability on \(T\)
+is at most \(e^{-a}\). Therefore
+\begin{equation}\label{bp:survive}
+             \rho\le 2^{-d}e^{-a},\qquad d\le(s-a)/\lambda .
+\end{equation}
+
+The sum of clipped logarithms in Lemma~\ref{bp:clip} still obeys
+the bound \(A\). Frozen magnitudes did not change, and every
+changed outside position was originally at its cap, so its clipped
+value cannot exceed its original one. At most \(d\) outside
+positions now reach their cap. The bound on the weighted cost
+outside \(T\) also persists. In particular \emph{each} transfer
+has multiplicity at most \(1700n^2/\sqrt H\), by the lower
+bound on \(w_i\) in \eqref{bp:weights} and the nonincrease of
+that cost, even for positions whose magnitudes have grown. There
+are at most \(D\) transfers. Including the original coefficients,
+the sum of absolute values on \(T\) is consequently at most
+\begin{equation}\label{bp:resnorm}
+            (1+nD)1700n^2/\sqrt H\le5000n^3\sqrt H .
+\end{equation}
+
+\subsection{Counting outside the selected half}
+
+The final signed support outside \(T\) is a subset of the initial
+one with the same signs. Its signed unit vector is therefore a
+canonical subvector of the initial representative, regardless of
+the final magnitudes. Lemma~\ref{bp:support} bounds the number
+of these supports by \(e^{4s}\). We can count possible final
+magnitudes on each support directly, without specifying the
+transfer history or the frozen positions.
+
+Put \(z=1/(12\sqrt H)\). For a fixed outside index and \(j\ge1\)
+let \(m_i(j)=\min(1+j,b_i^{-1/2})\), and let \(e_i(j)\) be one
+if \(1+j\ge b_i^{-1/2}\) and zero otherwise. Then
+\begin{equation}\label{bp:onesum}
+ \sum_{j\ge1}\frac{e^{-z w_i j}z^{e_i(j)}}{m_i(j)^4}
+ \le\sum_{j\ge1}(1+j)^{-4}+\frac{zw_i}{e^{zw_i}-1}<1.1 .
+\end{equation}
+For capped terms use \(m_i(j)^{-4}=w_i\) and extend the geometric
+sum to all positive \(j\). The first series is below \(0.1\)
+by retaining terms with denominators \(2^4,3^4\) and integrating
+\(x^{-4}\) from three to infinity.
+
+In the product of \eqref{bp:onesum} over a fixed support, each
+possible final tuple contributes at least
+\[
+                 e^{-17H/12-4A}z^{(s-a)/\lambda}.
+\]
+Indeed the total outside weighted cost is at most \(17H^{3/2}\),
+the clipped logarithms sum to at most \(A\) and the number of
+caps satisfies \eqref{bp:survive}. Including the support count,
+the logarithm of the number of outside records is at most
+\begin{equation}\label{bp:outsiderecord}
+ 4s+D\log(1.1)+17H/12+4A
+                   +\frac{s-a}{\lambda}\log(12\sqrt H).
+\end{equation}
+
+\subsection{Seven sums on the selected half}
+
+We need only the group element represented on \(T\). Represent
+it anew on \(T\) with smallest unweighted sum of magnitudes,
+breaking ties lexicographically. Its norm still satisfies
+\eqref{bp:resnorm} by minimality. Its support has at most \(D\)
+positions by the same subvector and conditioning argument as
+Lemma~\ref{bp:support}, using the original fiber. No span
+assumption on \(T\) is needed.
+
+Put
+\[
+ R=\left\lfloor\sqrt{\frac{|B|}{16(\alpha_B+\lambda)}}\right\rfloor,
+ \qquad b=\lfloor R/D\rfloor .
+\]
+If \(x\) is a sum of at most \(R\) signed letters from \(T\),
+allowing repetitions, then \eqref{bp:deviations} gives
+\(\|1-\chi(x)\|_{L^2(U_B)}\le1\) with normalized measure.
+Indeed each letter contributes at most
+\(4\sqrt{(\alpha_B+\lambda)/|B|}\) by telescoping the product
+and applying the triangle inequality. Hence
+\(\operatorname{Re}\mathbb E_{U_B}\chi(x)\ge1/2\).
+Orthogonality and \eqref{bp:many} give
+\[
+   \sum_{x\in G}\bigl|\mathbb E_{U_B}\chi(x)\bigr|^2
+               =|G|/|U_B|\le2e^{\alpha_B} .
+\]
+There are thus at most \(8e^{\alpha_B}\) different group elements
+of this form.
+
+The chosen base satisfies
+\[
+                  b\ge\frac{\sqrt n}{32L^{13/2}}\ge n^{0.48}.
+\]
+For the first inequality use \(|B|\ge n/L^7\),
+\(\alpha_B+\lambda\le2L^2\) and \(D<1.45L^2\). The two floors
+reduce the resulting lower bound
+\(\sqrt n/(4\sqrt2\cdot1.45L^{13/2})\) by at most \(1+1/D\),
+which leaves the stated bound for \(L\ge10^6\).
+The second follows from \(\log32+(13/2)J\le0.02L\).
+In particular \(b^7\ge n^{3.36}>5000n^3\sqrt H\).
+
+Expand each of the at most \(D\) nonzero magnitudes in base \(b\)
+with seven places, retaining its sign. At each place the digit sum
+in \(G\) uses at most \(D(b-1)\le R\) signed letters of \(T\).
+Seven such group elements determine the residual element by
+multiplication by the corresponding powers of \(b\) and addition.
+The logarithm of the number of possible records on \(T\) is at most
+\begin{equation}\label{bp:insiderecord}
+                  7\log8+7\alpha_B\le7\log8+\tfrac{63}8 a .
+\end{equation}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{bp:groupestimate}]
+Every element of \(G\) has a record consisting of the signed outside
+support, its final magnitudes and the seven place sums. Each such
+record determines just one element. Add \eqref{bp:outsiderecord}
+and \eqref{bp:insiderecord} and substitute
+\(H=s+1,\ D=s/\lambda,\ A=s+\lambda+D\log(11/5)\).
+After separating \((s-a)\log H/(2\lambda)\), the remaining
+coefficient of \(s\) is
+\[
+    8+\frac{4\log(11/5)+\log(1.1)+\log12}{\lambda}
+                       +\frac{17}{12}<17.70 .
+\]
+The coefficient of \(a\) is \(63/8-\log(12)/\lambda<4.3\).
+The constant \(4\lambda+17/12+7\log8<19\) is absorbed by
+\(0.1s\) since \(s\ge L/2-4J\). This proves \eqref{bp:gorder}.
+\end{proof}
+
+\section{From group order to the least period}
+\label{bp:finish}
+
+The group estimate and a vertex in a small dimension give a test
+which can also be used with constructions other than the one in
+Section~\ref{bp:construction}.
+
+\begin{proposition}\label{bp:test}
+Let \(L=\log n\ge10^6\), \(J=\log L\), \(\lambda=\log2\).
+Suppose a prime power \(q>(n+1)/2\) is the least denominator of
+a vertex of \(P_r\), where \(10^5\le r\le L^2\).
+Failure of \(q\mid Q_n\) implies both of the following inequalities.
+\begin{align}
+       r&\ge (L/2-4J)/\lambda>0.72L,\label{bp:rfirst}\\
+ \log q&\le\tfrac12 r\log r+17.8\lambda r
+     -(L/2-4J)\left(\frac{\log r}{2\lambda}-4.3\right).
+ \label{bp:rsecond}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{bp:activate} gives \(s\le r\lambda\le L^2\) and
+\(H=s+1\le r\). If \(q\nmid Q_n\), Proposition~\ref{bp:phase}
+and the lifting of projected flips give a maximizer without one.
+Corollary~\ref{bp:high} supplies the group in
+Theorem~\ref{bp:groupestimate} with \(q\mid |G|\).
+Thus \(r\lambda\ge s\ge a\ge L/2-4J\), proving
+\eqref{bp:rfirst}. In \eqref{bp:gorder} use
+\(\log H\le\log r\) since \(s-a\ge0\), then \(s\le r\lambda\)
+and \(a\ge L/2-4J\). The coefficient of \(a\) after the first
+substitution is negative for \(r\ge10^5\), giving
+\eqref{bp:rsecond}.
+\end{proof}
+
+\begin{proof}[Proof of the third assertion of Theorem~\ref{bp:main}]
+Set
+\[
+   R_*=\left\lfloor\max\left\{
+                  0.72L,\frac{L(J-6.4)}{39.5}
+                      \right\}\right\rfloor .
+\]
+For a prime power \((n+1)/2<q\le\exp f(R_*)\) let \(r\ge10^5\)
+be the least integer with \(\log q\le f(r)\), using
+\eqref{bp:entropy}. Then \(r\le R_*\le L^2\), and
+Proposition~\ref{bp:vertices} supplies a vertex of denominator
+\(q\). Since \(f(10^5)<L-\lambda<\log q\) and
+\(f(r)-f(r-1)\le(\log r)/2<0.01r\), minimality implies
+\[
+                  \log q>\tfrac12r\log r-1.76r .
+\]
+Suppose \(q\nmid Q_n\). By \eqref{bp:rfirst}, \(r>0.72L\).
+The maximum defining \(R_*\) must therefore use its second term,
+so \(r\le L(J-6.4)/39.5\). We also have
+\(\log r>J-0.33\). Combining with \eqref{bp:rsecond} gives
+\begin{align*}
+ (1.76+17.8\lambda)r
+ &>(L/2-4J)\left(\frac{J-0.33}{2\lambda}-4.3\right)\\
+ &>\frac{0.4999L}{2\lambda}(J-6.4).
+\end{align*}
+Here \(4J/L<0.0001\) and \(0.33+8.6\lambda<6.4\).
+This contradicts the upper bound on \(r\), since
+\(2\lambda(1.76+17.8\lambda)<39.5\cdot0.4999\).
+
+Finally the floor costs less than one, and \(0.6L/39.5>1\).
+Hence \(R_*\ge L(J-7)/39.5\) and
+\(\log R_*\ge\log(0.72L-1)>J-0.34\). It follows that
+\[
+    f(R_*)=\tfrac12 R_*(\log R_*-3.5)
+             \ge \frac{L(J-7)(J-4)}{79}.
+\]
+Together with Proposition~\ref{bp:endpoint} for smaller prime powers,
+this proves divisibility by every prime power up to the required
+integer, and therefore by their least common multiple.
+\end{proof}
+
+The construction realizes a full interval of vertex denominators
+whose endpoint has logarithm \(\tfrac12n\log n+O(n)\).
+The bounds for the counting period still leave open how much
+of this interval survives in the poles of \(F_n\). Even a single
+vertex of specified denominator can supply the density needed for
+Proposition~\ref{bp:test}. The question beyond that test is how the
+phases compare when a maximizer has neither a projected flip nor
+the common squared order obtained in Section~\ref{bp:stability}.
+
+\begin{thebibliography}{1}
+
+\bibitem{bp:gmwx}
+A. Garsia, G. Musiker, N. Wallach and G. Xin.
+\href{https://arxiv.org/abs/0810.0060}{Invariants, Kronecker products,
+and combinatorics of some remarkable Diophantine systems
+(extended version)}. arXiv:0810.0060 (2008).
+
+\bibitem{bp:prajapati}
+J. Prajapati.
+\href{https://arxiv.org/abs/2612.28495}{Positive discrepancy and the
+denominators of binary matrices}. Preprint, arXiv:2612.28495 (2026).
+
+\bibitem{bp:shah}
+R. Shah.
+\href{https://arxiv.org/abs/2006.04701}{Determinants of binary
+matrices achieve every integral value up to \(\Omega(2^n/n)\)}.
+arXiv:2006.04701 (2020).
+
+\bibitem{bp:shitov}
+Y. Shitov.
+\href{https://doi.org/10.13140/RG.2.2.32216.35842}{The range of
+0--1 determinants is large}. Preprint, November 2025.
+
+\end{thebibliography}
+
+\end{document}
