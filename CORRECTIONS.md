@@ -22,6 +22,10 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-23 · Second editions, X13.** The first editions stay available.
+
+- [X13](releases/2026-12-23/v13/x13/) (proof): The first edition used definitions and estimates from two chapters that were not printed. Both chapters are now printed at the end. The paper also says which remarks still depend on an unpublished earlier volume. No statement changed.
+
 **2026-12-23 · Second editions, M023-B, M026-B, X18, X30.** The first editions stay available.
 
 - [M023-B](releases/2026-12-23/v12/m023-b/) (credit): The corrected edition says that for cycles in which every vertex is binary, the normality part of Theorem 3.1 is a special case of a theorem of Sullivant on binary graph models (arXiv:0906.1784, Theorem 1.2). No statement or proof changed.
@@ -141,7 +145,7 @@ We record substantive changes here, with links to the affected versions. A corre
 *Proofs that a reader cannot follow yet*
 
 - [X12](releases/2026-12-21/v2/x12/) quotes 39 estimates from notes that are not public. Read its proofs as proposals. Corrected in the [second edition](releases/2026-12-23/v11/x12/).
-- [X13](releases/2026-12-21/v2/x13/) uses definitions and estimates of two chapters that are not printed.
+- [X13](releases/2026-12-21/v2/x13/) uses definitions and estimates of two chapters that are not printed. Corrected in the [second edition](releases/2026-12-23/v13/x13/).
 - [X23](releases/2026-12-21/v2/x23/) uses results of notes that are not printed, and one estimate outside its stated hypothesis (it holds there too). Corrected in the [second edition](releases/2026-12-23/v11/x23/).
 - [X26](releases/2026-12-21/v2/x26/): below k = 4,800,000,000 the proof is a certificate checked by programs that are not published yet. Corrected in the [second edition](releases/2026-12-23/v11/x26/).
 - [X24](releases/2026-12-21/v2/x24/): the step on contracting parallel edges is wrong as printed for two edges, although its conclusion holds, and the quantity D(k) is not defined in the text. Corrected in the [second edition](releases/2026-12-23/v11/x24/).
