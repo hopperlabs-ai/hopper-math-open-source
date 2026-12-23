@@ -1,0 +1,2230 @@
+% HopperLabs Mathematics. AI-assisted working edition.
+\newcommand{\ArticleTitle}{How graph structure controls Markov~width}
+\newcommand{\RunningTitle}{Planar graphs and binary moves}
+\newcommand{\SeriesLabel}{ALGEBRAIC STATISTICS  /  PLANAR GRAPHS}
+\newcommand{\ArticleAbstract}{On a planar graph of treewidth three, pairwise counts can force every record in a binary table to change at once. For each \(L\ge1\) we construct such a graph on \(4L+2\) vertices with \(2^{L+1}\) records. A chain of hidden counts doubles a one-unit difference until no record can remain fixed. We then bound the largest Markov width under simultaneous constraints on graph size and treewidth. On an \(a\times b\) grid with \(4\le a\le b\), the logarithm of the width has order \(ab\min\{a,\log b\}\). On planar graphs with \(n\) vertices, deleting one edge can increase the width by a factor of \(\exp(\Omega(n\log n))\).}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC REVIEW}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M014\quad / \quad Research manuscript, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip
+ \noindent{\small This paper was written with the help of AI systems. No person has checked the mathematics.}\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\gr}[2]{R_{#1,#2}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\ii}[1]{[\,#1\,]}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\pw}{\operatorname{pw}}
+
+\section{A local report and a global obstruction}
+
+Imagine keeping a yes-or-no record for each person in a study. For every
+question the report gives the number of positive answers. For selected
+pairs it also gives the number of people who answered yes to both.
+Many tables can produce the same report. A natural way to explore them is
+to replace a small group of records while keeping all these counts fixed.
+How small can the groups be if we require access to \emph{every} table?
+
+Let \(G\) be a finite simple graph on \(n\geq1\) vertices. A row is an
+assignment in \(\bits^{V(G)}\) and a table is a finite multiset of rows.
+Write \(c(f)\) for the sum of a row function \(f\) over the table.
+In particular \(c(x)\) counts ones at a vertex and \(c(xy)\) counts joint
+ones at a pair. The \emph{report} consists of the total \(N=c(1)\), all
+\(c(x)\), and \(c(xy)\) for \(xy\in E(G)\). The full binary margins on
+edges and the singleton margins at isolated vertices contain exactly
+the same information. Row order is immaterial.
+
+The \emph{fibre} consists of all nonnegative integer tables with a given
+report. A move of degree at most \(D\) replaces at most \(D\) rows by
+equally many with the same report on those rows. The \emph{Markov width}
+\(\mu(G)\) is the least such \(D\) that connects every fibre. This
+equals the maximum degree required among minimal homogeneous generators
+of the binary graph ideal, with value zero for the zero ideal
+\cite[Theorem 1.2 and Definition 1.5]{ds}. Indeed all moves of degree
+at most \(D\) constitute a finite set. The connectivity requirement
+is precisely the Markov basis criterion.
+
+Write \(\gr ab\) for the rectangle with \(a\) rows and \(b\) columns,
+with side neighbours adjacent. Treewidth and pathwidth are the minimum
+largest bag size minus one in the usual tree and path decompositions.
+The following bounds refer to the number of vertices, independently
+of the number of records.
+
+\paragraph{A ten-vertex example.}
+For \(L=2\) the construction in Section~\ref{p:chain} uses eight
+records. The report omits three pair counts
+\(h_i=c(tx_i)\), but its observed entries force
+\[
+            h_0=2h_1,\qquad h_1=2h_2,\qquad h_2\in\{0,1\}.
+\]
+The only possible triples are \((0,0,0)\) and \((4,2,1)\), and both
+occur. Since \(t\) and \(x_0\) each occur four times, the first
+triple forces \(x_0=1-t\) in every record, and the second forces
+\(x_0=t\) in every record. A path can change many other counts
+before it switches triples. At the switch it must replace all eight
+records. This argument requires no uniqueness of the table on either
+side.
+
+\begin{theorem}[Planar growth]\label{p:main}
+For each fixed \(p\geq3\), the maximum of \(\log(1+\mu(G))\) over
+\(n\)-vertex planar graphs of treewidth at most \(p\) is \(\Theta_p(n)\).
+The same holds with planarity dropped. Without a bound on treewidth the
+planar maximum is \(\Theta(n\log n)\). In particular
+\[
+              \log\mu(\gr ss)=\Theta(s^2\log s).
+\]
+\end{theorem}
+
+\begin{theorem}[Strips and rectangles]\label{p:grid}
+The least fixed height at which width is unbounded is three. We have
+\[
+ \mu(\gr 3b)\geq2\lfloor(b+2)/3\rfloor+2\quad(b\geq4),
+ \qquad
+ \mu(\gr 4{7L})\geq 2^{L+1}\quad(L\geq1).
+\]
+Each fixed height at least four has exponential growth in the length.
+For \(4\leq a\leq b\), uniformly for sufficiently large \(b\),
+\[
+        \log\mu(\gr ab)=\Theta\big(ab\min\{a,\log b\}\big).
+\]
+The implicit constants are absolute. The factor multiplying the
+area grows like the logarithm of the length until it reaches the
+height of the rectangle.
+\end{theorem}
+
+\begin{theorem}[Single-edge deletion]\label{p:delete}
+For every integer \(k\geq6\) there is a planar graph of pathwidth at most
+three with \(\mu(G)\leq k<\mu(G-e)\). Among planar graphs on \(n\)
+vertices with positive width, the maximum of
+\(\log(\mu(G-e)/\mu(G))\) is \(\Theta(n\log n)\).
+Even at treewidth three the ratio can grow exponentially in \(n\)
+for every sufficiently large order.
+\end{theorem}
+
+Develin and Sullivant~\cite[Conjectures 2.4, 2.5 and 4.3 and Problem 2.6]{ds}
+asked whether planarity bounds Markov width, whether treewidth determines
+it, how width grows on rectangular grids, and whether deleting an edge
+can raise it.
+The first two conjectures fail already for the elementary
+family in Section~\ref{p:diamond}. The exponential example gives the
+stronger separation. Our paper M028~\cite[Theorem~1.1]{strip} proves
+\(b^2/30\le\mu(\gr 3b)\le Cb^2\) for every \(b\ge2\), with an absolute
+constant \(C\). Our paper M015~\cite{joins}
+determines both widths in a family where deletion starts at width
+ten. Neither argument is needed here. Section~\ref{p:density}
+extends the estimates to arbitrary graphs with simultaneous bounds on
+treewidth and the number of edges.
+
+\subsection{Three elementary observations}
+
+A report splits into two \emph{classes} if every table in its fibre
+belongs to one of two nonempty parts. If tables in opposite parts have
+no row in common, a path crossing between the parts replaces all \(N\)
+rows in one step. More generally, if an unobserved binary event has
+counts in \(\{\alpha,\beta\}\) with both values attained, the step
+changing the value has degree at least \(\card{\beta-\alpha}\).
+The event may involve any number of vertices.
+
+A row constraint \(f\geq0\) whose sum is fixed at zero by the report
+holds with equality on each row of the entire fibre. A useful class of
+such \(f\) consists of quadratic polynomials in the bits with products
+only on observed edges, after using \(x^2=x\). Thus
+\(c(x)=c(xy)\) forces \(x\leq y\) row by row, and
+\(c(x)=c(y)=c(xy)\) forces equality. These statements also hold on
+the support of tables with nonnegative real entries.
+
+Finally, an induced subgraph inherits a width upper bound from its parent.
+Extend its tables by zero on the other vertices. Their zero counts force
+those bits to stay zero. One may also replace a vertex by any connected
+set of equal copies. When the contacts between different sets are
+exactly the prescribed edges, the lifted fibre is in bijection with the
+original, preserving moves. This proves monotonicity under vertex
+deletion and edge contraction. Extra contacts require their own check.
+An arbitrary deletion of an edge has a different effect, as we will see.
+
+\section{The original two-table family}\label{p:diamond}
+
+Fix even \(n=2L+2\geq4\). In this section \(n\) counts records. The graph
+\(G_n\) has a vertex \(t\), vertices \(p_1,\ldots,p_{n-1}\), and \(L\)
+vertices \(v_{2j}\) for \(1\leq j\leq L\). With
+\[
+       x=p_{2j-1},\quad a=p_{2j},\quad y=p_{2j+1},\quad b=v_{2j},
+\]
+insert precisely the following seven edges per block,
+\[
+                   xa,\quad ay,\quad xy,\quad xb,\quad by,\quad ta,\quad tb.
+\]
+Consecutive blocks share \(t\) and the end of the prefix chain. There
+are \(3L+2=(3n-2)/2\) vertices.
+
+\begin{figure}[htbp]\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(385,108)
+\put(0,0){\begin{picture}(152,106)
+\linethickness{1.05pt}
+\color{Dim}
+\Line(21,52)(74,85)\Line(74,85)(127,52)
+\Line(21,52)(74,19)\Line(74,19)(127,52)\Line(21,52)(127,52)
+\color{Rust}
+\Line(5,52)(5,97)\Line(5,97)(74,97)\Line(74,97)(74,85)
+\Line(5,52)(5,7)\Line(5,7)(74,7)\Line(74,7)(74,19)
+\put(5,52){\circle*{5}}\put(10,61){\makebox(0,0){\(t\)}}
+\color{Sea}
+\put(21,52){\circle*{6}}\put(74,85){\circle*{6}}\put(127,52){\circle*{6}}\put(74,19){\circle*{6}}
+\put(21,41){\makebox(0,0){\(x\)}}\put(85,85){\makebox(0,0){\(a\)}}
+\put(137,52){\makebox(0,0){\(y\)}}\put(85,19){\makebox(0,0){\(b\)}}
+\end{picture}}
+\put(166,54){\makebox(0,0)[l]{\begin{minipage}{218pt}
+\small\renewcommand{\arraystretch}{1.04}
+\begin{tabular*}{215pt}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Cell \(w\) &1&2&3&4&5&6&7&8\\
+\midrule
+\(p_3\)&1&1&1&0&0&0&0&0\\
+\(p_4\)&1&1&1&1&0&0&0&0\\
+\(p_5\)&1&1&1&1&1&0&0&0\\
+\(v_4\)&0&0&0&1&1&0&0&0\\
+\textcolor{Rust}{\(t\)}&1&0&1&0&1&0&1&0\\
+\bottomrule
+\end{tabular*}
+\end{minipage}}}
+\end{picture}
+\caption{One diamond and its values in the middle block of \(G_8\).
+Complementing the last line preserves every reported count.}
+\end{figure}
+
+\begin{proposition}\label{p:two}
+The graph \(G_n\) is planar and has treewidth and pathwidth three.
+A fibre on \(G_n\) has exactly two disjoint tables of size \(n\).
+It lifts with the same property to \(\gr5{3n/2+2}\).
+\end{proposition}
+\begin{proof}
+Index both tables by the cells \(1\le w\le n\). Use
+\[
+      p_i=\ii{w\le i},\qquad v_{2j}=\ii{w\in\{2j,2j+1\}}.
+\]
+Use \(t=\ii{w\text{ odd}}\) in the first table and its complement
+in the second. Each of the two choices gives \(c(t)=n/2\),
+\(c(tp_{2j})=j\) and \(c(tv_{2j})=1\).
+
+In any other table in the fibre the path edges force
+\(p_1\leq\cdots\leq p_{n-1}\) row by row. Because the counts run
+from \(1\) to \(n-1\), every threshold occurs once, including the
+all-zero threshold \(n\). Moreover \(xb=0,\ b\le y\), and
+\(c(b)=c(y)-c(x)\) force \(b=y-x\). Only \(t\) is still free.
+The even prefix counts, with the empty and full prefixes included,
+give \(t_{2j-1}+t_{2j}=1\). The counts on \(tb\) give
+\(t_{2j}+t_{2j+1}=1\). The two alternating choices exhaust the
+possibilities and share no row.
+
+Use consecutive bags \(\{t,x,a,y\},\{t,x,b,y\}\) in block order.
+They cover the edges, and the occurrences of each vertex form an
+interval. Contracting \(tb\) within one block produces a \(K_4\) minor,
+so both width parameters equal three.
+
+For the grid take \(k=n/2\), number rows and columns from zero and use
+the following disjoint connected sets. Delete the other cells.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Vertex & Occupied cells & Range\\
+\midrule
+\(t\)&rows 0 and 4, and column 0&\\
+\(p_{2j+1}\)&row 2, columns \(3j+2,\ldots,3j+4\)&\(0\le j<k\)\\
+\(p_{2j}\)&row 1, columns \(3j+1,3j+2\)&\(1\le j<k\)\\
+\(v_{2j}\)&row 3, columns \(3j+1,3j+2\)&\(1\le j<k\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two consecutive odd labels touch along row 2. Each even label and
+its partner touch the two neighbouring odd labels and \(t\).
+The gaps in rows 1 and 3 and the missing cell \((2,1)\) exclude all
+other contacts. This gives the asserted lift and proves planarity.
+\end{proof}
+
+\subsection{A thinner strip}
+
+Retain the same row functions, but change the observations. Place the
+following block on a three-row grid, concatenating \(L\) copies from
+left to right. Equal adjacent labels are forced equal by their margins.
+The last \(y\) and the next \(x\) are also forced equal.
+\[
+ \begin{array}{ccc}t&t&t\\ a&b&b\\ x&x&y\end{array}
+ \qquad\qquad
+ \begin{array}{cc}t&t\\ a&b\\ y&y\end{array}
+ \qquad
+ \begin{array}{cc}t&t\\ a&b\\ x&x\end{array}
+\]
+The left pattern is the ordinary block. The two others shorten the
+first and last blocks, respectively, when \(L\ge2\).
+All contacts away from \(t\) agree because the two proposed tables
+differ only at \(t\), whose only other neighbours are \(a,b\).
+
+In an ordinary block we again obtain \(b=y-x\). Also \(x\le a\)
+and \(c(a)=c(x)+c(ab)\). The disjoint subsets \(x\) and \(ab\)
+therefore exhaust \(a\), giving \(x\le a\le y\). In the shortened
+first block \(a,b\le y\) and
+\(c(y)=c(a)+c(b)-c(ab)\) force \(y=a\lor b\). Define the missing
+\(x=a(1-b)\). At the other end \(x\le a,\ xb=0\) and
+\(c(x)=c(a)-c(ab)\) force \(x=a(1-b)\). Define the missing
+\(y=a\lor b\). Both recoveries give the original counts. The
+threshold proof now applies, including disjointness because the missing
+bits were recovered from visible ones. This gives
+\(\mu(\gr3{3L-2})\ge2L+2\). Padding with zeros gives the stated bound.
+
+A two-row grid has a path decomposition of width two, obtained by
+triangulating successive squares, so it has no \(K_4\) minor. By
+Kr\'al', Norine and Pangr\'ac~\cite[Theorem~7]{knp} its width is at
+most four. The least height at which width is unbounded is therefore
+three.
+
+\section{A doubling chain at treewidth three}\label{p:chain}
+
+We now arrange for an unobserved integer to double from one block to the
+next. Fix \(L\ge1\). The graph \(S_L\) has the \(4L+2\) vertices
+\[
+       t,\quad x_0,\ldots,x_L,\quad a_i,b_i,w_i\quad(0\le i<L).
+\]
+In block \(i\), write \(x=x_i,\ y=x_{i+1},\ a=a_i,\ b=b_i,\ w=w_i\).
+Place a \(K_4\) on \(\{x,a,b,w\}\) and add \(ay,by,at,bt\).
+This completes the edge list. In particular none of the pairs \(tx_i\)
+is observed.
+
+\begin{lemma}\label{p:structure}
+The graph is planar, has treewidth three, and has pathwidth at most four.
+These bounds persist on adding any subset of the edges \(tx_i\).
+\end{lemma}
+\begin{proof}
+After adding them all, each block is the join of the edge \(ab\) and
+the path \(w,x,t,y\). Start with a tetrahedron on \(a,b,x,t\).
+Insert \(w,y\) into the two distinct faces on \(ab\), joining each to
+the corners of its face. Successive completed blocks meet along an edge
+\(tx_i\). One can draw each new block inside a face on that edge.
+
+Use consecutive spine bags \(\{t,x,a,b\},\{t,y,a,b\}\), attaching
+\(\{w,x,a,b\}\) as a leaf to the first bag in each block. They satisfy
+the edge and connectedness requirements. The \(K_4\) proves the matching
+lower bound. For a path decomposition include \(w\) in the first spine
+bag instead of using a leaf.
+\end{proof}
+
+\begin{theorem}\label{p:large}
+Every \(S_L\) has a report on \(2^{L+1}\) records and two tables in
+that fibre for which every connecting path has to replace all the records
+in one step.
+\end{theorem}
+\begin{proof}
+Set \(M=2^L,\ s_i=2^{L-i}\). Take \(M\) rows in each of two groups
+\(g=0,1\), indexed within a group by \(0\le j<M\). Use \(t=g\) in
+table \(A\) and \(t=1-g\) in table \(B\), leaving the other entries
+as follows.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Group & \(x_i\) & \(w_i\) & \(a_i\) & \(b_i\)\\
+\midrule
+0 & \(\ii{j<s_i}\) & \(x_{i+1}\) & \(x_{i+1}\) & \(1-x_i+x_{i+1}\)\\
+1 & \(0\) & \(0\) & \(\ii{j<s_{i+1}}\) & \(1-a_i\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \(x_i\) rule includes \(x_L\). In either group \(a_i\) has
+\(s_{i+1}\) ones and \(b_i\) has \(M-s_{i+1}\). Thus all margins
+incident to \(t\) agree.
+
+Every row of \(A\) has zero value for
+\begin{equation}\label{p:price}
+           (a+b+x-1-2w)^2 + ab+3y-2ay-2by .
+\end{equation}
+Both the square and the remaining expression are nonnegative on bits.
+The latter vanishes precisely when \(y=ab\), by considering \(y=0,1\).
+The square forces \(a+b+x=1+2w\), whence \(w=ab\). All its products
+are visible. Thus every row in the fibre satisfies
+\[
+                  w=y,\qquad y\le x,\qquad a+b=1-x+2y.
+\]
+Write \(h_i=c(tx_i)\). Multiply the last identity by \(t\) and sum
+over the rows. The displayed group counts give
+\[
+ h_i-2h_{i+1}=c(t)-c(ta_i)-c(tb_i)=0.
+\]
+Because \(c(x_L)=1\), the integer \(h_L\) is zero or one. Thus
+\(h_0=0\) or \(M\). As \(c(t)=c(x_0)=M\) and \(N=2M\), a whole table
+must satisfy either \(x_0=1-t\) throughout or \(x_0=t\) throughout.
+Both classes occur, and no row can belong to both.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(392,87)
+\put(0,68){\color{Rust}\eyebrow{TABLE A}}
+\put(0,51){\color{Dim}\small \(x_0=1-t\)}
+\put(0,22){\color{Sea}\eyebrow{TABLE B}}
+\put(0,5){\color{Dim}\small \(x_0=t\)}
+\multiput(78,58)(64,0){5}{\color{Rose}\rule{52pt}{18pt}}
+\multiput(78,7)(64,0){5}{\color{Aqua}\rule{52pt}{18pt}}
+\put(78,7){\color{Sea}\rule{52pt}{18pt}}
+\put(142,7){\color{Sea}\rule{26pt}{18pt}}
+\put(206,7){\color{Sea}\rule{13pt}{18pt}}
+\put(270,7){\color{Sea}\rule{6.5pt}{18pt}}
+\put(334,7){\color{Sea}\rule{3.25pt}{18pt}}
+\multiput(78,58)(64,0){5}{\color{Rust}\makebox(52,18){\small \(0\)}}
+\put(78,7){\color{white}\makebox(52,18){\small \(16\)}}
+\put(142,7){\makebox(52,18)[r]{\small \(8\)\quad}}
+\put(206,7){\makebox(52,18)[r]{\small \(4\)\quad}}
+\put(270,7){\makebox(52,18)[r]{\small \(2\)\quad}}
+\put(334,7){\makebox(52,18)[r]{\small \(1\)\quad}}
+\put(78,35){\makebox(52,12){\(h_0\)}}
+\put(142,35){\makebox(52,12){\(h_1\)}}
+\put(206,35){\makebox(52,12){\(h_2\)}}
+\put(270,35){\makebox(52,12){\(h_3\)}}
+\put(334,35){\makebox(52,12){\(h_4\)}}
+\end{picture}
+\caption{At \(L=4\), these are the two possible sequences of hidden
+counts. A single unit on the right forces sixteen on the left.}
+\end{figure}
+
+A class can contain several tables. For \(L=2\) an
+enumeration by the program \texttt{check-strips.mjs}, described in
+Section~\ref{p:evidence}, finds four tables in this fibre. The proof only needs the
+separation of the two classes.
+
+\subsection{Four rows suffice for exponential growth}
+
+The subtlety in the next layout is that equality of two bits need
+not come from a path of copies.
+\begin{figure}[htbp]\centering
+\newcommand{\gridbit}[2]{\begingroup\setlength{\fboxsep}{.4pt}\colorbox{#1}{\makebox[34pt][c]{\rule[-6pt]{0pt}{22pt}\(#2\)}}\endgroup}
+\setlength{\tabcolsep}{.72pt}
+\begin{tabular}{@{}ccccccc@{}}
+\gridbit{Rose}{t}&\gridbit{Rose}{t}&\gridbit{Rose}{t}&\gridbit{Rose}{t}&\gridbit{Rose}{t}&\gridbit{Rose}{t}&\gridbit{Rose}{t}\\[1.3pt]
+\gridbit{Mint}{a}&\gridbit{Mint}{a}&\gridbit{Mint}{a}&\gridbit{Mint}{a}&\gridbit{Wheat}{B}&\gridbit{Wheat}{B}&\gridbit{Wheat}{B}\\[1.3pt]
+\gridbit{Aqua}{x}&\gridbit{Line}{w}&\gridbit{Wheat}{b}&\gridbit{Aqua}{y}&\gridbit{Aqua}{y}&\gridbit{Line}{d}&\gridbit{Aqua}{Y}\\[1.3pt]
+\gridbit{Aqua}{x}&\gridbit{Wheat}{b}&\gridbit{Wheat}{b}&\gridbit{Wheat}{b}&\gridbit{Wheat}{b}&\gridbit{Wheat}{b}&\gridbit{Wheat}{b}
+\end{tabular}
+\caption{A four-row doubling block. In the last three columns \(d\)
+forces \(B=b\) and \(Y=y\). Adjacent identical letters are forced copies.}
+\label{p:fourfig}
+\end{figure}
+
+Concatenate \(L\) copies of Figure~\ref{p:fourfig}. Use \(B=b,\ Y=y\)
+and \(d=b-y\) in the proposed tables, valid since \(y=ab\). The left
+part supplies the six edges of the \(K_4\) and the contacts \(ay,by\).
+For each \(r\in\{b,B\}\) and \(s\in\{y,Y\}\), the three labels \(r,s,d\)
+have all pair contacts after merging copies. The sum of
+\((r-s-d)^2\) is zero for each of these four choices. Consequently
+\(b=B\) and \(y=Y\) on every row. A saturation edge identifies \(Y\)
+with the next \(x\). Along the top row \(t\) sees only copies of itself,
+\(a\) and \(B\). The other contacts agree automatically. Theorem~\ref{p:large}
+therefore applies to \(\gr4{7L}\).
+
+\section{An upper bound using bags}\label{p:upper}
+
+A small change in each bag need not directly describe the rows removed
+by a single move. We will need a way to realize these changes together.
+
+\begin{lemma}[An integer kernel estimate]\label{p:kernel}
+Let \(A\) be an integral matrix with \(\nu\) columns and rank \(r<\nu\).
+Suppose its square minors have absolute value at most \(\Delta\ge1\).
+Every integer kernel vector splits without sign cancellation into
+integer kernel vectors of one-norm at most
+\((\nu-r)(r+1)\Delta\).
+\end{lemma}
+This is the standard bound on the one-norm of the elements of the
+Graver basis of \(A\), the sign-compatibly indecomposable integer
+kernel vectors; see~\cite[Chapter~3]{onn}.
+We include the short proof.
+\begin{proof}
+Intersect the real kernel with the orthant of the vector, fixing its
+zero coordinates at zero. Split into two nonzero integral summands in
+this cone whenever possible. The one-norm decreases on each branch.
+
+For an indecomposable vector, conic Carathéodory gives a representation
+by at most \(\nu-r\) linearly independent primitive integral extreme rays
+with positive coefficients. To see this, eliminate dependent terms in
+any conic representation by subtracting a scaled dependence until a
+coefficient vanishes. On the support of an extreme ray the kernel has
+dimension one, since otherwise small opposite perturbations stay in the
+orthant. The support size is at most \(r+1\). Cofactors of independent
+rows give the ray up to a common divisor. Each coordinate is therefore
+bounded by \(\Delta\). A coefficient of at least one permits subtracting
+that primitive ray and staying integral in the cone, so the vector must
+then equal the ray. Otherwise sum the bounds on all the terms.
+\end{proof}
+
+\begin{proposition}\label{p:bags}
+For any \(n\)-vertex graph of treewidth at most \(p\), put
+\(P=2^{p+1}n\). Then
+\[
+                  \mu(G)\leq \max\{2,P(P+1)2^{(p+2)P/2}\}.
+\]
+\end{proposition}
+\begin{proof}
+Contract a tree-decomposition edge whenever its endpoint bags are
+comparable by inclusion, retaining the larger bag. Root the resulting
+tree. Each nonroot bag introduces a vertex absent from its parent.
+Such vertices are distinct by connectedness, and the root can be charged
+to one of its vertices. There are at most \(n\) bags.
+
+Give each assignment \(\sigma\) on each bag \(\beta\) its own variable
+\(n(\beta,\sigma)\) for the number of rows having that assignment. Use
+one consistency equation for each assignment \(\tau\) on each separator
+\(\Sigma\) of a bag \(\beta\) and its child \(\gamma\), namely
+\(\sum_{\sigma|_\Sigma=\tau}n(\beta,\sigma)=
+\sum_{\pi|_\Sigma=\tau}n(\gamma,\pi)\). Count the total at the root.
+For each vertex and each edge measure its statistic in one chosen bag
+containing it. Write \(A\) for the resulting integral matrix and
+\(n(T)\) for the vector of bag counts of a table \(T\). The matrix has
+\(\nu\le P\) columns. Its rows have entries in \(\{0,1,-1\}\) with at
+most \(2^{p+2}\) nonzeros, even when a bag has many neighbours. So each
+row has Euclidean norm at most \(2^{(p+2)/2}\), and Hadamard's
+inequality bounds every minor by \(2^{(p+2)P/2}\). Two tables have the
+same report exactly when their bag counts have the same image under
+\(A\). Indeed, by consistency a statistic computed in any bag
+containing its vertex or edge agrees with the value in the chosen bag.
+
+\emph{Every consistent nonnegative integer vector comes from a table.}
+Let \(n\) be nonnegative and integral with zero consistency rows. Take
+\(n(\rho,\sigma)\) rows with root assignment \(\sigma\) for each
+\(\sigma\). Suppose that bits have been assigned on all vertices of a
+subtree of bags containing the root, with the counts \(n(\beta,\cdot)\)
+on each of its bags. Let \(\gamma\) be a child of a treated bag
+\(\beta\), with separator \(\Sigma\). For each assignment \(\tau\) on
+\(\Sigma\), consistency says that exactly
+\(\sum_{\pi|_\Sigma=\tau}n(\gamma,\pi)\) of the rows restrict to
+\(\tau\). Give these rows the assignments \(\pi\) on \(\gamma\) with
+\(\pi|_\Sigma=\tau\), each exactly \(n(\gamma,\pi)\) times. A vertex
+of \(\gamma\) outside \(\Sigma\) lies in no treated bag, since the
+bags containing it form a subtree. So no bit is assigned twice.
+Proceeding outwards gives a table with bag counts \(n\). The same
+construction works for nonnegative real masses, splitting the mass
+of a row among several assignments \(\pi\).
+
+\emph{Changing the bag counts.} Let \(T\) be the current table and
+\(T^*\) a target table with the same report. Then
+\(n(T^*)-n(T)\) is an integer kernel vector of \(A\). By
+Lemma~\ref{p:kernel} it is a sum \(g_1+\cdots+g_k\) of integer kernel
+vectors, each of one-norm at most \((\nu-r)(r+1)\Delta\), where on every
+coordinate each \(g_i\) is zero or has the sign of \(n(T^*)-n(T)\). Put
+\(T_0=T\), and suppose \(T_{i-1}\) has bag counts
+\(n(T)+g_1+\cdots+g_{i-1}\). On a coordinate where \(g_i\) is negative,
+all the \(g_j\) are nonpositive, and
+\(\sum_{j}g_j^-=n(T)-n(T^*)\le n(T)\) there. Hence
+\(n(T_{i-1})=n(T)-\sum_{j<i}g_j^-\ge g_i^-\) on that coordinate.
+For every
+bag \(\beta\) and assignment \(\sigma\) with \(g_i(\beta,\sigma)<0\),
+select \(\card{g_i(\beta,\sigma)}\) distinct rows of \(T_{i-1}\) with
+assignment \(\sigma\) on \(\beta\). Let \(U\) be the subtable of all
+selected rows, each row counted once even if it was selected for
+several pairs \((\beta,\sigma)\). Then \(\card U\le\|g_i^-\|_1\), and
+\(n(U)\ge g_i^-\) coordinatewise, because the rows selected for
+\((\beta,\sigma)\) are distinct and lie in \(U\). Hence \(n(U)+g_i\)
+is nonnegative and integral. It satisfies the consistency equations
+and has the same total and statistics as \(U\), because \(Ag_i=0\).
+By the previous paragraph \(n(U)+g_i=n(U')\) for a table \(U'\), which
+then has the report of \(U\). Replacing \(U\) by \(U'\) is a move of
+degree \(\card U\le(\nu-r)(r+1)\Delta\), and the new table \(T_i\)
+has bag counts \(n(T_{i-1})+g_i\). The negative part \(g_i^-\) itself
+need not agree across separators, which is why we pass through \(U\).
+After \(k\) steps the bag counts are \(n(T^*)\).
+
+\emph{Equal bag counts.} Two tables \(T_k\) and \(T^*\) with equal bag
+counts are joined by moves of degree two. Treat the bags from the root
+outwards, keeping a bijection between the rows of the two tables that
+matches their assignments on all treated bags. At the root such a
+bijection exists. Let \(\gamma\) be a child of a treated bag with
+separator \(\Sigma\), and fix an assignment \(\tau\) on \(\Sigma\).
+The rows restricting to \(\tau\) form matched classes in both tables,
+and their assignments on \(\gamma\) form equal multisets, with
+multiplicities \(n(\gamma,\pi)\) for \(\pi|_\Sigma=\tau\). Some
+permutation of these rows of \(T_k\) aligns them with their partners.
+Write it as a product of transpositions. A transposition of two rows
+with the same assignment on \(\Sigma\) exchanges their bits on the
+vertices occurring only in bags of the subtree below \(\gamma\). Such
+vertices have all their neighbours in that subtree, so every vertex
+count and edge count is preserved, and the exchange is a move of degree
+two. It keeps the assignments on all treated bags, which meet the
+subtree only in \(\Sigma\). At the end the two tables coincide. If
+\(\nu=r\) these swaps are the only moves needed. Since
+\((\nu-r)(r+1)\Delta\le P(P+1)2^{(p+2)P/2}\), this proves the bound.
+\end{proof}
+
+Taking \(L=\lfloor(n-2)/4\rfloor\) and adding isolated vertices supplies
+the lower half of the fixed-treewidth claim. For fixed height \(a\),
+pairs of successive columns make bags of size \(2a\). Together with the
+four-row construction this proves exponential growth at every fixed
+height \(a\ge4\).
+
+\subsection{A bound uniform in the treewidth}\label{p:treeprofile}
+
+\begin{theorem}\label{p:cluster}
+Let \(G\) have \(n\ge1\) vertices, \(m\) edges and treewidth \(p\).
+Then, with an absolute implicit constant,
+\[
+ \log(1+\mu(G))=O\big((n+m)\min\{p+1,\log(n+1)\}\big).
+\]
+\end{theorem}
+\begin{proof}
+The whole-table argument uses \(D=1+n+m\) report rows and \(2^n\)
+columns. Its minors are at most \(D^{D/2}\) in absolute value.
+Lemma~\ref{p:kernel} gives the term with \(\log(n+1)\).
+
+For the other term the number of separator equations in the original
+decomposition may be too large. We group the bags so the number of
+equations decreases, at the cost of increasing the support of a column.
+
+Start with the reduced rooted decomposition of
+Proposition~\ref{p:bags}. Give each node at most two children by
+replacing a node with \(j>2\) children by a chain of \(j-1\) copies
+of its bag. Attach the parent to the first copy, one child to each
+copy except the last, and two to the last. This preserves the
+decomposition and gives at most \(2n\) nodes, of degree at most three.
+
+Put \(S=2^{p+1}\). Going from leaves to root, collect each node
+together with the unassigned remainders of its child subtrees.
+Whenever this gives at least \(S\) nodes, declare them a group and
+pass an empty remainder to the parent. Each group is connected
+and has at most \(1+2(S-1)\) nodes, since each incoming remainder
+has size less than \(S\). Keep any nonempty remainder at the root
+as a final group. There are at most \(2n/S\) edges between groups,
+because every group except possibly the last has at least \(S\)
+nodes.
+
+Contract each group and use the union of its bags. This is a tree
+decomposition. The separator on every remaining edge is exactly
+its old separator. Indeed a vertex occurring on both sides of
+the edge must occur in its two endpoint bags by connectedness.
+Thus there are at most \(S\) states per remaining separator.
+The new matrix has at most \(D+2n\) rows, including all consistency
+equations.
+
+A union bag has size at most \(2S(p+1)\) and degree at most \(6S\).
+One assignment contributes to at most one consistency row per
+incident separator, and to at most \(1+2S(p+1)+\binom{2S(p+1)}2\)
+report rows. Consequently the logarithm of its column norm, when
+nonzero, is \(O(p+1)\). By Hadamard's inequality the logarithm
+of the maximum absolute minor is \(O(D(p+1))\). Even with these
+larger bags there are at most \(2n\,2^n\) columns, so the prefactor
+in Lemma~\ref{p:kernel} contributes only \(O(n)\) to the logarithm.
+The lifting argument of Proposition~\ref{p:bags} applies to these
+bags without change, proving the result.
+\end{proof}
+
+In particular the grid \(\gr ab\) with \(4\le a\le b\) satisfies
+\(\log\mu(\gr ab)=O(ab\min\{a,\log b\})\). To see the pathwidth
+bound \(a\), start with the first column in a bag. Introduce the
+vertices of the next column from top to bottom, forgetting the
+corresponding old vertex just after each introduction. At most
+\(a+1\) vertices are present and each edge occurs in a bag.
+
+\section{Making all pairs visible on a grid}\label{p:cross}
+
+A complete graph of order \(m\) contains \(\binom m2\) measured
+interactions. A square grid of area proportional to \(m^2\) can
+simulate all of them. The crucial point is to preserve the entire
+fibre despite crossing signals.
+
+\begin{lemma}[The crossing tile]\label{p:tile}
+Every fibre of the binary \(K_m\) model has a copy on
+\(\gr{5m}{5m}\), in bijection both on integer and on real tables.
+The map and its inverse act row by row and preserve the number
+of rows changed.
+\end{lemma}
+\begin{proof}
+Consider the following pattern of five rows and five columns. Dots
+stand for forced zero bits, and adjoining copies of one symbol are
+equal. The terminals on the four sides are \(A,B,E,S\).
+\begin{center}
+\begingroup
+\setlength{\tabcolsep}{.75pt}
+\newcommand{\cell}[2]{\begingroup\setlength{\fboxsep}{.32pt}\colorbox{#1}{\makebox[22pt][c]{\rule[-5pt]{0pt}{19pt}\(#2\)}}\endgroup}
+\begin{tabular}{@{}ccccc@{}}
+\cell{Wheat}{B}&\cell{Wheat}{B}&\cell{Wheat}{B}&\cell{Paper}{\cdot}&\cell{Paper}{\cdot}\\[1.3pt]
+\cell{Mint}{A}&\cell{Rose}{u}&\cell{Wheat}{B}&\cell{Wheat}{B}&\cell{Mint}{E}\\[1.3pt]
+\cell{Mint}{A}&\cell{Line}{C}&\cell{Line}{C}&\cell{Rose}{w}&\cell{Mint}{E}\\[1.3pt]
+\cell{Mint}{A}&\cell{Rose}{v}&\cell{Line}{C}&\cell{Line}{C}&\cell{Mint}{E}\\[1.3pt]
+\cell{Wheat}{S}&\cell{Wheat}{S}&\cell{Wheat}{S}&\cell{Paper}{\cdot}&\cell{Paper}{\cdot}
+\end{tabular}\hspace{15pt}
+\begin{tabular}{@{}cc|cccccc@{}}
+\(A\)&\(B\)&\(C\)&\(u\)&\(v\)&\(w\)&\(E\)&\(S\)\\
+\midrule
+0&0&0&0&0&0&0&0\\
+0&1&1&0&0&1&0&1\\
+1&0&1&0&1&0&1&0\\
+1&1&0&1&0&0&1&1\\
+\end{tabular}
+\endgroup
+\end{center}
+All six pairs in each of \(\{A,B,C,u\},\{A,C,S,v\},\{B,C,E,w\}\)
+touch. The report can therefore force
+\[
+ (A+B-C-2u)^2+(A+C-S-2v)^2+(B+C-E-2w)^2=0 .
+\]
+The first equality makes \(C=A\mathbin{\mathrm{xor}}B\)
+and \(u=AB\). The others give \(E=A,S=B\) with \(v=AC,w=BC\).
+This is exactly the table on the right.
+
+Arrange \(m^2\) tiles in \(m\) tile rows and \(m\) tile columns with
+no intervening space, numbered from zero, so that tile \((i,j)\)
+occupies grid rows \(5i,\ldots,5i+4\) and grid columns
+\(5j,\ldots,5j+4\). For a word \(X\in\bits^m\) let \(\Phi(X)\) be the
+grid row that fills tile \((i,j)\) with the pattern above for
+\(A=X_i\) and \(B=X_j\). Thus \(X_i\) is the horizontal signal of tile
+row \(i\) and \(X_j\) the vertical signal of tile column \(j\). For a
+table \(T\) of \(K_m\) let \(\Phi(T)\) be the table of the rows
+\(\Phi(X)\), \(X\in T\), with the same multiplicities.
+
+\emph{The grid report of \(\Phi(T)\) depends only on the report of
+\(T\).} Every cell of tile \((i,j)\) carries zero or one of the eight
+functions of \((A,B)=(X_i,X_j)\) in the table. A contact of two cells
+lies inside one tile, or joins column \(4\) of tile \((i,j)\) to
+column \(0\) of tile \((i,j+1)\), or joins row \(4\) of tile \((i,j)\)
+to row \(0\) of tile \((i+1,j)\). Across a vertical boundary the cells
+\(E\) meet cells \(A\), both carrying \(X_i\), and the two corner cells
+on the left are zero. Across a horizontal boundary the cells \(S\)
+meet cells \(B\), both carrying \(X_j\), and the remaining two cells
+are zero on both sides. Hence on \(\Phi(X)\) every vertex bit and
+every product over a contact is a function of \((X_i,X_j)\) for one
+pair \(i,j\), possibly with \(i=j\), and is therefore of the form
+\(\alpha+\beta X_i+\gamma X_j+\delta X_iX_j\). Summing over the rows,
+every count in the grid report of \(\Phi(T)\) is an affine function of
+\(N\), \(c(X_i)\), \(c(X_j)\) and \(c(X_iX_j)\).
+
+\emph{Every table with this grid report has the form \(\Phi(T')\).}
+Let \(T^\circ\) be a nonnegative integer or real table with the grid
+report of \(\Phi(T)\). The report gives count zero at every dot, and
+\(c(x)=c(y)=c(xy)\) for any two adjacent cells carrying the same
+symbol, including the contacts \(E\)--\(A\) and \(S\)--\(B\) between
+tiles. The displayed sum of squares has products only on contacts
+inside one of the three quadruples, so its sum over the table is fixed
+by the report. It vanishes on \(\Phi(T)\). By the elementary
+observations, every row in the support of \(T^\circ\) is zero on the
+dots, constant on each connected set of equal symbols, and satisfies
+\(C=A\mathbin{\mathrm{xor}}B\), \(u=AB\), \(E=A\), \(S=B\),
+\(v=AC\), \(w=BC\) in every tile. Along tile row \(i\) the equalities
+\(E=A\) inside tiles and across boundaries give a single horizontal
+signal \(X_i\), and along tile column \(j\) a single vertical signal
+\(Y_j\). On the diagonal tile \((i,i)\) the cells \(A\) at \((1,0)\)
+and \(B\) at \((0,0)\) are adjacent, and the report of \(\Phi(T)\)
+gives \(c(A)=c(B)=c(AB)=c(X_i)\). Hence \(X_i=Y_i\) in every row.
+So every row of \(T^\circ\) equals \(\Phi(X)\) for the word \(X\) read
+on the diagonal, and \(T^\circ=\Phi(T')\) for a unique table \(T'\),
+as \(\Phi\) is injective. The report of \(T'\) equals that of \(T\),
+because \(c(X_i)\) is the count of a cell \(A\) of tile \((i,i)\) and
+\(c(X_iX_j)\) is the count of the cell \(u\) of tile \((i,j)\).
+
+Thus \(\Phi\) maps the fibre of \(T\) bijectively onto the grid fibre,
+on integer and on real tables. It acts row by row, so a move replacing
+\(D\) rows on one side corresponds to a move replacing \(D\) rows on
+the other.
+\end{proof}
+
+Our complete-graph paper \cite{growth} proves
+\(\log\mu(K_m)=\Theta(m^2\log m)\). This paper does not depend on it.
+For the lower bound, Lemma~\ref{p:stage} below with scale \(s=1\) gives
+a report on \(K_m\), \(m=2L+6d-2\), whose fibre consists of exactly
+two tables, and these share no row. Hence
+\(\mu(K_m)\ge N_0\ge H\) with \(\log H=L(d-3)\log(d/4)\). Taking
+\(L=d\) gives \(\log\mu(K_m)=\Omega(m^2\log m)\) along
+\(m=8d-2\), and vertex deletion extends this to all large \(m\).
+The upper bound \(\log\mu(K_m)=O(m^2\log m)\) is the case
+\(G=K_m\) of Theorem~\ref{p:cluster}. Lemma~\ref{p:tile} with
+\(m=\lfloor s/5\rfloor\) and the planar upper bound give the exact
+order for squares. Using \(s=\lfloor\sqrt n\rfloor\) and padding with
+isolated vertices finishes Theorem~\ref{p:main}.
+
+For \(m\ge3\) there is a more compact formal route, which uses one gadget per
+unordered pair instead of the full \(m\times m\) array of tiles. The
+graph \(P_m\) of the Lean proof in Section~\ref{p:evidence} has one copy of an
+eight-vertex gadget for each pair \(i<j\) of positions. The gadget has
+vertices \(a,b,a',b',c,w_1,w_2,w_3\) and sixteen edges, namely those
+of the three copies of \(K_4\) on \(\{a,b,c,w_1\}\),
+\(\{a,c,b',w_2\}\) and \(\{b,c,a',w_3\}\). These are the three
+quadruples of Lemma~\ref{p:tile}, and the same sum of squares forces
+\(a'=a\), \(b'=b\), \(c=a\mathbin{\mathrm{xor}}b\), \(w_1=ab\),
+\(w_2=ac\) and \(w_3=bc\). Line \(i\) enters the gadget of the pair
+\(\{i,j\}\) at \(a\) and leaves at \(a'\) when \(i<j\), and enters at
+\(b\) and leaves at \(b'\) when \(i>j\). Along line \(i\) the gadgets
+of the pairs \(\{i,j\}\) are visited in increasing order of \(j\), and
+the exit vertex of each is joined by an equality edge to the entry
+vertex of the next. Thus \(P_m\) has \(4m(m-1)\) vertices, it carries
+every pair count of \(K_m\) at a vertex \(w_1\), and every fibre of
+\(K_m\) lifts to a fibre of \(P_m\) as in Lemma~\ref{p:tile}. The
+arrangement of \(m\) lines in general position, with a gadget at each
+crossing, makes \(P_m\) an induced minor of \(\gr{5m-5}{5m-5}\). Both
+facts are proved in Lean, as \texttt{pm\_simulates\_km} and
+\texttt{pm\_induced\_minor\_of\_grid}. That \(P_m\) itself is planar
+for every \(m\ge3\) is also proved in Lean, as \texttt{pm\_planar}, by a
+straight-line drawing without crossings. This is not needed here, since
+the grid is planar. For \(m\ge72\) the combined formal proof gives
+\begin{equation}\label{p:formal}
+ \mu(\gr{5m-5}{5m-5})\ \ge\
+ 2^{\left\lfloor m(m-54)(\lfloor\log_2 m\rfloor-6)/54\right\rfloor}.
+\end{equation}
+For \(72\le m\le127\) the exponent is zero and the bound is trivial.
+Its first nontrivial value is \(2^{175}\) at \(m=128\), on the
+\(635\times635\) grid. The bound \(\mu(\gr{380}{380})\ge2^{80}\) does
+not follow from \eqref{p:formal}, although \(380=5\cdot77-5\). It is a
+separate Lean theorem, \texttt{Square.explicit\_square}, which applies
+the same transfer to one explicit instance on \(K_{77}\).
+The direct square layout above is convenient for placing additional
+terminals. It requires no geometric crossing assumptions.
+
+\section{Long rectangles}\label{p:rectangles}
+
+In a long rectangle one could place many disjoint copies of the square
+example. That alone would give only the maximum of their bounds. We
+make the final count of one square control the first count of the next.
+
+\subsection{A pair of distinguished cells}
+
+Here are the details of the ingredient from \cite[pp.~2--5]{growth}
+in the form we need. Fix a power of two \(d\ge8\), set \(b_0=d/4\),
+and choose a stage count \(L\ge2\).
+For clarity denote connector names by \(B_0,\ldots,B_L\).
+Write
+\[
+       h=b_0^{d-3},\qquad H=h^L,\qquad
+       \epsilon=(-1)^{L-1},\qquad m=2L+6d-2.
+\]
+
+\begin{lemma}\label{p:stage}
+There is a complete binary report block on \(m\) positions with an
+activity flag, a bit \(T\), and two events \(U_{\rm in}, U_{\rm out}\),
+each the intersection of two designated positions other than \(T\).
+For each integer scale \(s\ge1\), take \(s\) times the active report.
+Among active records all possible counts satisfy
+\begin{align*}
+ c(TU_{\rm in}) &= \lambda,\qquad 0\le\lambda\le s,\quad\lambda\in\mathbb Z,\\
+ c(TU_{\rm out}) &=
+ \begin{cases}H\lambda&\epsilon=1,\\ H(s-\lambda)&\epsilon=-1.\end{cases}
+\end{align*}
+Every such value occurs. The two events have counts \(s,sH\),
+respectively. The bit \(T\) is balanced. One can pad the table to any
+larger even size by using balanced inactive records with only \(T\)
+possibly nonzero.
+\end{lemma}
+
+\begin{proof}
+Take the order-\(d\) Sylvester matrix, obtained by repeated replacement
+of \(W\) by \(\left(\begin{smallmatrix}W&W\\W&-W\end{smallmatrix}\right)\)
+starting with \((1)\). The positive supports of its nonconstant rows
+have size \(2b_0\) and pairwise intersection size \(b_0\).
+Choose one \(A_*\) and name the others \(A_0,\ldots,A_{d-3}\).
+For \(2d\) weights \(x_0,\ldots,x_{d-3}, y_0,\ldots,y_{d-1}, w,u\)
+impose total zero and the \(2d-2\) equations
+\begin{align*}
+ y_j+\sum_{i:j\in A_i}x_i&=0 &&(0\le j<d),\\
+ w+\sum_{j\in A_*}y_j&=0,\\
+ x_{i+1}+w+\sum_{j\in A_i}y_j&=0 &&(0\le i\le d-4).
+\end{align*}
+For \(S=\sum x_i\), substitution gives \(w=b_0 S\),
+\(x_{i+1}=b_0 x_i\), and \(u=(b_0-1)S\). In detail, the first
+\(d\) equations give \(y_j=-\sum_{i:j\in A_i}x_i\). Since
+\(\card{A_i\cap A_*}=b_0\), the next equation gives
+\(w=\sum_i x_i\card{A_i\cap A_*}=b_0S\). Since
+\(\card{A_i\cap A_{i'}}\) is \(2b_0\) for \(i'=i\) and \(b_0\)
+otherwise, the last equations give
+\(x_{i+1}=-w+\sum_{i'}x_{i'}\card{A_i\cap A_{i'}}
+=-b_0S+b_0S+b_0x_i=b_0x_i\). Finally
+\(\sum_jy_j=-2b_0S\), and the total gives
+\(S-2b_0S+b_0S+u=0\). So every solution is determined by \(x_0\),
+with \(x_i=b_0^ix_0\). Thus all integral solutions
+are integer multiples of the one with \(x_0=1\). Its last \(x\) equals
+\(h\).
+
+Let the binary label of a weight be its column in these equations
+excluding the total. Complementing a coordinate on every label
+preserves the solutions by total zero. In odd-numbered stages, indexed
+from zero, complement precisely the coordinates where the input and
+output labels differ. This exchanges the two labels.
+
+Use a signed array \(G(r,j)\). Each stage \(\ell=0,\ldots,L-1\)
+is one row of the array, with columns \(B_\ell,B_{\ell+1}\)
+as its input and output and the other \(2d-2\) labels in a pool
+shared by stages of its parity. There are two such pools. The label
+of every column is well defined, say \(A(j)\). A final row \(*\)
+may use every column except \(B_1,\ldots,B_{L-1}\).
+Set all entries outside the allowed pairs to zero and require
+\[
+ \sum_j G(r,j)=0,\qquad \sum_j G(r,j)A(j)=0,\qquad
+ \sum_r G(r,j)=0 .
+\]
+The two row conditions on a stage row say that its entries, read as
+weights at the labels of its columns, solve the system above. So each
+stage row is the solution determined by its input entry, and its output
+entry is \(h\) times its input entry. The inner connector \(B_{\ell+1}\),
+\(0\le\ell\le L-2\), is used only by the stage rows \(\ell\) and
+\(\ell+1\), so its column equation makes the next input \(-h\) times
+the current one. Hence \(G(\ell,B_\ell)=(-h)^\ell G(0,B_0)\) and
+\(G(L-1,B_L)=\epsilon H\,G(0,B_0)\). The column equations on \(B_0\),
+\(B_L\) and the pool columns force row \(*\) to be minus the sum of
+the stage rows on those columns. Row \(*\) then satisfies its two row
+conditions, because the stage rows do and their entries on the inner
+connectors cancel in pairs. Hence the integer solutions form a line
+with primitive generator \(G\) satisfying
+\[
+                   G(0,B_0)=1,\qquad G(L-1,B_L)=\epsilon H.
+\]
+
+For each active record take one-hot bits \(R_r,C_j\) selecting a pair,
+together with \(T\) and \(2d-2\) further bits \(Z_k=T A_k(j)\).
+Including the flag gives \(m\) bits. At pair \((r,j)\) take
+\(|G(r,j)|\) copies with
+\(T=\ii{G(r,j)<0}\).
+Call this table \(D^-\). Reversing \(T\) and recomputing \(Z\) gives
+\(D^+\). Pairwise counts agree. The two tables have the same records
+apart from \(T\) and \(Z\), so only counts involving \(T\) or some
+\(Z_k\) can change. Passing from \(D^-\) to \(D^+\) changes
+\(c(R_rT)\) by \(\sum_jG(r,j)\) and \(c(R_rZ_k)\) by
+\(\sum_jG(r,j)A_k(j)\), which vanish by the two row equations. It
+changes the number of records with \(T=1\) at column \(j\) by
+\(\sum_rG(r,j)=0\). Every other count involving \(T\) or \(Z\), such
+as \(c(C_jT)\), \(c(C_jZ_k)\), \(c(T)\), \(c(Z_k)\), \(c(TZ_k)\) or
+\(c(Z_kZ_l)\), is a sum over columns \(j\) of a function of \(j\)
+times that number, so it does not change either. Summing the array
+shows that \(T\) is balanced.
+
+Consider a table of the scaled report. Among active records, the
+singleton counts and zero pair overlaps force the two one-hot choices.
+The overlaps \(R_rC_j\) fix all cell sizes. For each \(k\) the event
+\(V_k\) of having \(A_k(j)=1\) is a disjoint union of column events,
+so \(c(TV_k)\) and \(c(Z_kV_k)\) are known. The equalities
+\[
+       c(Z_k T)=c(Z_kV_k)=c(Z_k)=c(TV_k)
+\]
+force \(Z_k=T\ii{V_k}\). The changes in the numbers of \(T=1\)
+records at each pair, measured from \(sD^-\), satisfy exactly the
+signed equations above. They are therefore \(\lambda G\). At the
+first pair its size is \(s\), so \(0\le\lambda\le s\). Conversely
+\((s-\lambda)D^-+\lambda D^+\) realizes each allowed value.
+The two designated pairs are \((0,B_0)\) and \((L-1,B_L)\).
+At either endpoint of the interval for \(\lambda\) the table of active
+records is forced, because the pair and \(T\) determine every bit.
+These endpoint tables have disjoint supports.
+
+Finally the flag forces every \(R,C,Z\) to vanish off the active
+records, and its joint count with \(T\) fixes the active \(T\)-count.
+All required overlaps involving at least one of \(R,C,Z\) already
+count only active records. The proof thus survives balanced padding.
+\end{proof}
+
+\subsection{Joining squares}
+
+Use \(q\) square blocks of Lemma~\ref{p:tile} from left to right with
+scales \(s_j=H^{j-1}\) for \(1\le j\le q\). Pad to the largest size.
+Link the bits \(T\) of adjacent blocks and identify the left block's
+output event with the right block's input event. To expose the event
+\(U=RC\), put a bit beside both \(R\) and \(C\), fixing
+\[
+                    c(UR)=c(UC)=c(U)=c(RC).
+\]
+The hidden count \(c(TU)\) must stay unobserved.
+
+Here is an explicit grid implementation. Index tile rows from zero.
+Give tile row 0 to \(T\), rows 1 and 2 to the input pair, rows 3
+and 4 to the output pair, using the same ordering for tile columns.
+Put five blank columns between blocks. The following instructions
+use local gap columns \(0,\ldots,4\) and absolute grid rows.
+\begin{itemize}
+\item Carry \(T\) horizontally through row 2 of the gap.
+\item Put \(U\) in column 2 from row 7 through row 22.
+Extend it to columns 3 and 4 at rows 7 and 12, and to columns 0 and 1
+at rows 17 and 22.
+\item Force all remaining gap cells to zero.
+\end{itemize}
+The four taps meet exactly the intended terminals. The spacing leaves
+no contact with \(T\) or the auxiliary bits of the tiles. Connected
+equalities and the four displayed counts therefore impose the two
+desired identifications.
+
+Start with \(\lambda_1=0\) or \(1\). At every gap,
+\(\lambda_{j+1}=H\lambda_j\) or \(H(s_j-\lambda_j)\), according
+to \(\epsilon\). The event counts match since \(s_{j+1}=Hs_j\).
+Together with common \(N\), balanced \(T\), and equal \(TU\)-counts,
+this matches the full two-bit distribution. One can therefore pair
+records of adjoining blocks within each of the four classes of
+\((T,U)\), appending one block at a time to the assembled table. Both starting
+choices have the same full grid report. Each nonzero contact in a gap
+is a forced equality or a contact of \(U\) with one of its factors,
+and in the latter case the joint count is \(c(U)\).
+
+In every table of this fibre the same recursion holds. Consequently
+the last event \(T R_{L-1} C_{B_L}\) has count zero or \(H^q\), and
+both are attained. There is a stronger conclusion. The last block,
+having no inactive rows, is forced to one of two disjoint tables.
+Thus \emph{all} records must change together. With
+\(N_0=\sum_{r,j}|G(r,j)|\) this gives
+\begin{equation}\label{p:rectangle}
+       \mu(\gr{5m}{5mq+5(q-1)})\ge N_0 H^{q-1}\ge H^q .
+\end{equation}
+For a numerical version, put \(S=1+b_0+\cdots+b_0^{d-3}\). Then
+\[
+ N_0=2\left(dS\sum_{i=0}^{L-1}h^i-\sum_{i=1}^{L-1}h^i\right).
+\]
+Indeed the first stage has positive weight \(2b_0 S\), hence total
+absolute weight \(dS\). Each subsequent stage multiplies this by \(h\).
+In forming the final row, each internal connector cancels two entries of
+magnitude \(h^i\). There are no further cancellations because each shared
+pool uses a single parity of stages. For instance \(d=8,L=2\) gives
+\(H=1024,N_0=33{,}200\) on a square of side 250. Four such blocks force
+a move of \(35{,}648{,}228{,}556{,}800\) rows on a \(250\times1015\) grid.
+
+Take \(L=d\), so \(m=8d-2\). For sufficiently large \(a\) use
+the largest allowed power of two \(d\) with \(5m\le a\). Then
+\(m=\Theta(a)\). Fit \(q=\lfloor(b+5)/(5m+5)\rfloor=\Theta(b/a)\)
+blocks. Since \(\log H=d(d-3)\log(d/4)\), we get
+\(\log\mu(\gr ab)=\Omega(ab\log a)\). The remaining finitely many
+heights \(a\ge4\) follow from the four-row pattern.
+
+\subsection{Using the length to encode more equations}\label{p:elongated}
+
+The square construction uses one position per label of a large
+signed system. For a very long strip we can instead store the label
+as a binary address. The difficulty is that the edge margins record
+every pair met during the evaluation. We first give a way to measure
+only the desired interactions with one distinguished bit.
+
+\paragraph{Two bits for one distinguished bit.}
+Let the row have a label and a distinguished bit \(T\). Suppose we
+wish to evaluate Boolean functions \(F\) of the label and measure
+\(c(TF)\) for selected outputs. In the two proposed tables the label
+frequencies agree, as does \(c(T)\). Carry two bits \(P,Q\) instead
+of carrying \(T\) through the layout. Make two copies of each proposed
+row, with \(P=0,1\) respectively, and set \(Q=P\mathbin{\mathrm{xor}}T\).
+Conditional on any label, each of \(P,Q\) now takes both values
+equally often. Their joint counts agree between tables since \(c(T)\) agrees.
+In every table of the resulting fibre define
+\(T=P\mathbin{\mathrm{xor}}Q\) row by row. No independence property
+is required of a table found later in the fibre.
+
+Use a square grid of cells of a fixed larger size. We give the layout
+details to explain the constant cost per cell.
+\begin{itemize}
+\item Wires are connected copies of a bit, with branches allowed.
+Negation on a contact is imposed by zero joint count and complementary
+singletons. The pattern
+\(\begin{smallmatrix} B&B&B\\ A&w&B\\ A&C&C\end{smallmatrix}\)
+has all six contacts on \(A,B,C,w\). With west input \(A\), north
+input \(B\) and south output \(C\), impose \(A+B=C+2w\) for exclusive
+or and \(A+B=w+2C\) for conjunction, by the squared relations.
+These gates suffice for label computations.
+\item Carry a crossing of any two external wires by the pattern of
+Lemma~\ref{p:tile}. Its internal values depend only on the pair of
+inputs. Each external wire is a label function within the block,
+one of \(P,Q\), or a constant. Consequently every ordinary gate and
+crossing has identical margins in the two tables. In particular a
+crossing of either \(P\) or \(Q\) with a label wire is harmless.
+\item At a selected output put \(A=P,B=Q\) in the exclusive-or
+pattern and terminate the label wire \(F\) immediately below the
+middle \(C\) of the bottom row. The output \(C=T\) is attached to
+no external wire except this single contact with \(F\).
+All internal counts in this gate are determined by the pair \(P,Q\).
+Thus the only further statistic is \(c(TF)\).
+In every table with the prescribed report the squared relations
+force each gate on every row. Each copy
+is forced by equality of its two singleton and joint counts.
+Thus any table in the fibre evaluates exactly these functions.
+\end{itemize}
+For precision, here is a uniform routing convention for the finite
+cells of this construction. All indices start at zero.
+A primitive uses a \(9\)-by-\(9\) square, with only the middle site
+of each occupied side exposed. For a gate or crossing, centre the
+\(3\)-by-\(3\) or \(5\)-by-\(5\) pattern and extend each selected
+terminal straight to its side midpoint. In a measurement the south
+wire carries \(F\) starting at the site immediately below \(C\).
+A wire junction joins any subset of the four ports to the centre
+by straight segments. For negation use a vertical line with the
+bit changing at the first step below the centre. All unused sites
+are zero. Thus each pair of neighbouring primitives has at most
+one nonzero contact across their boundary, used only to join copies
+of a single signal.
+
+Each larger cell consists of \(256\)-by-\(256\) primitives. We use
+at most eight ports on each side, 24 two-input gates or measurements
+and 64 distinct wire signals. Here is an explicit way to connect
+any such instructions. Allocate one horizontal track, at a distinct
+row \(30+2i\), to each signal. Give each attached terminal its own
+vertical line to that track.
+\begin{itemize}
+\item West and east ports have rows \(2+2i\), \(0\le i<8\).
+From the west turn down at column \(2+2i\), from the east at
+column \(255-(2+2i)\). North and south ports have columns \(22+3i\).
+The north wire goes straight down. The south wire goes up to row
+252, shifts right one column and continues up.
+\item Gate \(i\) has centre at column \(53+6i\), row 22.
+Its west pin goes left one step then down. Its north pin goes up
+one step, right two steps, then down. Its south pin goes straight
+down. Use only the two vertical pins for negation.
+\item Extend each track between the leftmost and rightmost of its
+vertical lines. A line ends at its assigned track. At every other
+intersection use the crossing of Lemma~\ref{p:tile}.
+\end{itemize}
+All vertical lines are distinct. The turns are in disjoint regions
+above or below the tracks. This constructs the required cell with
+no further contacts, using only ordinary signals, \(P,Q\) and constants
+outside gate interiors. In particular a measurement never places \(T\)
+on a track. The large numerical scale is used only to certify a
+uniform bound on the area per cell.
+
+\paragraph{The equations on a binary address.}
+Take \(d=B\ell\), with \(B=2^n,\ \ell=2^p\) and \(d\ge8\).
+Use the \(2d\) weights in the first signed system in the proof of
+Lemma~\ref{p:stage}. Write \(g\) for its integral generator with
+\(x_0=1\), \(x_{d-3}=h=(d/4)^{d-3}\).
+Index the columns of the Sylvester matrix by
+\(r=0,\ldots,d-1\), read in binary. Its rows have entries
+\((-1)^{r\cdot z}\) for binary masks \(z\), by the defining recursion.
+Choose \(A_i\) to be the positive support of mask \(i+1\),
+\(0\le i\le d-3\), and \(A_*\) that of mask \(d-1\).
+
+Use exactly one of the five categories \(X,Y,W,J,I\) in each
+record. Categories \(X,Y\) have an address \(r\). Label \(X\) with
+\(r=i+1\) denotes \(x_i\), and \(Y\) with \(r=j\) denotes \(y_j\).
+Categories \(W,J\) denote \(w,u\), and \(I\) is inactive. The last
+three use address zero. Forbid \(X\) with \(r=0,d-1\). These
+conditions are imposed by ordinary Boolean gates with designated
+invalid outputs set to zero. Write \(r'=r-1\bmod d\).
+For each mask \(z\) let \(L_z=\ii{r\cdot z=0\bmod 2}\). Measure the
+contact with \(T\) for each of the following label bits.
+\begin{align*}
+ &1-I,\\
+ F_z&=(Y\land\ii{r=z})\lor(X\land L_z)
+                  &&(0\le z<d),\\
+ G_z&=W\lor(Y\land L_z)\lor(X\land\ii{r'=z})
+                  &&(z=1,\ldots,d-3,\ d-1).
+\end{align*}
+At \(z=d-1\) the last test for \(X\) is always false. These are
+exactly the total and the \(2d-2\) equations of the signed system
+on the active labels. Consequently between \emph{any} two tables
+with this report the differences in counts of \(T=1\) at each
+active label are an integral multiple of \(g\). More explicitly, if
+\(\delta_\nu\) denotes the change in \(T=1\) records at active label
+\(\nu\), each contact fixes the sum of \(\delta_\nu\) over the
+labels at which its function is one. Every such sum is zero, and the first is over all
+active labels. Those indexed by \(F_z\) say that the change for
+\(Y\) at address \(z\) cancels the sum of the changes for \(X\)
+at addresses \(i+1\) with \(z\in A_i\).
+Use the weight names as subscripts for their labels, and set
+\(S=\sum_i\delta_{x_i}\). Since \(|A_i\cap A_*|=d/4\), the
+\(G_{d-1}\) equation gives \(\delta_w=(d/4)S\). For
+\(0\le i\le d-4\) the \(G_{i+1}\) equation gives
+\[
+ 0=\delta_{x_{i+1}}+\delta_w
+       -\sum_j |A_i\cap A_j|\delta_{x_j}
+   =\delta_{x_{i+1}}-(d/4)\delta_{x_i},
+\]
+since \(|A_i|=d/2\) and distinct supports meet in \(d/4\)
+positions. The total then fixes the \(J\) entry.
+Even if the label frequencies in a different table were to change,
+their \(T=1\) counts would still obey these difference equations.
+In particular, for
+\[
+   E_{\rm in}=X\land\ii{r=1},\qquad
+   E_{\rm out}=X\land\ii{r=d-2},
+\]
+the difference of \(c(TE_{\rm out})\) is \(h\) times the difference
+of \(c(TE_{\rm in})\).
+
+\paragraph{Computing all contacts.}
+Here are dimensions of a layout for these equations. Use horizontal
+wires for the category bits and \(P,Q\), then \(n\) rows of wires
+for the high bits of \(r,r'\), and then \(\ell\) rows of wires for
+low-bit functions. Each row has a constant number of wires.
+The low row indexed by \(k\), \(0\le k<\ell\), stores the parity
+\(r_{\rm low}\cdot k\bmod 2\) and the two indicators
+\(\ii{r_{\rm low}=k},\ii{r'_{\rm low}=k}\).
+Pass the common inputs and these wires horizontally across the block.
+
+Write \(z=(j,k)\) in high and low bits. For each \(0\le j<B\) use
+one vertical pass. Start with \(X,Y,W,P,Q\), parity zero
+and two equality flags set to one. As the pass crosses each high
+row update its parity by the product of the corresponding bits of
+\(j,r\), modulo two. Update the two equality flags by testing the
+corresponding high bit of \(r,r'\), respectively, against the bit
+of \(j\). Thus at the low rows the pass carries the required high
+parity and high tests. At low row \(k\), combine with that row's
+three stored bits to get \(L_z,\ii{r=z},\ii{r'=z}\). Form the
+selected \(F_z,G_z\) and their contacts with \(T\), leaving the
+horizontal wires and the high results intact. The bit of \(j\) in a
+high row and the selection of contacts in a low row choose among a
+fixed finite set of cells. This takes constant width per pass.
+
+To see the register implementation explicitly, reserve the eight
+horizontal positions of the top row for
+\(P,Q,X,Y,W\), an endpoint register, \(I,J\), in that order.
+All other rows require at most three horizontal positions each.
+An initial register value is an input bit or a fixed constant.
+While computing the address functions, a pair of adjacent columns
+performs an instruction. The first collects up to two input bits
+on downward wires as it passes their registers. At the bottom,
+evaluate a gate and return the answer up the second column. One
+selected register may start its new value there, with its previous
+wire terminated separately. All other registers continue unchanged.
+Selected invalid outputs are fixed to zero by their singleton counts.
+The incoming endpoint wire is checked by exclusive or against the
+computed input event before its register is reused for the output
+event. This requires no contact between data from adjacent blocks.
+
+Decrement by one uses a borrow bit. Compute each low function by
+scanning the \(p\) low bits, retaining completed answers in their
+own registers. A constant number of working registers in addition
+to the \(n+p\) address pairs and \(\ell\) triples suffice. This
+uses \(O(n+\ell(p+1))\) two-input operations including validity of
+the five categories, the address restrictions and the two endpoint
+labels. The contact with \(1-I\) uses the top row. Extra registers
+can terminate before the vertical passes. During a pass the vertical
+bundle consists of \(P,Q,X,Y,W\), the high parity and two high
+equality flags. These are eight bits. A low row can use a negation
+of an exclusive or, two conjunctions for the equalities, four more
+conjunctions, three disjunctions and two measurements. Implementing
+a disjunction with three negations and a conjunction gives 22 gates
+including the measurements. With three low inputs and eight vertical
+inputs there are at most 31 wire signals since the two measurements
+have no outgoing wire. All other cells use fewer operations. Thus
+the routing convention applies with room to spare.
+The total height and width are therefore at most
+\[
+                 C(n+\ell),\qquad C\big(B+(n+\ell)^2\big)
+\]
+for an absolute constant \(C\).
+
+\paragraph{Joining the blocks.}
+For \(q\) blocks put \(s_j=h^{j-1}\), \(1\le j\le q\), and
+\(D_0=\sum_\nu |g_\nu|\). In block \(j\) take \(s_j|g_\nu|\)
+copies of active label \(\nu\), with \(T=1\) precisely on negative
+entries of \(g\). For a second table reverse these active values of
+\(T\) everywhere. The active \(T\)-counts are balanced since
+\(\sum_\nu g_\nu=0\). In both proposals pad each block with equally
+many inactive records of both \(T\)-values to reach \(s_qD_0\)
+records. This uses an even amount of padding since \(D_0\) is
+twice the sum of the positive weights. The changes of active
+\(T=1\) counts are \(s_jg\), so the signed equations give equal
+counts for every measured contact.
+
+Identify \(E_{\rm out}\) of block \(j\) with \(E_{\rm in}\) of
+block \(j+1\). The counts on these bits are \(s_jh=s_{j+1}\).
+Both endpoint weights are positive, so the full joint distributions
+of the indicated bit and \(T\) agree at each join within each
+proposal. Append a block at a time, matching rows separately in
+each of the four joint classes. Now perform the doubling
+with \(P,Q\) on the assembled rows, using the same \(P,Q\) through
+the entire strip. The only wires passing from one block to the next
+are \(P,Q\) and the identified endpoint bit. Use a separating
+column of cells with only horizontal ports 0, 1 and 5 of the top
+row occupied. These wires join exactly the indicated registers.
+All other rows in the separating column are zero. All crossings are
+internal to a block or involve only these three wires. All ordinary
+gates, crossings and selected contacts thus have equal counts, as
+verified above.
+
+Along any path between the two tables, some step changes
+\(c(TE_{\rm in})\) at the first block, since its endpoint values
+are zero and two. The change is a nonzero integer. The signed
+equations at every block force a change of magnitude at least
+\(h^q\) at the last \(c(TE_{\rm out})\). A replacement of a row
+can change a binary event count by at most one. The width is
+therefore at least \(h^q\). In particular no parity condition on
+the changed count due to the doubling is needed.
+
+\paragraph{Choosing dimensions.}
+The preceding lower bound \(\Omega(ab\log a)\) suffices for
+\(b\le a^4\), since then \(\log b\le4\log a\).
+For sufficiently large \(a\) and \(b>a^4\) take a sufficiently
+large absolute constant \(K\) and put
+\[
+ n=\min\{\lfloor a/K\rfloor,\lfloor\log_2(b/K)\rfloor\},\qquad
+ \ell=2^{\lfloor\log_2(a/K)\rfloor}.
+\]
+Then \(n=\Theta(\min\{a,\log b\})\) and \(\ell=\Theta(a)\).
+Since both \(2^{a/K}\) and \(b/K\) grow faster than \(a^2\) in
+this range, \(B=2^n\) dominates \((n+\ell)^2\). The height is at most \(a\),
+and the block width, including space for a join, is \(O(B)\) and
+at most \(b/2\) by the choice of \(K\). We can use
+\(q=\Omega(b/B)\) blocks. Padding unused sites with zeros gives
+\[
+ \log\mu(\gr ab)\ \ge\ q\log h
+   =\Omega\big((b/B)\,B\ell\,\log(B\ell)\big)
+   =\Omega\big(ab\min\{a,\log b\}\big).
+\]
+For bounded \(a\ge4\) the four-row family suffices. This proves the
+matching lower bound throughout the range.
+
+\subsection{The planar maximum at each width}
+
+\begin{corollary}\label{p:profile}
+For \(p\ge3\) and sufficiently large \(n\), the maximum of
+\(\log(1+\mu(G))\) over \(n\)-vertex planar graphs of treewidth
+at most \(p\) is
+\[
+                       \Theta\big(n\min\{p,\log n\}\big)
+\]
+with absolute implicit constants. The same estimate holds with
+pathwidth in place of treewidth for \(p\ge4\).
+\end{corollary}
+\begin{proof}
+Theorem~\ref{p:cluster} gives both upper bounds since a planar
+graph has \(O(n)\) edges. For \(p\ge4\) take
+\(a=\min\{p,\lfloor\sqrt n\rfloor\}\) and \(b=\lfloor n/a\rfloor\).
+As above, \(\gr ab\) has pathwidth at most \(a\). Add isolated
+vertices to bring the order to \(n\), fixing them to zero in the
+report. Then \(ab=\Theta(n)\), \(\log b=\Theta(\log n)\) and
+\(\min\{a,\log b\}=\Theta(\min\{p,\log n\})\). The lower bound
+in Theorem~\ref{p:grid} proves the assertion. At treewidth three
+use \(S_{\lfloor(n-2)/4\rfloor}\) from Theorem~\ref{p:large}
+and again add isolated vertices.
+\end{proof}
+
+\section{Pair counts at prescribed width and density}\label{p:density}
+
+For a general graph the number of measured edges need not be linear
+in the order. The dependence on that number in Theorem~\ref{p:cluster}
+is sharp. The construction below uses a complete bipartite graph of
+measurements to distinguish many copies of one system of equations.
+
+\begin{theorem}\label{p:denseprofile}
+Let \(n\) be the number of vertices, \(0\le m\le\binom n2\) an
+upper bound on the number of edges, and \(3\le p\le n\) an upper
+bound on treewidth.
+Put \(B=\min\{m,np\}\). For sufficiently large \(B\), the maximum
+of \(\log(1+\mu(G))\) under these conditions is
+\[
+                      \Theta\big(B\min\{p,\log B\}\big)
+\]
+with absolute implicit constants. The same conclusion holds with
+pathwidth in place of treewidth for \(p\ge4\).
+In particular, without an edge budget and with \(4\le p\le n\),
+both maxima have order \(np\min\{p,\log n\}\).
+\end{theorem}
+
+Every graph of treewidth at most \(p\) has at most \(np\) edges.
+In a reduced decomposition a leaf bag has a vertex belonging to no
+other bag. Its neighbours all lie in that bag, so we can remove a
+vertex of degree at most \(p\) and repeat. This also holds for one
+bag. Deleting isolated vertices leaves at most \(2B\) vertices.
+Their deletion changes the upper bound on width by at most the need
+for degree-two swaps. Indeed each move on the remaining coordinates
+can retain the removed entries of the replaced rows, and afterwards
+each isolated column may be permuted by transpositions. Thus
+Theorem~\ref{p:cluster} gives the required upper bound.
+
+\subsection{One collection of edges tests many copies}
+
+Take \(d=2^t\ge8\), \(\ell\) a power of two, and \(R=\ell^2\).
+Use the signed system from Lemma~\ref{p:stage} with \(2d\)
+coordinates, primitive generator \(g\) and multiplier
+\(h=(d/4)^{d-3}\). We use the active labels \(\nu\) from
+Section~\ref{p:elongated} and the extra inactive label \(I\).
+Write \(\mathcal F\) for the \(2d-1\) Boolean functions
+\(1-I,F_z,G_z\) used there. All vanish on \(I\).
+On the active labels their vectors of values are exactly the rows
+of the signed system. Each function can be computed from the
+category and \(t\) address bits with \(O(t)\) two-input gates.
+
+Each record now also carries an index
+\(\rho=(\rho_1,\rho_2)\) with \(0\le\rho_i<\ell\). Identify these
+indices with \(0,\ldots,R-1\) in lexicographic order. Again use the
+bits \(P,Q\) and \(T=P\mathbin{\mathrm{xor}}Q\).
+For a table, define a signed count at each index and label by
+\[
+           b_{\rho,\nu}=\sum_{\text{records at }(\rho,\nu)}(-1)^T .
+\]
+Membership in a label and an index is a row condition. The signed
+counts themselves need not be observed.
+
+For \(0\le i,j<\ell\) use binary scalar products modulo two and form
+\[
+ U_i=P\mathbin{\mathrm{xor}}(i\cdot\rho_1),\qquad
+ D_j=Q\mathbin{\mathrm{xor}}(j\cdot\rho_2),\qquad
+ A_i^F=U_i\mathbin{\mathrm{xor}}F .
+\]
+Use all edges \(A_i^F D_j\) for each \(F\in\mathcal F\) and also
+for \(F=0\), with \(A_i^0=U_i\). The same \(D_j\) are used throughout.
+For a measured pair of bits \(A,D\), the sum of \((-1)^{A+D}\)
+is \(N-2c(A)-2c(D)+4c(AD)\), so the report determines
+\begin{equation}\label{p:walsh}
+ \sum_{\rho} (-1)^{i\cdot\rho_1+j\cdot\rho_2}
+                   \sum_\nu b_{\rho,\nu}(-1)^{F(\nu)}
+\end{equation}
+for each \(i,j,F\). Subtract the value for \(F\) from the value
+for zero. Inverting the characters gives
+\(\sum_\nu b_{\rho,\nu}F(\nu)\) for each individual \(\rho\).
+Explicitly, multiply the differences by the same character at the
+desired index, sum over \(i,j\), and divide by \(2\ell^2\).
+Every other index cancels by pairing terms that differ at a bit
+where the indices disagree.
+
+Consequently between any two tables with this report the changes
+on the active labels are
+\[
+                      \delta b_{\rho,\nu}=\lambda_\rho g_\nu,
+                  \qquad \lambda_\rho\in\mathbb Z .
+\]
+This uses \(g_{x_0}=1\). In particular the argument makes no
+assumption about the frequencies of labels in other tables.
+
+Write \(L_\rho,R_\rho\) for the two events that the record
+has index \(\rho\) and respectively label \(x_0,x_{d-3}\).
+Materialize their indicator bits. For \(0\le\rho<R-1\) materialize
+the indicator \(Z_\rho\) of \(R_\rho\) or \(L_{\rho+1}\), and
+measure \(TZ_\rho\). The two constituent events are disjoint by
+their indices. Hence
+\(c(Z_\rho)-2c(TZ_\rho)\) fixes the sum of their signed counts.
+It follows that
+\[
+                  \lambda_{\rho+1}=-h\lambda_\rho .
+\]
+Thus from \(L_0\) to \(R_{R-1}\) the change of the signed count
+is multiplied by \((-1)^{R-1}h^R\).
+
+\subsection{Witnesses, joins and graph size}
+
+Assemble \(q\ge1\) such blocks. Identify \(R_{R-1}\) at the end
+of one block with \(L_0\) of the next. Use the same \(P,Q,T\)
+throughout. To specify two tables take, in block \(j\) for
+\(0\le j<q\), the following active multiplicities prior to doubling.
+\[
+                       h^{jR+\rho}|g_\nu|
+               \qquad\text{at each }(\rho,\nu).
+\]
+In the first table give these records the sign
+\[
+              (-1)^T=(-1)^{j(R-1)+\rho}\operatorname{sgn}(g_\nu)
+\]
+for nonzero \(g_\nu\). Reverse all their signs for the second table.
+Each index is balanced because the entries of \(g\) sum to zero.
+Pad each block to the size of the last with inactive rows at index
+zero, equally many of each sign. Consecutive endpoint events have
+the same size \(h^{(j+1)R}\) at their join. Their signs agree since
+both endpoint weights are positive and the last sign factor of
+block \(j\) equals the first of block \(j+1\).
+Thus rows can be matched within the four joint classes of endpoint
+and \(T\). Double the assembled records as in
+Section~\ref{p:elongated}, using both values of \(P\) for each
+record and setting \(Q=P\mathbin{\mathrm{xor}}T\).
+
+For clarity, use precisely the edges of the Boolean gates, the
+specified measurement edges and the edges needed to enforce copies.
+The exclusive-or and conjunction gates are the four-vertex cliques
+described above. All other Boolean operations use these gates and
+negations. Enforce \(T=P\mathbin{\mathrm{xor}}Q\) once by a separate
+clique. Every gate computing an address, a category check or an event
+has the same input counts in the two tables because the label and
+index frequencies agree locally. Every gate involving \(U_i,D_j\)
+or \(A_i^F\) uses only one of \(P,Q\) and label or index data.
+The corresponding input distributions agree by the doubling.
+The clique on \(P,Q\) also has fixed input distribution.
+The contacts with \(Z_\rho\) agree by cancellation of the two
+opposite signs in events of equal size. Finally the measured bank
+in~\eqref{p:walsh} gives zero in both tables because the signed
+counts at each index are proportional to \(g\) on the active
+labels and zero on inactive labels. The two bits of every measured
+pair are individually balanced. Thus all of their binary margins
+agree. No other contacts are imposed.
+
+The two tables differ on the signed count at the initial \(L_0\).
+At some step of any connecting path this count changes by at least
+two in absolute value, since the singleton count on \(L_0\) is fixed.
+The signed count at the very last endpoint then changes by at least
+\(2h^{qR}\). Replacing one record changes this signed count by at most
+two. We have proved
+\begin{equation}\label{p:densebound}
+                              \mu(G)\ge h^{qR}.
+\end{equation}
+
+One block uses
+\begin{align*}
+ O\big((d+\ell^2)(t+\ell)\big)&\quad\text{vertices},\\
+ O\big((d+\ell^2)(t+\ell)+d\ell^2\big)&\quad\text{edges}
+\end{align*}
+and the joined graph has pathwidth \(O(t+\ell)\).
+Indeed keep the \(O(t+\ell)\) label bits, index bits, \(U_i,D_j\),
+endpoint bits for the block boundaries, and common \(P,Q,T\)
+in its bags. Prepare the parity bits one at a time with
+\(O(\log(2\ell))\) gates each. Next process one function \(F\)
+at a time, including its \(O(t+\ell)\) gates and every \(A_i^F\)
+in one bag with the retained vertices. This covers all \(\ell^2\)
+measurement edges for that function. Check the label constraints
+in their own bag. Process consecutive-index unions in order, keeping
+only the two event tests needed at each step, each of size
+\(O(t+\log(2\ell))\). A boundary event used at a join stays in the
+bags of the next block as well. These bags satisfy the interval
+condition. Only the measured banks require more than a bounded
+number of edges per gate.
+
+\subsection{Meeting both budgets}
+
+Put \(n_0=\min\{n,B\}\), \(\lambda=B/n_0\) and
+\(s=\min\{p,\log_2 n_0\}\). We have \(1\le\lambda\le p\),
+\(n_0\le B\le n_0^2\), and \(s=\Theta(\min\{p,\log B\})\).
+We may use isolated vertices to bring the order to \(n\).
+
+For bounded \(p\) the four-row family on a sufficiently small
+constant times \(n_0\) vertices suffices, since \(B=O(n_0)\)
+and \(s\) is bounded. At treewidth three use \(S_L\) instead.
+We henceforth assume \(p\), and therefore \(s\) for sufficiently
+large \(B\), exceeds a suitable absolute constant.
+
+Choose a small positive constant \(c\) and set \(\epsilon=c/8\).
+First suppose \(\lambda<n_0^\epsilon\). Use
+\[
+ t=\lfloor cs\rfloor,\qquad
+ \ell=2^{\left\lfloor\log_2\!\big(c\max\{\lambda,
+                            \sqrt{\lambda s}\}\big)\right\rfloor}.
+\]
+Then \(t+\ell\le2cp\), so the pathwidth is at most \(p\) for
+\(c\) small enough. Moreover
+\[
+             \frac{\ell^2}{t+\ell}=\Theta(\lambda),\qquad
+             d=2^t\ge\ell^2,\qquad d(t+\ell)=o(n_0).
+\]
+For the first estimate distinguish \(\lambda\le s\) and
+\(\lambda\ge s\). For the second, when \(s=p\) use
+\(2^{\lfloor cp\rfloor}\ge c^2p^2\) for sufficiently large \(p\).
+Otherwise \(d\ge n_0^c/2\), whereas
+\(\ell^2=O(n_0^{2\epsilon}+n_0^\epsilon\log n_0)\).
+The last estimate follows from \(d\le n_0^c\) and
+\(t+\ell=O(n_0^\epsilon+\log n_0)\), taking \(c<1/2\).
+
+Choose \(q\) to be the integer part of a sufficiently small constant
+times \(n_0/(d(t+\ell))\). The total vertex count is then at most
+\(n_0\), and the edge count at most \(B\), by the block estimates
+and \(1+\ell^2/(t+\ell)=O(\lambda)\).
+Since \(\log h=\Theta(dt)\), equation~\eqref{p:densebound} gives
+\[
+                \log\mu(G)=\Omega(q\ell^2 dt)=\Omega(Bs).
+\]
+
+It remains to handle \(\lambda\ge n_0^\epsilon\). Use the complete
+reports of Lemma~\ref{p:stage} directly, with its stage count equal
+to its power of two \(d\), taking \(d\) a sufficiently small constant
+times \(\lambda\) up to rounding down to a power of two. They have
+\(8d-2\) positions. Expose the input and output intersections
+by one new bit each joined to its two factors, as in
+Section~\ref{p:rectangles}. Keep the \(T\) bit and identify successive
+intersections along the chain, with no edge between \(T\) and an
+exposed bit. Use \(q=\lfloor n_0/(16d)\rfloor\) blocks, taking
+\(d\le\lambda/64\) so \(q=\Theta(n_0/d)\). Each block is one bag
+of order \(8d\), with consecutive bags sharing exactly the common
+\(T\) and one exposed bit. Thus the pathwidth is at most \(p\).
+Each block uses at most \(8d\) vertices and \(32d^2\) edges,
+so both budgets hold.
+The same balanced padding and matching of records used in
+Section~\ref{p:rectangles} give
+\[
+         \log\mu(G)=\Omega(q d^2\log d)
+                     =\Omega(B\log n_0)=\Omega(Bs).
+\]
+This finishes Theorem~\ref{p:denseprofile}.
+
+\section{What deleting one edge can do}\label{p:deletion}
+
+We use the gluing theorem of Develin and Sullivant
+\cite[Definition~2.1 and Theorem~2.2]{ds}. A graph \(G\) is
+\emph{reducible} with decomposition \((V_1,S,V_2)\) if there are no
+edges between \(V_1\) and \(V_2\) and \(S\) is empty, a common vertex
+or a common edge of the induced subgraphs \(G_1\) and \(G_2\) on
+\(V_1\cup S\) and \(V_2\cup S\). Their Theorem~2.2 then states that
+``\(\mu(G)=\max(\mu(G_1),\mu(G_2))\)''. Thus when two graphs meet in a
+common edge with no other overlap or connections, the width of their
+union is the maximum of the two widths. This is the codimension-zero
+case of Sullivant's toric fibre products~\cite{tfp}. One can also see
+the upper bound, with a harmless minimum of two, directly. The common
+edge fixes the entire distribution of the two shared bits. Moves on
+either side lift by rematching the affected rows within these four
+classes. Degree-two swaps then fix the final matching.
+
+\subsection{Exactly which thresholds survive deletion?}
+
+\begin{proposition}\label{p:threshold}
+For integer \(k\ge0\), the class of binary edge models of width at
+most \(k\) is closed under edge deletion exactly for
+\(k\in\{2,3,4,5\}\). The same list holds on planar graphs of
+pathwidth at most three.
+\end{proposition}
+\begin{proof}
+At \(k=0,1\), delete the only edge of \(K_2\). The full joint
+table of the two bits had been specified. Now the tables
+\(00,11\) and \(01,10\) have the same two singleton counts,
+so the width rises from zero to two.
+
+For \(k=2,3\) the class consists of forests. To see sufficiency,
+match roots and then child subtrees by swaps between rows agreeing
+at the parent. This also handles isolated vertices. Conversely a
+cycle contracts, after restricting to a shortest cycle, to a
+triangle. On the triangle the four even and four odd parity words
+give a fibre of two disjoint tables. Indeed each edge sees each
+pair once. Once one triple is chosen, every remaining pair forces
+the parity completion. Thus a cycle forces degree at least four.
+For \(k=4,5\) the class consists of \(K_4\)-minor-free graphs.
+The upper bound is \cite[Theorem 7]{knp}. For necessity, take
+four connected disjoint branch sets witnessing the complete
+minor. Any extra contacts between sets already correspond to
+edges of \(K_4\). Equality within each set and fixing unused bits
+therefore give the same reduction as for an induced minor.
+The width of \(K_4\) is six. Develin and Sullivant computed that
+``the complete graph \(K_4\) has Markov basis consisting of 20 moves
+of degree four and 40 sextic binomials''~\cite[Section~2.1]{ds}. We
+use only \(\mu(K_4)\ge6\), which has a short proof. Take six records
+on four positions in which every position is one three times and every
+pair is one twice. One table consists of two all-zero records and the
+four records of weight three, another of two all-one records and the
+four records of weight one. Write \(n_i\) for the number of records of
+weight \(i\) in any table of this report. Then \(\sum n_i=6\),
+\(\sum in_i=12\) and \(\sum\binom i2n_i=12\), so \(n_4\le2\). If
+\(n_4=0\) these give
+\(n_3=4\) and \(n_0=2\), if \(n_4=2\) they give \(n_1=4\) and
+\(n_0=0\), and the position counts then determine the records. If
+\(n_4=1\) they force two records of weight three, which share a pair
+already covered by the record of weight four, so that pair would be
+one three times. Hence the fibre has exactly these two tables, which
+share no record. Both positive classes are closed under deletion.
+
+For \(k\ge6\) we construct a counterexample.
+
+In \(G_n\) add the edges \(tp_{2j+1}\) for \(0\le j\le L\).
+Each block becomes \(K_5\) minus the edge \(ab\), the triangular
+bipyramid. Its width is six. Develin and Sullivant list the graph
+\(BP\) with edges \(\{12,13,15,23,24,25,34,35,45\}\), which is
+\(K_5\) minus the edge \(14\), and report that ``its Markov basis
+consists of 8 quadrics, 436 quartics, and 2872 sextic
+binomials''~\cite[Section~2.2]{ds}. This value was computed with
+4ti2, and only \(\mu(K_5-e)\le6\) is used here. Consecutive
+blocks share a full edge, so the completed graph also has width six.
+It is planar by edge gluing and the original path bags still work.
+For any \(k\ge6\) take even \(n>k\) and remove the added edges
+one by one. Proposition~\ref{p:two} guarantees a first step taking
+the width above \(k\).
+\end{proof}
+
+The quantifiers matter here. The edge that crosses a prescribed
+threshold may depend on that threshold. A different argument in
+\cite{joins} uses the edge \(uv\) of \(K_2\vee P_m\) for every
+\(m\ge10\). The width is ten before this deletion and \(2m-6\)
+after. Its proof also applies the cyclic split correspondence.
+Here we seek the largest possible ratio as a function of graph size.
+
+This also has a cut-ideal consequence. For a graph without isolated
+vertices, the binary graph ideal identifies with the cut ideal of its
+suspension, obtained by adjoining a universal vertex
+\cite[Theorem 4.1]{ss}. The identification preserves degrees and
+commutes with deleting the given base edge. Thus in the cut setting
+edge deletion can increase degree. Sturmfels and Sullivant conjectured
+that ``the set of graphs \(G\) such that \(\mu(I_G)\le k\) is
+minor-closed for any \(k\)'' \cite[Conjecture~3.1]{ss} and that
+``if \(H\) is obtained from \(G\) by deleting an edge, then
+\(\mu(I_H)\le\mu(I_G)\)'' \cite[Conjecture~3.4]{ss}. The suspensions of
+the graphs above are counterexamples to Conjecture~3.4, and to
+Conjecture~3.1 for every \(k\ge6\). This says nothing against their
+separate threshold-four conjecture \cite[Conjecture~3.6]{ss}.
+
+\subsection{A small example with known starting width}
+
+For a concrete family let \(r,k\ge2\). Take the graph \(D_r\) on
+\(u,v,z,c_1,\ldots,c_r\) with every edge except \(vz\).
+Glue to it two copies of \(K_{k+2}\) along \(uv\), on additional
+vertices \(a_1,\ldots,a_k\) and \(b_1,\ldots,b_k\), respectively.
+Call the graph \(J_{r,k}\). Then
+\begin{equation}\label{p:small}
+ \mu(J_{r,k})=\max\{\mu(D_r),\mu(K_{k+2})\},
+ \qquad \mu(J_{r,k}-uv)\ge r(4k-2).
+\end{equation}
+For \(r=k=2\) this gives a planar example on nine vertices going
+from six to at least twelve. For \(r=2,k=3\) the change is from ten
+to at least twenty, using \(\mu(K_5)=10\). Develin and Sullivant
+report that ``the Markov basis of \(K_5\) consists of 260 degree four
+moves, 3952 sextic binomials, 846 binomials of degree eight \ldots\ and
+480 degree ten binomials''~\cite[Section~2.2]{ds}. The same three
+values \(\mu(K_4)=\mu(BP)=6\) and \(\mu(K_5)=10\) appear in the last
+line of their table in Section~2.3 (page~7).
+This latter graph is nonplanar. In each case the starting width follows
+by edge gluing.
+
+\begin{proof}
+Write \(V=r(2k-1)\). Take \(V\) rows for each value of \(v\).
+For \(v=1\) choose \(j=k-1\) or \(j=k\), and use the other choice
+when \(v=0\). In this group put \(rj\) copies of \(u=1\). Use
+\(j\) copies of the following list of \(r\) records on \((u,z,c)\),
+and \(2k-1-j\) copies of a second list of the same size,
+\[
+ \begin{array}{ll}
+  \text{first list}& (1,0,e_i),\quad 1\le i\le r,\\
+  \text{second list}& (0,1,\mathbf1),\quad
+                   r-1\text{ copies of }(0,0,\mathbf0).
+ \end{array}
+\]
+All observed counts in this block agree between choices. In particular
+each list has exactly one occurrence of each \(c_i=1\). Every row
+satisfies \(\sum c_i=u+rz\), which is forced by the zero sum of the
+squared residual. Hence the hidden integer
+\(D=c(uv)=\sum_i c(vc_i)-r c(vz)\) is divisible by \(r\).
+
+Set \(a=0\) on rows with \(u=0\). Among rows with \(u=1\), if
+\(j=k-1\) use only the all-ones word for \(a\). If \(j=k\) use
+\(r\) copies of each word of weight \(k-1\). Use the same rule
+for \(b\) with \(u\) replaced by \(1-u\) and \(j\) by \(2k-1-j\).
+These prescriptions can be matched within each \((u,v)\)-class.
+Across the two choices, all statistics within each added block agree,
+since each active list contributes \(r(k-1)\) ones at every coordinate
+for each value of \(v\), and the overall list stays fixed.
+
+With \(A=\sum_i a_i\), the nonnegative integer-row expression
+\((A-(k-1)u)(A-ku)\) has sum zero and is observed. Thus \(A=0\)
+when \(u=0\), and \(k-1\le A\le k\) when \(u=1\). Similarly for
+\(B=\sum_i b_i\) with \(1-u\). Now
+\[
+          (k-1)D\le c(vA)=kr(k-1)\le kD.
+\]
+Divisibility leaves only \(D=r(k-1)\) and \(D=rk\). At these extremes
+the active word's size is forced to be \(k\) or \(k-1\) respectively
+on \(u=v=1\). Replacing \(u\) or \(v\) or both by their complements
+gives the corresponding opposite sizes in all other classes. The two
+parts have no row in common. Each table has size \(2V\), proving
+\eqref{p:small}.
+\end{proof}
+
+The program \texttt{check-small.py}, published with this paper,
+enumerates the fibres of nine explicit reports from the file
+\texttt{small-reports.json}. Some of them use a different
+orientation of \(D_2\), and some belong to graphs that are not
+used here.
+For each candidate overlap count it extends tables one binary column
+at a time on each of the three pieces. A choice of piece tables with
+the same overlap always glues, and a specified common row glues if it
+is possible on all pieces with a common overlap pattern. This recovers
+exactly the levels \(2,4\) and \(4,6\) for the nine- and eleven-vertex
+examples. The instances \(r=3,k=2,3\) give lower bounds 18 and 30.
+We make no assertion about their ratio because the width of \(D_3\)
+has not been used here.
+
+\subsection{A comparison argument}
+
+If \(r\) deletions take a positive width from at most \(A\) to at least
+\(B\), and every intermediate width is positive, at least one ratio
+is at least \((B/A)^{1/r}\). This uses the product of ratios and
+does not require monotonicity.
+
+For a quantitative treewidth-three example let \(H_j\) be \(S_j\)
+with the two end edges \(tx_0,tx_j\) added. Deleting the end blocks
+while retaining their inner boundary vertices and \(t\) leaves an
+induced \(S_{j-2}\). Hence \(\mu(H_j)\ge2^{j-1}\) for \(j\ge3\).
+By Proposition~\ref{p:bags}, \(\log_2\mu(H_m)\le C m\) for an absolute
+\(C\). Take a fixed integer \(q>C+2\). In \(H_{qm}\) add the \(q-1\)
+edges \(tx_{jm}\), \(1\le j<q\). This gives an edge gluing of \(q\)
+copies of \(H_m\), of width at most \(2^{Cm}\).
+Each new copy meets the entire preceding union just in its first
+edge. Conversely each piece is induced, giving equality with its width. After the deletions
+the width is at least \(2^{qm-1}\). All graphs have treewidth three
+and contain a \(K_4\). A single ratio is therefore exponential in
+the number \(4qm+2\) of vertices. Padding by isolated vertices extends
+this lower bound to every sufficiently large order, since gluing an
+isolated vertex changes a width of at least two by at most the need
+for degree-two swaps.
+
+For an alternative with no implicit constant in the comparison,
+write \(p_m=\mu(H_m)\). Infinitely many powers of two \(m\) satisfy
+\(p_{2m}/p_m\ge2^{m-1}\). Otherwise summing the strict reverse
+inequalities for the base-two logarithms over the powers up to \(2^r\)
+would give \(\log_2 p_{2^r}\le2^r-r+O(1)\), contradicting
+\(\log_2 p_{2^r}\ge2^r-1\). Here adding just \(tx_m\) to \(H_{2m}\)
+gives width \(p_m\).
+
+\subsection{The unrestricted planar ratio}
+
+Use the \(q\) square blocks of Section~\ref{p:rectangles}, with
+\(L=d\), so that each block is a copy of \(\gr{5m}{5m}\),
+\(m=8d-2\). Place them from left to right, but replace each gap of
+five blank columns by two new vertices. For the gap between blocks
+\(j\) and \(j+1\), the vertex \(T_j\) is adjacent to the two cells
+carrying \(T\) at the right boundary of block \(j\) and at the left
+boundary of block \(j+1\). The vertex \(U_j\) is adjacent to the two
+cells carrying the output pair \((R_{L-1},C_{B_L})\) at the right
+boundary of block \(j\), and to the two cells carrying the input pair
+\((R_0,C_{B_0})\) at the left boundary of block \(j+1\). These are
+boundary cells of tile rows \(0\), \(3,4\) and \(1,2\), respectively,
+since tile row \(0\) carries \(T\), rows \(1,2\) the input pair and rows
+\(3,4\) the output pair. Write \(\Gamma\) for the resulting graph and
+\(\Gamma^+\) for \(\Gamma\) together with the \(q-1\) edges
+\(T_jU_j\).
+
+\emph{The report.} Take the report of the joined tables of
+Section~\ref{p:rectangles}, with the gap cells replaced as follows.
+The counts at \(T_j\) and on its two edges equal \(c(T)\), so
+\(T_j\) equals both \(T\)-terminals in every row. The count at
+\(U_j\) and on its four edges equal the common count of the two events
+it joins, so \(U_j\le R\) and \(U_j\le C\) for each of the two pairs,
+and \(c(U_j)=c(RC)\) forces \(U_j=RC\) for both. These are exactly the
+identifications made by the gap columns, and the gap cells carried no
+other information. So the fibre argument of Section~\ref{p:rectangles}
+applies without change on \(\Gamma\). The count \(c(T_jU_j)\) is not
+observed on \(\Gamma\). The last block is forced into one of two
+disjoint tables, and
+\[
+ \log\mu(\Gamma)\ \ge\ q\log H\ \ge\ q\,c_1m^2\log m ,
+\]
+where \(\log H=d(d-3)\log(d/4)\) and \(c_1>0\) is absolute for
+sufficiently large \(d\).
+
+\emph{Planarity.} Draw the blocks as unit grids side by side, leaving a
+vertical strip between consecutive blocks. In the strip between blocks
+\(j\) and \(j+1\), place \(T_j\) at the height of tile row \(0\), and
+\(U_j\) below \(T_j\) but above tile row \(1\). Draw all edges at
+\(T_j\) and \(U_j\) as straight segments. The segments at \(T_j\) are
+horizontal and lie above \(U_j\). The four segments at \(U_j\) go
+downwards from \(U_j\) to boundary cells of the two blocks, so they
+meet each other only at \(U_j\), and they meet no grid edge, because
+their other ends are boundary cells. The segment \(T_jU_j\) is
+vertical. So \(\Gamma^+\), and hence \(\Gamma\), is planar.
+
+\emph{Edge gluing.} Let the \(j\)th piece of \(\Gamma^+\) consist of
+block \(j\) together with the gap vertices on both of its sides and
+their edges to block \(j\), and the edges \(T_iU_i\) at those gaps.
+Consecutive pieces share exactly the vertices \(T_j,U_j\) and the edge
+\(T_jU_j\), there is no other edge between them, and pieces that are
+not consecutive are disjoint. By the gluing theorem of Develin and
+Sullivant, applied \(q-1\) times, \(\mu(\Gamma^+)\) is the largest width
+of a piece. A piece is planar with at most \(25m^2+4\) vertices, so it has
+fewer than three times as many edges as vertices. By Theorem~\ref{p:cluster} with its
+\(\log(n+1)\) term, \(\log\mu(\Gamma^+)\le C_1m^2\log m\) for an
+absolute constant \(C_1\), independently of \(q\).
+
+\emph{The ratio.} Fix \(q\) with \(qc_1>C_1\). Delete the edges
+\(T_jU_j\) one at a time. Every graph in this sequence contains an
+induced four-cycle, so its width is at least four by the parity
+argument in the proof of Proposition~\ref{p:threshold}, and all
+ratios are defined. By the comparison
+argument above, one deletion multiplies the width by at least
+\[
+ \exp\!\big((qc_1-C_1)m^2\log m/(q-1)\big)
+ =\exp\big(\Omega(m^2\log m)\big).
+\]
+The number of vertices is \(n_m=25qm^2+2(q-1)=\Theta(m^2)\), so this is
+\(\exp(\Omega(n_m\log n_m))\). For an arbitrary large order \(n\), take
+the largest admissible \(m=8d-2\), \(d\) a power of two, with
+\(n_m\le n\). Consecutive admissible values of \(m\) have ratio at
+most three, so \(n=O(n_m)\). Add \(n-n_m\) isolated vertices. Gluing along
+the empty set does not change a width of at least two, again by the
+gluing theorem, so the ratio is unchanged and the graph stays planar.
+For the matching upper bound, if \(G\) is planar on \(n\) vertices with
+\(\mu(G)\ge1\), then
+\(\log(\mu(G-e)/\mu(G))\le\log\mu(G-e)=O(n\log n)\) by
+Theorem~\ref{p:cluster}. This proves Theorem~\ref{p:delete}.
+This argument gives an existence result for the responsible edge.
+It does not bound the starting width of that edge by an absolute
+constant.
+
+\section{Two integer programming gaps in one report}\label{p:gaps}
+
+For a specified whole row \(Q\), consider its least and greatest
+multiplicity in the fibre. The linear relaxation allows arbitrary
+nonnegative real multiplicities. Take the difference between the two
+optima in the direction making the gap nonnegative. Sullivant
+\cite{sullivant} constructed exponential gaps in binary contingency
+tables. Here both directions occur on the same report with planar
+pairwise observations and bounded treewidth.
+
+\begin{theorem}\label{p:ip}
+Let \(L\ge2\) and \(M=2^L\). On both \(S_L\) and \(\gr4{7L}\)
+a single integral report has two specified rows for which the
+minimum and maximum gaps, respectively, are at least \(M/2-1\).
+The maximum gap for the second row equals \(M/2-1\). On \(S_L\)
+the minimum gap for the first row equals \(M/2\) when \(L\ge3\).
+\end{theorem}
+\begin{proof}
+In \(A\) from Theorem~\ref{p:large}, let \(P\) have \(t=1\),
+all \(x,w,a\) zero and all \(b\) one. There are \(M/2\) copies,
+those with \(g=1\) and \(j\ge M/2\). Let \(P_0\) reverse its
+\(t\)-bit. Write a row also for a single copy of that row. Compare
+\[
+         A'=A-P+P_0,\qquad
+         R=\frac2M A+\left(1-\frac2M\right)B-P+P_0 .
+\]
+These are nonnegative integer and real tables, respectively, with
+the same report. The term \(2A/M\) supplies the copy of \(P\).
+In the grid use all forced auxiliary values and reverse every copy
+of \(t\) in \(P_0\).
+
+The change reduces \(c(t)\) and all \(c(tb_i)\) by one, leaving
+\(c(ta_i)\) unchanged. Identity~\eqref{p:price} persists, and
+\(h_i=2h_{i+1}\) still holds. As \(h_0\le c(t)=M-1\), every integer
+solution has \(h_i=0\) for all \(i\). In the group \(t=0\) there are
+then \(s_{i+1}\) ones of \(a_i\). All are required by
+\(x_{i+1}=1\), so \(a_i=x_{i+1}\) in this group.
+
+The events \(t=0,x_0=1,x_1=0\) therefore determine a single whole row
+\(Q\). Nesting gives \(x_j=0\) for \(j\ge1\), all \(a,w\) vanish,
+\(b_0=0\), and all later \(b_i\) are one. Define \(Q_1\) by reversing
+\(t\) on \(Q\). The counts are
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Table & \(Q\) & \(Q_1\)\\
+\midrule
+Every integral solution & \(M/2\) & \(0\)\\
+The real table \(R\) & \(1\) & \(M/2-1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the lower bounds. In every real solution,
+\(c(Q_1)\le h_0-h_1=h_1\le c(tb_0)=M/2-1\), where the last
+inequality uses \(x_1\le b_0\). This proves sharpness for the maximum.
+
+Finally work on \(S_L\) with \(M\ge8\). In the \(B\) term of \(R\)
+there is mass \((1-2/M)M/4\ge1\) at records with \(g=1,\ j<M/4\).
+They have \(t=0,x_0=x_1=x_2=0\) and \((a_1,b_1)=(1,0)\).
+Exchange this pair between one unit of that mass and the one unit
+of \(Q\), whose pair is \((0,1)\). All other neighbours of the pair,
+namely \(t,x_1,x_2,w_1\), agree on the records. The two new records
+retain the report and neither equals \(Q\). This shows the real minimum
+is zero. The extra contacts of the rectangular grid are why we restrict
+this last exchange to \(S_L\).
+\end{proof}
+
+\begin{proposition}\label{p:proximity}
+Let \(G\) have \(n\) vertices and treewidth at most \(p\), and fix a
+whole row \(Q\). For every report the integer and real optima of the
+multiplicity of \(Q\) differ by at most \(\exp(O_p(n))\), for both the
+maximum and the minimum.
+\end{proposition}
+This is a proximity statement of the kind proved by Cook, Gerards,
+Schrijver and Tardos~\cite{cgst} for general integer programs. The
+point here is that the relevant determinants are only exponential in
+\(n\) at fixed treewidth, although the natural formulation has
+\(2^n\) variables.
+\begin{proof}
+\emph{An exact formulation.} Begin with the reduced rooted decomposition
+of Proposition~\ref{p:bags}. Give each node at most two children by
+inserting copies of its bag as in the proof of Theorem~\ref{p:cluster},
+which gives at most \(2n\) bags. For a row \(x\) and a bag \(\beta\) let
+the flag \(\phi_\beta(x)\) be one if \(x\) agrees with \(Q\) on every bag
+of the subtree below \(\beta\), and zero otherwise. Then
+\(\phi_\beta=\ii{x|_\beta=Q|_\beta}\,\phi_{\gamma_1}\phi_{\gamma_2}\)
+for the children \(\gamma_1,\gamma_2\) of \(\beta\), with absent
+children omitted. The \emph{state} of \(x\) at \(\beta\) is
+\((x|_\beta,\phi_\beta,\phi_{\gamma_1},\phi_{\gamma_2})\). Only states
+satisfying this rule are allowed, and each allowed state at each bag gets
+a variable. For each child \(\gamma_i\) of \(\beta\), with separator
+\(\Sigma\), impose one consistency equation for each pair
+\((\tau,\psi)\) of an assignment on \(\Sigma\) and a flag value. It says
+that the states at \(\beta\) with restriction \(\tau\) and child flag
+\(\phi_{\gamma_i}=\psi\) have the same total as the states at
+\(\gamma_i\) with restriction \(\tau\) and own flag \(\psi\). Add the
+total and the reported statistics as before. The objective is the sum of
+the variables of root states with flag one.
+
+Every table gives a feasible point with objective \(c(Q)\), by counting
+the states of its rows, since a row has root flag one exactly when it
+equals \(Q\). Conversely the reconstruction in Proposition~\ref{p:bags},
+now matching rows on the separator assignment together with the child
+flag, turns every feasible nonnegative integer or real point into a table
+of the report. Its rows carry states at all bags, and by induction from
+the leaves the flag in each state equals \(\phi_\beta\) of the row. So
+the objective equals \(c(Q)\) of that table. Hence the integer and the
+real optima of the formulation are those of \(c(Q)\) over integer and
+over real tables. The matrix has \(\nu\le 2n\cdot2^{p+4}\) columns.
+Each row has entries in \(\{0,\pm1\}\) and at most \(2^{p+5}\) nonzeros,
+so by Hadamard's inequality every minor has absolute value at most
+\(\Delta=2^{(p+5)\nu/2}=\exp(O_p(n))\).
+
+\emph{Proximity.} Consider the maximum. The feasible region is a
+polytope, since the total is fixed. Let \(z\) be an integer optimum and
+\(y\) a real optimum, and put \(v=y-z\), a real kernel vector. Let
+\(K\) be the cone of kernel vectors in the closed orthant of \(v\),
+with the zero coordinates of \(v\) fixed at zero. As in the proof of
+Lemma~\ref{p:kernel}, every extreme ray of \(K\) is spanned by a
+primitive integral vector with support of size at most \(r+1\) and
+coordinates bounded by \(\Delta\), so of one-norm at most
+\((r+1)\Delta\). By Carathéodory's theorem for cones,
+\(v=\sum_i\lambda_ih_i\) with \(\lambda_i>0\), at most \(\nu\) terms,
+and such rays \(h_i\). Let \(h_i\) have positive objective value
+\(\langle e,h_i\rangle\), where \(e\) is the objective vector. If
+\(\lambda_i\ge1\), then \(z+h_i\) is feasible. Indeed, on a coordinate
+where \(h_i\) is negative, all terms of \(v\) are nonpositive, so
+\(v\le\lambda_ih_i\le h_i\) there, and
+\(z+h_i\ge z+v=y\ge0\). Also \(A(z+h_i)=Az\). Then \(z+h_i\) would be an
+integer solution with a larger objective, which is impossible. Hence
+\(\lambda_i<1\) whenever \(\langle e,h_i\rangle>0\), and
+\[
+ \langle e,y\rangle-\langle e,z\rangle
+ =\sum_i\lambda_i\langle e,h_i\rangle
+ \le\sum_{\langle e,h_i\rangle>0}\langle e,h_i\rangle
+ \le\nu(r+1)\Delta ,
+\]
+because \(e\) is a \(0/1\) vector. The right side is \(\exp(O_p(n))\).
+Negating the objective gives the minimum.
+\end{proof}
+
+\section{Verification and limits}\label{p:evidence}
+
+The constructions in this paper can be read without software.
+Here is how to compare them with the programs and formal proofs
+published with this paper, in the folder \texttt{files}. The folder
+\texttt{files/lean} has three Lean 4.35.0 projects,
+\texttt{diamond} for the diamond family, \texttt{doubling} and
+\texttt{crossing}. Each has a
+\texttt{check.sh} script and a \texttt{sources.sha256} manifest. The
+output of the run of each script on 21 December 2026 is saved in the
+same folder as \texttt{record.txt}. Every script verifies the manifest, builds the
+project, prints the axioms of each audited declaration, rejects any
+\texttt{sorryAx}, and ends with a success line.
+
+\begin{itemize}
+\item \textbf{The diamond family.} The project \texttt{diamond}
+concerns the graph \(G_n\). The run checked
+\texttt{BinaryGraph.only\_two\_tables},
+\texttt{move\_replaces\_all\_rows} and
+\texttt{path\_width\_at\_most\_three} among eight declarations. Its
+output ends in \texttt{DIAMOND-CHECK-PASSED}.
+The explicit five-row embedding and the \(K_4\) minor are proved here.
+\item \textbf{Doubling.} The theorem \texttt{Chain.exponential}
+quantifies over finite walks of row replacements with permutation
+allowed. It checks the two tables, their full report and the lower
+bound on the largest move. The output ends in
+\texttt{CHAIN-CHECK-PASSED}. Planarity, width of decompositions,
+strip layouts, gap bounds and deletion arguments are separate proofs.
+\item \textbf{Square grids.} The theorem
+\texttt{Square.complete\_bound} identifies lists of sites with
+histograms on a numbered complete graph. It proves both directions
+of the report translation. The uniqueness and disjointness of the
+affine construction of~\cite{growth} are re-proved in Lean inside this
+build: the field \texttt{SurveyAffine.Block.unique} is a hypothesis of
+the structure, and it is discharged by the theorem
+\texttt{SurveyAffine.growth}, so nothing is assumed from the published
+paper. The crossover and induced-minor proofs for \(P_m\), valid for \(m\ge3\), then give
+\texttt{Square.sharp\_lower},
+which is \eqref{p:formal} in natural-number arithmetic, and
+\texttt{Square.explicit\_square}, which gives
+\(\mu(\gr{380}{380})\ge2^{80}\).
+The three lower-bound runs use only the standard Lean axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
+or subsets of them. The run for square grids
+reports 133 axiom audits and four rejected false controls, and ends in
+\texttt{SQUARE-CHECK-PASSED}. The error messages in that output come from
+the false controls, which must fail.
+\end{itemize}
+
+\begin{table}[htbp]\centering\small
+\caption{Which results have formal proofs. ``Written'' means a proof
+in this paper only. ``Finite check'' means a program that tests
+instances but does not prove the statement.}
+\label{p:formaltable}
+\begin{tabular}{@{}p{0.36\linewidth}p{0.58\linewidth}@{}}
+\toprule
+Result & Status\\
+\midrule
+Proposition~\ref{p:two}, fibre of \(G_n\) &
+Formal for even \(n\): \texttt{only\_two\_tables},
+\texttt{move\_replaces\_all\_rows}. Planarity, the \(K_4\) minor and the
+five-row lift: written.\\
+Proposition~\ref{p:two}, path bags & Formal:
+\texttt{path\_width\_at\_most\_three}.\\
+Thinner three-row strip & Written.\\
+Lemma~\ref{p:structure} & Written.\\
+Theorem~\ref{p:large}, \(\mu(S_L)\ge2^{L+1}\) & Formal:
+\texttt{Chain.exponential}.\\
+Four-row block, \(\mu(\gr4{7L})\ge2^{L+1}\) & Written.\\
+Lemma~\ref{p:kernel}, Proposition~\ref{p:bags},
+Theorem~\ref{p:cluster} & Written.\\
+Lemma~\ref{p:tile} & Written.\\
+Equation~\eqref{p:formal} for \(\gr{5m-5}{5m-5}\), \(m\ge72\) & Formal:
+\texttt{Square.sharp\_lower}, via \(P_m\), not via
+Lemma~\ref{p:tile}. Trivial for \(m\le127\), nontrivial from
+\(m=128\).\\
+\(\mu(\gr{380}{380})\ge2^{80}\) & Formal:
+\texttt{Square.explicit\_square}, not a case of
+\eqref{p:formal}.\\
+Lemma~\ref{p:stage}, equation~\eqref{p:rectangle} & Written. The
+multipliers are also checked by program in small cases.\\
+Section~\ref{p:elongated}, Corollary~\ref{p:profile},
+Theorem~\ref{p:denseprofile} & Written, with the finite checks
+described below.\\
+Proposition~\ref{p:threshold} & Written. Uses \(\mu(K_5-e)\le6\)
+computed in~\cite{ds}.\\
+Equation~\eqref{p:small} & Written. The starting widths use the values
+computed in~\cite{ds}.\\
+Comparison argument and planar ratio, Theorem~\ref{p:delete} & Written.\\
+Theorem~\ref{p:ip}, Proposition~\ref{p:proximity} & Written.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two programs make finite checks of the strips, the chains and the
+rectangles. The program \texttt{check-strips.mjs} checks local truth
+tables, exact contacts, path bags and explicit small fibres for
+three-row strips and doubling chains with \(L\le8\), and changes in
+both objectives of Theorem~\ref{p:ip} for the chains. The program
+\texttt{check-rectangles.py} checks the crossing tile, the
+multipliers in the rectangular construction for seven choices of
+\((d,L,q)\) with \(d=8\) or \(16\), and the counts in the proof of
+Theorem~\ref{p:ip} for \(2\le L\le13\). All these cases agree with the
+formulas. The finite runs complement
+the arguments for arbitrary sizes. No exact width of the large examples
+is asserted. The uniform upper bound, layout for long rectangles and
+treewidth profile are mathematical arguments. The paper makes no claim
+of priority or external peer review.
+
+\paragraph{Independent checks.}
+Two short programs test the construction without entering the proof.
+The program \texttt{check-long-layout.mjs} reads off the contacts of
+all 21 primitives, tests both directions of their horizontal and
+vertical joins, and checks the routing of twenty representative cells.
+It also evaluates the high, low and activity circuits on all local
+input combinations. The program \texttt{check-long-fibres.mjs}
+evaluates the mask passes against the signed equations. In five
+examples with \(d\) from 8 to 64 it computes the determinant after
+deleting the \(x_0\) column by fraction-free elimination. It builds
+the two joined tables as weighted records with integer multiplicities
+and checks all label counts, both label-by-single-wire distributions,
+the distribution of \(P,Q\), and all measured contacts. These counts
+determine every single and adjacent pair in the proposed layout.
+As a negative control, an additional direct contact from \(T\) to
+the first endpoint would give unequal counts, differing by two.
+
+The program \texttt{check-dense-profile.mjs} checks the character
+inversion and the matching of successive endpoint events in five
+examples. It compares 1,760 measured edges and recovers 917 nonzero
+contrasts on synthetic signed inputs, where the zero-contrast tests
+of identical reports would give little information about inversion.
+
+The saved output of each program has the name of the program and the
+ending \texttt{.json}. The programs with the ending \texttt{.mjs} run
+with Node, the others with Python~3. None of them needs a further
+library.
+
+\begin{thebibliography}{99}
+\bibitem{cgst}
+W. Cook, A. M. H. Gerards, A. Schrijver and \'E. Tardos.
+\href{https://doi.org/10.1007/BF01582230}{Sensitivity theorems in
+integer linear programming}.
+\emph{Mathematical Programming} 34 (1986), 251--264.
+\bibitem{ds}
+M.~Develin and S.~Sullivant.
+Markov bases of binary graph models.
+\emph{Annals of Combinatorics} 7 (2003), 441--466.
+\href{https://doi.org/10.1007/s00026-003-0196-9}{doi:10.1007/s00026-003-0196-9},
+\href{https://arxiv.org/abs/math/0308280v1}{arXiv:math/0308280v1}.
+Section, statement and page numbers follow this arXiv version.
+\bibitem{knp}
+D.~Kr\'al', S.~Norine and O.~Pangr\'ac.
+Markov bases of binary graph models of \(K_4\)-minor free graphs.
+\emph{Journal of Combinatorial Theory, Series~A} 117 (2010), 759--765.
+\href{https://doi.org/10.1016/j.jcta.2009.07.007}{doi:10.1016/j.jcta.2009.07.007},
+\href{https://arxiv.org/abs/0810.1979v1}{arXiv:0810.1979v1}.
+Statement numbers follow this arXiv version.
+\bibitem{onn}
+S. Onn.
+\href{https://doi.org/10.4171/093}{\emph{Nonlinear Discrete Optimization:
+An Algorithmic Theory}}.
+Zurich Lectures in Advanced Mathematics, European Mathematical Society,
+2010.
+\bibitem{ss}
+B. Sturmfels and S. Sullivant.
+\href{https://arxiv.org/abs/math/0606683}{Toric geometry of cuts and splits}.
+\emph{Michigan Mathematical Journal} 57 (2008), 689--709.
+\bibitem{sullivant}
+S. Sullivant.
+\href{https://arxiv.org/abs/math/0405038}{Small contingency tables with large gaps}.
+\emph{SIAM Journal on Discrete Mathematics} 18 (2005), 787--793.
+\bibitem{tfp}
+S. Sullivant.
+\href{https://doi.org/10.1016/j.jalgebra.2006.10.004}{Toric fiber products}.
+\emph{Journal of Algebra} 316 (2007), 560--577.
+\bibitem{growth}
+HopperLabs, MathGraph original research.
+\href{https://math.hopperlabs.ai/results/complete-graph/paper.pdf}{How large
+can a forced move be? Binary tables: growth on the complete graph}.
+Preprint, 19 December 2026.
+\url{https://math.hopperlabs.ai/results/complete-graph/}.
+\bibitem{strip}
+HopperLabs Mathematics.
+Quadratic Markov width of three-row grids.
+Paper M028 of this collection, 2026.
+\bibitem{joins}
+HopperLabs Mathematics.
+How one missing pair changes Markov width.
+Paper M015 of this collection, 2026.
+\end{thebibliography}
+
+\end{document}

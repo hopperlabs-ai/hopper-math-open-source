@@ -1,0 +1,1645 @@
+% HopperLabs Mathematics. AI-assisted working edition. See ../notes-19.md for review status.
+\newcommand{\ArticleTitle}{Tensor invariants when both degree and number of sites grow}
+\newcommand{\RunningTitle}{Tensor invariants}
+\newcommand{\SeriesLabel}{HOPPER  /  X16}
+\newcommand{\ArticleAbstract}{We count homogeneous polynomial invariants of a tensor under independent special linear changes of basis at its sites. The local dimensions may differ and lie in any fixed finite range. As the number of sites tends to infinity, a single relative estimate holds simultaneously in every degree from five on that is a common multiple of the local dimensions and larger than each of them (for qubits, every even degree from six on), with exponentially small error. It combines the dimensions of rectangular Specht modules, the full symmetric power and a factor depending on the dimension of the acting group. The fixed-degree approximation changes at the square root of the ambient dimension. We identify its limiting ratio there. For qubits we also give a finite lower bound by convexity and show that almost the entire invariant space is indecomposable in a growing range of degrees.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad Research draft of 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{The change in the fixed-degree formula}
+
+A homogeneous invariant assigns a polynomial to a tensor without
+choosing a preferred basis of determinant one at any site. For a
+fixed degree we can compute the dimension by averaging characters
+of a fixed symmetric group. As the number of sites grows, the
+identity term alone gives the leading answer. What happens if
+the degree grows too?
+
+For a list \(\mathbf d=(d_1,\ldots,d_k)\) with \(d_i\ge2\), set
+\[
+ W=\bigotimes_{i=1}^k\mathbb C^{d_i},\qquad
+ G=\prod_{i=1}^k SL_{d_i}(\mathbb C),\qquad
+ N=\prod_i d_i,\qquad g=\sum_i(d_i^2-1).
+\]
+We use ordered sites, with no permutation of the factors.
+Write
+\[
+ a_{\mathbf d}(m)=\dim(\operatorname{Sym}^m W^*)^G,\qquad
+ D_N(m)=\binom{N+m-1}{m}.
+\]
+The dimension \(a_{\mathbf d}(0)\) is one. A central scalar at
+each site shows \(a_{\mathbf d}(m)=0\) unless every \(d_i\)
+divides \(m\). For \(m=dr\), define
+\[
+ f_d(m)=m!\prod_{j=0}^{d-1}\frac{j!}{(r+j)!}.
+\]
+It is the dimension of the Specht module of rectangular shape
+\((r^d)\). In particular \(f_2(2q)=C_q=\binom{2q}q/(q+1)\).
+
+\begin{theorem}\label{hi:main}
+Fix an integer \(b\ge2\). Suppose that \(2\le d_i\le b\)
+and \(m\ge5\) is a multiple of each \(d_i\), with \(m>d_i\)
+at every site. For some \(c_b>0\), as \(k\to\infty\),
+\begin{equation}\label{hi:uniform}
+ a_{\mathbf d}(m)=
+ D_N(m)\left(\prod_i\frac{f_{d_i}(m)}{d_i^m}\right)
+ \left(1+\frac mN\right)^{-g/2}
+ \left(1+O_b(e^{-c_b k})\right).
+\end{equation}
+The relative estimate is uniform in \(m\) and \(\mathbf d\).
+\end{theorem}
+
+No upper bound on \(m\) is imposed. Excluding \(d_i=m\)
+removes the single-column Young diagrams. If all dimensions
+equal \(m\), each local representation of the symmetric group is
+the sign representation. In that case the dimension is one
+for even \(k\) and zero for odd \(k\).
+
+For equal local dimensions, Gour and Wallach
+\cite[Supplement, Proposition~7 and Corollary~8]{GW}
+give the character formula and its fixed-degree asymptotic.
+For each fixed \(m>4\) with a rectangle having at least two rows
+and columns, the leading contribution is \(f_d(m)^k/m!\).
+Our estimate gives a precise range for using that term alone.
+In the language of the symmetric group, \eqref{hi:uniform}
+estimates the multiplicity of the trivial representation in the
+tensor product of the rectangular modules.
+For qubits the same dimensions are the coefficients of the
+invariant series considered by Garsia, Musiker, Wallach and
+Xin~\cite{GMWX}. The count of balanced monomials there has
+a different generating function.
+
+\begin{corollary}\label{hi:crossover}
+Under the hypotheses of Theorem~\ref{hi:main}, put
+\(J_{\mathbf d}(m)=(m!)^{-1}\prod_i f_{d_i}(m)\).
+If \(m/\sqrt N\to z\in[0,\infty)\), then
+\[
+                  \frac{a_{\mathbf d}(m)}{J_{\mathbf d}(m)}
+                                 \longrightarrow e^{z^2/2}.
+\]
+If \(m/\sqrt N\to\infty\), the ratio tends to infinity.
+\end{corollary}
+\begin{proof}
+The logarithm of the ratio is
+\[
+ \sum_{j=0}^{m-1}\log(1+j/N)
+              -\frac g2\log(1+m/N)+O_b(e^{-c_b k}).
+\]
+For \(m=O(\sqrt N)\) this is
+\(m(m-1)/(2N)+O_b(m^3/N^2+km/N+e^{-c_b k})\).
+For \(m/\sqrt N\to\infty\), the sum is at least
+\(m(m-1)/(2(N+m))\). This tends to infinity. If \(m\le N\)
+the subtracted term is \(O_b(km/N)\), negligible in comparison.
+If \(m>N\) it is \(O_b(k\log(1+m/N))=o(m)\).
+\end{proof}
+
+\plate[Wheat]{\headnote{Where the two scales meet}
+For \(k\) qubits the ambient dimension is \(2^k\).
+At the even degree nearest \(2^{k/2}\), the fixed-degree
+approximation is low by a factor tending to \(\sqrt e\).
+The change occurs long before the degree reaches the ambient
+dimension. The factor in \eqref{hi:uniform} involving \(g=3k\)
+is needed when the degree increases further.}
+
+\section{Sites with prescribed blocks}\label{hi:block}
+
+The proof works at the same scale for the following block
+diagonal groups between a
+maximal torus and the full special linear group. At a site of
+dimension \(d\), fix a partition \(\mathcal B\) of its coordinates
+into blocks of sizes \(b_1,\ldots,b_l\). Use block diagonal
+matrices with product of determinants one. Put
+\[
+ g_{\mathcal B}=\sum_{j=1}^l b_j^2-1,\qquad
+ f_{\mathcal B}(m)=m!\prod_{j=1}^l\prod_{h=0}^{b_j-1}
+                          \frac{h!}{(r+h)!},\qquad r=m/d .
+\]
+In particular singletons give \(g_{\mathcal B}=d-1\) and
+\(f_{\mathcal B}(m)=m!/(r!)^d\). A single block recovers the
+notation of the introduction.
+
+\begin{theorem}\label{hi:blocks}
+Use the product of the specified block groups, one partition
+\(\mathcal B_i\) at each site. Under the same hypotheses,
+\eqref{hi:uniform} holds for its invariant dimension with
+\(f_{d_i}(m)\) replaced by \(f_{\mathcal B_i}(m)\) and
+\(g=\sum_i g_{\mathcal B_i}\).
+\end{theorem}
+
+\begin{corollary}\label{hi:balance}
+For \(k\) binary sites let \(p_k(q)\) count nonnegative
+integer histograms on \(\{0,1\}^k\) with total \(2q\) and
+every coordinate sum \(q\). The ratio of the full invariant
+dimension to the number of balanced monomials satisfies,
+uniformly for \(q\ge3\),
+\[
+   \frac{a_{(2,\ldots,2)}(2q)}{p_k(q)}
+     =\left((q+1)(1+2q/2^k)\right)^{-k}
+       (1+O(e^{-ck})).
+\]
+\end{corollary}
+\begin{proof}
+A monomial corresponds to its histogram of exponents.
+It is fixed by each diagonal torus precisely under the stated
+conditions. Apply Theorem~\ref{hi:blocks} with singleton blocks
+and then with one block at each site, and divide.
+\end{proof}
+
+\section{The local integral}
+
+We prove Theorem~\ref{hi:blocks}, which includes
+Theorem~\ref{hi:main}. We use compact groups in the proof.
+Taking fixed vectors for a compact form gives exactly the
+algebraic fixed vectors, by complexification of the Lie algebra
+and connectedness. Dualizing does not change the multiplicity
+of the trivial representation. In particular we may count in
+\(\operatorname{Sym}^m W\).
+
+At a site with partition \(\mathcal B\), let
+\(\chi_{\mathcal B,m}(\pi)\) be the trace of a permutation
+\(\pi\in S_m\) on the local fixed tensors in
+\((\mathbb C^d)^{\otimes m}\). The two actions commute.
+The fixed tensors for the determinant-one subgroup are exactly
+the copies of the character \(\prod_j\det(U_j)^r\) of the full
+product of unitary block groups. Indeed on the fixed tensors
+the action factors through the total determinant. Scalar matrices
+act by the \(m\)th power, forcing this character.
+
+Each block therefore takes \(rb_j\) slots. On a prescribed
+assignment of slots the multiplicity space is the tensor
+product, over the blocks, of the Specht modules of shapes
+\((r^{b_j})\) by Schur--Weyl duality. Allowing all assignments
+induces that representation from
+\(\prod_j S_{rb_j}\) to \(S_m\). The hook-length formula gives
+\[
+ \chi_{\mathcal B,m}(1)
+ =\frac{m!}{\prod_j(rb_j)!}\prod_j f_{b_j}(rb_j)
+ = f_{\mathcal B}(m).
+\]
+Here \(f_1(r)=1\). Averaging over permutations of the common
+slots gives the exact formula
+\begin{equation}\label{hi:character}
+ a(m)=\frac1{m!}\sum_{\pi\in S_m}
+                    \prod_{i=1}^k\chi_{\mathcal B_i,m}(\pi).
+\end{equation}
+We write \(a(m)\) for the dimension with the specified groups.
+It is important that the sites are fixed while the slots are
+permuted simultaneously.
+
+\subsection{Removing one scalar per site}
+
+Set \(\theta_d=0\) and let the other \(d-1\) coordinates of
+\(\theta\) range over \([-\pi,\pi]\). Put
+\[
+ \bar\theta=\frac1d\sum_j\theta_j,\qquad
+ Z_\theta=\theta_J-\bar\theta,\qquad
+ Q_d(\theta)=\mathbb E Z_\theta^2,
+\]
+where \(J\) is uniform on \(\{1,\ldots,d\}\). This quadratic
+form is positive definite on the \(d-1\) free coordinates.
+Let \(\varphi_d(\theta)=\mathbb E e^{iZ_\theta}\).
+Use the density and its leading polynomial
+\begin{align*}
+ w_{\mathcal B}(\theta)
+  &=\frac1{\prod_j b_j!}
+   \prod_{\substack{p<q\\p,q\ \mathrm{in\ one\ block}}}
+                         |e^{i\theta_p}-e^{i\theta_q}|^2,\\
+ P_{\mathcal B}(\theta)
+  &=\frac1{\prod_j b_j!}
+   \prod_{\substack{p<q\\p,q\ \mathrm{in\ one\ block}}}
+                              (\theta_p-\theta_q)^2 .
+\end{align*}
+Thus \(0\le w_{\mathcal B}\le P_{\mathcal B}\) and
+\(P_{\mathcal B}\) is homogeneous of degree
+\(g_{\mathcal B}-(d-1)\).
+
+In the Weyl integral for the independent unitary blocks, divide
+each eigenvalue by the last eigenvalue and integrate out that
+common phase. In angle coordinates this is an integral change
+of variables of determinant one on the torus. The trace of a
+permutation with cycle lengths \(j_1,\ldots,j_c\) on a tensor
+power twisted by \(U\) is \(\prod_\ell\operatorname{tr}(U^{j_\ell})\).
+The factor \(\det(U)^{-r}\) centers the angles because
+\(\sum_\ell j_\ell=m\). Consequently
+\begin{equation}\label{hi:local}
+ \chi_{\mathcal B,m}(\pi)=
+ d^c\int\prod_{\ell=1}^c\varphi_d(j_\ell\theta)\,
+            w_{\mathcal B}(\theta)\frac{d\theta}{(2\pi)^{d-1}} .
+\end{equation}
+The measure in this formula has mass one. Centering affects
+the phase of an individual factor in the product, but the
+product is periodic since \(r\) is integral.
+
+\begin{lemma}\label{hi:laplace}
+Define the positive constant
+\[
+ K_{\mathcal B}=
+ \int_{\mathbb R^{d-1}} e^{-Q_d(y)/2}
+                   P_{\mathcal B}(y)\frac{dy}{(2\pi)^{d-1}} .
+\]
+As the real parameter \(l\) tends to infinity,
+\begin{align*}
+ I_{\mathcal B}(l)
+ &:=\int|\varphi_d(\theta)|^l w_{\mathcal B}(\theta)
+                           \frac{d\theta}{(2\pi)^{d-1}}
+   = K_{\mathcal B} l^{-g_{\mathcal B}/2}
+                     (1+O_b(l^{-1})),\\
+ f_{\mathcal B}(m)/d^m
+ &=K_{\mathcal B} m^{-g_{\mathcal B}/2}
+                     (1+O_b(m^{-1}))
+\end{align*}
+in the second formula along multiples of \(d\).
+\end{lemma}
+
+\begin{proof}
+The following bound holds everywhere on the chosen cube,
+since the terms involving the last eigenvalue suffice:
+\[
+ 1-|\varphi_d(\theta)|^2
+ =\frac2{d^2}\sum_{p<q}(1-\cos(\theta_p-\theta_q))
+ \ \ge\ \frac4{\pi^2d^2}\|\theta\|^2 .
+\]
+Near zero the real part of \(\log\varphi_d\) is
+\(-Q_d/2+O_b(\|\theta\|^4)\), and the imaginary part is
+\(O_b(\|\theta\|^3)\) by centering and conjugation symmetry.
+The ratio \(w_{\mathcal B}/P_{\mathcal B}\), extended using
+sine quotients, is \(1+O_b(\|\theta\|^2)\).
+
+Set \(\theta=y/\sqrt l\). The Jacobian and homogeneity give
+the factor \(l^{-g_{\mathcal B}/2}\). On \(\|y\|\le l^{1/12}\)
+the remaining error is bounded by a constant times
+\[
+ l^{-1}(\|y\|^2+\|y\|^4+\|y\|^6)
+       e^{-Q_d(y)/2}P_{\mathcal B}(y).
+\]
+For \(l=m\) in \eqref{hi:local} at the identity, take the real
+part before estimating. This squares the error from the imaginary
+cubic. Outside this ball Gaussian decay bounds both integrals.
+Only finitely many block partitions occur for fixed \(b\).
+\end{proof}
+
+\section{Small degrees and the identity term}
+
+\begin{lemma}\label{hi:small}
+Uniformly under the hypotheses of Theorem~\ref{hi:blocks} with
+\(m\le2^{k/3}\), we have
+\[
+        a(m)=\frac1{m!}\prod_i f_{\mathcal B_i}(m)
+                            \left(1+O_b(e^{-c_b k})\right)
+\]
+for a positive \(c_b\).
+\end{lemma}
+\begin{proof}
+Suppose that \(\pi\) moves \(h>0\) points. There are at most
+\(m-h/2\) cycles. Taking absolute values in \eqref{hi:local}
+and retaining only the factors for fixed points gives
+\[
+ \frac{|\chi_{\mathcal B,m}(\pi)|}{f_{\mathcal B}(m)}
+       \le d^{-h/2}\,
+         \frac{I_{\mathcal B}(m-h)}{f_{\mathcal B}(m)/d^m}.
+\]
+If \(h\le m/2\), the last fraction has logarithm
+\(O_b(h/m)\) by Lemma~\ref{hi:laplace}. Since \(h\ge2\),
+the error \(O_b(1/m)\) is included here. If \(h>m/2\), its
+logarithm is at most \(O_b(\log m)\) by \(I_{\mathcal B}\le1\).
+For all \(m\) above a fixed threshold depending only on \(b\)
+the ratio of characters is therefore at most \(2^{-5h/12}\).
+In fact we can retain any exponent below \(1/2\).
+
+There are at most \(m^h\) permutations moving \(h\) points. Use,
+for example, exponent \(11/24\) in the preceding bound. Relative
+to the identity, the sum of absolute contributions in
+\eqref{hi:character} over all nonidentity permutations is at most
+\(\sum_{h\ge2}2^{-kh/8}=O(2^{-k/4})\).
+
+For the finitely many smaller degrees, the strict inequality
+\(|\chi_{\mathcal B,m}(\pi)|<f_{\mathcal B}(m)\) at every
+nonidentity permutation suffices. If there is more than one
+block, some assignment of slots to blocks is moved. Indeed a
+set of size \(rb_1\) can contain an index and omit its image.
+The operator therefore moves one nonzero direct summand to a
+different one. For a single block use the argument of
+Gour and Wallach~\cite[Supplement, Corollary~8]{GW}. The
+representation is irreducible of dimension greater than one,
+since the rectangle has at least two rows and columns.
+The subgroup acting by scalars is normal. A nontrivial such
+subgroup would contain \(A_m\), which is perfect for \(m\ge5\).
+The action would factor through the abelian group \(S_m/A_m\),
+a contradiction. Thus in both cases the unitary operator is
+nonscalar, proving the strict inequality. The maximum ratio in
+this finite range is strictly below one.
+\end{proof}
+
+For \(m\le2^{k/3}\), both \(m^2/N\) and \(km/N\) are exponentially
+small. Writing
+\[
+           D_N(m)=\frac{N^m}{m!}\prod_{j=0}^{m-1}(1+j/N)
+\]
+now gives Theorem~\ref{hi:blocks} in the first range.
+
+\section{A joint integral without an upper cutoff}
+
+Let \(m>2^{k/3}\) from now on. Define
+\[
+ x=\frac m{N+m},\qquad
+ S=\frac{Nx}{(1-x)^2}=m(1+m/N),\qquad U=Nx.
+\]
+In particular \(U\ge 2^{k/3}/2\). The two parameters play
+different roles. The quadratic term has size \(S\), while the
+error after scaling depends on \(U\), which can never exceed \(N\).
+
+Use a variable \(t\in[-\pi,\pi]\) and the \(k\) vectors of
+angles \(\theta_i\) from the local integral. Take the random
+indices \(J_i\) independently. Put
+\[
+ u=t+\sum_{i=1}^k Z_{\theta_i},\qquad
+ r_0^2=\mathbb E u^2=t^2+\sum_i Q_{d_i}(\theta_i).
+\]
+The notation \(u_\omega\) ranges over all \(N\) equally likely
+choices \(\omega=(J_1,\ldots,J_k)\), with multiplicity. Set
+\[
+ \mathcal P=e^{-imt}
+       \prod_\omega\frac{1-x}{1-xe^{iu_\omega}},\qquad
+ d\nu=\prod_i w_{\mathcal B_i}(\theta_i)
+                  \frac{d\theta_i}{(2\pi)^{d_i-1}} .
+\]
+Then
+\begin{equation}\label{hi:joint}
+     x^m(1-x)^N a(m)
+          =\int \mathcal P\,\frac{dt}{2\pi}\,d\nu .
+\end{equation}
+Indeed for eigenvalues \(\lambda_\omega\) the symmetric power
+character is the coefficient of \(z^m\) in
+\(\prod_\omega(1-z\lambda_\omega)^{-1}\). Removing each site's
+scalar as in \eqref{hi:local} centers the angles in this
+coefficient. The Cauchy integral at radius \(x\) then gives
+\eqref{hi:joint}. Thus the determinant characters are accounted
+for before extraction.
+
+\begin{lemma}\label{hi:major}
+There are positive constants \(\alpha,\beta\) depending only on
+\(b\) such that everywhere in the angle domain
+\[
+     |\mathcal P|\le
+       (1+\alpha(S/N)\min(1,r_0^2))^{-\beta N}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(V=\sum_i Q_{d_i}(\theta_i)\) and
+\(Z=\sin^2(u/2)\). From the global cosine estimate of
+Lemma~\ref{hi:laplace} and independence,
+\[
+ 2\mathbb E Z=1-\Re\left(e^{it}\prod_i\varphi_{d_i}(\theta_i)\right)
+      \ge 1-\exp(-c_b V).
+\]
+Centering also gives
+\(\left|1-\prod_i\varphi_{d_i}(\theta_i)\right|\le V/2\)
+by the Taylor remainder for the exponential of the sum.
+It follows that \(2\mathbb E Z\ge 2t^2/\pi^2-V/2\).
+Use this bound if \(V\le2t^2/\pi^2\) and the previous one
+otherwise. Thus \(\mathbb E Z\gg_b\min(1,r_0^2)\).
+
+Each centered variable has fourth moment at most \(b\) times
+the square of its variance, since each atom has probability at
+least \(1/b\). Expanding the fourth moment of their independent
+sum gives at most \((b+3)V^2\). Adding \(t\) yields
+\(\mathbb E u^4\ll_b r_0^4\), so
+\(\mathbb E Z^2\ll_b\min(1,r_0^4)\).
+By Cauchy--Schwarz a positive fraction, bounded below in terms
+of \(b\) alone, of the \(N\) choices give \(Z\ge\mathbb E Z/2\).
+The individual moduli are
+\((1+4(S/N)Z)^{-1/2}\). Multiplication proves the lemma,
+with the origin included by continuity.
+\end{proof}
+
+\subsection{The central region}
+
+Use \(y=\sqrt S\,(t,\theta_1,\ldots,\theta_k)\) and let
+\(r=\sqrt S\,r_0\) be the radius in the positive quadratic form
+on these variables. Take \(R=C_b\sqrt k\) with a sufficiently
+large fixed \(C_b\). The ball \(r\le R\) lies inside the scaled
+domain for large \(k\), uniformly in the allowed local dimensions.
+
+Take the logarithm defined by the absolutely convergent series
+\[
+ L=-imt+\sum_{\omega}\sum_{j\ge1}
+               \frac{x^j}{j}\big(e^{iju_\omega}-1\big).
+\]
+The linear term cancels since \(\mathbb E u=t\) and
+\(Nx/(1-x)=m\). The quadratic term is \(-Sr_0^2/2\).
+The fourth moment estimate in Lemma~\ref{hi:major} also gives
+\(\mathbb E |u|^3\ll_b r_0^3\). Using
+\[
+ \sum_{j\ge1}j^2 x^j=\frac{x(1+x)}{(1-x)^3},\qquad
+ \sum_{j\ge1}j^3 x^j=\frac{x(1+4x+x^2)}{(1-x)^4}
+\]
+in the Taylor remainders for sine and cosine yields
+\[
+       \Re L=-r^2/2+O_b(r^4/U),\qquad
+       |\Im L|\ll_b r^3/\sqrt U .
+\]
+The domain and weight are invariant under simultaneous reversal
+of the angles, which conjugates the integrand. On the central
+ball we can therefore use
+\[
+ \Re\mathcal P=e^{-r^2/2}
+       \left(1+O_b\left((R^4+R^6)/U\right)\right).
+\]
+The imaginary cubic enters only through its square. This saves
+a square root in the error.
+
+In the density replace each \(w_{\mathcal B_i}\) by its leading
+polynomial. The product of the omitted squared sine quotients
+is between zero and one. Its deficit from one is bounded by
+a constant times the sum of the squared angular differences
+inside the blocks. At site \(i\) the sum over all pairs equals
+\(d_i^2 Q_{d_i}(\theta_i)\). The resulting relative error
+on the ball is \(O_b(R^2/S)\).
+After scaling, the integral of the leading term over the whole
+Euclidean space is
+\begin{equation}\label{hi:gaussian}
+     G_0=(2\pi S)^{-1/2}\,S^{-g/2}\prod_i K_{\mathcal B_i}.
+\end{equation}
+The one-dimensional factor belongs to the degree variable
+\(t\). Each site contributes the Gaussian integral of
+Lemma~\ref{hi:laplace}, including the homogeneous power from
+the Weyl density.
+
+\subsection{The two tail estimates}
+
+First restrict to \(r_0\le1\) and \(r>R\). Use
+\(w_{\mathcal B_i}\le P_{\mathcal B_i}\) and
+Lemma~\ref{hi:major}. After making the radius Euclidean and
+taking polar coordinates, the absolute contribution divided
+by \(G_0\) is at most
+\[
+ \frac{\displaystyle\int_R^\infty
+                r^g (1+\alpha r^2/N)^{-\beta N}\,dr}
+      {\displaystyle\int_0^\infty r^g e^{-r^2/2}\,dr}.
+\]
+Indeed the same nonnegative angular integral occurs above and
+below. The polar Jacobian has degree \(\sum_i(d_i-1)\), and
+the polynomial adds the remaining \(g-\sum_i(d_i-1)\).
+The Gaussian integral outside the central ball has the same
+bound with \(e^{-r^2/2}\) in the numerator.
+
+For either radial factor \(F(r)\) there is a constant \(c>0\)
+depending only on \(b\) with
+\[
+   -\log F(R)\ge cR^2,\qquad
+              -rF'(r)/F(r)\ge cR^2\quad (r\ge R).
+\]
+For the first factor the logarithmic derivative in the second
+bound is \(2\alpha\beta r^2/(1+\alpha r^2/N)\), increasing in
+\(r\), and \(R^2/N\to0\).
+Integrating \(F(r)\le e^{-cR^2}(R/r)^{cR^2}\) gives an upper
+bound \(e^{-cR^2}R^{g+1}/(cR^2-g-1)\) for the numerator.
+The denominator is at least \(k^{(g+1)/2}e^{-2k}\) by integration
+on \([\sqrt k,2\sqrt k]\). Since \(g\le(b^2-1)k\), choosing
+\(C_b\) sufficiently large makes both ratios \(O_b(2^{-k})\).
+
+For \(r_0>1\) the original angle density has mass at most one.
+Its contribution relative to \(G_0\) is bounded by
+\[
+          G_0^{-1}(1+\alpha S/N)^{-\beta N}.
+\]
+This last estimate is needed even when the degree exceeds
+every fixed power of \(N\). The logarithmic derivative of the
+bound with respect to \(\log S\) is
+\[
+          (g+1)/2-\frac{\alpha\beta S}{1+\alpha S/N}.
+\]
+It is negative throughout \(S\ge2^{k/3}\) for large \(k\).
+At that lower endpoint the logarithm of the bound is at most
+\(O_b(k^2)-c'_b 2^{k/3}\), since the local constants range over
+a fixed finite set of positive numbers. This handles all \(S\).
+
+\subsection{Normalization}
+
+Together the estimates give
+\[
+ x^m(1-x)^N a(m)=G_0\left(1+O_b(k^3 2^{-k/3})\right).
+\]
+Meanwhile Stirling's formula gives, uniformly,
+\[
+ x^m(1-x)^N D_N(m)
+ =\frac{N}{m+N}\binom{m+N}m x^m(1-x)^N
+ =\frac{1+O(1/m+1/N)}{\sqrt{2\pi S}} .
+\]
+After division, replace \(K_{\mathcal B_i}m^{-g_{\mathcal B_i}/2}\)
+by \(f_{\mathcal B_i}(m)/d_i^m\) using
+Lemma~\ref{hi:laplace}. The total relative cost is \(O_b(k/m)\).
+The remaining power is \((S/m)^{-g/2}=(1+m/N)^{-g/2}\).
+This proves Theorem~\ref{hi:blocks} and Theorem~\ref{hi:main}
+and gives relative error \(O_b(k^3 2^{-k/3})\) throughout the
+second range.
+
+\section{The first relative correction}\label{hi:second}
+
+Put \(g_i=g_{\mathcal B_i}\), and write \(b_{ij}\) for the
+individual block sizes at site \(i\). Define
+\[
+ A(m)=D_N(m)\left(\prod_i\frac{f_{\mathcal B_i}(m)}{d_i^m}\right)
+           (1+m/N)^{-g/2},\qquad
+ L_i=\frac{d_i(2\sum_j b_{ij}^3-d_i)-1}{12}.
+\]
+There are two distinct contributions to the correction. One
+comes from pairs of sites and survives at degrees much smaller
+than \(\sqrt N\). The other is a sum of local contributions
+multiplied by \(x=m/(N+m)\).
+
+\begin{theorem}\label{hi:second-main}
+As \(k\to\infty\) there is a fixed threshold \(m_0(b)\) such
+that uniformly
+under the assumptions of Theorem~\ref{hi:blocks} with
+\(m\ge m_0(b)\),
+\begin{align}
+ \frac{a(m)}{A(m)}&=1+\frac{T(m)}{N}
+                  -\frac{x}{N}\sum_i L_i+O_b(k^4/N^2),
+                                                    \label{hi:second-eq}\\
+ T(m)&=\binom m2\left(
+             \prod_i\left(1-\frac{g_i}{m-1}\right)-1+
+                        \frac{g}{m-1}\right).       \label{hi:trans}
+\end{align}
+For binary sites one may take \(m_0(2)=10\).
+We give the additional terms at degrees six and eight below.
+In particular if \(m/k\to\infty\) then the relative correction
+is \((1+o_b(1))g^2/(4N)\).
+\end{theorem}
+
+We first prove the assertion for a sufficiently large threshold
+depending on \(b\), then specify the binary threshold. We retain \(T(m)\) unexpanded because
+\(m\) can be comparable to \(k\).
+
+\subsection{A single transposition}
+
+For a transposition \(\tau\), the exact local character ratio is
+\begin{equation}\label{hi:tran-char}
+        \frac{\chi_{\mathcal B,m}(\tau)}{f_{\mathcal B}(m)}
+           =\frac1d\left(1-\frac{g_{\mathcal B}}{m-1}\right).
+\end{equation}
+Indeed both slots must lie in the same block for a summand of
+the induced representation to contribute. A block of size
+\(b_j\) contains them with probability
+\(rb_j(rb_j-1)/(m(m-1))\). For its rectangle
+\((r^{b_j})\) the normalized trace is
+\((r-b_j)/(rb_j-1)\), by the sum of the contents divided by
+\(\binom{rb_j}2\). Summation gives \eqref{hi:tran-char}.
+
+For a subset \(J\) of sites let \(a_J\) be the invariant
+dimension with only the actions at \(J\) imposed, keeping the
+same \(N\)-dimensional tensor space. Thus \(a_\varnothing=D_N(m)\).
+Write \(A_J\) for the corresponding approximation, with the
+product and the sum in \(g\) taken only over \(J\). We will
+separate the local effects from the interaction by writing
+\begin{equation}\label{hi:split}
+ \log\frac{a(m)}{A(m)}
+  =\sum_i\log\frac{a_{\{i\}}}{A_{\{i\}}}
+     +\log\frac{a(m)D_N(m)^{k-1}}{\prod_i a_{\{i\}}}.
+\end{equation}
+The counts used inside logarithms below are positive for large
+\(k\) by the estimates in their respective ranges.
+
+\subsection{One site exactly}
+
+Fix a site of dimension \(d\) and use its block notation. There
+are \(N/d\) copies of each block. Invariant tensors at this site
+transform under the full block groups by the product of the
+\(r\)th determinant powers, as before. Apply the decomposition of
+the symmetric power of a tensor product to each block separately.
+The multiplicity equals the product over blocks of the dimensions
+of the Schur modules of shapes \((r^{b_j})\) on
+\(\mathbb C^{N/d}\). The hook-content formula gives
+\begin{equation}\label{hi:localhook}
+ \frac{a_{\{i\}}}{A_{\{i\}}}
+   =(1+m/N)^{g_i/2}
+    \frac{\prod_{j,h}\prod_{v=0}^{r-1}(1+(v-h)d/N)}
+         {\prod_{v=0}^{m-1}(1+v/N)},
+ \qquad 0\le h<b_j .
+\end{equation}
+Indeed the hook denominators multiply to \(m!/f_{\mathcal B}(m)\).
+The factors \(N/d\) extracted from the contents cancel with
+the leading powers in \(A_{\{i\}}\).
+
+For \(s=m/N\) let \(f(u)=\log(1+su)\). Euler summation gives
+\begin{align*}
+ \sum_{v=0}^{r-1} f((v-h)/r)
+ &=r\int_0^1 f(u)\,du-(h+\tfrac12)\log(1+s)\\
+ &\quad+\frac{1/12+h(h+1)/2}{r}
+                   \big(f'(1)-f'(0)\big)+O_b(N^{-2}).
+\end{align*}
+For \(h=0\) the remainder after the first derivative term is
+bounded by a constant times \(r^{-2}\int_0^1|f'''(u)|\,du
+\le r^{-2}s^2\), using the bounded periodic third Bernoulli
+polynomial. For the shift add the \(h\) differences
+\(f(-v/r)-f(1-v/r)\), \(1\le v\le h\), and use first-order
+Taylor expansion. Their arguments lie in the domain for all
+large \(N\), and the second derivatives there are \(O_b(s^2)\).
+Use the same unshifted formula with \(m\) in the denominator.
+The integrals cancel, as do the logarithms after the prefactor in
+\eqref{hi:localhook}. Since \(f'(1)-f'(0)=-sx\) and
+\(\sum_{h=0}^{b_j-1}(1/12+h(h+1)/2)=(2b_j^3-b_j)/12\), we obtain
+\begin{equation}\label{hi:one}
+        \log(a_{\{i\}}/A_{\{i\}})=-xL_i/N+O_b(N^{-2}).
+\end{equation}
+In particular this estimate is uniform even for unbounded \(s\).
+
+\subsection{Interaction up to degree \(k^2\)}
+
+Put \(\ell(\pi)=m-\#\{\text{cycles of }\pi\}\) and
+\(R_i(\pi)=d_i^{\ell(\pi)}\chi_{\mathcal B_i,m}(\pi)/
+ f_{\mathcal B_i}(m)\).
+An unacted site contributes just \(d_i^{-\ell(\pi)}\) in the
+character formula relative to the identity. Hence the relative
+sum for \(J\), in units of its own identity term, is
+\[
+ B_J=\sum_{\pi\in S_m}N^{-\ell(\pi)}\prod_{i\in J}R_i(\pi).
+\]
+We use \(a_J/D_N(m)=(B_J/B_\varnothing)
+                 \prod_{i\in J}f_{\mathcal B_i}(m)/d_i^m\).
+Write \(\alpha_i,\beta_i,\eta_i\) for the three values of \(R_i\)
+at a transposition, a three-cycle and a double transposition.
+Write \(p=\binom m2,\ u=2\binom m3,\ w=3\binom m4\) for the class
+sizes.
+
+We need three local estimates, uniformly as \(m\) grows,
+\begin{equation}\label{hi:deficits}
+ \alpha_i=1-\frac{g_i}{m-1},\qquad
+ \beta_i=1-\frac{3g_i}m+O_b(m^{-2}),\qquad
+ \eta_i=\alpha_i^2+O_b(m^{-2}).
+\end{equation}
+The first was proved above. To see the others abbreviate
+\(\varphi=\varphi_{d_i}(\theta)\) and
+\(E_j=\varphi_{d_i}(j\theta)-\varphi^j\).
+The local integral for \(\eta_i-2\alpha_i+1\) has numerator
+\(\int \varphi^{m-4} E_2^2\,w_{\mathcal B_i}\), with the
+normalized angle element understood. Here \(E_2=O_b(\|\theta\|^2)\),
+so the ratio to \(\int\varphi^m w_{\mathcal B_i}\) is
+\(O_b(m^{-2})\) by the Gaussian bound of
+Lemma~\ref{hi:laplace}. For \(\beta_i-1-3(\alpha_i-1)\)
+the analogous factor is \(E_3-3\varphi E_2\) times
+\(\varphi^{m-3}\). Its quadratic term vanishes since
+\(E_j=-\binom j2 Q_{d_i}+O_b(\|\theta\|^3)\).
+Its real part is \(O_b(\|\theta\|^4)\), and its imaginary part is
+\(O_b(\|\theta\|^3)\). In taking the real integral the latter
+multiplies an imaginary part bounded near zero by
+\(O_b(m\|\theta\|^3 e^{-c_bm\|\theta\|^2})\).
+This again gives \(O_b(m^{-2})\) after normalization.
+In particular all three values are in \([0,1]\) for sufficiently
+large \(m\).
+
+The absolute contribution of \(\ell\ge3\) to \(B_J\) is
+\(O_b(N^{-2})\) for \(m_0(b)\le m\le k^2\).
+Indeed the proof of Lemma~\ref{hi:small} gives at each site
+\(d_i^{-\ell}\) times at most
+\(\exp(O_b(h\log m/m))\) when the support has size \(h\).
+Since \(h\le2\ell\), increasing the threshold bounds the
+character ratio by \(d_i^{-3\ell/4}\). There are at most
+\(m^{2\ell}\) permutations of deficit \(\ell\), since a cycle of length
+\(a\) is a product of \(a-1\) transpositions and hence each
+such permutation is a product of \(\ell\) transpositions. Thus the sum is bounded by
+\(\sum_{\ell\ge3}(k^4N^{-3/4})^\ell=O_b(N^{-2})\).
+
+Define \(V(c)=\prod_i c_i-1-\sum_i(c_i-1)\), using powers of a
+vector componentwise. Taking logs of the four retained terms
+of \(B_J\) gives the interaction in \eqref{hi:split} as
+\begin{equation}\label{hi:small-int}
+ \frac{pV(\alpha)}N+
+ \frac{uV(\beta)+wV(\eta)-\tfrac12p^2 V(\alpha^2)}{N^2}
+        +O_b(k/N^2).
+\end{equation}
+All higher terms from expanding each logarithm are
+\(O(m^6/N^3)=O(N^{-2})\) in this range.
+Here \(pV(\alpha)=T(m)\).
+For \(c=\beta,\eta,\alpha^2\), we have \(V(c)=O_b(k^2/m^2)\)
+by Taylor's theorem along the segment from the all-ones vector.
+Every first partial derivative along these segments and between their
+endpoints is \(O_b(k/m)\), by telescoping a product in
+\([0,1]\). Thus
+\(V(\eta)-V(\alpha^2)=O_b(k^2/m^3)\) by \eqref{hi:deficits}.
+Since \(w-p^2/2=O(m^3)\), the numerator of the second term is
+\(O_b(k^2m)=O_b(k^4)\). This proves the required interaction
+estimate in the first range.
+
+\subsection{A comparison at fixed degree}
+
+Fix a sufficiently large constant \(M_b\), and use the
+preceding proof unchanged through \(m\le M_b k^2\). Its
+geometric ratio increases by a fixed factor \(M_b^2\) and
+\(k^2m\) stays \(O_b(k^4)\). For \(m\ge M_b k^2\) use the joint integral with a variable
+\(0\le z<1\), keeping \(m\) fixed. Write
+\[
+       U_z=m(1-z),\qquad S_z=m/(1-z).
+\]
+For a subset \(J\), take \(u=t+\sum_{i\in J} Z_{\theta_i}\)
+and use only the corresponding angle measures. Replace the
+logarithm of the integrand by
+\begin{equation}\label{hi:interp}
+ L_z=-imt+m(1-z)\sum_{a\ge1}\frac{z^{a-1}}a
+                      \left(\mathbb E e^{iau}-1\right).
+\end{equation}
+The \(a=1\) term is present at zero.
+Write \(I_J(z)\) for the integral of \(e^{L_z}\) divided by
+\[
+          (2\pi S_z)^{-1/2}\prod_{i\in J} S_z^{-g_i/2}K_{\mathcal B_i}.
+\]
+The joint integral with \(z=x\) is exactly the one for \(a_J\).
+At \(z=0\) the exponential is the characteristic function
+of a Poisson sum with the centering factor \(e^{-imt}\).
+Integration over \(t\) gives \(e^{-m}m^m/m!\) times the product
+over \(i\in J\) of \(\varphi_{d_i}(\theta_i)^m\). Thus in the
+logarithmic combination
+\[
+ F(z)=\log I_{[k]}(z)+(k-1)\log I_\varnothing(z)
+                         -\sum_i\log I_{\{i\}}(z),
+ \qquad [k]=\{1,\ldots,k\},
+\]
+the leading Gaussian factors cancel, \(F(0)=0\), and \(F(x)\)
+is the interaction in \eqref{hi:split}. We will use the interval
+\([0,1/2]\) if \(m\le N\), and just \(0,x\) if \(m>N\).
+
+There is an exact derivative at zero. For \(z>0\) put
+\(D_z=m(1-z)/z\). Expanding \eqref{hi:interp} in cycles and
+extracting frequency \(m\) replaces \(N\) by \(D_z\) in \(B_J\),
+up to factors that cancel in \(F\). Indeed cycle counts
+\(n_a\) have weights \(\prod_a(a^{n_a}n_a!)^{-1}\) and each
+cycle contributes \(D_z\) and the site averages. The scalar
+exponential, \(z^mD_z^m/m!\), and the factors
+\(\prod_{i\in J} f_{\mathcal B_i}(m)/d_i^m\) all cancel separately.
+This computation uses only a finite coefficient and is valid
+for positive real \(D_z\). Differentiating the resulting
+rational functions at zero, only transpositions enter at first
+order because \(D_z^{-1}=z/m+O(z^2/m)\). It follows that
+\begin{equation}\label{hi:derivative}
+                              F'(0)=T(m)/m.
+\end{equation}
+
+\subsection{The error and its derivatives}
+
+Use scaled variables \(y=\sqrt{S_z}(t,(\theta_i)_{i\in J})\),
+writing \(y_0\) for the scaled \(t\). Set
+\[
+       v=y_0+\sum_{i\in J} Z_{y_i},\qquad
+       P_a=\mathbb E v^a,\qquad \rho^2=P_2,\qquad
+       B=\sum_{i\in J}\sum_{p<q\text{ in one block}}
+                         (y_{ip}-y_{iq})^2 .
+\]
+The expectation in \(P_a\) is over the independent indices at
+fixed \(y\). Use \(\langle\cdot\rangle\) for expectation under
+the normalized Gaussian density proportional to
+\(e^{-\rho^2/2}\prod_{i\in J}P_{\mathcal B_i}(y_i)\).
+Write \(l=1+|J|\).
+
+\begin{lemma}\label{hi:interp-error}
+Throughout the indicated range of \(z\),
+\begin{align*}
+ \log I_J(z)
+ &=\frac1{U_z}\left[
+       \frac{1+4z+z^2}{24}\langle P_4\rangle
+       -\frac{(1+z)^2}{72}\langle P_3^2\rangle
+       -\frac{(1-z)^2}{12}\langle B\rangle\right]\\
+ &\quad+ O_b(l^4/U_z^2+N^{-4}).
+\end{align*}
+On the interval used for \(M_b k^2\le m\le N\) the error has the
+same bound after one or two differentiations in \(z\).
+\end{lemma}
+\begin{proof}
+We give the details controlling the phase, since absolute bounds
+on the cubic alone would lose powers of \(k\). Insert a smooth
+cutoff equal to one on \(\rho\le R/2\) and zero for
+\(\rho\ge R\), with \(R=C_b\sqrt k\). It is a fixed function of
+\(\rho/R\). In the original variables the linear change defining
+\(\rho\) depends on \(z\). The cutoff is independent of \(z\)
+after scaling.
+
+For \(0\le z\le1/2\) the first harmonic in \eqref{hi:interp}
+and the lower bound for \(\mathbb E\sin^2(u/2)\) in
+Lemma~\ref{hi:major} give
+\[
+            |e^{L_z}|\le \exp(-c_b m\min(1,\mathbb E u^2)).
+\]
+In the fixed original domain the first two derivatives of
+\(L_z\) are \(O(m)\) by uniform summability. The cutoff derivatives
+are bounded there, and the normalization costs at most
+\(O_b((k+1)^2)\) relatively through two derivatives.
+Thus in the interval case the discarded tails cost \(O_b(N^{-4})\)
+even after two derivatives. Indeed inside \(\mathbb E u^2\le1\)
+the radial comparison in the proof of Theorem~\ref{hi:blocks}
+gives decay \(\exp(-c_b C_b^2 k+O_b(k\log C_b))\) before any
+polynomial factors in \(m\le N\le b^k\), upon taking \(C_b\)
+large. Outside, the bound is \(\exp(-c_b m+O_b(k\log m))\)
+and \(m\ge k^2\). For \(m>N\) at \(z=0\) the same bounds work
+without derivatives. At \(z=x\) with \(m>N\), use the two tail
+bounds of the preceding section directly with larger \(C_b\).
+The majorant applies to any subset of the sites because each
+eigenvalue then occurs with its ambient multiplicity.
+Throughout, the tail allowance \(N^{-4}\) is independent of
+how large \(m\) may be.
+
+On the support of the cutoff Taylor expansion gives
+\begin{align*}
+ \Re L_z&=-\rho^2/2+
+      \frac{1+4z+z^2}{24U_z}P_4+O_b(\rho^6/U_z^2),\\
+ \Im L_z&=-\frac{1+z}{6\sqrt{U_z}}P_3+O_b(\rho^5/U_z^{3/2}),\\
+ \prod_{i\in J}\frac{w_{\mathcal B_i}(y_i/\sqrt{S_z})}
+                       {P_{\mathcal B_i}(y_i/\sqrt{S_z})}
+   &=1-\frac{(1-z)^2}{12U_z}B+O_b(\rho^4/U_z^2).
+\end{align*}
+For any fixed positive integer \(a\), \(\mathbb E|v|^a\ll_{a,b}\rho^a\).
+For even powers expand the centered independent sum, using
+that each index occurring only once contributes zero and
+\(|Z_{y_i}|\le\sqrt{b Q_{d_i}(y_i)}\). Use an even higher
+moment for odd powers. Together with
+\(\sum_{a\ge1}a^j z^{a-1}\ll_j(1-z)^{-j-1}\) this proves the
+first two expansions. For the last one sum the logarithms
+of the squared sine quotients, using \(B\ll_b\rho^2\).
+
+Each estimate persists through two derivatives at fixed \(y\)
+in the interval case. The first two derivatives of \(1/\sqrt{S_z}\)
+are then bounded by constants times \(1/\sqrt{S_z}\). For a
+Taylor remainder of sine or cosine of order \(a\), taking
+\(j\le2\) argument derivatives and multiplying by the \(j\)th
+power of the argument preserves the \(O(|u|^a)\) bound. The
+first two derivatives of the series coefficients are summable
+with any fixed polynomial weight on this interval. For the
+sine quotients the same conclusion follows from their convergent
+series at the origin.
+
+Remove the Gaussian and take the real part before estimating.
+In the resulting product retain the quartic, minus one half
+the square of the cubic phase, and the displayed correction
+from \(B\). The remaining error, also through the stated
+derivatives, is at most
+\[
+               C'_b(1+\rho^8+P_3^4)/U_z^2.
+\]
+Indeed \(U_z\ge k^2/2\) for large \(k\). Thus the real exponent
+after removal of the Gaussian is bounded, with quadratic Taylor
+error \(O_b(\rho^8/U_z^2)\). The cubic phase need not be bounded.
+For every real argument the cosine remainder after its quadratic
+term and its first two derivatives have bounds proportional to
+the fourth, third and second powers of the absolute argument,
+respectively. Apply them with phase and derivatives bounded by
+\(O_b(|P_3|/\sqrt{U_z}+\rho^5/U_z^{3/2})\).
+The cross term from squaring the phase is
+\(O_b(\rho^8/U_z^2)\) by \(|P_3|\ll_b\rho^3\), and all higher
+remainder powers fit the same bound or \(O_b(P_3^4/U_z^2)\).
+For instance \(\rho^{12}/U_z^4\) stays bounded on the cutoff,
+and \(\rho^4P_3^2\le(\rho^8+P_3^4)/2\). These bounds also
+control products with the density correction.
+
+The Gaussian measure used here makes \(y_0\) standard normal
+and the site variables independent. By homogeneity
+\(Q_{d_i}(y_i)\) has a chi-squared distribution with \(g_i\)
+degrees of freedom. In particular \(\langle\rho^8\rangle=O_b(l^4)\).
+Moreover
+\[
+ P_3=y_0^3+3y_0\sum_{i\in J}Q_{d_i}(y_i)
+                      +\sum_{i\in J}\mathbb E Z_{y_i}^3 .
+\]
+Each local summand has bounded fourth moment, so the triangle
+inequality in \(L^4\) gives \(\langle P_3^4\rangle=O_b(l^4)\).
+Removing the cutoff from the polynomial terms costs
+\(O_b(N^{-4})\) by enlarging \(C_b\). This proves the expansion
+for \(I_J-1\). The retained term is
+\(O_b(l^2/U_z)\), including two derivatives on the interval.
+The estimates through this point hold already for \(m\ge k^2\).
+Thus we can choose \(M_b\) so that for \(m\ge M_b k^2\) the
+absolute error from one is at most \(1/2\). Taking the logarithm
+then changes the expansion only within the stated remainder.
+\end{proof}
+
+\subsection{The surviving pair term}
+
+Put \(B_*=\tfrac12\sum_{i<j}g_i g_j\).
+In \(F(z)\) every term constant or additive in the sites cancels.
+This removes \(\langle B\rangle\). In the fourth moment
+\(\langle P_4\rangle\), a pair \(i<j\) contributes \(6g_i g_j\)
+by independence and centering of the eigenvalue choices.
+In \(\langle P_3^2\rangle\), the displayed formula for \(P_3\)
+gives \(18g_i g_j\), since each local third moment has zero
+Gaussian average by reflection. No terms use three distinct
+sites. Thus the coefficient for one pair, before \(1/U_z\),
+is
+\[
+ g_i g_j\left(\frac{1+4z+z^2}4-\frac{(1+z)^2}4\right)
+                              =\tfrac12 z g_i g_j .
+\]
+We obtain
+\[
+          F(z)=\frac{B_*z}{m(1-z)}+\mathcal E(z).
+\]
+For \(m\le N\), Lemma~\ref{hi:interp-error} gives
+\(\sup_{[0,1/2]}|\mathcal E''|\ll_b k^4/m^2\). Here it matters
+that the single-site remainders use \(l=2\). Also
+\(\mathcal E(0)=0\) and \(\mathcal E'(0)=(T(m)-B_*)/m\)
+by \eqref{hi:derivative}. Consequently
+\[
+ F(x)=\frac{B_*}N+\frac{x}m(T(m)-B_*)+O_b(k^4/N^2).
+\]
+Expanding \eqref{hi:trans} through products of two factors gives
+\(T(m)=B_*+O_b(k^3/m)\) when \(m\ge M_b k^2\).
+Since \(x/m=(1-x)/N\) we can replace \(x/m\) by \(1/N\)
+in the last formula at cost \(O_b(k^3/N^2)\).
+For \(m>N\) the error \(\mathcal E(x)\) is already
+\(O_b(k^4/N^2)\) since \(U_x\ge N/2\). Replacing \(B_*\)
+by \(T(m)\) there has the same acceptable cost.
+This proves \(F(x)=T(m)/N+O_b(k^4/N^2)\).
+
+Substitute in \eqref{hi:split} and apply \eqref{hi:one}.
+We have \(T(m)=O_b(k^2)\) throughout by the product remainder
+bound used in \eqref{hi:small-int}, so exponentiation preserves
+the asserted error. Finally the expansion through pairs is valid
+also when \(m/k\to\infty\), as the sum of products of order at
+least three is \(O_b((k/m)^3)\). Since
+\(B_*=g^2/4-\frac14\sum_i g_i^2\), the stated equivalent follows.
+This proves Theorem~\ref{hi:second-main} with the dimension-dependent
+threshold.
+
+\section{Binary sites and the exceptional degrees}
+
+At a binary site let \(m=2q\). For cycle lengths \(a_1,\ldots,a_c\)
+write
+\[
+        F_j=[z^j]\prod_{\ell=1}^c(1+z^{a_\ell}).
+\]
+The character at a torus site is \(F_q\).
+At a full site it is \(F_q-F_{q-1}\), either by subtracting
+adjacent weight multiplicities or by integrating against the
+weight \(1-\cos\theta\) in \eqref{hi:local}. The dimensions at
+the identity are \(\binom{2q}q\) and \(C_q\).
+In particular for full sites only, writing \(a(k,m)=a(m)\),
+\begin{equation}\label{hi:exceptions}
+       a(k,2)=\tfrac12(1+(-1)^k),\qquad
+       a(k,4)=\tfrac16(2^k+2(-1)^k).
+\end{equation}
+The first trace is the sign. For the second, the identity and
+the three double transpositions give 2, the eight three-cycles
+give \(-1\), and all remaining traces vanish.
+
+\begin{proposition}\label{hi:binary}
+Take \(p\) full and \(t=k-p\) torus sites, and let
+\(I=(m!)^{-1}\prod_i f_{\mathcal B_i}(m)\). Define
+\begin{align*}
+ E_6&=15\,\mathbf 1_{\{t=0\}}(-3/5)^k+
+                       40(2/5)^p(1/10)^t,\\
+ E_8&=105(3/7)^p(3/35)^t,\qquad E_m=0\quad(m\ge10).
+\end{align*}
+For every even \(m\ge6\), uniformly,
+\[
+ \frac{a(m)}{A(m)}=1+\frac I{A(m)}E_m+
+       \frac{T(m)-x(9p+t)/4}{2^k}+O(k^4\,4^{-k}).
+\]
+\end{proposition}
+\begin{proof}
+Only finitely many degrees below the threshold in
+Theorem~\ref{hi:second-main} need checking. In those degrees
+we use the exact characters in \eqref{hi:character}.
+Apart from the following three cycle types every term other
+than the identity and transpositions has absolute local
+trace ratio at most \(1/4\) at both kinds of site.
+Unlisted points in cycle types are fixed.
+\[
+\begin{array}{c|c|r|rr}
+ m&\text{type}&\text{size}&\text{full}&\text{torus}\\\hline
+ 6&2^3&15&-3/5&0\\
+ 6&3^2&40&2/5&1/10\\
+ 8&2^4&105&3/7&3/35
+\end{array}
+\]
+
+Here are details verifying the bound. For cycle deficit two,
+the normalized traces for \((3)\) and \((2^2)\) are, respectively,
+\[
+ \frac14\left(1-\frac9{m-1}\right),\quad
+ \frac14\left(1-\frac6{m-1}+\frac{15}{(m-1)(m-3)}\right)
+\]
+at a full site, and
+\[
+       \frac{m-4}{4(m-1)},\qquad
+       \frac{q^2-3q+3}{(2q-1)(2q-3)}
+\]
+at a torus site, by the coefficient formulas.
+Their absolute values are at most \(1/4\).
+For deficit \(\ell\ge3\), the subsets of the \(c\) cycles with
+a specified sum of lengths form an antichain. Its size is at most
+\(\binom c{\lfloor c/2\rfloor}\), since at most one of its
+sets occurs along any maximal chain, and uniform random
+permutations give uniform subsets at each rank.
+For a torus site this bound with \(c\le m-3\) already suffices.
+
+For a full site the absolute difference of two nonnegative
+counts is at most the larger count. When \(\ell\ge q\), use
+this antichain bound with \(c\le q\). At \(q=5\) we have
+\(10/42<1/4\), and at \(q\ge6\) the weaker bound
+\(2^{q-1}/C_q\le32/132\) suffices. When \(3\le\ell<q\)
+use \eqref{hi:local}. There are at least \(m-2\ell\) fixed
+points and the local absolute moment at this even power equals
+\(2^{-m+2\ell}C_{q-\ell}\). This bounds the ratio by
+\(2^\ell C_{q-\ell}/C_q\), log-convex as a function of \(\ell\)
+by the increasing consecutive ratios of the Catalan numbers.
+For \(q\ge8\) the two endpoints are bounded by \(336/1430\)
+and \(2^{q-1}/C_q\). For \(q=6,7\) start at \(\ell=4\),
+where \(16C_{q-4}/C_q\le32/132\).
+
+The remaining full traces for \(\ell=3\) and 4 are given by
+the following small coefficient calculation. Entries in the
+two columns use respectively the orders \((4),(3,2),(2^3)\)
+and \((5),(4,2),(3^2),(3,2^2),(2^4)\).
+\[
+\begin{array}{c|r|r}
+m&\ell=3&\ell=4\\\hline
+6&(-1,1,-3)&(0,-1,2,\text{--},\text{--})\\
+8&(-2,1,0)&(-1,0,2,-1,6)\\
+10&(-4,2,2)&(-3,0,3,0,2)\\
+12&(-8,6,8)&\text{already bounded}\\
+14&(-15,21,29)&\text{already bounded}
+\end{array}
+\]
+For \(m=6,8\) and \(\ell\ge5\) the antichain bounds are
+respectively 1 and 3. This proves the claimed list.
+
+At each fixed even \(m\ge6\) the remaining contributions have
+sum \(O_m(4^{-k})\) relative to \(I\). The exceptional classes
+contribute exactly \(IE_m\). The transposition class contributes
+\(I\binom m2 2^{-k}\prod_i(1-g_i/(m-1))\).
+Use \(A(m)/I=1+(\binom m2-gm/2)2^{-k}+O_m(k^2 4^{-k})\).
+Since \(x=O_m(2^{-k})\), this gives the desired result at the
+finitely many smaller degrees, including the exact factor
+\(I/A(m)\) on \(E_m\). For all larger degrees
+Theorem~\ref{hi:second-main} applies with \(L_i=9/4\) or \(1/4\).
+\end{proof}
+
+\section{Where is the approximation least accurate?}
+
+The ratio to the identity term makes one transition at
+\(\sqrt N\). For the corrected approximation \(A(m)\) the
+largest relative error occurs later. In fact we can locate the
+maximizing degree up to the choice of the two adjacent admissible
+integers. We use the relative error \(\lvert a(m)/A(m)-1\rvert\)
+throughout this section.
+
+Let \(e_j\) be the elementary symmetric polynomial of degree
+\(j\) in \(g_1,\ldots,g_k\), and put
+\[
+ B_*=\frac{e_2}2,\quad C_*=\frac{e_3-e_2}2,\quad
+ H_*=\frac{e_4-e_3}2,\quad L_*=\sum_i L_i,\quad
+ \Delta=\operatorname{lcm}(d_1,\ldots,d_k).
+\]
+For large \(k\), these first four numbers are positive and of
+orders \(k^2,k^3,k^4,k\), respectively. The spacing \(\Delta\)
+is bounded in terms of \(b\).
+
+\begin{theorem}\label{hi:maximum}
+Fix \(b\), and let \(k\to\infty\). Over admissible degrees
+\(m\ge m_0(b)\) of Theorem~\ref{hi:second-main} the maximum exists
+for all sufficiently large \(k\) and equals
+\[
+       \frac{B_*}N-\frac{2\sqrt{C_*L_*}}{N^{3/2}}
+                               +O_b(k^4/N^2).
+\]
+For a fixed exponent \(a\) every maximizer satisfies
+\begin{equation}\label{hi:round}
+ \left|m-\left(1+\sqrt{\frac{C_*N}{L_*}}
+                          +\frac{C_*}{L_*}-\frac{H_*}{C_*}\right)\right|
+                               \le\frac{\Delta}{2}+O_b(k^a/\sqrt N).
+\end{equation}
+For binary sites the conclusion remains true over all even
+degrees starting at eight. With at least one torus site we may
+start at six.
+\end{theorem}
+
+In particular for full binary sites the center in
+\eqref{hi:round} is
+\[
+  1+\sqrt{(k-1)(k-3)2^k}+(k-1)(k-3)
+                    -\frac{(k-2)(3k-13)}{4(k-3)} .
+\]
+The maximum in this case is asymptotic to \(9k^2/(4\cdot 2^k)\).
+Including degree six changes the answer to \(15(3/5)^k(1+o(1))\)
+by Proposition~\ref{hi:binary}. The sign of the discrepancy at
+six then alternates with \(k\).
+
+\subsection{Coarse localization}
+
+Write \(n=m-1\), \(n_*=\sqrt{C_*N/L_*}\).
+For \(n\asymp_b n_*\), expanding the product in \eqref{hi:trans}
+gives
+\[
+       T(m)=B_*-C_*/n+H_*/n^2+O_b(k^5/n^3).
+\]
+In fact
+\[
+   T(n+1)=\frac{1+1/n}{2}
+                \sum_{j\ge2}(-1)^j e_j n^{2-j},
+\]
+and \(e_j\le g^j/j!\). In this range the remainder
+may be differentiated termwise once or twice, at additional
+cost \(O_b(1/n)\) per derivative. Taking \(m\) on the degree
+lattice nearest \(1+n_*\) gives a positive discrepancy equal
+to the claimed maximum up to \(O_b(k^4/N^2)\).
+
+We show that any degree competing with this test has
+\(n\asymp_b n_*\). The threshold ensures \(0\le g_i/n\le1\).
+Taylor's formula with integral remainder applied to
+\(\prod_i(1-tg_i/n)\) gives
+\[
+ T(n+1)=(1+1/n)\sum_{i<j} g_i g_j
+            \int_0^1(1-t)\prod_{v\ne i,j}(1-tg_v/n)\,dt .
+\]
+In particular \(T\ge0\), so a negative discrepancy has magnitude
+at most \(O_b(k/N)\) here. For the extra binary degree eight,
+both \(T(8)=O(k)\) and \(E_8=O((3/7)^k)\) exclude competition.
+If at least one site is a torus then \(E_6\le40(2/5)^k\),
+so \(T(6)=O(k)\) excludes that degree as well.
+
+If \(n\le c_b k\) for a sufficiently small fixed \(c_b\), then
+\(T(n+1)\le(n+1)g/2\le B_*/2\) for large \(k\).
+Otherwise, on \(1/4\le t\le1/2\) each product in the integral
+is at most \(e^{-(k-2)/(4n)}\). Thus its loss from one is
+\(\gg_b k/n\), which absorbs the extra \(1/n\) in the prefactor.
+It follows that \(B_*-T(n+1)\gg_b k^3/n\).
+By \eqref{hi:second-eq}, a competing degree must therefore have
+both \(k^3/n=O_b(k^2/\sqrt N)\) and
+\(xL_*=O_b(k^2/\sqrt N)\). These are precisely the needed
+lower and upper bounds on \(n\). This also proves existence
+of a maximum. In this range
+\[
+       B_*-(T(n+1)-xL_*)=\frac{C_*}n+\frac{L_*n}N
+                                      +O_b(k^4/N).
+\]
+The arithmetic-geometric mean inequality proves the claimed
+value. To resolve consecutive degrees we need a sharper estimate
+on \emph{differences} of the error, because \eqref{hi:second-eq}
+alone cannot distinguish them.
+
+\subsection{A bound on differences}
+
+\begin{lemma}\label{hi:adjacent}
+On any fixed band \(c n_*\le m-1\le C n_*\), \(0<c<C\),
+put
+\[
+       D(m)=\log(a(m)/A(m))-\frac{T(m)-xL_*}N .
+\]
+At consecutive admissible degrees in this band,
+\(D(m+\Delta)-D(m)=O_{b,c,C}(k^a/N^3)\) for some fixed
+exponent \(a\).
+\end{lemma}
+\begin{proof}
+We first dispose of the one-site terms. Retaining one more
+order in the endpoint shifts of \eqref{hi:localhook} gives
+\[
+ \log(a_{\{i\}}/A_{\{i\}})
+  =-\frac{x L_i}N
+   -\frac{d_i^2}{2N^2}\big(1-(1-x)^2\big)
+       \sum_{j,h}\sum_{v=1}^{h}v^2+O_b(N^{-3}).
+\]
+Indeed the added term uses \(f''(0)-f''(1)\).
+The unshifted Euler sums have no second-order term, and their
+remaining errors are bounded by constants times \(r^{-3}\)
+times the sum of the absolute endpoint third derivatives
+and the integral of the absolute fourth derivative. This is
+\(O_b(r^{-3}s^3)=O_b(N^{-3})\). The shift remainders have the
+same bound. Since \(|dx/dm|\le1/N\), the desired estimate follows
+for the additive part of \eqref{hi:split}.
+
+For the interaction, allow \(m\) to be real in the same band
+in \eqref{hi:interp}, still integrating over the original fixed
+cubes. All integrals are real by reflection. Write their normalized
+logarithmic combination as \(F(m,z)\).
+We need the following refinement on \(0\le z\le1/2\), in which
+a bound by an unspecified fixed power of \(k\) is sufficient:
+\begin{align}
+ F(m,z)&=\frac{B_*z}{m(1-z)}+\frac{Q(z)}{m^2}+R(m,z),
+                                               \label{hi:next}\\
+ \max_{j\le3}|Q^{(j)}(z)|&\ll k^a,\qquad
+ |(m\partial_m)^i\partial_z^j R(m,z)|\ll k^a m^{-3}
+                       \quad (0\le i\le1,\ 0\le j\le2). \notag
+\end{align}
+Here and below the implied constants may also depend on \(b,c,C\).
+The function \(Q\) depends on the sites but is independent of
+\(m\). We give details to justify smoothness even though the
+coefficient identity only holds at admissible integers.
+
+Set \(w=m^{-1/2}\) and use the same smooth cutoff in
+\(\rho/(C_b\sqrt k)\) as before, with a larger fixed \(C_b\).
+The discarded part and its indicated derivatives are
+\(O(N^{-4})\) after normalization. Indeed in the original
+variables the logarithm in \eqref{hi:interp} is linear in \(m\),
+so applying \(m\partial_m\) and the two \(z\) derivatives costs
+at most a fixed power of \(m+k\) in the tail bounds. This power
+is absorbed since \(m\ll k\sqrt N\).
+
+After scaling, the cutoff is fixed. For each harmonic take
+the Taylor remainder after the constant, linear and quadratic
+terms. The linear and quadratic terms have already been summed
+exactly. With \(v\) as above the exponent left after removal
+of the Gaussian is
+\[
+ \frac{1-z}{w^2}\sum_{h\ge1}\frac{z^{h-1}}h
+ \mathbb E\!\left[e^{i\zeta_h}-1-i\zeta_h+\frac{\zeta_h^2}2\right],
+ \qquad \zeta_h=h\,w\sqrt{1-z}\,v.
+\]
+Taylor's formula with integral remainder factors \(w^3\) out of
+the bracket. Thus the quotient extends smoothly to \(w=0\).
+On the real segment from zero to the value of \(w\) in the band,
+any fixed number of \(w,z\) derivatives is bounded by a fixed
+power of \(k\), since \(\mathbb E|v|^j\ll_{b,j}\rho^j\) and all
+the needed polynomially weighted geometric sums converge uniformly.
+The real exponent is \(O_b(w^2\rho^4)=o(1)\).
+For the density ratios one may sum the logarithms of the
+sine quotients, each analytic at zero, with arguments of size
+\(O_b(w\rho)\). The same derivative bounds hold for their product.
+The Gaussian measure in the scaled variables is independent
+of \(m,z\).
+
+Consequently the real part of the central integrand after
+normalization is smooth and even in \(w\), since changing the
+sign of \(w\) conjugates it. Taylor expansion through order
+five leaves only powers \(1,w^2,w^4\), with remainder
+\(O(k^a w^6)\) also after \(w\partial_w\) and two \(z\)
+derivatives, increasing \(a\) if necessary. This follows by
+Taylor expansion of each differentiated function, using bounded
+derivatives up to order seven in \(w\). The integrated coefficients
+have the same polynomial bounds through three \(z\) derivatives.
+Their Gaussian tails beyond the cutoff cost \(O(N^{-4})\).
+The constant is one, and logarithms preserve the smooth
+expansion since the other terms are \(o(1)\). Combining the
+logarithms gives \eqref{hi:next}, using
+\(m\partial_m=-w\partial_w/2\) and the previously computed
+pair term.
+
+For a function of \(z\), with \(m\) held fixed, use the operation
+\[
+         \mathcal D f(z)=f(z)-f(0)-f'(0)\,\frac z{1-z}.
+\]
+It kills the first term in \eqref{hi:next}. At admissible integers,
+\((\mathcal D F)(m,x)=F(m,x)-T(m)/N\) by \eqref{hi:derivative}.
+This equality is needed only at those integers.
+For the second term in \eqref{hi:next}, write
+\[
+ \frac{\mathcal D Q(x)}{m^2}
+     =\frac1{N^2}\frac{(1-x)^2}{x^2}\mathcal D Q(x).
+\]
+The function multiplying \(N^{-2}\) has a first derivative
+in \(x\) bounded by \(O(k^a)\) since \(\mathcal D Q\) has a
+double zero and \(Q\) is controlled through three derivatives.
+It follows that the derivative along the band with respect to
+\(m\) is \(O(k^a/N^3)\).
+Taylor's theorem applied to \(R\) and \(m\partial_m R\) gives
+\[
+ |(m\partial_m)^i \mathcal D R(m,z)|\ll k^a z^2/m^3
+             \quad(i=0,1),\qquad
+ |\partial_z\mathcal D R(m,z)|\ll k^a z/m^3.
+\]
+At \(z=x\) the derivative along the band is therefore
+\(O(k^a/(m^2 N^2))\), also sufficient. By the mean value theorem
+and bounded \(\Delta\), the interaction satisfies the required
+difference estimate. This proves the lemma.
+\end{proof}
+
+\subsection{Rounding the maximizing degree}
+
+On the band of competitors consider
+\[
+             J(n)=T(n+1)-L_*\frac{n+1}{N+n+1}.
+\]
+It satisfies
+\begin{align*}
+ J'(n)&=\frac{C_*}{n^2}-\frac{2H_*}{n^3}-\frac{L_*}N
+                 +\frac{2L_*(n+1)}{N^2}
+                 +O_b(k^5/n^4+k n^2/N^3),\\
+ J''(n)&=-\frac{2C_*}{n^3}+O_b(k^4/n^4+k/N^2).
+\end{align*}
+In particular \(-J''\asymp_b N^{-3/2}\) uniformly there.
+The leading derivative vanishes at \(n_*\). Put
+\(n_0=n_*+C_*/L_*-H_*/C_*\).
+Substituting in \(J'\) cancels the next two terms as well,
+since \(C_*/n_*^2=L_*/N\). This gives
+\[
+               J'(n_0)=O_b(k^a/N^2)=o_b(N^{-3/2})
+\]
+for some fixed \(a\).
+
+For any fixed \(\epsilon>0\), at \(n=n_0+\Delta/2+\epsilon\)
+the difference \(J(n)-J(n-\Delta)\) is negative with absolute
+value \(\gg_{b,\epsilon} N^{-3/2}\), by integrating the derivative
+over that interval. Indeed \(J''(n)=-(2+o_b(1))C_*/n_*^3\)
+on bounded intervals about \(n_0\). By concavity the difference
+only decreases further to the right. The same negative bound
+holds on the left for \(J(n)-J(n+\Delta)\) when
+\(n\le n_0-\Delta/2-\epsilon\).
+Use Lemma~\ref{hi:adjacent} on a slightly enlarged band.
+The corresponding logarithmic differences have the same signs,
+since \(k^a/N^3=o(N^{-5/2})\). For the quantitative tolerance one may take
+\(\epsilon\) to be a sufficiently large fixed multiple of
+\(k^a/\sqrt N\), increasing \(a\) if necessary. Indeed
+\(J''(n)=-2C_*/n_*^3+O_b(k^a/N^2)\) on each fixed bounded
+interval about \(n_0\), by the displayed derivative estimates.
+The linear loss in \(\epsilon N^{-5/2}\) in the logarithmic
+comparison then dominates all errors. Thus moving one degree step
+towards the center improves every competitor outside the stated
+interval. This proves \eqref{hi:round} and
+Theorem~\ref{hi:maximum}.
+
+\subsection{What changes at two and four}
+
+With the convention of Proposition~\ref{hi:binary}, suppose
+that \(t\ge1\). The exact formulas are
+\[
+   \left.\frac{a(m)}{I}\right|_{m=2}=1,\qquad
+   \left.\frac{a(m)}{I}\right|_{m=4}
+      =1+3^{1-t}+6\,\mathbf 1_{\{p=0\}}3^{-k}.
+\]
+Indeed the torus trace kills the transposition in degree two.
+In degree four the three double transpositions have ratios
+\(1,1/3\) at full and torus sites and the six transpositions
+have ratios \(0,1/3\). All other nonidentity types have
+zero torus trace.
+For each of these degrees \(I/A(m)=1+O(k/N)\).
+Thus for \(t\ge1\) the largest absolute relative error over
+\emph{all} positive even degrees is
+\[
+                (1+o(1))\max\{3^{1-t},B_*/N\}.
+\]
+This holds uniformly in \(t\) because \(B_*\gg k^2\).
+For \(t=0\), \eqref{hi:exceptions} gives absolute
+relative errors tending to one and three at two and four,
+respectively. Degree four is then the unique maximizer for
+large \(k\).
+
+\section{How many generators does the count force?}
+
+We return to full binary sites. In this section \(N=2^k\)
+and \(a(k,m)\) denotes their invariant dimension.
+There is a lower bound valid before any asymptotic regime.
+
+\begin{proposition}\label{hi:jensen}
+For even \(k\ge2\), any \(m=2q>0\) and \(A_0=N/2\),
+\[
+ \frac{a(k,m)}{D_N(m)}
+ \ \ge\
+ \left[\frac{\binom{A_0+q-1}q^2}{D_N(m)}
+       \frac{A_0-1}{(q+1)(A_0+q-1)}\right]^k
+ \ \ge\ \frac1{[(2q+1)(q+1)^2]^k}.
+\]
+\end{proposition}
+
+\begin{proof}
+Give each permutation with \(c\) cycles probability
+\(N^c/(m!D_N(m))\). This has mass one by counting all
+symmetric tensors, or by the cycle index. With \(\chi=F_q-F_{q-1}\)
+the local trace, the left side is
+\(\mathbb E[(\chi/2^c)^k]\). Apply convexity for even \(k\).
+To compute the mean of \(\chi/2^c\), the weight that remains
+in the numerator is \(A_0^c\).
+A permutation fixing a given \(j\)-set acts separately on it
+and its complement. Summing these weights over all fixed
+\(j\)-sets and dividing by \(m!\) gives
+\[
+          U_j=\binom{A_0+j-1}j\binom{A_0+m-j-1}{m-j}.
+\]
+The mean is \((U_q-U_{q-1})/D_N(m)\), exactly the bracket.
+Consecutive ratios show \(U_q\) is maximal, and
+\(\sum_j U_j=D_N(m)\) by convolution. Finally
+\((A_0-1)/(A_0+q-1)\ge1/(q+1)\) for \(A_0\ge2\).
+\end{proof}
+
+\subsection{The dimension available for products}
+
+Return now to all the groups of Theorem~\ref{hi:blocks}.
+Let \(R_m\) be the degree-\(m\) invariants and let \(R_+\)
+be the ideal of positive-degree invariants. The number of
+degree-\(m\) members needed in a minimal homogeneous generating
+set is
+\[
+                     b(m)=\dim (R_+/R_+^2)_m .
+\]
+Indeed a generating set must span this quotient, and homogeneous
+lifts of a basis generate by induction on degree.
+Write \(P(m)\) for the dimension of the source of multiplication,
+using each unordered split once and the symmetric square for
+an equal split. Thus
+\[
+ P(m)=\frac12\left(\sum_{0<j<m}a(j)a(m-j)
+                     +\mathbf 1_{\{2\mid m\}}a(m/2)\right),
+\]
+where the second term is taken to be zero for odd \(m\).
+We have \(a(m)-P(m)\le b(m)\le a(m)\).
+The next theorem locates the transition for this dimension bound.
+It makes no assumption of independence among the products.
+
+\begin{theorem}\label{hi:products}
+Use the hypotheses of Theorem~\ref{hi:blocks} and fix \(b\).
+For real \(v>0\) put
+\[
+ \Psi(v)=\frac{2^v}{2\Delta}\,v^{-g/2}
+                         \prod_i 2^{g_i} K_{\mathcal B_i}.
+\]
+Let \(v_*\) be the larger root of \(\Psi(v)=1\) for large \(k\).
+Then
+\[
+ v_*=\frac g2(\log_2 k+\log_2\log_2 k)+O_b(k).
+\]
+Uniformly for \(\frac18 k\log_2 k\le m\le b^2 k\log_2 k\),
+\begin{equation}\label{hi:pratio}
+              \frac{P(m)}{a(m)}=(1+o_b(1))\Psi(m)+o_b(1).
+\end{equation}
+If \(v_*-m\to+\infty\), then \(b(m)/a(m)\to1\), including
+all smaller degrees allowed in Theorem~\ref{hi:blocks}.
+For \(m=v_*+O(1)\) the product source has relative dimension
+\(2^{m-v_*}+o_b(1)\).
+\end{theorem}
+
+For full binary sites \(g=3k\) and \(K_{\mathcal B_i}=4/\sqrt{2\pi}\)
+by Stirling's formula for Catalan numbers. Thus
+\[
+             \Psi(v)=2^{v-2}
+                      \left(16\sqrt{2/\pi}\,v^{-3/2}\right)^k.
+\]
+In particular, even up to degrees
+\((3/2-\epsilon) k\log_2 k\), almost the entire invariant
+space survives in the quotient for every fixed \(\epsilon>0\).
+
+\begin{proof}
+For a site let \(p_i(m)=f_{\mathcal B_i}(m)/d_i^m\).
+The ratios along multiples of \(d=d_i\) are
+\[
+ \frac{p_i(d(r+1))}{p_i(dr)}
+ =\frac{\prod_{v=1}^d(r+v/d)}
+             {\prod_{j,h}(r+1+h)},\qquad 0\le h<b_{ij}.
+\]
+All \(d\) numerator factors can be paired with denominator
+factors of at least the same size. At least one inequality is
+strict. Thus the ratios are strictly increasing and less than
+one for \(r\ge0\). Log-convexity gives a bound, uniform for
+\(0<j\le m/2\) with \(j,m\) multiples of \(\Delta\),
+\[
+ \frac{p_i(j)p_i(m-j)}{p_i(m)}
+     \le \frac{p_i(d)^2}{p_i(2d)}\le \eta_b<1.
+\]
+The first inequality follows by moving the split to the
+endpoint \(d\) and then using the first two ratios. Also
+Lemma~\ref{hi:laplace} bounds the same fraction by
+\(C_b j^{-g_i/2}\), including the finitely many small values
+by enlarging the constant.
+
+For \(m\le b^2 k\log_2 k\), Lemma~\ref{hi:small} gives
+\[
+ \frac{a(j)a(m-j)}{a(m)}
+ \ \ll_b\ \binom mj\prod_i
+                 \frac{p_i(j)p_i(m-j)}{p_i(m)}
+ \qquad(0<j<m,\ \Delta\mid j).
+\]
+If one of the smaller degrees \(r\) fails the lemma's
+hypotheses, then \(r\le\max(b,4)\) and
+\(a(r)\le\prod_i f_{\mathcal B_i}(r)\) by \eqref{hi:character}.
+The lost factor \(r!\) is therefore bounded in terms of \(b\).
+Terms at other splits vanish.
+
+For \(j\le\sqrt k\) the upper bound \(m^j\eta_b^k\) gives
+a negligible total. For \(\sqrt k<j\le m/2\) use
+\(C_b^k k^{-g/4}\) for the product. If
+\(m\le\frac18 k\log_2 k\) even summing all the binomial
+coefficients then gives \(o_b(1)\). The diagonal correction
+is at most the corresponding squared dimension, since dimensions
+are nonnegative integers. This covers the entire lower range.
+For larger \(m\) in the stated interval, choose \(0<\epsilon<1/2\)
+so small that \(b^2 H_2(\epsilon)<1/8\), where \(H_2\) is the
+binary entropy with logarithms to base two. Summing binomial
+coefficients up to \(\epsilon m\) costs at most
+\(2^{mH_2(\epsilon)}\), as follows by weighting the binomial
+expansion with probabilities \(\epsilon,1-\epsilon\).
+Thus the two endpoint intervals again cost \(o_b(1)\).
+
+For the remaining splits the character asymptotic and
+Lemma~\ref{hi:laplace} give, with \(y=2j/m-1\),
+\[
+ \frac{a(j)a(m-j)}{a(m)}
+  =(1+o_b(1))\binom mj
+       \left(m^{-g/2}\prod_i 2^{g_i}K_{\mathcal B_i}\right)
+                      (1-y^2)^{-g/2}.
+\]
+The error in multiplying the local formulas is \(O_b(k/m)=o(1)\).
+For \(J\) binomial with parameters \(m,1/2\), set \(Y=2J/m-1\).
+On \(|Y|\le1-2\epsilon\) the last factor lies between 1
+and \(\exp(C'_b kY^2)\). Its integrated excess is \(O_b(k/m)\)
+by the elementary estimate
+\(\Pr(|Y|\ge u)\le2e^{-mu^2/2}\), obtained from
+\(\cosh s\le e^{s^2/2}\). Indeed integrate this tail against
+\(2C'_b k u\exp(C'_b k u^2)\).
+The probability of \(J\equiv0\bmod\Delta\) is
+\(1/\Delta+O_b(e^{-c_bm})\) by averaging the binomial generating
+function at the \(\Delta\)th roots of unity. Thus the central
+sum over admissible ordered splits produces the factor
+\(2^m/\Delta\) up to relative \(o_b(1)\).
+For the diagonal correction at a permitted middle split,
+\(a(m/2)\to\infty\) uniformly by Lemmas~\ref{hi:laplace}
+and~\ref{hi:small}. Its logarithm has main term
+\((m/2)\log N\) with error \(O_b((m+k)\log m)\).
+Division by two now proves \eqref{hi:pratio}.
+
+The function \(\log\Psi(v)\) has derivative
+\(\log 2-g/(2v)\), strictly increasing in \(v\).
+The logarithm tends to infinity at both endpoints of the positive axis
+and is negative at \(v=g/(2\log 2)\) for large \(k\).
+Evaluating at \(v=(g/2)(\log_2 k+\log_2\log_2 k)\) gives
+\(O_b(k)\) since \(g\asymp_b k\). In the stated interval the
+derivative is \(\log2+O_b(1/\log k)\).
+This proves the location of the larger root and the two
+assertions about degrees below and within bounded distance of
+it, using \(b(m)\ge a(m)-P(m)\).
+\end{proof}
+
+
+\begin{thebibliography}{9}
+\bibitem{GW} G. Gour and N. R. Wallach. \href{https://arxiv.org/abs/1304.7259}{Classification of multipartite entanglement in all dimensions}.
+\bibitem{GMWX} A. Garsia, G. Musiker, N. Wallach and G. Xin. \href{https://arxiv.org/abs/0810.0060}{Invariants, Kronecker products, and combinatorics of some remarkable Diophantine systems}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,2066 @@
+% HopperLabs Mathematics. AI-assisted working edition.
+\newcommand{\ArticleTitle}{When finite rarefaction curves first disagree}
+\newcommand{\RunningTitle}{Rarefaction thresholds}
+\newcommand{\SeriesLabel}{ENUMERATIVE COMBINATORICS  /  SAMPLING}
+\newcommand{\ArticleAbstract}{Two populations have the same size, species count, positive singleton and doubleton counts, and expected richness at every sample size below $s$. For $s=3,\ldots,12$ the least populations allowing a difference at $s$ are $18,29,51,69,119,189,297,388,523,806$. Each first pair is unique. We prove the minima by exhaustive integer searches. If $r$ species per side survive cancellation, the rankings can reverse at most $r-s$ times. Every count from zero to this bound occurs for $s\le4$ or $r>s(s-1)/2$. We locate the reversals as common species are added and characterize when exact ties occur with positive density. The minimum population grows at least as fast as $s^3/\log s$ up to a constant factor. We give sample-selection criteria and separate upper bounds for agreement through a given order and disagreement at the next.}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.01in,left=1.12in,right=1.12in,
+headheight=25pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,pict2e,fancyhdr}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec,unicode-math}
+  \IfFileExists{/System/Library/Fonts/Supplemental/Georgia.ttf}{
+   \setmainfont{Georgia.ttf}[Path=/System/Library/Fonts/Supplemental/,Ligatures=TeX,
+    BoldFont={Georgia Bold.ttf},ItalicFont={Georgia Italic.ttf},BoldItalicFont={Georgia Bold Italic.ttf}]
+  }{\setmainfont{Latin Modern Roman}}
+  \IfFileExists{/System/Library/Fonts/HelveticaNeue.ttc}{
+   \setsansfont{HelveticaNeue.ttc}[Path=/System/Library/Fonts/,Ligatures=TeX,
+    UprightFeatures={FontIndex=0},BoldFont=HelveticaNeue.ttc,BoldFeatures={FontIndex=1},
+    ItalicFont=HelveticaNeue.ttc,ItalicFeatures={FontIndex=2},
+    BoldItalicFont=HelveticaNeue.ttc,BoldItalicFeatures={FontIndex=3}]
+  }{\setsansfont{Latin Modern Sans}}
+  \IfFileExists{/System/Library/Fonts/Supplemental/STIXTwoMath.otf}{
+    \setmathfont{STIXTwoMath.otf}[Path=/System/Library/Fonts/Supplemental/,Scale=1.04]
+  }{\setmathfont{Latin Modern Math}}
+\fi
+\definecolor{Ink}{HTML}{193442}
+\definecolor{Paper}{HTML}{FDFAF3}
+\definecolor{Sea}{HTML}{006C60}
+\definecolor{Rust}{HTML}{AC3820}
+\definecolor{Dim}{HTML}{465E63}
+\definecolor{Line}{HTML}{AFC2BA}
+\definecolor{Aqua}{HTML}{DDEFE7}
+\definecolor{Mint}{HTML}{B5E0D3}
+\definecolor{Wheat}{HTML}{F6E6C7}
+\definecolor{Rose}{HTML}{F7DFD4}
+\usepackage[bookmarks=true,unicode=true,colorlinks=true,urlcolor=Sea,linkcolor=Sea,citecolor=Sea,
+ pdfauthor={HopperLabs Mathematics},pdfsubject={Working research manuscript, 21 December 2026}]{hyperref}
+\hypersetup{pdftitle={\ArticleTitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2.1pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{2.4em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\baselinestretch}{1.074}
+\newcommand{\eyebrow}[1]{{\sffamily\bfseries\fontsize{8.5}{11.5}\selectfont\ifPDFTeX\else\addfontfeatures{LetterSpace=6.2}\fi#1}}
+\newcommand{\folio}{\textcolor{Sea}{\sffamily\bfseries\thepage}}
+\fancyhead[L]{\color{Sea}\eyebrow{HOPPERLABS\enspace MATHEMATICS}}
+\fancyhead[R]{\sffamily\small\color{Dim}\RunningTitle}
+\fancyfoot[L]{\textcolor{Rust}{\eyebrow{PUBLIC DRAFT}}\quad{\color{Dim}\sffamily\footnotesize 21 December 2026}}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .48pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex \@plus -1ex \@minus -.3ex}{1.2ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\color{Sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex \@plus -.7ex \@minus -.2ex}{.8ex \@plus .2ex}{\normalfont\large\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{finding}{9pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\normalfont\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{finding}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{\textcolor{Sea}{\ensuremath{\square}}}
+\newcommand{\plate}[2][Aqua]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-20pt\relax}\color{Ink}#2\end{minipage}}\endgroup\par\medskip}
+\newcommand{\ruleline}{\par\nobreak\vskip5pt{\color{Line}\hrule height .48pt}\nobreak\vskip6pt}
+\newcommand{\headnote}[1]{\noindent{\color{Rust}\eyebrow{#1}}\par\nobreak}
+\newcommand{\firstpage}{%
+ \pdfbookmark[0]{\ArticleTitle}{title}
+ \headnote{\SeriesLabel}
+ \vspace{5pt}
+ {\raggedright\fontsize{24}{29}\selectfont\noindent\ArticleTitle\par}
+ \vspace{6pt}
+ \noindent{\sffamily\color{Dim}HopperLabs Mathematics\quad\textperiodcentered\quad M030 \quad / \quad Preliminary, 21 December 2026}\par
+ \ruleline
+ \noindent\textcolor{Sea}{\eyebrow{ABSTRACT}}\quad\ArticleAbstract\par\smallskip
+ \noindent{\small This paper was written with the help of AI systems. No person has checked the mathematics.}\par\smallskip}
+\AtBeginDocument{\color{Ink}\raggedbottom\sloppy\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000}
+\begin{document}
+\firstpage
+\section{What can a short rarefaction curve determine?}
+
+A census counts individuals of each species. A rarefaction curve asks how many
+species a smaller sample would contain on average. Two censuses can agree on
+the size of the population, the number of species, the numbers of singletons
+and doubletons, and even the expected richness at several sample sizes, yet
+give different answers at the next sample size. How small can such a
+population be? Once the curves separate, how often can they meet again?
+
+Consider the two lists
+\[
+       A=(1,2,3,6,6),\qquad B=(1,2,4,4,7).
+\]
+Each population contains 18 individuals and five species. Each has 34
+same-species pairs. Among the $\binom{18}{3}=816$ samples of three,
+the total numbers of represented species are 1945 and 1947, respectively.
+Thus the expected counts differ by $1/408$. We will show that this pair is
+the first possible one under the stated reporting convention.
+
+\subsection{Reports and first differences}
+
+An abundance profile is a multiset of positive integers $n_1,\ldots,n_S$.
+Its population is $N=\sum_i n_i$. Write
+\[
+ f_j=\#\{i:n_i=j\}, \qquad D_j=\sum_i\binom{n_i}{j}.
+\]
+Let $R_m$ be expected species richness in a uniformly chosen $m$-subset of
+the $N$ labelled individuals. This is individual-based rarefaction without
+replacement \cite{hurlbert,colwell}. All expectations are exact. We make
+no assumption about a larger unseen population.
+
+\begin{definition}
+For $2\le s\le N$ the \emph{report of order $s$} of a profile is the
+list $N,S,f_1,f_2,D_2,\ldots,D_{s-1}$. At $s=2$ the list of $D_j$ in
+the report is empty. A pair of profiles is \emph{admissible} if the two
+profiles are distinct, have the same report of order $s$, and have
+$f_1>0$ and $f_2>0$. Write $M_s$ for the least population of an
+admissible pair. Write $N_s$ for the least population of an admissible
+pair whose values of $R_s$ differ.
+\end{definition}
+
+By~\eqref{eq:absence} below, two profiles with the same $N$ have the same
+$D_2,\ldots,D_{s-1}$ if and only if they have the same
+$R_2,\ldots,R_{s-1}$. So $N_s$ is the least population at which two
+profiles with the same $N$, $S$, $f_1>0$ and $f_2>0$ first differ in
+expected richness at sample size exactly $s$. Clearly $M_s\le N_s$.
+
+\begin{theorem}[First populations, computer-assisted]\label{thm:first}
+For each order $s$ in Table~\ref{tab:first}, $M_s=N_s$, and there is exactly
+one unordered admissible pair at population $N_s$. Both of its profiles have
+exactly one singleton and one doubleton. With $A$ and $B$ as in the caption,
+$R_m(B)>R_m(A)$ for $s\le m\le N_s-3$, and $R_m(B)=R_m(A)$ for every other
+$m$ with $0\le m\le N_s$. For every $N\ge N_s$ there is an admissible pair at
+population $N$ whose first difference is at sample size $s$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrcrrr@{}}
+\toprule
+$s$& $N_s$& $S$& Exponents $a$& $r$&$d$& First gap\\
+\midrule
+3&18&5&$1,1,2$&3&6&2\\
+4&29&6&$1,1,2,3$&4&14&6\\
+5&51&8&$1,1,2,3,3$&6&30&18\\
+6&69&8&$1,1,2,3,4,5$&6&48&120\\
+7&119&10&$1,1,2,3,4,5,7$&8&92&840\\
+8&189&14&$1,1,2,2,3,4,5,7$&12&150&1680\\
+9&297&23&$1,1,1,2,2,3,3,4,5$&21&231&720\\
+10&388&24&$1,1,1,2,2,3,3,4,5,7$&22&319&5040\\
+11&523&28&$1,1,1,2,2,3,3,4,5,5,7$&26&442&25200\\
+12&806&24&$1,1,2,3,\ldots,11$&22&737&39916800\\
+\bottomrule
+\end{tabular}
+\caption{Each row encodes a pair. Expand $\prod_{j=1}^s(1-X^{a_j})$.
+A positive coefficient at $X^i$ counts species of size $3+i$ in $A$,
+and the absolute value of a negative one counts them in $B$.
+Append one species of size one and one of size two to \emph{each} list.
+Then $r$ is the number of species of size at least three in each list,
+$d$ is the sum of their excesses over three, so that $N_s=3+3r+d$ and
+$S=r+2$, and the first gap is $\binom{N_s}{s}(R_s(B)-R_s(A))=\prod_ja_j$.
+For $s=3$ this gives $A=(1,2,3,6,6)$ and $B=(1,2,4,4,7)$.}\label{tab:first}
+\end{table}
+
+The number of species need not rise with the threshold. The first
+order-twelve pair has four fewer species per list than the first
+order-eleven pair, even though it needs 283 more individuals.
+
+A second result applies to every pair of distinct profiles with the same
+$N$ and $S$. Cancel the species sizes shared by the two lists, including
+multiplicities. Suppose $r$ entries remain on each side and the least
+remaining abundance is $b$. If $s$ is the first sample size where the
+expectations differ, there are at most $r-s$ further ties among the sizes
+$s+1,\ldots,N-b-1$, while the sizes $s$ and $N-b$ are never ties.
+In fact the same upper bound holds for sign changes, even when one
+chooses the signs at ties adversarially. Thus any $r-1$ distinct sample
+sizes between 2 and $N-b$ distinguish the pair (Theorem~\ref{thm:sign}
+and Corollary~\ref{cor:sizes}). Section~\ref{sec:red} reduces everything
+to integer polynomials that vanish to a given order at one.
+Section~\ref{sec:sign}
+proves the bound and locates the crossings. For example, one pair of
+lists gives two informative ties precisely when the length of the
+informative interval minus one is a perfect square.
+Section~\ref{sec:sharp} constructs every possible number of reversals
+through order four and at every higher order with sufficiently many
+species. Section~\ref{sec:finite} proves the population table and
+gives criteria for choosing sample sizes. Section~\ref{sec:asymp}
+bounds the growth of the first population.
+
+\section{From a census to a polynomial}\label{sec:red}
+
+We use $\binom xy=0$ for nonnegative integral $x<y$. A species of abundance $n_i$ is absent from exactly $\binom{N-n_i}{m}$
+samples. For $0\le m\le N$ we therefore have
+\begin{equation}\label{eq:absence}
+ \binom{N}{m}R_m
+  =S\binom{N}{m}-\sum_i\binom{N-n_i}{m}
+  =\sum_{j=1}^m(-1)^{j+1}\binom{N-j}{m-j}D_j .
+\end{equation}
+For the second equality fix a species of abundance $n$. A given set of
+$j$ of its individuals lies in exactly $\binom{N-j}{m-j}$ samples, so by
+inclusion and exclusion over its sampled individuals the number of samples
+containing at least one of them is
+$\sum_{j\ge1}(-1)^{j+1}\binom nj\binom{N-j}{m-j}$. Summing over species
+gives the right side, as $D_j=\sum_i\binom{n_i}j$. For fixed $N$ the map
+$(D_1,\ldots,D_m)\mapsto\binom Nm R_m$ has coefficient $(-1)^{m+1}$ at
+$D_m$, so the transformation from $(D_j)_{j\le m}$ to $(R_j)_{j\le m}$
+is triangular with diagonal entries $\pm1/\binom Nj$. Since $D_1=N$ and
+$R_1=1$ always, one can replace $D_2,\ldots,D_{s-1}$ in the report by
+$R_2,\ldots,R_{s-1}$, and the first index at which the $D_j$ differ equals
+the first sample size at which the $R_m$ differ.
+
+Fix more generally an initial histogram $f_i$ for $1\le i<c$, $c\ge1$,
+of mass $B_0=\sum_{i<c} i f_i$. Remove it and cancel any further shared
+entries. Write the remaining abundances as $c+i$ with $i\ge0$. Let $w_i$
+be the multiplicity of this excess $i$ in $A$ minus its multiplicity in
+$B$. Write
+\[
+ W(X)=\sum_i w_iX^i,\qquad
+ r=\tfrac12\sum_i |w_i|,\qquad d=\tfrac12\sum_i i|w_i|.
+\]
+As both remaining lists have the same size and mass, $r$ is the length
+of either list and $d$ is the sum of its excesses. Each residual list
+has mass $cr+d$. Throughout, $r$ refers to the uncancelled length.
+When there are also common residual entries, their number is excluded
+from $r$.
+
+\begin{lemma}[Exact reduction]\label{lem:reduction}
+For distinct profiles with equal $N,S$ the first difference is at $s$
+if and only if $W=(1-X)^s Q$ with $Q(1)\ne0$. For $L=\deg W$,
+\begin{align}
+  \sum_{m=0}^N \binom Nm (R_m(B)-R_m(A)) z^m
+    &=(1+z)^{N-c}W((1+z)^{-1}) \notag\\
+    &=z^s(1+z)^{N-c-s}Q((1+z)^{-1}).\label{eq:gen}
+\end{align}
+In particular the first gap is $Q(1)$. Agreement through order $s-1$
+is equivalent to $\sum_i w_i P(i)=0$ for every polynomial $P$ of degree
+less than $s$.
+\end{lemma}
+
+\begin{proof}
+Since $S$ is the same for both profiles, the first expression
+in~\eqref{eq:absence} gives
+$\binom Nm(R_m(B)-R_m(A))=\sum_{x\in A}\binom{N-x}m-\sum_{x\in B}\binom{N-x}m$.
+Common abundances cancel, and an uncancelled abundance $c+i$ contributes
+$\pm\binom{N-c-i}{m}$, so the left side of~\eqref{eq:gen} equals
+$\sum_iw_i\sum_m\binom{N-c-i}mz^m=\sum_iw_i(1+z)^{N-c-i}$. This is the
+first line of~\eqref{eq:gen}. It is a polynomial in $z$ because every
+uncancelled abundance $c+i$ is at most $N$, so $L\le N-c$.
+
+Put $X=(1+z)^{-1}$, so that $1-X=z/(1+z)$. If $W=(1-X)^tQ_t$ with
+$Q_t(1)\ne0$, then the right side equals
+$z^t(1+z)^{N-c-t}Q_t((1+z)^{-1})$, and the last two factors take the
+value $Q_t(1)\ne0$ at $z=0$. Hence the first nonzero coefficient on the
+left is at $z^t$, so the first difference is at $t$ and the first gap is
+$Q_t(1)$. This proves the equivalence with $t=s$ and~\eqref{eq:gen}.
+Finally $W^{(j)}(1)/j!=\sum_iw_i\binom ij$. So $W$ vanishes to order at
+least $s$ at one if and only if $\sum_iw_i\binom ij=0$ for $0\le j<s$.
+As the polynomials $\binom Xj$, $0\le j<s$, form a basis of the
+polynomials of degree less than $s$, this is the stated condition.
+\end{proof}
+
+The equations for $j=0,1$ say that the two residual lists have the same
+length and the same mass. They hold for every pair with equal $N$ and
+$S$, so the first difference is always at a size $s\ge2$.
+
+Thus $W$ encodes a multiset solution to the Prouhet--Tarry--Escott
+problem \cite{pte,review}: the two excess lists have equal power sums of
+degrees $1,\ldots,s-1$. Newton's identities give $r\ge s$. Indeed the
+power sums of degrees $1,\ldots,r$ of a multiset of $r$ numbers determine
+its elementary symmetric functions, hence the multiset, and the two
+residual lists are different. Call $cr+d$, the mass of either residual
+list, the \emph{cost} of $W$. If neither side contains zero excess, let
+$e>0$ be the least excess present. Replacing $W$ by $X^{-e}W$ lowers every
+excess by $e$, lowers the cost by $re$, and preserves the order at one.
+A histogram of least cost therefore has $w_0\ne0$, and we orient it by
+$w_0>0$. Conversely, any nonzero integer
+polynomial of order at least $s$ at one gives two disjoint excess
+multisets by its positive and negative coefficients.
+They have the same length and sum. For bookkeeping we also allow
+$c=0$ in the objective $cr+d$, where it means minimizing excess only.
+We always restore positive species sizes before sampling.
+
+\begin{lemma}[Pure products]\label{lem:pure}
+If $W=\prod_{j=1}^s(1-X^{a_j})$ with positive integral $a_j$, put
+$L=\sum_j a_j$. Then $d=rL/2$ and the first gap is $\prod_j a_j$.
+The sign is strictly positive at every $m$ from $s$ through $N-c$,
+even after adjoining any common species to both lists.
+\end{lemma}
+
+\begin{proof}
+We have $X^LW(1/X)=\prod_j(X^{a_j}-1)=(-1)^sW(X)$, so
+$|w_i|=|w_{L-i}|$ for all $i$. Hence
+$2d=\sum_ii|w_i|=\tfrac L2\sum_i|w_i|=Lr$. The quotient is
+$Q=\prod_j(1+X+\cdots+X^{a_j-1})$. It has $Q(1)=\prod_ja_j$, which is the
+first gap by Lemma~\ref{lem:reduction}, and its coefficients $q_i$ are
+strictly positive for $0\le i\le L-s$, since each factor has constant term
+one and positive coefficients up to its degree. By~\eqref{eq:gen},
+\[
+ \sum_m\binom Nm(R_m(B)-R_m(A))z^m=\sum_{i=0}^{L-s}q_iz^s(1+z)^{N-c-s-i}.
+\]
+Each term has nonnegative coefficients, and the term $i=0$ alone has
+positive coefficients at every $z^m$ with $s\le m\le N-c$. Common species
+adjoined to both lists change $N$ but not $W$, so the same argument
+applies to the enlarged pair.
+\end{proof}
+
+This proves the existence part of Table~\ref{tab:first}: for each row the
+displayed pair has population $3+3r+d$, the same report of order $s$, and
+the stated sign pattern and gap, by Lemma~\ref{lem:pure} with $c=3$.
+Adjoining one common species of any abundance $h\ge1$ to both lists keeps
+the reports equal and $f_1,f_2$ positive, and leaves $W$ unchanged. This
+gives admissible pairs with first difference at $s$ at every population
+$N\ge N_s$. The exhaustive part of the proof must consider \emph{all}
+integer polynomials, since restricting to products or symmetric lists
+could miss a smaller pair.
+
+\section{Ties and crossings after the first difference}\label{sec:sign}
+
+Comparisons of diversity can depend on sample size. Crossings of
+rarefaction curves are well documented \cite{chase}. Here one can bound
+both crossings and exact ties by the number of uncancelled species,
+without knowing the abundance scale.
+
+For a real list $v$ write $V^-(v)$ for the number of sign changes after
+deleting zeros and $V^+(v)$ for the largest number after assigning each
+zero either sign. For a polynomial use its coefficient list in increasing
+order, including internal zeros. Reversing a list preserves both counts.
+
+\begin{theorem}[Sign variation of a pair]\label{thm:sign}
+Cancel common abundances from distinct profiles of equal $S$ and $N$.
+Let $b$ be the smallest remaining abundance and take $c=b$ in
+Lemma~\ref{lem:reduction}, so $w_0\ne0$. Let $s\ge2$ be the actual first
+difference. Put $D=N-b-s$ and
+\[
+      E_j=\binom{N}{s+j}(R_{s+j}(B)-R_{s+j}(A)), \quad 0\le j\le D.
+\]
+Then $E_0E_D\ne0$ and
+\begin{equation}\label{eq:variation}
+   Z_{(0,1)}(Q)\ \le\ V^-(E)\ \le\ V^+(E)\
+       \le\ V^-(Q)\ \le\ r-s ,
+\end{equation}
+where $Z$ counts real roots with multiplicities. In particular $r=s$
+implies strict ordering at every sample size $s,\ldots,N-b$.
+\end{theorem}
+
+We use two elementary facts about sign changes.
+
+\begin{lemma}[Summation and translation]\label{lem:signs}
+\begin{enumerate}
+\item Let $x_0,\ldots,x_n$ be real, not all zero, with $\sum_ix_i=0$, and
+let $y_k=x_0+\cdots+x_k$ for $0\le k<n$. Then $V^-(y)\le V^-(x)-1$.
+\item If $G$ is a real polynomial and $h>0$, then
+$V^-(G(z+h))\le V^-(G(z))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The list $y$ is not identically zero, since otherwise
+$x_0=\cdots=x_{n-1}=0$ and the zero sum would give $x_n=0$.
+Let $v=V^-(y)$ and choose indices $p_0<\cdots<p_v$ with $y_{p_k}\ne0$
+and $\operatorname{sgn}y_{p_{k+1}}=-\operatorname{sgn}y_{p_k}$. Put
+$\sigma=\operatorname{sgn}y_{p_0}$ and $y_{-1}=y_n=0$. Since
+$y_{p_0}-y_{-1}$ has sign $\sigma$, some $x_i$ with $i\le p_0$ has sign
+$\sigma$. For each $k<v$, $y_{p_{k+1}}-y_{p_k}$ has sign
+$(-1)^{k+1}\sigma$, so some $x_i$ with $p_k<i\le p_{k+1}$ has that sign.
+Finally $y_n-y_{p_v}=-y_{p_v}$ has sign $(-1)^{v+1}\sigma$, so some $x_i$
+with $i>p_v$ has that sign. These $v+2$ entries of $x$ occur in increasing
+position with alternating signs, so $V^-(x)\ge v+1$.
+
+(2) Let $\delta$ be differentiation and $t>0$. The coefficient of $z^i$
+in $G+t\delta G$ is $g_i+t(i+1)g_{i+1}$, a combination of $g_i$ and
+$g_{i+1}$ with nonnegative weights. If it is nonzero, its sign is that of
+$g_{\pi(i)}$ for some $\pi(i)\in\{i,i+1\}$ with $g_{\pi(i)}\ne0$, and we
+may choose $\pi$ weakly increasing (take $\pi(i)=i$ whenever $g_i$ has the
+right sign). So the nonzero coefficients of $G+t\delta G$ read in order
+have the signs of a weakly increasing selection of nonzero coefficients
+of $G$, and $V^-(G+t\delta G)\le V^-(G)$. Since $\delta$ is nilpotent on
+polynomials of degree at most $\deg G$,
+$G(z+h)=e^{h\delta}G=\lim_{u\to\infty}(1+(h/u)\delta)^uG$ coefficientwise.
+For large $u$ every nonzero coefficient of the limit is nonzero with the
+same sign in the approximant, so
+$V^-(G(z+h))\le\liminf_uV^-((1+(h/u)\delta)^uG)\le V^-(G)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sign}]
+\emph{The bound $V^-(Q)\le r-s$.} Put $W_0=W$ and
+$W_k=W/(1-X)^k$ for $1\le k\le s$, so $W_s=Q$. For $k<s$ we have
+$W_k(1)=0$, and the coefficients of $W_{k+1}=W_k/(1-X)$ are the partial
+sums of the coefficients of $W_k$, omitting the final one, which is
+$W_k(1)=0$. Consider first $U=W_1$. Adjoin a zero before and after its
+coefficient list. The resulting path starts and ends at zero, its
+increments are the $w_i$, and so its total variation is $\sum_i|w_i|=2r$.
+The integer entries $u_i$ of $U$ fall into $V^-(U)+1$ maximal blocks of
+constant sign, ignoring zeros, and each block contains an entry of
+absolute value at least one. The path must climb from zero to the first
+block, move by at least two between consecutive blocks, and return to zero
+from the last block, so $2r\ge2V^-(U)+2$. Hence $V^-(W_1)\le r-1$.
+Applying Lemma~\ref{lem:signs}(1) to $W_1,\ldots,W_{s-1}$ gives
+$V^-(Q)\le r-1-(s-1)=r-s$.
+
+\emph{The middle inequality.} By~\eqref{eq:gen} with $c=b$,
+\[
+ \sum_{j=0}^DE_jz^j=(1+z)^DQ\bigl((1+z)^{-1}\bigr)=F(1+z),
+ \qquad F(t)=t^DQ(1/t),
+\]
+and $F$ is a polynomial because $\deg Q=L-s\le N-b-s=D$. Here
+$E_0=F(1)=Q(1)\ne0$, and the coefficient $E_D$ of $z^D$ is the
+coefficient of $t^D$ in $F$, which is $Q(0)=w_0\ne0$. The coefficient
+list of $F(t)$, read upwards, is that of $Q$ read downwards and padded with
+zeros, so $V^-(F)=V^-(Q)$.
+
+For small $\epsilon>0$ consider $E^\epsilon$, the coefficient list of
+$F(1-\epsilon+z)$, so $E^\epsilon_i=F^{(i)}(1-\epsilon)/i!$ and
+$E_i=F^{(i)}(1)/i!$. If $E_i\ne0$ then $E^\epsilon_i$ has the sign of
+$E_i$. If $E_i=0$, let $k>i$ be least with $E_k\ne0$; it exists since
+$E_D\ne0$. Taylor expansion of $F^{(i)}$ at one gives
+$E^\epsilon_i=\binom kiE_k(-\epsilon)^{k-i}+O(\epsilon^{k-i+1})$, so
+$E^\epsilon_i$ has sign $(-1)^{k-i}\operatorname{sgn}E_k$. Now take a
+maximal run of zeros $E_{j+1}=\cdots=E_{k-1}=0$ between nonzero $E_j$
+and $E_k$. Any choice of signs for the run gives at most $k-j$ changes
+from $E_j$ to $E_k$, with parity fixed by the signs of $E_j$ and $E_k$.
+The alternating choice made by $E^\epsilon$ gives $k-j-1$ changes from
+position $j+1$ to position $k$, and one more between $j$ and $j+1$
+exactly when parity requires it, hence the maximum. Since $E_0$ and $E_D$ are nonzero, every zero of $E$ lies in
+such a run. Therefore $V^+(E)=V^-(E^\epsilon)$. By
+Lemma~\ref{lem:signs}(2) with $h=1-\epsilon$, $V^-(E^\epsilon)\le V^-(F)$.
+
+\emph{The first inequality.} The map $X=(1+z)^{-1}$ carries $z\in(0,\infty)$
+bijectively onto $X\in(0,1)$. By~\eqref{eq:gen}, $\sum_jE_jz^j$ equals
+$(1+z)^DQ((1+z)^{-1})$, and $(1+z)^D$ does not vanish there, so its
+positive roots correspond to the roots of $Q$ in $(0,1)$ with the same
+multiplicities. Descartes' rule of signs gives
+$Z_{(0,1)}(Q)\le V^-(E)$. Trivially $V^-(E)\le V^+(E)$.
+
+If $r=s$ then $V^+(E)=0$. A zero $E_j$ with $0<j<D$ could be given the
+sign opposite to $E_{j-1}$ or $E_{j+1}$, so $E$ has no zeros and constant
+sign.
+\end{proof}
+
+\begin{corollary}[Identification from selected sizes]\label{cor:sizes}
+In the setting of Theorem~\ref{thm:sign}, $R_m(A)=R_m(B)$ for at most
+$r-2$ sizes $m$ with $2\le m\le N-b$. In particular any $r-1$ distinct
+sizes in this interval distinguish the pair.
+
+Now suppose that only $N$, $S$ and the numbers $f_i$ for $1\le i<c$ are
+known, for some $c\ge1$. Put $B_0=\sum_{i<c}if_i$ and
+$R=S-\sum_{i<c}f_i$, the number of species of abundance at least $c$.
+If $R\ge2$, the expectations at any sizes $2\le m_1<\cdots<m_{R-1}$ with
+\[
+        m_i\le N-\left\lfloor\frac{N-B_0}{i+1}\right\rfloor+1
+        \qquad(1\le i<R)
+\]
+determine the profile among all profiles with these data.
+\end{corollary}
+\begin{proof}
+The sizes $2,\ldots,s-1$ are $s-2$ agreements. The agreements at sizes
+$s<m<N-b$ are the zeros $E_j$ with $0<j<D$. Every such zero lies in a
+maximal run of zeros between two nonzero entries, and a run of $h$ zeros
+can be assigned alternating signs so that it contributes at least $h$
+changes. Hence there are at most $V^+(E)\le r-s$ of them, while $E_0$ and
+$E_D$ are nonzero. In total there are at most $r-2$ agreements.
+
+For the second part let $A\ne B$ be two profiles with the given data. The
+species of abundance less than $c$ are common, so after cancellation each
+side has $r\le R$ entries, all at least $c$, and $r\ge2$ because two
+single entries of equal mass coincide. Let $b$ be the least uncancelled
+abundance. It occurs on one side only, so every uncancelled entry on the
+other side is at least $b+1$. These entries are part of the species of
+abundance at least $c$, whose total is $N-B_0$, so $r(b+1)\le N-B_0$ and
+$b\le\lfloor(N-B_0)/r\rfloor-1$. With $i=r-1$ the hypothesis gives
+$m_{r-1}\le N-\lfloor(N-B_0)/r\rfloor+1\le N-b$. Thus
+$m_1,\ldots,m_{r-1}$ are $r-1$ distinct sizes in $[2,N-b]$, and by the
+first part one of them distinguishes $A$ from $B$.
+\end{proof}
+
+If $R\le1$, the mass $N-B_0$ already fixes the residual list. For
+$R\ge2$ the initial segment $m_i=i+1$ satisfies the hypothesis, since
+$\lfloor(N-B_0)/(i+1)\rfloor\le N-i$; it also works directly, because
+equal $R_2,\ldots,R_R$ give equal $D_0,\ldots,D_R$ on the residual lists
+and hence, by Newton's identities, equal residual lists of length $R$.
+The corollary allows omissions within this segment. Conversely, the
+$R-2$ sizes $2,\ldots,R-1$ fail at some populations whenever an ideal
+Prouhet--Tarry--Escott pair of length $R$ exists. Translate the pair
+above the initial histogram and restore that histogram on both sides.
+We make no assumption that such pairs exist at every length.
+
+\subsection{Realizing and locating reversals}
+
+The inequality involving $V^-(Q)$ can be sharp at every order and with
+any prescribed number of reversals. Choose
+\[
+ W=(1-X)^s\prod_{i=1}^k(u_i-v_iX),\qquad 0<u_i<v_i
+\]
+with integral $u_i,v_i$. Then $w_0=\prod_iu_i\ne0$. The quotient
+$Q=\prod_i(u_i-v_iX)$ has degree $k$, so $V^-(Q)\le k$, and it has the
+$k$ roots $u_i/v_i$ in $(0,1)$. Theorem~\ref{thm:sign} gives
+$k\le V^-(E)\le V^+(E)\le V^-(Q)\le k$, for every realization of $W$ by
+two profiles and after any extension by common species. In particular
+these are genuine changes of order even when ties are deleted.
+
+For a small example with the full bound $r-s=1$, take excess lists
+$(0,3,5,9)$ and $(1,1,7,8)$. They have the same first two power sums
+(17 and 115) but different third power sums, so $s=3$ and $r=4$. Here
+$Q(1)=-\sum_iw_i\binom i3=-4$ and $Q(0)=w_0=1$, so $Q$ has a root in
+$(0,1)$, and $V^-(Q)\le r-s=1$. The sign of $R_m(B)-R_m(A)$ therefore
+reverses exactly once on $s\le m\le N-b$, from negative to positive. With
+one singleton and one doubleton added on each side the population is 32.
+
+A tie at a specified rational fraction of the interval is also possible.
+For $k=1$ we have $F(t)=u_1t^D-v_1t^{D-1}$, so
+\[
+       E_j=u_1\binom Dj-v_1\binom{D-1}j=\binom Dj\bigl(u_1-v_1(1-j/D)\bigr).
+\]
+This vanishes exactly at $j/D=1-u_1/v_1$, which is an integer $j$ whenever
+$v_1$ divides $D=N-b-s$. Adjoining common singleton species raises $N$,
+and hence $D$, one unit at a time without changing $W$ or $b$.
+
+\plate{\headnote{A crossing with an exact tie}
+For $W=(1-X)^3(1-2X)$, use one common doubleton and two common
+singletons. The residual species have abundances $3+i$ with multiplicity
+given by the coefficients: $A$ has one species of size 3, nine of size 5
+and two of size 7, and $B$ has five of size 4 and seven of size 6. There
+are 66 individuals in each list, $b=3$ and $D=60$. The sign of
+$R_m(B)-R_m(A)$ at sizes $3$ through $63$ is the sign of $m-33$.
+\par\smallskip
+\centering
+\setlength{\unitlength}{.00242\linewidth}
+\begin{picture}(380,42)
+\color{Rust}\linethickness{2.5pt}\put(10,23){\line(1,0){174}}
+\color{Sea}\put(196,23){\line(1,0){174}}
+\color{Ink}\linethickness{.65pt}\put(190,23){\circle{6}}
+\put(10,5){\makebox(0,0){\small $3$}}
+\put(190,5){\makebox(0,0){\small $33$}}
+\put(370,5){\makebox(0,0){\small $63$}}
+\put(95,38){\makebox(0,0){\small $R_m(A)>R_m(B)$}}
+\put(285,38){\makebox(0,0){\small $R_m(B)>R_m(A)$}}
+\end{picture}\par}
+
+\subsection{Where the reversals occur}
+
+Keep the uncancelled lists fixed and increase $N$ by adding the same
+species to both sides. From now on use $c=b$ and $D=N-b-s$ as in
+Theorem~\ref{thm:sign}. Thus $Q(0)Q(1)\ne0$. Each larger integer $D$
+is possible, since adding a singleton increases $D$ by one.
+Write $(x)_i=x(x-1)\cdots(x-i+1)$, with $(x)_0=1$. For
+$P(X)=\sum_{i=0}^m p_iX^i$ and $D\ge m$ put
+\[
+       B_D(P;\ell)=\sum_{i=0}^m p_i\frac{(\ell)_i}{(D)_i}.
+\]
+For integer $0\le\ell\le D$ this is the Bernstein coefficient of
+index $\ell$ and degree $D$ of $P$. In our problem~\eqref{eq:gen}
+gives
+\[
+          E_{D-\ell}=\binom D\ell B_D(Q;\ell).
+\]
+We also use the polynomial in the real variable $\ell$ between
+these integer positions.
+
+\begin{theorem}[Locations under common additions]\label{prop:padding}
+For all sufficiently large $D$, both variation counts of $E$ equal
+the number of roots of $Q$ in $(0,1)$ counted with multiplicities.
+Let $\alpha$ be such a root of multiplicity $h$, and
+$\sigma=\sqrt{\alpha(1-\alpha)}$. It gives $h$ distinct simple
+real zeros of $B_D(Q;\ell)$, one at each location
+\begin{equation}\label{eq:locations}
+      \ell=\alpha D+\sigma\sqrt D\,\xi + c_\xi +O(D^{-1/2}),
+      \qquad \mathrm{He}_h(\xi)=0 ,
+\end{equation}
+where $\mathrm{He}_h$ is the probabilists' Hermite polynomial.
+For $h=1$ the error improves to $O(D^{-1})$. The sample size
+corresponding to $\ell$ is $N-b-\ell$. A zero at an integer is a tie,
+and otherwise the reversal occurs between the adjacent integers.
+\end{theorem}
+
+\begin{proof}
+The limit from Krawtchouk to Hermite polynomials is classical
+\cite{kraw,minab}. We give the calculation for the required linear
+combination. For $0\le m\le D$,
+\begin{equation}\label{eq:kraw}
+   \binom Dm B_D((X-\alpha)^m;\ell)
+     =[z^m](1+(1-\alpha)z)^\ell(1-\alpha z)^{D-\ell}.
+\end{equation}
+To verify it, factor out $(1-\alpha z)^D$ and expand the remaining
+power of $1+z/(1-\alpha z)$. Put $\ell=\alpha D+\sigma\sqrt D\,v$
+and $z=t/(\sigma\sqrt D)$. The logarithm of the product is
+\[
+  vt-\frac{t^2}2+
+    \frac{1-2\alpha}{\sigma\sqrt D}
+       \left(\frac{t^3}3-\frac{vt^2}2\right)+O(D^{-1})
+\]
+coefficientwise to every fixed degree in $t$, uniformly for bounded
+$v$. Write $H_m(v)=\mathrm{He}_m(v)$, defined by
+$\exp(vt-t^2/2)=\sum_m H_m(v)t^m/m!$. If
+$Q(X)=\sum_{m\ge h} q_m'(X-\alpha)^m$, the preceding formula gives
+\[
+  \frac{B_D(Q;\ell)}{q_h'(\sigma/\sqrt D)^h}
+     =H_h(v)+D^{-1/2} A(v)+O(D^{-1}),
+\]
+where
+\begin{align*}
+ A(v)={}&\frac{1-2\alpha}{\sigma}
+       h!\,[t^h]\left(\frac{t^3}3-\frac{vt^2}2\right)
+                  \exp(vt-t^2/2)\\
+       &+\sigma\frac{q_{h+1}'}{q_h'}H_{h+1}(v).
+\end{align*}
+The zeros of $H_h$ are real and simple, for instance by inductive
+interlacing in $H_{j+1}=vH_j-jH_{j-1}$ starting with $1,v$.
+Near each zero $\xi$ the sign changes and the derivative is nonzero,
+so Taylor expansion gives~\eqref{eq:locations} with
+$c_\xi=-\sigma A(\xi)/H_h'(\xi)$. The expansion above holds for
+derivatives in $v$ as well, since its polynomial degree is bounded.
+
+For completeness $B_D(Q;Dx)$ tends coefficientwise to $Q(x)$.
+It has no other zeros in $[0,1]$ away from small root neighborhoods.
+Inside each neighborhood the $h$th derivative has a strict constant
+sign for large $D$, so Rolle's theorem allows at most the $h$ zeros
+already found. For a simple root the equation in $x$ is analytic
+in $D^{-1}$ near zero, and the implicit function theorem gives
+$x=\alpha+c_0/D+O(D^{-2})$. This proves the sharper error. The
+zeros in $\ell$ are eventually separated by more than two, and all
+lie away from the endpoints. Each then contributes one change under
+either convention, including a zero between opposite signs.
+\end{proof}
+
+\subsection{How often a reversal lands on an integer}
+
+An informative tie means equality at a size in $s,\ldots,N-b$.
+The same crossing can miss every integer, meet integers on a regular
+schedule or do so on a sparse set.
+
+\begin{theorem}[Arithmetic of ties]\label{thm:ties}
+Fix the uncancelled lists as above. There is a positive density of
+population sizes with an informative tie if and only if
+\begin{equation}\label{eq:line}
+      Q(X)=(X-a)P\big(X^p(1-X)^{q-p}\big),\quad
+      a=p/q,\quad 0<p<q,\quad \gcd(p,q)=1 ,
+\end{equation}
+for a polynomial $P$ with $P(0)\ne0$. Such an $a$ is unique.
+In that case $\ell=aD$ is a tie exactly when $q\mid D$, giving
+density $1/q$. Apart from this line, or if it is absent, there are
+$O(\sqrt X)$ informative ties in all frames $D\le X$, counted with
+their sample sizes. For $Q$ with only simple interior roots the
+bound is $O(\log(2X))$. Both orders of magnitude occur.
+\end{theorem}
+
+\begin{proof}
+Write $m=\deg Q$ and $Q=\sum q_i X^i$. Clearing denominators gives
+the bivariate polynomial of total degree $m$
+\[
+  G(D,\ell)=(D)_m B_D(Q;\ell)
+       =\sum_{i=0}^m q_i (\ell)_i(D-i)_{m-i}.
+\]
+It is nonzero by its coefficient of $\ell^m$. A line on which
+$G$ vanishes identically and which contains infinitely many integral
+points $0\le\ell\le D$ has the form $\ell=aD+c$ with $a,c$ rational.
+Comparing leading terms gives $Q(a)=0$, hence $0<a<1$.
+Conversely, we determine all lines of this form.
+
+For a nonzero constant $Q$ there is no such line. For $m\ge1$,
+substitute $D=m-1$ in the \emph{polynomial identity}
+$G(D,aD+c)=0$. All terms but the last vanish, so
+$u=a(m-1)+c$ is one of $0,\ldots,m-1$. Set $v=m-1-u$.
+The polynomial $X^u(1-X)^v(X-a)$ has degree $m$ and vanishes
+under the same substitution in $B_D$, as follows from
+\[
+ B_D(X^u(1-X)^v(X-a);\ell)=
+    \frac{(\ell)_u(D-\ell)_v}{(D)_{u+v}}
+    \left(\frac{\ell-u}{D-u-v}-a\right).
+\]
+This follows by expanding the binomials, or by choosing $u$ successes
+and $v$ failures in ordered sampling without replacement. The identity
+holds for real $\ell$ by polynomial interpolation.
+Subtract a multiple to cancel the leading term of $Q$ and repeat.
+The rational identity for $B_D$ is preserved at every step.
+
+We have expressed $Q$ as a sum of terms proportional to
+$X^u(1-X)^v(X-a)$ with $u-a(u+v)=c$. If $a=p/q$ in lowest terms,
+the exponent pairs differ by multiples of $(p,q-p)$. The smallest
+pair is therefore componentwise smallest. It must equal $(0,0)$
+since $Q(0)Q(1)\ne0$. Thus $c=0$ and we obtain~\eqref{eq:line}.
+The same identity proves sufficiency for every $D\ge m$.
+The endpoint ratio $Q(1)/Q(0)=-(1-a)/a$ fixes $a$ uniquely.
+
+There are only finitely many line factors of $G$, and those with
+finitely many relevant points contribute $O(1)$ in total. To count
+the remaining integral points, consider any single branch from
+Theorem~\ref{prop:padding} for $Y\le D\le 2Y$. A tie on this
+branch is an integral point $(D,\ell)$ on the curve of its zeros.
+By~\eqref{eq:locations} that curve is
+$\ell=f(D)+O(Y^{-1/2})$ with $f(D)=aD+b\sqrt D+c$, where
+$a=\alpha$, $b=\sigma\xi$ and $c=c_\xi$.
+
+Cut $[Y,2Y]$ into $O(\sqrt Y/\epsilon)$ intervals of length
+$\epsilon\sqrt Y$. On an interval with left endpoint $D_0$,
+Taylor's inequality for the square root gives
+\[
+ \Bigl|\sqrt D-\sqrt{D_0}-\frac{D-D_0}{2\sqrt{D_0}}\Bigr|
+   \le\frac{(D-D_0)^2}{8D_0^{3/2}}\le\frac{\epsilon^2}{8\sqrt Y}.
+\]
+So all points of the branch over this interval lie within
+$C(1+\epsilon^2)/\sqrt Y$ vertically of the tangent line to $f$ at
+$D_0$. They lie in a parallelogram of width $\epsilon\sqrt Y$ and
+height $2C(1+\epsilon^2)/\sqrt Y$, of area
+$2C\epsilon(1+\epsilon^2)$. Choose a fixed $\epsilon>0$ making this
+area less than $1/2$. A nondegenerate integral triangle has area at
+least $1/2$, so any three integral points in the parallelogram are
+collinear, and all of them lie on one line. If that line is not a
+line factor of $G$, then $G$ restricted to it is a nonzero
+polynomial of degree at most $m$, and the interval contributes at
+most $m$ ties. Summing over the intervals gives $O(\sqrt Y)$ ties
+for $Y\le D\le2Y$, and summing over dyadic ranges $Y=2^k\le X$
+gives $O(\sqrt X)$.
+
+For a simple root the location is
+$\ell=aD+c_0+O(Y^{-1})$ by the sharper error in
+Theorem~\ref{prop:padding}. Intervals of length $\epsilon Y$ then
+give parallelograms of area $2C\epsilon$, so $O(1/\epsilon)$
+intervals contribute $O(1)$ ties for each dyadic range, and
+$O(\log(2X))$ in total. There are finitely many branches.
+\end{proof}
+
+\begin{example}[Squares and a Pell equation]
+Take $Q=(1-2X)^2$. Then
+\[
+         (D)_2 B_D(Q;\ell)=(D-2\ell)^2-D .
+\]
+Exactly the square values of $D$ give ties, two per square for $D>1$.
+For $Q=1-2X^2$ the condition is
+$(2D-1)^2-2(2\ell-1)^2=-1$. The coefficients of
+$(1+\sqrt2)^{2j+1}$ give positive odd values of $2D-1$ and $2\ell-1$.
+They grow geometrically and give at least a constant times $\log X$
+ties through $X$. In both examples take $W=(1-X)^sQ$ at any $s\ge2$
+and restore the baseline and the two rare species. This realizes every
+sufficiently large frame by common additions.
+\end{example}
+
+\section{Prescribing the number of reversals}\label{sec:sharp}
+
+The upper bound in Theorem~\ref{thm:sign} counts the species that survive
+cancellation. Even if all their abundances are distinct and the first
+difference is prescribed, one can realize the full range of counts in
+the following regimes.
+
+\begin{theorem}[Every reversal count]\label{thm:sharp}
+Let $r\ge s\ge2$ and $0\le k\le r-s$ be integers. Suppose either
+\[
+             s\le4 \qquad\text{or}\qquad r>\frac{s(s-1)}2 .
+\]
+There are two profiles, each with one singleton, one doubleton and $r$
+other species, such that all $2r$ other abundances are distinct, the first
+difference occurs at $s$ and
+\[
+                         V^-(E)=V^+(E)=k .
+\]
+The count persists after adjoining any common species. For $s\ge5$
+in the stated range there are
+$\gg_{s,r} X^{2r-s(s-1)/2}$ such unordered pairs with all abundances
+at most $X$, for every sufficiently large $X$.
+\end{theorem}
+
+For $r=s$ the demand that all residual abundances be distinct would
+in particular require an ideal equal-powers solution. Our general
+construction leaves a range of lengths uncovered for $s\ge5$.
+
+\subsection{A criterion using intervals}
+
+Take $r$ disjoint intervals $[a_i,b_i]$ with rational nonnegative
+endpoints and positive gaps between them, ordered from left to right.
+Choose signs $\epsilon_i$ and let $f$ take value $\epsilon_i$ on
+each interval and zero elsewhere. Suppose that
+\begin{enumerate}
+\item the signs have $s-1+k$ changes,
+\item $\int x^j f(x)\,dx=0$ for $0\le j\le s-2$, and
+\item the Laplace transform $F(t)=\int f(x)e^{-tx}\,dx$ alternates
+in sign at $k+1$ distinct increasing positive arguments.
+\end{enumerate}
+For a common denominator $D$ set
+\[
+        W(X)=\sum_{i=1}^r\epsilon_i(X^{Da_i}-X^{Db_i}).
+\]
+Since $W(e^{-t/D})=tF(t)$, the order at one is at least $s$ and
+there are at least $k$ distinct roots in $(0,1)$. The coefficients of
+$W/(1-X)$ are constant on the integer intervals
+$Da_i,\ldots,Db_i-1$ and zero elsewhere, with exactly $s-1+k$
+sign changes. Descartes' rule applied to \emph{this quotient}
+forces order exactly $s$ for $W$ and exactly $k$ simple interior roots.
+Dividing by $1-X$ a further $s-1$ times reduces the variation by at
+least $s-1$. Thus both ends of~\eqref{eq:variation} equal $k$.
+If $Da_1>0$, remove the factor $X^{Da_1}$ and absorb its exponent
+into the baseline. This leaves all the variation and root counts intact.
+Make each exponent an abundance by adding three and restore one singleton
+and one doubleton. The $2r$ endpoints are distinct, and the
+argument is independent of every common addition.
+
+\subsection{An elementary construction through order four}
+
+First take $r-s-k+1$ positively signed disjoint rational intervals in
+$[0,1]$. At any chosen $t_0>0$ their transform is positive.
+Inductively, suppose the signs are $+,-,\ldots,(-1)^{j-1}$ at
+$t_0>t_1>\cdots>t_{j-1}>0$. Start the next interval, of sign
+$(-1)^j$, at a rational $A$ so far to the right that
+$e^{-t_iA}/t_i<|F(t_i)|$ at all the current arguments. This preserves
+all these signs whatever the length, since the bound covers the entire
+remaining half-line. Give this interval a rational length greater than
+the sum of all previous lengths. The transform at zero now has sign
+$(-1)^j$, so by continuity there is a smaller $t_j>0$ with this sign.
+Stop after $j=k$, omitting the induction if $k=0$.
+
+Write $g=(-1)^k f$ at this stage, so its last interval is positive.
+Let $M=\int g>0$, $\mu=M^{-1}\int xg(x)\,dx$ and
+$V=M^{-1}\int(x-\mu)^2g(x)\,dx$. These numbers are rational.
+Add $s-1$ more intervals to $g$, with signs starting negative and
+alternating. For sufficiently large rational $T$, use the following
+lengths and centers relative to $\mu$, where $a=T-(V-M^2/12)/(6T)$.
+\[
+\begin{array}{c|c|c}
+ s & \text{lengths} & \text{relative centers}\\ \hline
+ 2 & M & T\\
+ 3 & 2M,\ M & T,\ 2T\\
+ 4 & 3M,\ 3M,\ M & a,\ a+T,\ 3T
+\end{array}
+\]
+All the new intervals are far to the right and separated, so the
+chosen transform signs survive after undoing the overall sign.
+Total mass cancels in every row, and the required first moments
+cancel directly. In the last row an interval of length $u$ and
+relative center $y$ contributes $u(y^2+u^2/12)$ to the second
+central moment before application of its sign. After division by $M$,
+the moment to be cancelled is
+\[
+      3a^2-3(a+T)^2+(3T)^2+M^2/12
+          =6T(T-a)+M^2/12=V .
+\]
+The completed sign sequence has $k+s-1$ changes. This proves the
+first case of Theorem~\ref{thm:sharp} by the interval criterion.
+
+For a concrete order-four example take excess lists
+\[
+       A_0=(0,8,17,31,34),\qquad B_0=(2,4,23,25,36).
+\]
+Their first three power sums are $90$, $2470$ and $74520$ on each
+side, and their fourth sums differ by $-2880$ in the order $A_0-B_0$.
+Hence the first gap is $-120$ and the last nonzero gap is $1$.
+After shifting by three and adding a singleton and a doubleton the
+population is $108$. There is exactly one reversal.
+
+\subsection{A real configuration at every order}
+
+Now allow real interval endpoints. Put $p=s-1$. Choose distinct
+$\lambda_1,\ldots,\lambda_k\in(0,1)$ and a small $\delta>0$. Form
+\[
+ H(X)=(1-X)^p\left(\prod_{i=1}^k(\lambda_i-X)\right)
+                     (1+\delta X)^{r-s-k}
+       =\sum_{i=0}^{r-1}c_iX^i .
+\]
+Before this last multiplication all coefficients alternate. For
+sufficiently small $\delta$ they keep their signs, and every additional
+coefficient has the sign of the old leading coefficient, by taking
+its lowest power of $\delta$. Thus every $c_i$ is nonzero and there
+are $p+k$ sign changes.
+
+Place intervals at centers $y_i=i+1$ with signed lengths $u_i$.
+A negative length denotes a negatively signed interval of the
+corresponding absolute length. The moment equations are
+\[
+   \Psi_j(u)=\sum_{i=0}^{r-1}
+          \int_{y_i-u_i/2}^{y_i+u_i/2}x^j\,dx=0,
+                     \qquad 0\le j<p .
+\]
+At zero the Jacobian has entries $y_i^j$ and rank $p$. Its kernel
+contains $c$ because $H$ vanishes to order $p$ at one. The implicit
+function theorem, solving for any $p$ lengths and varying the rest
+linearly, gives solutions $u_i=\tau c_i+O(\tau^2)$ as $\tau$ tends to
+zero through positive values. The intervals become disjoint and have
+the required signs. At each fixed $t>0$,
+\[
+             \tau^{-1}F(t)\longrightarrow e^{-t}H(e^{-t}).
+\]
+The limit has $k$ simple positive zeros in $t$. Choose $k+1$ test
+arguments on the intervening sign intervals, including the two outer
+intervals. All the strict conditions persist for small positive $\tau$
+and throughout a neighborhood of the resulting endpoints. A common
+positive rescaling places them strictly inside $(0,1)$, with test
+arguments rescaled inversely.
+
+\subsection{Passing to integer abundances}
+
+The moment equations in the endpoints are precisely the equal-power
+equations through degree $p$. We give the localization argument since
+a count of solutions without control of the endpoint order would
+not guarantee the prescribed crossings.
+
+\begin{lemma}[Equal powers in a small box]\label{lem:box}
+Write $K=p(p+1)/2$, with $p\ge4$ and $r>K$. Give $2r$ coordinates
+signs $\sigma_i$, with $r$ of each sign, and set
+\[
+    \Phi(x)=\left(\sum_i \sigma_i x_i^j\right)_{1\le j\le p}.
+\]
+Let $x^*\in(0,1)^{2r}$ have distinct coordinates and
+$\Phi(x^*)=0$. For any open box around $x^*$ there are
+$\gg X^{2r-K}$ integer solutions $\Phi(n)=0$ with $n/X$ in the
+box, for every sufficiently large integer $X$. The implied constant
+may depend on the box and the fixed parameters.
+\end{lemma}
+
+\begin{proof}
+Choose smooth weights $0\le w_i\le1$ supported in very small intervals
+about $x_i^*$ and positive there, with product supported in the box.
+Put $e(t)=\exp(2\pi i t)$ and define
+\[
+   S_i(\alpha)=\sum_{n=1}^X w_i(n/X)
+        e\left(\sum_{j=1}^p\alpha_j n^j\right).
+\]
+The weighted count is the integral of $\prod_i S_i(\sigma_i\alpha)$
+over the $p$-torus. By orthogonality, dropping the weights in each
+even moment only increases it. Thus the critical Vinogradov mean
+value theorem \cite[Theorem~1.1]{bdg} gives
+$\int |S_i|^{2K}\ll_\epsilon X^{K+\epsilon}$.
+
+Take $Q=X^\eta$ with $\eta>0$ sufficiently small. Around every reduced
+rational vector $a/q$ with $q\le Q$, take the box
+$|\alpha_j-a_j/q|\le QX^{-j}$ modulo one. Reduced means that the
+numerators and denominator together have greatest common divisor one,
+so each rational vector has one such representation. These boxes are
+disjoint for $2Q^3<X$. Indeed, two distinct reduced vectors $a/q$ and
+$a'/q'$ differ in some coordinate $j$ by at least
+$1/(qq')\ge Q^{-2}$ modulo one, and $Q^{-2}>2QX^{-1}\ge2QX^{-j}$. Off their union we have
+$|S_i|\ll X^{1-\gamma}$ for some $\gamma>0$. Indeed, a larger
+sum gives by summation by parts an unweighted initial sum of length
+$Y\gg X^{1-\gamma}$ and absolute value $\gg X^{1-\gamma}$.
+The quantitative Weyl lemma \cite[Proposition~4.3]{gt} gives a common
+denominator $q\ll X^{O_p(\gamma)}$ with
+$\|q\alpha_j\|_{\mathbb R/\mathbb Z}\ll X^{O_p(\gamma)}Y^{-j}$.
+Here the test function is $e(t)$, and multiplying the denominator by
+$p!$ converts the lemma's binomial basis to powers. Taking $\gamma$
+small enough puts $\alpha$ in a listed box. Off the boxes, bound
+$2r-2K$ of the factors by their supremum $O(X^{1-\gamma})$, and
+apply H\"older's inequality to the remaining $2K$ factors:
+\[
+ \int\prod_{i\le 2K}|S_i|
+   \le\prod_{i\le 2K}\Bigl(\int|S_i|^{2K}\Bigr)^{1/(2K)}
+   \ll_\epsilon X^{K+\epsilon}.
+\]
+The contribution off the boxes is therefore
+$O_\epsilon(X^{2r-K-(2r-2K)\gamma+\epsilon})$. This is
+$o(X^{2r-K})$ once $\epsilon<(2r-2K)\gamma$. Here the
+hypothesis $r>K$ is needed.
+
+In a box write $\alpha_j=a_j/q+\beta_j X^{-j}$. Splitting into
+residue classes and estimating the Riemann sums gives
+\[
+ S_i(\alpha)=X\,T(q,a)\,I_i(\beta)+O(Q^2),
+ \quad T(q,a)=\frac1q\sum_{u=1}^q e\left(\sum_j a_j u^j/q\right),
+\]
+where $I_i(\beta)=\int w_i(x)e(\sum_j\beta_j x^j)\,dx$.
+Indeed, the total variation of the smooth integrand is $O(1+Q)$
+in each of at most $Q$ residue classes. Each factor satisfies
+$|S_i|\le X$, so replacing the $2r$ factors by their main terms
+changes the product by $O(X^{2r-1}Q^2)$. There are $O(Q^{p+1})$
+boxes, each of volume $(2Q)^pX^{-K}$, since
+$\sum_j j=K$. The combined error in the integral is therefore
+$O(X^{2r-1-K} Q^{2p+3})$. Choose $\eta<1/(2p+3)$, so that this
+error is $o(X^{2r-K})$. The main contribution is
+\[
+ X^{2r-K}
+ \left(\sum_{q\le Q}\ \sum_{a\ {\rm reduced}}|T(q,a)|^{2r}\right)
+ \int_{[-Q,Q]^p}\prod_i I_i(\sigma_i\beta)\,d\beta .
+\]
+Since $r$ signs are positive and $r$ negative, and
+$T(q,-a)=\overline{T(q,a)}$, the product of the $2r$ factors
+$T(q,\sigma_ia)$ is $|T(q,a)|^{2r}\ge0$. So every term of the
+parenthesis is nonnegative, and the parenthesis is at least one
+from $q=1$. The integral converges to
+a strictly positive number. In fact, the Jacobian of $\Phi$ has rank
+$p$ by the Vandermonde determinant. By shrinking the supports we may
+use $\Phi$ and the remaining $2r-p$ coordinates as smooth coordinates
+throughout their product. Integrating the transformed weight with its
+absolute Jacobian factor over those remaining coordinates gives a
+smooth compactly supported density positive at zero. Its Fourier
+transform, with positive exponential convention, is the displayed
+integrand. Fourier inversion proves the claim. This establishes the
+lower bound without requiring an estimate of the sum over $q$.
+\end{proof}
+
+Take opposite signs at the two endpoints of each interval, according
+to the criterion. Apply the lemma in a box sufficiently small to
+preserve the ordering of all endpoints and every tested sign of $F$.
+Each solution gives rational endpoints with denominator $X$.
+Their integer numerators are distinct and determine the lists
+unambiguously because the coordinate boxes are disjoint.
+Use $X-3$ as the scale when the final abundances must be at most $X$.
+This completes Theorem~\ref{thm:sharp}.
+
+\section{Finite proof of the first populations}\label{sec:finite}
+
+The minima and uniqueness in Table~\ref{tab:first} use exhaustive
+computation. Here and only here the proof relies on it.
+Write $C_s(c)$ for the minimum of $cr+d$ over nonzero signed histograms
+of order \emph{at least} $s$ at one, with $w_0\ne0$.
+
+\begin{lemma}\label{lem:mincost}
+$M_s=3+C_s(3)$. Every admissible pair at population $M_s$ consists of two
+profiles with $f_1=f_2=1$ and no common species of size at least three,
+whose residual lists are given by a polynomial $W$ of cost $C_s(3)$ with
+$w_0\ne0$. In particular, if every such $W$ has order exactly $s$, then
+$N_s=M_s$.
+\end{lemma}
+
+\begin{proof}
+In an admissible pair the species of sizes one and two are common, so we
+may take $c=3$ in Lemma~\ref{lem:reduction}. The uncancelled species
+define a nonzero $W$ of order at least $s$, and their mass on either side
+is its cost. Hence $N\ge f_1+2f_2+K+\mathrm{cost}(W)\ge3+\mathrm{cost}(W)$,
+where $K$ is the mass of the common species of size at least three. If
+$w_0=0$, the shift $W\mapsto X^{-e}W$ of Section~\ref{sec:red} gives a
+polynomial of the same order, nonzero constant term and strictly smaller
+cost. So $\mathrm{cost}(W)\ge C_s(3)$, with equality only if $w_0\ne0$,
+and $M_s\ge3+C_s(3)$. Conversely, a minimizer $W$ with one singleton and
+one doubleton added to each side is an admissible pair at population
+$3+C_s(3)$, by Lemma~\ref{lem:reduction}. Equality $N=M_s$ forces
+$f_1=f_2=1$, $K=0$ and $\mathrm{cost}(W)=C_s(3)$. If all such $W$ have
+order exactly $s$, the pairs at population $M_s$ differ at $R_s$, so
+$N_s\le M_s\le N_s$.
+\end{proof}
+
+There is no search over unknown common species.
+
+\subsection{Bounding every unassigned coefficient}
+
+Fix an upper bound $C$ on $cr+d$. Every nonzero index $i$ costs at
+least $i+c$ on one side, so the degree $L$ lies in $[s,C-c]$. Fix $L$
+and take $w_L>0$ temporarily, which chooses one of the two orientations.
+Assign coefficients in decreasing order. Suppose those above $m$ have
+already been fixed and let $U=2C-\sum_{i>m}|w_i|(i+c)$. For any
+polynomial $P$ of degree less than $s$ satisfying
+\[
+             |P(i)|\le u(i+c)\quad(0\le i<m),\qquad u>0,
+\]
+an admissible next coefficient $a=w_m$ must satisfy
+\begin{equation}\label{eq:test}
+   |T+aH|+|a|u(m+c)\le uU,\qquad
+   T=\sum_{i>m}w_iP(i),\quad H=P(m).
+\end{equation}
+Indeed $\sum_iw_iP(i)=0$ by Lemma~\ref{lem:reduction}, so
+$T+aH=-\sum_{i<m}w_iP(i)$, whose absolute value is at most
+$u\sum_{i<m}|w_i|(i+c)$. On the other hand
+$\sum_i|w_i|(i+c)=2(cr+d)\le2C$, so
+$\sum_{i<m}|w_i|(i+c)\le U-|a|(m+c)$. This is a necessary condition, so
+a poor choice of $P$ can slow the search but cannot exclude a genuine
+solution.
+
+The first verifier, \texttt{search.py}, takes $\beta=m-1\ge2$ and forms
+\[
+ F_0=1,\quad F_1=2X-\beta,\quad
+ F_{j+1}=2(2X-\beta)F_j-\beta^2 F_{j-1}.
+\]
+By the Chebyshev recurrence $T_{j+1}(y)=2yT_j(y)-T_{j-1}(y)$ these are the
+scaled Chebyshev polynomials $F_j=\beta^jT_j((2X-\beta)/\beta)$. Use
+$P=X\beta F_{j-1}+cF_j$ and $u=\beta^j$ for $2\le j\le s-1$; then
+$\deg P=j<s$. For $0\le i\le\beta$ the argument $(2i-\beta)/\beta$
+lies in $[-1,1]$, where $|T_j|\le1$, so
+$|P(i)|\le i\beta\cdot\beta^{j-1}+c\beta^j=u(i+c)$. At $m=\beta+1$ the
+argument is $y=(\beta+2)/\beta>1$, where $T_k(y)>1$ for $k\ge1$, so
+$H=P(m)=\beta^j(mT_{j-1}(y)+cT_j(y))>u(m+c)$ since $j-1\ge1$.
+Writing $V=u(m+c)$, \eqref{eq:test} is exactly
+\[
+   -uU-T\le (H\pm V)a\le uU-T
+\]
+for both choices of sign, because $|x|+|y|\le K$ holds if and only if
+$\pm x\pm y\le K$ for all four sign choices. Both $H+V$ and $H-V$ are
+positive, so integer division gives a closed interval of candidates. Intersect it with the
+remaining mass budget on each side. By Descartes' rule $V^-(W)\ge s$,
+as $W$ has a root of multiplicity at least $s$ at one. A prefix
+$w_L,\ldots,w_m$ with $v$ changes can acquire at most $m$ more from the
+$m$ remaining coefficients, so $v+m<s$ rules it out. Below index $s$ no branching is necessary.
+For $j=s-1,\ldots,0$ set
+\[
+                  w_j=-\sum_{i>j}\binom ij w_i.
+\]
+These are precisely the remaining moment equations.
+
+Every candidate returned by this recursion is reoriented to $w_0>0$.
+A smaller feasible value replaces the current bound, retaining all ties
+at the new bound. The program records the actual order, including any
+overshoot. Limits on the number of visits result in an explicit
+\texttt{INCOMPLETE} status. Such a run does not prove a lower bound.
+
+\subsection{An independent interpolation test}
+
+The second verifier, \texttt{dual.py}, uses integer interpolation and
+monic division. It does not require a formula for the extreme polynomials
+on a continuous interval. On $0,\ldots,m-1$ pick $3\le t\le s$ grid points.
+Interpolate values alternating between $\pm(i+c)$, with the last sign
+positive. Clear denominators by a positive factor $u$, and check the
+required bound at \emph{every} grid point. If $c=0$, instead interpolate
+alternating unit signs at $t-1$ points of $1,\ldots,m-1$ and multiply the
+result by $X$.
+
+If the bound fails at a grid point $i$, the program replaces the
+interpolation point next to $i$ that carries the sign of $P(i)$ by $i$
+and interpolates again, in the manner of the Remez exchange. The
+soundness of the search does not depend on this exchange: before a
+polynomial $P$ is used, the program asserts $|P(i)|\le u(i+c)$ at every
+grid point $0\le i<m$ and $H=P(m)>u(m+c)$. In all runs reported here the
+exchange terminated. Given such $P$, the function
+$a\mapsto|T+aH|+|a|u(m+c)$ is convex with minimum at $a=-T/H$, because
+$H>u(m+c)$. Its sublevel set in~\eqref{eq:test} is therefore an interval
+containing $-T/H$ when it is nonempty, and the program finds all integers
+in it by trying integers outwards on both sides of $-T/H$
+until~\eqref{eq:test} fails.
+
+The second verifier completes a branch as soon as the coefficients of
+degree at least $\deg G$ are fixed, for a divisor $G$ of $W$ of degree at
+least $s$ described next. Since one list contains no zero excess, its
+mass is at least $r(1+c)$, so $r\le C/(1+c)$.
+For a prime $p$ and a primitive $p$th root of unity $\zeta$, if
+$\Phi_p\nmid W$ then
+\begin{equation}\label{eq:prime}
+    p^{2s}\le\left|\prod_{h=1}^{p-1} W(\zeta^h)\right|^2
+        \le\left(\frac{2p r^2}{p-1}\right)^{p-1}.
+\end{equation}
+For the first inequality write $W=(1-X)^sQ$. Then
+$\prod_{h=1}^{p-1}(1-\zeta^h)=\Phi_p(1)=p$, and
+$\prod_{h=1}^{p-1}Q(\zeta^h)$ is the norm of the algebraic integer
+$Q(\zeta)$, a nonzero rational integer because $\Phi_p\nmid Q$. For the
+second, let $g_k=\sum_{i\equiv k\ (p)}w_i$. The positive $g_k$ add up
+to at most $r$, and so do the absolute values of the negative ones, so
+$\sum_kg_k^2\le2r^2$. By the finite Fourier identity
+$\sum_{h=0}^{p-1}|W(\zeta^h)|^2=p\sum_kg_k^2\le2pr^2$, and the term
+$h=0$ is $W(1)^2=0$. The arithmetic--geometric mean inequality applied to
+the remaining $p-1$ terms gives the bound.
+
+If the right side of~\eqref{eq:prime} with $r=\lfloor C/(1+c)\rfloor$ is
+less than $p^{2s}$, then $\Phi_p$ divides every solution. Multiply
+$(X-1)^s$ by each factor $\Phi_p$ forced in this way for $p=2,3,5,7$, and
+call the monic product $G$. Every solution is divisible by $G$. Write
+$W=W_{\mathrm{high}}+W_{\mathrm{low}}$ with $\deg W_{\mathrm{low}}<\deg G$.
+Then $W_{\mathrm{low}}\equiv-W_{\mathrm{high}}$ modulo $G$, so
+$W_{\mathrm{low}}$ is the negative of the remainder of $W_{\mathrm{high}}$
+on division by $G$, an integer polynomial since $G$ is monic. The verifier recomputes all costs and first unequal ordinary
+power sums after division. The extra factors are an acceleration only.
+
+\subsection{Using all forced factors in each inequality}
+
+A third verifier, \texttt{project.py}, also works with a monic
+divisor $G$ but uses it at every step. Put $R=\lfloor C/(1+c)\rfloor$
+and begin with $(X-1)^s$. If $2R<2^s$ then
+$|W(-1)|\le 2R$ forces $W(-1)=0$ by divisibility, so include $X+1$.
+In that case $W'(-1)$ is itself a multiple of $2^s$, by differentiating
+$(X-1)^s(X+1)$ times an integer polynomial. Hence $2C<2^s$
+forces a second factor $X+1$, since $|W'(-1)|\le2d\le2C$.
+Finally include $1+X+X^2$ if $4R^2<3^s$. Indeed at a primitive cube
+root $\zeta$ the bound $|W(\zeta)|\le2R$ then forces vanishing, as
+$|1-\zeta|=\sqrt3$ and a nonzero Eisenstein integer has modulus at
+least one. All these factors may be combined by coprimality at
+distinct roots. At $s=12$ this gives degree 16 for $(c,C)=(3,803)$
+and degree 14 for $(0,735)$.
+
+Write $g=\deg G$, $G=\sum G_iX^i$ and $L_*=C-c$.
+A proposed integer sequence $y_0,\ldots,y_{L_*}$ must satisfy
+\[
+ \begin{gathered}
+    \sum_{j=0}^g G_j y_{i+j}=0 \quad(0\le i\le L_*-g),\\
+    |y_i|\le u(i+c)\quad(0\le i<m),\qquad y_m>u(m+c)
+ \end{gathered}
+\]
+with a positive integer $u$. The first test ensures
+$\sum_i w_i y_i=0$ by writing $W$ as a linear combination of shifts
+of $G$. Thus~\eqref{eq:test} and its four linear inequalities
+apply with $P(i)$ replaced by $y_i$. This allows sequences outside
+the space of polynomials of degree less than $s$.
+
+For clarity, one way to obtain such a test is to use the coordinate
+vectors of $X^i\bmod G$ in the monomial basis. Interpolate signed
+prices at basis positions, changing the basis if a price bound fails.
+The program tries this with $G$ and with up to two factors $X-1$
+removed. It also uses the elementary choices $y_i=(i+c)F_j(i)$ for
+$1\le j\le s-2$. Every proposed test is checked on the full required
+grid, including every shifted recurrence. The choice of basis and
+the success of interpolation affect only the work needed.
+
+At a leaf the verifier adds the coordinate vectors of the assigned
+terms with their signed multiplicities. Their negative gives the
+unique low completion. It recovers the two lists and checks their
+lengths, masses and first unequal powers. The bound stays fixed, so
+this method records the costs of all feasible normalized pairs in
+the search range.
+
+\subsection{What the computations certify}
+
+Table~\ref{tab:work} counts visits to the search tree, including
+initial choices of $L$. The last column lists all minimizing lengths
+for excess alone. Each row gives a unique minimizing pair at $c=3$.
+At both costs every minimizer has order exactly $s$.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$s$&$C_s(3)$& Visits at $3$&$C_s(0)$& Visits at $0$& Lengths at $0$\\
+\midrule
+3 &15&18&6&7&3,4\\
+4 &26&40&14&24&4\\
+5 &48&167&28&64&7\\
+6 &66&175&48&141&6\\
+7 &116&1010&90&612&10\\
+8 &186&5390&150&2520&12\\
+9 &294&49056&231&11410&21\\
+10&385&95675&319&28218&22\\
+11&520&355901&442&102767&26\\
+12&803&14113126&735&7874378&42\\
+\bottomrule
+\end{tabular}
+\caption{Visits by \texttt{search.py} with the default initial bounds
+through order eleven, and by \texttt{project.py} at caps 803 and 735 for
+order twelve. The check by \texttt{dual.py} is separate.}
+\label{tab:work}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:first}]
+The search with $c=3$ covers every degree $L$, one orientation of each
+pair, every high coefficient allowed by~\eqref{eq:test} and the mass
+budget, and the unique low completion. For each $s$ in
+Table~\ref{tab:first} it finds $C_s(3)=N_s-3$ with the entries of
+Table~\ref{tab:work} and exactly one minimizer up to orientation, namely
+the product polynomial of Table~\ref{tab:first}, which has order exactly
+$s$. By Lemma~\ref{lem:mincost}, $M_s=N_s=3+C_s(3)$, and every admissible
+pair at this population consists of that polynomial with one singleton and
+one doubleton on each side, so it is unique. Lemma~\ref{lem:pure} with
+$c=3$ gives the sign pattern for $s\le m\le N_s-3$. For $m<s$ the
+expectations agree by Lemma~\ref{lem:reduction}, and for
+$m>N_s-3$ they agree because the polynomial in~\eqref{eq:gen} has
+degree at most $N_s-3$. The last sentence was proved after Lemma~\ref{lem:pure}.
+\end{proof}
+
+\subsection{Fixed residual lengths and other histograms}
+
+Now fix the residual length $R$ before cancellation: we minimize the
+excess sum over pairs of distinct excess lists of length exactly $R$ that
+agree to order $s-1$. Cancelling common entries leaves a reduced pair with
+$r\le R$. Common zero excesses do not change the excess sum and common
+positive ones increase it, so the minimum at length $R$ is the least $d$
+over reduced pairs with $r\le R$, padded by $R-r$ zeros on each side.
+Since $r\ge s$, there is no pair for $R<s$. For $s=3,4,6$
+the minima in Table~\ref{tab:work} are attainable for every $R\ge s$.
+At $s=3$ the second pair, available for $R\ge4$, has polynomial
+$(1-X)^3$. At $s=5$ the fixed-length result is
+\[
+\begin{array}{c|ccc}
+ R&5&6& R\ge7\\ \hline
+ \text{least excess}&45&30&28\\
+ \text{exponents}&(1,2,3,5,7)&(1,1,2,3,3)&(1,1,1,2,3)
+\end{array}
+\]
+with uniqueness after padding. The two constrained searches at $R=5,6$
+use 675 and 82 visits. For $R\ge7$ the excess lower bound already suffices.
+At order seven the unrestricted excess minimum has exponents
+$(1,1,2,2,3,4,5)$, and for orders eight through eleven the excess minimizers
+are precisely the displayed population minimizers. At order twelve
+the excess minimizer has exponents $(1,1,1,1,2,2,3,3,4,5,5,7)$.
+It saves two units of excess but requires twenty more species than the
+population minimizer. Restoring the baseline of three gives population
+864 instead of 806.
+
+Fix $c\ge1$ and numbers $f_i$, $1\le i<c$, of mass $B_0$. The least
+population of two distinct profiles with these $f_i$ and the same $N$,
+$S$, $R_2$, $R_3$, $R_4$ is
+\[
+           B_0+\min\{5c+45,\ 6c+30,\ 7c+28\}.
+\]
+Indeed, as in Lemma~\ref{lem:mincost}, such a pair costs at least
+$B_0+cr+d$ for a reduced polynomial of order at least five, and by the
+table $d\ge45$ if $r=5$, $d\ge30$ if $r=6$ and $d\ge28$ if $r\ge7$,
+with equality attained by the displayed products, which have order
+exactly five. The optimizer changes with the rare classes. At $c=3$ the last two
+costs are 48 and 49, respectively. Choosing the least excess alone would
+overstate the first population by one. At $c=2$ and $c=15$ the formula
+also exhibits ties between different minimizing lengths.
+
+\begin{corollary}[One or no reported rare class]\label{cor:cutoffs}
+For $3\le s\le12$, the population minimizer in Table~\ref{tab:first}
+also minimizes $cr+d$ at $c=2$, uniquely except for the second
+order-five minimizer described above. At $c=1$ it minimizes uniquely
+except at orders five and seven. At five the unique minimizer is the
+length-seven excess minimizer, and at seven both endpoint minimizers
+are optimal.
+\end{corollary}
+\begin{proof}
+The order-five formula handles its own case. At the other orders
+except seven and twelve the same pair minimizes at zero and uniquely
+at three, so the claim follows by affinity of the cost in $c$.
+
+At the two remaining orders let $(r_*,d_*)$ be the data of the
+minimizer at three. Any other pair of length at most $r_*$ costs
+strictly more for $c=1,2$ by comparison at three. Longer pairs can
+save at most two units of excess. Saving both requires the unique
+excess minimizer, which adds two species at order seven and twenty
+at order twelve. Saving only one could affect the answer only by
+tying at $c=1$ with $r=r_*+1$. The two remaining tests at $c=0$
+exclude exactly these possibilities. With $s=7$, $r\le9$ and
+$d\le91$ the verifier \texttt{dual.py} finds no pair in 412 visits.
+With $s=12$, $r\le23$ and $d\le736$ it finds none in 7,044,700 visits.
+For a length bound $r\le R$ the verifier allows at most $2R$ units
+of absolute coefficient sum and uses the same length bound in
+the norm test~\eqref{eq:prime}. These are necessary conditions
+on every completion.
+\end{proof}
+
+\paragraph{Two gaps in the attainable excesses.}
+Allow a real penalty $0\le c\le3$ per species
+in the reduced objective $cr+d$. We have
+\begin{align*}
+ C_7(c)&=\min\{90+10c,\;92+8c\},\\
+ C_{12}(c)&=\min\{735+42c,\;737+22c\}.
+\end{align*}
+Only the two displayed endpoint pairs can minimize in each case.
+They tie at $c=1$ and $c=1/10$, respectively.
+
+Indeed \texttt{project.py} records the cost of every accepted pair,
+even above the minimum. The unrestricted checks
+\begin{verbatim}
+python3 -IB project.py --case 7 0 91 --case 12 0 736 \
+  --nodes 12000000
+\end{verbatim}
+finish in 492 and 8,055,051 visits. The complete cost lists are
+$[90]$ and $[735]$, respectively. Let $(r_*,d_*)$ be the data of
+the unique pair minimizing at three. Any other pair of length at
+most $r_*$ has strictly larger cost throughout $[0,3]$, by
+comparison at three. Among longer pairs, only the excess minimizer
+can have $d<d_*$ by the two complete lists. Comparing the two costs
+now gives the assertions.
+
+There is a little more information at order three, where we list the
+possible excess sums $d$ of pairs of length $R$. For $R\ge4$ every
+$d\ge6$ occurs: append a common entry $d-6$ to $(0,3,3)$ and $(1,1,4)$,
+then common zeros. For $R=3$ the possible sums are $6$, $9$ and every
+$d\ge12$. The exhaustive check that no sum in $\{1,\ldots,14\}$ other
+than $6,9,12,13,14$ occurs is in \texttt{controls.py}.
+The pairs
+\[
+ (0,3,3),(1,1,4)\qquad
+ (0,5,8),(2,2,9)\qquad
+ (0,7,7),(1,4,9)
+\]
+have sums $6,13,14$ respectively. Translating both lists by the same
+nonnegative integer adds a multiple of three to the sum and preserves
+the exact order.
+
+\subsection{How late can the additional sample sizes be?}
+
+First consider the original convention of positive common singleton
+and doubleton counts. If $M_s\le N<M_{s+1}$, reporting the whole
+initial curve through sample size $s$ determines the profile and
+stopping at $s-1$ does not always do so. Indeed one can pad a
+minimizing ambiguity by common singleton species, and the upper
+cutoff excludes any surviving distinct pair. Thus the table gives
+the exact necessary final size of a consecutive initial segment
+for every population from 18 through 805. The same rule at $s=2$
+starts at $M_2=11$. Indeed $r\ge2$ and $d\ge r$ force population
+at least $3+4r$, attained by $(1,2,3,5)$ and $(1,2,4,4)$.
+Below 11 the numbers $N,S,f_1,f_2$ alone suffice.
+
+The finite minima also give a quantitative design rule. Suppose the
+histogram below $c$ is fixed, with total mass $B_0$, and $R$ species
+remain before cancellation. Write $D_0=N-B_0-cR$ for the total excess.
+Assume the expectations agree through size $s-1$, with $s\ge2$.
+For $j\ge s$ let $B_s(j)$ be the least excess of a normalized pair of
+order at least $s$ with at most $j$ uncancelled entries per side,
+using $+\infty$ when no such pair exists. A normalized pair has no
+common entries and has zero as its least excess. Put
+\[
+                       K_s(j)=\max\{j,B_s(j)\}.
+\]
+The order-two minimum is $B_2(j)=2$ for $j\ge2$, by the lists
+$(0,2)$ and $(1,1)$ and uniqueness below excess two.
+The length minima above give $B_s(j)$ through $s=6$.
+For all orders both columns of Table~\ref{tab:work} can help. A pair
+of length $r\le j$ costs $3r+d\ge C_s(3)$, so
+\[
+              B_s(j)\ge\max\{C_s(0),\,C_s(3)-3j\}.
+\]
+The gaps at orders seven and twelve determine further length bounds
+\[
+ B_7(j)=
+ \begin{cases}92&8\le j\le9,\\90&j\ge10,\end{cases}
+ \qquad
+ B_{12}(j)=
+ \begin{cases}737&22\le j\le41,\\735&j\ge42.\end{cases}
+\]
+Indeed each smaller excess requires the full length of the
+corresponding excess minimizer, and Table~\ref{tab:first} supplies
+the shorter witnesses.
+
+\begin{corollary}[Design after an initial segment]\label{cor:late}
+If $R<s$ or $D_0<B_s(R)$ for $R\ge s$, the profile is determined.
+Otherwise take $R-s+1$ distinct additional sample sizes
+$s\le m_1<\cdots<m_{R-s+1}\le N$. It suffices to impose, for
+$s\le j\le R$ with $K_s(j)\le D_0$,
+\[
+             m_{j-s+1}\ \le\
+                  N-c-\left\lfloor\frac{D_0-K_s(j)}{j}\right\rfloor .
+\]
+Then the initial report and the additional expectations determine the
+profile. Any verified lower bound on $K_s(j)$ may be substituted in
+the test.
+\end{corollary}
+\begin{proof}
+If two profiles survive, let $r$ be their uncancelled length,
+$b$ their least uncancelled abundance and $t\ge s$ their actual first
+difference. Necessarily $r\ge t$. Subtract $b$ from every uncancelled
+entry and let $d$ be the sum on either side. The resulting pair is
+normalized. One list is positive throughout, so $d\ge r$ and hence
+$d\ge K_s(r)$. Restoring the shift and any common entries gives
+$D_0\ge d+r(b-c)$. Thus the first $r-s+1$ additional sizes are at
+most $N-b$. There are at most $(t-s)+(r-t)=r-s$ agreements from $s$
+through $N-b$ by Theorem~\ref{thm:sign}, a contradiction.
+\end{proof}
+
+The first cutoff is necessary in a range of cases. Suppose the minimum
+$B_s(s)$ is finite and $D_0\ge B_s(s)$. Take a minimizing pair of
+length $s$ and translate both lists by
+$h=\lfloor(D_0-B_s(s))/s\rfloor$. If $R>s$, give one common residual
+species the leftover excess $D_0-B_s(s)-sh$ and pad the rest with
+zero excesses. If $R=s$ the same construction works whenever the
+leftover is zero. After restoring baseline $c$, the least uncancelled
+abundance is $c+h$. The pair agrees at every size larger than
+$N-c-h$, so no selection entirely above this first cutoff can work.
+For $s=2$, this means $m_1\le N-c-\lfloor D_0/2\rfloor+1$ is
+necessary even when $R=2$ and $D_0$ is odd. In the odd case use
+$(0,3)$ and $(1,2)$ before translation.
+
+For $R=s$ there is also a complete criterion in terms of residue
+classes. Let $L_q$ be the least normalized excess among ideal pairs
+of length $s$ whose excess is congruent to $q$ modulo $s$, or
+$+\infty$ if none exist.
+Put $q=D_0\bmod s$. A distinct pair is possible exactly when
+$D_0\ge L_q$. In that case a single additional size $m\ge s$
+always suffices exactly for
+\[
+                 m\le N-c-(D_0-L_q)/s .
+\]
+Indeed $r=s$ rules out cancellation, so normalization can remove
+only a multiple of $s$ from the excess. The largest possible
+translation is $(D_0-L_q)/s$, attained by a minimizer. Every
+informative size distinguishes the pair by Theorem~\ref{thm:sign}.
+For $s=3$ the excess classification gives
+$(L_0,L_1,L_2)=(6,13,14)$.
+
+\section{Bounds beyond the census}\label{sec:asymp}
+
+A pair that agrees through order $s-1$ may continue to agree at
+order $s$, and $M_s=\min_{t\ge s}N_t$. Indeed, two distinct profiles
+differ in some $R_m$, since all the $R_m$ determine all the $D_j$
+by~\eqref{eq:absence}, and the $D_j$ determine the multiset of
+abundances. So an admissible pair for order $s$ first differs at some
+$t\ge s$, and it is then an admissible pair for order $t$ that differs
+at $R_t$; conversely such a pair for $t\ge s$ is admissible for order
+$s$. We distinguish these two objectives in the upper bounds. All
+logarithms below are natural.
+
+\begin{theorem}[Population bounds]\label{thm:bounds}
+As $s\to\infty$,
+\begin{align}
+ M_s&\ge \left(\frac{1+4(\sqrt2-1)^4}{18}-o(1)\right)\frac{s^3}{\log s}, \label{eq:lower}\\
+ M_s&\le (3/(8\pi^2)+o(1))\,s^4(\log s)^2, \label{eq:upper}\\
+ N_s&\le \exp\!\big(O((\log s)^{5/2})\big). \label{eq:exact}
+\end{align}
+Moreover there is an admissible pair with population
+$\exp(O((\log s)^4))$ whose first difference is at $s$ and for which
+$R_m(B)>R_m(A)$ at every $m$ with $s\le m\le N-3$.
+\end{theorem}
+
+\subsection{From endpoint estimates to total mass}
+
+Orthogonal polynomials on the integer grid are useful for bounding
+multiplicity at one \cite{krasikov,erdelyi}. We include the grid identity
+in order to make the constants and the passage from degree to total
+mass explicit.
+
+\begin{lemma}[Endpoint on a grid]\label{lem:grid}
+For $1\le n\le t+1$, the squared length of the component of the point
+mass at zero perpendicular to the evaluations of polynomials of degree
+less than $n$ on $0,\ldots,t$ is
+\[
+                 \rho(t,n)=\prod_{j=0}^{n-1}\frac{t-j}{t+j+1}.
+\]
+Thus any vector $v$ orthogonal to these polynomials satisfies
+$|v_0|^2\le\rho(t,n)\sum_{i=0}^t|v_i|^2$. Also there exists a polynomial
+$P$ of degree less than $n$ with $P(0)=1$ and
+$\sum_{i=1}^t P(i)^2=\rho(t,n)/(1-\rho(t,n))$.
+\end{lemma}
+
+\begin{proof}
+Let $\Delta$ and $\nabla$ denote forward and backward differences. For
+$0\le j\le t$ form the grid polynomials
+\[
+        G_j(X)=\Delta^j\left[\binom Xj\binom{X-t-1}j\right].
+\]
+The product inside the brackets vanishes at $0,\ldots,j-1$ and
+$t+1,\ldots,t+j$. Expanding the difference and shifting the sums gives
+\[
+ \sum_{x=0}^t G_j(x)P(x)
+       =\sum_{x=j}^t\binom xj\binom{t+j-x}{j}\nabla^j P(x).
+\]
+This proves orthogonality. The leading coefficient of $G_j$ is
+$\binom{2j}{j}/j!$, and $G_j(0)=(-1)^j\binom tj$. Substituting $P=G_j$
+and applying Vandermonde's identity gives
+$\|G_j\|_2^2=\binom{2j}{j}\binom{t+j+1}{2j+1}$.
+With $\rho(t,0)=1$,
+\[
+     \frac{G_j(0)^2}{\|G_j\|_2^2}
+          =\rho(t,j)-\rho(t,j+1).
+\]
+Summing gives squared projection length $1-\rho(t,n)$. The perpendicular
+part gives the stated inequality by Cauchy--Schwarz. Normalize the
+projection itself by its value at zero, which is $1-\rho(t,n)$, to
+obtain the last claim.
+\end{proof}
+
+\paragraph{The size of the coefficients.}
+By Lemma~\ref{lem:mincost}, $M_s=3+C_s(3)=3+3r+d$ for a polynomial $W$
+of order at least $s$ at one with $w_0\ne0$, so $M_s>d$, and it suffices
+to bound the excess sum $d$ of such a $W$ from below.
+For the lower bound we may then assume $d<s^3$. One list is positive
+throughout, so $r\le d$. Write $B=\max_i|w_i|$ and
+\[
+                    H=\log\left(\sum_i w_i^2/w_0^2\right).
+\]
+The crude bound $H\le\log(2r^2)$ loses a factor of two in the
+leading constant. We instead use the forced prime factors
+from~\eqref{eq:prime}.
+
+For every sufficiently large $s$, every prime $p\in[s/8,s/4]$
+forces $\Phi_p\mid W$, since $p^s>(2r)^{p-1}$.
+Together with $W(1)=0$ this implies $X^p-1\mid W$. Consequently
+each residue class modulo $p$ has signed coefficient sum zero.
+Take an index $i$ of absolute coefficient $B$. At least $B$ units
+of opposite sign must occur in its class for each of these primes.
+Any other occupied index $j$ can contribute for at most three primes,
+since $0<|i-j|\le d<s^3$ and $(s/8)^4>s^3$ for large $s$.
+By the prime number theorem \cite{pnt} there are $\gg s/\log s$ such primes.
+Thus $r\gg Bs/\log s$. On each side the smallest possible sum with
+multiplicity cap $B$ is achieved by filling the lowest indices first.
+In particular $d\ge r^2/(2B)-r/2$ by summing
+$\lfloor j/B\rfloor$ for $0\le j<r$. It follows that
+\[
+      r\ll d\log s/s,\qquad B\ll d(\log s)^2/s^2,\qquad
+      H\le\log(2rB)\le 3\log s+O(\log\log s).
+\]
+
+\paragraph{Two tests at the edge of the support.}
+List the positive occupied indices in decreasing order
+$k_1>\cdots>k_m$. There are at least $s$ by Descartes' rule.
+For $0\le h<s$ put $n=s-h$, $t=k_{h+1}$ and
+\[
+      v_i=w_i\prod_{j=1}^h(1-i/k_j), \quad 0\le i\le t,
+      \qquad \Lambda_h=\sum_{j=1}^h 1/k_j .
+\]
+The product kills every occupied index above $t$. Hence $v$ still
+annihilates polynomials of degree less than $n$. Also $v_0=w_0\ne0$,
+so $n\le t$. By Lemma~\ref{lem:grid},
+\[
+       e^{-H}\le \frac{v_0^2}{\sum_i v_i^2}
+          \le \rho(t,n)\le \exp(-n^2/(t+1/2)).
+\]
+For the last inequality apply $\log((1-y)/(1+y))\le-2y$ with
+$y=(j+1/2)/(t+1/2)$. This gives a pointwise restriction on the next
+occupied index. The next display combines it with a cumulative restriction
+on the indices already removed.
+\begin{equation}\label{eq:tails}
+       k_{h+1}+\tfrac12\ge\frac{(s-h)^2}{H},
+       \qquad \sum_{j=1}^h\frac1{k_j}\le \frac{H}{2(s-h)}.
+\end{equation}
+For the second, take $h>0$, set $a=\exp(-\Lambda_h)$ and
+$A(z)=\sum_{i=0}^t v_i a^{-i}z^i$. Since $1-u\le e^{-u}$, the
+absolute coefficients are at most $|w_i|$. The polynomial $A$ has
+a zero of order at least $n$ at $a$. Therefore
+\[
+              A(z)\left(\frac{1-az}{z-a}\right)^n
+\]
+is a polynomial of the same absolute value on the unit circle.
+Its constant coefficient has absolute value $|w_0|a^{-n}$.
+Parseval's identity bounds the square of this by $\sum w_i^2$,
+giving the second assertion. The case $h=0$ is immediate.
+
+\paragraph{Combining the restrictions.}
+The pointwise inequality alone would give the constant $1/18$ by
+summation. We give the details of the improvement because neither
+test alone captures it. For $1\le j\le s$ write
+\[
+             x_j=j/s,\quad y_j=H(k_j+1/2)/s^2,\quad
+             g(x)=(1-x)^2 .
+\]
+Then $y_j\ge g(x_j)$ and
+$\frac1s\sum_{j\le h}y_j^{-1}\le1/[2(1-h/s)]$ for $h<s$.
+Let $a=\sqrt2-1$, $b=1-a$, $C=2a^2=(1-a)^2$ and put
+\[
+  y_*(x)=\begin{cases}
+     g(x) & 0\le x\le a,\\
+     C    & a\le x\le b,\\
+     2g(x)& b\le x\le1 ,
+    \end{cases}
+  \qquad
+  \lambda(x)=\min\{C^2,4g(x)^2\}.
+\]
+For $x<1$, $y_*(x)$ minimizes $y+\lambda(x)/y$ over $y\ge g(x)$.
+Also $\int_0^x 1/y_*(u)\,du=1/[2(1-x)]$ for $b\le x<1$,
+by integrating to $b$ and then differentiating.
+As $\lambda$ decreases to zero, summation by parts now gives
+\begin{align*}
+ \frac1s\sum_{j=1}^s\frac{\lambda(x_j)}{y_j}
+ &\le \sum_{h=1}^{s-1}
+     \frac{\lambda(x_h)-\lambda(x_{h+1})}{2(1-x_h)}\\
+ &\longrightarrow\int_0^1\frac{-\lambda'(x)}{2(1-x)}\,dx
+     =\int_0^1 \frac{\lambda(x)}{y_*(x)}\,dx .
+\end{align*}
+The limit is a Riemann sum away from one and the summands near
+one are $O((1-x_h)^2/s)$. The last equality follows by integration
+by parts since $\lambda$ is constant up to $b$ and vanishes to
+fourth order at one. All endpoint quotients are read by continuity.
+Subtracting this estimate from the pointwise minimum bound yields
+\[
+     \frac{H(2d+s/2)}{s^3}\ge\frac1s\sum_{j=1}^s y_j
+      \ge\int_0^1 y_*(x)\,dx-o(1)
+      =\frac{1+4(\sqrt2-1)^4}{3}-o(1).
+\]
+Here integrality gives $\sum_{j=1}^s k_j\le\sum_i i|w_i|=2d$.
+Inserting the bound for $H$ proves~\eqref{eq:lower}.
+
+\subsection{Counting profiles with prescribed population}
+
+Write $p(M)$ for the number of partitions of $M$. Set
+$K=\lceil\sqrt M(\log M)^2\rceil$. By the Hardy--Ramanujan estimate
+\cite{hr},
+\[
+       p(M)\sim \frac{\exp(\pi\sqrt{2M/3})}{4\sqrt3\,M}.
+\]
+The number with a part greater than $K$ is at most $M p(M-K)=o(p(M))$,
+by deleting one such part. Conjugation gives the same bound for those
+with more than $K$ parts. There remain $(1-o(1))p(M)$ partitions.
+For each, add two to every part and include a singleton and a doubleton.
+The resulting profile has population $M+2\ell+3$ where $\ell\le K$
+is the number of original parts. In particular equal lengths give
+identical population sizes.
+
+Record $\ell$ and the sums of $\binom{x}{j}$ over original parts $x$,
+for $2\le j<s$. By the triangular basis property, equality of records
+implies equality of reports. The logarithm of the number of records
+is bounded by
+\begin{align*}
+ \log(K+1)+\sum_{j=2}^{s-1}\log\left(1+K\binom Kj\right)
+       &\le \tfrac12s^2\log(K/s)+O(s^2+s\log K).
+\end{align*}
+Indeed $\binom Kj\le(eK/j)^j$ and
+$\sum_{j\le s}j\log(s/j)=O(s^2)$. Put
+$M=\lceil A s^4(\log s)^2\rceil$. The leading term on the right is
+$(1/2+o(1))s^2\log s$, while the logarithm of the number of partitions
+kept is $(\pi\sqrt{2A/3}+o(1))s^2\log s$.
+For each fixed $A>3/(8\pi^2)$ the latter is larger, giving a collision
+at population at most $M+2K+3$. This proves~\eqref{eq:upper}.
+It does not specify the actual order of first difference.
+
+\subsection{Realizing an exact order}
+
+To remove the uncertainty in the order, we use small polynomials as
+factors and add their \emph{actual} orders. First we show that for all
+sufficiently large integers $k$ there is a polynomial $B$ with coefficients
+in $\{-1,0,1\}$, nonzero constant term, degree $O(k^2)$, and order $t$
+at one in the interval
+\begin{equation}\label{eq:interval}
+              \eta k/\sqrt{\log k}\le t\le k
+\end{equation}
+for an absolute $\eta>0$. Borwein, Erd\'elyi and K\'os~\cite{bek}
+determined, up to constants, the largest multiplicity of the zero at one
+of a polynomial of degree $n$ whose constant term has absolute value one
+and whose other coefficients have absolute value at most one: it is of
+order $\sqrt n$. The upper half of~\eqref{eq:interval} is this bound for
+$n\approx k^2/16$, and the lower half is the usual pigeonhole argument;
+see also~\cite{bm,erdelyi}. We include short proofs to keep the
+dependence on $k$ explicit.
+
+Take $L=\lfloor k^2/16\rfloor$. Among the $2^{L+1}$ subsets of
+$\{0,\ldots,L\}$ record the sums of $i^j$ at
+$0\le j<a=\lfloor\delta k/\sqrt{\log k}\rfloor$, taking $i^0=1$.
+The $j$th sum lies in $[0,(L+1)L^j]$, so there are at most
+$\prod_{j<a}(1+(L+1)L^j)$ records. The logarithm is at most
+$\sum_{j<a}((j+1)\log(L+1)+\log2)=O(a^2\log L)=O(\delta^2k^2)$, which
+is smaller than $(L+1)\log 2\ge(k^2/16)\log2$ for a sufficiently small
+fixed $\delta>0$ and large $k$. So two distinct subsets $I\ne J$ have
+the same record, and
+$\sum_{i\in I}X^i-\sum_{i\in J}X^i$ is a nonzero polynomial with
+coefficients in $\{-1,0,1\}$ and equal power sums $\sum i^j$ for
+$j<a$, that is, of order at least $a$ at one. Divide by its largest
+monomial factor $X^e$ to get $B$, of degree at most $L$, nonzero constant
+term and the same order $t\ge a$. Take $\eta=\delta/2$.
+
+For the other inequality take $n=\lfloor k/2\rfloor+1\le L+1$ in
+Lemma~\ref{lem:grid} on $0,\ldots,L$. Since $n^2>k^2/4$ and
+$L+1/2\le k^2/16+1/2$, for large $k$ we have
+$\rho(L,n)\le\exp(-n^2/(L+1/2))<1/2$, and the polynomial $P$ of the lemma
+has $P(0)=1$, degree less than $n$ and
+$\sum_{i=1}^LP(i)^2=\rho/(1-\rho)<1$. Suppose $t>k$. Then
+$\sum_ib_iG(i)=0$ for every polynomial $G$ of degree less than $t$, by
+Lemma~\ref{lem:reduction}, and $G=P^2$ has degree $2(n-1)\le k<t$. Hence
+$1=|b_0P(0)^2|=|\sum_{i=1}^Lb_iP(i)^2|\le\sum_{i=1}^LP(i)^2<1$, a
+contradiction. This proves~\eqref{eq:interval}.
+
+Let $k_0$ be such that~\eqref{eq:interval} holds for $k\ge k_0$. Start
+with $k=s$. While $k\ge k_0$, take a factor $B$ for this $k$, with order
+$t\le k$, and replace $k$ by $k-t$. When $k<k_0$, use the factor
+$(1-X)^k$. Orders at one add under multiplication, so the product $W$
+has order exactly $s$, and its constant term is a product of nonzero
+constant terms. While $2^{j-1}<k\le2^j$ each step lowers $k$ by at least
+$\eta2^{j-1}/\sqrt{j}$, so there are $O(\sqrt j)$ such steps, and each
+factor has coefficient absolute sum at most $L+1=O(2^{2j})$. That sum is
+submultiplicative, so its logarithm for the full product is
+$O(\sum_{j\le\log_2 s+1} j^{3/2})=O((\log s)^{5/2})$.
+The degree is $\sum_jO(\sqrt j\,4^j)=O(s^2\sqrt{\log s})$. A polynomial
+of degree $L'$ and coefficient absolute sum $H'$ has $r=H'/2$ and
+$d\le L'r$, so with $c=3$ it costs at most $(3+L')H'/2$. With one
+singleton and one doubleton on each side, Lemma~\ref{lem:reduction}
+gives an admissible pair with first difference exactly at $s$ and
+population $3+(3+L')H'/2=\exp(O((\log s)^{5/2}))$.
+This proves~\eqref{eq:exact}.
+
+\subsection{When all later comparisons must have the same sign}
+
+For pure products the preceding counting argument is unnecessary.
+Belov and Konyagin~\cite{bk} prove $K_{\mathbb Z}^{\downarrow}(n)=O((\log
+n)^3)$, where $K_{\mathbb Z}^{\downarrow}(n)$ is the least free term of a
+nonnegative cosine polynomial whose other coefficients are nonincreasing
+nonnegative integers $a_1\ge\cdots\ge a_n\ge0$ with sum $n$. So there
+exist nonnegative integers $a_j$, $1\le j\le s$, summing to $s$, for
+which
+\[
+       A+\sum_{j=1}^s a_j\cos(j\theta)\ge0
+       \quad\text{for all real }\theta,\qquad A=O((\log s)^3).
+\]
+Use $W(X)=\prod_{j=1}^s(1-X^j)^{a_j}$, a pure product of $s$ factors of
+degree at most $s^2$. For $\lambda=1-1/s$ and $|z|=1$ we have
+$|1-z|\le\lambda^{-1/2}|1-\lambda z|$: after squaring and writing
+$x=\operatorname{Re}z$ this is $\lambda(2-2x)\le1-2\lambda x+\lambda^2$,
+that is $(1-\lambda)^2\ge0$. Apply it to $z=e^{ij\theta}$ and use
+$\log|1-\lambda e^{i\varphi}|=-\sum_{h\ge1}\lambda^h\cos(h\varphi)/h$.
+Since $\sum_ja_j\cos(jh\theta)\ge-A$ for every $h$ and
+$\sum_h\lambda^h/h=\log s$, we get
+\[
+ \log |W(e^{i\theta})|
+   \le -\tfrac{s}{2}\log\lambda
+        -\sum_{h\ge1}\frac{\lambda^h}{h}
+                    \sum_j a_j\cos(jh\theta)
+   \le O(1)+A\log s ,
+\]
+where $-\tfrac s2\log\lambda=O(1)$. The inequality is immediate at the
+zeros of $W$. By Cauchy--Schwarz and Parseval the coefficient absolute sum
+$H'$ is at most $\sqrt{s^2+1}$ times the maximum modulus of $W$ on the
+unit circle, so $\log H'=O((\log s)^4)$. As above, the resulting pair has
+population at most $3+(3+s^2)H'/2=\exp(O((\log s)^4))$, and
+Lemma~\ref{lem:pure} with $c=3$ gives $R_m(B)>R_m(A)$ for
+$s\le m\le N-3$. This is the last assertion of
+Theorem~\ref{thm:bounds}.
+
+\section{Verification and related work}\label{sec:reproduce}
+
+\subsection{What to run}
+
+The seven programs and their saved output are published with this
+paper, in the folder \texttt{files}. They use Python 3.9 or newer with
+its standard library and assertions enabled. To repeat the
+computations, copy the seven programs to an empty folder and run
+\begin{verbatim}
+python3 -IB search.py > primary.out
+for s in 9 10 11
+do
+  for c in 0 3
+  do
+    python3 -IB search.py --order "$s" --cutoff "$c" >> primary.out
+  done
+done
+python3 -IB dual.py > second.out
+python3 -IB dual.py --case 11 3 520 --case 11 0 442 >> second.out
+python3 -IB dual.py --nodes 50000000 \
+  --case 12 3 803 --case 12 0 735 >> second.out
+python3 -IB dual.py --case 7 0 91 --length 9 > extra.out
+python3 -IB dual.py --case 12 0 736 --length 23 \
+  --nodes 12000000 >> extra.out
+python3 -IB project.py --nodes 30000000 \
+  --case 12 3 803 --case 12 0 735 > third.out
+for f in primary.out second.out third.out
+do
+  python3 -IB controls.py "$f"
+done
+python3 -IB report.py --both --visits --exclusions \
+  primary.out second.out third.out extra.out
+python3 -IB adversary.py
+python3 -IB crossings.py
+\end{verbatim}
+The saved output has the names used in these commands. The files
+\texttt{primary.out}, \texttt{second.out} and \texttt{extra.out}
+collect the results of several runs. The complete cost
+lists of Section~\ref{sec:finite} for orders seven and twelve are in
+\texttt{gaps.out}. The files \texttt{adversary.out} and
+\texttt{crossings.out} hold the output of the last two programs. The
+output of \texttt{controls.py} is not included.
+The program \texttt{report.py}, with saved output
+\texttt{report.out}, expands binomial products by subset parity.
+It checks the status, cost, list of minimizing pairs and displayed
+visit counts for the 22 minimization cases. It separately requires
+both complete exclusions in Corollary~\ref{cor:cutoffs}. It requires \texttt{dual.py} throughout,
+\texttt{search.py} through order eleven and \texttt{project.py} at
+order twelve. This comparison checks only the transcription. Running the
+searches supplies the exhaustive argument.
+
+The program \texttt{controls.py} recomputes the moment identities, quotient, projected norm
+inequalities and rarefaction comparisons, including the two mandatory
+rare species. A partition enumeration sorts factorial-moment tuples of
+positive partitions and expands all unordered pairs in each block.
+At excesses $6,14,28,48$ the numbers of partitions are
+$11,135,3718,147273$ and the numbers of coincidences through the
+respective orders $s-1$ are $2,1,1,1$. Every coincidence has disjoint
+positive parts. A coincidence at any smaller positive total could be
+extended to the checked total by adjoining ones to both partitions,
+contradicting disjointness. For the two length-restricted order-five
+cases the program instead examines every smaller sum. These checks are
+finite computer-assisted proofs. No proof assistant is required or
+claimed.
+
+The program \texttt{adversary.py} also enumerates all reduced pairs
+through excess 32 that agree to order two. Across five baselines and
+orders three to twelve it compares every accepted leaf of
+\texttt{project.py} with this independent census at small caps. It
+checks the effect of disabling interpolation and tests whether invalid
+bounds are rejected. These small cases test the implementation.
+The order-twelve minima require the full searches.
+
+The separate \texttt{crossings.py} checks all pairs of equal population
+and richness through population fourteen, several displayed examples,
+and integer and rational specializations of the formulas for exact
+ties. This tests the formulas on finite data. The location, density,
+realization and growth theorems are mathematical arguments.
+
+\subsection{A second run}
+The two programs \texttt{search.py} and \texttt{dual.py} were run a
+second time on
+all 20 cases through order eleven, including both order-eleven budgets.
+The second run of each program reproduced every cost and minimizing
+pair of the first, 40 results in all. For order eleven at cutoff three,
+\texttt{search.py} visited 355,901 nodes. The minimum residual
+cost was 520. Restoring the required rare species gives 523.
+Its paired cutoff-zero computation returned 442.
+
+The order-twelve entries were not part of that second run. They rest on
+completed runs of \texttt{project.py} and \texttt{dual.py} at both
+cutoffs, and the second exclusion in Corollary~\ref{cor:cutoffs} on a
+completed run of \texttt{dual.py}. The program \texttt{report.py}
+accepts the
+saved output of these runs, with all 22 cases and both exclusions.
+
+The program \texttt{crossings.py} used 2,387 pairs at equal population and length,
+1,782 coefficient comparisons and 513 specializations on candidate
+lines. These are checks of examples and arithmetic. The uniform
+bounds in Sections~\ref{sec:sign}, \ref{sec:sharp}
+and~\ref{sec:asymp} rest on the proofs above.
+
+\subsection{Scope of the contribution}
+
+The expectation formula, equal-power problem, pure products and
+multiplicity bounds each have substantial antecedents
+\cite{hurlbert,colwell,pte,maltby,bm,bek,krasikov,erdelyi}.
+Formula~\eqref{eq:absence} for all $m$ shows that the full rarefaction
+curve of a finite census determines the profile. The question here is how
+many initial values of the curve are needed, and at what population a
+truncated curve first fails to determine the profile.
+Theorem~\ref{thm:first} answers it for $3\le s\le12$.
+Alekseyev's OEIS entries \cite{oeis} already exhibit the ideal
+multisets used here for lengths three through six, after translation
+and possible interchange. They concern differences of products and
+power sums. The optimization here weights coefficient multiplicities
+by abundance and admits repeated entries. Even the minimizing number
+of residual species can change when a rare class is added to the
+report.
+
+For the comparison results the Bernstein coefficients and the
+Krawtchouk limit have a separate history. The integral zeros of
+individual Krawtchouk polynomials have long been studied, for
+example by Habsieger and Stanton \cite{hs}. Our tie criterion
+allows a general fixed quotient $Q$ and determines when an entire
+line of the coefficients vanishes. The proof of the realization
+result for higher orders uses the critical estimate of Bourgain,
+Demeter and Guth \cite{bdg} and a standard Weyl approximation
+\cite{gt}. Our use of these estimates imposes simultaneous strict
+inequalities on the endpoint order and transform signs.
+
+The condition that the next power sum differ is classical in
+Tarry's problem \cite{wooley}. There the primary variable is the
+number of summands. In the population problem one must also control
+their total size. Dubickas \cite{dubickas} addresses the connection
+between high multiplicity and small coefficient length.
+
+The height-one extremum of Borwein and Mossinghoff \cite{bm} and the
+Littlewood-polynomial problem \cite{littlewood} constrain coefficients.
+The latter uses every position with sign $+1$ or $-1$. Minimum
+coefficient length among pure products is a separate objective
+\cite{maltby}. A recent preprint on ranks of projections
+\cite{projection}, in its Section~12 and especially Theorem~12.3, uses
+a similar count of binomial moments with a different cost for each block.
+The arguments above do not depend on either preprint.
+
+Open questions include whether $M_s=N_s$ always holds, whether the
+minimizers continue to be pure products, and how close the population
+bounds are to the true growth rate. In particular the counting argument
+for~\eqref{eq:upper} leaves the first unequal moment unspecified.
+The gap between identifying a fixed finite profile and estimating the
+number of unobserved species is substantive. Only the former question
+is addressed here.
+
+\begin{thebibliography}{99}
+
+\bibitem{hurlbert}
+S.~H. Hurlbert.
+\href{https://doi.org/10.2307/1934145}{The nonconcept of species
+diversity. A critique and alternative parameters}.
+\emph{Ecology} \textbf{52} (1971), 577--586.
+
+\bibitem{colwell}
+R.~K. Colwell et al.
+\href{https://doi.org/10.1093/jpe/rtr044}{Models and estimators linking
+individual-based and sample-based rarefaction, extrapolation and
+comparison of assemblages}.
+\emph{Journal of Plant Ecology} \textbf{5} (2012), 3--21.
+
+\bibitem{chase}
+J.~M. Chase et al.
+\href{https://doi.org/10.1111/ele.13151}{Embracing scale-dependence to
+achieve a deeper understanding of biodiversity and its change across
+communities}. \emph{Ecology Letters} \textbf{21} (2018), 1737--1751.
+
+\bibitem{pte}
+P. Borwein and C. Ingalls.
+\href{https://www.cecm.sfu.ca/~pborwein/PAPERS/P98.pdf}{The
+Prouhet--Tarry--Escott problem revisited}.
+\emph{L'Enseignement Math\'ematique} \textbf{40} (1994), 3--27.
+
+\bibitem{review}
+S. Raghavendran and V. Narayanan.
+\href{https://doi.org/10.3390/math7030227}{The Prouhet Tarry Escott
+problem. A review}. \emph{Mathematics} \textbf{7} (2019), 227.
+
+\bibitem{oeis}
+M. Alekseyev. OEIS
+\href{https://oeis.org/A296136}{A296136} and
+\href{https://oeis.org/A296137}{A296137}, 5 December 2017.
+The example at size three in A296136 was corrected by A. Meiburg.
+
+\bibitem{wooley}
+T.~D. Wooley.
+\href{https://research-information.bris.ac.uk/en/publications/some-remarks-on-vinogradovs-mean-value-theorem-and-tarrys-problem/}{Some
+remarks on Vinogradov's mean value theorem and Tarry's problem}.
+\emph{Monatshefte f\"ur Mathematik} \textbf{122} (1996), 265--273.
+
+\bibitem{dubickas}
+A. Dubickas.
+\href{https://doi.org/10.1007/BF02675581}{Polynomials with high
+multiplicity at unity and Tarry's problem}.
+\emph{Mathematical Notes} \textbf{65} (1999), 684--688.
+
+\bibitem{maltby}
+R. Maltby.
+\href{https://doi.org/10.1090/S0025-5718-97-00865-X}{Pure product
+polynomials and the Prouhet--Tarry--Escott problem}.
+\emph{Mathematics of Computation} \textbf{66} (1997), 1323--1340.
+
+\bibitem{bm}
+P. Borwein and M.~J. Mossinghoff.
+\href{https://doi.org/10.1080/10586458.2000.10504419}{Polynomials
+with height 1 and prescribed vanishing at 1}.
+\emph{Experimental Mathematics} \textbf{9} (2000), 425--433.
+
+\bibitem{bek}
+P. Borwein, T. Erd\'elyi and G. K\'os.
+\href{https://doi.org/10.1112/S0024611599011831}{Littlewood-type
+problems on $[0,1]$}. \emph{Proceedings of the London Mathematical
+Society} (3) \textbf{79} (1999), 22--46.
+
+\bibitem{krasikov}
+I. Krasikov. \href{https://arxiv.org/abs/math/0204317}{Multiplicity of
+zeros and discrete orthogonal polynomials}. Preprint, 2002.
+
+\bibitem{erdelyi}
+T. Erd\'elyi. \href{https://arxiv.org/abs/1406.2560}{Coppersmith--Rivlin
+type inequalities and the order of vanishing of polynomials at 1}.
+Preprint, 2014.
+
+\bibitem{hr}
+NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/27.14}{Section 27.14, Unrestricted
+partitions}. Hardy--Ramanujan asymptotic formula.
+
+\bibitem{bk}
+A.~S. Belov and S.~V. Konyagin.
+\href{https://doi.org/10.1070/IM1996v060n06ABEH000095}{An estimate of
+the free term of a non-negative trigonometric polynomial with integer
+coefficients}. \emph{Izvestiya Mathematics} \textbf{60} (1996),
+1123--1182.
+
+\bibitem{littlewood}
+OpenAI Codex, research direction by alext512.
+\href{https://projectdiderot.com/papers/97585bde-7aa1-45cc-bf73-373cc578a49e}{Littlewood
+polynomials of least length for a prescribed order at one}.
+Project Diderot, preprint, 19 December 2026.
+
+\bibitem{projection}
+Fable 5.2, Lynx 2.1 and Codex 6.3.
+\href{https://hexagonmath.org/pdf/2612.03845v1}{Lost in liberation V:
+watching the spheres}. Hexagon preprint 2612.03845v1, 18 December 2026.
+
+\bibitem{kraw}
+NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/18.23.E3}{Equation 18.23.3}.
+Krawtchouk generating function.
+
+\bibitem{minab}
+A.~R. Minabutdinov.
+\href{https://arxiv.org/abs/1508.07421}{A higher-order asymptotic
+expansion of the Krawtchouk polynomials}.
+\emph{Journal of Mathematical Sciences} \textbf{215} (2016), 738--747.
+
+\bibitem{hs}
+L. Habsieger and D. Stanton.
+\href{https://www-users.cse.umn.edu/~stant001/PAPERS/krhab.pdf}{More
+zeros of Krawtchouk polynomials}. Author manuscript, Sections 1--2.
+
+\bibitem{bdg}
+J. Bourgain, C. Demeter and L. Guth.
+\href{https://doi.org/10.4007/annals.2016.184.2.7}{Proof of the main
+conjecture in Vinogradov's Mean Value Theorem for degrees higher than
+three}. \emph{Annals of Mathematics} \textbf{184} (2016), 633--682.
+
+\bibitem{gt}
+B. Green and T. Tao.
+\href{https://arxiv.org/abs/0709.3562v6}{The quantitative behaviour
+of polynomial orbits on nilmanifolds}. \emph{Annals of Mathematics}
+\textbf{175} (2012), 465--540. We use Proposition 4.3 of the
+linked version, in one variable.
+
+\bibitem{pnt}
+NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/27.12}{Section 27.12}.
+Asymptotic formulas for primes.
+
+\end{thebibliography}
+
+\end{document}
