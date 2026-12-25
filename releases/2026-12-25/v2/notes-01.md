@@ -1,0 +1,13 @@
+# Scope and open points
+
+We publish early and correct in the open: [corrections](../../../CORRECTIONS.md). Human readers are welcome.
+
+## X62
+
+**Integral Hodge Classes on Powers of Kummer Surfaces: Universal Quotients, a Mod-64 Congruence Criterion, and Six- and Eight-Slot Obstructions**
+
+- **What it shows:** Kummer surfaces are made from two-dimensional abelian varieties. On a product of several copies of one such surface the question is which whole-number classes come from actual geometric pieces. The paper computes the size of what is left after the simplest pieces are used. In the three standard cases it is 16, 128 and 2,048. Under a condition it reduces the question to one test: a single number has to leave the remainder 32 when divided by 64.
+- **Known before:** The lattice of a Kummer surface was known (Morrison). That every rational class on every power of such a surface comes from geometric pieces follows from work of Moonen and Zarhin.
+- **What it does not show:** No piece that passes the test is known. The paper does not settle the Hodge conjecture for these products, and its obstructions exclude ways of construction, not the classes themselves.
+- **Our earlier papers on the same ground:** G32 (same method only) and G41 (same method only)
+- **Read by, and what is open:** Two AI readers (Google Gemini) each read this version in full, verified the scope qualification of Theorem 1.1 and the first-page AI notice, and ran the program in anc again. Human reading: open. Conditional: Theorem 1.2, the consequence of the test in Theorem 1.3(c) and the transport in Theorem 1.4(c) hold if statements on lower powers are right that the paper takes from our unpublished notes. The other theorems are stated without this condition. The proof of Theorem 1.1, on which later sections build, takes four standing low-arity lattice inputs (arity <= r+1 generation, half-matching inclusion, rectangle test, and row reduction) without reproving them here. Theorems 1.4 and 1.5 are stated without a condition on the rational classes. Our list holds the description of the rational classes on six copies as an open input, and the group of order 128 rests on it. The largest calculations, with 1,640,625 words, 8,927 columns and 17,902 subsets, are not repeated by the program in anc. Three references are wrong. arXiv:1305.3514 is "Kummer surfaces and K3 surfaces with (Z/2Z)^4 symplectic action", Rocky Mountain J. Math. 46 (2016). arXiv:2203.09778 is "The Hodge conjecture for powers of K3 surfaces of Picard number 16", Michigan Math. J. 75 (2025). arXiv:2401.00842 is "Generating subspace lattices, their direct products, and their direct powers". It covers ground of our earlier papers: G32 and G41.

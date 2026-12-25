@@ -22,6 +22,8 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-25 · 1 new paper, first edition.** [X62](releases/2026-12-25/v2/). Each has a note on how it was read, on earlier work and on what it does not show.
+
 **2026-12-25 · 2 new papers, first editions.** [X60 and X65](releases/2026-12-25/v1/). Each has a note on how it was read, on earlier work and on what it does not show.
 
 **2026-12-23 · Explanations in plain words, with a figure: X36, X38, X41, X48.** [New editions](releases/2026-12-23/v20/). No statement or proof changed.
