@@ -22,6 +22,10 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-25 · 2 new papers, first editions.** [X63 and X64](releases/2026-12-25/v3/). Each has a note on how it was read, on earlier work and on what it does not show.
+
+**2026-12-25 · X62, second edition.** [X62, second edition](releases/2026-12-25/v3/x62/paper.pdf) replaces the [first edition](releases/2026-12-25/v2/x62/paper.pdf), which stays available unchanged. The change has no public description yet.
+
 **2026-12-25 · 1 new paper, first edition.** [X62](releases/2026-12-25/v2/). Each has a note on how it was read, on earlier work and on what it does not show.
 
 **2026-12-25 · 2 new papers, first editions.** [X60 and X65](releases/2026-12-25/v1/). Each has a note on how it was read, on earlier work and on what it does not show.
