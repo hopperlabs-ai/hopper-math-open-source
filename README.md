@@ -7,12 +7,13 @@
 ## New papers · 25 December 2026
 
 - **[Subspace Representations of Finite Lattices Preserving a Specified Meet](releases/2026-12-25/v1/x60/paper.pdf)** (X60)
+- **[Pair-Test Identifiability, Universal Generation, and Binary Realizations in Sum-Zero Subgroup Lattices](releases/2026-12-25/v4/x61/paper.pdf)** (X61)
 - **[Integral Hodge Classes on Powers of Kummer Surfaces: Universal Quotients, a Mod-64 Congruence Criterion, and Six- and Eight-Slot Obstructions](releases/2026-12-25/v3/x62/paper.pdf)** (X62)
 - **[Mixed-Intersection Obstructions, Picard-19 Odd Transfers, and Four-Sheet Restrictions on Marked Correspondence Lattices](releases/2026-12-25/v3/x63/paper.pdf)** (X63)
 - **[Moving-Trace Jets, Pole-Order Obstructions, and Exact Cover Pricing for Persistent Hodge Classes](releases/2026-12-25/v3/x64/paper.pdf)** (X64)
 - **[A Lattice of Lattices for Mathematical Proof Maps: Congruence Closure, Adaptive Observation Schedules, and Deterministic Compiled-Rule Replay](releases/2026-12-25/v1/x65/paper.pdf)** (X65)
 
-What each one shows, what was known before, and what is open: [X60, X65](releases/2026-12-25/v1/). Later: [X62](releases/2026-12-25/v2/). Later: [X63, X64](releases/2026-12-25/v3/). Written with AI systems. Human readers are welcome.
+What each one shows, what was known before, and what is open: [X60, X65](releases/2026-12-25/v1/). Later: [X62](releases/2026-12-25/v2/). Later: [X63, X64](releases/2026-12-25/v3/). Later: [X61](releases/2026-12-25/v4/). Written with AI systems. Human readers are welcome.
 
 ## New papers · 23 December 2026
 
