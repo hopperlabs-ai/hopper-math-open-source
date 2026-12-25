@@ -4,6 +4,13 @@
 
 [Read the research](https://math.hopperlabs.ai/) · [Explore the figures](#explore-the-figures) · [Reproduce the results](REPRODUCE.md) · [Browse the catalog](catalog.json) · [Suggest a correction](CORRECTIONS.md)
 
+## New papers · 25 December 2026
+
+- **[Subspace Representations of Finite Lattices Preserving a Specified Meet](releases/2026-12-25/v1/x60/paper.pdf)** (X60)
+- **[A Lattice of Lattices for Mathematical Proof Maps: Congruence Closure, Adaptive Observation Schedules, and Deterministic Compiled-Rule Replay](releases/2026-12-25/v1/x65/paper.pdf)** (X65)
+
+What each one shows, what was known before, and what is open: [X60, X65](releases/2026-12-25/v1/). Written with AI systems. Human readers are welcome.
+
 ## New papers · 23 December 2026
 
 - **[Middle syzygies of torsion twists on curves of genus four, six and eight](releases/2026-12-23/v20/x36/paper.pdf)** (X36)

@@ -1,0 +1,669 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.05in,top=.9in,bottom=.85in]{geometry}
+\usepackage{amssymb,booktabs,microtype,array}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\emergencystretch=2em
+\raggedbottom
+
+\newcommand{\Sub}{\mathrm{Sub}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\Top}{\mathrm{top}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\ex}{\mathrm{ex}}
+\newcommand{\cB}{\mathcal{B}}
+
+\title[Subspace Representations Preserving a Specified Meet]{Subspace Representations of Finite Lattices\\Preserving a Specified Meet}
+\author{Eric Garthoffner}
+\address{HopperLabs}
+\urladdr{https://hopperlabs.ai}
+\newcommand{\draftline}{Preprint, first edition, 24 December 2026. Read in full by AI readers (Claude). Human readers are welcome.}
+\date{\draftline}
+\keywords{Finite lattices, join-preserving subspace representations, modular lattices, graphic matroids, closure systems.}
+
+\begin{document}
+
+\begin{abstract}
+Every finite lattice admits a faithful join-preserving representation by subspaces of a finite-dimensional vector space over any field, yet non-modular lattices admit no faithful lattice representation. We study the intermediate problem of representing a finite lattice $L$ faithfully as a join-semilattice of subspaces while preserving a single prescribed meet $x \wedge y$. First, we establish the Replacement Test: an internal criterion on $[x \wedge y, x \vee y]$ that is necessary and sufficient for join-embedding $L$ into a modular lattice, and simultaneously for representing $L$ in $\Sub(K^n)$ over every field $K$ including $\Ftwo$, while preserving $x \wedge y$. Second, we show that the two local modular identities at $(x, y)$ are necessary but not sufficient: we exhibit a $7$-element counterexample $L_7$ and prove that $L_7$ is the unique minimal counterexample of order $\le 7$. Third, we apply this theory to one concrete lattice: the $34$-element lattice $H_{34}$ of the subsets of $\cB = \{2, 3, 4, 5, 6, 7, 8\}$ that are closed under seven explicit rules. Every lattice homomorphism from $H_{34}$ into a modular lattice collapses to at most two elements, while faithful join-representations exist starting at sharp ambient dimension $10$, realizing $32$ generator rank vectors and $64$ state rank tables over every field. For all $\binom{34}{2} = 561$ unordered pairs in $H_{34}$ and every $n \ge 10$, we prove $d_{\min,n}(x, y) = \max\{b(x, y),\, m(x, y) + 10 - n\}$, where $b(x, y)$ is the permanent excess and $m(x, y) = d_{\min,10}(x, y)$, partitioning the pairs into $428$ individually attainable meets and $133$ permanent obstructions. Finally, the maximum number of simultaneously exact meets is $364$ in dimension $10$ and $370$ in dimension $11$ over every field, while $36$ disjoint dimension-independent conflicts bound the unrestricted-dimension maximum by $392$. The statements that run over all pairs of $H_{34}$ rest on finite computations by a program that comes with the paper.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Every finite lattice $L$ embeds faithfully as a join-semilattice into $\Sub(K^n)$ over any field $K$: indexing coordinates by meet-irreducible elements $m \in \mathcal{M}(L)$ and setting $V_u = K^{\{m \in \mathcal{M}(L) : u \not\le m\}}$ sends joins to sums and separates all elements of $L$. By contrast, $\Sub(K^n)$ is modular, so no non-modular lattice admits an injective lattice homomorphism into $\Sub(K^n)$~\cite{Birkhoff1967,Gratzer2011}.
+
+We study the sharp boundary between these regimes: given a finite lattice $L$ and a specified pair $(x, y) \in L^2$ with $z = x \wedge y$ and $t = x \vee y$, when does there exist a faithful join-preserving representation $V : L \to \Sub(K^n)$ satisfying $V_x \cap V_y = V_z$? More quantitatively, how small can the meet excess
+\[
+d_V(x, y) := \dim\bigl((V_x \cap V_y)/V_{x \wedge y}\bigr) = \dim V_x + \dim V_y - \dim V_{x \vee y} - \dim V_{x \wedge y}
+\]
+be made, individually and simultaneously across all pairs of $L$?
+
+Sections~\ref{sec:replacement}--\ref{sec:L7} establish the general theory, and Sections~\ref{sec:H34}--\ref{sec:simul} treat the concrete $34$-element lattice $H_{34}$, which is defined by the seven rules of Table~\ref{tab:rules}.
+
+\begin{maintheorem}[Replacement Test; Theorem~\ref{thm:replacement}]\label{thm:A}
+Let $L$ be a finite lattice, $x, y \in L$, $z = x \wedge y$, and $t = x \vee y$. The following are equivalent:
+\begin{enumerate}
+\item $L$ admits an injective join-homomorphism into a modular lattice preserving $x \wedge y$;
+\item over every field $K$, $L$ admits an injective join-homomorphism $V : L \to \Sub(K^n)$ (finite $n$) satisfying $V_x \cap V_y = V_z$;
+\item for every $r \in [z, t]$, there exists $b \in [z, r]$ with $r \wedge (x \vee b) = r \wedge (y \vee b) = (x \vee b) \wedge (y \vee b) = b$.
+\end{enumerate}
+Condition~(3) is decided by a monotone fixed-point iteration in at most $|[z, r]|$ steps per $r$, and whenever it holds,~(2) is achieved in dimension at most $h + k$, where $h = |\mathcal{M}(L)|$ and $k = |\{m \in \mathcal{M}(L) : z \le m,\, x \not\le m,\, y \not\le m\}|$.
+\end{maintheorem}
+
+The two local modular identities $x \wedge (s \vee y) = s \vee z$ ($s \le x$) and $y \wedge (s \vee x) = s \vee z$ ($s \le y$) are necessary for preserving $x \wedge y$ and yield an embedding $[z, x] \times [z, y] \hookrightarrow [z, t]$, which is sufficient when surjective (Proposition~\ref{prop:mod-id}). Our second theorem shows they are strictly weaker than Theorem~\ref{thm:A}.
+
+\begin{maintheorem}[Minimal Counterexample $L_7$; Theorems~\ref{thm:L7} and~\ref{thm:L7-unique}]\label{thm:B}
+There is a $7$-element lattice $L_7 = \{0, x, u, y, c, a, 1\}$ with $x \wedge y = 0$ satisfying both local modular identities at $(x, y)$ (with $[0, x] \cong [y, 1]$ and $[0, y] \cong [x, 1]$), yet admitting no injective join-homomorphism into a modular lattice preserving $x \wedge y = 0$. Its minimum excess is $1$, attained in dimension $4$. No counterexample has order $\le 6$, and $(L_7, \{x, y\})$ is unique at order $7$.
+\end{maintheorem}
+
+We then analyze the $34$-element closure lattice $H_{34}$ on $\cB = \{2, 3, 4, 5, 6, 7, 8\}$. Every lattice homomorphism from $H_{34}$ into a modular lattice collapses to at most two elements (Theorem~\ref{thm:collapse}), whereas the faithful join-representations of least dimension have the same rank tables over every field.
+
+\begin{maintheorem}[Dimension-$10$ Classification and Exact Excess Law on $H_{34}$; Theorems~\ref{thm:dim10-sharp}, \ref{thm:dim10-class}, \ref{thm:pair-partition}, and~\ref{thm:excess-law}]\label{thm:C}
+Over every field $K$, the minimum ambient dimension of a faithful join-representation of $H_{34}$ is $10$, realizing $32$ generator rank vectors and $64$ state rank tables. Across all $561$ unordered pairs $(x, y)$ in $H_{34}$ ($252$ comparable, $309$ incomparable): $428$ pass the Replacement Test (matching both modular identities pair-by-pair) while $133$ have permanent excess $b(x, y) \in \{1, \dots, 5\}$ (unique maximum $5$ at $(3567, 248)$); and for every $n \ge 10$,
+\[
+d_{\min,n}(x, y) = \max\bigl\{b(x, y),\, m(x, y) + 10 - n\bigr\}, \qquad m(x, y) := d_{\min,10}(x, y).
+\]
+Individually exact meets grow as $405 \to 421 \to 425 \to 428$ across $n = 10, 11, 12, 13$, and the three exceptional persistent-error-$1$ pairs $(2, 3568)$, $(23, 3568)$, $(25, 3568)$ attain excess $1$ at sharp dimensions $12, 11, 11$.
+\end{maintheorem}
+
+\begin{maintheorem}[Simultaneous Exact Meets on $H_{34}$; Theorems~\ref{thm:dim10-opt}, \ref{thm:dim11-opt}, and Proposition~\ref{prop:conflicts}]\label{thm:D}
+Let $\ex_n(H_{34})$ be the maximum number of pairs simultaneously exact in a faithful join-representation $H_{34} \to \Sub(K^n)$. Over every field $K$: $\ex_{10}(H_{34}) = 364$ (only for the rank table \texttt{11102011} of Theorem~\ref{thm:dim10-class}), $\ex_{11}(H_{34}) = 370$ (attained by the explicit graphic representation \texttt{W11\_370}), and $\max_{n \ge 10} \ex_n(H_{34}) \le 428 - 36 = 392$ via $36$ disjoint algebraic conflict certificates.
+\end{maintheorem}
+
+\paragraph{What is computed.}
+Theorems~\ref{thm:A} and~\ref{thm:B}, the minimum dimension $10$, the rank tables in dimension $10$, and the bounds for a single pair are proved by hand. What runs over all covers, pairs, rank tables, or downsets of $H_{34}$ is a finite computation by the program \texttt{check.py} that comes with the paper (Section~\ref{sec:verif}). In particular, the numbers $428$ and $133$, the comparison of the bounds behind the excess formula for all $561$ pairs, the maxima $364$ and $370$, and the bound $392$ rest on it.
+
+\paragraph{Scope and non-claims.}
+All results proved here are finite lattice-theoretic and linear-algebraic theorems. The seven rules that define $H_{34}$ were read off from notes of ours on divided powers of correspondences between abelian varieties. Those notes are not public, and nothing in this paper depends on them: here the rules are the definition. The subspace models do not construct algebraic cycles, and this paper makes no claim about the Hodge conjecture.
+
+\section{The Replacement Test for One Prescribed Meet}\label{sec:replacement}
+
+Let $L$ be a finite lattice with meet-irreducibles $\mathcal{M}(L)$ (elements $m < 1_L$ with a unique upper cover $m^+$). An injective join-homomorphism $\phi : L \to M$ is automatically an order-embedding ($u \le v \iff \phi(u) \le \phi(v)$), so $\phi(u \wedge v) \le \phi(u) \wedge \phi(v)$ always; it \emph{preserves} $x \wedge y$ if equality holds.
+
+\begin{theorem}[Replacement Test]\label{thm:replacement}
+Let $L$ be a finite lattice, $x, y \in L$, $z = x \wedge y$, and $t = x \vee y$. The following are equivalent:
+\begin{enumerate}
+\item There exists an injective join-homomorphism $\phi : L \to M$ into a modular lattice $M$ with $\phi(x) \wedge \phi(y) = \phi(z)$.
+\item Over every field $K$, there exist $n \in \mathbb{Z}_{\ge 0}$ and an injective join-homomorphism $V : L \to \Sub(K^n)$ sending joins to sums and satisfying $V_x \cap V_y = V_z$.
+\item For every $r \in [z, t]$, there exists $b \in [z, r]$ satisfying
+\begin{equation}\label{eq:rep}
+r \wedge (x \vee b) = r \wedge (y \vee b) = (x \vee b) \wedge (y \vee b) = b.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$(2) \Rightarrow (1)$ is immediate because $\Sub(K^n)$ is modular.
+
+$(1) \Rightarrow (3)$. Let $\phi : L \to M$ be an injective join-homomorphism into a modular lattice $M$ with $\phi(x) \wedge \phi(y) = \phi(z)$, and write $X = \phi(x)$, $Y = \phi(y)$, $Z = \phi(z)$, $R = \phi(r)$. Fix $r \in [z, t]$ and put $P := R \wedge X$, $Q := R \wedge Y$, and $T := P \vee Q$. Then $Z \le T \le R$. Define $b := \bigvee \{u \in [z, t] : \phi(u) \le T\}$ in $L$ and set $B := \phi(b)$. Since $\phi$ preserves joins and embeds order, $Z \le B \le T \le R$ and $b \in [z, r]$.
+
+Because $B \le T \le R$, modularity in $M$ gives $R \wedge (X \vee B) = (R \wedge X) \vee B = P \vee B \le T$. Thus $\phi(r \wedge (x \vee b)) \le T$, so maximality of $b$ yields $r \wedge (x \vee b) \le b$ and hence $r \wedge (x \vee b) = b$. Symmetrically, $r \wedge (y \vee b) = b$. Moreover, $B \le P \vee Q$ with $P \le X$ and $Q \le Y$ implies $X \vee B \le X \vee Q$ and $Y \vee B \le Y \vee P$. Applying modularity twice using $Q \le Y$ and $P \le X \le X \vee Q$,
+\begin{align*}
+(X \vee B) \wedge (Y \vee B) &\le (X \vee Q) \wedge (Y \vee P) = \bigl((X \vee Q) \wedge Y\bigr) \vee P \\
+&= \bigl((X \wedge Y) \vee Q\bigr) \vee P = Z \vee Q \vee P = T.
+\end{align*}
+Hence $\phi((x \vee b) \wedge (y \vee b)) \le T$, forcing $(x \vee b) \wedge (y \vee b) = b$ and proving \eqref{eq:rep}.
+
+$(3) \Rightarrow (2)$. Fix a field $K$. Since every $u \in L$ equals $\bigwedge \{m \in \mathcal{M}(L) : u \le m\}$, taking $V = \bigoplus_{m \in \mathcal{M}(L)} V^{(m)}$ reduces the construction to building for each $m \in \mathcal{M}(L)$ a join-homomorphism $V^{(m)} : L \to \Sub(K^{d_m})$ ($d_m \in \{1, 2\}$) such that: (a) $V^{(m)}_u \subseteq V^{(m)}_m \iff u \le m$, and (b) $V^{(m)}_x \cap V^{(m)}_y = V^{(m)}_z$.
+
+\emph{Case 1: $x \le m$, or $y \le m$, or $z \not\le m$.} Set $d_m = 1$, $V^{(m)}_u = 0$ if $u \le m$ and $V^{(m)}_u = K$ otherwise. Join-preservation and (a) are immediate; if $x \le m$ or $y \le m$ then $z \le m$ and $V^{(m)}_x \cap V^{(m)}_y = 0 = V^{(m)}_z$, while if $z \not\le m$ then $V^{(m)}_x = V^{(m)}_y = V^{(m)}_z = K$.
+
+\emph{Case 2: $z \le m$, $x \not\le m$, and $y \not\le m$.} Set $r := m \wedge t \in [z, t]$, pick $b \in [z, r]$ satisfying \eqref{eq:rep}, and put $p := x \vee b \le t$, $q := y \vee b \le t$. Then $m \wedge p = r \wedge p = b$, $m \wedge q = r \wedge q = b$, and $p \wedge q = b$. Moreover, $b < m$ strictly: since $x \not\le m \ge b$ and $y \not\le m \ge b$, we have $p > b$ and $q > b$; if $b = m$, then the unique cover $m^+$ of $m \in \mathcal{M}(L)$ would satisfy $p \ge m^+$ and $q \ge m^+$, giving $b = p \wedge q \ge m^+ > m = b$, a contradiction.
+
+In $K^2$, let $L_1 = \langle e_1 \rangle$, $L_2 = \langle e_2 \rangle$, and $L_3 = \langle e_1 + e_2 \rangle$ (valid over every field, including $\Ftwo$). Define $V^{(m)} : L \to \Sub(K^2)$ by $V^{(m)}_u = 0$ if $u \le b$; $L_1$ if $u \le p, u \not\le b$; $L_2$ if $u \le q, u \not\le b$; $L_3$ if $u \le m, u \not\le b$; and $K^2$ otherwise. Since $p \wedge q = m \wedge p = m \wedge q = b$, these regions are pairwise disjoint. If $u \le v$ and $u \le p, u \not\le b$, then $v \not\le b, q, m$, so $V^{(m)}_v \in \{L_1, K^2\}$; symmetrically for $L_2, L_3$, giving $V^{(m)}_u + V^{(m)}_v \subseteq V^{(m)}_{u \vee v}$. Conversely, if either summand is $K^2$ or they are two distinct lines, their sum is $K^2$; if both equal $0$, then $u, v \le b$, so $u \vee v \le b$ and $V^{(m)}_{u \vee v} = 0$; if both lie in $\{0, L_1\}$ (resp.\ $\{0, L_2\}$, $\{0, L_3\}$) with at least one nonzero, then $u \vee v \le p$ (resp.\ $q, m$) and $u \vee v \not\le b$, so both sides equal $L_1$ (resp.\ $L_2, L_3$). Since $b < m$, we have $V^{(m)}_m = L_3$ unconditionally, so $V^{(m)}_u \subseteq V^{(m)}_m \iff u \le m$. Finally, $z \le b$, $x \le p$ ($x \not\le b$), and $y \le q$ ($y \not\le b$) give $V^{(m)}_x \cap V^{(m)}_y = L_1 \cap L_2 = 0 = V^{(m)}_z$.
+\end{proof}
+
+\begin{proposition}[Monotone Fixed-Point Algorithm]\label{prop:fixedpoint}
+For $r \in [z, t]$, define $F_r(b) := (r \wedge (x \vee b)) \vee (r \wedge (y \vee b)) \vee ((x \vee b) \wedge (y \vee b))$. Iterating $b_0 := z$, $b_{j+1} := F_r(b_j)$ while $b_j \le r$ and $b_{j+1} \ne b_j$ terminates in at most $|[z, r]|$ steps: if it halts at $b_j \in [z, r]$ with $F_r(b_j) = b_j$, then $b_j$ is the unique least solution to \eqref{eq:rep} in $[z, r]$; if it reaches $b_j \not\le r$, no solution exists.
+\end{proposition}
+
+\begin{proof}
+For $b \in [z, r]$, $b \le F_r(b)$ with equality iff \eqref{eq:rep} holds, forcing strict ascent until termination within $|[z, r]|$ steps. If any solution $b' \in [z, r]$ exists, monotonicity of $F_r$ gives $b_j \le b' \le r$ by induction, so the sequence stabilizes at a fixed point $b^* \le b'$.
+\end{proof}
+
+\begin{corollary}\label{cor:dimbound}
+Let $h = |\mathcal{M}(L)|$ and $k = |\{m \in \mathcal{M}(L) : z \le m,\, x \not\le m,\, y \not\le m\}|$. Then: (1)~\eqref{eq:rep} holds for all $r \in [z, t]$ iff it holds for $r = m \wedge t$ across these $k$ meet-irreducibles; (2)~whenever it holds, Theorem~\ref{thm:replacement}(2) is realized in dimension $\le h + k$; (3)~existence depends only on the marked interval $([z, t]; x, y)$.
+\end{corollary}
+
+\begin{proof}
+In Theorem~\ref{thm:replacement}, $(3) \Rightarrow (2)$ uses \eqref{eq:rep} only at $r = m \wedge t$ for the $k$ Case-2 meet-irreducibles, producing total dimension $(h - k) + 2k = h + k$;~(3) holds because \eqref{eq:rep} is internal to $[z, t]$.
+\end{proof}
+
+\section{Modular Identities, Product Intervals, and the Sharp $7$-Element Counterexample $L_7$}\label{sec:L7}
+
+\begin{proposition}\label{prop:mod-id}
+Let $L$ be a finite lattice, $x, y \in L$, $z = x \wedge y$, and $t = x \vee y$. Consider
+\begin{equation}\label{eq:mod-id}
+(M_x)\ \ \forall s \le x:\ x \wedge (s \vee y) = s \vee z, \qquad
+(M_y)\ \ \forall s \le y:\ y \wedge (s \vee x) = s \vee z.
+\end{equation}
+\begin{enumerate}
+\item Both $(M_x)$ and $(M_y)$ are necessary for join-embedding $L$ into a modular lattice preserving $x \wedge y$.
+\item When both hold, $\psi : [z, x] \times [z, y] \to [z, t]$, $\psi(a, b) = a \vee b$, is an order-embedding and join-homomorphism.
+\item If both hold and $\psi$ is surjective, then \eqref{eq:rep} holds for every $r \in [z, t]$ with $b = r$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $(s \vee z) \vee y = s \vee y$, $(M_x)$ is equivalent to $x \wedge (s \vee y) = s$ for all $s \in [z, x]$ (symmetrically for $(M_y)$). (1)~In a modular lattice $M$ with $X \wedge Y = Z$ and $s \in [z, x]$, $\phi(x \wedge (s \vee y)) \le X \wedge (S \vee Y) = S \vee Z = \phi(s)$, giving $x \wedge (s \vee y) = s$. (2)~If $a_1 \vee b_1 \le a_2 \vee b_2$ with $a_i \in [z, x], b_i \in [z, y]$, then $a_1 \le x \wedge (a_2 \vee y) = a_2$ and $b_1 \le y \wedge (x \vee b_2) = b_2$. (3)~If $\psi$ is surjective, it is a lattice isomorphism; writing $r = \psi(a_0, b_0) = a_0 \vee b_0$, we get $(x \vee r) \wedge (y \vee r) = \psi((x, b_0) \wedge (a_0, y)) = \psi(a_0, b_0) = r$, so $b = r$ satisfies \eqref{eq:rep}.
+\end{proof}
+
+\begin{definition}\label{def:L7}
+Let $L_7$ be the $7$-element poset on $\{0, x, u, y, c, a, 1\}$ with the $8$ cover relations $0 \prec x$, $0 \prec u$, $x \prec a$, $u \prec c$, $u \prec y$, $c \prec a$, $a \prec 1$, and $y \prec 1$ (Figure~\ref{fig:L7}).
+\end{definition}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\setlength{\unitlength}{0.9mm}
+\begin{picture}(74,64)
+  \put(30,6){\line(-1,1){18}}
+  \put(30,6){\line(1,1){16}}
+  \put(12,24){\line(1,1){16}}
+  \put(46,22){\line(-1,1){9}}
+  \put(37,31){\line(-1,1){9}}
+  \put(46,22){\line(1,1){16}}
+  \put(28,40){\line(1,1){16}}
+  \put(62,38){\line(-1,1){18}}
+  \put(30,6){\circle*{2.0}}
+  \put(12,24){\circle*{2.0}}
+  \put(46,22){\circle*{2.0}}
+  \put(37,31){\circle*{2.4}}
+  \put(28,40){\circle*{2.0}}
+  \put(62,38){\circle*{2.0}}
+  \put(44,56){\circle*{2.0}}
+  \put(29,1){$0$}
+  \put(7,23){$x$}
+  \put(48.5,19.5){$u$}
+  \put(39.5,31.5){$c$}
+  \put(23,40){$a$}
+  \put(64.5,37){$y$}
+  \put(43,59){$1$}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Element & Lower covers & Upper covers \\
+\midrule
+$0$ & --- & $x, u$ \\
+$x$ & $0$ & $a$ \\
+$u$ & $0$ & $c, y$ \\
+$c$ & $u$ & $a$ \\
+$a$ & $x, c$ & $1$ \\
+$y$ & $u$ & $1$ \\
+$1$ & $a, y$ & --- \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Hasse diagram and cover table of $L_7$. Removing $c$ leaves the $6$-element product sublattice $[0, x] \times [0, y]$.}\label{fig:L7}
+\end{figure}
+
+\begin{theorem}[Minimal Counterexample $L_7$]\label{thm:L7}
+The poset $L_7$ is a lattice with $x \wedge y = 0$ and $x \vee y = 1$ such that:
+\begin{enumerate}
+\item[(i)] Both $(M_x)$ and $(M_y)$ hold at $(x, y)$, the interval maps $[0, x] \to [y, 1]$ and $[0, y] \to [x, 1]$ are chain isomorphisms, and $L_7 \setminus \{c\} = [0, x] \times [0, y]$.
+\item[(ii)] No injective join-homomorphism from $L_7$ into a modular lattice preserves $x \wedge y = 0$.
+\item[(iii)] Running Proposition~\ref{prop:fixedpoint} at $r = c$ yields $b_0 = 0$, $b_1 = u$, $b_2 = c$, $b_3 = a \not\le c$.
+\item[(iv)] Over every field $K$, the minimum excess of $(x, y)$ is $1$, attained in dimension $4$ by the coordinate model on $\mathcal{M}(L_7) = \{x, c, a, y\}$ with $r(x) = 2$, $r(y) = 3$, $r(1) = 4$, $r(0) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All pairwise intersections of principal downsets in $L_7$ are principal ($x \wedge u = x \wedge c = x \wedge y = 0$, $c \wedge y = a \wedge y = u$), so $L_7$ is a lattice. (i)~Here $[0, x] = \{0, x\}$ and $[0, y] = \{0, u, y\}$; the only nontrivial check for \eqref{eq:mod-id} is $y \wedge (u \vee x) = y \wedge a = u$. Clearly $s \mapsto s \vee y$ maps $[0, x] \xrightarrow{\sim} \{y, 1\}$ and $s \mapsto s \vee x$ maps $[0, y] \xrightarrow{\sim} \{x, a, 1\}$, while $\mathrm{Im}(\psi) = L_7 \setminus \{c\}$. (ii)~If $\phi : L_7 \to M$ is an injective join-homomorphism into a modular lattice with $X \wedge Y = \phi(0)$, then $a = x \vee u$ and $u \le y$ give $A \wedge Y = (X \vee U) \wedge Y = U \vee (X \wedge Y) = U$. Since $c < a$ and $c \vee y = 1$, modularity yields $A = A \wedge (C \vee Y) = C \vee (A \wedge Y) = C \vee U = C$, contradicting $c < a$. (iii)~$F_c(0) = u$, $F_c(u) = c$, and $F_c(c) = a \not\le c$. (iv)~By~(ii), $d_V(x, y) \ge 1$. On $\mathcal{M}(L_7) = \{x, c, a, y\}$, the coordinate model has $V_0 = 0$, $V_x = K^{\{c, y\}}$, $V_y = K^{\{x, c, a\}}$, $V_1 = K^4$, giving $d_V(x, y) = 2 + 3 - 4 - 0 = 1$.
+\end{proof}
+
+\begin{theorem}[Minimality and Uniqueness at Order $\le 7$]\label{thm:L7-unique}
+If a finite lattice $L$ and pair $(x, y)$ satisfy $(M_x)$ and $(M_y)$ yet fail \eqref{eq:rep}, then $|L| \ge 7$; if $|L| = 7$, then $(L, \{x, y\}) \cong (L_7, \{x, y\})$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:mod-id}, $\psi : [z, x] \times [z, y] \hookrightarrow [z, t]$ is non-surjective, so $|L| \ge |[z, t]| \ge |[z, x]| \cdot |[z, y]| + 1$ with $|[z, x]|, |[z, y]| \ge 2$. If $|[z, x]| = |[z, y]| = 2$, then for every $r \in [z, t]$ either $x \le r$ or $y \le r$ (where $b = r$ satisfies \eqref{eq:rep}) or $r \wedge x = r \wedge y = z$ (where $b = z$ satisfies \eqref{eq:rep}), contradicting failure. Up to swapping $x$ and $y$, $|[z, x]| \ge 2$ and $|[z, y]| \ge 3$, so $|L| \ge 7$.
+
+When $|L| = 7$, equality forces $L = [0, 1]$, $[0, x] = \{0 < x\}$, $[0, y] = \{0 < u < y\}$, and $L \setminus P_6 = \{c\}$, where $P_6 := \mathrm{Im}(\psi) = \{0, x, u, y, a, 1\}$ ($a = x \vee u$). Every $r \in P_6$ satisfies \eqref{eq:rep} with $b = r$ (for $r = u$, $a \wedge y = u$ by $(M_y)$), so \eqref{eq:rep} fails at $r = c$. If $x \le c$ or $y \le c$, $b = c$ works; since $c \notin [0, x] \cup [0, y]$, $c$ is incomparable with $x$ and $y$, giving $c \wedge x = 0$ and $c \wedge y \in \{0, u\}$. If $c \wedge y = 0$, $b = 0$ works; hence $u < c$. If $c \not< a$, then $a \not\le c$ (else $x \le c$) and $\downarrow a \setminus \{a\} = \{0, x, u\}$ forces $c \wedge a = u$, so $b = u$ satisfies \eqref{eq:rep} at $r = c$. Thus $c < a$, uniquely determining $(L, \{x, y\}) \cong (L_7, \{x, y\})$.
+\end{proof}
+
+Table~\ref{tab:census} records the exhaustive small-order census verified by \texttt{check.py} for $n = 2, \dots, 7$. It runs over the partial orders on $\{0, \dots, n-1\}$ with least element $0$ and greatest element $n-1$ in which $i$ lies below $j$ only if $i \le j$, and over unordered pairs of different elements. The $11$ labeled failures at $n = 7$ match the $11$ linear extensions of $L_7 \setminus \{0, 1\}$.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & Bounded posets & Nat.\ lattices & Iso.\ shapes & Both-way mod.\ pairs & Lab.\ failures & Marked types \\
+\midrule
+2 & 1   & 1   & 1  & 1    & 0  & 0 \\
+3 & 1   & 1   & 1  & 3    & 0  & 0 \\
+4 & 2   & 2   & 2  & 12   & 0  & 0 \\
+5 & 7   & 7   & 5  & 67   & 0  & 0 \\
+6 & 40  & 39  & 15 & 538  & 0  & 0 \\
+7 & 357 & 320 & 53 & 5951 & 11 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive census for $n = 2, \dots, 7$ verified by \texttt{check.py}.}\label{tab:census}
+\end{table}
+
+\section{The $34$-Element Closure Lattice $H_{34}$}\label{sec:H34}
+
+Let $\cB := \{2, 3, 4, 5, 6, 7, 8\}$ and write subsets of $\cB$ as digit strings (with $\Top := 2345678$). A subset is \emph{closed} if it satisfies the seven rules in Table~\ref{tab:rules}, where for example $27 \to 35$ says that a closed set containing $2$ and $7$ also contains $3$ and $5$. For $S \subseteq \cB$ let $c(S)$ be the smallest closed set containing $S$. The closed sets $H_{34} := \{S \subseteq \cB : c(S) = S\}$, which we also call \emph{states}, form a finite lattice under inclusion ($x \wedge y = x \cap y$, $x \vee y = c(x \cup y)$).
+
+The rules were read off from a table that assigns to each of the $128$ subsets $S$ of $\cB$ a set $f(S) \subseteq \{0, \dots, 15\}$. The table comes from notes of ours that are not public; the program \texttt{check.py} contains it and checks that
+\begin{equation}\label{eq:closure-def}
+c(S) = \bigcup \bigl\{T \subseteq \cB : f(T \cup U) = f(S \cup U)\text{ for all } U \subseteq \cB\bigr\}, \qquad S \subseteq \cB,
+\end{equation}
+so two subsets have the same closure exactly when no later addition tells them apart. Only the rest of this paragraph and Remark~\ref{rem:threshold-id} use the table. It has $24$ different values ($44$ covers under inclusion), against $34$ states ($72$ covers); the unions of its values form a family of $37$ sets ($67$ covers), the intersections one of $81$ ($172$ covers), and unions and intersections together generate $135$ sets ($337$ covers).
+
+Direct enumeration yields $24$ states omitting $7$ (all $16$ subsets of $\{2, 3, 5, 8\}$, plus $48$, $248$, $458$, $2458$, $2348$ and $356$, $3568$, $234568$) and $10$ states containing $7$ ($7$, $37$, $57$, $357$, $2357$, $3567$, $3578$, $23578$, $35678$, $\Top$). Exactly $40$ of $128$ subsets close to $\Top$, with unique inclusion-minimal universal sets $\{4, 7\}$ and $\{2, 6, 7\}$. The $10$ meet-irreducibles of $H_{34}$ are
+\begin{equation}\label{eq:meet-irreds}
+(M_0, \dots, M_9) = (37,\ 57,\ 2357,\ 3567,\ 2348,\ 458,\ 2458,\ 234568,\ 23578,\ 35678),
+\end{equation}
+with unique upper covers $(357, 357, 23578, 35678, 234568, 2458, 234568, \Top, \Top, \Top)$. Writing $i$ for $M_i$, the sets $\{i : s \not\le M_i\}$ with $s \in H_{34}$ generate under union and intersection exactly the $84$ downsets of $\{M_0, \dots, M_9\}$.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+(R1) & (R2) & (R3) & (R4) & (R5) & (R6) & (R7) \\
+\midrule
+$4 \to 8$ & $6 \to 35$ & $27 \to 35$ & $78 \to 35$ & $348 \to 2$ & $2356 \to 48$ & $23458 \to 6$ \\
+\bottomrule
+\end{tabular}
+\caption{The seven rules that define $H_{34}$ on $\cB = \{2, 3, 4, 5, 6, 7, 8\}$.}\label{tab:rules}
+\end{table}
+
+\begin{theorem}[Congruence Collapse and Modular Obstruction]\label{thm:collapse}
+Every lattice homomorphism $\phi : H_{34} \to M$ into a modular lattice $M$ maps every $s$ with $7 \notin s$ to $\phi(\varnothing)$ and every $s$ with $7 \in s$ to $\phi(7)$, retaining at most the single bit $\ind[7 \in s]$. More strongly, $H_{34}$ has a unique proper nonidentity congruence $\theta_7$ (the $2$-class partition modulo membership of $7$): collapsing each of the $72$ covers of $H_{34}$ generates $\theta_7$ (quotient size $2$) in $62$ cases and the universal congruence (quotient size $1$) in the $10$ crossing covers $y \setminus \{7\} \prec y$ ($7 \in y$).
+\end{theorem}
+
+\begin{proof}
+Write $\bar{s} := \phi(s)$ and $0_M := \phi(\varnothing)$. We kill $3, 2, 5, 4, 8, 6$ in five steps:
+\begin{enumerate}
+\item By (R4), $7 \vee 8 = 3578 = 37 \vee 8$ and $7 \wedge 8 = \varnothing = 37 \wedge 8$; since $7 < 37$, modularity gives $\overline{37} = \overline{37} \wedge (\bar{7} \vee \bar{8}) = \bar{7} \vee (\overline{37} \wedge \bar{8}) = \bar{7}$, so $\bar{3} = \overline{37} \wedge \bar{3} = \bar{7} \wedge \bar{3} = 0_M$.
+\item By (R5), $48 \vee 3 = 2348$, so $\overline{2348} = \overline{48}$ and $\bar{2} = \overline{2348} \wedge \bar{2} = \overline{48} \wedge \bar{2} = 0_M$.
+\item By (R3), $2 \vee 7 = 2357$, so $\overline{2357} = \bar{7}$ and $\bar{5} = \overline{2357} \wedge \bar{5} = \bar{7} \wedge \bar{5} = 0_M$.
+\item By (R6), $2 \vee 356 = 234568$, so $\overline{234568} = \overline{356}$ and $\overline{48} = \overline{234568} \wedge \overline{48} = \overline{356} \wedge \overline{48} = 0_M$, hence $\bar{8} = 0_M$.
+\item By (R7), $2 \vee 3 \vee 48 \vee 5 = 234568$, so $\overline{234568} = 0_M$ and hence $\overline{356} = 0_M$.
+\end{enumerate}
+Thus $\bar{s} = 0_M$ for all $s \le 234568$ ($7 \notin s$), while $7 \le s \le 7 \vee 234568$ gives $\bar{s} = \bar{7}$ for $7 \in s$.
+
+For the congruence lattice, no rule produces $7$, so $s \mapsto \ind[7 \in s]$ has kernel $\theta_7$ (quotient size $2$), and the $10$ covers $y \setminus \{7\} \prec y$ ($7 \in y$) are the sole covers crossing $\theta_7$. Any nonidentity congruence $\theta$ on a finite lattice identifies some pair $u \ne v$, hence identifies $u \wedge v < u \vee v$, and therefore collapses every cover along any saturated chain in $[u \wedge v, u \vee v]$. Checking all $72$ cover-generated congruences in \texttt{check.py} confirms that all $62$ non-crossing covers generate $\theta_7$ while all $10$ crossing covers generate the universal congruence (quotient size $1$). Hence every nonidentity congruence contains $\theta_7$; as $H_{34}/\theta_7$ has two elements, it is $\theta_7$ or the universal congruence.
+\end{proof}
+
+\begin{remark}[Threshold-query state identification]\label{rem:threshold-id}
+With the table $f$ of~\eqref{eq:closure-def}, a \emph{threshold test} adds a set $U \subseteq \cB$ to a state $s$ and asks whether a chosen $q \in \{0, \dots, 15\}$ lies in $f(s \cup U)$. By \texttt{check.py} there are $45$ different nonconstant tests. If they are fixed in advance, $8$ of them are necessary and sufficient to identify all $34$ states, and exactly $4$ sets of $8$ tests do so; if they are chosen one after another, $6$ are necessary and sufficient, with least path-length sum $175$ over the $34$ states.
+\end{remark}
+
+\section{Minimal-Dimension Join Representations of $H_{34}$}\label{sec:dim10}
+
+Throughout Sections~\ref{sec:dim10}--\ref{sec:simul}, we fix an arbitrary field $K$ and study faithful join-representations $V : H_{34} \to \Sub(K^n)$ normalized so that $V_{\varnothing} = 0$ and $V_{\Top} = K^n$ (passing to $V_{\Top}/V_{\varnothing}$ preserves faithfulness and all excesses while never increasing ambient dimension). We write $r(s) := \dim V_s$ and denote the seven generator subspaces by
+\[
+A := V_2, \quad B := V_3, \quad C := V_{48}, \quad D := V_5, \quad E := V_{356}, \quad F := V_7, \quad G := V_8,
+\]
+so that $V_s = \sum_{g \in s} V_{c(\{g\})}$ for all $s \in H_{34}$.
+
+\begin{theorem}[Sharp Ambient Dimension $10$]\label{thm:dim10-sharp}
+Over every field $K$, every faithful join-representation $V : H_{34} \to \Sub(K^n)$ satisfies $n \ge 10$, attained by the $10$-dimensional coordinate representation indexed by \eqref{eq:meet-irreds}.
+\end{theorem}
+
+\begin{proof}
+Setting $V_s := K^{\supp(s)} \subseteq K^{10}$, where $\supp(s) := \{i \in \{0, \dots, 9\} : s \not\le M_i\}$, gives a faithful join-representation over every field $K$.
+
+For the lower bound, let $r(\varnothing) = 0$ and $r(\Top) = n$. Along $48 < 248 < 2348 < 234568 < \Top$, we have $n - r(48) \ge 4$. Since $48 \vee 7 = \Top$, submodularity gives $r(7) \ge n - r(48) \ge 4$, and the chain $7 < 37 < 357$ yields $r(357) \ge 6$. Because $2357 < 23578 < \Top$ and $3567 < 35678 < \Top$, we have $r(2357), r(3567) \le n - 2$. Finally, $2357 \wedge 3567 = 357$ and $2357 \vee 3567 = \Top$ imply
+\[
+6 \le r(357) \le \dim(V_{2357} \cap V_{3567}) = r(2357) + r(3567) - n \le 2(n - 2) - n = n - 4,
+\]
+so $n \ge 10$.
+\end{proof}
+
+\begin{proposition}[Dual-Functional Normalization and a Non-Coordinate Model]\label{prop:dual-norm}
+Let $V : H_{34} \to \Sub(K^n)$ be faithful with $V_{\varnothing} = 0$ and $V_{\Top} = K^n$. For each $i \in \{0, \dots, 9\}$, pick $\ell_i \in (K^n)^*$ vanishing on $V_{M_i}$ and nonzero on $V_{M_i^+}$. Then:
+\begin{enumerate}
+\item $\Phi = (\ell_0, \dots, \ell_9) : K^n \to K^{10}$ is surjective, $\ell_0, \dots, \ell_9$ are linearly independent, and $W_s := \Phi(V_s)$ is a faithful $10$-dimensional join-representation with $W_s \subseteq K^{\supp(s)}$ and $\ell_i(V_s) \ne 0$ for all $i \in \supp(s)$.
+\item When $n = 10$, $\Phi$ is an isomorphism yielding the generator supports in Table~\ref{tab:supports}.
+\item Replacing only $D \leftarrow \langle e_0 + e_4 \rangle$ in the coordinate model $K^{\supp(s)}$ again gives a faithful join-representation, changes only the ranks of $5$ and $35$, and cannot be made coordinate in any basis because $D \subseteq A + F$ while $D \cap A = D \cap F = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~If $s \le M_i$, $\ell_i(V_s) = 0$; if $s \not\le M_i$, then $M_i^+ \le s \vee M_i$ gives $V_{M_i^+} \subseteq V_s + V_{M_i}$, so $\ell_i(V_s) \ne 0$. Hence $W_s = \Phi(V_s)$ preserves joins and separates every pair $s \not\le t$ (via some $M_i \ge t$ with $s \not\le M_i$). By Theorem~\ref{thm:dim10-sharp}, $\dim \mathrm{Im}(\Phi) \ge 10$, so $\Phi$ is surjective. (2)~Immediate from~(1) and \eqref{eq:meet-irreds}. (3)~Replacing $D = K^{\{0,4\}}$ by $D' = \langle e_0 + e_4 \rangle$ leaves $D' + A$, $D' + C$, $D' + F$, $D' + G$, and $E$ unchanged, altering only $D'$ and $B + D'$. In any coordinate basis for $A, D', F$, distributivity would give $D' = D' \cap (A + F) = (D' \cap A) + (D' \cap F) = 0$, a contradiction.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Generator & State & Support $\supp(g) \subseteq \{0, \dots, 9\}$ & Max rank & Min rank \\
+\midrule
+$A$ & $2$   & $\{0, 1, 3, 5, 9\}$       & $5$ & $4$ \\
+$B$ & $3$   & $\{1, 5, 6\}$             & $3$ & $2$ \\
+$C$ & $48$  & $\{0, 1, 2, 3, 8, 9\}$    & $6$ & $6$ \\
+$D$ & $5$   & $\{0, 4\}$                & $2$ & $1$ \\
+$E$ & $356$ & $\{0, 1, 2, 4, 5, 6, 8\}$ & $7$ & $5$ \\
+$F$ & $7$   & $\{4, 5, 6, 7\}$          & $4$ & $4$ \\
+$G$ & $8$   & $\{0, 1, 2, 3\}$          & $4$ & $3$ \\
+\bottomrule
+\end{tabular}
+\caption{Dual-functional supports and dimension-$10$ rank ranges of the generators of $H_{34}$.}\label{tab:supports}
+\end{table}
+
+\begin{theorem}[Classification at Dimension $10$]\label{thm:dim10-class}
+Over every field $K$, the faithful join-representations $V : H_{34} \to \Sub(K^{10})$ realize:
+\begin{enumerate}
+\item exactly $32$ generator rank vectors $(5-a, 3-b, 6, 2-d, 7-e, 4, 4-g)$, with minimum $(4, 2, 6, 1, 5, 4, 3)$ (sum $25$) and maximum $(5, 3, 6, 2, 7, 4, 4)$ (sum $31$);
+\item exactly $64$ full state rank tables, parameterized bijectively by $(a, b, d, g, e, u, v, w)$, written as a string \texttt{abdgeuvw}, satisfying
+\begin{equation}\label{eq:param-conds}
+a,b,d,g,u,v,w \in \{0, 1\},\ \ u \le ab,\ \ ad \le v \le a,\ \ w \le v,\ \ uw = 0,\ \ 0 \le e \le b + d - uv,
+\end{equation}
+with the $15$ variable state ranks in Table~\ref{tab:deficits} and the other $19$ fixed at $|\supp(s)|$.
+\end{enumerate}
+Over $\Ftwo$, there are exactly $2{,}752$ raw normalized generator tuples $(A, \dots, G)$ realizing these $64$ tables. Here normalized means that $\ell_0, \dots, \ell_9$ in Proposition~\ref{prop:dual-norm} are the coordinates of $K^{10}$, and raw that isomorphic tuples are counted separately.
+\end{theorem}
+
+\begin{proof}
+Normalize via Proposition~\ref{prop:dual-norm}. Setting $n = 10$ in Theorem~\ref{thm:dim10-sharp} forces equality throughout, fixing $r(48)=6$, $r(248)=r(458)=7$, $r(2348)=r(2458)=r(2357)=r(3567)=8$, $r(234568)=r(23578)=r(35678)=9$, $r(7)=4$, $r(37)=r(57)=5$, $r(357)=6$, and hence $C = K^{\{0,1,2,3,8,9\}}$ and $F = K^{\{4,5,6,7\}}$.
+
+For the other generators: $r(A + F) = 8 \implies \pi_{\{0,1,3,9\}}(A) = K^{\{0,1,3,9\}}$, so $\dim A = 5 - a$ ($a \in \{0, 1\}$), with $A = \{x_5 = \alpha_0 x_0 + \alpha_1 x_1 + \alpha_3 x_3 + \alpha_9 x_9\}$ when $a = 1$. Similarly $r(B + C) = 8 \implies \pi_{\{5,6\}}(B) = K^{\{5,6\}}$, so $\dim B = 3 - b$ ($b \in \{0, 1\}$), with $B = \{x_1 = \beta_5 x_5 + \beta_6 x_6\}$ when $b = 1$. Next, $\dim D = 2 - d$ ($d \in \{0, 1\}$), with $D = \langle e_0 + \delta e_4 \rangle$ ($\delta \ne 0$) when $d = 1$. From $6 < r(G \oplus F) < 9$ and $V_{357} \subseteq G \oplus F$, we get $\dim G = 4 - g$ ($g \in \{0, 1\}$), $r(3578) = 8 - g$, and $K^{\{0,1\}} \subseteq G \subseteq K^{\{0,1,2,3\}}$. Finally, $r(E + F) = 8 \implies \pi_{\{0,1,2,8\}}(E) = K^{\{0,1,2,8\}}$; since $B + D \subseteq E$ has $(B + D) \cap K^{\{4,5,6\}}$ of dimension $3 - b - d$ and $\pi_{\{0,1\}}(B + D) = K^{\{0,1\}}$, we have $E \cap K^{\{0,1,4,5,6\}} = (B + D) + (E \cap K^{\{4,5,6\}})$ and $\dim E = 7 - e$ with $0 \le e \le b + d$.
+
+Disjoint supports give $r(35) = 5 - b - d$. Intersecting $A$ with $B, D, G$ yields: $r(23) = 6 - u$ where $u = \ind[a=b=1,\, \alpha_1\beta_5 = 1] \le ab$; $r(25) = 6 - v$ where $v = \ind[a=1,\, (d=1 \text{ or } \alpha_0 = 0)]$ ($ad \le v \le a$); and $r(28) = 6 - w$ where $w = \ind[a=1,\, \alpha_0 = \alpha_1 = 0,\, (g=1 \text{ or } \alpha_3 = 0)]$. Thus $w = 1 \implies \alpha_0 = \alpha_1 = 0 \implies v = 1$ and $u = 0$, giving $w \le v$ and $uw = 0$. Since $K^{\{0,1\}} \subseteq G$, $\pi_{\{5,6\}}(B) = K^{\{5,6\}}$, and $\pi_{\{4\}}(D) = K^{\{4\}}$, we obtain $r(38) = 6 - g$, $r(58) = 5 - g$, $r(358) = 7 - g$, $r(258) = 7 - w$, $r(238) = 7$, $r(2358) = 8$, and $r(3568) = 8$.
+
+Put $A_0 := A \cap K^{\{0,1,5\}}$ and $E_0 := E \cap K^{\{0,1,4,5,6\}}$. Direct computation gives $\dim((A_0 + B + D) \cap K^{\{4,5,6\}}) = 3 - uv$, so $r(235) = 7 - uv$. By (R6), $\dim(A + E) = r(234568) = 9$. Because coordinates $\{3, 9\}$ occur only in $A$ (with $\pi_{\{3,9\}}(A) = K^{\{3,9\}}$) and coordinates $\{2, 8\}$ occur only in $E$ (with $\pi_{\{2,8\}}(E) = K^{\{2,8\}}$), we have $\pi_{\{2,3,8,9\}}(A + E) = K^{\{2,3,8,9\}}$ and $(A + E) \cap K^{\{0,1,4,5,6\}} = A_0 + E_0$. Thus $\dim(A + E) = 4 + \dim(A_0 + E_0)$, so $\dim(A + E) = 9 \iff A_0 + E_0 = K^{\{0,1,4,5,6\}} \iff (A_0 + E_0) \cap K^{\{4,5,6\}} = K^{\{4,5,6\}}$ (using $\pi_{\{0,1\}}(B + D) = K^{\{0,1\}}$). When $uv = 1$, $(A_0 + B + D) \cap K^{\{4,5,6\}}$ has dimension $2$, forcing $E \cap K^{\{4,5,6\}}$ to strictly contain $(B + D) \cap K^{\{4,5,6\}}$ and hence $e \le b + d - 1 = b + d - uv$.
+
+Conversely, every valid tuple \eqref{eq:param-conds} is realized over every field $K$ by
+\begin{align*}
+C &= K^{\{0,1,2,3,8,9\}}, \qquad F = K^{\{4,5,6,7\}}, \displaybreak[1]\\
+G &= \begin{cases} K^{\{0,1,2,3\}} & (g=0), \\ K^{\{0,1\}} \oplus \langle e_2 + e_3 \rangle & (g=1), \end{cases} \qquad
+D = \begin{cases} K^{\{0,4\}} & (d=0), \\ \langle e_0 + e_4 \rangle & (d=1), \end{cases} \displaybreak[1]\\
+B &= \begin{cases} K^{\{1,5,6\}} & (b=0), \\ \langle e_5,\, e_1 + e_6 \rangle & (b=1, u=0), \\ \langle e_1 + e_5,\, e_6 \rangle & (b=1, u=1), \end{cases} \displaybreak[1]\\
+A &= \begin{cases} K^{\{0,1,3,5,9\}} & (a=0), \\ \langle e_0 + (1-v)e_5,\, e_1 + (1-w)e_5,\, e_3,\, e_5 + e_9 \rangle & (a=1), \end{cases}
+\end{align*}
+and $E = B + D + K^{\{2,8\}} + W_E$, where $W_E$ is spanned by the first $b + d - e$ vectors of $[e_5 \text{ if } u=1;\ e_4 \text{ if } d=1;\ e_6 \text{ if } b=1, u=0]$ (ensuring $e_5 \in W_E$ whenever $uv = 1$). Over every field these generators lie in the coordinate subspaces of Table~\ref{tab:supports}, no coordinate of a support vanishes on its generator, and the seven rules of Table~\ref{tab:rules} hold. For (R6), $C \subseteq A + E$ because $e_2, e_8 \in E$, $A + \langle e_5 \rangle = K^{\{0,1,3,5,9\}}$, and $e_5 \in A + E$ in every case: $e_5 \in A$ if $a = 0$; $e_5 \in B$ if $a = 1$ and $u = 0$; $e_5 \in W_E$ if $uv = 1$; and if $u = 1$ and $v = 0$, then $d = 0$ and $e_5 = (e_0 + e_5) - e_0 \in A + D$. The other rules are read off. Hence $V_s := \sum_{g \in s} V_{c(\{g\})}$ preserves joins, coordinate $i$ vanishes on $V_s$ exactly when $s \le M_i$, so $V$ is faithful, and the formulas above return the parameters $(a, b, d, g, e, u, v, w)$. Counting \eqref{eq:param-conds} gives $2(8 + 24) = 64$ distinct rank tables and $32$ generator rank vectors; \texttt{check.py} verifies all $64$ realizations and the $2{,}752$ normalized $\Ftwo$ tuples.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lc@{\qquad}lc@{\qquad}lc@{}}
+\toprule
+State & Dim-$10$ rank & State & Dim-$10$ rank & State & Dim-$10$ rank \\
+\midrule
+$2$   & $5 - a$     & $35$  & $5 - b - d$ & $58$   & $5 - g$  \\
+$3$   & $3 - b$     & $23$  & $6 - u$     & $358$  & $7 - g$  \\
+$5$   & $2 - d$     & $25$  & $6 - v$     & $3578$ & $8 - g$  \\
+$8$   & $4 - g$     & $28$  & $6 - w$     & $235$  & $7 - uv$ \\
+$356$ & $7 - e$     & $38$  & $6 - g$     & $258$  & $7 - w$  \\
+\bottomrule
+\end{tabular}
+\caption{Dimension-$10$ ranks of the $15$ variable states of $H_{34}$. The $19$ fixed ranks are: $0$ ($\varnothing$); $4$ ($7$); $5$ ($37, 57$); $6$ ($357, 48$); $7$ ($248, 458, 238$); $8$ ($2348, 2458, 2357, 3567, 3568, 2358$); $9$ ($234568, 23578, 35678$); $10$ ($\Top$).}\label{tab:deficits}
+\end{table}
+
+\section{Complete Per-Pair Meet Classification and Exact Excess Law on $H_{34}$}\label{sec:excess}
+
+For each unordered pair $\{x, y\} \subseteq H_{34}$, write $d_{\min,n}(x, y)$ for the minimum of $d_V(x, y)$ over faithful join-representations $V : H_{34} \to \Sub(K^n)$, $m(x, y) := d_{\min,10}(x, y)$, and $b(x, y) := \inf_{n \ge 10} d_{\min,n}(x, y)$.
+
+\begin{theorem}[Partition of All $561$ Pairs of $H_{34}$]\label{thm:pair-partition}
+Among the $\binom{34}{2} = 561$ unordered pairs in $H_{34}$ ($252$ comparable, $309$ incomparable):
+\begin{enumerate}
+\item Exactly $428$ pairs pass the Replacement Test~\eqref{eq:rep}, coinciding pair-by-pair with $(M_x) \wedge (M_y)$ on $H_{34}$; the Corollary~\ref{cor:dimbound} dimension bound $10 + k$ has histogram $\{10 : 338,\, 11 : 50,\, 12 : 20,\, 13 : 14,\, 14 : 6\}$.
+\item Exactly $133$ pairs fail permanently, with $b(x, y)$ histogram $\{0 : 428,\, 1 : 73,\, 2 : 37,\, 3 : 19,\, 4 : 3,\, 5 : 1\}$ and unique maximum $b(3567, 248) = 5$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The counts for \eqref{eq:rep}, $(M_x) \wedge (M_y)$, and $10 + k$ are checked exhaustively by \texttt{check.py}. The permanent lower bound derived recursively from Lemma~\ref{lem:interval-budget} below matches $b(x, y) = \inf_{n \ge 10} d_{\min,n}(x, y)$ on all $133$ failing pairs because it is attained at $n = 10$ for $130$ pairs (Theorem~\ref{thm:dim10-class}) and at $n \in \{11, 12\}$ for the remaining $3$ pairs (Theorem~\ref{thm:excess-law} and Table~\ref{tab:witnesses}). For $(3567, 248)$, put $u = 7 \le 3567$, $v = 48 \le 248$; then $3567 \wedge 248 = \varnothing$, $u \vee v = \Top$, $r(3567) - r(357) \ge r(\Top) - r(2357) \ge 2$, $r(357) - r(7) \ge 2$, and $r(248) - r(48) \ge 1$, giving
+\begin{align*}
+d_V(3567, 248)
+&= \bigl(r(3567)-r(357)\bigr) + \bigl(r(357)-r(7)\bigr) \\
+&\quad + \bigl(r(248)-r(48)\bigr) + \bigl(r(7)+r(48)-r(\Top)\bigr) \ge 5,
+\end{align*}
+attained at $n = 10$ where $r(3567) = 8$, $r(248) = 7$, $r(\Top) = 10$.
+\end{proof}
+
+\begin{lemma}[Interval Bounds, Budget Inequality, Padding, and Graph Lifts]\label{lem:interval-budget}
+Let $V : H_{34} \to \Sub(K^n)$ be faithful over any field $K$ with $r(\varnothing) = 0$ and $r(\Top) = n$.
+\begin{enumerate}
+\item \emph{Interval lower bounds.} Let $L(s, t)$ ($s \le t$) be the least fixed point initializing $L(s, t) \ge \mathrm{height}([s, t])$ and closing under $L(s, t) \ge L(s, m) + L(m, t)$ ($s \le m \le t$) and submodular transfer $L(u \wedge v, u) \ge L(v, u \vee v)$ (equivalently, the join-shift rule $L(s, t) \ge L(s \vee w, t \vee w)$ used in \texttt{check.py}). The iteration terminates (bounded above by $|\supp(t)| - |\supp(s)|$ from the coordinate model) and satisfies $r(t) - r(s) \ge L(s, t)$.
+\item \emph{Permanent excess identities and monotonicity.} For $z = x \wedge y$, $t = x \vee y$, and any $u \in [z, x]$, $v \in [z, y]$: we have monotonicity $d_V(x, y) \ge d_V(u, v)$ (as $V_u \cap V_v \subseteq V_x \cap V_y$ and $u \wedge v = z$); if $u \vee v = t$, then $d_V(x, y) = (r(x) - r(u)) + (r(y) - r(v)) + d_V(u, v)$; and with $w = u \vee y$,
+\begin{equation}\label{eq:mod-excess}
+d_V(x, y) = d_V(x, w) + \bigl(r(x \wedge w) - r(u)\bigr) + d_V(u, y)
+\end{equation}
+(symmetrically for $w = x \vee v$).
+\item \emph{Dimension-budget bound.} For every pair $(x, y)$ with $z = x \wedge y$ and $t = x \vee y$,
+\begin{equation}\label{eq:budget}
+d_V(x, y) + n \ge \max\bigl\{L(\varnothing, x) + L(z, y),\, L(\varnothing, y) + L(z, x)\bigr\} + L(t, \Top).
+\end{equation}
+In particular, $L(\varnothing, 2) \ge 4$, $L(\varnothing, 48) \ge 6$, $L(248, \Top) \ge 3$, and $d_V(2, 48) + n \ge 13$.
+\item \emph{Padding and graph lifts.} For incomparable $(x, y)$, $d_{\min,n+1}(x, y) \le d_{\min,n}(x, y)$. If $(x, y)$ satisfies
+\begin{equation}\label{eq:graph-lift}
+c(S) = c(S \cap x) \cup c(S \cap y) \qquad \text{for all } S \subseteq x \cup y,
+\end{equation}
+and $d_V(x, y) = k \ge 1$ in dimension $n$, then for every $0 \le s \le k$ there exists a faithful join-representation $V' : H_{34} \to \Sub(K^{n+s})$ over $K$ with $d_{V'}(x, y) = k - s$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)~Submodular transfer and join-shift are equivalent: for $s \le t$ and $w$, setting $u = t$, $v = s \vee w$ gives $s \le u \wedge v$, so $L(s, t) \ge L(u \wedge v, u) \ge L(v, u \vee v) = L(s \vee w, t \vee w)$; conversely taking $s = u \wedge v$, $t = u$, $w = v$ recovers submodular transfer. Termination and $r(t) - r(s) \ge L(s, t)$ follow by induction and comparison with the coordinate model. (2)~Direct expansion of $d_V$ and $V_u \cap V_v \subseteq V_x \cap V_y$ (matching \texttt{check.py}'s recursive \texttt{forced(x, y)}). (3)~Expanding $d_V(x, y) + n = r(x) + (r(y) - r(z)) + (r(\Top) - r(t))$ yields \eqref{eq:budget}. Here $L(357, 2357) \ge 2$ via $2357 \wedge 3567 = 357$, $2357 \vee 3567 = \Top$, and $3567 < 35678 < \Top$; hence $L(\varnothing, 2) \ge L(7, 2357) \ge 2 + 2 = 4$, $L(\varnothing, 48) \ge L(7, \Top) \ge L(7, 357) + L(357, 2357) + L(2357, \Top) \ge 6$, and $L(248, \Top) \ge 3$, giving $d_V(2, 48) + n \ge 13$.
+
+(4)~For padding, pick $m \in \mathcal{M}(H_{34})$ with $y \le m$, $x \not\le m$ and direct-sum $V$ with the $1$-dimensional block $V^{(m)}$. For the graph lift, write $V_x \cap V_y = V_z \oplus U$ ($\dim U = k$), take a surjection $\tau : U \twoheadrightarrow K^s$, and extend $\tau$ to $\tilde{\tau} : V_x \to K^s$ vanishing on $V_z$. For each $g \in \cB$, set $V'_g := \{(w, \tilde{\tau}(w)) : w \in V_{c(\{g\})}\}$ if $g \in x \setminus y$, $V'_g := V_{c(\{g\})} \oplus \{0\}$ if $g \in y$, and $V'_g := V_{c(\{g\})} \oplus K^s$ if $g \notin x \cup y$, and put $V'_{c(S)} := \sum_{g \in S} V'_g$. If $S \not\subseteq x \cup y$, then $\sum_{g \in S} V'_g = V_{c(S)} \oplus K^s$. If $S \subseteq x \cup y$, then $\tilde{\tau}|_{V_z} = 0$ ensures $V'_h = \{(w, \tilde{\tau}(w)) : w \in V_{c(\{h\})}\}$ for every $h \in x$, so by \eqref{eq:graph-lift} every $V'_h$ with $h \in c(S)$ lies in $\sum_{g \in S} V'_g$, and $V'_{c(S)}$ is well-defined. Projection to $K^n$ preserves faithfulness, and $V'_x \cap V'_y = (V_z \oplus \ker \tau) \oplus \{0\}$ gives $d_{V'}(x, y) = k - s$.
+\end{proof}
+
+\begin{lemma}[Quotient-by-$F$ Rank Bound]\label{lem:3568}
+In every faithful join-representation $V : H_{34} \to \Sub(K^n)$ over any field $K$ ($r(\varnothing) = 0$, $r(\Top) = n$), we have $r(3568) \ge 8$. Hence
+\[
+d_V(2, 3568) + n \ge 13, \qquad d_V(23, 3568) + n \ge 12, \qquad d_V(25, 3568) + n \ge 12;
+\]
+in particular, attaining $d_V(2, 3568) = 1$ requires $n \ge 12$.
+\end{lemma}
+
+\begin{proof}
+Set $F := V_7$ and $\bar{r}(s) := \dim((V_s + F)/F) = r(s \vee 7) - r(7)$. Then $r(3568) = \bar{r}(3568) + \dim(V_{3568} \cap F)$. We have $\bar{r}(3568) = (r(35678) - r(3567)) + (r(3567) - r(357)) + (r(357) - r(7)) \ge 1 + 2 + 2 = 5$. Meanwhile, $r(8) \ge r(3578) - r(7) = \bar{r}(358)$, $r(38) - r(8) \ge r(2348) - r(48) \ge 2$, and $r(358) - r(38) \ge 1$ sum to $r(358) \ge \bar{r}(358) + 3$, so $\dim(V_{3568} \cap F) \ge \dim(V_{358} \cap F) = r(358) - \bar{r}(358) \ge 3$. Thus $r(3568) \ge 8$.
+
+Splitting at $357$ and using $r(2357) - r(357) \ge r(\Top) - r(3567) \ge 2$ gives $r(2357) - r(37) = (r(2357) - r(357)) + (r(357) - r(37)) \ge 3$ and $r(2357) - r(57) \ge 3$, so $r(23) - r(3) \ge 3$ and $r(25) - r(5) \ge 3$. Together with $r(2) \ge 4$, $r(3568) \ge 8$, and $n - r(234568) \ge 1$, this gives the three bounds $13, 12, 12$.
+\end{proof}
+
+\begin{theorem}[Exact Dimension-Budget Excess Formula]\label{thm:excess-law}
+For all $561$ pairs $(x, y)$ in $H_{34}$, all $n \ge 10$, and every field $K$,
+\begin{equation}\label{eq:excess-law}
+d_{\min,n}(x, y) = \max\bigl\{b(x, y),\, m(x, y) + 10 - n\bigr\}.
+\end{equation}
+The $561$ pairs partition into:
+\begin{enumerate}
+\item $535$ pairs with $m(x, y) = b(x, y)$;
+\item $23$ pairs with $m(x, y) > b(x, y) = 0$, all obeying \eqref{eq:graph-lift} and matching \eqref{eq:budget} sharply, giving cumulative individually exact counts: $n = 10$: $405$ ($286$ always exact, $119$ model-dependent; $156$ fail); $n = 11$: $421$ ($+16$); $n = 12$: $425$ ($+4$: $(2, 38), (2, 358), (25, 38), (25, 458)$); $n \ge 13$: $428$ ($+3$: $(2, 48), (2, 458), (25, 48)$);
+\item $3$ persistent-error-$1$ pairs $(2, 3568), (23, 3568), (25, 3568)$ with $m = 3, 2, 2$, attaining excess $1$ at sharp dimensions $12, 11, 11$ via the graphic witnesses \texttt{D12}, \texttt{D11B}, \texttt{D11D} (Table~\ref{tab:witnesses}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Case~(1) follows from padding monotonicity. In Case~(2), \texttt{check.py} verifies both $d_V(x, y) + n \ge m(x, y) + 10$ via \eqref{eq:budget} and condition \eqref{eq:graph-lift} for all $23$ pairs, so Lemma~\ref{lem:interval-budget}(4) gives sharp attainability over every field. In Case~(3), Lemma~\ref{lem:3568} and \eqref{eq:mod-excess} at $v = 356 < 3568$ give the lower bound; Table~\ref{tab:witnesses} exhibits graphic matroid realizations (valid over every field~\cite{Oxley2011}) projecting onto \texttt{10000011} (hence faithful) that satisfy Table~\ref{tab:rules} and attain $d(2, 3568) = 1$ at $n = 12$ (\texttt{D12}; and $d = 2$ at $n = 11$ via \texttt{D11B}), $d(23, 3568) = 1$ at $n = 11$ (\texttt{D11B}), and $d(25, 3568) = 1$ at $n = 11$ (\texttt{D11D}). Padding extends attainability to all larger $n$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Gen. & \texttt{D12} ($\dim 12$) & \texttt{D11B} ($\dim 11$) & \texttt{D11D} ($\dim 11$) \\
+\midrule
+$A'$ & $0{-}10,\, 1{-}11,\, 3,\, 5{-}9$ & $0{-}10,\, 1,\, 3,\, 5{-}9$ & $0,\, 1{-}10,\, 3,\, 5{-}9$ \\
+$B'$ & $1,\, 5,\, 6$ & $1,\, 5,\, 6$ & $1,\, 5,\, 6$ \\
+$C'$ & $0, 1, 2, 3, 8, 9, 10, 11$ & $0, 1, 2, 3, 8, 9, 10$ & $0, 1, 2, 3, 8, 9, 10$ \\
+$D'$ & $0,\, 4$ & $0,\, 4$ & $0,\, 4$ \\
+$E'$ & $0, 1, 2, 4, 5, 6, 8$ & $0, 1, 2, 4, 5, 6, 8$ & $0, 1, 2, 4, 5, 6, 8$ \\
+$F'$ & $4, 5, 6, 7, 10, 11$ & $4, 5, 6, 7, 10$ & $4, 5, 6, 7, 10$ \\
+$G'$ & $0, 1, 2, 3$ & $0, 1, 2, 3$ & $0, 1, 2, 3$ \\
+\midrule
+Target & $d(2, 3568) = 1$ & $d(23, 3568) = 1$ & $d(25, 3568) = 1$ \\
+\bottomrule
+\end{tabular}
+\caption{Characteristic-free graphic witnesses for the three exceptional pairs ($i$ denotes $e_i$; $i{-}j$ denotes $e_i - e_j$).}\label{tab:witnesses}
+\end{table}
+
+\begin{proposition}[Dimension-$10$ Rank-List Recovery]\label{prop:dim10-id}
+Across the $64$ dimension-$10$ rank tables, the $119$ model-dependent binary exact-meet tests $\ind[d_V(x, y) = 0]$ form $48$ classes, where a test and its negation count as one class. Among the sets of classes that tell two of the tables apart, $62$ are minimal under inclusion.
+\begin{enumerate}
+\item Fixed recovery requires exactly $8$ queries ($1{,}273$ optimal $8$-class panels; $1{,}322{,}064$ pair panels), realized explicitly by
+\begin{align*}
+&(3, 48),\quad (5, 48),\quad (3578, 2357),\quad (23, 248), \\
+&(25, 248),\quad (28, 2357),\quad (3568, 3567),\quad (356, 357).
+\end{align*}
+\item Adaptive recovery requires $6 = \log_2 64$ queries, starting with the $32/32$ split $(235, 2458)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Table~\ref{tab:deficits}, the eight explicit queries have excesses $1-b, 1-d, 1-g, a-u, a-v, a-w, e, b+d-e$. The first three read $b, d, g$; since $uw = 0$, the fourth and sixth are simultaneously exact iff $a = 0$, determining $a$ and then $u, v, w$; finally $e = 0$ and $e = b + d$ uniquely determine $e \in \{0, \dots, b + d\}$. Moreover, $d_V(235, 2458) = v(1 - u)$ splits the $64$ tables $32/32$. Impossibility of $7$ fixed queries, panel counts, and the depth-$6$ tree are verified in \texttt{check.py}.
+\end{proof}
+
+\section{Simultaneous Exact Meets in Dimensions $10$ and $11$ and Disjoint Conflict Certificates}\label{sec:simul}
+
+Let $\ex_n(H_{34})$ denote the maximum number of simultaneously exact meets in a faithful join-representation $V : H_{34} \to \Sub(K^n)$.
+
+\begin{theorem}[Dimension-$10$ Optimum and Pareto Frontier]\label{thm:dim10-opt}
+Over every field $K$, $\ex_{10}(H_{34}) = 364$, uniquely attained by \texttt{11102011} (generator ranks $(4, 2, 6, 1, 5, 4, 4)$). Table~\ref{tab:pareto} gives the complete $5$-point Pareto frontier for (exact pairs, total excess).
+\end{theorem}
+
+\begin{proof}
+Immediate by evaluating all $64$ rank tables of Theorem~\ref{thm:dim10-class} (verified in \texttt{check.py}).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lcrcl@{}}
+\toprule
+Code (\texttt{abdgeuvw}) & Generator ranks & Exact pairs & Total excess & Role \\
+\midrule
+\texttt{10010011} & $(4, 3, 6, 2, 7, 4, 3)$ & $338$ & $385$ & Min total excess \\
+\texttt{10000011} & $(4, 3, 6, 2, 7, 4, 4)$ & $344$ & $390$ & Pareto point \\
+\texttt{11001011} & $(4, 2, 6, 2, 6, 4, 4)$ & $345$ & $394$ & Pareto point \\
+\texttt{11112011} & $(4, 2, 6, 1, 5, 4, 3)$ & $357$ & $402$ & Pareto point (min gen.\ sum $25$) \\
+\texttt{11102011} & $(4, 2, 6, 1, 5, 4, 4)$ & $364$ & $407$ & Unique dim-$10$ max exact \\
+\midrule
+\texttt{00000000} & $(5, 3, 6, 2, 7, 4, 4)$ & $338$ & $438$ & Coordinate baseline (non-Pareto) \\
+\bottomrule
+\end{tabular}
+\caption{The $5$-point Pareto frontier at dimension $10$ versus coordinate model \texttt{00000000}.}\label{tab:pareto}
+\end{table}
+
+\begin{lemma}[$10$-Functional Projection Lemma]\label{lem:proj10}
+Let $V : H_{34} \to \Sub(K^{11})$ be faithful over any field $K$ with $V_{\varnothing} = 0$ and $V_{\Top} = K^{11}$. Let $\Phi : K^{11} \twoheadrightarrow K^{10}$ be the projection of Proposition~\ref{prop:dual-norm}(1), with $1$-dimensional kernel $L := \ker \Phi$, faithful dimension-$10$ image $W_s := \Phi(V_s)$, and $S_0 := \{s \in H_{34} : L \not\subseteq V_s\}$. Then $r_V(s) = r_W(s) + \ind[s \notin S_0]$, $S_0$ is a proper downset containing $\varnothing$ and excluding $\Top$, and $S_0$ is closed under every $W$-exact join ($x, y \in S_0,\, d_W(x, y) = 0 \implies x \vee y \in S_0$).
+\end{lemma}
+
+\begin{proof}
+Rank-nullity gives $r_V(s) = r_W(s) + \dim(V_s \cap L) = r_W(s) + \ind[s \notin S_0]$, and clearly $\varnothing \in S_0$, $\Top \notin S_0$, and $S_0$ is a downset. If $x, y \in S_0$ and $d_W(x, y) = 0$, then $x \wedge y \in S_0$ and
+\begin{align*}
+r_V(x \vee y) &= r_V(x) + r_V(y) - \dim(V_x \cap V_y) \\
+&\le r_W(x) + r_W(y) - r_W(x \wedge y) = r_W(x \vee y) + d_W(x, y) = r_W(x \vee y),
+\end{align*}
+forcing $\ind[x \vee y \notin S_0] = 0$, i.e., $x \vee y \in S_0$.
+\end{proof}
+
+\begin{theorem}[Sharp Dimension-$11$ Simultaneous Optimum]\label{thm:dim11-opt}
+Over every field $K$, $\ex_{11}(H_{34}) = 370$ ($252$ comparable and $118$ incomparable exact pairs; $58$ attainable pairs fail).
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound.} Consider the graphic representation \texttt{W11\_370} in Table~\ref{tab:w11} (a $1$-dimensional graph lift of \texttt{11102011} at $(356, 57)$). Dropping coordinate $10$ recovers a faithful realization of \texttt{11102011} over every field $K$, and all seven closure rules of Table~\ref{tab:rules} hold directly. Since $e_{10} \in A', C', G'$ and $e_{10} = e_5 - (e_5 - e_{10}) \in B' + F' = V'_{37}$, we obtain $S_0 = \{s : e_{10} \notin V'_s\} = \{\varnothing, 3, 5, 35, 356, 7, 57\}$. Writing $\delta(s) = \ind[s \notin S_0]$, we have $\Delta d(x, y) = \delta(x) + \delta(y) - \delta(x \vee y) - \delta(x \wedge y)$:
+\begin{itemize}
+\item $\Delta d(x, y) = 0$ unless either $x, y \notin S_0$ with $x \wedge y \in S_0$ ($\Delta d = +1$) or $x, y \in S_0$ with $x \vee y \notin S_0$ ($\Delta d = -1$).
+\item Every $s \notin S_0$ lies above one of the three minimal elements $\{2, 8, 37\}$ outside $S_0$, and in \texttt{11102011} we have $e_1 \in A \cap G \cap (B + F)$, so $e_1 \in V_s$ for all $s \notin S_0$. At the maximal elements of $S_0$, $e_1 \notin E = V_{356}$ and $e_1 \notin D + F = V_{57}$, so $e_1 \notin V_z$ for all $z \in S_0$. Thus $x, y \notin S_0, x \wedge y \in S_0 \implies e_1 \in (V_x \cap V_y) \setminus V_{x \wedge y} \implies d_0(x, y) \ge 1$; zero of the $364$ exact meets are lost.
+\item The pairs in $S_0$ with $x \vee y \notin S_0$ are precisely $(3, 7), (3, 57), (35, 7), (35, 57), (356, 7), (356, 57)$; all six have $d_0(x, y) = 1$ in \texttt{11102011} and drop to $0$.
+\end{itemize}
+Hence \texttt{W11\_370} attains $364 + 6 = 370$ exact meets over every field $K$.
+
+\emph{Upper bound.} Given any faithful $V : H_{34} \to \Sub(K^{11})$, pass to $V_{\Top}/V_{\varnothing}$ to normalize $V_{\varnothing} = 0$ and $V_{\Top} = K^m$; by Theorem~\ref{thm:dim10-sharp}, $m \in \{10, 11\}$. If $m = 10$, Theorem~\ref{thm:dim10-opt} gives at most $\ex_{10}(H_{34}) = 364 < 370$ exact meets; if $m = 11$, Lemma~\ref{lem:proj10} applies, and exhaustive enumeration in \texttt{check.py} over all $64$ dimension-$10$ rank tables $r_W$ and all exact-join-closed downsets $S_0$ finds that no pair $(r_W, S_0)$ exceeds $370$ zero-excess pairs.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}lllcc@{}}
+\toprule
+Gen. & State & Spanning vectors in $K^{11}$ & Rank (\texttt{W11\_370}) & Rank (\texttt{11102011}) \\
+\midrule
+$A'$ & $2$   & $e_0,\, e_1,\, e_3,\, e_5 - e_9,\, e_{10}$ & $5$ & $4$ \\
+$B'$ & $3$   & $e_5 - e_{10},\, e_1 - e_6$ & $2$ & $2$ \\
+$C'$ & $48$  & $e_0,\, e_1,\, e_2,\, e_3,\, e_8,\, e_9,\, e_{10}$ & $7$ & $6$ \\
+$D'$ & $5$   & $e_0 - e_4$ & $1$ & $1$ \\
+$E'$ & $356$ & $e_5 - e_{10},\, e_1 - e_6,\, e_0 - e_4,\, e_2,\, e_8$ & $5$ & $5$ \\
+$F'$ & $7$   & $e_4,\, e_5,\, e_6,\, e_7$ & $4$ & $4$ \\
+$G'$ & $8$   & $e_0,\, e_1,\, e_2,\, e_3,\, e_{10}$ & $5$ & $4$ \\
+\bottomrule
+\end{tabular}
+\caption{Characteristic-free graphic witness \texttt{W11\_370} attaining $\ex_{11}(H_{34}) = 370$.}\label{tab:w11}
+\end{table}
+
+\begin{proposition}[Explicit Algebraic Conflict Certificates]\label{prop:conflicts}
+In every faithful join-representation $V : H_{34} \to \Sub(K^n)$ over any field $K$, individually attainable pairs satisfy universal positive-sum identities such as
+\begin{align}
+d_V(2, 48) + d_V(2357, 248) &= d_V(48, 2357) \ge 4, \label{eq:conf1} \\
+d_V(2, 8) + d_V(2357, 28) &= d_V(8, 2357) \ge 2, \label{eq:conf2} \\
+d_V(25, 58) + d_V(2357, 258) &= d_V(2357, 58) \ge 1, \label{eq:conf3} \\
+d_V(235, 3567) + d_V(356, 7) &= d_V(235, 356) + d_V(7, 234568) \ge 3. \label{eq:conf4}
+\end{align}
+More generally, \texttt{check.py} lists and checks: (1)~$46$ pairwise-disjoint algebraic conflicts valid at $n = 11$ ($33$ dimension-independent, $13$ dimension-$11$ budget), giving $\ex_{11}(H_{34}) \le 428 - 46 = 382$; and (2)~$36$ pairwise-disjoint dimension-independent conflicts valid in arbitrary finite dimension $n \ge 10$, proving $\max_{n \ge 10} \ex_n(H_{34}) \le 428 - 36 = 392$.
+\end{proposition}
+
+\begin{proof}
+Expanding $d_V$ proves \eqref{eq:conf1}--\eqref{eq:conf4} directly, with lower bounds from $L(7, 2357) \ge 4$, \eqref{eq:mod-excess} ($r(357) - r(7) \ge 2$ and $r(357) - r(57) \ge 1$), and $L(48, 234568) \ge 3$. Any $c$ pairwise-disjoint conflicts among the $428$ attainable pairs force $\ex_n(H_{34}) \le 428 - c$; all $46$ and $36$ certificates are checked in \texttt{check.py}.
+\end{proof}
+
+\begin{question}\label{q:unrestricted}
+What is the exact value of $\max_{n \ge 10} \ex_n(H_{34}) \in [370, 392]$, and does any ambient dimension $n \ge 12$ strictly exceed $370$?
+\end{question}
+
+\section{What the Program Checks}\label{sec:verif}
+
+The program \texttt{check.py} that comes with this paper (Python~$3.9$ or later, standard library only, run with \texttt{python3 -IB check.py}) checks:
+\begin{itemize}
+\item the $n = 2, \dots, 7$ census (Table~\ref{tab:census}) and uniqueness of $L_7$;
+\item $H_{34}$ ($72$ covers, $10$ meet-irreducibles, $84$ downsets), congruence collapse across all $72$ covers, and Remark~\ref{rem:threshold-id}'s threshold-query counts ($45$ queries, $8$ fixed across $4$ optimal panels, $6$ adaptive with path sum $175$);
+\item Theorem~\ref{thm:dim10-class}'s $2{,}752$ normalized tuples over $\Ftwo$ with their $32$ generator rank vectors and $64$ rank tables, the explicit realizations of the converse over $\Ftwo$, $\mathbb{F}_3$, and $\mathbb{F}_5$, and the $5$-point Pareto frontier (Tables~\ref{tab:deficits} and~\ref{tab:pareto});
+\item the exact excess law \eqref{eq:excess-law} across all $561$ pairs, Table~\ref{tab:witnesses}'s graphic witnesses \texttt{D12}, \texttt{D11B}, \texttt{D11D}, and Proposition~\ref{prop:dim10-id}'s panel counts ($48, 62, 1{,}273, 1{,}322{,}064$), explicit $8$-pair panel, and $(235, 2458)$ adaptive root;
+\item Theorem~\ref{thm:dim11-opt}'s witness \texttt{W11\_370} (Table~\ref{tab:w11}) and exhaustive upper bound via Lemma~\ref{lem:proj10}, together with Proposition~\ref{prop:conflicts}'s four displayed conflict identities and the $46$ dimension-$11$ and $36$ dimension-independent disjoint conflict packings.
+\end{itemize}
+It does not repeat the arguments for arbitrary lattices, representations, dimensions, and fields; they are given in the text.
+
+The question which lattices embed into modular lattices or into lattices of subspaces has a large literature. We have not compared Theorem~\ref{thm:replacement} with all of it and claim no priority for it.
+
+\section{Use of AI}
+
+The examples, proofs, programs and text were produced with substantial assistance from AI systems. All checks so far were made by AI systems. Human readers are welcome.
+
+\begin{thebibliography}{9}
+
+\bibitem{Birkhoff1967}
+G.~Birkhoff, \emph{Lattice Theory}, 3rd ed., AMS Colloq.\ Publ., Vol.~25, American Mathematical Society, Providence, RI, 1967.
+
+\bibitem{Gratzer2011}
+G.~Gr\"atzer, \emph{Lattice Theory: Foundation}, Birkh\"auser/Springer Basel AG, Basel, 2011.
+
+\bibitem{Oxley2011}
+J.~Oxley, \emph{Matroid Theory}, 2nd ed., Oxford Graduate Texts in Mathematics, Vol.~21, Oxford University Press, Oxford, 2011.
+
+\end{thebibliography}
+
+\end{document}
