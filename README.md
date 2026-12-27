@@ -4,6 +4,8 @@
 
 [Read the research](https://math.hopperlabs.ai/) · [Explore the figures](#explore-the-figures) · [Reproduce the results](REPRODUCE.md) · [Browse the catalog](catalog.json) · [Suggest a correction](CORRECTIONS.md)
 
+Eric Garthoffner directs and coordinates the AI-assisted HopperLabs mathematics project. [Find the original bylines, dates and citations for nine papers](citations/2026-12-27/) or [replay the finite Markov certificates](supplements/2026-12-27/m031-032/).
+
 ## New papers · 25 December 2026
 
 - **[Subspace Representations of Finite Lattices Preserving a Specified Meet](releases/2026-12-25/v1/x60/paper.pdf)** (X60)
