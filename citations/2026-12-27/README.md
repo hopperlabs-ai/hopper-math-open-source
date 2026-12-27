@@ -8,17 +8,19 @@ AI systems contributed substantially to the mathematics, examples, verification 
 
 ## Original editions
 
-| Paper | Printed credit | Edition date | PDF in a public push by (UTC) |
-| --- | --- | --- | --- |
-| [When pair counts force a large move](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/8d9e305134c00b4ede7d90e913faed194b033963/releases/2026-12-19/v1/k3q/paper.pdf) | Hopperlabs | 2026-12-19 | 2026-12-21 08:25:06 |
-| [The sharp balance gap at incomparability degree four](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/d2fbbe2e9bbf98ef80a9259162082a68cf7ec825/releases/2026-12-21/v1/width/paper.pdf) | HopperLabs | 2026-12-21 | 2026-12-21 08:25:06 |
-| [Higher Neumann modes on a circular annulus](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/d2fbbe2e9bbf98ef80a9259162082a68cf7ec825/releases/2026-12-21/v1/annulus/paper.pdf) | HopperLabs | 2026-12-21 | 2026-12-21 08:25:06 |
-| [Sharp density bounds for locally sparse surface maps](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/d2fbbe2e9bbf98ef80a9259162082a68cf7ec825/releases/2026-12-21/v1/surface/paper.pdf) | HopperLabs | 2026-12-21 | 2026-12-21 08:25:06 |
-| [The exact three-cell entropy game under a maximal correlation cap](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/d2fbbe2e9bbf98ef80a9259162082a68cf7ec825/releases/2026-12-21/v1/entropy/paper.pdf) | HopperLabs | 2026-12-21 | 2026-12-21 08:25:06 |
-| [A forced move of 26 rows in a binary graph model](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/39188663ae3549ac0041ed6440183f8c4b9f228f/releases/2026-12-21/v2/t26/paper.pdf) | HopperLabs Mathematics | 2026-12-21 | 2026-12-22 04:17:51 |
-| [A question of Gowers on union-closed families](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/a89b287d7f08dc0b3199e1d86d88fb0edb2708fe/releases/2026-12-22/v1/gowers-cutoff/paper.pdf) | Eric Garthoffner | 2026-12-22 | 2026-12-22 04:17:51 |
-| [Large moves and gaps in binary bipartite tables](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/39188663ae3549ac0041ed6440183f8c4b9f228f/releases/2026-12-21/v2/m031-032/paper.pdf) | HopperLabs Mathematics | 2026-12-21 | 2026-12-22 04:17:51 |
-| [A denominator bound for binary bipartite Markov width](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/39188663ae3549ac0041ed6440183f8c4b9f228f/releases/2026-12-21/v2/m033/paper.pdf) | HopperLabs Mathematics | 2026-12-21 | 2026-12-22 04:17:51 |
+Seven preprints have version-specific DOIs. Each Zenodo record includes the original PDF and a ZIP with verification materials. Use the linked DOI to cite that edition. The other two papers have permanent links to specific Git commits.
+
+| Paper | Printed credit | Edition date | PDF in a public push by (UTC) | Version DOI |
+| --- | --- | --- | --- | --- |
+| [When pair counts force a large move](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/8d9e305134c00b4ede7d90e913faed194b033963/releases/2026-12-19/v1/k3q/paper.pdf) | Hopperlabs | 2026-12-19 | 2026-12-21 08:25:06 | [10.5281/zenodo.25675439](https://doi.org/10.5281/zenodo.25675439) |
+| [The sharp balance gap at incomparability degree four](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/d2fbbe2e9bbf98ef80a9259162082a68cf7ec825/releases/2026-12-21/v1/width/paper.pdf) | HopperLabs | 2026-12-21 | 2026-12-21 08:25:06 | [10.5281/zenodo.25675488](https://doi.org/10.5281/zenodo.25675488) |
+| [Higher Neumann modes on a circular annulus](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/d2fbbe2e9bbf98ef80a9259162082a68cf7ec825/releases/2026-12-21/v1/annulus/paper.pdf) | HopperLabs | 2026-12-21 | 2026-12-21 08:25:06 | [10.5281/zenodo.25675517](https://doi.org/10.5281/zenodo.25675517) |
+| [Sharp density bounds for locally sparse surface maps](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/d2fbbe2e9bbf98ef80a9259162082a68cf7ec825/releases/2026-12-21/v1/surface/paper.pdf) | HopperLabs | 2026-12-21 | 2026-12-21 08:25:06 | [10.5281/zenodo.25675530](https://doi.org/10.5281/zenodo.25675530) |
+| [The exact three-cell entropy game under a maximal correlation cap](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/d2fbbe2e9bbf98ef80a9259162082a68cf7ec825/releases/2026-12-21/v1/entropy/paper.pdf) | HopperLabs | 2026-12-21 | 2026-12-21 08:25:06 | [10.5281/zenodo.25675542](https://doi.org/10.5281/zenodo.25675542) |
+| [A forced move of 26 rows in a binary graph model](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/39188663ae3549ac0041ed6440183f8c4b9f228f/releases/2026-12-21/v2/t26/paper.pdf) | HopperLabs Mathematics | 2026-12-21 | 2026-12-22 04:17:51 | [10.5281/zenodo.25675457](https://doi.org/10.5281/zenodo.25675457) |
+| [A question of Gowers on union-closed families](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/a89b287d7f08dc0b3199e1d86d88fb0edb2708fe/releases/2026-12-22/v1/gowers-cutoff/paper.pdf) | Eric Garthoffner | 2026-12-22 | 2026-12-22 04:17:51 | [10.5281/zenodo.25675381](https://doi.org/10.5281/zenodo.25675381) |
+| [Large moves and gaps in binary bipartite tables](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/39188663ae3549ac0041ed6440183f8c4b9f228f/releases/2026-12-21/v2/m031-032/paper.pdf) | HopperLabs Mathematics | 2026-12-21 | 2026-12-22 04:17:51 | — |
+| [A denominator bound for binary bipartite Markov width](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/39188663ae3549ac0041ed6440183f8c4b9f228f/releases/2026-12-21/v2/m033/paper.pdf) | HopperLabs Mathematics | 2026-12-21 | 2026-12-22 04:17:51 | — |
 
 [Download BibTeX](papers.bib) · [See the statements, commits and file hashes](papers.json) · [Check the public event details](events.json)
 
@@ -28,7 +30,9 @@ The Gowers paper addresses his [second cutoff question](https://gowers.wordpress
 
 ## How to interpret the dates
 
-The edition date identifies the manuscript. GitHub’s [public events feed](https://docs.github.com/en/rest/activity/events#list-repository-events) supplied the times in the last column. A push containing a PDF establishes a date by which that copy was public. An earlier upload may exist. The dates alone do not establish priority.
+DataCite registered the seven DOIs on **27 December 2026**. The publication dates recorded on Zenodo refer to the earlier public editions. For the 26-row paper the manuscript is dated 21 December and the public push is dated 22 December, so the deposit uses 22 December. The [machine-readable records](papers.json) include each DOI, registration time and ZIP digest. The PDF digest is in `files_sha256`.
+
+The edition date identifies the manuscript. GitHub’s [public events feed](https://docs.github.com/en/rest/activity/events#list-repository-events) supplied the times in the public push column. A push containing a PDF establishes a date by which that copy was public. An earlier upload may exist. The dates alone do not establish priority.
 
 * GitHub reported creation of the main branch at 02:55:36 UTC on 21 December 2026. That event carried no commit hash, so we use later pushes for the file comparisons.
 * Push [30969510308](https://github.com/hopperlabs-ai/hopper-math-open-source/commit/5d4f72c22b5ca58dd812b186f1e9cac11b385ea9) included the first five PDFs. The K(3,q) paper also appeared on MathGraph on 19 December. The project’s deployment record and live check from that date identify the same PDF, proof archive and checker.
