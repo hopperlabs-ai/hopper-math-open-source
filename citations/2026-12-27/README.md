@@ -8,7 +8,7 @@ AI systems contributed substantially to the mathematics, examples, verification 
 
 ## Original editions
 
-Seven preprints have version-specific DOIs. Each Zenodo record includes the original PDF and a ZIP with verification materials. Use the linked DOI to cite that edition. The other two papers have permanent links to specific Git commits.
+All nine preprints have version-specific DOIs. Each Zenodo record includes the original PDF and a ZIP with verification materials. Use the linked DOI to cite that edition. The paper titles link to the PDFs at their original Git commits.
 
 | Paper | Printed credit | Edition date | PDF in a public push by (UTC) | Version DOI |
 | --- | --- | --- | --- | --- |
@@ -19,8 +19,8 @@ Seven preprints have version-specific DOIs. Each Zenodo record includes the orig
 | [The exact three-cell entropy game under a maximal correlation cap](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/d2fbbe2e9bbf98ef80a9259162082a68cf7ec825/releases/2026-12-21/v1/entropy/paper.pdf) | HopperLabs | 2026-12-21 | 2026-12-21 08:25:06 | [10.5281/zenodo.25675542](https://doi.org/10.5281/zenodo.25675542) |
 | [A forced move of 26 rows in a binary graph model](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/39188663ae3549ac0041ed6440183f8c4b9f228f/releases/2026-12-21/v2/t26/paper.pdf) | HopperLabs Mathematics | 2026-12-21 | 2026-12-22 04:17:51 | [10.5281/zenodo.25675457](https://doi.org/10.5281/zenodo.25675457) |
 | [A question of Gowers on union-closed families](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/a89b287d7f08dc0b3199e1d86d88fb0edb2708fe/releases/2026-12-22/v1/gowers-cutoff/paper.pdf) | Eric Garthoffner | 2026-12-22 | 2026-12-22 04:17:51 | [10.5281/zenodo.25675381](https://doi.org/10.5281/zenodo.25675381) |
-| [Large moves and gaps in binary bipartite tables](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/39188663ae3549ac0041ed6440183f8c4b9f228f/releases/2026-12-21/v2/m031-032/paper.pdf) | HopperLabs Mathematics | 2026-12-21 | 2026-12-22 04:17:51 | — |
-| [A denominator bound for binary bipartite Markov width](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/39188663ae3549ac0041ed6440183f8c4b9f228f/releases/2026-12-21/v2/m033/paper.pdf) | HopperLabs Mathematics | 2026-12-21 | 2026-12-22 04:17:51 | — |
+| [Large moves and gaps in binary bipartite tables](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/39188663ae3549ac0041ed6440183f8c4b9f228f/releases/2026-12-21/v2/m031-032/paper.pdf) | HopperLabs Mathematics | 2026-12-21 | 2026-12-22 04:17:51 | [10.5281/zenodo.25675921](https://doi.org/10.5281/zenodo.25675921) |
+| [A denominator bound for binary bipartite Markov width](https://github.com/hopperlabs-ai/hopper-math-open-source/blob/39188663ae3549ac0041ed6440183f8c4b9f228f/releases/2026-12-21/v2/m033/paper.pdf) | HopperLabs Mathematics | 2026-12-21 | 2026-12-22 04:17:51 | [10.5281/zenodo.25675934](https://doi.org/10.5281/zenodo.25675934) |
 
 [Download BibTeX](papers.bib) · [See the statements, commits and file hashes](papers.json) · [Check the public event details](events.json)
 
@@ -30,7 +30,7 @@ The Gowers paper addresses his [second cutoff question](https://gowers.wordpress
 
 ## How to interpret the dates
 
-DataCite registered the seven DOIs on **27 December 2026**. The publication dates recorded on Zenodo refer to the earlier public editions. For the 26-row paper the manuscript is dated 21 December and the public push is dated 22 December, so the deposit uses 22 December. The [machine-readable records](papers.json) include each DOI, registration time and ZIP digest. The PDF digest is in `files_sha256`.
+DataCite registered the nine DOIs on **27 December 2026**. The publication dates recorded on Zenodo refer to the earlier public editions. The 26-row paper and the two general Markov papers are dated 21 December. The public push occurred on 22 December, so those three deposits use 22 December. The finite checks for the two general papers appeared in supplements on 27 December. The [machine-readable records](papers.json) include each DOI, registration time and ZIP digest. The PDF digest is in `files_sha256`.
 
 The edition date identifies the manuscript. GitHub’s [public events feed](https://docs.github.com/en/rest/activity/events#list-repository-events) supplied the times in the public push column. A push containing a PDF establishes a date by which that copy was public. An earlier upload may exist. The dates alone do not establish priority.
 

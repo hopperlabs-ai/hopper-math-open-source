@@ -52,26 +52,23 @@ def verify(history, replay):
         url = f"https://github.com/{data['repository']}/blob/{first}/{folder}/paper.pdf"
         require(all(url in s and p["title"] in s for s in (cff, bib, guide)), name)
         require(p["byline"] in guide, name)
-        if name in {"m031-032", "m033"}:
-            require("zenodo" not in p, name)
-        else:
-            z = p["zenodo"]
-            doi = z["doi"]
-            match = re.fullmatch(r"10\.5281/zenodo\.([0-9]+)", doi)
-            require(match and doi not in dois, name)
-            dois.add(doi)
-            require(z["record_url"] == f"https://zenodo.org/records/{match.group(1)}", name)
-            issued = p["public_by_utc"][:10] if name == "t26" else p["edition_date"]
-            require(z["publication_date"] == issued, name)
-            require(re.fullmatch(r"2026-12-27T\d\d:\d\d:\d\d(\.\d+)?Z", z["registered_utc"]), name)
-            require(re.fullmatch("[0-9a-f]{64}", z["support_sha256"]), name)
-            for source, sep, marker in [
-                (cff, "  - type: unpublished", f'    doi: "{doi}"'),
-                (bib, "@unpublished{", "  doi = {" + doi + "}"),
-                (guide, "\n", f"[{doi}](https://doi.org/{doi})"),
-            ]:
-                require(source.count(marker) == 1 and
-                        any(url in entry and marker in entry for entry in source.split(sep)), name)
+        z = p["zenodo"]
+        doi = z["doi"]
+        match = re.fullmatch(r"10\.5281/zenodo\.([0-9]+)", doi)
+        require(match and doi not in dois, name)
+        dois.add(doi)
+        require(z["record_url"] == f"https://zenodo.org/records/{match.group(1)}", name)
+        issued = p["public_by_utc"][:10] if name in {"t26", "m031-032", "m033"} else p["edition_date"]
+        require(z["publication_date"] == issued, name)
+        require(re.fullmatch(r"2026-12-27T\d\d:\d\d:\d\d(\.\d+)?Z", z["registered_utc"]), name)
+        require(re.fullmatch("[0-9a-f]{64}", z["support_sha256"]), name)
+        for source, sep, marker in [
+            (cff, "  - type: unpublished", f'    doi: "{doi}"'),
+            (bib, "@unpublished{", "  doi = {" + doi + "}"),
+            (guide, "\n", f"[{doi}](https://doi.org/{doi})"),
+        ]:
+            require(source.count(marker) == 1 and
+                    any(url in entry and marker in entry for entry in source.split(sep)), name)
         if history:
             git("merge-base", "--is-ancestor", first, head)
         require("paper.pdf" in p["files_sha256"], name)
@@ -86,8 +83,8 @@ def verify(history, replay):
                 if filename == "paper.pdf":
                     require(git("show", f"{first}:{relative}") == current, first)
             files += 1
-    require(len(dois) == 7, "version-specific DOIs")
-    print("Cross-checked seven version DOIs across JSON, BibTeX, CFF and the guide.", flush=True)
+    require(len(dois) == len(PAPERS), "version-specific DOIs")
+    print("Cross-checked nine version DOIs across JSON, BibTeX, CFF and the guide.", flush=True)
     lower = CERTS / "m031-032"
     upper = CERTS / "m033"
     common = {"check.py", "check.json"}

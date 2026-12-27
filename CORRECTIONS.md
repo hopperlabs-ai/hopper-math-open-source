@@ -22,7 +22,7 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
-**2026-12-27 · Preprint identifiers.** The [citation guide](citations/2026-12-27/) links to the seven preprints deposited on Zenodo with verification material. Each DOI identifies one edition. The table separates the manuscript and public push dates from the date of DOI registration. The original PDF files and credit lines are unchanged.
+**2026-12-27 · Preprint identifiers.** The [citation guide](citations/2026-12-27/) links to the nine preprints deposited on Zenodo with verification material. The two general Markov papers have separate records with the original TeX files and the restored finite checks. Each DOI identifies one edition. The table separates the manuscript and public push dates from the date of DOI registration. The original PDF files and credit lines are unchanged.
 
 **2026-12-27 · Four-bit upper-bound calculation.** The [M033 supplement](supplements/2026-12-27/m033/) restores the two verification files named in the [upper-bound paper](releases/2026-12-21/v2/m033/paper.tex). It reproduces the arithmetic of the existing 75,165,762,896 ceiling. The proof and bound are unchanged.
 
