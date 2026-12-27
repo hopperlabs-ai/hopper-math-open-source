@@ -22,6 +22,8 @@ We record substantive changes here, with links to the affected versions. A corre
 
 ## Release history
 
+**2026-12-27 · Four-bit upper-bound calculation.** The [M033 supplement](supplements/2026-12-27/m033/) restores the two verification files named in the [upper-bound paper](releases/2026-12-21/v2/m033/paper.tex). It reproduces the arithmetic of the existing 75,165,762,896 ceiling. The proof and bound are unchanged.
+
 **2026-12-27 · Credit and supporting files.** The [citation record](citations/2026-12-27/) identifies Eric Garthoffner’s project role and AI assistance. It preserves each paper’s original author credit and edition date. The [finite verification supplement](supplements/2026-12-27/m031-032/) supplies the three files referenced in [M031–032](releases/2026-12-21/v2/m031-032/paper.tex) but missing from the published directory. It also checks the 26-row example in [T26](releases/2026-12-21/v2/t26/paper.pdf). These additions leave the original statements, proofs and release files unchanged.
 
 **2026-12-25 · 1 new paper, first edition.** [X61](releases/2026-12-25/v4/). Each has a note on how it was read, on earlier work and on what it does not show.

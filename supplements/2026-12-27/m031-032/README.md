@@ -2,7 +2,7 @@
 
 27 December 2026 · HopperLabs Mathematics
 
-[Paper M031–032](../../../releases/2026-12-21/v2/m031-032/paper.pdf) · [26-row paper](../../../releases/2026-12-21/v2/t26/paper.pdf) · [Credit and original editions](../../../citations/2026-12-27/)
+[Paper M031–032](../../../releases/2026-12-21/v2/m031-032/paper.pdf) · [26-row paper](../../../releases/2026-12-21/v2/t26/paper.pdf) · [Upper-bound calculation](../m033/) · [Credit and original editions](../../../citations/2026-12-27/)
 
 The original working paper names three files in its verification section. They were missing from its published directory. This supplement supplies the original [integer designs](designs.json), [checker](check.py) and [expected output](check.json). The mathematics in the accompanying source manuscript agrees with the published TeX from the first section to the manuscript status note. We also provide a second [26-row checker](verify-t26.py) written for this supplement. Both the work and this replay used substantial AI assistance.
 

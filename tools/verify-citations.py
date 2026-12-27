@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CREDIT = ROOT / "citations/2026-12-27"
-CERTS = ROOT / "supplements/2026-12-27/m031-032"
+CERTS = ROOT / "supplements/2026-12-27"
 PAPERS = {"k3q", "width", "annulus", "surface", "entropy", "t26",
           "gowers-cutoff", "m031-032", "m033"}
 
@@ -63,23 +63,31 @@ def verify(history, replay):
                 if filename == "paper.pdf":
                     require(git("show", f"{first}:{relative}") == current, first)
             files += 1
-    sums = {}
-    for line in (CERTS / "SHA256SUMS").read_text(encoding="ascii").splitlines():
-        expected, name = line.split("  ", 1)
-        require(name not in sums and name in {"check.py", "check.json", "designs.json",
-                                             "verify-t26.py"}, name)
-        require(hashlib.sha256((CERTS / name).read_bytes()).hexdigest() == expected, name)
-        sums[name] = expected
-    require(len(sums) == 4, "supplement inventory")
-    print(f"Verified {len(PAPERS)} citations, {files} edition files and {len(sums)} certificate files.",
+    lower = CERTS / "m031-032"
+    upper = CERTS / "m033"
+    common = {"check.py", "check.json"}
+    check_sums(lower, common | {"designs.json", "verify-t26.py"})
+    check_sums(upper, common)
+    print(f"Verified {len(PAPERS)} citations, {files} edition files and 6 certificate files.",
           flush=True)
     if history:
         print("Verified both push snapshots and PDF ancestry in the local Git history.", flush=True)
     if replay:
-        output = subprocess.check_output([sys.executable, "-IB", "check.py"], cwd=CERTS)
-        require(output == (CERTS / "check.json").read_bytes(), "certificate replay")
-        print("M031–032 finite output matches check.json.", flush=True)
-        subprocess.run([sys.executable, "-IB", "verify-t26.py"], cwd=CERTS, check=True)
+        for directory in (lower, upper):
+            output = subprocess.check_output([sys.executable, "-IB", "check.py"], cwd=directory)
+            require(output == (directory / "check.json").read_bytes(), directory)
+            print(f"{directory.name} finite output matches check.json.", flush=True)
+        subprocess.run([sys.executable, "-IB", "verify-t26.py"], cwd=lower, check=True)
+
+
+def check_sums(directory, names):
+    remaining = names.copy()
+    for line in (directory / "SHA256SUMS").read_text(encoding="ascii").splitlines():
+        expected, name = line.split("  ", 1)
+        require(name in remaining, name)
+        require(hashlib.sha256((directory / name).read_bytes()).hexdigest() == expected, name)
+        remaining.remove(name)
+    require(not remaining, f"{directory} inventory")
 
 
 if __name__ == "__main__":

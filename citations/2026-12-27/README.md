@@ -22,7 +22,7 @@ AI systems contributed substantially to the mathematics, examples, verification 
 
 [Download BibTeX](papers.bib) · [See the statements, commits and file hashes](papers.json) · [Check the public event details](events.json)
 
-The original PDF for *When pair counts force a large move* uses “Hopperlabs” in its author metadata. Its Theorem A covers graphs with a vertex cover of size at most three. On K(3,q) for q ≥ 3, the new upper bound of six meets the earlier lower bound. The same paper contains the 24-row example. The 26-row paper presents a separate certificate.
+The original PDF for *When pair counts force a large move* uses “Hopperlabs” in its author metadata. Its Theorem A covers graphs with a vertex cover of size at most three. On K(3,q) for q ≥ 3, the upper bound of six meets the earlier lower bound. The same paper contains the 24-row example. The 26-row paper presents a separate certificate.
 
 The Gowers paper addresses his [second cutoff question](https://gowers.wordpress.com/2016/02/13/func3-further-strengthenings-and-variants/#comment-154515). The [earlier 36-point family](https://github.com/richcfno1/formal-math-studies/tree/a3b2c78506/studies/kalai-size-increasing-injection) answers the first. The [paper’s notes](../../releases/2026-12-22/v1/gowers-cutoff/) distinguish the two quantifier orders and credit the earlier work.
 
@@ -38,6 +38,6 @@ The event extract records selected public fields and the SHA-256 of the response
 
 ## Check the record
 
-From a full clone, run `python3 -IB tools/verify-citations.py --history`. It compares the PDFs at their first recorded paths, at the public push commits and in the checked-out editions. Without `--history` the check needs only the release files and this supplement. No network requests are made.
+From a full clone, run `python3 -IB tools/verify-citations.py --history --replay`. It compares the PDFs at their first recorded paths, at the public push commits and in the checked-out editions. Without `--history` the check needs only the release files and this supplement. The `--replay` option executes both finite supplements and the second 26-row check. No network requests are made. For the [Gowers checker](../../releases/2026-12-22/v1/gowers-cutoff/check.py), use Python 3.10 or newer for `int.bit_count()`.
 
-[Replay the finite Markov certificates](../../supplements/2026-12-27/m031-032/) · [Check the other studies](../../REPRODUCE.md) · [Report a missing reference or error](../../CORRECTIONS.md)
+[Replay the finite Markov certificates](../../supplements/2026-12-27/m031-032/) · [Check the upper-bound arithmetic](../../supplements/2026-12-27/m033/) · [Check the other studies](../../REPRODUCE.md) · [Report a missing reference or error](../../CORRECTIONS.md)
